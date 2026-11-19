@@ -1,0 +1,48 @@
+<div id="dm-rational-origin" aria-label="The camp's origin story">
+  <style>
+    #dm-rational-origin{color-scheme:light dark;--dm-fg:light-dark(#28232d,#eee8f1);--dm-muted:light-dark(#635a69,#c5b9cd);--dm-ink:var(--dm-fg);color:var(--dm-fg);font-family:DMReading,serif;font-size:18px;line-height:1.55;width:100%;box-sizing:border-box}
+    #dm-rational-origin *{box-sizing:border-box}
+    #dm-rational-origin .dm-glyph-defs{position:absolute;overflow:hidden;pointer-events:none}
+    #dm-rational-origin .dm-intro{margin:0 0 27px;padding-right:75px}
+    #dm-rational-origin .dm-intro p{margin:0 0 12px}
+    #dm-rational-origin .dm-spoken{font-family:DMTitle,serif;font-style:italic;font-weight:500;font-size:24px}
+    #dm-rational-origin .dm-cue{font-family:DMKey,system-ui,sans-serif;font-size:14px;font-weight:500;margin:24px 0 18px;color:var(--dm-muted)}
+    #dm-rational-origin .dm-choice{display:grid;grid-template-columns:5px minmax(0,1fr);gap:14px;margin:0 0 24px}
+    #dm-rational-origin .dm-color{background:var(--dm-swatch)}
+    #dm-rational-origin .dm-heading{display:flex;gap:12px;align-items:baseline;margin-bottom:5px}
+    #dm-rational-origin .dm-key{font-family:DMKey,system-ui,sans-serif;font-weight:500;font-size:16px;flex:0 0 1.2em;color:var(--dm-muted)}
+    #dm-rational-origin .dm-title{font-family:DMTitle,serif;font-style:italic;font-weight:500;font-size:23px;line-height:1.25;color:var(--dm-ink)}
+    #dm-rational-origin .dm-copy{margin:0 0 0 32px}
+    #dm-rational-origin .dm-sources{display:block;margin:4px 0 0 32px;font-family:DMKey,system-ui,sans-serif;font-size:12px;color:var(--dm-muted)}
+    #dm-rational-origin .dm-sources a{color:inherit;text-underline-offset:3px;margin-right:7px;display:inline-block;min-height:24px}
+    #dm-rational-origin .dm-live{display:none}
+    #dm-rational-origin .dm-fallback svg{display:block;width:100%;height:auto}
+    #dm-rational-origin .dm-narrow{display:none}
+    #dm-rational-origin.dm-fonts-ready .dm-live{display:block}
+    #dm-rational-origin.dm-fonts-ready .dm-fallback{display:none}
+    @media(max-width:599px){#dm-rational-origin .dm-wide{display:none}#dm-rational-origin .dm-narrow{display:block}#dm-rational-origin .dm-intro{padding-right:0}#dm-rational-origin .dm-choice{gap:10px}#dm-rational-origin .dm-title{font-size:22px}}
+    @media(pointer:coarse){#dm-rational-origin .dm-sources a{min-height:44px;min-width:32px}}
+  </style>
+  <!--DM_DEFINITIONS-->
+  <!--DM_CONTENT-->
+  <script>
+  (async()=>{
+    const root=document.getElementById('dm-rational-origin');
+    const records=/*DM_FONT_DATA*/;
+    if(!root)return;
+    root.dataset.fontStatus='verified-outline-fallback';
+    try{
+      const loaded=await Promise.all(records.map(async r=>{
+        const buffer=Uint8Array.from(atob(r.data),c=>c.charCodeAt(0)).buffer;
+        const face=new FontFace(r.name,buffer,{style:r.style,weight:r.weight});
+        await face.load();if(face.status!=='loaded')throw Error('Font load incomplete');
+        document.fonts.add(face);return face;
+      }));
+      if(loaded.length!==3)throw Error('Missing font role');
+      await document.fonts.ready;
+      for(const r of records){if(!document.fonts.check(`${r.style} ${r.weight} 18px "${r.name}"`))throw Error('Font unavailable');}
+      root.classList.add('dm-fonts-ready');root.dataset.fontStatus='three-bundled-faces-loaded';
+    }catch(error){root.dataset.fontStatus='verified-outline-fallback';}
+  })();
+  </script>
+</div>

@@ -8,7 +8,7 @@ const { isMonitoringMarker } = require('../lib/polymythcal-discovery-model');
 const { expectedPolymythcalEventRoutes } = require('../lib/source-html-inventory');
 
 const ROOT = path.resolve(__dirname, '../..');
-const CURRENT_THRESHOLDS = Object.freeze({ teacherResources: 646 });
+const CURRENT_THRESHOLDS = Object.freeze({ teacherResources: 648 });
 const EXPECTED_COUNTS = require('../lib/polymythcal-inventory-contract').currentInventoryCounts(ROOT);
 const WATCHLIST_REASON = Object.freeze({
   code: 'monitoring-marker',

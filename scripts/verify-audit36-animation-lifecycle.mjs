@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const root = process.cwd();
 const rainPath = path.join(root, 'js', 'bookworm-rain.js');
 const rain = fs.readFileSync(rainPath, 'utf8');
-const worm = fs.readFileSync(path.join(root, 'bookwormcard', 'index.html'), 'utf8');
+const worm = fs.readFileSync(path.join(root, 'bookwormcard', 'workshop', 'index.html'), 'utf8');
 const success = fs.readFileSync(path.join(root, 'bookwormcard', 'success', 'index.html'), 'utf8');
 const tamagotchi = fs.readFileSync(path.join(root, 'bookwormcard', 'tamagotchi.js'), 'utf8');
 const failures = [];

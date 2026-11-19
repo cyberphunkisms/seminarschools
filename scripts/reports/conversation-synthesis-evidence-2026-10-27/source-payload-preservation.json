@@ -1,0 +1,20 @@
+{
+  "schema": "conversation-synthesis-payload-preservation-v1",
+  "input_branches": [
+    "v25",
+    "bb-startup-v26",
+    "sabachtan",
+    "stone",
+    "modular",
+    "snakelogic",
+    "canonical-v27"
+  ],
+  "source_payload_references": 151281,
+  "distinct_source_payload_hashes": 11817,
+  "preserved_object_count": 269,
+  "scope": "Every actual file payload in the recovered ZIPs and snapshotted Snakelogic directory can be recovered exactly from its original path or preserved hash object. Original source metadata and manifest defects retain their own evidence status.",
+  "new_objects_written": 0,
+  "restrictive_modes_restored": [
+    "scripts/reports/release-gate-report.json"
+  ]
+}

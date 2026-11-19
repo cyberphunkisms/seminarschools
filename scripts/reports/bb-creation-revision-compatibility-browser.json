@@ -1,0 +1,27 @@
+{
+  "schema": "bb-input-flow-browser-v1",
+  "scope": "isolated Chromium over local HTTP, guided input and existing save compatibility",
+  "checks": [
+    "guided start, D&D details, one question, live card, ordinary and shortcut Enter, leave open, previous, exact-question resume and review editing",
+    "all-question view remains available",
+    "combinable creation routes, short answers and exact browser resume without scoring",
+    "native labels, keyboard order, plain examples and reading controls",
+    "PDF attachment round trip and exact exclusion of unchecked answers",
+    "older JSON data preserved, generated and private fields excluded, previous-card recovery",
+    "legacy TXT and HTML marker imports",
+    "actual earlier-format printed PDF save reopens through local PDF reader",
+    "typed starter PDF form imports through its canonical fields",
+    "long-answer continuation and lossless PDF attachment resume",
+    "non-Latin print fallback and printed-PDF resume",
+    "320-pixel viewport with enlarged type has no horizontal page overflow",
+    "default builder sends no answers to a service and has no browser script errors"
+  ],
+  "browser_errors": [],
+  "unverified": [
+    "child comprehension",
+    "full assistive-technology audit",
+    "learning outcomes",
+    "live deployment"
+  ],
+  "browser_version": "153.0.8010.0"
+}

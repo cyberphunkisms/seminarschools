@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "scope": "User-directed full Gorgonification mapping",
+  "bb_count": 246,
+  "changed_bb_records": [
+    "con-002",
+    "mlx-954"
+  ],
+  "preserved_bb_records": 244,
+  "ml_canonical_owners_unchanged": 1271,
+  "mc_and_cc_canonical_sources_unchanged": true,
+  "child_surface_identical_in_html_and_text_generator": true,
+  "generated_child_copy_matches": true,
+  "inline_javascript_blocks_parse": 1,
+  "json_metadata_blocks_parse": 2,
+  "bb_dataset_rows": 246
+}

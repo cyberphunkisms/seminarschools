@@ -1,6 +1,6 @@
 {
-  "checkedFiles": 7635,
-  "tinyFontDeclarationsUnder10_5px": 21,
+  "checkedFiles": 7762,
+  "tinyFontDeclarationsUnder10_5px": 25,
   "examples": [
     {
       "file": "about/index.html",
@@ -8,12 +8,12 @@
       "px": 9.9
     },
     {
-      "file": "bookwormcard/print/index.html",
+      "file": "bookwormcard/workshop/print/index.html",
       "value": "1px",
       "px": 1
     },
     {
-      "file": "bookwormcard/print/index.html",
+      "file": "bookwormcard/workshop/print/index.html",
       "value": "0.65em",
       "px": 10.4
     },
@@ -26,6 +26,11 @@
       "file": "campaigns/thank-you-mam/index.html",
       "value": "0.55em",
       "px": 8.8
+    },
+    {
+      "file": "dominusmundi/mindmap/assets/atlas.css",
+      "value": "7px",
+      "px": 7
     },
     {
       "file": "leizu/fa/index.html",
@@ -106,6 +111,21 @@
       "file": "polymyth/devilsdiary/9/index.html",
       "value": "0.62em",
       "px": 9.9
+    },
+    {
+      "file": "rome/assets/style.css",
+      "value": "7px",
+      "px": 7
+    },
+    {
+      "file": "rome/assets/style.css",
+      "value": "7px",
+      "px": 7
+    },
+    {
+      "file": "rome/assets/style.css",
+      "value": "6px",
+      "px": 6
     }
   ]
 }

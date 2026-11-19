@@ -29,8 +29,8 @@ for (const token of [
   "preview.className='project-preview-card'",
   "button.setAttribute('aria-pressed','false')",
   "button.setAttribute('aria-controls',panel.id)",
-  "button.addEventListener('click',()=>setSelectedProject(state.selectedId===project.id?null:project.id))",
-  "group.addEventListener('click',()=>setSelectedProject(state.selectedId===project.id?null:project.id))",
+  "button.addEventListener('click',()=>toggleProject(project.id,button))",
+  "group.addEventListener('click',()=>toggleProject(project.id,listButtons.get(project.id)))",
   "preview.toggleAttribute('inert',!active)",
   'panel.dataset.selectedId=activePreviewId',
   '@media(max-width:760px)',
@@ -40,8 +40,8 @@ for (const token of [
 ]) has('index.html', token);
 matches(
   'index.html',
-  /<aside\b(?=[^>]*\bid="projectPanel")(?=[^>]*\bdata-preview-layout="stacked-max-content")(?=[^>]*\baria-live="polite")(?=[^>]*\baria-atomic="true")[^>]*>/,
-  'one order-independent, live shared preview region',
+  /<aside\b(?=[^>]*\bid="projectPanel")(?=[^>]*\bdata-preview-layout="stacked-max-content")[^>]*>/,
+  'one order-independent shared preview region',
 );
 matches(
   'index.html',
@@ -53,6 +53,9 @@ matches(
   /@media\(max-width:760px\)\{[\s\S]*?\.project-panel\{display:grid;/,
   'the same stable shared preview on narrow layouts',
 );
+has('index.html', 'id="projectPreviewStatus" role="status" aria-live="polite" aria-atomic="true"');
+has('index.html', 'const next=state.selectedId===id?null:id;');
+has('index.html', 'setSelectedProject(next,Boolean(next));');
 for (const token of [
   'id="audit12-mobile-web-hybrid"',
   'id="audit12-mobile-web-hybrid-script"',

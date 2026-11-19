@@ -1,7 +1,7 @@
 {
   "schema": "seminar-schools-audit49-build-packaging-efficiency-v1",
-  "release_id": "2026-08-15-polymythcal-sets1-15-sitewide-fixes-synthesized-final",
-  "generated_at": "2026-08-15T18:00:00-04:00",
+  "release_id": "2026-11-01-archipelagos-chronicle-7",
+  "generated_at": "2026-11-02T03:39:20.330937+00:00",
   "status": "passed",
   "metrics": {
     "baseline_reuse_runner_checks": 159,
@@ -10,7 +10,7 @@
     "timeout_regression_target_ms": 1000,
     "timeout_regression_within_tolerance": true,
     "sequential_failure_report_regression_passed": true,
-    "package_regression_tests": 16,
+    "package_regression_tests": 17,
     "archive_benchmark_files": 5,
     "archive_benchmark_input_bytes": 75857344,
     "archive_audit48_wall_ms": 3276,
@@ -26,22 +26,22 @@
     "deployer_explicit_duplicate_browser_gates_after": 0,
     "selection": {
       "deployer": {
-        "directories_visited": 15334,
-        "files_selected": 21271,
+        "directories_visited": 16212,
+        "files_selected": 29038,
         "polymythcal_artifacts_pruned": 0,
-        "public_files_selected": 9801,
+        "public_files_selected": 10478,
         "reconstruction_duplicates_pruned": 0,
-        "selected_bytes_excluding_generated_reports": 609755466,
+        "selected_bytes_excluding_generated_reports": 5688861279,
         "disposable_directory_pruning_enforced": true,
         "broad_post_descent_filtering_avoided": true
       },
       "source": {
-        "directories_visited": 7729,
-        "files_selected": 11470,
+        "directories_visited": 8451,
+        "files_selected": 18560,
         "polymythcal_artifacts_pruned": 0,
         "public_files_selected": 0,
         "reconstruction_duplicates_pruned": 0,
-        "selected_bytes_excluding_generated_reports": 439604052,
+        "selected_bytes_excluding_generated_reports": 5094172986,
         "disposable_directory_pruning_enforced": true,
         "broad_post_descent_filtering_avoided": true
       }

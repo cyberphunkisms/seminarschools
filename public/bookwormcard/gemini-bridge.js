@@ -11,7 +11,7 @@
   var TIMEOUT_MS = 6000; // 6s — covers cold-start latency on Netlify Functions
   var MAX_FAILURES_BEFORE_GIVING_UP = 5;
   var failureCount = 0;
-  var givenUp = false;
+  var givenUp = true; // Optional AI comments require an explicit workshop choice.
 
   function callGemini(mode, prompt){
     if(givenUp) {
@@ -80,6 +80,7 @@
 
   // Generate an async stat-name from a substantive answer
   function getStatAsync(userInput, context){
+    return Promise.resolve(null); // Character creation does not infer personality labels.
     if(!userInput || typeof userInput !== 'string' || userInput.length < 15) return Promise.resolve(null);
     var prompt = '';
     if(context) prompt += 'Context: ' + context + '\n';
@@ -185,6 +186,7 @@
   }
 
   function augmentStatsAsync(input, regexHits, ageRange){
+    return Promise.resolve(null); // Preserve earlier records without generating new labels.
     if(!input || typeof input !== 'string' || input.length < 30){
       // Below 30 chars there is rarely enough material for the
       // depth pass to work with. The regex layer suffices.
@@ -238,6 +240,7 @@
     isAvailable: isAvailable,
     getStatus: getStatus,
     disable: disable,
+    enable: function(){ givenUp=false;failureCount=0; },
     // Exposed for tests
     _internal: {
       tryParseAugmentJson: tryParseAugmentJson,

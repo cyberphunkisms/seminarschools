@@ -1,0 +1,10 @@
+{
+  "schema": "bb-creation-public-fixed-point-v1",
+  "scope": "Two production public-tree builds and byte parity. Full canonical npm build is separately blocked by inherited Methodologylist size limits.",
+  "first": "PUBLIC DEPLOY BUILD PASSED — 38 public directories copied to /public; full source remains in zip root.",
+  "second": "PUBLIC DEPLOY BUILD PASSED — 38 public directories copied to /public; full source remains in zip root.",
+  "parity": "PUBLIC DEPLOY PARITY PASSED — 9839 allowlisted files are complete, byte-identical, and free of stale public-only files.",
+  "durable_files_compared": 21486,
+  "durable_changes_on_repeat": 0,
+  "full_site_build_passed": false
+}

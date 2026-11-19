@@ -37,7 +37,7 @@ const escapeAsset = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const hasAssetTag = (html, asset) => new RegExp(`<[^>]+${escapeAsset(asset)}(?:\\?[^"']*)?["'][^>]*>`, 'i').test(html);
 const geometryScopeDefects = [];
 const geometryScopeStats = { included: 0, star: 0, control: 0 };
-for (const file of walkHtml(root)) {
+for (const file of require('./lib/current-html-files').currentHtmlFiles(root)) {
   const relative = path.relative(root, file).replace(/\\/g, '/');
   if (relative === geometryContracts.coverage.non_page_exception) continue;
   const html = fs.readFileSync(file, 'utf8');
@@ -79,7 +79,7 @@ for (const token of [
   '416-771-0382',
   'saulnassau@protonmail.com',
   'href="/saul/"',
-  'Select a project to preview it. Open it from the description.',
+  'Explore the web',
 ]) check(card.includes(token), 'business card includes ' + token);
 check(!card.includes('Reviews'), 'business card excludes Reviews');
 
@@ -131,11 +131,11 @@ check(
 check(home.includes("preview.toggleAttribute('inert',!active)"), 'inactive preview links are removed from interaction');
 check(!home.includes('mobile-project-detail') && !home.includes('detail.hidden') && !home.includes('aria-expanded'), 'no project description expands inside a list item');
 check(home.includes('.project-map{pointer-events:none}'), 'unlabelled compact map nodes are not interactive');
-check(home.includes("group.addEventListener('click',()=>setSelectedProject(state.selectedId===project.id?null:project.id))"), 'map click previews and toggles a project');
-check(home.includes("button.addEventListener('click',()=>setSelectedProject(state.selectedId===project.id?null:project.id))"), 'native list buttons preserve click, keyboard, and touch activation');
+check(home.includes("group.addEventListener('click',()=>toggleProject(project.id,listButtons.get(project.id)))"), 'map click previews and toggles a project');
+check(home.includes("button.addEventListener('click',()=>toggleProject(project.id,button))"), 'native list buttons preserve click, keyboard, and touch activation');
 check(home.includes("open.textContent='Open '+project.label+' ↗'"), 'an explicit open action follows every preview');
 check(home.includes('const state={selectedId:null}'), 'the whole network opens without a default project');
-const renderBlock = (home.match(/function renderSelection\(\)\{([\s\S]*?)\n  \}\n  function setSelectedProject/) || [])[1] || '';
+const renderBlock = (home.match(/function renderSelection\(announce=true\)\{([\s\S]*?)\n  \}\n  function returnToProjects/) || [])[1] || '';
 for (const token of [
   "document.querySelectorAll('.project-node')",
   "document.querySelectorAll('.threads line')",
@@ -154,6 +154,9 @@ check(home.includes('@media(prefers-reduced-motion:reduce)'), 'reduced-motion su
 check(home.includes('<ul class="project-list"'), 'the complete project directory uses list semantics');
 check(home.includes('aria-live="polite" aria-atomic="true"'), 'the project preview announces one complete update');
 check(home.includes('<a class="skip-link" href="#project-web">'), 'the skip link bypasses the business card');
+check(/<div class="home-opening">[\s\S]*?id="project-web"[\s\S]*?<img src="\/img\/agora\.jpg"[^>]+loading="lazy"/.test(home) && !/<link[^>]+rel="preload"[^>]+agora\.jpg/.test(home), 'the opening contains the web before the deferred Agora photograph');
+check(home.includes("RELATIONSHIPS.filter(edge=>edge.includes(project.id))") && home.includes("setSelectedProject(neighbour.id,true)"), 'connected projects can be followed through the same preview');
+check(home.includes("querySelector('h3').focus()") && home.includes("back.textContent='Return to the project list'") && home.includes("event.key==='Escape'"), 'preview selection and return are operable by keyboard');
 
 for (const forbidden of [
   'Open Polymythcal',

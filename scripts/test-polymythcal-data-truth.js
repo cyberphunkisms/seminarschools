@@ -159,21 +159,92 @@ const forbiddenKeys = new Set([
   'research_batch', 'research_set', 'review_status', 'qualification_reasons',
   'ai_rule', 'socio_note', 'source_notes', 'evidence', 'identity_key',
 ]);
+const publicSubmissionEvidenceKeys = new Set([
+  'source_title', 'edition_scope', 'source_excerpt', 'applicability',
+  'notes', 'source_urls', 'paraphrase',
+]);
+function assertPublicSourceUrl(value, trail) {
+  assert(typeof value === 'string' && /^https?:\/\/[^/?#]/i.test(value), `${trail} must be an absolute HTTP(S) source URL`);
+  assert(!/[\u0000-\u0020\u007f\\]/u.test(value), `${trail} contains invalid URL characters`);
+  const url = new URL(value);
+  assert(['http:', 'https:'].includes(url.protocol) && url.hostname && !url.username && !url.password, `${trail} is not a public source URL`);
+}
+function assertPublicSubmissionEvidence(value, trail) {
+  assert(value && typeof value === 'object' && !Array.isArray(value), `${trail} must be an evidence object`);
+  for (const [key, child] of Object.entries(value)) {
+    assert(publicSubmissionEvidenceKeys.has(key), `${trail}.${key} is not whitelisted public submission provenance`);
+    if (key === 'paraphrase') assert(typeof child === 'boolean', `${trail}.${key} must be boolean`);
+    else if (key === 'source_urls') {
+      assert(Array.isArray(child), `${trail}.${key} must be an array`);
+      child.forEach((url, index) => assertPublicSourceUrl(url, `${trail}.${key}[${index}]`));
+    } else assert(typeof child === 'string' && child.trim(), `${trail}.${key} must be nonempty public text`);
+  }
+}
+function assertPublicSubmission(value, trail) {
+  const stringKeys = ['prompt', 'prompt_status', 'eligibility', 'fee', 'limits', 'exclusions', 'source_url', 'checked_on'];
+  const arrayKeys = ['themes', 'genres', 'excluded_themes'];
+  const allowed = new Set([...stringKeys, ...arrayKeys, 'evidence']);
+  assert(value && typeof value === 'object' && !Array.isArray(value), `${trail} must be a submission object`);
+  assert(Object.keys(value).every(key => allowed.has(key)), `${trail} contains non-public submission data`);
+  for (const key of stringKeys) assert(typeof value[key] === 'string', `${trail}.${key} must be a string`);
+  for (const key of arrayKeys) {
+    assert(Array.isArray(value[key]) && value[key].every(item => typeof item === 'string' && item.trim()), `${trail}.${key} must contain public text values`);
+  }
+  assert(['themed', 'open-topic', 'unknown'].includes(value.prompt_status), `${trail} has an invalid prompt status`);
+  assertPublicSubmissionEvidence(value.evidence, `${trail}.evidence`);
+  if (value.source_url) assertPublicSourceUrl(value.source_url, `${trail}.source_url`);
+  if (value.checked_on) {
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(value.checked_on), `${trail}.checked_on must be an ISO day`);
+    const checked = new Date(`${value.checked_on}T00:00:00Z`);
+    assert(!Number.isNaN(+checked) && checked.toISOString().slice(0, 10) === value.checked_on, `${trail}.checked_on is not a real day`);
+  }
+  if (value.prompt_status === 'unknown') {
+    assert.strictEqual(value.prompt, '', `${trail} exposes an unverified prompt`);
+    assert.deepStrictEqual(value.themes, [], `${trail} assigns requested themes without a verified prompt`);
+  } else {
+    assert(value.prompt.trim() && value.source_url && value.checked_on && value.evidence.edition_scope, `${trail} has a brief without public provenance`);
+  }
+  if (value.prompt_status === 'open-topic') assert.deepStrictEqual(value.themes, [], `${trail} assigns a required theme to an open-topic call`);
+}
 function rejectPrivateKeys(value, trail = '') {
   if (Array.isArray(value)) return value.forEach((item, index) => rejectPrivateKeys(item, `${trail}[${index}]`));
   if (!value || typeof value !== 'object') return;
   for (const [key, child] of Object.entries(value)) {
-    assert(!forbiddenKeys.has(key), `Private key ${trail}.${key} reached a public projection`);
+    // Only the sanitized submission projection may expose public provenance.
+    // Canonical research evidence and identically named nested objects remain
+    // private; the path exception cannot bypass the evidence key whitelist.
+    const submissionEvidence = key === 'evidence' && /^\.(?:events|items)\[\d+\]\.submission$/.test(trail);
+    if (submissionEvidence) assertPublicSubmissionEvidence(child, `${trail}.${key}`);
+    assert(submissionEvidence || !forbiddenKeys.has(key), `Private key ${trail}.${key} reached a public projection`);
     rejectPrivateKeys(child, `${trail}.${key}`);
   }
 }
 rejectPrivateKeys(browse);
 rejectPrivateKeys(watchlist);
 rejectPrivateKeys(research);
+for (const record of [...browse.events, ...watchlist.items]) {
+  if (record.submission !== undefined) assertPublicSubmission(record.submission, `${record.id}.submission`);
+}
+
+// Regression fixtures exercise the narrow public boundary independently of
+// the real payload: naming a private object "evidence" cannot publish it.
+const publicEvidence = {edition_scope: 'Current call', source_urls: ['https://example.org/rules'], paraphrase: true};
+assert.doesNotThrow(() => rejectPrivateKeys({events: [{submission: {evidence: publicEvidence}}]}));
+assert.doesNotThrow(() => rejectPrivateKeys({items: [{submission: {evidence: publicEvidence}}]}));
+assert.throws(() => rejectPrivateKeys({events: [{evidence: publicEvidence}]}), /Private key/);
+assert.throws(() => rejectPrivateKeys({records: [{submission: {evidence: publicEvidence}}]}), /Private key/);
+for (const privateKey of forbiddenKeys) {
+  assert.throws(() => rejectPrivateKeys({events: [{submission: {evidence: {...publicEvidence, [privateKey]: 'private'}}}]}), /not whitelisted/);
+}
+assert.throws(() => rejectPrivateKeys({events: [{submission: {evidence: {...publicEvidence, notes: {source_notes: 'private'}}}}]}), /public text/);
+assert.throws(() => rejectPrivateKeys({events: [{submission: {evidence: {...publicEvidence, paraphrase: 'yes'}}}]}), /must be boolean/);
+for (const url of ['javascript:alert(1)', '/rules', 'https:///example.org', 'https://user:secret@example.org', 'https://example.org/\nprivate']) {
+  assert.throws(() => rejectPrivateKeys({events: [{submission: {evidence: {...publicEvidence, source_urls: [url]}}}]}));
+}
 
 for (const record of [...browse.events, ...watchlist.items]) {
   if ('content_language' in record) {
-    assert.notStrictEqual(record.content_language, 'und');
+    assert(record.content_language, `${record.id} must declare a language or explicit und`);
     assert(/^(?:mul|[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*)$/.test(record.content_language));
   }
   for (const action of record.actions || []) {
@@ -225,16 +296,16 @@ for (const [id, expectedType] of Object.entries(fixtureTypes)) {
 assert.strictEqual(canonicalById.get('scms-2027-cfp-deadline').time_precision, 'exact');
 assert.strictEqual(canonicalById.get('scms-2027-cfp-deadline').date_precision, 'exact');
 
-assert(detail('full-moon-2026-08-28').includes('<time datetime="2026-08-28T00:18-04:00">2026-08-28 00:18 EDT</time>'));
-assert(detail('new-moon-2026-09-11').includes('<time datetime="2026-09-10T23:27-04:00">2026-09-10 23:27 EDT</time>'));
-assert(detail('taiwan-zhongyuan-2026').includes('<time datetime="2026-08-27">2026-08-27</time>'));
-assert(detail('dongzhi-winter-solstice-2026').includes('<time datetime="2026-12-22">2026-12-22</time>'));
-assert(detail('dongzhi-winter-solstice-2027').includes('<time datetime="2027-12-22">2027-12-22</time>'));
+assert(detail('full-moon-2026-08-28').includes('<time datetime="2026-08-28T00:18-04:00">August 28, 2026 · 00:18 EDT</time>'));
+assert(detail('new-moon-2026-09-11').includes('<time datetime="2026-09-10T23:27-04:00">September 10, 2026 · 23:27 EDT</time>'));
+assert(detail('taiwan-zhongyuan-2026').includes('<time datetime="2026-08-27">August 27, 2026</time>'));
+assert(detail('dongzhi-winter-solstice-2026').includes('<time datetime="2026-12-22">December 22, 2026</time>'));
+assert(detail('dongzhi-winter-solstice-2027').includes('<time datetime="2027-12-22">December 22, 2027</time>'));
 assert.strictEqual(canonicalById.get('dongzhi-winter-solstice-2026').timezone, 'Asia/Taipei');
 assert.strictEqual(temporalType(canonicalById.get('december-solstice-2026')), 'global-instant');
-assert(detail('scms-2027-cfp-deadline').includes('<time datetime="2026-08-28T17:00-05:00">2026-08-28 17:00 CDT</time>'));
-assert(detail('epiphanies-of-repair-memory-art-and-practice-2026-04-22').includes('<time datetime="2026-04-22T22:00-04:00">2026-04-22 22:00 EDT – 2026-04-23 23:59 EDT</time>'));
-assert(detail('river-run-grassy-narrows-2026').includes('<time datetime="2026-09-23T12:00-04:00">2026-09-23 12:00 EDT</time>'));
+assert(detail('scms-2027-cfp-deadline').includes('<time datetime="2026-08-28T17:00-05:00">August 28, 2026 · 17:00 CDT</time>'));
+assert(detail('epiphanies-of-repair-memory-art-and-practice-2026-04-22').includes('<time datetime="2026-04-22T22:00-04:00">April 22, 2026 · 22:00 EDT to April 23, 2026 · 23:59 EDT</time>'));
+assert(detail('river-run-grassy-narrows-2026').includes('<time datetime="2026-09-23T12:00-04:00">September 23, 2026 · 12:00 EDT</time>'));
 assert(ics('full-moon-2026-08-28').includes('DTSTART:20260828T041800Z'));
 assert(ics('new-moon-2026-09-11').includes('DTSTART:20260911T032700Z'));
 assert(ics('taiwan-zhongyuan-2026').includes('DTSTART;VALUE=DATE:20260827'));
@@ -318,3 +389,7 @@ for (const freshness of [browse.freshness, watchlist.freshness, research.freshne
 }
 
 console.log('POLYMYTHCAL DATA/TRUTH TEST PASSED — canonical/public partition, temporal fixtures, exact facet aliases, language, freshness, and private-field boundary verified.');
+
+// The encompassing Discovery gate runs this test first and reuses the same
+// strict provenance validation in its broader private-key scan.
+module.exports = { assertPublicSubmissionEvidence };

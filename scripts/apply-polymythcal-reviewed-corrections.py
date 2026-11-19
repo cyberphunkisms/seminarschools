@@ -5,10 +5,20 @@ The dated ledger preserves complete predecessor records and source evidence.
 Its fixed review date is never advanced by rebuilding or harvesting.
 """
 import json
+from datetime import datetime
 import os
 import time
 from pathlib import Path
 from atomic_json import write_text_atomic
+
+def same_instant(left, right):
+    if left == right:
+        return True
+    try:
+        return datetime.fromisoformat(str(left).replace('Z', '+00:00')) == datetime.fromisoformat(str(right).replace('Z', '+00:00'))
+    except (TypeError, ValueError):
+        return False
+
 
 ROOT = Path(__file__).resolve().parents[1]
 ledgers = [json.loads(path.read_text()) for path in
@@ -29,7 +39,7 @@ for ledger in ledgers:
             # remove that self-reference; it is not evidence of a rescheduling.
             if isinstance(record.get('previous_dates'), list):
                 record['previous_dates'] = [date for date in record['previous_dates']
-                                            if date != record.get('date')]
+                                            if not same_instant(date, record.get('date'))]
     for old, current in ledger['identity_migrations'].items():
         winner = records[current]
         predecessor = records.pop(old, ledger['pre_correction_records'][old])

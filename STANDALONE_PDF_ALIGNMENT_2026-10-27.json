@@ -1,0 +1,60 @@
+{
+  "schema": "standalone-pdf-alignment-v1",
+  "canonical_archive_library_file_id": "libfile_08b0551ef0b0819190a92a05888c2118",
+  "input_archive_version": 32,
+  "input_archive_sha256": "676bb3ae75b4cc984a89a7e623c267da409f66d1f3b96cc8982dddbef835d742",
+  "pdfs": [
+    {
+      "path": "bookwormcard.pdf",
+      "library_file_id": "libfile_02a5c06ec3688191aa74ef54963c14a5",
+      "library_version": 5,
+      "saved_file_sha256": "5113e87cbb16886ca2aca8c35f35988f4bc196ddd769ebc5ad65ccef324eb79b",
+      "saved_bytes": 94865,
+      "web_asset_path": "bookwormcard/pdf/bookwormcard.pdf",
+      "unsigned_original_sha256": "a3d06457e7fa69542f96872fe7b857036513efa92787210ba1494269585b6b93",
+      "unsigned_original_prefix_bytes": 69733,
+      "pages": 2,
+      "form_fields": 13,
+      "page_content_streams_identical": true,
+      "field_dictionaries_identical": true,
+      "language": "en",
+      "structural_tags_present": true,
+      "max_length_limits_present": false,
+      "native_screen_reader_validation_performed": false,
+      "added_attachment": "Content Credentials"
+    },
+    {
+      "path": "bookwormcard-more.pdf",
+      "library_file_id": "libfile_5320b057d5448191ac232cb61f42d824",
+      "library_version": 5,
+      "saved_file_sha256": "8e14667c35ab6bb8472fc4d7249fe17bfda237f4aa1aaa2a7034a65268ecbe0e",
+      "saved_bytes": 196102,
+      "web_asset_path": "bookwormcard/pdf/bookwormcard-more.pdf",
+      "unsigned_original_sha256": "b104ea02472dbc1738a8b2d6f51c4019f80724c012f55d13a74966528dcf12d0",
+      "unsigned_original_prefix_bytes": 170937,
+      "pages": 20,
+      "form_fields": 43,
+      "page_content_streams_identical": true,
+      "field_dictionaries_identical": true,
+      "language": "en",
+      "structural_tags_present": true,
+      "max_length_limits_present": false,
+      "native_screen_reader_validation_performed": false,
+      "added_attachment": "Content Credentials"
+    }
+  ],
+  "unchanged_web_assets": "The current source and public PDFs contain the same new lined forms and clearer instructions. The top-level delivery PDFs match the saved signed versions, with each unsigned PDF preserved as its exact prefix.",
+  "v29_package_manifest_sha256": "25d5094c660a06d76c66c07c9f8386d3ca91b036dba96f582c96c0b3a688f5d9",
+  "v29_manifest_recovery": {
+    "remove_added_paths": [
+      "bookwormcard.pdf",
+      "bookwormcard-more.pdf",
+      "STANDALONE_PDF_ALIGNMENT_2026-10-27.json"
+    ],
+    "serialization": "JSON, ensure_ascii=False, indent=2, final newline; update file_count to remaining files. This reproduces the exact original version 29 package manifest.",
+    "prerequisite": "First reconstruct the exact version 30 package manifest using data/futureproofing/bb-writing-boxes-2026-10-27.json, then apply this version 29 recovery."
+  },
+  "all_v29_nonmanifest_payloads_preserved": true,
+  "current_alignment_note": "Top-level PDFs are the exact saved version 5 bytes. The web PDFs are their exact unsigned prefixes. The previous alignment record is retained in the version 32 predecessor capsule.",
+  "older_v29_recovery_instructions_scope": "The v29 instructions below apply to the exact v30/v31 historical stage, not directly to this audit repair. First restore the version 32 predecessor."
+}

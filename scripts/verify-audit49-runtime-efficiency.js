@@ -23,6 +23,7 @@ const REPORT = path.join(
   'audit49-runtime-efficiency.json',
 );
 const ACTIVE_ROOTS = [
+  'Archipelagos', 'dominusmundi', 'games', 'projects',
   'index.html', '404.html', 'aa', 'about', 'agora', 'aitr', 'bb',
   'bookwormcard', 'campaigns', 'cfps', 'dashboard', 'fellowships',
   'florilegium', 'humanities', 'js', 'lectures', 'leizu', 'main',

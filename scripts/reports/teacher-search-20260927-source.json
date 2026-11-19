@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "scope": "source-only; no browser execution",
+  "resource_count": 648,
+  "browser_checks_performed": false,
+  "tests": [
+    {
+      "test": "Current648-record catalogue preserves all source IDs including Archipelagos TR-0647",
+      "status": "passed"
+    },
+    {
+      "test": "Joined, separated, case-insensitive and dash-variant Tell-Tale Heart titles match",
+      "status": "passed"
+    },
+    {
+      "test": "Author precision excludes unrelated Macbeth",
+      "status": "passed"
+    },
+    {
+      "test": "Tell-Tale Heart retains anthology classification",
+      "status": "passed"
+    }
+  ]
+}

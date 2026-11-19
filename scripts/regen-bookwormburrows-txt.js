@@ -180,6 +180,9 @@ function hasAny(text, words){
 }
 
 function specialStudentTitle(entry){
+  if(entry.id === 'bw-012') return "Your group's story continues across books";
+  if(entry.id === 'mlx-954') return 'The Marshmellowmonster and finding your own voice';
+
   const text = entryAllText(entry);
   if(entry.s === 'dimension') return 'Possible book-world for play';
   if(hasAny(text,['[superseded','historical record'])) return 'Old note kept for history';
@@ -230,6 +233,46 @@ function specialStudentTitle(entry){
 }
 
 function specialStudentSummary(entry){
+  if(entry.id === "char-001") return ["Write enough to help your group understand the character.","A few words, a drawing or an answer you dictate can begin a card.","Your guide can help you add details when an action needs them."];
+  if(entry.id === "char-002") return ["Start with seven questions about your character.","Name them, describe their skills, and choose a want, fear, important object, value and connection.","Short answers are enough to begin. You can leave an answer open and return later."];
+  if(entry.id === "char-003") return ["Keep using the same card as you play.","Add or revise an answer when you want to show a change.","An answer can stay the same when it still fits your character."];
+  if(entry.id === "char-004") return ["Your character keeps their want, fear, important object and value across books.","Your guide helps fit their skills and appearance to the new world."];
+  if(entry.id === "char-007") return ["The spirit asks who your heroes are and why you admire them.","Ideas from different heroes can shape different parts of your Bookworm as you play.","Choose which answers to share. You can leave details open and keep a private note."];
+  if(entry.id === "ses-001") return ["Session zero is for making characters.","You can make a D&D character, invent someone, mix ideas or bring a character you already made.","Start with modest abilities. Your group begins play after the guide has prepared and started the adventure."];
+  if(entry.id === "dm-115") return ["Your guide prepares the book and starts the adventure.","In the parchment letters, you can begin as a worm and make more of your character as you play.","With a separate character session, you can prepare a card first. Keep a record of what changes."];
+
+  if(entry.id === 'dm-047') return [
+    "Build situations from the book\'s world and the choices already made.",
+    "Let players decide what they try and follow what their actions change.",
+    "Check that a proposed encounter, its clues, any monster reveal or fight, and what follows fit the book and your group\'s adventure.",
+    "Different readings can remain open when the book supports them."
+  ];
+  if(entry.id === 'bw-012') return [
+    "Your group's adventure can continue as you explore different books.",
+    "Your adventure record remembers what happened, what you learned, and what follows you.",
+    "Each book keeps its own people, events, and rules.",
+    "A rescue, discovery, escape, or repaired promise can change what happens next.",
+    "You can deal with the problem in front of you while a larger mystery remains.",
+    "You can keep exploring without ever solving the biggest mystery.",
+    "If your group chooses to investigate it, follow what you discover.",
+    "There can be more happening in a world than you can see at first."
+  ];
+
+  if(entry.id === 'mlx-954') return [
+    "The Marshmellowmonster shows people losing their own judgment and enforcing one approved answer.",
+    "Someone may repeat that answer, recruit others to repeat it, or push away people who question it.",
+    "The same pattern can take over a person, a group, or the way a place is run.",
+    "It can spread through people copying and rewarding one another without anyone planning the whole thing.",
+    "Taking a shortcut can be one way it takes hold. Quick, careful work or a different opinion alone does not show that someone is caught.",
+    "Look for what changed, what people are made to repeat or enforce, and what happens when someone questions the answer.",
+    "The monster may hide behind a role in the book-world.",
+    "Doing wrong or disagreeing with you does not prove that someone is a hidden monster.",
+    "If events force it to reveal itself, everyone's masks come off, the monster and the whole party change form, and the fight begins.",
+    "Your group's adventure remembers the encounter and what you learned from it.",
+    "Your rainbow glasses can show clues to something hidden before it reveals itself.",
+    "When the masks come off, rainbow glasses show the creature and your whole group in their revealed forms. Without glasses, your imaginative willpower can help you see into that hidden world."
+  ];
+
   if(entry.id === 'dm-115') return [
     'Use bookwormburrows (BB) for how to play, modulecanon (MC) for the reusable text-world and its sources, and campaigncodex (CC) for this group’s session record.',
     'For Thank You, Ma’am, read the MC module and linked source dossier before describing the world or starting play.',
@@ -254,7 +297,8 @@ function specialStudentSummary(entry){
     return [
       'The AI compares and tracks the background details.',
       'The teacher can inspect, change, or replace the proposed result.',
-      'Players hear the reasons that matter in the story, and the session is saved in campaigncodex.'
+      'Players hear the reasons that matter in the story, and the session is saved in campaigncodex.',
+      'Each group has its own adventure record, which remembers choices and unfinished business across sessions and books.'
     ];
   }
   if(entry.id === 'ses-008'){
@@ -572,6 +616,7 @@ function splitSentences(text) {
 }
 
 function studentTitle(entry) {
+  if (entry.student_title) return entry.student_title;
   const special = specialStudentTitle(entry);
   if (special) return special;
   let t = kidReplace(entry.t || 'Game note')
@@ -598,6 +643,7 @@ function sectionUseLine(entry) {
 }
 
 function studentBody(entry) {
+  if (Array.isArray(entry.student_summary)) return [sectionUseLine(entry)].concat(entry.student_summary).join("\n");
   const special = specialStudentSummary(entry);
   if (special) return [sectionUseLine(entry)].concat(special).join('\n');
   const sentences = splitSentences(entry.b || '');

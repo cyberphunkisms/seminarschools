@@ -1,0 +1,187 @@
+{
+  "schema": "ml-charity-stone-browser-verification-v1",
+  "scope": "Changed ML interactive and static section reading surfaces at desktop and phone, fresh and returning local storage, text presence and horizontal reflow",
+  "checks": [
+    {
+      "surface": "interactive",
+      "section": "degorgonification",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "returning-storage",
+      "section": "degorgonification",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "degorgonification",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "interactive",
+      "section": "sabachtan",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "sabachtan",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "interactive",
+      "section": "methodology",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "methodology",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "interactive",
+      "section": "coreplus",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "coreplus",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "interactive",
+      "section": "analysis",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "analysis",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "interactive",
+      "section": "citation",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "citation",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "interactive",
+      "section": "learnings",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "learnings",
+      "width": 1280,
+      "status": "pass"
+    },
+    {
+      "surface": "interactive",
+      "section": "degorgonification",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "returning-storage",
+      "section": "degorgonification",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "degorgonification",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "interactive",
+      "section": "sabachtan",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "sabachtan",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "interactive",
+      "section": "methodology",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "methodology",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "interactive",
+      "section": "coreplus",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "coreplus",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "interactive",
+      "section": "analysis",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "analysis",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "interactive",
+      "section": "citation",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "citation",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "interactive",
+      "section": "learnings",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "surface": "static-section",
+      "section": "learnings",
+      "width": 390,
+      "status": "pass"
+    }
+  ],
+  "runtime_errors": []
+}

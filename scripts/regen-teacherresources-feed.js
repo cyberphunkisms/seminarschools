@@ -25,9 +25,8 @@ function route(group, category, entry) {
   return `/teacherresources/${slug(group.id)}/${slug(category.id)}/${slug(entry.title)}-${entry.route_key}/`;
 }
 
-const buildDay = process.env.SITE_BUILD_DATE || new Date().toISOString().slice(0, 10);
-const buildDate = new Date(`${buildDay}T12:00:00-04:00`);
-if (Number.isNaN(buildDate.getTime())) throw new Error(`Invalid SITE_BUILD_DATE ${buildDay}`);
+// No exact editorial update time is recorded for this catalogue.
+// Omit optional lastBuildDate rather than inventing a time of day.
 
 const records = [];
 for (const group of data.groups || []) {
@@ -41,7 +40,7 @@ const items = records.map(({ group, category, entry }) => {
   const details = [
     category.title,
     entry.author,
-    entry.grade && entry.grade !== 'all' ? `Grades ${entry.grade}` : 'Multi-grade',
+    entry.grade && entry.grade !== 'all' ? `Grades ${entry.grade}` : 'Grade range not recorded',
     entry.host
   ].filter(Boolean).join(' · ');
   return `<item>
@@ -60,12 +59,16 @@ const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <link>${SITE}/teacherresources/</link>
 <description>${records.length} catalogued classroom resources.</description>
 <language>en-ca</language>
-<lastBuildDate>${buildDate.toUTCString()}</lastBuildDate>
 <atom:link href="${SITE}/teacherresources/feed.xml" rel="self" type="application/rss+xml"/>
 ${items}
 </channel>
 </rss>
 `;
 
-fs.writeFileSync(path.join(ROOT, 'teacherresources', 'feed.xml'), feed);
+const output=path.join(ROOT,'teacherresources','feed.xml');
+if(!fs.existsSync(output)||fs.readFileSync(output,'utf8')!==feed){
+  const prior=fs.existsSync(output)?fs.statSync(output).mtimeMs:0;
+  fs.writeFileSync(output,feed);
+  if(prior>Date.now()+60000)fs.utimesSync(output,new Date(prior+2000),new Date(prior+2000));
+}
 console.log(`Teacher Resources feed regenerated: ${records.length} items.`);

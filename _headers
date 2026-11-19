@@ -140,7 +140,7 @@
 /bookwormcard/print/*
   X-Robots-Tag: noindex, nofollow
 
-/bookwormcard/pdf/*
+/bookwormcard/pdf/*.pdf
   X-Robots-Tag: noindex, nofollow
 
 /scripts/*
@@ -149,3 +149,50 @@
 # Feed XML content-type hardening
 /polymythseminars/feed.xml
   X-Content-Type-Options: nosniff
+
+# Individual undated watches notify feed readers only when published data changes.
+/polymythseminars/watches/*.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=300, must-revalidate
+
+/Archipelagos/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/Archipelagos/*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/bbinvite/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/bbinvite/experience.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/bookwormcard/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/games/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/dominusmundi/mindmap/assets/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/dominusmundi/mindmap/assets/*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/dominusmundi/origin.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/dominusmundi/origin-reply.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/projects/reading.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/rome/assets/app.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/rome/assets/style.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/rome/assets/d3.min.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

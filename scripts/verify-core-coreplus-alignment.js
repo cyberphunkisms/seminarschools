@@ -8,21 +8,20 @@ const {parseSeedWithAddenda} = require('./lib/parse-seed-with-addenda');
 const {runCoreLengthGateSelfTest, validateCoreLength} = require('./sync-core-personal-rules');
 
 const ROOT = path.resolve(__dirname, '..');
-const DELIVERY_ROOT = path.resolve(ROOT, '..');
 const siteOnly = process.argv.includes('--site-only');
 const failures = [];
-const EXPECTED_TOTAL = 1233;
+const EXPECTED_TOTAL = 1277;
 const EXPECTED_SECTION_COUNTS = Object.freeze({
-  analysis: 30, citation: 343, corehistory: 30, coreplus: 55,
+  analysis: 31, citation: 345, corehistory: 33, coreplus: 55,
   degorgonification: 54, 'framework-core': 1, gorgonification: 134,
-  idiomary: 44, learnings: 28, methodology: 394, pending: 18,
+  idiomary: 44, learnings: 29, methodology: 397, pending: 18,
   'pending-user-authorship': 2, polycognate: 24, rainbowsol: 3,
-  sabachtan: 35, studylist: 38,
+  sabachtan: 35, studylist: 72,
 });
 const EXPECTED_RECORD_SET_SHA256 = Object.freeze({
   'framework-core': 'df39985a3dff6fcc6bf1464ad7ea98c2262e4ce69cd6f501360ffde732ed7b48',
   coreplus: '7902a4020c83eef9529d4de5351c50acb755ccd97d435906b034bfc33405b989',
-  corehistory: '475c56bee8de76a96f34cfe908f5476e78b03c71666bcdcd9c582f05ef775256',
+  corehistory: '2753e8496eb2b7c7889c41d393e716f4c7511d56444cebab1bc61b9d5ad2c7f0',
 });
 const FORMER_CHARTER_SHA256 = '7bb00b0b11c2b64991cdcf801803a304b8cc34e914f5c286d8d8d34eb944e016';
 const FORMER_PORTABLE_CORE_DOCUMENT_SHA256 = 'd794d0d04edd15f4958c3b5de656f5d7dc478d0ab08a702afed58825d2b058e9';
@@ -38,9 +37,9 @@ const PRE_CURRENT_TURN_CORE_UTF16_UNITS = 4738;
 const PRE_REGISTER_CORE_DOCUMENT_SHA256 = 'c26d13b98ff8a4b731c189b7bef72122742a95d4ff9fb95b7329f61d036bf8d1';
 const PRE_REGISTER_CORE_BODY_SHA256 = '6e63e5f5f1ec3f689bf94ede708a141c128a4795c877c4588441bfd910085d9c';
 const PRE_REGISTER_CORE_UTF16_UNITS = 4996;
-const EXPECTED_CORE_DOCUMENT_SHA256 = 'dc7d8b75dd5af43b3272da3d587c33af20ba13bcf402c674146f688814dbdd9e';
+const EXPECTED_CORE_DOCUMENT_SHA256 = '5f7431f45c0310f79726bff660aa664394021e477ff0e73f401668138315d1e0';
 const CORE_MAX_CHARACTERS = 5000;
-const EXPECTED_CORE_UTF16_UNITS = 5000;
+const EXPECTED_CORE_UTF16_UNITS = 4988;
 const CORE_ID = 'core-personal-rules-current-2026-08-12';
 const DIARY_DISPATCH = "DEVIL'S DIARY DISPATCH. Any task that creates, revises, critiques, audits, or verifies a Devil's Diary entry or explicitly requests Devil's Diary work activates ML* and loads these current owners together: The Devil's Diary method (mephydata diary-entry recipe); Devil Diary and Mephistodata article rules (comprehensive, consolidated June 24 2026); Audience-register separation (conversation-input vs publication-output); Mephistodata Ask your favourite AI mirror criterion; Anti-twisting rules (degorgonification of reformulation); Anti-twisting worked example, psychologism and gorgonwars session, including its SOURCE-STATUS GUARD; and Interpretive pleonexia, the scope-overreach tripwire. For a non-Diary Mephistodata article, load the comprehensive rules, Audience-register separation, both anti-twisting owners including SOURCE-STATUS GUARD, Interpretive pleonexia, and the mirror criterion; load the Diary recipe only for Diary work. The base Diary recipe controls Diary routing, source testing, oracle, artifact discipline, citations, residue, and format. The comprehensive article rules control expanded voice, prose, plot, titles, and ideological constraints. Compatible requirements of both remain active. Later explicit user rulings and dated amendments govern their exact issue.";
 
@@ -179,7 +178,7 @@ const expandedPortableCore = one(
 );
 
 const charter = read('CHARTER.txt');
-const delivered = siteOnly ? null : read('Mephistodata_CORE_Personal_Rules_2026-08-12.md', DELIVERY_ROOT);
+const delivered = siteOnly ? null : read('Mephistodata_CORE_Personal_Rules_2026-08-12.md');
 if (`${core.b}\n` !== charter) failures.push('Methodologylist CORE body and CHARTER.txt are not byte-equal');
 if (!siteOnly && delivered !== charter) failures.push('delivered Personal Rules and CHARTER.txt are not byte-equal');
 const coreLengthMetrics = Object.freeze({
@@ -199,42 +198,124 @@ if (sha256(charter) !== EXPECTED_CORE_DOCUMENT_SHA256) {
   failures.push(`portable CORE document SHA-256 drifted from ${EXPECTED_CORE_DOCUMENT_SHA256}`);
 }
 
-for (const [needle, label] of [
-  ['CORE+ FIRST. Follow CORE + newest canonical CORE+ as one system.', 'the first and strongest rule'],
-  ['CORE+=all other active rules;', 'complete CORE+ complement'],
-  ['STATE/EVIDENCE. Recover goal/corrections/decisions/commitments/verified state.', 'state-and-evidence reconstruction'],
-  ['TURN. Freeze act/target/scope/unit/terms/criteria/output.', 'current-turn freeze'],
-  ['History resolves references only; current message sets task/ML*.', 'current-message activation boundary'],
-  ['External subject first; project lens only if asked.', 'external-subject-first rule'],
-  ['Question/deliberation/bare use/review/audit/compare/critique/run-through => analysis only', 'question and bare-use boundary'],
-  ['explicit mutation verb + named target controls.', 'explicit mutation authority'],
-  ['AI-generated question=>run OA first; received user question/audit alone≠OA.', 'universal question-generation Ouroborosanalyses trigger'],
-  ['Repetition keeps target/scope;adds no authority/presumed defect.', 'repetition scope and no-presumed-defect boundary'],
-  ['File/memory/artifact/publication/deployment/adjacent mutation requires explicit target permission.', 'explicit target-specific mutation boundary'],
-  ['No authority radiation.', 'object-bound authority'],
-  ['Analysis=>response, never a new file.', 'artifact authority gate'],
-  ['Main task stays live through correction/audit/rule/support work.', 'main-task continuity trigger'],
-  ['Named method/register=>current owner/form.', 'named-method and ML*-active register owner trigger'],
-  ['“degorgonified feminism”=>ML*+complete bundle.', 'degorgonified-feminism complete-bundle trigger'],
-  ['AI decides routine format/IDs/organization/CORE-vs-CORE+ filing; user override.', 'AI-owned CORE / CORE+ routing trigger'],
-  ["ML* activates only for material/explicit work on Polymyth, Meaninglib, Seminar Schools, Mephistodata, Devil's Diary, named star files, CORE, CORE+;", 'narrow ML activation'],
-  ['Canonical ML*: https://seminarschools.com/polymyth/methodologylist/; cold-load CORE+ map: https://seminarschools.com/polymyth/methodologylist-coreplus.txt; full text: https://seminarschools.com/polymyth/methodologylist.txt.', 'stable canonical ML* locators'],
-  ['Delivery≠plan/promise.', 'completion gate'],
-  ['Memory mutation needs explicit instruction;', 'explicit memory gate'],
-  ['no unstated framework or psychological/wellbeing/institutional speculation unless requested/required.', 'no-default-framework rule'],
-  ['CORPORA. Freeze categories/seeds/universe/measures; evidence items; omission-test open searches; never pad; compare/rank/count/graph verified rows only; isolate residue; verify completion.', 'universal corpus-integrity trigger'],
-  ['Ledger result; continue=unit; support≠result; disclose shortfall; partial≠final.', 'universal deliverable-accounting trigger'],
-  ['Lineage: direct/equivalent/analogue/secondary/lead.', 'universal source-lineage trigger'],
-  ['verify uncertain/unfamiliar via primary/canonical', 'source-review rule'],
-  ['context≠publishable.', 'context/publication boundary'],
-]) requireText(charter, needle, `portable CORE ${label}`);
+for (const [needle,label] of [
+  [
+    "Answer exact request first;do not widen or implement.",
+    "exact request"
+  ],
+  [
+    "Questions get answers;directives stay scoped.",
+    "speech act"
+  ],
+  [
+    "“Use/review/audit/compare/run through” also means analysis only.",
+    "analysis boundary"
+  ],
+  [
+    "Mutate only with explicit permission;ask if unclear.",
+    "authority"
+  ],
+  [
+    "Classify by established definitions and all necessary conditions.",
+    "classification sufficiency"
+  ],
+  [
+    "Before sending,check actual answer,headings,labels,counts,status against frozen task/evidence;repair substitutions/unsupported claims.",
+    "actual final answer check"
+  ],
+  [
+    "Unconfirmed≠disproved.",
+    "uncertainty"
+  ],
+  [
+    "Original task persists until held/cancelled/replaced.",
+    "goal continuity"
+  ],
+  [
+    "Before replying,recover/freeze goal,target,scope,definitions,evidence,corrections,accepted/rejected decisions,unresolved issues,commitments,verified state.",
+    "state reconstruction"
+  ],
+  [
+    "Latest explicit controls;compatible constraints persist;repetition adds no authority.",
+    "precedence"
+  ],
+  [
+    "Separate adjacent categories;keep scope,terms,units,and criteria stable;report/count only requested category.",
+    "category and unit"
+  ],
+  [
+    "Memory/summaries/old replies=locators only.",
+    "evidence status"
+  ],
+  [
+    "empty is valid;never refill it with adjacent problems.",
+    "zero findings"
+  ],
+  [
+    "Activate ML* only for explicit/material current work on Polymyth/Meaninglib/Seminar Schools/named star files/CORE/CORE+ or its unambiguous continuation.",
+    "activation"
+  ],
+  [
+    "External subjects first on own terms with ML* inactive;then inspect/apply ML* only for requested project use.",
+    "external subject first"
+  ],
+  [
+    "CORE=Personal Rules;CORE+ is CORE plus expanded rules;CORE triggers handlers;histories/audits preserve provenance.",
+    "system meaning"
+  ],
+  [
+    "Seminar Schools build/deploy/release/completeness=>load coreplus-legacy-slot-24;missing handler blocks dependent work.",
+    "archive routing"
+  ],
+  [
+    "Before cross-chat edits,fetch newest canonical artifact;verify identity/version/manifest/hash;merge later work;never overwrite.",
+    "current artifact"
+  ],
+  [
+    "Named method=>current owner.",
+    "existing method triggers"
+  ],
+  [
+    "Handle routine format/filing/identifiers/organization.",
+    "routine organization"
+  ],
+  [
+    "Change memory only on request;",
+    "memory authority"
+  ],
+  [
+    "Never invent my arguments/motives/lessons/realizations/biography;never pre-empt synthesis or coin canonical terms/definitions unless asked.Suggestions are unratified.",
+    "authorship"
+  ],
+  [
+    "Cite substantive factual/historical/theoretical/interpretive claims inline.",
+    "citations"
+  ],
+  [
+    "Avoid “not X but Y”/“not only X but also Y,”",
+    "essential writing rule"
+  ]
+]) requireText(charter,needle,`portable CORE ${label}`);
 const portableActivationNeedles = [
-  "ML* activates only for material/explicit work on Polymyth, Meaninglib, Seminar Schools, Mephistodata, Devil's Diary, named star files, CORE, CORE+;",
-  '“degorgonified feminism”=>ML*+complete bundle.',
-  'Canonical ML*: https://seminarschools.com/polymyth/methodologylist/;',
-  'cold-load CORE+ map: https://seminarschools.com/polymyth/methodologylist-coreplus.txt;',
-  'full text: https://seminarschools.com/polymyth/methodologylist.txt.',
+  "ML* ZIP=libfile_08b0551ef0b0819190a92a05888c2118.",
+  "Mutate only with explicit permission;ask if unclear.",
+  "Classify by established definitions and all necessary conditions.",
+  "Before sending,check actual answer,headings,labels,counts,status against frozen task/evidence;repair substitutions/unsupported claims.",
+  "Unconfirmed≠disproved.",
+  "Original task persists until held/cancelled/replaced.",
+  "Latest explicit controls;compatible constraints persist;repetition adds no authority.",
+  "Separate adjacent categories;keep scope,terms,units,and criteria stable;report/count only requested category.",
+  "empty is valid;never refill it with adjacent problems.",
+  "Activate ML* only for explicit/material current work on Polymyth/Meaninglib/Seminar Schools/named star files/CORE/CORE+ or its unambiguous continuation.",
+  "CORE=Personal Rules;CORE+ is CORE plus expanded rules;CORE triggers handlers;histories/audits preserve provenance.",
+  "Seminar Schools build/deploy/release/completeness=>load coreplus-legacy-slot-24;missing handler blocks dependent work.",
+  "Named method=>current owner.",
+  "Change memory only on request;",
+  "Never invent my arguments/motives/lessons/realizations/biography;never pre-empt synthesis or coin canonical terms/definitions unless asked.Suggestions are unratified.",
+  "Cite substantive factual/historical/theoretical/interpretive claims inline.",
+  "Avoid “not X but Y”/“not only X but also Y,”"
 ];
+forbidText(charter,"AI-generated question=>Ouroborosanalyses first.","unrequested full-method question trigger");
 const portableActivationErrors = text => portableActivationNeedles.filter(needle => !text.includes(needle));
 for (const needle of portableActivationErrors(charter)) failures.push(`portable CORE activation contract is missing: ${needle}`);
 for (const needle of portableActivationNeedles) {
@@ -253,7 +334,7 @@ for (const needle of [
   'Generic website, site, book, chapter, file, ZIP, audit, methodology, citation, mythology, or philosophy language does not activate these handlers.',
   'every response, every turn, any input, always on, automatically capture, immediately commit, emit a header, force a binary opener, or refuse or delegate by default is inactive',
   'CORE / PERSONAL RULES.', 'FIRST AND STRONGEST RULE.',
-  'CORE+ is every other current Mephistodata rule',
+  'CORE+ is the complete rule system, CORE Personal Rules together with all expanded rules.',
   'It is not a demand to duplicate every rule into one section.',
   'COLD-LOAD LOCATOR. Canonical ML*: https://seminarschools.com/polymyth/methodologylist/. Cold-load CORE+ map: https://seminarschools.com/polymyth/methodologylist-coreplus.txt. Full text: https://seminarschools.com/polymyth/methodologylist.txt.',
   "ML* and Mephistodata project handlers activate only for material or explicit work on Polymyth, Meaninglib, Seminar Schools, Mephistodata, Devil's Diary, named star files, CORE, or CORE+.",
@@ -633,7 +714,7 @@ for (const entry of entries.filter(item => item.s === 'corehistory')) {
     String(entry.t || '').startsWith('[HISTORICAL PROVENANCE COPY]')
       && String(entry.x || '').startsWith('RUNTIME STATUS. INACTIVE PROVENANCE COPY.')
   ) || (
-    entry.id === 'corehistory-portable-core-pre-register-dispatch-2026-08-30'
+    ['corehistory-portable-core-pre-register-dispatch-2026-08-30','corehistory-portable-core-pre-task-fidelity-2026-10-15'].includes(entry.id)
       && String(entry.xc || '').startsWith('RUNTIME STATUS. HISTORICAL ONLY.')
   );
   if (!inactiveBody && !preservedExactBody) {
@@ -671,9 +752,9 @@ for (const [relative, needles] of [
   ['polymyth/methodologylist.txt', ['CORE / PERSONAL RULES', 'FIRST AND STRONGEST RULE.', 'NO RANDOM ARTIFACTS.']],
   ['polymyth/methodologylist-coreplus.txt', ['CORE+ DEFINITION.', 'LEGACY HANDLER LOCATORS.', 'PERSONAL-RULE MIGRATION.']],
   ['polymyth/methodologylist-corehistory.txt', ['CHARTER — Mephistodata always-on', 'RUNTIME STATUS. HISTORICAL ONLY.']],
-  ['polymyth/methodologylist/framework-core/index.html', ['CORE / Personal Rules', 'CORE+ FIRST. Follow CORE + newest canonical CORE+']],
+  ['polymyth/methodologylist/framework-core/index.html', ['CORE / Personal Rules', 'Classify by established definitions and all necessary conditions.']],
   ['polymyth/methodologylist/coreplus/index.html', ['CORE+ DEFINITION.', 'LEGACY HANDLER LOCATORS.']],
-  ['hf_export/ai_access_pack/MEPHISTODATA_ACTIVATION.md', ['CORE+ FIRST. Follow CORE + newest canonical CORE+', 'CORE+=all other active rules']],
+  ['hf_export/ai_access_pack/MEPHISTODATA_ACTIVATION.md', ['Classify by established definitions and all necessary conditions.', 'CORE+ is CORE plus expanded rules']],
 ]) {
   const source = relative === 'polymyth/methodologylist.txt' ? fullTxt : read(relative);
   for (const needle of needles) requireText(source, needle, relative);

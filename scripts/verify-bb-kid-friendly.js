@@ -18,12 +18,12 @@ if(seedMatch){
   const vm = require('vm');
   seedCount = vm.runInNewContext('const SEED = [' + seedMatch[1] + ']; SEED.length;', {});
 }
-must('BB operation file keeps all 246 seed entries', seedCount === 246);
+must('BB operation file keeps all 272 seed entries', seedCount === 272);
 
 const txt = read('polymyth/bookwormburrows.txt');
 must('Plain text mirror includes student-friendly versions', txt.includes('STUDENT-FRIENDLY VERSION:'));
 must('Plain text mirror keeps original teacher/archive versions', txt.includes('ORIGINAL TEACHER / ARCHIVE VERSION:'));
-must('Plain text mirror still has 246 entries', /TOTAL ENTRIES:\s+246/.test(txt));
+must('Plain text mirror still has 272 entries', /TOTAL ENTRIES:\s+272/.test(txt));
 
 const bbIndex = read('bb/index.html');
 must('BB landing says enter the burrow', bbIndex.includes('enter the burrow'));
@@ -48,8 +48,10 @@ must('Glossary uses character engine wording', glossary.includes('character engi
 must('Glossary uses simple symbol explanation', glossary.includes('A faint version means the trait is starting to appear.'));
 
 const print = read('bookwormcard/print/index.html');
-must('Print card uses simple card tagline', print.includes('A character card &middot; answer, play, grow.') || print.includes('A character card · answer, play, grow.'));
-must('Print card replaces smashed-up appearance copy', print.includes('mixed-together character looks like'));
+must('Print card offers a review and printable PDF', print.includes('Review your card') && print.includes('Download the fillable PDF'));
+const creator = read('bookwormcard/creation-content.json');
+must('Current card has plain questions and a traditional D&D route', creator.includes('Make a D&D character') && creator.includes('What can they do?'));
+must('Current PDF is present', fs.readFileSync(path.join(ROOT,'bookwormcard/pdf/bookwormcard.pdf')).subarray(0,5).toString()==='%PDF-');
 
 if(failures.length){
   console.error('BB kid-friendly verification failed:');

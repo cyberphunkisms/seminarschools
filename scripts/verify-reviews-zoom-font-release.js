@@ -31,7 +31,7 @@ const { SITEWIDE_TYPE_ZOOM_VERSION: siteWideAssetVersion } = require('./lib/site
 const allowedContractVersions = new Set([currentAssetVersion, siteWideAssetVersion].filter(Boolean));
 requireTrue(allowedContractVersions.size > 0, 'no owned site-wide type/zoom asset version is available');
 
-const sourceHtml = walk(ROOT).filter(p => p.endsWith('.html') && !p.startsWith(PUBLIC + path.sep) && !p.includes(path.join('scripts','fixtures') + path.sep));
+const sourceHtml = require('./lib/current-html-files').currentHtmlFiles(ROOT);
 const publicHtml = walk(PUBLIC).filter(p => p.endsWith('.html'));
 const deployableSourceHtml = sourceHtml.filter(p => rel(p) !== 'dashboard/index.html');
 const auditedSourceHtml = sourceHtml.filter(p => !/^google.*\.html$/i.test(path.basename(p)));

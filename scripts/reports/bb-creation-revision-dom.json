@@ -1,0 +1,12 @@
+{
+  "schema": "bb-input-flow-dom-integration-v1",
+  "scope": "production HTML and JavaScript in a DOM implementation; browser layout is tested separately",
+  "checks": [
+    "compatible starting choices lead into one question with a live character card",
+    "short answers and the exact question resume from the browser draft",
+    "leaving an answer open and moving backward preserve entered information",
+    "review, direct editing and keyboard continuation work without requiring every answer",
+    "all-questions view and selective sharing remain available within the game",
+    "starting another character and restoring the previous one preserve the game view"
+  ]
+}

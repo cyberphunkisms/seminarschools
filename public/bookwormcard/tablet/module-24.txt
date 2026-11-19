@@ -1,0 +1,58 @@
+# Experience and continued growth
+Each completed assignment earns at least one experience point. This page explains how the guide records assignments, applies the calculation and reviews ability growth.
+
+**Experience records completed work.** For participant u, let U(u) contain one current record for each distinct assignment. Let c_i be 1 when the guide confirms that participant's agreed contribution is complete and 0 while it is incomplete or awaiting review. Let b_i be the explicitly authorized additional XP for that assignment, with b_i = 0 by default.
+
+**XP(u) = sum over U(u) of c_i × (1 + b_i).** Base assignment count is N(u) = sum c_i. Additional XP is A(u) = sum c_i × b_i. The experience record retains N and A separately. With no additional awards, XP = N. Additional awards are whole nonnegative points and require a recorded authority and reason. This edition establishes no difficulty, quality, time, grade or length multiplier and no bonus schedule.
+
+**Completion and proficiency have separate tests.** A completed attempt can earn its assignment point even when the relevant skill rating is low, unchanged or zero. Completion means the specified work and attributable contribution have been supplied. Where a task asks for a successful product, the guide must state that requirement in advance. A failed fictional action can still complete the educational task. An incomplete submission is retained for completion and earns no point yet.
+
+**Each assignment has an identifiable purpose and completion condition.** Record its ID, participant, task, expected contribution, completion condition, evidence, guide decision and applicable curriculum or rubric reference. OSSD-related Ontario course expectations, IB components and the other existing framework routes inform the task and selected criteria. They do not multiply the number of assignments or require every criterion on every task. The existing 30 framework/component routes, 12 task modes and 47 criteria remain available. [S1, S2, S3, S4, S37, S38]
+
+**The guide defines the unit of work before counting it.** A task mapped to several curricula remains one assignment. A submission containing several independently assigned tasks can complete several assignments. Its sections become separate assignments only when each has its own genuine learning purpose, expected contribution and completion condition. Dividing one completed task into more files creates no further award. The number of paragraphs, uploads, files or curriculum labels never determines N.
+
+**Revision and practice can be assignments.** A separately assigned revision, repetition or transfer task earns its own point when completed, even when assessed proficiency stays unchanged. A reupload, reprint, clerical correction or recalculation of an existing record preserves that assignment's ID. A guide's correction to an old assessment creates no new student task. If a learner completes an actual correction exercise, its separate task record can earn XP under the same rule.
+
+**Group work is recorded per participant.** Each participant receives the point for completing their agreed contribution. The same assignment ID can appear for different participants. Duplicate active records for the same participant and assignment block calculation until reconciled. When correcting a record, preserve its old version in history and replace its active version. This prevents a correction from becoming a second award.
+
+**Assignments can use the modes already supported by the task bank.** Writing, reading responses, explanation, design, making, performance, collaboration, research, revision and transfer can supply an assignment record when its required evidence is available. The current numerical Form calculation continues to use the writing criteria selected for that ability. Completing an oral or practical task does not manufacture writing evidence. The guide can record its completion and relevant observed learning separately.
+
+**Proficiency continues through the existing calculation.** For a named ability a, select k relevant criteria and record each accepted game-credit judgment r_j from 0 to 4. F_a = (r_1 + ... + r_k) / k. Current precise power is S_a = P_a × (0.30 + 0.70 × F_a / 4) + B_a. The ordinary play value is round_half_up(S_a), calculated once. The initial four writing criteria remain D4, D6, E2 and E3. Other profiles retain their own baselines and the existing route restrictions.
+
+**The guide's judgment becomes a visible input.** During a level-up review, the teacher can direct a more forgiving interpretation for a stated reason. Record which criterion judgment or authorized task condition changes and why. Recalculate from those accepted inputs using the same formula. An AI must not add an invisible mercy point, alter another ability or reinterpret the formula. A change to the formula or profile is recorded as recalibration. Evidence, prior judgments and the teacher's direction remain inspectable.
+
+**Growth is measured between comparable accepted records.** For the same ability, scope, criterion profile, demand, support and formula edition, calculate delta S = S_new - S_old. Keep positive, zero and negative changes visible. New work can raise F, support a new calibrated P, or establish an explicitly justified B. XP alone changes none of them. A changed scope or profile begins a new baseline instead of pretending to be the same measurement. An improved precise value can leave the rounded play value unchanged.
+
+**Potential has no permanent numerical ceiling.** The anchors 0, 2, 4, 6, 8 and 10 remain worked reference points. A supported rating can exceed 10. Record the named feat, its limits, evidence, a relevant prior benchmark and the reason for the numerical difference. Where no comparable benchmark exists, establish and label a new local calibration. These are scoped game judgments, with no universal claim that one point equals a fixed quantity of real-world force or learning. No automatic increments, logarithmic compression or diminishing returns are introduced.
+
+**P + B describes the full expression of the current recorded potential.** At F = 4, S = P + B. Later evidence and accepted development can change P or B. Reaching the highest descriptor for a current task does not terminate development. More demanding work, broader scope and new skills can be recorded with their appropriate baselines. The four-band rubric describes performance against the chosen demand.
+
+**Every student can attempt an action.** Missing proficiency and a reviewed zero never create a class lock or forbid an attempt. Proficiency changes the available numerical support. Outcomes still follow the action, fictional conditions, established powers and source-world rules. A fictional inability is recorded separately from a lack of demonstrated points. Attempts do not guarantee success or manufacture a power absent from the agreed fiction.
+
+**Existing adjudication rules remain in force.** Apply source precedence, causal scope, teacher rulings and the accepted diceless procedure. Numerical bonuses combine only where their recorded rules allow it. Distinct fictional effects can interact through their described causes. Equal printed stats have equal numerical standing. Identical retries under unchanged conditions supply no new result. Character death remains possible under the existing local and persistent consequence rules.
+
+**A level-up review does not require an invented XP threshold.** Experience continues to count assignments without a global cap. The current rules establish no spendable XP currency, automatic stat point, fixed review interval or XP-to-level ladder. Those schedules remain open design choices. A teacher can conduct the existing evidence review without one. This edition leaves earlier accepted campaign outcomes and the four current character assessments unchanged.
+
+**The record makes the remaining judgments visible.** Task granularity and comparable calibration across very different powers require teacher decisions. Additional XP weights and any future level ladder require their own explicit rules. The arithmetic can be exact after those inputs are set. It cannot infer a universal equivalence between an essay, a design project and an unconstrained fictional power.
+
+| Case | Assignment XP | Ability result |
+| --- | --- | --- |
+| One completed task, low rubric band | 1 | Use its evidenced band |
+| Same completed task tagged Ontario and IB | 1 | Judge each relevant criterion once |
+| Reupload of that task | 0 additional | Preserve the same record |
+| Separately assigned completed revision | 1 additional | Compare matching evidence |
+| Failed game action completing an explanation task | 1 | Follow the actual outcome and evidence |
+| Three participants complete their agreed contributions | 1 each | Assess attributable evidence |
+| Assessment recalculated without new student work | 0 additional | Correct the arithmetic |
+| Completed task with authorized bonus b = 2 | 3 | Bonus does not change P, F or B |
+| P = 12, F = 4, B = 0 | Independent of these inputs | S = 12 |
+| P = 6, F = 3, B = 0 | Independent of these inputs | S = 4.95, play value 5 |
+
+The examples illustrate the rules and create no assignment, teacher acceptance, experience award or campaign event for an existing student.
+
+
+**Every character can evolve in any direction.** Starting species, class, role, preference ratios, magic and attunement describe the current character. They never restrict the character's future development. Every character can develop magic, physical abilities, social abilities or a combination, including abilities absent from the starting card. An ATT score of 0 is no permanent barrier to learning magic. An existing ATT score applies only to its recorded scope; it does not automatically grant every magical power.
+
+**Record the new capability before calculating it.** The player can choose a new direction at any review. Establish the intended feat, how the character acquires or develops it in the fiction, its present conditions, evidence, calibrated P, selected Form criteria and any separately justified B. The guide reviews those inputs and the AI applies the existing formula exactly. When P is 0, raising F alone leaves that base at 0; newly evidenced capability can establish a positive P. A new ability or changed scope starts its own baseline and is legitimate character development. Only a claim of measured improvement in the same ability requires comparable records. Earlier abilities remain available under their recorded conditions unless an accepted event changes them.
+
+**The card is a current record.** Current moves and limits describe what is established now. A suggested next writing challenge is an option, and the player can choose another direction. Existing fictional limits govern present actions until accepted development changes them. A zero, a starting class and an initial magical affinity never determine what the character may eventually become. No new numerical cap, automatic power, XP conversion or retroactive event follows from this rule.

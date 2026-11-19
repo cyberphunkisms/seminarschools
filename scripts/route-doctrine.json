@@ -338,6 +338,26 @@
       "path": "/campaigns/thank-you-mam/",
       "type": "campaign",
       "sitemap": true
+    },
+    {
+      "path": "/games/",
+      "type": "resource-catalog",
+      "sitemap": true
+    },
+    {
+      "path": "/games/scramble-for-africa/",
+      "type": "game",
+      "sitemap": true
+    },
+    {
+      "path": "/dominusmundi/",
+      "type": "game",
+      "sitemap": true
+    },
+    {
+      "path": "/dominusmundi/mindmap/",
+      "type": "tool",
+      "sitemap": true
     }
   ],
   "route_groups": [

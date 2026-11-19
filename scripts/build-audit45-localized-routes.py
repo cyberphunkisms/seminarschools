@@ -7,6 +7,7 @@ is the versioned source of truth for Leizu and Saul; every localized route
 records its source hash and review state.
 """
 from __future__ import annotations
+from polymythcal_public_evidence import evidence_html, decision_html, status_label, description_notice, readable_dates
 
 from pathlib import Path
 from urllib.parse import quote, unquote
@@ -1104,13 +1105,18 @@ def event_page(
     content_language = str(public_record.get("content_language") or source_lang or "und")
     source_label = ", ".join(event_language_label(code, lang) for code in source_languages)
     confirmation = str(event.get("confirmation_status") or "unconfirmed")
-    status = labels["confirmed"] if confirmation == "confirmed" else labels["pending"]
+    status = status_label(event, public_record, lang)
     # Use the fail-closed public projection for both chronology and watchlist
     # routes. Canonical UTC instants are rendered in the declared public zone;
     # editorial watchlist marker dates never leak into event semantics.
     date_display, date_machine, date_token = polymythcal_temporal_presentation(
         event, public_record, is_watchlist=is_watchlist
     )
+    if not is_watchlist and event.get('availability_model') != 'rolling':
+        date_display = readable_dates(event, public_record, lang) or date_display
+    if event.get('availability_model') == 'rolling':
+        date_display = 'Soumissions continues sans date limite fixe' if french else 'Rolling submissions without a fixed deadline'
+        date_machine, date_token = '', ''
     end_machine = (
         "" if is_watchlist
         else public_polymythcal_temporal_value(event, public_record, "end_date")
@@ -1150,7 +1156,7 @@ def event_page(
     qualification_html = "".join(
         f"<li>{htmllib.escape(item)}</li>" for item in qualification_items
     )
-    context_html = event_context_html(event, lang)
+    context_html = event_context_html(event, lang) + decision_html(event, public_record, lang) + evidence_html(event, public_record, lang)
     checked = str(event.get("last_checked_at") or "").strip()[:10]
     previous_dates = [str(value) for value in event.get("previous_dates") or [] if str(value)]
     related_html = ""
@@ -1227,10 +1233,10 @@ def event_page(
 {f'<div><dt>{labels["source_language"]}</dt><dd>{htmllib.escape(source_label)}</dd></div>' if source_languages else ''}</dl>
 <section class="pm-event-primary-path" aria-label="{labels["continue"]}"><p>{labels["continue"]}</p>
 {f'<p class="pm-link-missing">{"Aucun lien public vérifié n’est disponible." if french else "No verified public link is available."}</p>' if not destination_url else ''}
-<div class="pm-event-actions">{f'<a class="pm-event-action primary" href="{meta_escape(destination_url)}" rel="noopener noreferrer">{destination_label} ↗</a>' if destination_url else ''}
-{'' if is_watchlist else f'<a class="pm-event-action" type="text/calendar" href="/polymythseminars/ics/{meta_escape(event_id)}.ics">{labels["calendar"]}</a>'}
+<div class="pm-event-actions">{f'<a class="pm-event-action primary" href="{meta_escape(destination_url)}" target="_blank" rel="noopener noreferrer">{destination_label} ↗</a>' if destination_url else ''}
+{'' if is_watchlist or event.get('availability_model') == 'rolling' else f'<a class="pm-event-action" type="text/calendar" href="/polymythseminars/ics/{meta_escape(event_id)}.ics">{labels["calendar"]}</a>'}
 <a class="pm-event-action" href="/polymythseminars/{'fr/' if french else ''}correct/?event={meta_escape(canonical)}">{labels["correct"]}</a></div></section>
-{f'<section class="pm-event-description"><h2>{labels["about"]}</h2><p lang="{meta_escape(content_language)}">{htmllib.escape(description_source)}</p></section>' if description_source else ''}
+{f'<section class="pm-event-description"><h2>{labels["about"]}</h2>{description_notice(public_record, lang)}<p lang="{meta_escape(public_record.get('description_language') or 'und')}">{htmllib.escape(description_source)}</p></section>' if description_source else ''}
 {context_html}
 {f'<details class="pm-event-pending" data-qualification-reasons="{meta_escape(qualification_tokens)}"><summary>{labels["pending_details"]}</summary><ul>{qualification_html}</ul></details>' if qualification_html else ''}
 {f'<p class="pm-event-previous"><strong>{labels["previous"]}:</strong> {htmllib.escape(" · ".join(previous_dates))}</p>' if previous_dates else ''}
@@ -1323,7 +1329,7 @@ def polymyth_form(kind: str, lang: str, source_sha: str = "") -> str:
 <main id="main-content" class="pm-form-shell"><nav class="pm-event-nav"><a href="/polymythseminars/{'fr/' if french else ''}">← Polymythcal</a><a href="{other}">{"English" if french else "Français"}</a></nav>
 <h1>{title}</h1><p>{lead}</p><form name="{form_name}" method="POST" action="/polymythseminars/{'fr/' if french else ''}thanks/" data-netlify="true" netlify-honeypot="website">
 <input type="hidden" name="form-name" value="{form_name}"><input type="hidden" name="interface_language" value="{'fr-CA' if french else 'en-CA'}"><p hidden><label>Leave empty <input name="website" autocomplete="off"></label></p>
-{''.join(rows)}<label><input type="checkbox" name="accuracy_confirmation" value="yes" required> {"Je confirme que ces renseignements sont exacts et peuvent être publiés." if french else "I confirm that this information is accurate and publicly shareable."}</label>
+{''.join(rows)}<p class="pm-form-privacy">{('Votre courriel sert au suivi de cette demande et reste hors des fiches publiques. Le formulaire est transmis à l’éditeur par Netlify. Aucune durée fixe de conservation n’est publiée. Contactez Seminar Schools pour demander sa suppression.' if french else 'Your email is for follow-up about this report and stays outside public listing data. Netlify processes this form for the site editor. A fixed retention period has not been published. Contact Seminar Schools to request deletion.')} <a href="/about/">{('Contact' if french else 'Contact')}</a></p><label><input type="checkbox" name="accuracy_confirmation" value="yes" required> {"Je confirme que ces renseignements sont exacts et peuvent être publiés." if french else "I confirm that this information is accurate and publicly shareable."}</label>
 <button type="submit">{submit}</button></form></main><script src="/js/theme.js" defer></script><script src="/js/polymythcal-features.js?v={POLYMYTHCAL_ASSET_VERSION}" defer></script><script src="/js/site-keyboard-enhancements.js?v={POLYMYTHCAL_ASSET_VERSION}" defer></script><script src="/js/mandala.js?v={GEOMETRY_ASSET_VERSION}" defer></script>
 <script src="/js/indra.js?v={GEOMETRY_ASSET_VERSION}" defer></script>
 <script src="/js/footer.js?v=20260805-predeploy-audit" defer></script></body></html>'''
@@ -1364,9 +1370,9 @@ def subscriptions_page(lang: str, feeds: dict, source_sha: str) -> str:
     )
     title = "Abonnements Polymythcal" if french else "Polymythcal subscriptions"
     lead = (
-        "Ces fils RSS et calendriers ICS contiennent les mêmes fiches que Polymythcal."
+        "Choisissez un fil par collection. Les fils conservent l’historique daté et ne reproduisent pas une recherche enregistrée ni les annonces sans date."
         if french else
-        "These RSS feeds and ICS calendars contain the same listings shown in Polymythcal."
+        "Choose a collection feed. Feeds retain dated history and do not reproduce an arbitrary saved search or include undated watches."
     )
     page_url = f"{SITE}{path}"
     schema = {

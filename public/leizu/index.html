@@ -1150,6 +1150,8 @@ footer.colophon a{border-bottom-color:var(--rule);}
   .chrome-bar,.pricing-panel,.esl-banner{display:none!important}
 }
 </style>
+<link rel="stylesheet" href="/leizu/home.css">
+<style>.course-select{appearance:none;border:0;background:transparent;color:inherit;text-align:start;padding:0;cursor:pointer}.course-select:focus-visible{outline:2px solid currentColor;outline-offset:4px}.course-select:disabled{cursor:default}@media print{button.course-select{display:block!important}}</style>
 <link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43">
 <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
 </head>
@@ -1201,34 +1203,53 @@ footer.colophon a{border-bottom-color:var(--rule);}
   <a class="leizu-mark" href="/leizu/">嫘祖學院 <span aria-hidden="true">·</span> Leizu</a>
   <div class="leizu-nav-links">
     <a href="#subjects" data-i18n="nav.subjects">Subjects</a>
-    <a href="/leizu/toronto-tutoring/">Toronto tutoring</a>
+    <a href="/leizu/toronto-tutoring/" data-i18n="home.toronto">Toronto tutoring</a>
     <a href="#pricing" data-i18n="nav.plans">Plans</a>
     <a href="/leizu/scholarship/" data-i18n="nav.scholars">Scholars</a>
     <a class="leizu-nav-zh" href="https://calendly.com/kyrah0131/leizu" target="_blank" rel="noopener noreferrer" data-i18n="nav.chinese">中文諮詢</a>
   </div>
 </nav>
 
-<div class="page">
-
-<header class="masthead">
+<main id="main-content">
+<header class="masthead leizu-hero">
+ <div class="leizu-hero-inner">
   <div class="masthead-grid">
-    <div>
+    <div class="leizu-hero-copy">
       <div class="hero-kicker" data-i18n="hero.kicker">Private tutoring, online and in Toronto</div>
-      <span class="masthead-han">嫘祖學院</span>
       <h1 class="masthead-en" data-i18n="masthead.title">Leizu Academy</h1>
       <p class="masthead-sub" data-i18n="hero.sub">For students who want stronger reading, writing, research, and confidence.</p>
+      <p class="leizu-hero-principle" data-i18n="home.principle">Help should make itself less necessary.</p>
       <div class="hero-actions">
-        <a class="hero-button" href="#pricing" data-i18n="hero.plan">Find the right plan</a>
-        <a class="hero-button secondary" href="#subjects" data-i18n="hero.subjects">Explore the subjects</a>
-        <a class="hero-button chinese" href="https://calendly.com/kyrah0131/leizu" target="_blank" rel="noopener noreferrer" data-i18n="hero.chinese">預約中文諮詢</a>
+        <a class="hero-button" href="#subjects" data-i18n="hero.subjects">Explore the subjects</a>
+        <a class="leizu-hero-text" href="sms:+14167710382" data-i18n="home.text">Text Saul</a>
+      </div>
+      <div class="leizu-hero-links">
+        <a href="#pricing" data-i18n="hero.plan">Find the right plan</a>
+        <a href="https://calendly.com/kyrah0131/leizu" target="_blank" rel="noopener noreferrer" data-i18n="hero.chinese">預約中文諮詢</a>
       </div>
     </div>
-    <aside class="hero-aside" aria-label="Leizu Academy approach" data-i18n-aria="hero.aside.aria">
-      <div class="hero-aside-title" data-i18n="hero.aside.title">One lesson can strengthen more than one subject.</div>
-      <p data-i18n="hero.aside.copy">Start with the work in front of you. Leave better prepared for the next.</p>
-    </aside>
+    <div class="leizu-hero-weave" aria-hidden="true">
+      <svg viewBox="0 0 640 600" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.25">
+          <path d="M-40 44C145 63 218 261 321 278S477 154 680 115"/>
+          <path d="M-40 71C141 87 220 271 321 284S487 184 680 141"/>
+          <path d="M-40 98C134 112 225 280 321 290S497 215 680 167"/>
+          <path d="M-40 125C126 138 231 291 321 296S505 245 680 193"/>
+          <path d="M-40 152C119 163 237 302 321 302S515 275 680 219"/>
+          <path d="M-40 179C110 186 243 313 321 308S524 305 680 245"/>
+          <path d="M-40 206C104 210 250 324 321 314S533 335 680 271"/>
+          <path d="M-40 233C99 235 255 335 321 320S542 365 680 297"/>
+          <path d="M-40 260C92 260 261 346 321 326S553 396 680 323"/>
+          <path d="M-40 287C87 285 268 357 321 332S563 426 680 349"/>
+          <path d="M-40 314C81 308 274 368 321 338S571 456 680 375"/>
+          <path d="M-40 341C75 332 280 379 321 344S580 486 680 401"/>
+          <path d="M-40 368C69 356 287 391 321 350S589 516 680 427"/>
+        </g>
+      </svg>
+      <span class="masthead-han" lang="zh-Hant">嫘祖學院</span>
+    </div>
   </div>
-  <div class="hero-facts" role="list" aria-label="Leizu Academy overview">
+  <div class="hero-facts" role="list" aria-label="Leizu Academy overview" data-i18n-aria="home.overview">
     <div class="hero-fact" role="listitem"><strong data-i18n="hero.fact.subjects.title">Five subjects</strong><span data-i18n="hero.fact.subjects.copy">History, English, Philosophy, Media Literacy, and Social Studies</span></div>
     <div class="hero-fact" role="listitem"><strong data-i18n="hero.fact.time.title">Ninety minutes</strong><span data-i18n="hero.fact.time.copy">Reading, discussion, practice, and feedback</span></div>
     <div class="hero-fact" role="listitem"><strong data-i18n="hero.fact.routes.title">Flexible paths</strong><span data-i18n="hero.fact.routes.copy">OSSD, IB, AP, independent study, and applications</span></div>
@@ -1243,8 +1264,21 @@ footer.colophon a{border-bottom-color:var(--rule);}
     <span data-i18n="masthead.meta3">A practice within Seminar Schools</span>
     <a href="/leizu/cloud/" class="masthead-meta-btn" data-i18n="hero.cloud">Cloud growth view</a>
   </div>
+ </div>
 </header>
-<main id="main-content">
+<div class="page">
+
+<section class="leizu-teacher-intro" aria-labelledby="leizu-teacher-name">
+  <img src="/img/saul.jpg" width="640" height="640" alt="" decoding="async">
+  <div>
+    <h2 id="leizu-teacher-name"><a href="/saul/">Saul Nassau</a></h2>
+    <p class="leizu-teacher-credentials" data-i18n="home.credentials">MA in Philosophy · More than twelve years in teaching and education programmes</p>
+    <p data-i18n="hero.aside.title">One lesson can strengthen more than one subject.</p>
+    <p data-i18n="hero.aside.copy">Start with the work in front of you. Leave better prepared for the next.</p>
+  </div>
+</section>
+
+
 
 
 <section class="chapter">
@@ -1267,7 +1301,6 @@ footer.colophon a{border-bottom-color:var(--rule);}
   <div class="chapter-prose">
     <p data-i18n="subjects.p1">Each subject has its own material and method. Together they teach students to read a text, test a claim, understand an institution, and write with force.</p>
   </div>
-  <div class="elements-grid" id="elements-grid"></div>
 </section>
 
 <section class="chapter" id="subjects">
@@ -1279,6 +1312,7 @@ footer.colophon a{border-bottom-color:var(--rule);}
     </div>
     <p class="catalogue-note" data-i18n="catalogue.note">Filter the catalogue for Forest Year, IB Diploma, or OSSD work.</p>
   </div>
+  <nav class="elements-grid" id="elements-grid" aria-label="Subjects" data-i18n-aria="nav.subjects"></nav>
 
   <!-- ROUTE SELECTOR, three paths through the catalog.
        "all" = show every course (default)
@@ -1338,7 +1372,46 @@ footer.colophon a{border-bottom-color:var(--rule);}
     <div class="route-capstones-meta" data-i18n="route.forest.meta">About 80 to 100 sessions across the year, shaped by your schedule and exam periods. A year end account of the student's development is prepared for university applications. Forest Year inquiries receive a reply within twenty four hours.</div>
   </div>
 
+  <div class="leizu-chooser-grid">
   <div id="pillars-container"></div>
+  <aside class="leizu-selection-rail" aria-labelledby="leizu-selection-title">
+    <h3 id="leizu-selection-title" data-i18n="home.selection">Your selection</h3>
+    <svg class="leizu-selection-weave" viewBox="0 0 300 132" aria-hidden="true" focusable="false">
+      <path data-selection-thread="history" d="M12 16C85 16 119 114 183 110S244 69 288 69"/>
+      <path data-selection-thread="philosophy" d="M12 41C85 41 122 102 183 94S244 69 288 69"/>
+      <path data-selection-thread="english" d="M12 66C85 66 122 89 183 78S244 69 288 69"/>
+      <path data-selection-thread="ai" d="M12 91C85 91 122 76 183 62S244 69 288 69"/>
+      <path data-selection-thread="social" d="M12 116C85 116 122 63 183 46S244 69 288 69"/>
+      <circle cx="288" cy="69" r="4"/>
+    </svg>
+    <div class="pricing-panel" id="pricing-panel" inert aria-hidden="true">
+      <div class="pricing-row pricing-row-top">
+        <div class="pricing-summary" id="pricing-summary-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="pricing-cart-detail" aria-label="Show selected courses" data-i18n-aria="panel.show">
+          <div class="pricing-count">
+            <strong id="count-num">0</strong>
+            <span data-i18n="panel.count">courses</span>
+            <span class="pricing-summary-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="pricing-tier" id="tier-name" data-i18n="panel.empty">Make your selection</div>
+        </div>
+        <div class="pricing-amount-block">
+          <div class="pricing-amount" id="price-amount">$0</div>
+          <div class="pricing-per-session" id="price-per-session"></div>
+          <div class="pricing-billed" id="pricing-billed" style="display:none;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.04em;opacity:0.85;"></div>
+        </div>
+      </div>
+      <div class="pricing-cart-detail" id="pricing-cart-detail" hidden></div>
+      <div class="pricing-row pricing-row-bottom">
+        <div class="pricing-savings" id="pricing-savings"></div>
+        <p class="selection-notice" id="selection-notice" role="status" aria-live="polite" hidden></p>
+        <div class="pricing-actions">
+          <button type="button" class="btn-clear" id="btn-clear" data-i18n="panel.clear">Clear</button>
+          <a class="btn-book" id="btn-book" data-action="book" href="/leizu/intake/" data-i18n="panel.book">Continue to intake</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+  </div>
 </section>
 
 <section class="chapter">
@@ -1359,17 +1432,16 @@ footer.colophon a{border-bottom-color:var(--rule);}
   </div>
 </section>
 
-<section class="chapter">
+<section class="chapter" id="pricing">
   <span class="chapter-num" data-i18n="plans.num">v. Begin with a plan</span>
   <h2 class="chapter-title" data-i18n="plans.title">Choose a way to begin</h2>
   <div class="chapter-prose">
     <p data-i18n="plans.p1">Start with a focused block, build a term of regular work, or choose Forest Year. Every path begins with the same intake so the plan fits the student in front of us.</p>
-    <p class="pricing-currency">All listed prices are in Canadian dollars (CAD).</p>
+    <p class="pricing-currency" data-i18n="home.currency">All listed prices are in Canadian dollars (CAD).</p>
   </div>
   <div class="fee">
     <div class="tier-grid">
-      <div id="pricing">
-<div class="card">
+      <div class="card">
         <h3 class="tier-name" data-i18n="tier.starter.name">Starter block</h3>
         <div class="price"><span class="n">$120</span> <span class="u" data-i18n="tier.starter.unit">/ session</span></div>
         <p class="desc" data-i18n="tier.starter.desc">Four 90-minute sessions in one subject, used within a month. The first session is refundable.</p>
@@ -1395,9 +1467,7 @@ footer.colophon a{border-bottom-color:var(--rule);}
       </div>
     </div>
 
-    </div>
-
-    <div class="card flag">
+    <div class="card flag" id="forest-year">
       <h3 class="tier-name"><span data-i18n="tier.forest.name">Forest Year</span> <span class="tag best" data-i18n="tier.forest.best">Best value</span> <span class="tag found" data-i18n="tier.forest.found">Founding rate</span></h3>
       <div class="fy-head" data-i18n="tier.forest.pay">How you pay</div>
       <div class="pay-row" id="fy-shapes">
@@ -1476,70 +1546,70 @@ footer.colophon a{border-bottom-color:var(--rule);}
 
     <div class="faq-list">
 
-      <div class="faq-item">
-        <div class="faq-q" data-i18n="faq.q1">How do sessions work?</div>
+      <details class="faq-item">
+        <summary class="faq-q" data-i18n="faq.q1">How do sessions work?</summary>
         <div class="faq-a" data-i18n="faq.a1">Sessions run about 90 minutes with two focused periods and a short break. Google Meet and the calendar invitation arrive after booking.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-q" data-i18n="faq.q2">In-person or only online?</div>
+      <details class="faq-item">
+        <summary class="faq-q" data-i18n="faq.q2">In-person or only online?</summary>
         <div class="faq-a" data-i18n="faq.a2">Online is the default. Ongoing students in Toronto can arrange in person sessions after the first few meetings when the format suits both sides.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-q" data-i18n="faq.q3">What ages do you teach?</div>
+      <details class="faq-item">
+        <summary class="faq-q" data-i18n="faq.q3">What ages do you teach?</summary>
         <div class="faq-a" data-i18n="faq.a3">Most students are in high school or university. Adults with independent projects also study here. The work adjusts to the student while the standard holds.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-q" data-i18n="faq.q4">Do parents book for their kids, or do students book themselves?</div>
+      <details class="faq-item">
+        <summary class="faq-q" data-i18n="faq.q4">Do parents book for their kids, or do students book themselves?</summary>
         <div class="faq-a" data-i18n="faq.a4">Parents usually book for younger students. Older students often book themselves while parents pay separately. Stripe sends confirmation to the email used for booking.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-q" data-i18n="faq.q5">What if I'm not sure which course is right for me?</div>
+      <details class="faq-item">
+        <summary class="faq-q" data-i18n="faq.q5">What if I'm not sure which course is right for me?</summary>
         <div class="faq-a" data-i18n="faq.a5">Email saulnassau@protonmail.com to arrange a free 20 minute intake call. We will identify the work that fits before you enrol.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-q" data-i18n="faq.q6">Can I switch courses partway through?</div>
+      <details class="faq-item">
+        <summary class="faq-q" data-i18n="faq.q6">Can I switch courses partway through?</summary>
         <div class="faq-a" data-i18n="faq.a6">Yes. The curriculum is one body of work. A student can move from Philosophy to History when the work calls for it.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-q" data-i18n="faq.q7">What if I have to miss a session?</div>
+      <details class="faq-item">
+        <summary class="faq-q" data-i18n="faq.q7">What if I have to miss a session?</summary>
         <div class="faq-a" data-i18n="faq.a7" data-i18n-html>Read the current <a href="/leizu/policies/">cancellation and rescheduling policy</a> before payment.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-q" data-i18n="faq.q8">What payment methods do you take?</div>
+      <details class="faq-item">
+        <summary class="faq-q" data-i18n="faq.q8">What payment methods do you take?</summary>
         <div class="faq-a" data-i18n="faq.a8">Major credit and debit cards are accepted through Stripe. Receipts arrive by email.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-q" data-i18n="faq.q9">Are these courses for credit?</div>
+      <details class="faq-item">
+        <summary class="faq-q" data-i18n="faq.q9">Are these courses for credit?</summary>
         <div class="faq-a" data-i18n="faq.a9">Some are aligned with the Ontario OSSD curriculum and IB Diploma syllabi. The OSSD-aligned courses can support school-credit work but do not grant credits independently. Your school of record does that. The seminar-format and standalone courses are for the work itself, not credit.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-q" data-i18n="faq.q10">Do you teach ESL students?</div>
+      <details class="faq-item">
+        <summary class="faq-q" data-i18n="faq.q10">Do you teach ESL students?</summary>
         <div class="faq-a" data-i18n="faq.a10">Yes. ESL is one of the registers I work in. Teaching is in English at all levels, including IELTS and TOEFL prep. Communication with families is also available in Mandarin, French, or Farsi if needed.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-q" data-i18n="faq.q11">What's the difference between one-on-one and seminar courses?</div>
+      <details class="faq-item">
+        <summary class="faq-q" data-i18n="faq.q11">What's the difference between one-on-one and seminar courses?</summary>
         <div class="faq-a" data-i18n="faq.a11">Private sessions follow one student’s work. Seminar sessions bring a small group through shared material after enough individual study has built a common foundation.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-q" data-i18n="faq.q12">What if I can't afford the tuition?</div>
+      <details class="faq-item">
+        <summary class="faq-q" data-i18n="faq.q12">What if I can't afford the tuition?</summary>
         <div class="faq-a" data-i18n="faq.a12" data-i18n-html>Apply to <a href="/leizu/scholarship">Leizu Scholars</a>. The program waives tuition for students who can't currently afford it. Same standard, same work, no payment until you're financially able later in life.</div>
-      </div>
+      </details>
 
-      <div class="faq-item">
-        <div class="faq-q" data-i18n="faq.q13">How do I reach you with a question?</div>
+      <details class="faq-item">
+        <summary class="faq-q" data-i18n="faq.q13">How do I reach you with a question?</summary>
         <div class="faq-a" data-i18n="faq.a13" data-i18n-html>Text or call <a href="tel:+14167710382">416-771-0382</a>, or email through the form below. Texting is the fastest path.</div>
-      </div>
+      </details>
 
     </div>
 
@@ -1584,39 +1654,11 @@ footer.colophon a{border-bottom-color:var(--rule);}
 </section>
 
 
+</div>
 </main>
-<footer class="colophon">
+<footer class="page colophon">
   <p>嫘祖學院 · Leizu Academy · <span data-i18n="footer.umbrella">A practice within</span> <a href="/">Seminar Schools</a> · <a href="/leizu/teach" data-i18n="footer.teach">Teach at Leizu</a> · <a href="mailto:saulnassau@protonmail.com">Contact</a></p>
 </footer>
-
-</div>
-
-<div class="pricing-panel" id="pricing-panel" inert aria-hidden="true">
-  <div class="pricing-row pricing-row-top">
-    <div class="pricing-summary" id="pricing-summary-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="pricing-cart-detail" aria-label="Show selected courses" data-i18n-aria="panel.show">
-      <div class="pricing-count">
-        <strong id="count-num">0</strong>
-        <span data-i18n="panel.count">courses</span>
-        <span class="pricing-summary-chevron" aria-hidden="true">▾</span>
-      </div>
-      <div class="pricing-tier" id="tier-name" data-i18n="panel.empty">Make your selection</div>
-    </div>
-    <div class="pricing-amount-block">
-      <div class="pricing-amount" id="price-amount">$0</div>
-      <div class="pricing-per-session" id="price-per-session"></div>
-      <div class="pricing-billed" id="pricing-billed" style="display:none;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.04em;opacity:0.85;"></div>
-    </div>
-  </div>
-  <div class="pricing-cart-detail" id="pricing-cart-detail" hidden></div>
-  <div class="pricing-row pricing-row-bottom">
-    <div class="pricing-savings" id="pricing-savings"></div>
-    <p class="selection-notice" id="selection-notice" role="status" aria-live="polite" hidden></p>
-    <div class="pricing-actions">
-      <button type="button" class="btn-clear" id="btn-clear" data-i18n="panel.clear">Clear</button>
-      <a class="btn-book" id="btn-book" data-action="book" href="/leizu/intake/" data-i18n="panel.book">Continue to intake</a>
-    </div>
-  </div>
-</div>
 
 <!-- N28 - Policies acceptance modal. Triggered when user clicks Book Consultation. -->
 <div class="policy-modal" id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title" aria-hidden="true" hidden inert>
@@ -2264,6 +2306,55 @@ const LEIZU_SIMPLIFIED_CHINESE_REVAMP_COPY = {
 Object.assign(I18N.zhs, LEIZU_SIMPLIFIED_CHINESE_REVAMP_COPY);
 
 // Full Persian revision of the current Leizu page. Persian is rendered right to left.
+const LEIZU_HOME_COPY = {
+  en: {
+    'home.principle': 'Help should make itself less necessary.',
+    'home.text': 'Text Saul',
+    'home.credentials': 'MA in Philosophy · More than twelve years in teaching and education programmes',
+    'home.selection': 'Your selection',
+    'home.toronto': 'Toronto tutoring',
+    'home.overview': 'Leizu Academy overview',
+    'home.currency': 'All listed prices are in Canadian dollars (CAD).'
+  },
+  fr: {
+    'home.principle': 'L’aide devrait devenir de moins en moins nécessaire.',
+    'home.text': 'Écrire à Saul par texto',
+    'home.credentials': 'Maîtrise en philosophie · Plus de douze ans d’expérience dans l’enseignement et les programmes éducatifs',
+    'home.selection': 'Votre sélection',
+    'home.toronto': 'Tutorat à Toronto',
+    'home.overview': 'Présentation de l’Académie Leizu',
+    'home.currency': 'Tous les prix sont indiqués en dollars canadiens (CAD).'
+  },
+  zh: {
+    'home.principle': '好的輔導應讓學生逐漸不再依賴輔導。',
+    'home.text': '傳簡訊給 Saul',
+    'home.credentials': '哲學碩士 · 十二年以上的教學與教育計畫經驗',
+    'home.selection': '你選擇的課程',
+    'home.toronto': '多倫多輔導',
+    'home.overview': '嫘祖學院簡介',
+    'home.currency': '所有列出的費用均以加幣（CAD）計算。'
+  },
+  zhs: {
+    'home.principle': '好的辅导应让学生逐渐不再依赖辅导。',
+    'home.text': '给 Saul 发短信',
+    'home.credentials': '哲学硕士 · 十二年以上的教学与教育项目经验',
+    'home.selection': '你选择的课程',
+    'home.toronto': '多伦多辅导',
+    'home.overview': '嫘祖学院简介',
+    'home.currency': '所有列出的费用均以加元（CAD）计算。'
+  },
+  fa: {
+    'home.principle': 'کمک باید به‌تدریج نیاز به خودش را کمتر کند.',
+    'home.text': 'ارسال پیامک به سائول',
+    'home.credentials': 'کارشناسی ارشد فلسفه · بیش از دوازده سال تجربه در تدریس و برنامه‌های آموزشی',
+    'home.selection': 'درس‌های انتخابی شما',
+    'home.toronto': 'تدریس خصوصی در تورنتو',
+    'home.overview': 'معرفی آکادمی لیزو',
+    'home.currency': 'همهٔ مبالغ به دلار کانادا (CAD) هستند.'
+  }
+};
+Object.entries(LEIZU_HOME_COPY).forEach(([locale, copy]) => Object.assign(I18N[locale], copy));
+
 const LEIZU_PERSIAN_REVAMP_COPY = {
   "ui.skip": "رفتن به محتوای اصلی",
   "ui.esl.region": "کنترل‌های انگلیسی ساده",
@@ -2395,6 +2486,8 @@ const LEIZU_PERSIAN_REVAMP_COPY = {
   "modal.close": "بستن"
 };
 Object.assign(I18N.fa, LEIZU_PERSIAN_REVAMP_COPY);
+
+
 
 
 /* CL-2026-06-04 #5: fixed fr i18n syntax error (unescaped apostrophes) that threw and blanked the catalog in all languages */
@@ -2551,11 +2644,11 @@ Object.values(COURSES).forEach(pillar=>pillar.courses.forEach(course=>{if(LEIZU_
 
 
 const ELEMENTS = [
-  {glyph:'木',pinyin:'mù · wood',subject:{en:'History',zh:'歷史',zhs:'历史',fa:'تاریخ',fr:'Histoire'},gloss:{en:'Rooted in the past, growing upward.'}},
-  {glyph:'火',pinyin:'huǒ · fire',subject:{en:'Philosophy',zh:'哲學',zhs:'哲学',fa:'فلسفه',fr:'Philosophie'},gloss:{en:'The burning question, the light it gives.'}},
-  {glyph:'土',pinyin:'tǔ · earth',subject:{en:'English',zh:'英文',zhs:'英文',fa:'انگلیسی',fr:'Anglais'},gloss:{en:'The ground all the others stand on.'}},
-  {glyph:'金',pinyin:'jīn · metal',subject:{en:'Media Literacy',zh:'媒體素養',zhs:'媒体素养',fa:'سواد رسانه‌ای',fr:'Littératie médiatique'},gloss:{en:'The tool, the cut, the precise instrument.'}},
-  {glyph:'水',pinyin:'shuǐ · water',subject:{en:'Social Studies',zh:'社會研究',zhs:'社会研究',fa:'مطالعات اجتماعی',fr:'Études sociales'},gloss:{en:'What flows through society in the present.'}}
+  {pillar:'history',glyph:'木',pinyin:'mù · wood',subject:{en:'History',zh:'歷史',zhs:'历史',fa:'تاریخ',fr:'Histoire'},gloss:{en:'Rooted in the past, growing upward.'}},
+  {pillar:'philosophy',glyph:'火',pinyin:'huǒ · fire',subject:{en:'Philosophy',zh:'哲學',zhs:'哲学',fa:'فلسفه',fr:'Philosophie'},gloss:{en:'The burning question, the light it gives.'}},
+  {pillar:'english',glyph:'土',pinyin:'tǔ · earth',subject:{en:'English',zh:'英文',zhs:'英文',fa:'انگلیسی',fr:'Anglais'},gloss:{en:'The ground all the others stand on.'}},
+  {pillar:'ai',glyph:'金',pinyin:'jīn · metal',subject:{en:'Media Literacy',zh:'媒體素養',zhs:'媒体素养',fa:'سواد رسانه‌ای',fr:'Littératie médiatique'},gloss:{en:'The tool, the cut, the precise instrument.'}},
+  {pillar:'social',glyph:'水',pinyin:'shuǐ · water',subject:{en:'Social Studies',zh:'社會研究',zhs:'社会研究',fa:'مطالعات اجتماعی',fr:'Études sociales'},gloss:{en:'What flows through society in the present.'}}
 ];
 
 const LEIZU_FRENCH_ELEMENT_GLOSSES = {
@@ -2626,18 +2719,19 @@ const PAPER_FEE_PER_SESSION = 5;   // dollars added per session for paper-flagge
 // the user selects. Each goal is a target the intensive prepares for.
 // "Deep Mastery" is exclusive: ticking it auto-unticks all goals AND auto-enrols
 // the student in a 14-session minimum. Default state has no goals selected.
+let eslIntensiveDeepMastery = false;
 const eslIntensiveGoals = new Set();   // possible values: 'ielts','toefl','osslt','univ','business'
 
 // N41 -- Cart persistence across navigation. The policies page round-trip
 // (and any other internal navigation) was wiping the selection because the
-// Sets above live only in page memory. localStorage survives same-tab
-// navigation and dies with the tab, which is the right lifetime for a cart.
+// Sets above live only in page memory. localStorage preserves the cart across
+// navigation and browser restarts until the visitor clears the selection.
 const CART_KEY = 'leizu-cart-v1';
 function saveCartState(){
   try{
     localStorage.setItem(CART_KEY, JSON.stringify({
       s:[...selected], e:[...eslSelected], ea:[...eslAutoSelected], p:[...inPersonFlagged],
-      pa:[...paperFlagged], g:[...eslIntensiveGoals],
+      pa:[...paperFlagged], g:[...eslIntensiveGoals], dm:eslIntensiveDeepMastery,
       r: window.LEIZU_CURRENT_ROUTE || document.documentElement.getAttribute('data-current-route') || 'all'
     }));
   }catch(err){}
@@ -2653,10 +2747,11 @@ function saveCartState(){
     (d.ea||[]).forEach(x=>eslAutoSelected.add(x));
     (d.p||[]).forEach(x=>inPersonFlagged.add(x));
     (d.pa||[]).forEach(x=>paperFlagged.add(x));
-    (d.g||[]).forEach(x=>eslIntensiveGoals.add(x));
+    (d.g||[]).filter(x=>['ielts','toefl','osslt','univ','business'].includes(x)).forEach(x=>eslIntensiveGoals.add(x));
+    eslIntensiveDeepMastery = d.dm === true;
+    if(eslIntensiveDeepMastery) eslIntensiveGoals.clear();
   }catch(err){}
 })();
-let eslIntensiveDeepMastery = false;
 const ESL_DEEP_MASTERY_SESSIONS = 14;
 
 const TOTAL_COURSES = Object.values(COURSES).reduce((s,p)=>s+p.courses.length,0);
@@ -2908,9 +3003,11 @@ function updatePricingPanel(){
   if(bookBtn) bookBtn.textContent = text.continue;
   if(notice){ notice.hidden = true; notice.textContent = text.emptyNotice; }
   if(n > 0){
+    const firstSelection = !panel.classList.contains('visible');
     panel.removeAttribute('inert');
     panel.setAttribute('aria-hidden','false');
     panel.classList.add('visible');
+    if(firstSelection && window.matchMedia('(min-width: 58rem)').matches) setCartExpanded(true);
   }else{
     panel.setAttribute('inert','');
     panel.setAttribute('aria-hidden','true');
@@ -2922,8 +3019,17 @@ function updatePricingPanel(){
 function syncSelectionVisuals(){
   // Course-level: every element with data-course-id reflects selection
   document.querySelectorAll('[data-course-id]').forEach(el=>{
-    if(selected.has(el.dataset.courseId)) el.classList.add('selected');
-    else el.classList.remove('selected');
+    const isSelected = selected.has(el.dataset.courseId);
+    el.classList.toggle('selected', isSelected);
+    if(el.getAttribute('role') === 'button') el.setAttribute('aria-pressed', String(isSelected));
+    const selectButton = el.querySelector('.course-select');
+    if(selectButton) selectButton.setAttribute('aria-pressed', String(isSelected));
+  });
+
+  document.querySelectorAll('#pillars-container [role="radiogroup"]').forEach(group=>{
+    const radios=Array.from(group.querySelectorAll('[role="radio"]'));
+    const chosen=radios.find(r=>r.getAttribute('aria-checked')==='true' && r.getAttribute('aria-disabled')!=='true') || radios.find(r=>r.getAttribute('aria-disabled')!=='true');
+    radios.forEach(r=>r.tabIndex=r===chosen?0:-1);
   });
 
   // Fruit groups get a separate selected-state class on the group
@@ -2935,6 +3041,9 @@ function syncSelectionVisuals(){
   // Pillar-level
   Object.entries(COURSES).forEach(([key,pillar])=>{
     const allSel = pillar.courses.every(c=>selected.has(c.id));
+    const hasSelection = pillar.courses.some(c => selected.has(c.id));
+    document.querySelector('[data-selection-thread="'+key+'"]').classList.toggle('is-picked', hasSelection);
+    document.querySelector('[data-subject-link="'+key+'"]').classList.toggle('is-picked', hasSelection);
     document.querySelectorAll('[data-pillar="'+key+'"]').forEach(el=>{
       if(allSel && pillar.courses.length>0) el.classList.add('selected');
       else el.classList.remove('selected');
@@ -3045,18 +3154,17 @@ function toggleCartExpanded(){ setCartExpanded(!_cartExpanded); }
 
 function renderElements(){
   const grid = document.getElementById('elements-grid');
-  const lang = getLang();
   // N26, Map glyph to element name for color routing (parallel to pillar-han logic)
   const ELEMENT_MAP = {'木':'wood','火':'fire','土':'earth','金':'metal','水':'water'};
   let html = '';
   ELEMENTS.forEach(e=>{
     const elementName = ELEMENT_MAP[e.glyph] || '';
-    html += '<div class="element-card" data-element="'+elementName+'">';
-    html += '<span class="glyph">'+e.glyph+'</span>';
+    html += '<a class="element-card" data-element="'+elementName+'" data-subject-link="'+e.pillar+'" href="#subject-'+e.pillar+'">';
+    html += '<span class="glyph" aria-hidden="true">'+e.glyph+'</span>';
     html += '<div class="pinyin">'+e.pinyin+'</div>';
     html += '<div class="subject">'+L(e.subject)+'</div>';
     html += '<div class="gloss">'+L(e.gloss)+'</div>';
-    html += '</div>';
+    html += '</a>';
   });
   grid.innerHTML = html;
 }
@@ -3148,7 +3256,7 @@ function renderBuilding(){
   // N26, Map first han character to its element name for color routing
   const ELEMENT_MAP = {'木':'wood','火':'fire','土':'earth','金':'metal','水':'water'};
   Object.entries(COURSES).forEach(([key,pillar])=>{
-    html += '<div class="pillar"><div class="pillar-head">';
+    html += '<div class="pillar" id="subject-'+key+'" tabindex="-1"><div class="pillar-head">';
     // N26, Split pillar.han: first char is the element (gets element color), rest is the subject (default ink)
     const hanStr = pillar.han;
     const firstChar = hanStr.charAt(0);
@@ -3174,13 +3282,13 @@ function renderBuilding(){
       const classNames = ['course'];
       if(isSeminar) classNames.push('course-seminar');
       if(isLocked) classNames.push('course-locked');
-      html += '<div class="'+classNames.join(' ')+'" data-course-id="'+course.id+'" data-format="'+(course.format||'1on1')+'" role="button" tabindex="0" aria-pressed="'+(selected.has(course.id)?'true':'false')+'">';
+      html += '<div class="'+classNames.join(' ')+'" data-course-id="'+course.id+'" data-format="'+(course.format||'1on1')+'">';
       // Title row: course-name + codes + ESL checkbox (right-aligned at end of row)
       html += '<div class="course-title-row">';
-      html += '<div class="course-name">'+L(course.name);
+      html += '<button type="button" class="course-name course-select" aria-pressed="'+(selected.has(course.id)?'true':'false')+'" '+(isLocked?'disabled':'')+'>'+L(course.name);
       if(course.codes) html += ' <span class="course-codes">'+course.codes+'</span>';
       if(isSeminar) html += ' <span class="course-badge-seminar">'+seminarBadge+'</span>';
-      html += '</div>';
+      html += '</button>';
       // PER-COURSE ESL CHECKBOX, inline at end of title row (only if course supports ESL)
       // Uses <span> not <label> to prevent the implicit label-click double-fire bug
       // that broke toggling when the course was already selected (cart-state).
@@ -4309,6 +4417,24 @@ function applyRoute(route){
   }, true);
 
   document.addEventListener('keydown', function(event){
+    const radio = event.target.closest('.venue-seg[role="radio"],.paper-seg[role="radio"]');
+    if(radio && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)){
+      const group = radio.closest('[role="radiogroup"]');
+      const choices = Array.from(group.querySelectorAll('[role="radio"]')).filter(node=>node.getAttribute('aria-disabled') !== 'true');
+      const direction = ['ArrowLeft','ArrowUp'].includes(event.key) ? -1 : 1;
+      const index = choices.indexOf(radio);
+      const next = event.key === 'Home' ? choices[0] : event.key === 'End' ? choices.at(-1) : choices[(index + direction + choices.length) % choices.length];
+      if(next){
+        event.preventDefault();event.stopPropagation();
+        const venue=next.dataset.venueCourseId;
+        const id=venue || next.dataset.paperCourseId;
+        const state=venue?next.dataset.venueState:next.dataset.paperState;
+        next.click();
+        const selector=venue?'.venue-seg[data-venue-course-id="'+id+'"][data-venue-state="'+state+'"]':'.paper-seg[data-paper-course-id="'+id+'"][data-paper-state="'+state+'"]';
+        document.querySelector(selector)?.focus();
+      }
+      return;
+    }
     if(event.key !== 'Enter' && event.key !== ' ') return;
     const routeButton = event.target.closest('.route-btn');
     if(routeButton){
@@ -4347,7 +4473,7 @@ const observer = new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersectin
 document.querySelectorAll('.chapter-prose,.elements-grid,.tiers,.format-grid,.policy-block,.teacher-cta-small,.contact-block,.chapter-title,.chapter-num').forEach(el=>{el.classList.add('reveal');observer.observe(el);});
 </script>
 <script src="/leizu/payment-config.js?v=cl95"></script>
-<script src="/leizu/booking-button.js?v=cl95"></script>
+<script src="/leizu/booking-button.js?v=sha256-255a2246fd97"></script>
 <script>
 (function(){
   var shapes={

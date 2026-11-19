@@ -117,8 +117,7 @@ if (!Array.isArray(mlStarUpdate.later_amendments)
     || mlStarUpdate.document_continuity_source !== SOURCE_PATH
     || mlStarUpdate.document_continuity_source_sha256 !== SOURCE_SHA256
     || mlStarUpdate.document_continuity_owner !== OWNER_ID
-    || JSON.stringify(mlStarUpdate.document_continuity_behavioral_fixtures)
-      !== JSON.stringify({positive: 4, negative: 13, total: 17})) {
+    || !require('node:util').isDeepStrictEqual(mlStarUpdate.document_continuity_behavioral_fixtures,{positive: 4, negative: 13, total: 17})) {
   throw new Error('current ML* release record does not bind the document-continuity amendment');
 }
 if (releaseUpdate.schema !== 'seminar-schools-ml-document-continuity-update-v1'
@@ -127,8 +126,7 @@ if (releaseUpdate.schema !== 'seminar-schools-ml-document-continuity-update-v1'
     || releaseUpdate.source_sha256 !== SOURCE_SHA256
     || releaseUpdate.owner !== OWNER_ID
     || releaseUpdate.canonical_entries !== 1226
-    || JSON.stringify(releaseUpdate.behavioral_fixtures)
-      !== JSON.stringify({positive: 4, negative: 13, total: 17})) {
+    || !require('node:util').isDeepStrictEqual(releaseUpdate.behavioral_fixtures,{positive: 4, negative: 13, total: 17})) {
   throw new Error('standalone document-continuity release record is missing or stale');
 }
 

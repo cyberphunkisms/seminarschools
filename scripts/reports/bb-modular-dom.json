@@ -1,0 +1,103 @@
+{
+  "schema": "bb-modular-dom-checks-v1",
+  "scope": "Production HTML and JavaScript in a DOM implementation. This is not browser layout, child comprehension or a learning-outcome trial.",
+  "checks": [
+    {
+      "name": "the default opens directly on the complete starting page",
+      "status": "pass"
+    },
+    {
+      "name": "a blank or brief card can be reviewed and saved without completing optional questions",
+      "status": "pass"
+    },
+    {
+      "name": "every existing answer field remains present exactly once",
+      "status": "pass"
+    },
+    {
+      "name": "modules can be visited in any order without changing earlier answers",
+      "status": "pass"
+    },
+    {
+      "name": "the exact modular page and answers resume from the saved draft",
+      "status": "pass"
+    },
+    {
+      "name": "the guided interview remains available with the same answers",
+      "status": "pass"
+    },
+    {
+      "name": "direct review editing still works after answers rebuild the review rows",
+      "status": "pass"
+    },
+    {
+      "name": "free writing is saved alongside the ordinary answers",
+      "status": "pass"
+    },
+    {
+      "name": "all-page browsing preserves all independently useful modules",
+      "status": "pass"
+    },
+    {
+      "name": "all four starting routes remain compatible and preserve familiar D&D details",
+      "status": "pass"
+    },
+    {
+      "name": "the question bank has 120 unique prompts across 12 topics and no age gate",
+      "status": "pass"
+    },
+    {
+      "name": "topic, depth and text filters work together",
+      "status": "pass"
+    },
+    {
+      "name": "choosing the same library prompt twice keeps one answer",
+      "status": "pass"
+    },
+    {
+      "name": "a player can create and save their own question",
+      "status": "pass"
+    },
+    {
+      "name": "private chosen answers stay in the draft and are excluded from exported data",
+      "status": "pass"
+    },
+    {
+      "name": "ordinary optional answers are included in the review",
+      "status": "pass"
+    },
+    {
+      "name": "new-card and previous-card recovery retain modular and free-writing answers",
+      "status": "pass"
+    },
+    {
+      "name": "a failed previous-card backup still prevents replacement",
+      "status": "pass"
+    },
+    {
+      "name": "stale tabs cannot overwrite another tab’s updated card",
+      "status": "pass"
+    },
+    {
+      "name": "malformed custom data keeps the original draft for recovery",
+      "status": "pass"
+    },
+    {
+      "name": "numeric and list answers remain visible without changing stored types",
+      "status": "pass"
+    },
+    {
+      "name": "during-play tools separate recalled reading, source evidence and party action",
+      "status": "pass"
+    },
+    {
+      "name": "each module and library question resolves its pedagogical sources",
+      "status": "pass"
+    },
+    {
+      "name": "ordinary text fields have labels and the new UI keeps one copy of each control",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

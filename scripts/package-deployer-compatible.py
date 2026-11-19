@@ -59,8 +59,11 @@ def include_selected_file(path:Path)->bool:
 
 required=[
  'public/index.html','public/polymythseminars/index.html',
- 'public/polymythseminars/events.json','public/polymythseminars/browse.json',
- 'public/polymythseminars/candidates.json',
+ # The internal event corpus is a build input. Public parity verifies the
+ # generated chronology and watchlist and rejects a public copy of the corpus.
+ 'polymythseminars/events.json','data/polymyth-seminar-events.json',
+ 'public/polymythseminars/browse.json','public/polymythseminars/candidates.json',
+ 'public/polymythseminars/watchlist.json',
  'package.json','package-lock.json','netlify.toml','.gitignore',
  'RELEASE_ID.txt','RELEASE_MANIFEST.json','REPAIR_PUBLIC_GIT_TRACKING_ONCE.bat',
  'WEBSITE_AUDIT34_IMPECCABLE_UI_EFFICIENCY_REPORT_2026-07-23.md',

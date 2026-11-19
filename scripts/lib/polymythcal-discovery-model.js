@@ -2,6 +2,8 @@
 'use strict';
 
 const crypto = require('crypto');
+const POLICY = require('../../js/polymythcal-policy');
+const { projectSubmission } = require('./polymythcal-submissions');
 
 /**
  * Polymythcal public discovery model.
@@ -21,9 +23,10 @@ const SEARCH_GROUPS = Object.freeze([
   'organizer',
   'place',
   'topics',
-  'format'
+  'format',
+  'prompt'
 ]);
-const PERSISTED_SEARCH_GROUPS = Object.freeze(['aliases', 'topics', 'format', 'people']);
+const PERSISTED_SEARCH_GROUPS = Object.freeze(['aliases', 'topics', 'format', 'people', 'prompt']);
 const TEMPORAL_TYPES = Object.freeze([
   'global-instant',
   'local-date-time',
@@ -31,7 +34,8 @@ const TEMPORAL_TYPES = Object.freeze([
   'deadline',
   'date-range',
   'estimated',
-  'undated'
+  'undated',
+  'rolling'
 ]);
 const COMMON_FACET_AXES = Object.freeze([
   'kind', 'what', 'places', 'topics', 'formats',
@@ -76,7 +80,11 @@ const PUBLIC_EVENT_KEYS = Object.freeze([
   'writing_bands',
   'academic_bands',
   'checked_on',
+  'review',
+  'decision',
+  'submission',
   'content_language',
+  'description_language',
   'route',
   'temporal',
   'actions',
@@ -192,7 +200,7 @@ const TAXONOMY = Object.freeze({
       ['families', 'Families and all ages', 'Familles et tous âges']
     ]),
     statuses: axis('Details', 'Renseignements', [
-      ['confirmed', 'Confirmed details', 'Renseignements confirmés'],
+      ['confirmed', 'Recorded confirmation', 'Confirmation consignée'],
       ['pending', 'Some details pending', 'Certains renseignements à confirmer']
     ]),
     presence: axis('Who is present', 'Qui est présent', [
@@ -407,8 +415,8 @@ function safePublicUrl(value) {
 
 function contentLanguage(event) {
   const value = String(event.source_language || '').trim();
-  if (!value || value === 'und') return undefined;
-  return /^(?:mul|[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*)$/.test(value) ? value : undefined;
+  if (!value || value === 'und') return 'und';
+  return /^(?:mul|[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*)$/.test(value) ? value : 'und';
 }
 
 function publicDescription(event) {
@@ -498,6 +506,7 @@ function sanitizeDate(value, timePrecision) {
 
 function temporalType(event, monitoring = false) {
   if (monitoring) return 'undated';
+  if (event.availability_model === 'rolling') return 'rolling';
   const datePrecision = String(event.date_precision || '');
   const timePrecision = String(event.time_precision || '');
   if (event.record_kind === 'opportunity') return 'deadline';
@@ -522,6 +531,7 @@ function projectTemporal(event, monitoring = false) {
   }
   return compactObject({
     type,
+    availability: event.availability_model,
     timezone: ['global-instant', 'local-date-time', 'deadline'].includes(type)
       || (type === 'date-range' && event.time_precision === 'exact')
       ? event.timezone
@@ -583,19 +593,11 @@ function classifyKind(event) {
 function opportunityWhat(event) {
   const structured = normalizeSearchText([
     event.opportunity_kind,
-    event.prize_form,
-    event.access_route,
     event.entry_family
   ].filter(Boolean).join(' '));
-  if (/\b(fellowship|grant|scholarship|residency|bursary|funding)\b/.test(structured)) {
-    return 'opportunity:funding';
-  }
-  if (/\b(call for papers|call for proposals|conference submission|conference proposal|abstract submission|paper proposal|cfp)\b/.test(structured)) {
-    return 'opportunity:cfp';
-  }
-  if (/\b(contest|competition|prize|award)\b/.test(structured)) {
-    return 'opportunity:competitions';
-  }
+  if (/\b(call for papers|call for proposals|conference submission|conference proposal|abstract submission|paper proposal|cfp)\b/.test(structured)) return 'opportunity:cfp';
+  if (/\b(contest|competition)\b/.test(structured)) return 'opportunity:competitions';
+  if (/\b(fellowship|grant|scholarship|residency|bursary|funding)\b/.test(structured)) return 'opportunity:funding';
   if (/\b(application|admission|registration|submission|program)\b/.test(structured)) {
     return 'opportunity:applications';
   }
@@ -931,7 +933,7 @@ function curatedSearchAliases(event, facets) {
   return aliases;
 }
 
-function buildSearchGroups(event, facets) {
+function buildSearchGroups(event, facets, submission = projectSubmission(event)) {
   const topicLabels = taxonomyLabels('topics', facets.topics || []);
   const formatLabels = [];
   for (const axisName of [
@@ -951,7 +953,8 @@ function buildSearchGroups(event, facets) {
     organizer: normalizedList([event.organizer, event.source_name]),
     place: normalizedList([event.venue, event.city, event.country]),
     topics: unique(topicLabels),
-    format: unique(formatLabels)
+    format: unique(formatLabels),
+    prompt: normalizedList([submission?.prompt])
   };
 }
 
@@ -973,7 +976,8 @@ function deriveSearchGroups(eventOrSearch) {
     organizer: normalizedList(list(stored?.organizer).length ? stored.organizer : [event.organizer, event.source_name]),
     place: normalizedList(list(stored?.place).length ? stored.place : [event.venue, event.city, event.country]),
     topics: normalizedList(stored?.topics),
-    format: normalizedList(stored?.format)
+    format: normalizedList(stored?.format),
+    prompt: normalizedList(event.submission?.prompt_status === 'unknown' ? [] : (event.submission?.prompt || stored?.prompt))
   };
 }
 
@@ -1025,7 +1029,10 @@ function baseProjection(event, seriesIndex) {
     writing_bands: event.writing_bands,
     academic_bands: event.academic_bands,
     checked_on: String(event.last_checked_at || '').slice(0, 10),
+    review: {field_support: POLICY.review(event).field_support},
+    decision: event.decision_fields ? Object.fromEntries(Object.entries(event.decision_fields).filter(([key, value]) => /^(eligibility|cost|submission|benefit|deadline_precision)(_fr)?$/.test(key) && typeof value === 'string')) : undefined,
     content_language: contentLanguage(event),
+    description_language: event.description_language || 'und',
     route: publicRoute(event),
     actions: actionProjection(event),
     relations: projectRelations(event, seriesIndex),
@@ -1033,7 +1040,9 @@ function baseProjection(event, seriesIndex) {
   });
   // Search groups are a stable public interface. Preserve empty arrays so the
   // client never has to infer whether a field was omitted or unavailable.
-  projected.search = persistedSearchGroups(buildSearchGroups(event, facets));
+  const submission = projectSubmission(event);
+  if (submission) projected.submission = submission;
+  projected.search = persistedSearchGroups(buildSearchGroups(event, facets, submission));
   return projected;
 }
 
@@ -1049,6 +1058,7 @@ function projectChronologyEvent(event, seriesIndex) {
     temporal: projectTemporal(event)
   });
   projected.search = base.search;
+  if (base.submission) projected.submission = base.submission;
   projected.facets = Object.fromEntries(COMMON_FACET_AXES.map(axis => [axis, base.facets[axis] || []]));
   return projected;
 }
@@ -1061,35 +1071,21 @@ function projectWatchlistEvent(event, seriesIndex) {
     temporal: projectTemporal(event, true)
   });
   projected.search = base.search;
+  if (base.submission) projected.submission = base.submission;
   projected.facets = Object.fromEntries(COMMON_FACET_AXES.map(axis => [axis, base.facets[axis] || []]));
   return projected;
 }
 
 function projectResearchEvent(event, projected) {
-  const allFacets = buildFacets(event);
-  const researchFacets = facetsForAxes(allFacets, RESEARCH_FACET_AXES);
-  const specialistAliases = RESEARCH_FACET_AXES.flatMap(axisName =>
-    taxonomyLabels(axisName, researchFacets[axisName] || [])
-  );
-  const researchSearch = {
-    ...projected.search,
-    aliases: unique([
-      ...normalizedList(projected.search?.aliases),
-      ...normalizedList(specialistAliases)
-    ])
-  };
-  const record = compactObject({
+  const researchFacets = facetsForAxes(buildFacets(event), RESEARCH_FACET_AXES);
+  const specialistAliases = RESEARCH_FACET_AXES.flatMap(key => taxonomyLabels(key, researchFacets[key] || []));
+  const baseAliases = new Set(projected.search.aliases || []);
+  return compactObject({
     id: event.id,
-    title: event.title,
-    route: projected.route,
     facets: researchFacets,
-    relations: projected.relations,
     sources: sourceProjection(event),
-    actions: projected.actions,
-    search: researchSearch
+    search: {aliases: normalizedList(specialistAliases).filter(value => !baseAliases.has(value))}
   });
-  record.search = researchSearch;
-  return record;
 }
 
 function buildPublicationManifest(canonical, builtAt) {
@@ -1190,6 +1186,7 @@ function buildDiscoveryPayloads(canonical, options = {}) {
   const researchFreshness = buildFreshness(canonical, '1', researchContent, options.builtAt);
   const research = {
     _schema: 'polymythcal-research-v1',
+    base_content_hash: browseFreshness.content_hash,
     _generated_at: researchFreshness.built_at,
     freshness: researchFreshness,
     _canonical_count: events.length,
@@ -1266,7 +1263,8 @@ function matchSearch(eventOrSearch, query) {
     organizer: 40,
     place: 50,
     format: 60,
-    description: 70
+    description: 70,
+    prompt: 15
   };
   const groups = SEARCH_GROUPS.map(field => [field, list(search?.[field])]);
   const titleValues = list(search?.title);
@@ -1334,6 +1332,7 @@ module.exports = {
   projectChronologyEvent,
   projectRelations,
   projectResearchEvent,
+  projectSubmission,
   projectSeries,
   projectTemporal,
   projectWatchlistEvent,

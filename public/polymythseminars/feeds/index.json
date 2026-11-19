@@ -1,21 +1,23 @@
 {
-  "generated_at": "2026-10-03T16:00:00Z",
+  "generated_at": "2026-11-16T17:00:00Z",
   "feeds": [
     {
       "id": "all",
       "label": "All listings",
       "label_en": "All listings",
       "label_fr": "Toutes les fiches",
-      "count": 1873,
+      "count": 1874,
+      "calendar_count": 1869,
       "rss": "/polymythseminars/feed.xml",
       "ics": "/polymythseminars/feeds/all.ics"
     },
     {
       "id": "confirmed",
-      "label": "Confirmed listings",
-      "label_en": "Confirmed listings",
-      "label_fr": "Fiches confirmées",
-      "count": 1307,
+      "label": "Earlier confirmation assessments",
+      "label_en": "Earlier confirmation assessments",
+      "label_fr": "Évaluations de confirmation antérieures",
+      "count": 1308,
+      "calendar_count": 1303,
       "rss": "/polymythseminars/feeds/confirmed.xml",
       "ics": "/polymythseminars/feeds/confirmed.ics"
     },
@@ -25,6 +27,7 @@
       "label_en": "Unconfirmed listings",
       "label_fr": "Fiches non confirmées",
       "count": 566,
+      "calendar_count": 566,
       "rss": "/polymythseminars/feeds/unconfirmed.xml",
       "ics": "/polymythseminars/feeds/unconfirmed.ics"
     },
@@ -33,7 +36,8 @@
       "label": "Learning, lectures, workshops, and readings",
       "label_en": "Learning, lectures, workshops, and readings",
       "label_fr": "Apprentissage, conférences, ateliers et lectures",
-      "count": 811,
+      "count": 812,
+      "calendar_count": 807,
       "rss": "/polymythseminars/feeds/learning.xml",
       "ics": "/polymythseminars/feeds/learning.ics"
     },
@@ -43,6 +47,7 @@
       "label_en": "Arts, festivals, exhibitions, performances, and screenings",
       "label_fr": "Arts, festivals, expositions, spectacles et projections",
       "count": 710,
+      "calendar_count": 710,
       "rss": "/polymythseminars/feeds/arts.xml",
       "ics": "/polymythseminars/feeds/arts.ics"
     },
@@ -52,6 +57,7 @@
       "label_en": "Civic action and community listings",
       "label_fr": "Actions civiques et fiches communautaires",
       "count": 250,
+      "calendar_count": 250,
       "rss": "/polymythseminars/feeds/civic.xml",
       "ics": "/polymythseminars/feeds/civic.ics"
     },
@@ -60,7 +66,8 @@
       "label": "Applications, calls, competitions, fellowships, and funding",
       "label_en": "Applications, calls, competitions, fellowships, and funding",
       "label_fr": "Candidatures, appels, concours, bourses et financement",
-      "count": 320,
+      "count": 321,
+      "calendar_count": 316,
       "rss": "/polymythseminars/feeds/opportunities.xml",
       "ics": "/polymythseminars/feeds/opportunities.ics"
     },
@@ -70,6 +77,7 @@
       "label_en": "Toronto listings",
       "label_fr": "Fiches de Toronto",
       "count": 772,
+      "calendar_count": 772,
       "rss": "/polymythseminars/feeds/toronto.xml",
       "ics": "/polymythseminars/feeds/toronto.ics"
     },
@@ -79,6 +87,7 @@
       "label_en": "Kingston to Montréal corridor",
       "label_fr": "Corridor de Kingston à Montréal",
       "count": 214,
+      "calendar_count": 214,
       "rss": "/polymythseminars/feeds/corridor.xml",
       "ics": "/polymythseminars/feeds/corridor.ics"
     },
@@ -88,6 +97,7 @@
       "label_en": "Montréal listings",
       "label_fr": "Fiches de Montréal",
       "count": 158,
+      "calendar_count": 158,
       "rss": "/polymythseminars/feeds/montreal.xml",
       "ics": "/polymythseminars/feeds/montreal.ics"
     },
@@ -97,6 +107,7 @@
       "label_en": "French-language listings",
       "label_fr": "Fiches de langue française",
       "count": 81,
+      "calendar_count": 81,
       "rss": "/polymythseminars/feeds/fr.xml",
       "ics": "/polymythseminars/feeds/fr.ics"
     }

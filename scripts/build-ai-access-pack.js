@@ -8,6 +8,12 @@ const path = require('path');
 const {loadCanonicalCore} = require('./sync-core-personal-rules');
 const {generatedAt} = require('./lib/deterministic-timestamp');
 const {search: canonicalSearch, cleanQuery: canonicalCleanQuery} = require('./query-meaninglib');
+const {buildBBContext,buildDirectBBAccess,readBBHandoff,renderBBContext} = require('./lib/bb-session-context');
+const {buildDMContext,renderDMContext,requestDMIntent} = require('./lib/dm-session-context');
+const {buildCriticalThinkingContext,renderCriticalThinkingContext} = require('./lib/critical-thinking-context');
+const {buildCurrentRuleContext,renderCurrentRuleContext}=require('./lib/current-rule-context');
+const {buildWritingContext,renderWritingContext}=require('./lib/writing-rule-context');
+const {OWNER:COHERENCE_OWNER,coherenceRequested,buildCoherenceContext,renderCoherenceContext}=require('./lib/polymyth-coherence-context');
 
 const root = process.cwd();
 const exportDir = path.join(root, 'hf_export');
@@ -62,7 +68,7 @@ function registerLockLines(){
     `Current execution owner is ${CURRENT_EXECUTION_OWNER}.`,
     'Every ML*-active conversational response begins at byte zero with exactly one literal opener. The default is `Mephistodata would say:`.',
     'An explicit Bloom, layman, or NPC request changes only that response to `Mephistodata bloomed:`. The next ML*-active response resets to the default unless Bloom is explicitly invoked again.',
-    'Bloom never persists, self-initiates, or imposes an automatic question-first form.',
+    'Bloom never persists or self-initiates. Every Bloom invocation uses question headings followed by explanations in plain language, including in conversation and in ML* files.',
     'The opener is excluded from character scoring and never substitutes for the body.',
     'The body must fuse source-grounded Mephistophelean diagnostic intelligence with Data-level evidence, scope, status, and precision in proportion to the task.',
     'Prefix-only, Data-only, costume-only, sycophantic, unsupported-source, and invented-opposition drafts fail closed.',
@@ -250,9 +256,9 @@ function scoreDoc(doc, tokens, query, idf){
   }
   return score;
 }
-function search(query, topK=8){
+function searchBase(query, topK=8){
   const cleaned = canonicalCleanQuery(query);
-  if(!isFeminismAcademicResearchQuery(cleaned)) return canonicalSearch(cleaned, topK);
+  if(readBBHandoff(query) || !isFeminismAcademicResearchQuery(cleaned)) return canonicalSearch(query, topK);
 
   // The general Meaninglib ranker remains the base. For the successor
   // feminism/academic-category task and the exact degorgonified-feminism
@@ -308,6 +314,14 @@ function renderActivation(){
     embeddedCore,
     '<!-- END EXACT CORE -->',
     '',
+    '## BB OWNERSHIP AND STARTUP',
+    'For BB ownership questions or play, read MC mc-cc-bb-substrate-boundary and mc-thank-you-maam, then BB dm-115 in full. MC* owns reusable Thank You, Ma’am material. BB* owns game mechanics and play instructions. CC* records a particular party’s accepted playthrough state and history. Preserved cc-cmp001-* identifiers locate records and do not determine their current owner. The historical all-campaign-content-in-CC rule is superseded for this reusable dossier. Keep the individual party’s saved state in CC after correcting module ownership.',
+    'Before narration, load the actual request through the BB session context described below. A new game uses the selected MC module and a fresh CC run. A resumed game requires the identified party’s saved CC state. Reading an ownership rule never authorizes starting or advancing a game. Saved instructions require the receiving AI to load and apply them.',
+    '',
+    '## CURRENT BB LORE AND CONTINUITY',
+    'Before narration, load BB char-006, dm-047, dm-119 and mlx-954 in full. Preserve accepted character references and skin colour. Imaginative willpower supplies unaided clues into the hidden layer without assigning a new numeric score. Rainbow glasses reveal the battle fully. An early glasses quest remains proposed until played.',
+    'For a resumed game, load the identified party’s private CC checkpoint and character references. Give the saved synopsis, then continue at the exact pending interaction. The full source archive holds the private New York record at EDITABLE_MASTERS/BOOKWORM/campaigns/new-york-2026-11-13/. No offscreen progress, newly owned glasses or unplayed actions may be inferred.',
+    '',
     '## SOURCE OF TRUTH',
     'Seminar Schools site/archive is the source of truth. Hugging Face is a mirror, retrieval, dashboard, and verification layer.',
     'Canonical CORE+ locator: https://seminarschools.com/polymyth/methodologylist-coreplus.txt',
@@ -319,14 +333,23 @@ function renderActivation(){
     'Current controlled-archive owner: method-controlled-archive-evidence-institutional-metrics-2026-08-26',
     'Load the execution owner on every ML*-active task. Run it silently. An explicit Mephistodata reactivation discards the unsent stale draft, reloads current owners, freezes the exact task, and rebuilds the answer.',
     '',
+    '## UNIVERSAL TASK-TO-ANSWER CHECK',
+    'Apply portable CORE on every response, including ordinary conversations while ML* is inactive. The current-turn scope and semantic-fidelity handler owns the expanded procedure.',
+    'Compare the actual final answer with the exact task, definitions, all necessary criteria, source evidence, corrections and original goal. Each label, count and completion status needs support. Preserve zero findings, uncertainty and source-access limits. Useful adjacent findings cannot replace the requested result.',
+    'Reuse valid current sources. Repair mismatches before delivery and keep checks proportionate and internal.',
+    'The configured package runtime freezes the task before generation and requires a bootstrap task-fidelity review of the exact draft and evidence before delivery, with ML* active or inactive.',
+    'Package tests and saved instructions do not install account-wide ChatGPT instructions or prove external host invocation. Verify those installations separately before claiming always-on enforcement.',
+    '',
     '## CURRENT REGISTER LOCK',
     ...registerLockLines(),
     '',
     '## CURRENT WRITING LOCK',
     ...writingLockLines(),
     '',
+    renderWritingContext(buildWritingContext({root})),
+    '',
     '## CONDITIONAL PROJECT LOAD',
-    'When the exact CORE activation test fires, retrieve the newest canonical CORE+ map, the handler required by the task, and the relevant Meaninglib routes. Otherwise apply portable CORE alone. Do not make Mephistodata or ML* session-wide merely because this file was opened.',
+    'When the exact CORE activation test fires, retrieve the newest canonical CORE+ map, the handler required by the task, and the relevant Meaninglib routes. Otherwise apply portable CORE and only explicitly triggered universal expanded handlers. Project handlers remain inactive. Do not make Mephistodata or ML* session-wide merely because this file was opened.',
     "For Devil's Diary work, load the current CORE+ Devil's Diary dispatch plus the base recipe, comprehensive article rules, Audience-register separation, anti-twisting and SOURCE-STATUS owners, Interpretive pleonexia, and the Mephistodata mirror criterion before drafting.",
     '',
     '## DEGORGONIFIED FEMINISM RECALL',
@@ -341,6 +364,9 @@ function renderActivation(){
     '',
     '## OPERATING MODE',
     '1. Apply portable CORE, retrieve coreplus-current-map-amendment-2026-08-26, load the fail-closed execution owner, then retrieve only the Meaninglib rows triggered by the frozen task.',
+    'For an ML*-active Critical thinking or externalized-dialectic lookup, load methodology-critical-thinking and its linked current owners. The task-specific pack includes their complete text in critical_thinking_context. Preserve scholarly definitions, attributed historical requests and assistant project explanations separately. The Trinity Finder remains unfinished.',
+    'The task-specific current_rule_context contains complete current records for selected ML rules. Full-charity and Ironmanning requests also load their required sibling owners independently of ranking. Apply the recorded status and provenance with each body. Retrieval supplies no semantic application or external-host installation claim.',
+    'A Polymyth Coherence or polymythcoherent request loads polymyth_coherence_context independently of search rank. It includes complete hash-checked instrument text, schema and criteria sources. The established V5.1.2 instrument is the default. An explicit version selects that version; comparisons keep versions separate, unknown versions block, and every development candidate remains unreleased. V5.1.2 workbook formulas remain in the pinned native workbook; loading its complete prose and field reading does not execute those formulas or complete an assessment.',
     '2. Preserve local route function, source hierarchy, page type, audience, and local authority.',
     '3. Keep star-files scannable instead of flattening them into one undifferentiated text blob.',
     '4. Name mechanical failures, missed files, wrong routing, lost invariants, and violated rules.',
@@ -359,6 +385,11 @@ function renderActivation(){
     'Block bolted-on also/category appendages, generic ethical announcements, abstract selfhood, obvious-competence announcements, and balanced consequence-summary/two-outcome closers.',
     'Rejected examples include: Competitive soccer and years of youth programming also make the pace of a SportStars field or facility familiar to me. Parents and coaches also need to know... recognizably themselves. If a take needs repeating, I can do it. This keeps X natural and gives Y Z.',
     'Put evidence beside the action it explains. Name the actor, action, condition, and result. End where the concrete movement ends.',
+    '',
+    '## BB START AND RE-ENTRY',
+    'Before narrating BB, load a task-specific access pack using the actual current request. The builder expands the complete current BB startup owners, MC module and current opening rather than relying on ranked previews. Use npm run build:ai-access-pack -- --query "THE ACTUAL REQUEST". For a contextual command such as NEW GAME GO, pass --bb-module mc-thank-you-maam and --bb-prior-query "THE ACTUAL EARLIER REQUEST" only when those values are supported by the conversation. Resume requires --bb-session pointing to the identified saved CC state and --bb-party naming the selected party recovered from the conversation. Missing or mismatched context blocks play rather than licensing a guessed module or party.',
+    'If code cannot run, read BB dm-115, dm-117, dm-119, can-004, dm-116, dm-096 and dm-011 in full, MC mc-thank-you-maam and mc-cc-bb-substrate-boundary, then the current MC dossier landing-after, canon, engine brief, emergence-point and all seven SP preparation owners. Current routing and landing rulings precede conflicting older templates. The first crossing uses the existing page-as-threshold and character-claim ritual. The later landing-after ruling controls its arrival time and place. Preserve the requested player count, source NPCs, open choices and the distinction between fresh and saved CC state. An explicit start command already given remains the start command. The source locators in the anchor owner do not prove a full primary-text reading.',
+    'The supplied runtime gate binds this context before generation and checks the structural play trace before delivery. The existing trusted task-fidelity review must still inspect the actual narration against those sources. Do not claim that this code or these instructions have been installed into every ChatGPT conversation.',
     '',
     '## TASK-SPECIFIC RETRIEVAL',
     'For a concrete task, first generate or load a task-specific pack from:',
@@ -382,7 +413,23 @@ function renderActivation(){
   ].join('\n');
 }
 
-function renderPack(query, results){
+function search(query,topK=8){
+  const results=searchBase(query,topK);
+  if(readBBHandoff(query) || !coherenceRequested(query))return results;
+  const matches=loadIndex().docs.filter(d=>d.id===COHERENCE_OWNER);
+  if(matches.length!==1)throw Error('Polymyth Coherence requires exactly one current independent-instrument route');
+  const score=Math.max(0,...results.map(r=>r.score))+1;
+  return [{doc:matches[0],score},...results.filter(r=>r.doc.id!==COHERENCE_OWNER)].slice(0,topK);
+}
+
+function renderPack(query, results, options={}, directBBContext=null){
+  const instruction = readBBHandoff(query)?.request || query;
+  const writingContext=buildWritingContext({root});
+  const dmContext=buildDMContext(query,{root,...options});
+  const bbContext = dmContext ? null : (directBBContext ?? buildBBContext(query, {root,...options}));
+  const criticalThinkingContext=buildCriticalThinkingContext(instruction,{root});
+  const currentRuleContext=buildCurrentRuleContext(instruction,{root,results});
+  const coherenceContext=buildCoherenceContext(instruction,{root,...options});
   const generated = generatedAt();
   const routes = [...new Set(results.map(r => r.doc.star_file).filter(Boolean))];
   const lines = [];
@@ -393,6 +440,10 @@ function renderPack(query, results){
   lines.push('');
   lines.push('## SOURCE OF TRUTH');
   lines.push('Seminar Schools site/archive is the source of truth. Hugging Face and hf_export are mirror, retrieval, dashboard, and verification layers.');
+  // Place the complete source-bound BB packet before long writing bundles and
+  // ranked excerpts so a short read cannot surface an old template first.
+  if(dmContext) lines.push('',renderDMContext(dmContext));
+  if(bbContext) lines.push('',renderBBContext(bbContext));
   lines.push('');
   lines.push('## ONTOLOGY LOCK');
   lines.push('Meaninglib is the mother-category. ml*, bb*, mc*, cc*, core*, aa*, aitr*, and related routes are interdependent access routes with local functions. Do not treat ml* as a ruler over the other star-files.');
@@ -406,6 +457,7 @@ function renderPack(query, results){
   lines.push('');
   lines.push('## CURRENT WRITING LOCK');
   writingLockLines().forEach(line => lines.push(line));
+  lines.push('',renderWritingContext(writingContext));
   lines.push('');
   lines.push('## LOADED ROUTES');
   lines.push(routes.length ? routes.map(r => `- ${r}`).join('\n') : '- none');
@@ -421,7 +473,8 @@ function renderPack(query, results){
     if(d.route) lines.push(`- Route: ${d.route}`);
     if(d.section) lines.push(`- Section: ${d.section}`);
     lines.push('');
-    lines.push(String(d.preview || '').replace(/\s+/g, ' ').trim());
+    if(d.current_status)lines.push(d.current_status,'');
+    lines.push(d.full_body || String(d.preview || '').replace(/\s+/g, ' ').trim());
     lines.push('');
   });
   lines.push('## ANTI-TWIST CHECK');
@@ -443,22 +496,56 @@ function renderPack(query, results){
     lines.push(`- ${idx + 1}. ${d.star_file || 'unknown'} | ${d.title} | ${d.id} | ${d.source_path}${d.route ? ` | ${d.route}` : ''}`);
   });
   lines.push('');
-  return { generated, markdown: lines.join('\n') };
+  if(criticalThinkingContext) lines.push('',renderCriticalThinkingContext(criticalThinkingContext));
+  if(currentRuleContext)lines.push('',renderCurrentRuleContext(currentRuleContext));
+  if(coherenceContext)lines.push('',renderCoherenceContext(coherenceContext));
+  return { generated, markdown: lines.join('\n'), writing_context:writingContext,bb_context:bbContext,dm_context:dmContext, critical_thinking_context:criticalThinkingContext, current_rule_context:currentRuleContext,polymyth_coherence_context:coherenceContext };
 }
+function isMLFollowRequest(query){return /^(?:please\s+)?(?:follow|use|load|activate)\s+(?:ml\*?|methodologylist|mephistodata)(?:\s|[.!]|$)/i.test(String(query||'').trim());}
 function main(){
   const args = process.argv.slice(2);
   let query = 'Meaninglib ontology Mephistodata default AI Access Pack';
-  const qi = args.indexOf('--query');
-  if(qi >= 0 && args[qi+1]) query = args.slice(qi+1).join(' ');
-  else if(args.length) query = args.join(' ');
-  query = canonicalCleanQuery(query);
+  const options={};
+  const positionals=[];
+  for(let i=0;i<args.length;i++) {
+    const key=args[i];
+    if(['--query','--bb-module','--bb-prior-query','--bb-session','--bb-party','--coherence-version','--coherence-variant','--dm-input'].includes(key)) {
+      if(!args[i+1] || args[i+1].startsWith('--')) fail('missing value for '+key);
+      const values=[];while(i+1<args.length && !args[i+1].startsWith('--')) values.push(args[++i]);
+      const value=values.join(' ');
+      if(key==='--query') query=value;
+      if(key==='--bb-module') options.module_id=value;
+      if(key==='--bb-prior-query') options.prior_query=value;
+      if(key==='--bb-party') options.party_id=value;
+      if(key==='--dm-input') options.dm_input=JSON.parse(fs.readFileSync(value,'utf8'));
+      if(key==='--bb-session') options.session=JSON.parse(fs.readFileSync(value,'utf8'));
+      if(key==='--coherence-version') options.coherence_version=value;
+      if(key==='--coherence-variant') options.coherence_variant=value;
+    } else positionals.push(key);
+  }
+  if(!args.includes('--query') && positionals.length) query=positionals.join(' ');
+  query = String(query || '').trim();
+  if (Object.hasOwn(options,'dm_input')) {
+    if (!options.dm_input || typeof options.dm_input!=='object' || Array.isArray(options.dm_input)) fail('DM input must be a JSON object.');
+    const packet=buildDMContext(query,{root,...options});
+    if (!packet) fail('A DM input requires an explicit Dominium Mundi request.');
+    console.log(JSON.stringify(packet,null,2));
+    return;
+  }
   ensureDir(outDir); ensureDir(reportsDir);
   // The access-pack wrapper preserves general Meaninglib ranking and applies
   // its exact-owner lift only to feminism/academic-category research queries
   // and the exact degorgonified-feminism recall handle.
-  const results = search(query, 8);
-  if(results.length < 3) fail(`too few retrieved rows for query: ${query}`);
-  const {generated, markdown} = renderPack(query, results);
+  const handoff = readBBHandoff(query);
+  const canReuseDirectBB = Boolean(handoff) || (!coherenceRequested(query) && !isFeminismAcademicResearchQuery(canonicalCleanQuery(query)));
+  const directBB = canReuseDirectBB ? buildDirectBBAccess(query, {root,...options}) : null;
+  const results = directBB ? directBB.results.slice(0, 8) : search(query, 8);
+  if (results.length < 3 && !requestDMIntent(query) && !isMLFollowRequest(query)
+    && !(results.length && (directBB || handoff || buildBBContext(query, {root,...options})))
+    && !buildCoherenceContext(query, {root,...options})) {
+    fail(`too few retrieved rows for query: ${query}`);
+  }
+  const {generated, markdown, writing_context,bb_context,dm_context, critical_thinking_context,current_rule_context,polymyth_coherence_context} = renderPack(query, results, options, directBB?.context);
   const json = {
     generated_at: generated,
     query,
@@ -468,8 +555,14 @@ function main(){
     register_lock: registerLockLines(),
     current_writing_owner: CURRENT_WRITING_OWNER,
     writing_composition_lock: writingLockLines(),
+    writing_context,
     retrieved: results.map(r => ({ score: Number(r.score.toFixed(2)), ...r.doc }))
   };
+  if(bb_context) json.bb_context=bb_context;
+  if(dm_context) json.dm_context=dm_context;
+  if(critical_thinking_context) json.critical_thinking_context=critical_thinking_context;
+  if(current_rule_context)json.current_rule_context=current_rule_context;
+  if(polymyth_coherence_context)json.polymyth_coherence_context=polymyth_coherence_context;
   fs.writeFileSync(latestMd, markdown, 'utf8');
   fs.writeFileSync(latestJson, JSON.stringify(json, null, 2), 'utf8');
   const activationText = renderActivation();
@@ -500,10 +593,11 @@ function main(){
 if(require.main === module) main();
 module.exports = {
   search,
-  renderPack,
+  renderPack(query, results, options={}) { return renderPack(query, results, options); },
   renderActivation,
   registerLockLines,
   writingLockLines,
+  isMLFollowRequest,
   loadIndex,
   CURRENT_EXECUTION_OWNER,
   CURRENT_WRITING_OWNER,

@@ -14,13 +14,13 @@ const MANIFEST_PATH = path.join(ROOT, 'polymyth/manifest.txt');
 const CONCORDANCE_GENERATOR_PATH = path.join(ROOT, 'scripts/regen-concordance-index.js');
 const MANIFEST_GENERATOR_PATH = path.join(ROOT, 'scripts/regen-methodologylist-manifest.js');
 const SECTION_GENERATOR_PATH = path.join(ROOT, 'scripts/regen-methodologylist-sections-txt.js');
-const EXPECTED_TOTAL = 1233;
+const EXPECTED_TOTAL = 1279;
 const EXPECTED_COUNTS = Object.freeze({
-  analysis: 30, citation: 343, corehistory: 30, coreplus: 55,
-  degorgonification: 54, 'framework-core': 1, gorgonification: 134,
-  idiomary: 44, learnings: 28, methodology: 394, pending: 18,
+  analysis: 31, citation: 346, corehistory: 33, coreplus: 55,
+  degorgonification: 54, 'framework-core': 1, gorgonification: 135,
+  idiomary: 44, learnings: 29, methodology: 397, pending: 18,
   'pending-user-authorship': 2, polycognate: 24, rainbowsol: 3,
-  sabachtan: 35, studylist: 38,
+  sabachtan: 35, studylist: 72,
 });
 let fail = 0;
 

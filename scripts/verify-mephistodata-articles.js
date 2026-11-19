@@ -68,7 +68,7 @@ if (manifest) {
   if (update.distinct_publication_dates !== true) {
     failures.push('release manifest does not certify distinct article dates');
   }
-  if (JSON.stringify(update.articles) !== JSON.stringify(EXPECTED)) {
+  if (!require('node:util').isDeepStrictEqual(update.articles, EXPECTED)) {
     failures.push('release manifest article registry differs from the accepted article set');
   }
 }

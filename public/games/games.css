@@ -1,0 +1,20 @@
+body{color-scheme:dark;margin:0;background:#10171b;color:#eeeade;font-family:Georgia,serif;line-height:1.75}*{box-sizing:border-box}a{color:#a5d6cc;text-underline-offset:.2em}a:focus-visible{outline:2px solid #f4e1ac;outline-offset:5px}main{max-width:1080px;margin:auto;padding:40px 28px 70px}.trail,.eyebrow,.status,.branch-label{font:12px/1.6 ui-monospace,monospace}.trail{display:flex;gap:18px;flex-wrap:wrap}header{margin:45px 0}h1{font-size:clamp(42px,6vw,76px);font-weight:400;line-height:1.05;margin:12px 0 25px}header p{max-width:750px;font-size:20px;color:#b8c9ce}.game-tree{list-style:none;padding:0;margin:35px 0}.game-tree>li{position:relative;margin:0;padding:0 0 45px 36px;border-left:1px solid #677d81}.game-tree>li:before{content:'';position:absolute;left:-6px;top:12px;width:10px;height:10px;border:1px solid #d4b876;border-radius:50%;background:#10171b}.game-tree>li:after{content:'';position:absolute;left:6px;top:17px;width:21px;border-top:1px solid #677d81}.game-tree h2{font-size:30px;font-weight:400;margin:0}.status{color:#cabb92;display:block;margin:3px 0 12px}.game-tree p{max-width:760px;color:#bec9cd;margin:10px 0 20px}summary{cursor:pointer;color:#a5d6cc;margin:8px 0}summary:focus-visible{outline:2px solid #f4e1ac;outline-offset:5px}.branches{list-style:none;padding:0 0 0 20px;border-left:1px solid #3d555d;max-width:790px}.branches>li{position:relative;padding:8px 0 8px 20px}.branches>li:before{content:'';position:absolute;left:-20px;top:23px;width:27px;border-top:1px solid #3d555d}.branches a{font-size:17px}.branches small{display:block;color:#a9b8bf;max-width:680px;font:13px/1.65 system-ui,sans-serif}.pending{border-top:1px solid #4a5c64;padding-top:28px}.pending ul{columns:2;padding-left:20px}.pending li{break-inside:avoid;margin:10px 0}.source-links{margin-top:30px}.source-links a{margin-right:20px}@media(max-width:620px){main{padding:24px 18px}.game-tree>li{padding-left:25px}.game-tree>li:after{width:12px}.branches{padding-left:14px}.branches>li:before{left:-14px;width:22px}.pending ul{columns:1}}@media print{body{background:white;color:black}a{color:black}.game-tree>li:before{background:white}.status,.game-tree p,.branches small,header p{color:#333}}
+.game-first-action{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:.48rem .85rem;background:#a5d6cc;color:#10171b;font-weight:700;text-decoration:none}
+.game-first-action:hover{text-decoration:underline}
+.game-tree>li>.game-first-action{margin-bottom:.7rem}
+.game-intro-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.3rem}
+.dm-setup>p,.dm-mode{max-width:72ch}
+.dm-mode{padding:1rem 0;border-block-start:1px solid #4a5c64}
+.dm-mode h3{margin:0 0 .4rem}
+.dm-mode p{margin:.4rem 0}
+.dm-setup .trail{margin:0 0 1.2rem}
+@media print{.game-first-action{min-height:0;background:none;color:#000;border:1px solid #000}}
+
+
+.game-categories{display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin:0 0 2.25rem}
+.game-group{border-top:1px solid #4a5c64;padding-top:1rem;margin-top:2rem}
+.game-group>h2{font-size:clamp(1.45rem,3vw,2rem);margin:0}
+.game-tree h3{font-size:1.65rem;font-weight:400;margin:0}
+.game-tree>li{padding-bottom:1.5rem}
+.game-tree>li .status{margin-bottom:.5rem}
+

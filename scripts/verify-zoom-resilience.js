@@ -20,7 +20,7 @@ function walk(dir, acc = []) {
   return acc;
 }
 function rel(p) { return path.relative(ROOT, p).replace(/\\/g, '/'); }
-const htmls = walk(ROOT);
+const htmls = require('./lib/current-html-files').currentHtmlFiles(ROOT);
 const errors = [];
 const warnings = [];
 const alivePath = path.join(ROOT, 'css', 'alive.css');

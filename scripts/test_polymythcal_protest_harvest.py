@@ -380,6 +380,9 @@ class DiscoveryTests(unittest.TestCase):
         """
         config = source(events_url=listing_url)
         del config["platform_adapter"]
+        # Keep this URL-selection fixture tied to its dated announcement.
+        # Year inference against the live clock is tested separately.
+        config["_announcement_reference"] = "2026-08-20T12:00:00-04:00"
         result = crawl_source(
             config,
             fetcher=FakeFetcher(

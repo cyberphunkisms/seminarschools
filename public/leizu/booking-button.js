@@ -19,6 +19,9 @@
     var value = null;
     if(name === 'selected' && typeof selected !== 'undefined') value = selected;
     if(name === 'eslSelected' && typeof eslSelected !== 'undefined') value = eslSelected;
+    if(name === 'inPersonFlagged' && typeof inPersonFlagged !== 'undefined') value = inPersonFlagged;
+    if(name === 'eslIntensiveGoals' && typeof eslIntensiveGoals !== 'undefined') value = eslIntensiveGoals;
+    if(name === 'paperFlagged' && typeof paperFlagged !== 'undefined') value = paperFlagged;
     return value instanceof Set ? Array.from(value) : [];
   }
   function currentPickerState(){
@@ -28,7 +31,7 @@
     if(['forest','ib','ossd'].indexOf(path) === -1) path = '';
     var lang = String(document.documentElement.getAttribute('data-lang') || 'en').toLowerCase();
     if(['en','fr','zh','zhs','fa'].indexOf(lang) === -1) lang = 'en';
-    return {courseIds:courseIds, eslCourseIds:eslCourseIds, path:path, lang:lang};
+    return {courseIds:courseIds, eslCourseIds:eslCourseIds, path:path, lang:lang, eslGoals:readSelectedSet('eslIntensiveGoals'), deepMastery:typeof eslIntensiveDeepMastery !== 'undefined' && eslIntensiveDeepMastery, inPersonCourseIds:readSelectedSet('inPersonFlagged').filter(id=>courseIds.includes(id)), paperCourseIds:readSelectedSet('paperFlagged').filter(id=>courseIds.includes(id))};
   }
   function buildIntakeUrl(options){
     options = options || {};
@@ -43,6 +46,15 @@
     var languageSegments = {fr:'fr',zh:'zh-hant',zhs:'zh-hans',fa:'fa'};
     if(courses.length) params.set('courses', courses.join(','));
     if(esl.length) params.set('esl_courses', esl.join(','));
+    const inPerson = sanitizeIds(options.inPersonCourseIds).filter(id=>courses.includes(id));
+    const paper = sanitizeIds(options.paperCourseIds).filter(id=>inPerson.includes(id));
+    if(inPerson.length) params.set('in_person', inPerson.join(','));
+    if(paper.length) params.set('paper', paper.join(','));
+    if(courses.includes('e6')){
+      const goals = sanitizeIds(options.eslGoals).filter(id=>['ielts','toefl','osslt','univ','business'].includes(id));
+      if(options.deepMastery === true) params.set('deep_mastery','1');
+      else if(goals.length) params.set('esl_goals',goals.join(','));
+    }
     if(['forest','ib','ossd'].indexOf(path) !== -1) params.set('path', path);
     if(['fr','zh','zhs','fa'].indexOf(lang) !== -1) params.set('lang', lang);
     var intakePath = languageSegments[lang]
@@ -69,16 +81,23 @@
       source: link.dataset.intakeSource || parsed.searchParams.get('source') || ''
     };
   }
+  function paymentKeyForState(state){
+    var yearTier = state.path === 'forest' ? 'forest' : null;
+    var modeElement = document.querySelector('[data-year-payment-mode]');
+    var yearMode = modeElement && /^(upfront|two|term|monthly)$/.test(modeElement.value) ? modeElement.value : 'monthly';
+    return getPaymentKeyForCart(state.courseIds, {yearTier:yearTier, yearMode:yearMode});
+  }
   function refreshIntakeCtas(){
     var state = currentPickerState();
-    document.querySelectorAll('a[data-payment-key],a[data-intake-source],a[href^="/leizu/"][href*="/intake/"],a[href^="/leizu/intake"]').forEach(function(link){
-      var intent = intentForLink(link);
+    document.querySelectorAll('a[data-action="book"],a[data-payment-key],a[data-intake-source],a[href^="/leizu/"][href*="/intake/"],a[href^="/leizu/intake"]').forEach(function(link){
+      var intent = link.dataset.action === 'book' ? {tier:paymentKeyForState(state), source:''} : intentForLink(link);
       if(intent.tier && !productFor(intent.tier)) return;
       link.href = buildIntakeUrl({
         tier:intent.tier,
         source:intent.source,
         courseIds:state.courseIds,
         eslCourseIds:state.eslCourseIds,
+        inPersonCourseIds:state.inPersonCourseIds, paperCourseIds:state.paperCourseIds, eslGoals:state.eslGoals, deepMastery:state.deepMastery,
         path:state.path,
         lang:state.lang
       });
@@ -88,15 +107,11 @@
     var bookButton = document.querySelector('[data-action="book"]');
     if(!bookButton || bookButton.dataset.leizuWired === 'true') return;
     bookButton.dataset.leizuWired = 'true';
-    bookButton.removeAttribute('href');
     bookButton.addEventListener('click', function(e){
-      e.preventDefault();
       var state = currentPickerState();
-      var yearTier = state.path === 'forest' ? 'forest' : null;
-      var modeElement = document.querySelector('[data-year-payment-mode]');
-      var yearMode = modeElement && /^(upfront|two|term|monthly)$/.test(modeElement.value) ? modeElement.value : 'monthly';
-      var paymentKey = getPaymentKeyForCart(state.courseIds, {yearTier:yearTier, yearMode:yearMode});
+      var paymentKey = paymentKeyForState(state);
       if(!paymentKey && state.courseIds.length === 0 && state.eslCourseIds.length === 0 && !state.path){
+        e.preventDefault();
         var notice = document.getElementById('selection-notice');
         if(notice){ notice.hidden=false; notice.textContent='Choose at least one subject before continuing.'; }
         var subjects = document.getElementById('subjects');
@@ -105,7 +120,7 @@
       }
       var notice = document.getElementById('selection-notice');
       if(notice) notice.hidden=true;
-      window.location.assign(buildIntakeUrl({tier:paymentKey,courseIds:state.courseIds,eslCourseIds:state.eslCourseIds,path:state.path,lang:state.lang}));
+      bookButton.href = buildIntakeUrl({...state, tier:paymentKey});
     });
   }
   window.LEIZU_BUILD_INTAKE_URL = buildIntakeUrl;

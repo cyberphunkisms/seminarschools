@@ -18,6 +18,7 @@ const intake = read('leizu/intake/index.html');
 const verifier = read('netlify/functions/leizu-verify-payment.mjs');
 const cal = read('netlify/functions/cal-booking-webhook.mjs');
 const stripe = read('netlify/functions/stripe-payment-webhook.mjs');
+const workClaims = read('netlify/functions/_leizu-work-claims.mjs');
 const common = read('netlify/functions/_leizu-payment-common.mjs');
 const netlify = read('netlify.toml');
 const env = read('netlify.env.example');
@@ -43,7 +44,7 @@ assert(stripe.includes("req.headers.get('stripe-signature')"), 'Stripe webhook d
 assert(stripe.includes('STRIPE_WEBHOOK_SECRET'), 'Stripe webhook is missing STRIPE_WEBHOOK_SECRET.');
 assert(stripe.includes('checkout.session.completed'), 'Stripe webhook does not handle checkout.session.completed.');
 assert(stripe.includes('checkout.session.async_payment_succeeded'), 'Stripe webhook does not handle delayed-payment completion.');
-assert(stripe.includes('{onlyIfNew:true}'), 'Stripe webhook does not deduplicate Stripe events.');
+assert(stripe.includes('claimWork(store, eventKey)') && workClaims.includes('{onlyIfNew:true}') && workClaims.includes('onlyIfMatch:previous.etag'), 'Stripe webhook does not atomically deduplicate events or reclaim interrupted processing.');
 assert(stripe.includes('claimReference(store, record)'), 'Stripe webhook does not enforce one paid session per intake reference.');
 
 assert(cal.includes('bookingReference(payload)'), 'Cal.com webhook does not require a Leizu booking reference.');
@@ -59,7 +60,7 @@ assert(netlify.includes('from = "/api/stripe-payment-webhook"'), 'Netlify is mis
 assert(netlify.includes('[functions]'), 'Netlify functions directory is not configured in the [functions] section.');
 const canonicalBuild = `${packageDoc.scripts?.build || ''}\n${packageDoc.scripts?.['build:locked'] || ''}`;
 const requiredNetlifyBuild = 'python3 -m pip install --disable-pip-version-check --no-input '
-  + '--require-hashes --requirement requirements-audit.lock && npm run build';
+  + '--require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock && npm run build';
 assert(netlify.includes('publish = "public"') && (/build-public-deploy\.js/.test(netlify) || (netlify.includes(`command = "${requiredNetlifyBuild}"`) && /build-public-deploy\.js/.test(canonicalBuild))), 'Netlify publish directory must be generated /public through the canonical build so the full zip root remains archival and safe.');
 assert(env.includes('STRIPE_WEBHOOK_SECRET='), 'Environment example is missing STRIPE_WEBHOOK_SECRET.');
 assert(setup.includes('/api/stripe-payment-webhook'), 'Setup guide is missing the Stripe webhook step.');

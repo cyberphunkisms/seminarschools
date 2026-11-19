@@ -70,10 +70,11 @@ const guardedScanners = [
 ];
 for (const rel of guardedScanners) {
   const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-  if (
+  const delegated = rel === 'scripts/verify-asset-weights.js' && text.includes("require('./lib/catalogue-public-asset-transition')") && text.includes('publishedRows(ROOT)') && fs.readFileSync(path.join(ROOT,'scripts/lib/catalogue-public-asset-transition.js'),'utf8').includes("require('../repository-walk-policy')") && fs.readFileSync(path.join(ROOT,'scripts/lib/catalogue-public-asset-transition.js'),'utf8').includes('isGeneratedDependencyDirectory(entry.name)');
+  if (!delegated && (
     !text.includes("require('./repository-walk-policy')")
     || !text.includes('isGeneratedDependencyDirectory(')
-  ) {
+  )) {
     failures.push(`${rel} does not use the repository walk policy`);
   }
 }

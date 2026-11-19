@@ -6,7 +6,7 @@
   # repository's audited Python runtime lives in a fully pinned, hash-locked
   # custom lockfile, so install that exact runtime before any Python-backed
   # build step runs.
-  command = "python3 -m pip install --disable-pip-version-check --no-input --require-hashes --requirement requirements-audit.lock && npm run build"
+  command = "node scripts/restore-upload-source.cjs && node scripts/verify-prebuilt-site.cjs"
   publish = "public"
   # Credit conservation (June 6 2026): skip the build entirely when a push
   # touches only workflow metadata, historical snapshots, scrape summaries,
@@ -60,19 +60,9 @@
 
 
 # Canonical reviews and references route.
-[[redirects]]
-  from = "/reviews"
-  to = "/reviews/"
-  status = 301
-  force = true
 
 # Canonical bookwormburrows pedagogical case. Explicitly normalize the bare path.
 
-[[redirects]]
-  from = "/bb/bbt"
-  to = "/bb/bbt/"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/bb/why"
@@ -767,3 +757,33 @@ from = "/.gitignore"
 to = "/404.html"
 status = 404
 force = true
+
+[[redirects]]
+  from = "/rpg"
+  to = "/games/"
+  status = 301
+
+[[redirects]]
+  from = "/rpg/"
+  to = "/games/"
+  status = 301
+
+[[redirects]]
+  from = "/reviews"
+  to = "/reviews/"
+  status = 301
+
+[[redirects]]
+  from = "/bb/bbt"
+  to = "/bb/bbt/"
+  status = 301
+
+[[redirects]]
+  from = "/rome"
+  to = "/rome/"
+  status = 301
+
+[[redirects]]
+  from = "/maps/china-roads"
+  to = "/maps/china-roads/"
+  status = 301

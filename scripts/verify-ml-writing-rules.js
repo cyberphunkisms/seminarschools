@@ -331,7 +331,7 @@ const expectedFixtureInventory = {
   rule_families: RULE_FAMILIES.length,
   detectors: Object.values(DETECTOR_CODES).length,
 };
-if (JSON.stringify(fixtureInventory) !== JSON.stringify(expectedFixtureInventory)) {
+if (!require('node:util').isDeepStrictEqual(fixtureInventory, expectedFixtureInventory)) {
   fail(`release manifest writing fixture inventory is stale with ${JSON.stringify(fixtureInventory)}`);
 }
 

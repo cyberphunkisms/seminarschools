@@ -119,6 +119,16 @@ function replaceJsonLdString(html,key,value){
   const escaped=String(key).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   return html.replace(new RegExp(`("${escaped}"\\s*:\\s*)"(?:\\\\.|[^"\\\\])*"`),`$1${JSON.stringify(value)}`);
 }
+function staticListingRow(event,locale='en'){
+  const french=locale==='fr';
+  const href=`/polymythseminars/${french?'fr/':''}events/${encodeURIComponent(event.id)}/`;
+  const action=(event.actions||[]).find(item=>item.kind!=='details'&&/^https:\/\//.test(item.url));
+  const title=action
+    ? `<a href="${esc(action.url)}" target="_blank" rel="noopener noreferrer"${contentLang(event)}>${esc(event.title)} <span class="pmd-external-mark" aria-hidden="true">↗</span><span class="sr-only"> (${french?'Nouvel onglet':'New tab'})</span></a>`
+    : `<span${contentLang(event)}>${esc(event.title)}</span>`;
+  const date=String(event.start||event.date||'').slice(0,10);
+  return `<li>${title}${date?` · ${esc(date)}`:''} · <a href="${href}">${french?'Fiche du calendrier':'Calendar record'}</a></li>`;
+}
 function buildRoutePage(slug, payload, locale='en'){
   const cfg=ROUTES[slug]; if(!cfg) throw new Error(`unknown Polymythcal route: ${slug}`);
   const french=locale==='fr';
@@ -152,9 +162,10 @@ function buildRoutePage(slug, payload, locale='en'){
   });
   html=html.replace(
     /<header class="(?:pmd|pm)-header">[\s\S]*?<\/header>/i,
-    `<header class="pmd-header"><p class="pmd-commons"><a href="/">Seminar Schools</a><span aria-hidden="true"> / </span><a href="/polymythcommons/">Polymyth Commons</a></p>
-<h1>${esc(copy.heading)}</h1>
-<p id="polymythContext">${esc(copy.description)}</p></header>`,
+    header => header.replace(
+      /<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>/i,
+      `<h1>${esc(copy.heading)}</h1><p id="polymythContext">${esc(copy.description)}</p>`,
+    ),
   );
   html=html.replace(
     /(<nav class="pmd-context-nav"[\s\S]*?<\/nav>)/i,
@@ -165,8 +176,8 @@ function buildRoutePage(slug, payload, locale='en'){
   html=html.replace(/<details class="pmd-focused"[\s\S]*?<\/details>/i,focusedRouteNavigation(slug,locale));
   html=html.replace(/<h2 id="(?:pmd|pm)ResultsTitle"(?:\s+tabindex="-1")?>[\s\S]*?<\/h2>/i,`<h2 id="pmdResultsTitle" tabindex="-1">${esc(copy.heading)}${french?' : fiches':' listings'}</h2>`);
   const events=(payload.events||[]).filter(e=>matchesRoute(e,slug)).filter(currentEvent).slice(0,40);
-  html=html.replace(/<section id="pmdFallback"[\s\S]*?<\/section>/i, `<section id="pmdFallback" class="pmd-fallback"><h2>${french?'Liens vers les fiches':'Listing links'}</h2><p>${french?'Sélection statique; les filtres se chargent avec JavaScript.':'Static selection; filters load with JavaScript.'}</p><ul>${events.slice(0,24).map(e=>`<li><a href="/polymythseminars/${french?'fr/':''}events/${encodeURIComponent(e.id)}/"${contentLang(e)}>${esc(e.title)}</a> · ${esc(String(e.date||'').slice(0,10))}</li>`).join('')}</ul></section>`);
-  const noScript=`<noscript><section class="pmd-noscript"><h2>${esc(copy.heading)}</h2><p>${french?'Ces fiches courantes sont accessibles sans JavaScript.':'These current listings are available without JavaScript.'}</p><!-- SS_STATIC_EVENTS_START --><ul>${events.map(e=>`<li><a href="/polymythseminars/${french?'fr/':''}events/${encodeURIComponent(e.id)}/"${contentLang(e)}>${esc(e.title)}</a> <span>${esc(String(e.start||e.date||'').slice(0,10))}</span></li>`).join('')}</ul><!-- SS_STATIC_EVENTS_END --><p><a href="/polymythseminars/${french?'fr/':''}subscribe/">${french?'Fils RSS et calendriers':'RSS and calendar feeds'}</a> · <a href="/sitemap/">${french?'Plan du site':'Site map'}</a></p></section></noscript>`;
+  html=html.replace(/<section id="pmdFallback"[\s\S]*?<\/section>/i, `<section id="pmdFallback" class="pmd-fallback"><h2>${french?'Liens vers les fiches':'Listing links'}</h2><p>${french?'Sélection statique; les filtres se chargent avec JavaScript.':'Static selection; filters load with JavaScript.'}</p><ul>${events.slice(0,24).map(e=>staticListingRow(e,locale)).join('')}</ul></section>`);
+  const noScript=`<noscript><section class="pmd-noscript"><h2>${esc(copy.heading)}</h2><p>${french?'Ces fiches courantes sont accessibles sans JavaScript.':'These current listings are available without JavaScript.'}</p><!-- SS_STATIC_EVENTS_START --><ul>${events.map(e=>staticListingRow(e,locale)).join('')}</ul><!-- SS_STATIC_EVENTS_END --><p><a href="/polymythseminars/${french?'fr/':''}subscribe/">${french?'Fils RSS et calendriers':'RSS and calendar feeds'}</a> · <a href="/sitemap/">${french?'Plan du site':'Site map'}</a></p></section></noscript>`;
   html=html.replace(/<noscript>[\s\S]*?<\/noscript>/i,noScript);
   html=replaceJsonLdString(html,'@id',`${url}#webpage`);
   html=replaceJsonLdString(html,'url',url);

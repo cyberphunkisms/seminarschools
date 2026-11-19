@@ -33,6 +33,8 @@ jobs:
         with:
           node-version: "24.14.0"
           cache: npm
+      - name: Restore packaged website source
+        run: node scripts/restore-upload-source.cjs
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
@@ -41,9 +43,10 @@ jobs:
           cache-dependency-path: |
             requirements-harvest.txt
             requirements-audit.lock
+            requirements-readers.lock
       - name: Install calendar dependencies
         run: |
-          python3 -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock
+          python3 -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
           npm ci --no-audit --no-fund
       - name: Install Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code@2.1.14
@@ -60,7 +63,7 @@ jobs:
           python3 scripts/validate-polymythcal.py
           npm run verify:calendar-data
       - name: Create publication pull request
-        if: success()
+        if: success() && steps.harvest_summary.outputs.degraded == 'false'
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -79,6 +82,8 @@ jobs:
           if-no-files-found: warn
           path: |
             data/harvest-runs/**
+            data/harvest-runs/*.json
+            data/harvest-runs/*.txt
             data/polymythcal-lifecycle-log.json
             data/polymythcal-lifecycle-state.json
       - name: Summarize harvest diagnostics

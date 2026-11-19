@@ -1,0 +1,65 @@
+{
+  "scope": "Additional interruption, shared-computer, print and transfer checks on the production creator",
+  "checks": [
+    {
+      "name": "a stale tab cannot overwrite another tab’s character edits",
+      "status": "fail",
+      "error": "undefined == 'Written in second tab'"
+    },
+    {
+      "name": "opening an identical second tab does not block ordinary saving",
+      "status": "pass"
+    },
+    {
+      "name": "a card cleared in another tab stays cleared",
+      "status": "fail",
+      "error": "'{\"version\":3,\"type\":\"bb_wormcard_save\",\"data\":{\"characterName\":\"Still open\"},\"timestamp\":1793028680657,\"currentState\":\"review\",\"stateHistory\":[],\"included\":[\"characterName\"],\"creationView\":{\"mode\":\"guided\",\"step\":0}}' == null"
+    },
+    {
+      "name": "failed previous-card storage keeps the current card before new-card",
+      "status": "fail",
+      "error": "'' == 'Keep this card'"
+    },
+    {
+      "name": "failed previous-card storage keeps the current card before apply-import",
+      "status": "fail",
+      "error": "'Replacement' == 'Keep this card'"
+    },
+    {
+      "name": "malformed previous-card sharing data cannot partly replace active answers",
+      "status": "fail",
+      "error": "'Corrupt previous' == 'Keep active'"
+    },
+    {
+      "name": "the direct print page uses the latest draft rather than an older preview",
+      "status": "fail",
+      "error": "The expression evaluated to a falsy value:\n\n  assert(text.includes('Latest draft'))\n"
+    },
+    {
+      "name": "direct printing defaults to excluding private and generated fields",
+      "status": "fail",
+      "error": "The expression evaluated to a falsy value:\n\n  assert(!('secret'in saved.data)&&!('email'in saved.data)&&!('xp'in saved.data))\n"
+    },
+    {
+      "name": "PDF saving captures the card at the click before its library loads",
+      "status": "fail",
+      "error": "'Changed later' == 'At click'"
+    },
+    {
+      "name": "copied answers retain the selected creation choices",
+      "status": "fail",
+      "error": "Make a D&D character"
+    },
+    {
+      "name": "a slow workshop PDF cannot replace a newer JSON card",
+      "status": "fail",
+      "error": "'Old delayed PDF' == 'New JSON'"
+    },
+    {
+      "name": "loading another workshop card does not mix in a previous character’s private answers",
+      "status": "fail",
+      "error": "The expression evaluated to a falsy value:\n\n  assert(!data.secret)\n"
+    }
+  ],
+  "errors": []
+}

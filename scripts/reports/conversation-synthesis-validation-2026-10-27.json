@@ -1,0 +1,110 @@
+{
+  "schema": "conversation-synthesis-validation-v1",
+  "date": "2026-10-27",
+  "canonical_archive_library_file_id": "libfile_08b0551ef0b0819190a92a05888c2118",
+  "newest_input_library_version": 27,
+  "newest_input_archive_sha256": "2592316918148cdc8ac16def0836af1a43fd65836abdfc309f1668a72df093e5",
+  "source_payload_preservation": {
+    "schema": "conversation-synthesis-payload-preservation-v1",
+    "input_branches": [
+      "v25",
+      "bb-startup-v26",
+      "sabachtan",
+      "stone",
+      "modular",
+      "snakelogic",
+      "canonical-v27"
+    ],
+    "source_payload_references": 151281,
+    "distinct_source_payload_hashes": 11817,
+    "preserved_object_count": 269,
+    "scope": "Every actual file payload in the recovered ZIPs and snapshotted Snakelogic directory can be recovered exactly from its original path or preserved hash object. Original source metadata and manifest defects retain their own evidence status.",
+    "new_objects_written": 0,
+    "restrictive_modes_restored": [
+      "scripts/reports/release-gate-report.json"
+    ]
+  },
+  "canonical_entries": 1275,
+  "original_canonical_owners_preserved": 1271,
+  "changed_existing_owners_since_common_v25_v26": 11,
+  "changed_existing_owners_since_latest_v27": 9,
+  "added_canonical_owners": 4,
+  "editable_masters_byte_identical": 116,
+  "reading_list_positions_preserved": 580,
+  "reading_list_uncertainty_labels_preserved": 177,
+  "optional_question_bank_entries_preserved": 120,
+  "focused_final_checks": [
+    {
+      "script": "verify-ml-charity-stone.js",
+      "passed": true,
+      "proof": "scripts/reports/conversation-synthesis-evidence-2026-10-27/final-verify-ml-charity-stone.js.log"
+    },
+    {
+      "script": "verify-ml-snakelogic-criterion.js",
+      "passed": true,
+      "proof": "scripts/reports/conversation-synthesis-evidence-2026-10-27/final-verify-ml-snakelogic-criterion.js.log"
+    },
+    {
+      "script": "verify-bb-modular.js",
+      "passed": true,
+      "proof": "scripts/reports/conversation-synthesis-evidence-2026-10-27/final-verify-bb-modular.js.log"
+    },
+    {
+      "script": "verify-bb-session-preservation.js",
+      "passed": true,
+      "proof": "scripts/reports/conversation-synthesis-evidence-2026-10-27/final-verify-bb-session-preservation.js.log"
+    },
+    {
+      "script": "verify-bb-creation-revision.js",
+      "passed": true,
+      "proof": "scripts/reports/conversation-synthesis-evidence-2026-10-27/final-verify-bb-creation-revision.js.log"
+    },
+    {
+      "script": "verify-core-coreplus-alignment.js",
+      "passed": true,
+      "proof": "scripts/reports/conversation-synthesis-evidence-2026-10-27/final-verify-core-coreplus-alignment.js.log"
+    },
+    {
+      "script": "verify-ml-execution-gates.js",
+      "passed": true,
+      "proof": "scripts/reports/conversation-synthesis-evidence-2026-10-27/final-verify-ml-execution-gates.js.log"
+    },
+    {
+      "script": "verify-conversation-synthesis.js",
+      "passed": true,
+      "proof": "scripts/reports/conversation-synthesis-evidence-2026-10-27/final-verify-conversation-synthesis.js.log"
+    }
+  ],
+  "behavioral_and_surface_checks": {
+    "bb_startup_cases": 72,
+    "modular_dom_checks": 24,
+    "ml_browser_checks": 30,
+    "task_fidelity_cases": 51,
+    "runtime_gate_cases": 152,
+    "pdf_fillable_fields_retained": 44,
+    "public_file_parity": 9843,
+    "focused_derived_rebuild_changed_payloads": 0
+  },
+  "focused_derived_fixed_point": {
+    "schema": "conversation-synthesis-derived-fixed-point-v1",
+    "scope": "Focused Methodologylist, text exports, concordance, Meaninglib dataset/search/access pack, Bookwormcard and public copies. This is not the full calendar/site canonical-build gate.",
+    "compared_payloads": 443,
+    "changed_payloads": [],
+    "passed": true
+  },
+  "unresolved": {
+    "full_site_certification": "Not certified. The rendered geometry gate reports 1200 ms readiness timeouts on /leizu/fa/cloud/, /leizu/fr/cloud/, /leizu/zh-hans/cloud/ and /leizu/zh-hant/cloud/. These page bytes were not changed by this synthesis. The earlier source releases also retain their own broader gate limitations.",
+    "fresh_chat_gameplay_and_resumption_verified": false,
+    "external_chat_host_invocation_verified": false,
+    "child_and_adult_comprehension_trials_completed": false,
+    "fresh_semantic_classifier_correctness_verified": false,
+    "inaccessible_historical_conversations_recovered": false,
+    "research_tasks": "The source-access, reading and task-recovery obligations in the Jesus–Medusa transfer remain open with their original scope.",
+    "panel_recording_verification_completed": false
+  },
+  "deployment_performed": false,
+  "account_memory_changed": false,
+  "source_status": "Exact recovered source bytes and user rulings are distinguished from assistant interpretations, historical reports and unresolved claims.",
+  "proof_directory": "scripts/reports/conversation-synthesis-evidence-2026-10-27",
+  "archive_verification": "The package command independently verifies all ZIP member digests and every recovered source route inside the archive. Its resulting archive digest is retained in the delivery verification record."
+}

@@ -26,7 +26,7 @@ if UNKNOWN_ARGUMENTS:
         + ", ".join(UNKNOWN_ARGUMENTS)
     )
 
-PACKAGE_ROOT = ROOT.parent
+PACKAGE_ROOT = ROOT if (ROOT / "EDITABLE_MASTERS").is_dir() else ROOT.parent
 COHERENCE_DIR = ROOT / "polymyth" / "coherence"
 PUBLIC_COHERENCE_DIR = ROOT / "public" / "polymyth" / "coherence"
 EDITABLE_DIR = PACKAGE_ROOT / "EDITABLE_MASTERS" / "07_POLYMYTH_COHERENCE"
@@ -249,7 +249,7 @@ for workbook_path in workbook_paths:
 if not SITE_ONLY:
     require(WORKED_APPLICATIONS.is_file(), f"missing {WORKED_APPLICATIONS.relative_to(PACKAGE_ROOT)}")
 require(
-    not any(ROOT.rglob(WORKED_APPLICATIONS_NAME)),
+    not any(p for p in ROOT.rglob(WORKED_APPLICATIONS_NAME) if p.relative_to(ROOT).parts[0] not in {'EDITABLE_MASTERS','UPDATE_SOURCES','DEPLOY_TOOLS','hf_export'}),
     "worked applications workbook must remain outside SITE_PACKAGE and its public deploy tree",
 )
 

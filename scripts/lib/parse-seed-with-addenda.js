@@ -159,6 +159,7 @@ function parseSeedWithAddenda(html) {
     ...parsePolymythCoherenceRoutingAddendum(),
     ...parseMephistodataRuleHardeningAddendum(),
     ...parseAssistantTwistingAlwaysAlreadyAddendum(),
+    ...parseDeclaredArray(html, 'const ML_SOURCE_ADDITIONS', false),
   ];
   const seenIds = new Map();
   const seenSemanticOwners = new Map();

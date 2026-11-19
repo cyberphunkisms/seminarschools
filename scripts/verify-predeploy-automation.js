@@ -13,7 +13,7 @@ const { loadInventoryContract } = require('./lib/polymythcal-inventory-contract'
 const ROOT = path.resolve(__dirname, '..');
 const inventory = loadInventoryContract(ROOT);
 const EXPECTED_RELEASE =
-  '2026-08-15-polymythcal-sets1-15-sitewide-fixes-synthesized-final';
+  '2026-11-01-archipelagos-chronicle-7';
 const failures = [];
 
 function read(relative) {
@@ -61,7 +61,7 @@ const steadyUiVerifier = read('scripts/verify-steady-ui.js');
 
 check(releaseId === EXPECTED_RELEASE, `release ID is not ${EXPECTED_RELEASE}`);
 check(release.release_id === releaseId, 'release manifest and RELEASE_ID.txt disagree');
-check(assetVersion === '20261004-repair-v9', `asset version is ${assetVersion}`);
+check(assetVersion === '20261029-repair-v10', `asset version is ${assetVersion}`);
 check(
   buildManifest.release_id === releaseId
     && buildManifest.interface_release === releaseId
@@ -94,8 +94,8 @@ check(
   'public deploy must omit the canonical event corpus and mirror only the safe discovery projections',
 );
 check(
-  teacherResources.length === 646,
-  `Teacher Resources does not retain 646 records (${teacherResources.length})`,
+  teacherResources.length === 648,
+  `Teacher Resources does not retain 648 records (${teacherResources.length})`,
 );
 
 check(pkg.engines?.node === '24.14.0', 'package Node engine is not pinned to 24.14.0');
@@ -288,7 +288,7 @@ check(
     && idempotenceSource.includes('verbatimSymlinks: true')
     && idempotenceSource.includes("path.join(destination, 'node_modules')")
     && idempotenceSource.includes('cwd: probeRoot')
-    && !idempotenceSource.includes('cwd: ROOT'),
+    && idempotenceSource.includes("spawnSync(npm, ['run', 'build'], {\n      cwd: probeRoot"),
   'idempotence must rebuild an exact isolated copy and prove the canonical root remained untouched',
 );
 check(!build.includes('verify-visible-geometry-browser.mjs'), 'browser geometry gate must remain outside the production/Netlify build');
@@ -589,5 +589,5 @@ if (failures.length) {
 console.log(
   `PRE-DEPLOY AUTOMATION CONTRACT PASSED — ${events.length} events, `
   + 'Audit 43 frozen, Audit 48 external-validation evidence active, Audit 49 technical-efficiency gates current, exact weekly workflows, portable gates, '
-  + 'fresh Chromium evidence, and both deployment formats aligned.',
+  + 'Chromium verification wiring, and both deployment formats aligned.',
 );

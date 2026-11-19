@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -12,6 +13,7 @@ from email.utils import format_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from geometry_asset_version import geometry_asset_version
+from polymythcal_public_evidence import verification_note
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'polymythseminars/events.json'
@@ -81,7 +83,7 @@ def has_french_source_language(event) -> bool:
 
 FOCUSES = {
     'all': ('All listings', 'Toutes les fiches', lambda event: True),
-    'confirmed': ('Confirmed listings', 'Fiches confirmées', lambda event: event.get('confirmation_status') == 'confirmed'),
+    'confirmed': ('Earlier confirmation assessments', 'Évaluations de confirmation antérieures', lambda event: event.get('confirmation_status') == 'confirmed'),
     'unconfirmed': ('Unconfirmed listings', 'Fiches non confirmées', lambda event: event.get('confirmation_status') == 'unconfirmed'),
     'learning': (
         'Learning, lectures, workshops, and readings',
@@ -278,6 +280,8 @@ def event_dtstamp(event) -> str:
 
 
 def event_time_lines(event) -> list[str]:
+    if event.get('availability_model') == 'rolling':
+        return []
     precision = str(event.get('time_precision') or '').lower()
     if precision == 'exact':
         start = parse_datetime(event.get('date'))
@@ -345,6 +349,9 @@ def build_ics(label_en: str, label_fr: str, events) -> str:
         if location:
             lines.append('LOCATION:' + escape_ics(location))
         description = (event.get('description') or event.get('raw_excerpt') or '')[:1000]
+        if event.get('lifecycle_status') not in {None, '', 'active'}:
+            description = str(event['lifecycle_status']).replace('-', ' ').title() + '. ' + description
+        description = verification_note(event) + ' ' + description
         if description:
             lines.append('DESCRIPTION:' + escape_ics(description))
         lines.extend([
@@ -375,7 +382,7 @@ def build_rss(name: str, label_en: str, label_fr: str, events) -> str:
     for event in events:
         description = ' · '.join(filter(None, [
             event_location(event),
-            str(event.get('confirmation_status') or ''),
+            verification_note(event),
             str(event.get('lifecycle_status') or ''),
         ]))
         items.append(
@@ -417,7 +424,7 @@ def build_subscribe_page(manifest) -> str:
             f'<a type="text/calendar" href="{html.escape(feed["ics"], quote=True)}">ICS</a>'
             '</span></li>'
         )
-    return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Polymythcal subscriptions · Abonnements Polymythcal</title><meta property="og:type" content="website"><meta property="og:url" content="https://seminarschools.com/polymythseminars/subscribe/"><meta property="og:title" content="Polymythcal subscriptions · Abonnements Polymythcal"><meta property="og:description" content="Focused RSS and calendar subscriptions for Polymythcal listings."><meta property="og:image" content="https://seminarschools.com/og-image.png"><meta name="description" content="Focused Polymythcal RSS and calendar subscriptions for confirmed, regional, civic, arts, learning, opportunity, English, and French listings."><meta name="robots" content="index,follow"><link rel="canonical" href="https://seminarschools.com/polymythseminars/subscribe/"><link rel="alternate" hreflang="en-ca" href="https://seminarschools.com/polymythseminars/subscribe/"><link rel="alternate" hreflang="fr-ca" href="https://seminarschools.com/polymythseminars/subscribe/?lang=fr"><link rel="alternate" hreflang="x-default" href="https://seminarschools.com/polymythseminars/subscribe/"><link rel="stylesheet" href="/css/theme.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/css/alive.css?v={GEOMETRY_VERSION}"><link rel="stylesheet" href="/css/polymythcal-features.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/css/site-wide-type-zoom.css?v={ASSET_VERSION}" data-site-wide-type-zoom="{ASSET_VERSION}"><link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43"></head><body data-route-type="calendar-form" data-geometry="indra-web" data-indra-intensity="0.100" data-geometry-role="return" data-front-facing="general-audience"><a class="skip-link" href="#main-content">Skip to subscriptions · Aller aux abonnements</a><main class="pm-form-shell" id="main-content"><p><a href="/polymythseminars/">← Polymythcal</a></p><h1>Subscriptions · <span lang="fr">Abonnements</span></h1><p>RSS works in feed readers. ICS works in calendar apps. · <span lang="fr">RSS fonctionne dans les lecteurs de fils. ICS fonctionne dans les applications de calendrier.</span></p><ul class="pm-feed-list">{''.join(rows)}</ul></main><script src="/js/theme.js" defer></script><script src="/js/polymythcal-features.js?v={ASSET_VERSION}" defer></script><script defer src="/js/site-keyboard-enhancements.js?v={ASSET_VERSION}"></script><script src="/js/mandala.js?v={GEOMETRY_VERSION}" defer></script><script src="/js/indra.js?v={GEOMETRY_VERSION}" defer></script></body></html>'''
+    return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Polymythcal subscriptions · Abonnements Polymythcal</title><meta property="og:type" content="website"><meta property="og:url" content="https://seminarschools.com/polymythseminars/subscribe/"><meta property="og:title" content="Polymythcal subscriptions · Abonnements Polymythcal"><meta property="og:description" content="Focused RSS and calendar subscriptions for Polymythcal listings."><meta property="og:image" content="https://seminarschools.com/og-image.png"><meta name="description" content="Focused Polymythcal RSS and calendar subscriptions for recorded assessments, regional, civic, arts, learning, opportunity, English, and French listings."><meta name="robots" content="index,follow"><link rel="canonical" href="https://seminarschools.com/polymythseminars/subscribe/"><link rel="alternate" hreflang="en-ca" href="https://seminarschools.com/polymythseminars/subscribe/"><link rel="alternate" hreflang="fr-ca" href="https://seminarschools.com/polymythseminars/subscribe/?lang=fr"><link rel="alternate" hreflang="x-default" href="https://seminarschools.com/polymythseminars/subscribe/"><link rel="stylesheet" href="/css/theme.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/css/alive.css?v={GEOMETRY_VERSION}"><link rel="stylesheet" href="/css/polymythcal-features.css?v={ASSET_VERSION}"><link rel="stylesheet" href="/css/site-wide-type-zoom.css?v={ASSET_VERSION}" data-site-wide-type-zoom="{ASSET_VERSION}"><link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43"></head><body data-route-type="calendar-form" data-geometry="indra-web" data-indra-intensity="0.100" data-geometry-role="return" data-front-facing="general-audience"><a class="skip-link" href="#main-content">Skip to subscriptions · Aller aux abonnements</a><main class="pm-form-shell" id="main-content"><p><a href="/polymythseminars/">← Polymythcal</a></p><h1>Subscriptions · <span lang="fr">Abonnements</span></h1><p>RSS works in feed readers. ICS works in calendar apps. · <span lang="fr">RSS fonctionne dans les lecteurs de fils. ICS fonctionne dans les applications de calendrier.</span></p><ul class="pm-feed-list">{''.join(rows)}</ul></main><script src="/js/theme.js" defer></script><script src="/js/polymythcal-features.js?v={ASSET_VERSION}" defer></script><script defer src="/js/site-keyboard-enhancements.js?v={ASSET_VERSION}"></script><script src="/js/mandala.js?v={GEOMETRY_VERSION}" defer></script><script src="/js/indra.js?v={GEOMETRY_VERSION}" defer></script></body></html>'''
 
 
 def build_featured(events) -> bool:
@@ -450,6 +457,34 @@ def build_featured(events) -> bool:
     return write_json_if_changed(ROOT / 'polymythseminars/featured.json', featured_payload)
 
 
+
+def build_individual_watches():
+    """Undated RSS updates use only the allowlisted public watch projection."""
+    payload = json.loads((ROOT/'polymythseminars/watchlist.json').read_text(encoding='utf-8'))
+    folder = ROOT/'polymythseminars/watches'
+    folder.mkdir(parents=True, exist_ok=True)
+    updated = 0
+    for item in payload.get('items', []):
+        sid = item['id']
+        if not re.fullmatch(r'[A-Za-z0-9._~-]+', sid):
+            raise ValueError('Invalid watch id')
+        title = str(item.get('title') or sid)
+        detail = BASE+'events/'+sid+'/'
+        state = str(item.get('lifecycle_status') or 'active')
+        checked = str(item.get('checked_on') or 'not recorded')
+        description = 'Date awaiting confirmation. State: '+state+'. Latest recorded source check: '+checked+'. '+str(item.get('description') or '')
+        digest = hashlib.sha256(json.dumps(item,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')).hexdigest()[:24]
+        esc = lambda value: html.escape(str(value),quote=True)
+        content = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+            +'<title>'+esc(title)+' — Polymythcal watch</title><link>'+esc(detail)+'</link>'
+            +'<description>Published changes to this undated listing. Review targets are editorial schedules; this feed does not establish automatic source checks.</description>'
+            +'<item><title>'+esc(title)+'</title><link>'+esc(detail)+'</link>'
+            +'<guid isPermaLink="false">polymythcal-watch:'+esc(sid)+':'+digest+'</guid>'
+            +'<description>'+esc(description)+'</description></item></channel></rss>\n')
+        updated += int(write_text_if_changed(folder/(sid+'.xml'),content))
+    return updated
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--featured-only', action='store_true')
@@ -471,6 +506,7 @@ def main():
         print(f'Built compact featured feed; {updated} files updated')
         return
 
+    updated += build_individual_watches()
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = []
 
@@ -488,6 +524,7 @@ def main():
             'label_en': label_en,
             'label_fr': label_fr,
             'count': len(subset),
+            'calendar_count': sum(bool(event_time_lines(event)) for event in subset),
             'rss': '/polymythseminars/feed.xml' if name == 'all' else f'/polymythseminars/feeds/{name}.xml',
             'ics': f'/polymythseminars/feeds/{name}.ics',
         })

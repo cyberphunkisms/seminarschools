@@ -1,3 +1,7 @@
+# Research source locations
+
+/rpg /games/ 301
+/rpg/ /games/ 301
 # About route renamed from /main/
 /main /about/ 301
 /main/ /about/ 301
@@ -38,7 +42,6 @@
 /leizuacademy /leizu  301
 /teach        /leizu/teach  301
 /journal      /marginalia  301
-/reviews      /reviews/  301!
 /scholarship  /leizu/scholarship  301
 /donate       /leizu/donate  301
 
@@ -364,3 +367,10 @@
 
 /BB_BBT_ALL_POV_FINAL_AUDIT_2026-07-10.md /404.html 404!
 /polymyth/methodologylist/core/ /polymyth/methodologylist/framework-core/ 301
+
+# Archipelagos game and optional AI briefing
+/archipelagos /Archipelagos/ 301
+/archipelagos/ /Archipelagos/ 301
+/Archipelagos /Archipelagos/ 301
+
+/reviews /reviews/ 301

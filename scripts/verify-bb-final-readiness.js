@@ -40,8 +40,9 @@ for(const page of pages){
   }
 }
 
-const app = read('bookwormcard/index.html');
-const print = read('bookwormcard/print/index.html');
+// The original command-line creator survives at its explicit workshop route.
+const app = read('bookwormcard/workshop/index.html');
+const print = read('bookwormcard/workshop/print/index.html');
 const landing = read('bb/index.html');
 const op = read('polymyth/bookwormburrows/index.html');
 
@@ -66,7 +67,7 @@ let seedCount = 0;
 if(seedMatch){
   seedCount = vm.runInNewContext('const SEED = [' + seedMatch[1] + ']; SEED.length;', {});
 }
-must('BB operation library preserves all 246 entries', seedCount === 246);
+must('BB operation library preserves all 272 entries', seedCount === 272);
 must('BB teacher commitment surface translation rule exists', op.includes('Teacher-commitment copy rule: keep the force, translate the surface'));
 
 if(failures.length){
@@ -74,4 +75,4 @@ if(failures.length){
   for(const failure of failures) console.error(' - ' + failure);
   process.exit(1);
 }
-console.log('BB final readiness verification passed: local assets, depth engine load, start flow, command controls, save migration, print fallback, and 246-entry library and current public pathways all checked.');
+console.log('BB workshop readiness verification passed: local assets, depth engine load, start flow, command controls, save migration, print fallback, and 272-entry library and current public pathways all checked.');

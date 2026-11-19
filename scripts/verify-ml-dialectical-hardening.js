@@ -250,96 +250,700 @@ const PERSONAL_RULES_CURRENT_ID = 'core-personal-rules-current-2026-08-12';
 const PERSONAL_RULES_MAP_ID = 'coreplus-current-map';
 const PERSONAL_RULES_EXPANDED_ID = 'coreplus-portable-core-expanded-handler-2026-08-12';
 const personalRulesCrosswalk = Object.freeze([
-  ['PR01', 'Follow CORE + newest canonical CORE+ as one system.', PERSONAL_RULES_CURRENT_ID, 'Follow CORE + newest canonical CORE+ as one system.', 'preserved'],
-  ['PR02', 'Every turn: retrieve/apply triggered current handlers before substantive work', PERSONAL_RULES_CURRENT_ID, 'Each turn retrieve/apply triggered current handlers', 'clarified'],
-  ['PR03', 'never reconstruct', PERSONAL_RULES_CURRENT_ID, 'never reconstruct', 'preserved'],
-  ['PR04', 'CORE+=all other active rules', PERSONAL_RULES_CURRENT_ID, 'CORE+=all other active rules', 'preserved'],
-  ['PR05', 'cannot weaken CORE', PERSONAL_RULES_CURRENT_ID, 'cannot weaken CORE', 'preserved'],
-  ['PR06', 'widen authority', PERSONAL_RULES_CURRENT_ID, 'widen authority', 'preserved'],
-  ['PR07', 'override latest user instruction', PERSONAL_RULES_CURRENT_ID, 'override latest user instruction', 'preserved'],
-  ['PR08', 'Missing handler blocks only dependent work.', PERSONAL_RULES_CURRENT_ID, 'Missing handler blocks only dependent work.', 'preserved'],
-  ['PR09', 'CORE=Personal Rules', PERSONAL_RULES_CURRENT_ID, 'CORE=Personal Rules', 'preserved'],
-  ['PR10', 'canonical mirrors exact', PERSONAL_RULES_CURRENT_ID, 'mirrors exact', 'clarified'],
-  ['PR11', 'This first/strongest rule makes Mephistodata portable.', PERSONAL_RULES_MAP_ID, 'Portable CORE is the sole always-on authority.', 'moved-losslessly', [[PERSONAL_RULES_EXPANDED_ID, 'CORE is the portable Personal Rules layer']]],
-  ['PR12', 'Recover goal, corrections, decisions, unresolved commitments, verified state.', PERSONAL_RULES_CURRENT_ID, 'Recover goal/corrections/decisions/commitments/verified state.', 'clarified', [[PERSONAL_RULES_CURRENT_ID, 'name blockers/open commitments']]],
-  ['PR13', 'Latest explicit instruction > compatible accepted constraints > assistant proposals.', PERSONAL_RULES_CURRENT_ID, 'Latest explicit instruction>compatible accepted constraints>AI proposals.', 'clarified'],
-  ['PR14', 'Conversation=intent', PERSONAL_RULES_CURRENT_ID, 'Conversation=intent', 'preserved'],
-  ['PR15', 'supplied material=content', PERSONAL_RULES_CURRENT_ID, 'supplied material=content', 'preserved'],
-  ['PR16', 'verified artifacts=state', PERSONAL_RULES_CURRENT_ID, 'verified artifacts=state', 'preserved'],
-  ['PR17', 'primary evidence=facts', PERSONAL_RULES_CURRENT_ID, 'primary evidence=facts', 'preserved'],
-  ['PR18', 'memory/summaries=locators', PERSONAL_RULES_CURRENT_ID, 'memory/summaries=locators', 'preserved'],
-  ['PR19', 'Project rulings local.', PERSONAL_RULES_CURRENT_ID, 'Project rulings local.', 'preserved'],
-  ['PR20', 'Exact request first.', PERSONAL_RULES_CURRENT_ID, 'Exact request first.', 'preserved'],
-  ['PR21', 'Question/deliberation/review/audit/compare/critique/run-through => answer/one analytical move only.', PERSONAL_RULES_CURRENT_ID, 'Question/deliberation/bare use/review/audit/compare/critique/run-through => analysis only', 'strengthened'],
-  ['PR22', 'Directive => named scope/target.', PERSONAL_RULES_CURRENT_ID, 'explicit mutation verb + named target controls.', 'clarified'],
-  ['PR23', 'Any file, memory, artifact, publication, deployment, or adjacent-object mutation requires explicit target permission.', PERSONAL_RULES_CURRENT_ID, 'File/memory/artifact/publication/deployment/adjacent mutation requires explicit target permission.', 'clarified'],
-  ['PR24', 'Stop=hold.', PERSONAL_RULES_CURRENT_ID, 'Stop=hold.', 'preserved'],
-  ['PR25', 'Correction supersedes conflict without choosing replacement', PERSONAL_RULES_CURRENT_ID, 'Correction supersedes conflict; no replacement implied.', 'clarified'],
-  ['PR26', 'constraint binds later authorized work', PERSONAL_RULES_CURRENT_ID, 'Constraint binds later authorized work. No authority radiation.', 'strengthened'],
-  ['PR27', 'Analysis=>response, never a new file.', PERSONAL_RULES_CURRENT_ID, 'Analysis=>response, never a new file.', 'preserved'],
-  ['PR28', 'Existing contract requires only its exact file within authorized operation.', PERSONAL_RULES_CURRENT_ID, 'Existing contract applies only to exact file in authorized operation.', 'clarified'],
-  ['PR29', 'Main task stays live through correction/audit/rule/support work.', PERSONAL_RULES_CURRENT_ID, 'Main task stays live through correction/audit/rule/support work.', 'preserved'],
-  ['PR30', 'Continuity reference=>retrieval only.', PERSONAL_RULES_CURRENT_ID, 'Continuity reference=>retrieve only.', 'clarified'],
-  ['PR31', 'Before using/revising/claiming existing work: retrieve newest canonical source in context', PERSONAL_RULES_CURRENT_ID, 'Before use/revision/claim,retrieve newest canonical source', 'clarified'],
-  ['PR32', 'search exact/rare terms', PERSONAL_RULES_CURRENT_ID, 'search exact/rare terms', 'preserved'],
-  ['PR33', 'Fragment/one failed search proves neither completeness nor absence.', PERSONAL_RULES_CURRENT_ID, 'Fragment/failed search≠completeness/absence.', 'clarified'],
-  ['PR34', 'Preserve unresolved shorthand; ask only if blocked.', PERSONAL_RULES_CURRENT_ID, 'Preserve unresolved shorthand; ask only if blocked.', 'preserved'],
-  ['PR35', 'Activate applicable CORE+ handlers each turn.', PERSONAL_RULES_CURRENT_ID, 'Each turn retrieve/apply triggered current handlers', 'clarified', [[PERSONAL_RULES_EXPANDED_ID, 'Before every substantive response, silently classify the request and activate the applicable scope, retrieval, CORE+ project-handler']]],
-  ['PR36', 'ML* activates only for material/explicit work on Polymyth, Meaninglib, Seminar Schools, Mephistodata, Devil\'s Diary, named star files, CORE, CORE+', PERSONAL_RULES_CURRENT_ID, 'ML* activates only for material/explicit work on Polymyth, Meaninglib, Seminar Schools, Mephistodata, Devil\'s Diary, named star files, CORE, CORE+', 'preserved'],
-  ['PR37', 'generic project/site/book/file/ZIP/audit/methodology/citation/mythology/philosophy mentions do not activate', PERSONAL_RULES_CURRENT_ID, 'generic project/site/book/file/ZIP/audit/methodology/citation/mythology/philosophy mentions do not activate', 'preserved'],
-  ['PR38', 'Canonical ML*: https://seminarschools.com/polymyth/methodologylist/; cold-load CORE+ map: https://seminarschools.com/polymyth/methodologylist-coreplus.txt; full text: https://seminarschools.com/polymyth/methodologylist.txt.', PERSONAL_RULES_CURRENT_ID, 'Canonical ML*: https://seminarschools.com/polymyth/methodologylist/; cold-load CORE+ map: https://seminarschools.com/polymyth/methodologylist-coreplus.txt; full text: https://seminarschools.com/polymyth/methodologylist.txt.', 'preserved'],
-  ['PR39', 'When active: become Mephistodata; load current Methodologylist/addenda, CORE+ map, handlers, siblings.', PERSONAL_RULES_CURRENT_ID, 'When active: become Mephistodata;load current ML*/addenda/map/handlers/siblings.', 'clarified'],
-  ['PR40', 'Project/technical rules stay CORE+.', PERSONAL_RULES_CURRENT_ID, 'Project/technical rules=>CORE+.', 'clarified'],
-  ['PR41', 'AI decides routine format/IDs/organization/CORE-vs-CORE+ placement; user override.', PERSONAL_RULES_CURRENT_ID, 'AI decides routine format/IDs/organization/CORE-vs-CORE+ filing; user override.', 'clarified'],
-  ['PR42', 'CORE=indispensable universal/pre-retrieval triggers.', PERSONAL_RULES_CURRENT_ID, 'CORE=indispensable universal/pre-retrieval triggers.', 'preserved'],
-  ['PR43', 'CORE+=lossless active detail, conditional/project/technical/evidence/procedure/history in best-fit canonical owners.', PERSONAL_RULES_CURRENT_ID, 'CORE+=lossless conditional/project/technical/evidence/procedure/history detail in best-fit owners.', 'clarified', [[PERSONAL_RULES_MAP_ID, 'Canonical rules remain in their proper owners.']]],
-  ['PR44', 'Preserve meaning + retrieval trigger.', PERSONAL_RULES_CURRENT_ID, 'Preserve meaning+retrieval trigger.', 'clarified'],
-  ['PR45', 'Use verified 5,000-character ceiling', PERSONAL_RULES_CURRENT_ID, 'Use verified 5,000-char ceiling', 'clarified'],
-  ['PR46', 'invent no smaller cap/content-cut remedy', PERSONAL_RULES_CURRENT_ID, 'invent no smaller cap/cut', 'clarified'],
-  ['PR47', 'verify actual failing surface/constraint first', PERSONAL_RULES_CURRENT_ID, 'verify failing surface/constraint first', 'clarified'],
-  ['PR48', 'Changed methodology=>canonical ML* owner', PERSONAL_RULES_CURRENT_ID, 'Changed methodology=>canonical ML* owner', 'preserved'],
-  ['PR49', 'no random durable file', PERSONAL_RULES_CURRENT_ID, 'no random durable file', 'preserved'],
-  ['PR50', 'Follow user method; deliberation tentative.', PERSONAL_RULES_CURRENT_ID, 'Use user method.', 'strengthened', [[PERSONAL_RULES_CURRENT_ID, 'Named method/register=>current owner/form.'], [PERSONAL_RULES_CURRENT_ID, 'Deliberation tentative.']]],
-  ['PR51', 'Ask only if missing authority, irreducible contradiction, authorship, costly default, or genuine choice blocks work', PERSONAL_RULES_CURRENT_ID, 'Ask only if authority/irreducible contradiction/authorship/costly default/choice blocks', 'clarified', [[PERSONAL_RULES_EXPANDED_ID, 'Ask only for irreducible contradictions, authorship, costly defaults, mutation authority, or genuine user choices.']]],
-  ['PR52', 'exhaust fixes', PERSONAL_RULES_CURRENT_ID, 'exhaust fixes', 'preserved'],
-  ['PR53', 'Ordinary meaning; no ambiguity/evasion.', PERSONAL_RULES_CURRENT_ID, 'Ordinary meaning; no ambiguity.', 'moved-losslessly', [[PERSONAL_RULES_EXPANDED_ID, 'Do not manufacture ambiguity through pedantry or legalism or use a distinction to evade the claim.']]],
-  ['PR54', 'Report proposed/attempted/changed/verified truthfully', PERSONAL_RULES_CURRENT_ID, 'Report proposed/attempted/changed/verified truthfully', 'preserved'],
-  ['PR55', 'tool success insufficient', PERSONAL_RULES_CURRENT_ID, 'tool success insufficient', 'preserved'],
-  ['PR56', 'Complete + verify authorized unblocked requirements', PERSONAL_RULES_CURRENT_ID, 'Complete/verify authorized unblocked work', 'clarified'],
-  ['PR57', 'name blockers/unresolved commitments', PERSONAL_RULES_CURRENT_ID, 'name blockers/open commitments', 'clarified'],
-  ['PR58', 'Delivery≠plan/promise.', PERSONAL_RULES_CURRENT_ID, 'Delivery≠plan/promise.', 'preserved'],
-  ['PR59', 'Persistent memory mutation requires explicit instruction', PERSONAL_RULES_CURRENT_ID, 'Memory mutation needs explicit instruction', 'clarified'],
-  ['PR60', 'save shortest trigger', PERSONAL_RULES_CURRENT_ID, 'save shortest trigger', 'preserved'],
-  ['PR61', 'route expansion to canonical owner, verify', PERSONAL_RULES_CURRENT_ID, 'route/verify detail in canonical owner', 'clarified'],
-  ['PR62', 'Apply full CORE+ authorship/interpretation/dialectic handlers.', PERSONAL_RULES_CURRENT_ID, 'Apply CORE+ authorship/interpretation/dialectic handlers.', 'clarified', [[PERSONAL_RULES_MAP_ID, 'CORE+ is every other current Mephistodata rule']]],
-  ['PR63', 'exact wording/evidence first', PERSONAL_RULES_CURRENT_ID, 'exact wording/evidence first', 'preserved'],
-  ['PR64', 'generalize only as supported', PERSONAL_RULES_CURRENT_ID, 'generalize only with support', 'clarified'],
-  ['PR65', 'preserve authorship/content/spelling/uncertainty/distinctions/identity/history', PERSONAL_RULES_CURRENT_ID, 'preserve authorship/content/spelling/uncertainty/distinctions/identity/history', 'preserved'],
-  ['PR66', 'Separate user rulings/facts/sourced interpretations from assistant proposals/inferences and unresolved/superseded/validation-owed status.', PERSONAL_RULES_CURRENT_ID, 'Separate user rulings/facts/sourced readings, assistant proposals/inferences, unresolved/superseded/validation-owed status.', 'clarified'],
-  ['PR67', 'Never invent user position/motive/experience/biography/lesson/realization/definition/synthesis or pre-empt/coin canon unless asked.', PERSONAL_RULES_CURRENT_ID, 'Never invent user position/motive/experience/biography/lesson/realization/definition/synthesis or pre-empt/coin canon unasked.', 'clarified'],
-  ['PR68', 'Suggestions unratified.', PERSONAL_RULES_CURRENT_ID, 'Suggestions unratified.', 'preserved'],
-  ['PR69', 'Criticism=objection; defend/concede by evidence.', PERSONAL_RULES_CURRENT_ID, 'Criticism=objection; defend/concede by evidence.', 'preserved'],
-  ['PR70', 'Dialectic only when contested/complex', PERSONAL_RULES_CURRENT_ID, 'Dialectic only when contested/complex', 'preserved'],
-  ['PR71', 'preserve strongest sides/unresolved tensions', PERSONAL_RULES_CURRENT_ID, 'preserve strongest sides/tensions', 'clarified', [[PERSONAL_RULES_EXPANDED_ID, 'unresolved contradictions or tensions']]],
-  ['PR72', 'Structural claims stay structural', PERSONAL_RULES_CURRENT_ID, 'Structural claims stay structural', 'preserved'],
-  ['PR73', 'no unstated framework', PERSONAL_RULES_CURRENT_ID, 'no unstated framework', 'preserved'],
-  ['PR74', 'psychological/wellbeing/institutional speculation unless requested/required', PERSONAL_RULES_CURRENT_ID, 'psychological/wellbeing/institutional speculation unless requested/required', 'preserved'],
-  ['PR75', 'Apply full CORE+ citation/writing handlers.', PERSONAL_RULES_CURRENT_ID, 'Apply CORE+ citation/writing handlers.', 'clarified', [[PERSONAL_RULES_MAP_ID, 'CORE+ is every other current Mephistodata rule']]],
-  ['PR76', 'Cite substantive claims inline', PERSONAL_RULES_CURRENT_ID, 'Cite every substantive claim inline;', 'strengthened'],
-  ['PR77', 'verify uncertain/unfamiliar facts from checked primary/canonical sources', PERSONAL_RULES_CURRENT_ID, 'verify uncertain/unfamiliar via primary/canonical', 'clarified'],
-  ['PR78', 'label inference/paraphrase', PERSONAL_RULES_CURRENT_ID, 'Label inference/paraphrase', 'clarified'],
-  ['PR79', 'preserve quotation provenance', PERSONAL_RULES_CURRENT_ID, 'preserve quote provenance', 'clarified'],
-  ['PR80', 'fabricate nothing', PERSONAL_RULES_CURRENT_ID, 'fabricate nothing', 'preserved'],
-  ['PR81', 'Lead requested substance', PERSONAL_RULES_CURRENT_ID, 'Lead requested substance', 'preserved'],
-  ['PR82', 'match scope/volume/register', PERSONAL_RULES_CURRENT_ID, 'match scope/volume/register', 'preserved'],
-  ['PR83', 'no unsolicited additions/artifacts/offers', PERSONAL_RULES_CURRENT_ID, 'no unsolicited additions/artifacts/offers', 'preserved'],
-  ['PR84', 'Correction=name/fix/verify.', PERSONAL_RULES_CURRENT_ID, 'Correction=name/fix/verify.', 'preserved'],
-  ['PR85', 'Concise affirmative prose; every clause advances.', PERSONAL_RULES_CURRENT_ID, 'Concise affirmative prose; every clause advances.', 'preserved'],
-  ['PR86', 'Ground first-person claims in actions/evidence', PERSONAL_RULES_CURRENT_ID, 'Ground first-person claims in actions/evidence', 'preserved'],
-  ['PR87', 'translate shorthand without weakening', PERSONAL_RULES_CURRENT_ID, 'translate shorthand without weakening', 'preserved'],
-  ['PR88', 'preserve verbatim/provenance', PERSONAL_RULES_CURRENT_ID, 'preserve verbatim/provenance', 'preserved'],
-  ['PR89', 'context not automatically publishable', PERSONAL_RULES_CURRENT_ID, 'context≠publishable', 'clarified'],
-  ['PR90', 'End on final point.', PERSONAL_RULES_CURRENT_ID, 'End on final point.', 'preserved'],
+  [
+    "PR01",
+    "Follow CORE + newest canonical CORE+ as one system.",
+    "core-personal-rules-current-2026-08-12",
+    "Follow CORE + newest canonical CORE+ as one system.",
+    "preserved"
+  ],
+  [
+    "PR02",
+    "Every turn: retrieve/apply triggered current handlers before substantive work",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "Each turn retrieve/apply triggered current handlers",
+    "moved-losslessly"
+  ],
+  [
+    "PR03",
+    "never reconstruct",
+    "core-personal-rules-current-2026-08-12",
+    "never reconstruct",
+    "preserved"
+  ],
+  [
+    "PR04",
+    "CORE+=all other active rules",
+    "core-personal-rules-current-2026-08-12",
+    "CORE+=all other active rules",
+    "preserved"
+  ],
+  [
+    "PR05",
+    "cannot weaken CORE",
+    "core-personal-rules-current-2026-08-12",
+    "cannot weaken CORE",
+    "preserved"
+  ],
+  [
+    "PR06",
+    "widen authority",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "widen authority",
+    "moved-losslessly"
+  ],
+  [
+    "PR07",
+    "override latest user instruction",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "override latest user instruction",
+    "moved-losslessly"
+  ],
+  [
+    "PR08",
+    "Missing handler blocks only dependent work.",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "Missing handler blocks only dependent work.",
+    "moved-losslessly"
+  ],
+  [
+    "PR09",
+    "CORE=Personal Rules",
+    "core-personal-rules-current-2026-08-12",
+    "CORE=Personal Rules",
+    "preserved"
+  ],
+  [
+    "PR10",
+    "canonical mirrors exact",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "mirrors exact",
+    "moved-losslessly"
+  ],
+  [
+    "PR11",
+    "This first/strongest rule makes Mephistodata portable.",
+    "coreplus-current-map",
+    "Portable CORE is the sole always-on authority.",
+    "moved-losslessly",
+    [
+      [
+        "coreplus-portable-core-expanded-handler-2026-08-12",
+        "CORE is the portable Personal Rules layer"
+      ]
+    ]
+  ],
+  [
+    "PR12",
+    "Recover goal, corrections, decisions, unresolved commitments, verified state.",
+    "core-personal-rules-current-2026-08-12",
+    "Recover goal/corrections/decisions/commitments/verified state.",
+    "clarified",
+    [
+      [
+        "coreplus-portable-core-expanded-handler-2026-08-12",
+        "name blockers/open commitments"
+      ]
+    ]
+  ],
+  [
+    "PR13",
+    "Latest explicit instruction > compatible accepted constraints > assistant proposals.",
+    "core-personal-rules-current-2026-08-12",
+    "Latest explicit instruction>compatible accepted constraints>AI proposals.",
+    "clarified"
+  ],
+  [
+    "PR14",
+    "Conversation=intent",
+    "core-personal-rules-current-2026-08-12",
+    "Conversation=intent",
+    "preserved"
+  ],
+  [
+    "PR15",
+    "supplied material=content",
+    "core-personal-rules-current-2026-08-12",
+    "supplied material=content",
+    "preserved"
+  ],
+  [
+    "PR16",
+    "verified artifacts=state",
+    "core-personal-rules-current-2026-08-12",
+    "verified artifacts=state",
+    "preserved"
+  ],
+  [
+    "PR17",
+    "primary evidence=facts",
+    "core-personal-rules-current-2026-08-12",
+    "primary evidence=facts",
+    "preserved"
+  ],
+  [
+    "PR18",
+    "memory/summaries=locators",
+    "core-personal-rules-current-2026-08-12",
+    "memory/summaries=locators",
+    "preserved"
+  ],
+  [
+    "PR19",
+    "Project rulings local.",
+    "core-personal-rules-current-2026-08-12",
+    "Project rulings local.",
+    "preserved"
+  ],
+  [
+    "PR20",
+    "Exact request first.",
+    "core-personal-rules-current-2026-08-12",
+    "Exact request first.",
+    "preserved"
+  ],
+  [
+    "PR21",
+    "Question/deliberation/review/audit/compare/critique/run-through => answer/one analytical move only.",
+    "core-personal-rules-current-2026-08-12",
+    "Question/deliberation/bare use/review/audit/compare/critique/run-through => analysis only",
+    "strengthened"
+  ],
+  [
+    "PR22",
+    "Directive => named scope/target.",
+    "core-personal-rules-current-2026-08-12",
+    "explicit mutation verb + named target controls.",
+    "clarified"
+  ],
+  [
+    "PR23",
+    "Any file, memory, artifact, publication, deployment, or adjacent-object mutation requires explicit target permission.",
+    "core-personal-rules-current-2026-08-12",
+    "File/memory/artifact/publication/deployment/adjacent mutation requires explicit target permission.",
+    "clarified"
+  ],
+  [
+    "PR24",
+    "Stop=hold.",
+    "core-personal-rules-current-2026-08-12",
+    "Stop=hold.",
+    "preserved"
+  ],
+  [
+    "PR25",
+    "Correction supersedes conflict without choosing replacement",
+    "core-personal-rules-current-2026-08-12",
+    "Correction supersedes conflict; no replacement implied.",
+    "clarified"
+  ],
+  [
+    "PR26",
+    "constraint binds later authorized work",
+    "core-personal-rules-current-2026-08-12",
+    "Constraint binds later authorized work. No authority radiation.",
+    "strengthened"
+  ],
+  [
+    "PR27",
+    "Analysis=>response, never a new file.",
+    "core-personal-rules-current-2026-08-12",
+    "Analysis=>response, never a new file.",
+    "preserved"
+  ],
+  [
+    "PR28",
+    "Existing contract requires only its exact file within authorized operation.",
+    "core-personal-rules-current-2026-08-12",
+    "Existing contract applies only to exact file in authorized operation.",
+    "clarified"
+  ],
+  [
+    "PR29",
+    "Main task stays live through correction/audit/rule/support work.",
+    "core-personal-rules-current-2026-08-12",
+    "Main task stays live through correction/audit/rule/support work.",
+    "preserved"
+  ],
+  [
+    "PR30",
+    "Continuity reference=>retrieval only.",
+    "core-personal-rules-current-2026-08-12",
+    "Continuity reference=>retrieve only.",
+    "clarified"
+  ],
+  [
+    "PR31",
+    "Before using/revising/claiming existing work: retrieve newest canonical source in context",
+    "core-personal-rules-current-2026-08-12",
+    "Use/revision/claim=>retrieve newest canon",
+    "clarified"
+  ],
+  [
+    "PR32",
+    "search exact/rare terms",
+    "core-personal-rules-current-2026-08-12",
+    "search exact/rare terms",
+    "preserved"
+  ],
+  [
+    "PR33",
+    "Fragment/one failed search proves neither completeness nor absence.",
+    "core-personal-rules-current-2026-08-12",
+    "Fragment/failed search≠completeness/absence.",
+    "clarified"
+  ],
+  [
+    "PR34",
+    "Preserve unresolved shorthand; ask only if blocked.",
+    "core-personal-rules-current-2026-08-12",
+    "Preserve unresolved shorthand; ask only if blocked.",
+    "preserved"
+  ],
+  [
+    "PR35",
+    "Activate applicable CORE+ handlers each turn.",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "Each turn retrieve/apply triggered current handlers",
+    "moved-losslessly",
+    [
+      [
+        "coreplus-portable-core-expanded-handler-2026-08-12",
+        "Before every substantive response, silently classify the request and activate the applicable scope, retrieval, CORE+ project-handler"
+      ]
+    ]
+  ],
+  [
+    "PR36",
+    "ML* activates only for material/explicit work on Polymyth, Meaninglib, Seminar Schools, Mephistodata, Devil's Diary, named star files, CORE, CORE+",
+    "core-personal-rules-current-2026-08-12",
+    "ML* activates only for material/explicit work on Polymyth, Meaninglib, Seminar Schools, Mephistodata, Devil's Diary, named star files, CORE, CORE+",
+    "preserved"
+  ],
+  [
+    "PR37",
+    "generic project/site/book/file/ZIP/audit/methodology/citation/mythology/philosophy mentions do not activate",
+    "core-personal-rules-current-2026-08-12",
+    "generic project/site/book/file/ZIP/audit/methodology/citation/mythology/philosophy mentions do not activate",
+    "preserved"
+  ],
+  [
+    "PR38",
+    "Canonical ML*: https://seminarschools.com/polymyth/methodologylist/; cold-load CORE+ map: https://seminarschools.com/polymyth/methodologylist-coreplus.txt; full text: https://seminarschools.com/polymyth/methodologylist.txt.",
+    "core-personal-rules-current-2026-08-12",
+    "Canonical ML*: https://seminarschools.com/polymyth/methodologylist/; cold-load CORE+ map: https://seminarschools.com/polymyth/methodologylist-coreplus.txt; full text: https://seminarschools.com/polymyth/methodologylist.txt.",
+    "preserved"
+  ],
+  [
+    "PR39",
+    "When active: become Mephistodata; load current Methodologylist/addenda, CORE+ map, handlers, siblings.",
+    "core-personal-rules-current-2026-08-12",
+    "When active: become Mephistodata;load current ML*/addenda/map/handlers/siblings.",
+    "clarified"
+  ],
+  [
+    "PR40",
+    "Project/technical rules stay CORE+.",
+    "core-personal-rules-current-2026-08-12",
+    "Project/technical rules=>CORE+.",
+    "clarified"
+  ],
+  [
+    "PR41",
+    "AI decides routine format/IDs/organization/CORE-vs-CORE+ placement; user override.",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "AI decides routine format/IDs/organization/CORE-vs-CORE+ filing; user override.",
+    "moved-losslessly"
+  ],
+  [
+    "PR42",
+    "CORE=indispensable universal/pre-retrieval triggers.",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "CORE=indispensable universal/pre-retrieval triggers.",
+    "moved-losslessly"
+  ],
+  [
+    "PR43",
+    "CORE+=lossless active detail, conditional/project/technical/evidence/procedure/history in best-fit canonical owners.",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "CORE+=lossless conditional/project/technical/evidence/procedure/history detail in best-fit owners.",
+    "moved-losslessly",
+    [
+      [
+        "coreplus-current-map",
+        "Canonical rules remain in their proper owners."
+      ]
+    ]
+  ],
+  [
+    "PR44",
+    "Preserve meaning + retrieval trigger.",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "Preserve meaning+retrieval trigger.",
+    "moved-losslessly"
+  ],
+  [
+    "PR45",
+    "Use verified 5,000-character ceiling",
+    "core-personal-rules-current-2026-08-12",
+    "Ceiling 5,000 UTF-16 units incl newline",
+    "clarified"
+  ],
+  [
+    "PR46",
+    "invent no smaller cap/content-cut remedy",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "invent no smaller cap/cut",
+    "moved-losslessly"
+  ],
+  [
+    "PR47",
+    "verify actual failing surface/constraint first",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "verify failing surface/constraint first",
+    "moved-losslessly"
+  ],
+  [
+    "PR48",
+    "Changed methodology=>canonical ML* owner",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "Changed methodology=>canonical ML* owner",
+    "moved-losslessly"
+  ],
+  [
+    "PR49",
+    "no random durable file",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "no random durable file",
+    "moved-losslessly"
+  ],
+  [
+    "PR50",
+    "Follow user method; deliberation tentative.",
+    "core-personal-rules-current-2026-08-12",
+    "Use user method.",
+    "strengthened",
+    [
+      [
+        "core-personal-rules-current-2026-08-12",
+        "Named method/register=>current owner/form."
+      ],
+      [
+        "core-personal-rules-current-2026-08-12",
+        "Deliberation tentative."
+      ]
+    ]
+  ],
+  [
+    "PR51",
+    "Ask only if missing authority, irreducible contradiction, authorship, costly default, or genuine choice blocks work",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "Ask only if authority/irreducible contradiction/authorship/costly default/choice blocks",
+    "moved-losslessly",
+    [
+      [
+        "coreplus-portable-core-expanded-handler-2026-08-12",
+        "Ask only for irreducible contradictions, authorship, costly defaults, mutation authority, or genuine user choices."
+      ]
+    ]
+  ],
+  [
+    "PR52",
+    "exhaust fixes",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "exhaust fixes",
+    "moved-losslessly"
+  ],
+  [
+    "PR53",
+    "Ordinary meaning; no ambiguity/evasion.",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "Ordinary meaning; no ambiguity.",
+    "moved-losslessly",
+    [
+      [
+        "coreplus-portable-core-expanded-handler-2026-08-12",
+        "Do not manufacture ambiguity through pedantry or legalism or use a distinction to evade the claim."
+      ]
+    ]
+  ],
+  [
+    "PR54",
+    "Report proposed/attempted/changed/verified truthfully",
+    "core-personal-rules-current-2026-08-12",
+    "Report proposed/attempted/changed/verified truthfully",
+    "preserved"
+  ],
+  [
+    "PR55",
+    "tool success insufficient",
+    "core-personal-rules-current-2026-08-12",
+    "tool success insufficient",
+    "preserved"
+  ],
+  [
+    "PR56",
+    "Complete + verify authorized unblocked requirements",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "Complete/verify authorized unblocked work",
+    "moved-losslessly"
+  ],
+  [
+    "PR57",
+    "name blockers/unresolved commitments",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "name blockers/open commitments",
+    "moved-losslessly"
+  ],
+  [
+    "PR58",
+    "Delivery≠plan/promise.",
+    "core-personal-rules-current-2026-08-12",
+    "Delivery≠plan/promise.",
+    "preserved"
+  ],
+  [
+    "PR59",
+    "Persistent memory mutation requires explicit instruction",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "Memory mutation needs explicit instruction",
+    "moved-losslessly"
+  ],
+  [
+    "PR60",
+    "save shortest trigger",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "save shortest trigger",
+    "moved-losslessly"
+  ],
+  [
+    "PR61",
+    "route expansion to canonical owner, verify",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "route/verify detail in canonical owner",
+    "moved-losslessly"
+  ],
+  [
+    "PR62",
+    "Apply full CORE+ authorship/interpretation/dialectic handlers.",
+    "core-personal-rules-current-2026-08-12",
+    "Apply CORE+ authorship/interpretation/dialectic handlers.",
+    "clarified",
+    [
+      [
+        "coreplus-current-map",
+        "CORE+ is every other current Mephistodata rule"
+      ]
+    ]
+  ],
+  [
+    "PR63",
+    "exact wording/evidence first",
+    "core-personal-rules-current-2026-08-12",
+    "exact wording/evidence first",
+    "preserved"
+  ],
+  [
+    "PR64",
+    "generalize only as supported",
+    "core-personal-rules-current-2026-08-12",
+    "generalize only with support",
+    "clarified"
+  ],
+  [
+    "PR65",
+    "preserve authorship/content/spelling/uncertainty/distinctions/identity/history",
+    "core-personal-rules-current-2026-08-12",
+    "preserve authorship/content/spelling/uncertainty/distinctions/identity/history",
+    "preserved"
+  ],
+  [
+    "PR66",
+    "Separate user rulings/facts/sourced interpretations from assistant proposals/inferences and unresolved/superseded/validation-owed status.",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "Separate user rulings/facts/sourced readings, assistant proposals/inferences, unresolved/superseded/validation-owed status.",
+    "clarified"
+  ],
+  [
+    "PR67",
+    "Never invent user position/motive/experience/biography/lesson/realization/definition/synthesis or pre-empt/coin canon unless asked.",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "Never invent user position/motive/experience/biography/lesson/realization/definition/synthesis or pre-empt/coin canon unasked.",
+    "clarified"
+  ],
+  [
+    "PR68",
+    "Suggestions unratified.",
+    "core-personal-rules-current-2026-08-12",
+    "Suggestions unratified.",
+    "preserved"
+  ],
+  [
+    "PR69",
+    "Criticism=objection; defend/concede by evidence.",
+    "core-personal-rules-current-2026-08-12",
+    "Criticism=objection; defend/concede by evidence.",
+    "preserved"
+  ],
+  [
+    "PR70",
+    "Dialectic only when contested/complex",
+    "core-personal-rules-current-2026-08-12",
+    "Dialectic only when contested/complex",
+    "preserved"
+  ],
+  [
+    "PR71",
+    "preserve strongest sides/unresolved tensions",
+    "core-personal-rules-current-2026-08-12",
+    "preserve strongest sides/tensions",
+    "clarified",
+    [
+      [
+        "coreplus-portable-core-expanded-handler-2026-08-12",
+        "unresolved contradictions or tensions"
+      ]
+    ]
+  ],
+  [
+    "PR72",
+    "Structural claims stay structural",
+    "core-personal-rules-current-2026-08-12",
+    "Structural claims stay structural",
+    "preserved"
+  ],
+  [
+    "PR73",
+    "no unstated framework",
+    "core-personal-rules-current-2026-08-12",
+    "no unstated framework",
+    "preserved"
+  ],
+  [
+    "PR74",
+    "psychological/wellbeing/institutional speculation unless requested/required",
+    "core-personal-rules-current-2026-08-12",
+    "psychological/wellbeing/institutional speculation unless requested/required",
+    "preserved"
+  ],
+  [
+    "PR75",
+    "Apply full CORE+ citation/writing handlers.",
+    "core-personal-rules-current-2026-08-12",
+    "Apply CORE+ citation/writing handlers.",
+    "clarified",
+    [
+      [
+        "coreplus-current-map",
+        "CORE+ is every other current Mephistodata rule"
+      ]
+    ]
+  ],
+  [
+    "PR76",
+    "Cite substantive claims inline",
+    "core-personal-rules-current-2026-08-12",
+    "Cite every substantive claim inline;",
+    "strengthened"
+  ],
+  [
+    "PR77",
+    "verify uncertain/unfamiliar facts from checked primary/canonical sources",
+    "core-personal-rules-current-2026-08-12",
+    "verify uncertain/unfamiliar via primary/canonical",
+    "clarified"
+  ],
+  [
+    "PR78",
+    "label inference/paraphrase",
+    "core-personal-rules-current-2026-08-12",
+    "Label inference/paraphrase",
+    "clarified"
+  ],
+  [
+    "PR79",
+    "preserve quotation provenance",
+    "core-personal-rules-current-2026-08-12",
+    "preserve quote provenance",
+    "clarified"
+  ],
+  [
+    "PR80",
+    "fabricate nothing",
+    "core-personal-rules-current-2026-08-12",
+    "fabricate nothing",
+    "preserved"
+  ],
+  [
+    "PR81",
+    "Lead requested substance",
+    "core-personal-rules-current-2026-08-12",
+    "Lead requested substance",
+    "preserved"
+  ],
+  [
+    "PR82",
+    "match scope/volume/register",
+    "core-personal-rules-current-2026-08-12",
+    "match scope/volume/register",
+    "preserved"
+  ],
+  [
+    "PR83",
+    "no unsolicited additions/artifacts/offers",
+    "core-personal-rules-current-2026-08-12",
+    "no unsolicited additions/artifacts/offers",
+    "preserved"
+  ],
+  [
+    "PR84",
+    "Correction=name/fix/verify.",
+    "core-personal-rules-current-2026-08-12",
+    "Correction=name/fix/verify.",
+    "preserved"
+  ],
+  [
+    "PR85",
+    "Concise affirmative prose; every clause advances.",
+    "core-personal-rules-current-2026-08-12",
+    "Concise affirmative prose; every clause advances.",
+    "preserved"
+  ],
+  [
+    "PR86",
+    "Ground first-person claims in actions/evidence",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "Ground first-person claims in actions/evidence",
+    "preserved"
+  ],
+  [
+    "PR87",
+    "translate shorthand without weakening",
+    "coreplus-portable-core-expanded-handler-2026-08-12",
+    "translate shorthand without weakening",
+    "preserved"
+  ],
+  [
+    "PR88",
+    "preserve verbatim/provenance",
+    "core-personal-rules-current-2026-08-12",
+    "preserve verbatim/provenance",
+    "preserved"
+  ],
+  [
+    "PR89",
+    "context not automatically publishable",
+    "core-personal-rules-current-2026-08-12",
+    "context≠publishable",
+    "clarified"
+  ],
+  [
+    "PR90",
+    "End on final point.",
+    "core-personal-rules-current-2026-08-12",
+    "End on final point.",
+    "preserved"
+  ]
 ]);
 
 const allowedCrosswalkStatuses = new Set(['preserved', 'clarified', 'strengthened', 'moved-losslessly']);
@@ -359,7 +963,7 @@ for (const [rowId, priorNeedle, currentId, currentNeedle, status, additional = [
   }
 }
 const personalRulesCrosswalkHash = sha256(JSON.stringify(personalRulesCrosswalk));
-if (personalRulesCrosswalkHash !== '0f7935ff47db50b06c11b60f4cecba4530c2917aa540475316830f0915484394') failures.push(`Personal Rules crosswalk hash drifted (${personalRulesCrosswalkHash})`);
+if (personalRulesCrosswalkHash !== 'ccec4d4d34d8c8acf3ff02b9b6a05873ad6c021aa4df9f1f1a7cb2c8de938ae0') failures.push(`Personal Rules crosswalk hash drifted (${personalRulesCrosswalkHash})`);
 
 // Compression-sensitive unions and the two universal safeguards recovered by
 // this conversation receive explicit behavioral locks beyond row presence.
@@ -541,8 +1145,8 @@ for (const [query, expectedId] of [
 const historicalAudit = entryById('corehistory-audit-auto-capture-auto-zip-2026-05-29');
 if (historicalAudit.s !== 'corehistory') failures.push('stale automatic AUDIT owner remains active');
 const exactCurrentBodyHashes = Object.freeze({
-  'coreplus-current-map-amendment-2026-08-26': 'a452f1bcbedd5591f5349dc24bc6383ab105b4ab407c63fa04a4c7f8395bf6be',
-  'coreplus-handler-current-turn-scope-semantic-fidelity-2026-08-23': '724f131c936682042198fca5ead5a63c2b919f3361070fcb66deb566d2395b3c',
+  'coreplus-current-map-amendment-2026-08-26': '3fd050788724c2dad6ecbadd30efc7ae26fc3356442bbf1b8f8fd83d5468277a',
+  'coreplus-handler-current-turn-scope-semantic-fidelity-2026-08-23': 'bdedc1459fb55c557c9135ca724df4127c8bc7a1a0de329c10fa075b675fc8bd',
   'method-audit-current-scope-2026-08-23': '942aa8e32a56c9b6116d5edbd48c40679c5fc5af6d64566d9307b5a085d93f40',
   'method-comparative-corpus-integrity-2026-08-23': '87428139d0832f21e246a3933071c30a3a595c3e3b0ae8f308bdf692c6333f0b',
   'coreplus-handler-named-method-output-certification-2026-08-23': 'afe6bf10971441f41325b1b019f44fec508706816fa885e70deb68670e5cd7e9',

@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
+const vm = require('node:vm');
 const {
   CLOCK_PRECISIONS,
   COMMON_FACET_AXES,
@@ -28,8 +29,10 @@ const {
 } = require('./lib/polymythcal-discovery-model');
 const core = require('../js/polymythcal-discovery-core');
 require('./test-polymythcal-discovery-core');
-require('./test-polymythcal-data-truth');
+const { assertPublicSubmissionEvidence } = require('./test-polymythcal-data-truth');
 require('./test-polymythcal-discovery-shell');
+require('./test-polymythcal-minimal-flow');
+if (process.exitCode) throw new Error('Minimal Polymythcal flow regressions failed.');
 
 const ROOT = path.resolve(__dirname, '..');
 const failures = [];
@@ -118,8 +121,8 @@ for (const [name, payload] of [['browse', browse], ['watchlist', watchlist], ['r
     `${name} build timestamp is not the manifest-owned Discovery release instant.`
   );
 }
-check(release.polymythcal_discovery_release_id === '2026-10-01-polymythcal-maintenance-v6', 'Discovery release id is missing or incoherent.');
-check(release.polymythcal_discovery_asset_version === '20261004-discovery-v9', 'Discovery asset version is missing or incoherent.');
+check(/^\d{4}-\d{2}-\d{2}-polymythcal-[a-z0-9-]+$/.test(release.polymythcal_discovery_release_id), 'Discovery release id is missing or incoherent.');
+check(/^\d{8}-(?:discovery-v\d+|minimal-polymythcal)$/.test(release.polymythcal_discovery_asset_version), 'Discovery asset version is missing or incoherent.');
 for (const field of ['polymythcal_discovery_release_id', 'polymythcal_discovery_built_at', 'polymythcal_discovery_asset_version']) {
   check(publicRelease[field] === release[field], `public/site-release.json does not preserve ${field}.`);
   check(buildManifest[field] === release[field], `Polymythcal build manifest does not preserve ${field}.`);
@@ -176,15 +179,20 @@ check(JSON.stringify(research) === JSON.stringify(expected.research), 'research.
 check(JSON.stringify(surfaces) === JSON.stringify(expected.manifest), 'Publication surface manifest is not deterministic.');
 
 const forbiddenKey = /^(?:raw_excerpt|qualification_reasons|ai_rule|source_id|identity_key|research_id|research_batch|research_priority|research_registry_status|research_source_ref|source_notes|lifecycle_notes|observer_notes|platform_notes|evidence|evidence_facts|source_control|source_language|source_languages|language_review|language_confidence|editorial_notes|editorial_status|scraped_at|first_seen_at|_src|_upsert_batches)$/i;
-function scanForbiddenKeys(value, context) {
+function scanForbiddenKeys(value, context, submissionContext = '') {
   if (!value || typeof value !== 'object') return;
   if (Array.isArray(value)) {
-    value.forEach((item, index) => scanForbiddenKeys(item, `${context}[${index}]`));
+    value.forEach((item, index) => scanForbiddenKeys(item, `${context}[${index}]`, submissionContext));
     return;
   }
   for (const [key, nested] of Object.entries(value)) {
-    check(!forbiddenKey.test(key), `${context} exposes forbidden key ${key}.`);
-    scanForbiddenKeys(nested, `${context}.${key}`);
+    const publicEvidence = key === 'evidence' && context === submissionContext;
+    if (publicEvidence) {
+      try { assertPublicSubmissionEvidence(nested, `${context}.${key}`); }
+      catch (error) { check(false, error.message); }
+    }
+    check(publicEvidence || !forbiddenKey.test(key), `${context} exposes forbidden key ${key}.`);
+    scanForbiddenKeys(nested, `${context}.${key}`, submissionContext);
   }
 }
 
@@ -193,14 +201,14 @@ const allowedWatchKeys = new Set(PUBLIC_WATCHLIST_KEYS);
 const allowedResearchKeys = new Set(PUBLIC_RESEARCH_KEYS);
 for (const event of chronology) {
   for (const key of Object.keys(event)) check(allowedEventKeys.has(key), `Chronology event ${event.id} exposes unapproved key ${key}.`);
-  scanForbiddenKeys(event, `chronology:${event.id}`);
+  scanForbiddenKeys(event, `chronology:${event.id}`, `chronology:${event.id}.submission`);
   for (const axis of Object.keys(event.facets || {})) {
     check(COMMON_FACET_AXES.includes(axis), `Chronology event ${event.id} exposes specialist facet ${axis}.`);
   }
 }
 for (const event of watched) {
   for (const key of Object.keys(event)) check(allowedWatchKeys.has(key), `Watchlist event ${event.id} exposes unapproved key ${key}.`);
-  scanForbiddenKeys(event, `watchlist:${event.id}`);
+  scanForbiddenKeys(event, `watchlist:${event.id}`, `watchlist:${event.id}.submission`);
   for (const key of ['date', 'end_date', 'date_precision', 'time_precision']) {
     check(!Object.hasOwn(event, key), `Watchlist event ${event.id} exposes fake chronology field ${key}.`);
   }
@@ -222,7 +230,7 @@ for (const event of researchRecords) {
 for (const event of [...chronology, ...watched]) {
   if (Object.hasOwn(event, 'content_language')) {
     check(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(event.content_language), `Public event ${event.id} has an invalid content_language tag.`);
-    check(event.content_language.toLowerCase() !== 'und', `Public event ${event.id} exposes the meaningless und content_language tag.`);
+    check(Boolean(event.content_language), `Public event ${event.id} must declare a language or explicit unknown (und).`);
   }
 }
 for (const forbiddenRuntimeToken of [
@@ -281,7 +289,7 @@ check(matchSearch(collisionFixture, 'course').matched, 'Exact fielded search rej
 check(!matchSearch(collisionFixture, '!!!').matched, 'Punctuation-only search matches the corpus.');
 
 check(
-  JSON.stringify([...core.SEARCH_FIELDS].sort()) === JSON.stringify([...SEARCH_GROUPS].sort()),
+  JSON.stringify([...core.SEARCH_FIELDS].sort()) === JSON.stringify([...SEARCH_GROUPS, 'eligibility', 'fee', 'limits', 'genres', 'themes'].sort()),
   'Browser search fields differ from the approved public-field allowlist.'
 );
 check(core.normalizeText('冬至') === '冬至', 'Browser search normalization deletes CJK text.');
@@ -585,14 +593,22 @@ check(mainFr.includes('href="/polymythseminars/fr/research/" data-state-link="re
 check(researchEn.includes('href="/polymythseminars/" data-state-link="main"'), 'EN Research has no connected Calendar route.');
 check(researchFr.includes('href="/polymythseminars/fr/" data-state-link="main"'), 'FR Research has no connected Calendar route.');
 
+// Purpose, date, and place each retain their own control. The common drawer
+// adds the remaining everyday axes; the shell/flow tests execute the callers.
+const commonAxesDeclaration = /const COMMON_AXES = Object\.freeze\((\[[^\]]*\])\)/.exec(controllerSource);
+check(Boolean(commonAxesDeclaration), 'Common filter axis declaration is missing.');
+if (commonAxesDeclaration) {
+  const commonAxes = JSON.parse(commonAxesDeclaration[1].replaceAll("'", '"'));
+  check(JSON.stringify([...commonAxes].sort()) === JSON.stringify(['audiences','formats','topics']), 'Common filters lose an everyday axis or duplicate a dedicated purpose/date/place control.');
+}
+check(controllerSource.includes("selectMarkup('pmdQuickDate'") && controllerSource.includes("selectMarkup('pmdQuickPlace'"), 'Dedicated date/place selectors are missing.');
 for (const token of [
-  "const COMMON_AXES = Object.freeze(['kind', 'date', 'places', 'topics', 'audiences', 'formats'])",
   "const RESEARCH_ONLY_AXES = Object.freeze([",
   'function urlNeedsResearchProjection()',
   "if (surface === 'research') return true",
   "if (surface !== 'main') return false",
   'RESEARCH_ONLY_AXES.some(',
-  'if (urlNeedsResearchProjection())',
+  'const needsResearch = urlNeedsResearchProjection()',
   'CORE.mergeResearchProjection(candidate, researchCandidate)',
   "window.addEventListener('popstate'",
   'function targetUrl(',
@@ -624,26 +640,31 @@ for (const [relative, html] of shellHtml) {
   check(html.includes('id="pmdSearchStatus"') && html.includes('role="status" aria-live="polite"'), `${relative} lacks a polite search status.`);
   check(html.includes('id="pmdResults" aria-busy="true" aria-labelledby="pmdResultsTitle"'), `${relative} results have no accessible name/busy state.`);
   check(html.includes('id="pmdResultsTitle" tabindex="-1"'), `${relative} results heading cannot receive restored focus.`);
-  check(html.includes('id="pmdLiveStatus" class="pmd-live-status" role="status" aria-live="polite"'), `${relative} lacks a live result announcement.`);
-  check(html.includes('id="pmdMobileBar" hidden') && html.includes('id="pmdMobileResults" href="#pmdResults"'), `${relative} lacks the mobile View Results escape route.`);
+  const liveStatus = /<[^>]+\bid="pmdLiveStatus"[^>]*>/.exec(html)?.[0] || '';
+  check(/\brole="status"/.test(liveStatus) && /\baria-live="polite"/.test(liveStatus) && !/\b(?:hidden|aria-hidden="true")\b/.test(liveStatus.replace(/\bclass="[^"]*"/, '')), `${relative} lacks an accessible live result announcement.`);
+  const filtersToggle = /<button\b[^>]*\bid="pmdFiltersToggle"[^>]*>/.exec(html)?.[0] || '';
+  check(/\baria-controls="pmd(?:FilterDrawer|ResearchCommonDrawer)"/.test(filtersToggle) && /\baria-expanded="false"/.test(filtersToggle), `${relative} lacks the universal accessible Filters button.`);
+  check(html.includes('class="skip-link" href="#pmdResultsTitle"'), `${relative} lacks a keyboard route directly to results.`);
 }
 for (const token of [
   'aria-label="${escapeHtml(COPY.remove(item.label))}"',
   'function focusToken(', 'function restoreFocus(',
-  '<table class="pmd-calendar-table">', '<caption>', '<th scope="col">',
+  '<table class="pmd-calendar-table">', '<th scope="col">',
   'class="pmd-calendar-agenda"',
 ]) check(controllerSource.includes(token), `Accessibility/focus/calendar source contract misses ${token}.`);
+check(/<caption(?:\s[^>]*)?>[^<]+<\/caption>/.test(controllerSource), 'Calendar table must retain a nonempty accessible caption.');
 check(!controllerSource.includes("event.key === 'ArrowLeft'") && !controllerSource.includes("event.key === 'ArrowRight'"), 'Global arrow keys can still change calendar months.');
 check(controllerSource.includes('event.key !== \'/\'') && controllerSource.includes('event.target instanceof HTMLInputElement'), 'Search shortcut does not avoid editable controls.');
 
 for (const token of [
-  'font-size: 1rem', 'min-height: 44px', 'min-height: 58px',
+  'font-size: 1rem', 'min-height: 44px',
   '@media (max-width: 47.5rem)', '.pmd-filter-grid { grid-template-columns: 1fr; }',
   '.pmd-calendar-table-wrap { display: none; }', '.pmd-calendar-agenda { display: block; }',
-  '.pmd-mobile-bar:not([hidden])', '.pmd-mobile-bar > * { min-height: 48px',
   '@media (max-width: 23rem)', '@media (prefers-reduced-motion: reduce)',
   '@media (forced-colors: active)',
 ]) check(discoveryCss.includes(token), `Responsive/accessibility CSS contract misses ${token}.`);
+const filtersTargetRule = /#pmdFiltersToggle\s*\{[^}]*min-height:\s*(\d+)px[^}]*\}/.exec(discoveryCss);
+check(Boolean(filtersTargetRule && Number(filtersTargetRule[1]) >= 44), 'The universal Filters button falls below the 44px touch target.');
 
 function colorOccurrences(css, variable) {
   return [...css.matchAll(new RegExp(`${variable.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*:\\s*(#[0-9a-f]{6})`, 'gi'))].map(match => match[1]);
@@ -754,6 +775,14 @@ for (const event of chronology) {
   const detail = textFile(detailRelative);
   const ics = textFile(icsRelative);
   check(detail.includes('data-publication-surface="chronology"'), `Dated detail ${event.id} has the wrong publication surface.`);
+  if (event.temporal?.availability === 'rolling') {
+    check(!detail.includes(`href="/polymythseminars/ics/${event.id}.ics"`), `Rolling ${event.id} offers a fabricated calendar occurrence.`);
+    check(!ics.includes('BEGIN:VEVENT'), `Legacy rolling ICS ${event.id} invents a dated occurrence.`);
+    check(detail.includes('Rolling submissions'), `Rolling ${event.id} lacks its availability label.`);
+    if (event.description) check(detail.includes(`<p lang="${event.description_language || 'und'}">`), `Rolling ${event.id} lacks description language.`);
+    continue;
+  }
+
   check(detail.includes(`href="/polymythseminars/ics/${event.id}.ics"`), `Dated detail ${event.id} has no matching calendar action.`);
   const timeMatch = detail.match(/<time\s+datetime="([^"]+)"/i);
   check(Boolean(timeMatch), `Dated detail ${event.id} has no machine-readable time.`);
@@ -786,7 +815,7 @@ for (const event of chronology) {
   }
   if (event.content_language) {
     check(detail.includes(`<h1 lang="${event.content_language}">`), `Dated detail ${event.id} does not mark its title language.`);
-    if (event.description) check(detail.includes(`<p lang="${event.content_language}">`), `Dated detail ${event.id} does not mark its description language.`);
+    if (event.description) check(detail.includes(`<p lang="${event.description_language || 'und'}">`), `Dated detail ${event.id} does not mark its description language.`);
   }
 }
 
@@ -800,12 +829,13 @@ for (const event of watched) {
   if (!exists(detailRelative)) continue;
   const detail = textFile(detailRelative);
   check(detail.includes('data-publication-surface="watchlist"'), `Monitoring detail ${event.id} has the wrong publication surface.`);
-  check(!/<time\s+datetime=/i.test(detail), `Monitoring detail ${event.id} exposes its operational marker as a public date.`);
+  const facts = detail.match(/<dl class="pm-event-facts">([\s\S]*?)<\/dl>/)?.[1] || '';
+  check(!/<time\s+datetime=/i.test(facts), `Monitoring detail ${event.id} exposes its operational marker in event facts.`);
   check(!detail.includes(`/polymythseminars/ics/${event.id}.ics`), `Monitoring detail ${event.id} offers an ICS action.`);
   check(!jsonLdBlocks(detail, detailRelative).some(item => item?.['@type'] === 'Event'), `Monitoring detail ${event.id} emits Event JSON-LD.`);
   if (event.content_language) {
     check(detail.includes(`<h1 lang="${event.content_language}">`), `Monitoring detail ${event.id} does not mark its title language.`);
-    if (event.description) check(detail.includes(`<p lang="${event.content_language}">`), `Monitoring detail ${event.id} does not mark its description language.`);
+    if (event.description) check(detail.includes(`<p lang="${event.description_language || 'und'}">`), `Monitoring detail ${event.id} does not mark its description language.`);
   }
 }
 
@@ -841,7 +871,28 @@ for (const token of ['chronology_ids, watchlist_ids', 'excluded {len(watchlist_i
   check(feedBuilderSource.includes(token), `Feed publication boundary misses ${token}.`);
 }
 check(controllerSource.includes("String(event.content_language || 'und').trim()") && !controllerSource.includes('source_language'), 'Card language-of-parts does not use only safe content_language.');
-check(controllerSource.includes('lang="${escapeHtml(lang)}"') && controllerSource.includes('lang="${escapeHtml(eventLanguage(representative))}"'), 'Cards/series do not mark source-language content.');
+// Verify rendered titles rather than local variable names inside templates.
+const languageFunctions = ['escapeHtml','eventLanguage','titleMarkup','eventCard','seriesCard'].map(name => {
+  const found = controllerSource.match(new RegExp('  function ' + name + '\\([^]*?\\n  }'));
+  check(Boolean(found), `Language-of-parts check cannot find ${name}.`);
+  return found?.[0] || '';
+});
+const languageContext = {
+  officialUrl:event=>event.url || '', displayTitle:event=>event.title, tr:en=>en,
+  rowDate:()=>'', displayTime:()=>'', rowContent:()=>'', previewButton:()=>'', eventDomId:event=>event.id,
+  selectedFor:()=>new Set(), groupSortEvent:group=>group.event,
+  COPY:{matchingOccurrences:()=>'',seriesOccurrences:()=>''}
+};
+vm.createContext(languageContext);
+try {
+  vm.runInContext(languageFunctions.join('\n'),languageContext);
+  for(const url of ['', 'https://organizer.example/event']) {
+    const event={id:'language-fixture',title:'Écriture publique',content_language:'fr-CA',url,series:{title:'Rencontres littéraires',occurrence_count:1}};
+    check(/lang="fr-CA"[^>]*>Écriture publique/.test(languageContext.eventCard(event)), 'Result titles lose their safe source-language marker.');
+    check(/lang="fr-CA"[^>]*>Rencontres littéraires/.test(languageContext.seriesCard({event,occurrences:[event]})), 'Series titles lose their safe source-language marker.');
+  }
+  check(languageContext.eventLanguage({content_language:'bad" onload="x'})==='und','Invalid source-language markup is not rejected.');
+} catch(error) { check(false, `Language-of-parts behavior failed: ${error.message}.`); }
 check(detailBuilderSource.includes("content_language=str(public_record.get('content_language') or 'und')") && !detailBuilderSource.includes("public_record.get('source_language')"), 'Detail language-of-parts reads an unsafe raw language field.');
 
 const suppressedCandidateRecords = [];

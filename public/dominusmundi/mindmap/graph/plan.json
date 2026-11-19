@@ -1,0 +1,836 @@
+{
+  "title": "Dominium Mundi build CL",
+  "basis": "Twelve-phase CL immediately preceding the user instruction to start. Wording normalized for the interface.",
+  "completeness": "All full phases remain open",
+  "phases": [
+    {
+      "id": "cl.01",
+      "label": "Establish exactly what everything includes",
+      "tasks": [
+        {
+          "id": "cl.01.01",
+          "text": "Inventory the entire conversation, previous synthesis, both brainstorm maps, source documents and research.",
+          "status": "implemented_for_current_subset",
+          "note": "Recovered four game/activity source texts and the prior family index; original map and research corpus remain open."
+        },
+        {
+          "id": "cl.01.02",
+          "text": "Preserve the existing 230 records, including 100 variable families, 68 game/framework records and 40 activities.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.01.03",
+          "text": "Inventory the 189 bank relationships, 43 additional diagram links, and five proposed relationship corrections. Reconcile overlap before counting unique relationships.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.01.04",
+          "text": "Give every source a title, version, date, location and precise passage reference.",
+          "status": "implemented_for_current_subset",
+          "note": "Hashes, versions where supplied, source snapshots and 319 exact locators exist for the current model."
+        },
+        {
+          "id": "cl.01.05",
+          "text": "Recover the missing original rules for Kingdom Builders, Word Tennis, Word Flooding, Paraphrase Battle/Challenge and Value Auction.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.01.06",
+          "text": "Keep unrecovered material visibly unresolved. Assistant suggestions must remain distinguishable from user decisions and original game rules.",
+          "status": "implemented_for_current_subset",
+          "note": "Missing source rules and differences between source rules, proposals and user directions remain visible."
+        }
+      ]
+    },
+    {
+      "id": "cl.02",
+      "label": "Turn broad families into a complete variable inventory",
+      "tasks": [
+        {
+          "id": "cl.02.01",
+          "text": "Extract every named quantity, capacity, condition, relationship, procedure and constraint from every source.",
+          "status": "implemented_for_current_subset",
+          "note": "328 source-specific fields extracted in this version; exhaustiveness review remains open."
+        },
+        {
+          "id": "cl.02.02",
+          "text": "Give every extracted item a coverage record showing where it appears and where it belongs in the model.",
+          "status": "implemented_for_current_subset",
+          "note": "Every extracted field has a source locator and coverage row."
+        },
+        {
+          "id": "cl.02.03",
+          "text": "Expand fields buried inside descriptions. Mentioning something under religion or government does not count as defining it.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.02.04",
+          "text": "Add explicit source-specific records for prestige, piety, stress, dread, hooks, Crown Authority, bureaucracy, political influence, Imperium, Faith and Unity, wherever the source corpus uses them.",
+          "status": "implemented_for_current_subset",
+          "note": "Eleven named missing counters are individually registered as unresolved definitions."
+        },
+        {
+          "id": "cl.02.05",
+          "text": "Extract Archipelagos balances, requirements, thresholds, multipliers, investments, defence, climate effects, damage, transfers, expiry, rounding and dated effects.",
+          "status": "implemented_for_current_subset",
+          "note": "Core fiscal, defence, climate and separate exercise fields extracted; further semantic review remains open."
+        },
+        {
+          "id": "cl.02.06",
+          "text": "Replace the 40 activities shared generic template with their actual budgets, bids, sequences, deadlines, hidden information, validity conditions, repetitions and participation rules.",
+          "status": "implemented_for_current_subset",
+          "note": "Forty unique procedures and individually different field sets extracted; source constraints remain reviewable."
+        },
+        {
+          "id": "cl.02.07",
+          "text": "Keep different games meanings separate. Two games using legitimacy do not automatically define the same variable.",
+          "status": "implemented_for_current_subset",
+          "note": "Game and activity namespaces keep meanings and units separate."
+        },
+        {
+          "id": "cl.02.08",
+          "text": "Use indexed definitions where appropriate. A resource inventory can vary by commodity, owner, place and date without duplicating its underlying definition.",
+          "status": "implemented_for_current_subset",
+          "note": "Proposed runtime dimensions are separate from source assertions."
+        }
+      ]
+    },
+    {
+      "id": "cl.03",
+      "label": "Create the coded structure before redesigning the map",
+      "tasks": [
+        {
+          "id": "cl.03.01",
+          "text": "Give every object a stable identifier.",
+          "status": "implemented_for_current_subset",
+          "note": "Stable IDs and unique-ID validation implemented for current records."
+        },
+        {
+          "id": "cl.03.02",
+          "text": "Define machine-readable schemas and validation rules.",
+          "status": "implemented_for_current_subset",
+          "note": "JSON Schema validation and reference/provenance checks pass for the current dataset."
+        },
+        {
+          "id": "cl.03.03",
+          "text": "Distinguish stocks, flows, rates, capacities, categories, distributions, events, beliefs and procedures.",
+          "status": "implemented_for_current_subset",
+          "note": "Typed value kinds and source namespaces implemented; universal semantic review remains open."
+        },
+        {
+          "id": "cl.03.04",
+          "text": "Record units, time basis, geographical scale, ownership and information visibility.",
+          "status": "implemented_for_current_subset",
+          "note": "Units, proposed indexing, timing and visibility metadata implemented for extracted fields."
+        },
+        {
+          "id": "cl.03.05",
+          "text": "Distinguish zero, unknown, absent and inapplicable.",
+          "status": "implemented_for_current_subset",
+          "note": "Known, unknown, absent and inapplicable are explicit states."
+        },
+        {
+          "id": "cl.03.06",
+          "text": "Keep the data independent of the renderer so changing between 2D, 3D and a table preserves meaning.",
+          "status": "implemented_for_current_subset",
+          "note": "The graph views read an independent JSON model."
+        },
+        {
+          "id": "cl.03.07",
+          "text": "Create the DM* foundation and separate versioned rules, reusable openings and private campaign snapshots.",
+          "status": "implemented_for_current_subset",
+          "note": "Structural start and resume are verified with a fictional fixture. The freeform adjudication loop remains open."
+        }
+      ]
+    },
+    {
+      "id": "cl.04",
+      "label": "Build multiple connected hierarchies",
+      "tasks": [
+        {
+          "id": "cl.04.01",
+          "text": "Preserve every existing domain, from geography and population through economics, institutions, society, knowledge, dynasty, warfare and diplomacy.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.04.02",
+          "text": "Preserve action records, obligations, projects, history, participation and learning evidence.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.04.03",
+          "text": "Allow one object to appear in several hierarchies without creating duplicate identities.",
+          "status": "implemented_for_current_subset",
+          "note": "Stable records support multiple memberships; thematic comparisons are marked as proposals."
+        },
+        {
+          "id": "cl.04.04",
+          "text": "Support scales from individuals and households through communities, provinces, institutions, states and international systems.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.04.05",
+          "text": "Connect local conditions to wider systems through explicit mechanisms.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.04.06",
+          "text": "Treat government strength as a profile of connected capacities, including administration, revenue collection, implementation, territorial control and political cooperation.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.04.07",
+          "text": "Keep learning assessment separate from fictional success. Winning a war does not itself demonstrate learning.",
+          "status": "pending",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "cl.05",
+      "label": "Specify what each relationship actually means",
+      "tasks": [
+        {
+          "id": "cl.05.01",
+          "text": "Separate containment, ownership, authority, information, measurement, accounting, prerequisite, constraint, causal influence and source-game comparison.",
+          "status": "implemented_for_current_subset",
+          "note": "Typed authored connections and navigation-only references are distinct."
+        },
+        {
+          "id": "cl.05.02",
+          "text": "Give each proposed effect a direction, mechanism, applicable actors, place, period and conditions.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.05.03",
+          "text": "Record whether an effect increases, decreases, enables, limits or changes something conditionally.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.05.04",
+          "text": "Represent thresholds, bottlenecks, saturation, delays, duration, reversibility and unintended consequences.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.05.05",
+          "text": "Use mechanism objects for effects requiring several inputs. Three necessary prerequisites must not appear as three independently sufficient causes.",
+          "status": "implemented_for_current_subset",
+          "note": "Twelve source mechanisms use explicit input/output records."
+        },
+        {
+          "id": "cl.05.06",
+          "text": "Preserve feedback loops. Validate hierarchy cycles separately from legitimate causal cycles.",
+          "status": "implemented_for_current_subset",
+          "note": "Containment cycles checked independently of mechanism feedback."
+        },
+        {
+          "id": "cl.05.07",
+          "text": "Replace generic relationship explanations with specific ones.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.05.08",
+          "text": "Carry forward the five corrections already identified, including the distinction between production and measured productivity.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.05.09",
+          "text": "Separate evidence quality from adoption status. A documented source-game rule can still be only a candidate for DM.",
+          "status": "implemented_for_current_subset",
+          "note": "Evidence state and DM adoption are stored separately."
+        },
+        {
+          "id": "cl.05.10",
+          "text": "Preserve competing explanations and counterevidence. Do not invent coefficients or confidence percentages.",
+          "status": "pending",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "cl.06",
+      "label": "Model development through time properly",
+      "tasks": [
+        {
+          "id": "cl.06.01",
+          "text": "Start the development model with early human communities, food, work, tools, shelter, cooperation and conflict.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.06.02",
+          "text": "Make later institutions and technologies emerge through declared prerequisites and choices.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.06.03",
+          "text": "Separate discovery, practical production, availability, adoption, use and diffusion.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.06.04",
+          "text": "Allow knowledge loss, failed experiments, uneven adoption and alternative development paths.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.06.05",
+          "text": "Avoid assuming every society follows one historical ladder.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.06.06",
+          "text": "Distinguish loading a saved campaign date from constructing a researched historical starting world.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.06.07",
+          "text": "Record uncertainty and assumptions in historical starting conditions.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.06.08",
+          "text": "Support the proposed 1390, Sengoku and Cold War settings through the same underlying structure.",
+          "status": "pending",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "cl.07",
+      "label": "Represent human and AI participation",
+      "tasks": [
+        {
+          "id": "cl.07.01",
+          "text": "Model actors objectives, resources, obligations, relationships, memory and available information.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.07.02",
+          "text": "Separate what exists in the world from what each actor believes.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.07.03",
+          "text": "Support solo play and changing numbers of human participants.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.07.04",
+          "text": "Represent unplayed actors without granting them unlimited knowledge or resources.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.07.05",
+          "text": "Map proposed monarchy arrangements, delegated offices, dynastic households and regional authorities.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.07.06",
+          "text": "Make decision rights, delegation, disputes and succession inspectable.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.07.07",
+          "text": "Keep proposed AI moderation visibly provisional.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.07.08",
+          "text": "Distinguish proposed actions, accepted actions, resolution and recorded consequences.",
+          "status": "pending",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "cl.08",
+      "label": "Make exploration consistently clickable",
+      "tasks": [
+        {
+          "id": "cl.08.01",
+          "text": "Make every meaningful node, relationship, mechanism, source, parameter and scenario open a useful inspector.",
+          "status": "implemented_for_current_subset",
+          "note": "Inspectors implemented for every current coded record."
+        },
+        {
+          "id": "cl.08.02",
+          "text": "Show definitions, aliases, constituent parts, prerequisites, consequences and evidence.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.08.03",
+          "text": "Expand and collapse neighborhoods while preserving the selected object and surrounding context.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.08.04",
+          "text": "Provide incoming and outgoing relationship views.",
+          "status": "implemented_for_current_subset",
+          "note": "Connection inspectors expose source, target, type and context."
+        },
+        {
+          "id": "cl.08.05",
+          "text": "Support searches across names, descriptions, sources, games, eras and unresolved items.",
+          "status": "implemented_for_current_subset",
+          "note": "Search implemented across every current coded record."
+        },
+        {
+          "id": "cl.08.06",
+          "text": "Add filters for relationship type, scale, evidence, adoption status and scenario.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.08.07",
+          "text": "Allow users to trace paths, inspect loops and compare alternative explanations.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.08.08",
+          "text": "Preserve navigation history, bookmarks and shareable links to specific objects.",
+          "status": "implemented_for_current_subset",
+          "note": "Navigation history, browser-local saved views and node links implemented."
+        },
+        {
+          "id": "cl.08.09",
+          "text": "Provide an editing workflow with validation, revision history and an explicit distinction between proposed and accepted changes.",
+          "status": "implemented_for_current_subset",
+          "note": "Browser-local brainstorm notes preserve source records; full proposal editing remains pending."
+        },
+        {
+          "id": "cl.08.10",
+          "text": "Ensure visible controls perform real actions.",
+          "status": "pending",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "cl.09",
+      "label": "Create the visual experience",
+      "tasks": [
+        {
+          "id": "cl.09.01",
+          "text": "Establish a distinctive conceptual atlas using clear typography, shapes, restrained colour and meaningful spatial grouping.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.09.02",
+          "text": "Make the design work in grayscale and without illustrative cartoon people or places.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.09.03",
+          "text": "Build a strong 2D view with readable expanded groups and relationship labels.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.09.04",
+          "text": "Prototype an optional 3D view using the same dataset.",
+          "status": "implemented_for_current_subset",
+          "note": "Optional three-dimensional projection implemented over the same data."
+        },
+        {
+          "id": "cl.09.05",
+          "text": "Test Cytoscape.js for the 2D hierarchy view and 3d-force-graph for spatial exploration.",
+          "status": "implemented_for_current_subset",
+          "note": "A dependency-free canvas projection was selected for this initial version. Library comparison is still pending."
+        },
+        {
+          "id": "cl.09.06",
+          "text": "Provide controlled rotation, zoom, focus, depth cues and a reliable return to overview.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.09.07",
+          "text": "Reveal detail progressively so the whole dataset remains navigable.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.09.08",
+          "text": "Make proximity, size and colour meanings explicit. Layout distance must not imply causal strength.",
+          "status": "implemented_for_current_subset",
+          "note": "The interface states that positions do not measure influence."
+        },
+        {
+          "id": "cl.09.09",
+          "text": "Preserve selection and filters when switching views.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.09.10",
+          "text": "Provide keyboard navigation, reduced motion and a readable list/table alternative.",
+          "status": "pending",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "cl.10",
+      "label": "Build worked exploration routes",
+      "tasks": [
+        {
+          "id": "cl.10.01",
+          "text": "Early community survival through food, labour, tools, storage and cooperation.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.10.02",
+          "text": "Inventing and spreading books through the relevant knowledge and production mechanisms.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.10.03",
+          "text": "Funding religion through resources, organizations, influence and possible conflict.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.10.04",
+          "text": "War without a casus belli through audience-specific reactions and material consequences.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.10.05",
+          "text": "Government capacity through several interacting institutions and capabilities.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.10.06",
+          "text": "Succession, regency and a country splitting.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.10.07",
+          "text": "Intervention in Japan by a much stronger outside actor.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.10.08",
+          "text": "USA–USSR competition involving smaller states with their own interests.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.10.09",
+          "text": "Source-game comparisons showing how different games abstract similar problems.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.10.10",
+          "text": "A visible unresolved-questions route exposing what still needs evidence or a design decision.",
+          "status": "implemented_for_current_subset",
+          "note": "Coverage route exposes missing definitions and unresolved source material."
+        }
+      ]
+    },
+    {
+      "id": "cl.11",
+      "label": "Test design failures and model consistency",
+      "tasks": [
+        {
+          "id": "cl.11.01",
+          "text": "Preserve and test the existing failure cases covering directive flooding, impossible polished plans, fabricated authority and unaccepted treaty drafts.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.11.02",
+          "text": "Test double spending, future payments spent prematurely, secret leakage and prompts claiming free resources.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.11.03",
+          "text": "Test repeated rephrasing, retroactive rule changes, excessive pace, dominant players excluding others and victory replacing learning evidence.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.11.04",
+          "text": "Add starvation spirals, unstoppable expansion, technology exploits, inactive-player disruption and AI deadlocks.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.11.05",
+          "text": "Check identifiers, references, aliases, units, time conversions, transfers and resource conservation wherever the rules require it.",
+          "status": "implemented_for_current_subset",
+          "note": "Schema, unique IDs, graph references and source locators pass. Twelve source calculation tests pass."
+        },
+        {
+          "id": "cl.11.06",
+          "text": "Detect double counting between detailed variables and aggregate summaries.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.11.07",
+          "text": "Test every expansion, inspector, search result, source reference and saved view.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.11.08",
+          "text": "Test phones, keyboard access and realistic classroom hardware.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.11.09",
+          "text": "Keep interface testing, mathematical consistency, source coverage and gameplay validation as separate results.",
+          "status": "pending",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "cl.12",
+      "label": "Establish release gates and deliverables",
+      "tasks": [
+        {
+          "id": "cl.12.01",
+          "text": "Produce the versioned dataset, schemas, source register and variable-by-variable coverage report.",
+          "status": "implemented_for_current_subset",
+          "note": "Current partial dataset, schema, source register, coverage and validation report supplied."
+        },
+        {
+          "id": "cl.12.02",
+          "text": "Produce the explorable webpage with linked definitions, mechanisms and evidence.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.12.03",
+          "text": "Include exports that preserve stable identifiers and relationships.",
+          "status": "implemented_for_current_subset",
+          "note": "Model and schema downloads preserve IDs."
+        },
+        {
+          "id": "cl.12.04",
+          "text": "Publish a completeness report showing accounted-for items, unresolved sources and disputed mechanisms.",
+          "status": "implemented_for_current_subset",
+          "note": "The current partial validation report and open-issue register are inspectable."
+        },
+        {
+          "id": "cl.12.05",
+          "text": "Require every source-inventory item to have a recorded disposition before claiming complete coverage.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.12.06",
+          "text": "Require every causal arrow to have an inspectable explanation before presenting it as specified.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.12.07",
+          "text": "Validate the complete 2D experience before making 3D the default.",
+          "status": "pending",
+          "note": ""
+        },
+        {
+          "id": "cl.12.08",
+          "text": "Preserve the original maps and revision history so improvements remain traceable.",
+          "status": "pending",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "foundation_order": [
+    "Establish the running rules, reusable opening and campaign record boundaries before filling the scenario library.",
+    "Specify a human DM turn and the office case. Work both through on paper, then run Ouroborosanalyses before adopting their adjudication rules.",
+    "Prove the campaign infrastructure with one test opening, including independent campaigns and save and resume.",
+    "Add scenario content after that path works. Campaign histories arise through play."
+  ],
+  "current_star_edition": "0.3.21",
+  "current_star_scope": "Separate design and campaign state; operationalize the eight design-review concerns; add a cited war-survivor coalescence origin without selecting it. Preserve earlier rules, open histories and unrelated work.",
+  "current_subset_review": {
+    "revision": "2026-11-07-dm-pretest-optimizations",
+    "authority": "Assistant implementation review under the current optimization instruction.",
+    "scope": "The twelve original full phases retain their recorded status. These rows identify current subsets and outstanding obligations using later DM evidence. They do not recount phase labels as missing features or replace the original tasks.",
+    "play_progress_owner": "data/dominusmundi/component-progress.json",
+    "phases": [
+      {
+        "phase_id": "cl.01",
+        "label": "Source inventory and recovery",
+        "verified_or_specified_subset": "Current source snapshots and scoped references remain available.",
+        "remaining_full_scope": "The original 230-record map, 68-entry bank, original relationships and five named rule sources remain unrecovered.",
+        "first_trial_relevance": "Full source recovery is separate from choosing a bounded test opening.",
+        "evidence_paths": [
+          "data/dominusmundi/corpus-recovery.json",
+          "data/dominusmundi/external-definitions.json"
+        ]
+      },
+      {
+        "phase_id": "cl.02",
+        "label": "Variable inventory",
+        "verified_or_specified_subset": "The current source fields and proposed additions have coded records and coverage checks.",
+        "remaining_full_scope": "Complete original-corpus extraction and the remaining source or edition identities remain open.",
+        "first_trial_relevance": "Use only the declared fields and quantities required by the chosen test.",
+        "evidence_paths": [
+          "data/dominusmundi/model.json",
+          "scripts/verify-dominus-mundi.js"
+        ]
+      },
+      {
+        "phase_id": "cl.03",
+        "label": "Coded structure",
+        "verified_or_specified_subset": "Versioned rules, openings, isolated campaigns, typed quantities and saved state have module checks.",
+        "remaining_full_scope": "Coverage of unrecovered source records remains unverified.",
+        "first_trial_relevance": "The pretest setup check validates the supplied local campaign contract.",
+        "evidence_paths": [
+          "data/dominusmundi/campaign.js",
+          "scripts/verify-dm-pretest-optimizations.js"
+        ]
+      },
+      {
+        "phase_id": "cl.04",
+        "label": "Connected hierarchies",
+        "verified_or_specified_subset": "The coded model exposes families, references and separate institution and actor roles.",
+        "remaining_full_scope": "Full cross-scale coverage and learning-evidence requirements remain open.",
+        "first_trial_relevance": "Declare the actual domains and offices used in the test.",
+        "evidence_paths": [
+          "data/dominusmundi/model.json",
+          "data/dominusmundi/dm-star.json"
+        ]
+      },
+      {
+        "phase_id": "cl.05",
+        "label": "Relationship semantics",
+        "verified_or_specified_subset": "The current model separates accounting, prerequisites, authority and proposed mechanisms.",
+        "remaining_full_scope": "Complete original relationship recovery and empirical causal validation remain open.",
+        "first_trial_relevance": "Use accepted conditions and explicit referee judgments.",
+        "evidence_paths": [
+          "data/dominusmundi/model.json",
+          "data/dominusmundi/design-comparison.json"
+        ]
+      },
+      {
+        "phase_id": "cl.06",
+        "label": "Development through time",
+        "verified_or_specified_subset": "A sourced household frame, saved continuity and bounded technique fixtures exist.",
+        "remaining_full_scope": "Additional eras, development paths and numerical historical rates remain open.",
+        "first_trial_relevance": "Choose an opening and state any numerical assumptions needed for the first actions.",
+        "evidence_paths": [
+          "data/dominusmundi/historical-households-opening.json",
+          "scripts/verify-dm-historical-opening.js"
+        ]
+      },
+      {
+        "phase_id": "cl.07",
+        "label": "Human and AI participation",
+        "verified_or_specified_subset": "Human referee authority, role-filtered reports, candidate NPC procedures and bounded rehearsal evidence exist.",
+        "remaining_full_scope": "General autonomous discretion, long-run NPC performance and universal multi-player government arrangements remain unvalidated.",
+        "first_trial_relevance": "Choose participants, their roles and the referee authority for this campaign.",
+        "evidence_paths": [
+          "data/dominusmundi/dm-star.json",
+          "data/dominusmundi/rehearsal-2026-11-05.json",
+          "scripts/verify-dm-pretest-optimizations.js"
+        ]
+      },
+      {
+        "phase_id": "cl.08",
+        "label": "Clickable exploration",
+        "verified_or_specified_subset": "The current explorer and saved navigation have bounded module and prior browser evidence.",
+        "remaining_full_scope": "Complete interaction and proposal-editing validation across the full corpus remains open.",
+        "first_trial_relevance": "Atlas-wide completion is separate from a trusted referee using the local workflow.",
+        "evidence_paths": [
+          "dominusmundi/mindmap/index.html",
+          "scripts/verify-dominus-mundi.js"
+        ]
+      },
+      {
+        "phase_id": "cl.09",
+        "label": "Visual experience",
+        "verified_or_specified_subset": "The existing 2D and optional 3D implementation is retained.",
+        "remaining_full_scope": "Full accessibility, classroom hardware and applicable browser release validation remain open.",
+        "first_trial_relevance": "No public interface or deployment is changed in this pretest pass.",
+        "evidence_paths": [
+          "dominusmundi/mindmap/index.html"
+        ]
+      },
+      {
+        "phase_id": "cl.10",
+        "label": "Worked routes",
+        "verified_or_specified_subset": "The current package contains fictional fixtures, 32 comparative cases and six supplied-judgment intervals.",
+        "remaining_full_scope": "All proposed historical and comparative exploration routes are not yet established.",
+        "first_trial_relevance": "Independent player responses must replace supplied reference outcomes in the human trial.",
+        "evidence_paths": [
+          "data/dominusmundi/design-comparison.json",
+          "data/dominusmundi/comparison-results.json"
+        ]
+      },
+      {
+        "phase_id": "cl.11",
+        "label": "Failure and consistency tests",
+        "verified_or_specified_subset": "The bounded accounting, report, state and pretest checks have explicit scripts.",
+        "remaining_full_scope": "Broader exploit, pace, absence, semantic disclosure and human gameplay evidence remain open.",
+        "first_trial_relevance": "Record actual rulings, workload, useful choice and predictability during the trial.",
+        "evidence_paths": [
+          "scripts/verify-dominus-mundi.js",
+          "scripts/verify-dm-comparison.js",
+          "scripts/verify-dm-report-contract.js",
+          "scripts/verify-dm-historical-opening.js",
+          "scripts/verify-dm-pretest-optimizations.js"
+        ]
+      },
+      {
+        "phase_id": "cl.12",
+        "label": "Release gates",
+        "verified_or_specified_subset": "Scoped module validation and archive integrity remain distinct from a full-site release.",
+        "remaining_full_scope": "Original-corpus completeness and applicable full interface and release gates remain open.",
+        "first_trial_relevance": "This working archive adopts no general model or public release.",
+        "evidence_paths": [
+          "RELEASE_MANIFEST.json",
+          "data/dominusmundi/component-progress.json"
+        ]
+      }
+    ]
+  }
+}

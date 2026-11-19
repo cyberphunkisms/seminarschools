@@ -22,6 +22,8 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: "24.14.0"
+      - name: Restore packaged website source
+        run: node scripts/restore-upload-source.cjs
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
@@ -31,9 +33,10 @@ jobs:
             requirements-harvest.txt
             requirements-harvest-browser.txt
             requirements-audit.lock
+            requirements-readers.lock
       - name: Install calendar dependencies
         run: |
-          python3 -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock
+          python3 -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
           npm ci --no-audit --no-fund
       - name: Restore retained parsed-response cache
         uses: actions/cache/restore@v5
@@ -43,7 +46,17 @@ jobs:
           restore-keys: |
             polymythcal-parsed-http-v1-${{ runner.os }}-
       - name: Install bounded browser and flyer OCR runtime
+        timeout-minutes: 10
         run: |
+          # Use the runner's official Ubuntu fallbacks without the Azure mirror.
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            sudo sed -i '\|^http://azure\.archive\.ubuntu\.com/ubuntu/\?[[:space:]]|d' /etc/apt/apt-mirrors.txt
+          fi
+          sudo tee /etc/apt/apt.conf.d/99-polymythcal-network >/dev/null <<'APT'
+          Acquire::Retries "2";
+          Acquire::http::Timeout "20";
+          Acquire::https::Timeout "20";
+          APT
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-fra
           python3 -m playwright install --with-deps chromium
@@ -54,6 +67,7 @@ jobs:
       - name: Detect mature per-source protest anomalies
         run: python3 scripts/check-polymythcal-source-anomalies.py --stream protests-deterministic --current /tmp/polymythcal-protests.json --history data/harvest-source-history.json --report /tmp/protests-deterministic-source-anomalies.json --strict --write-history
       - name: Publish native confirmed and unconfirmed protest records
+        id: protest_publication
         run: python3 scripts/publish_protest_harvest.py --input /tmp/polymythcal-protests.json
       - name: Build separate undated-announcement surface
         run: python3 scripts/build-polymythcal-candidate-surface.py
@@ -89,7 +103,7 @@ jobs:
           body: "All enabled protest sources were crawled without sharding. Review event changes, visible qualification reasons, lifecycle changes, and explicit source-health diagnostics."
           labels: polymythcal,automated-harvest
       - name: Preserve deterministic diagnostics
-        if: failure()
+        if: failure() || steps.protest_publication.outputs.rejected == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: polymythcal-protest-harvest
@@ -102,6 +116,7 @@ jobs:
             data/polymythcal-protest-candidates.json
             data/polymythcal-http-cache.json
             data/polymythcal-identity-shadow.json
+            data/harvest-runs/protests-rejected.json
       - name: Save retained parsed-response cache
         if: always() && hashFiles('data/polymythcal-http-cache.json') != ''
         uses: actions/cache/save@v5

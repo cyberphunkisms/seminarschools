@@ -14,6 +14,7 @@ from harvest_structured_events import load_priority_sources, qualify
 from merge_and_finalize import merge as merge_for_publication
 from merge_and_finalize import validate as validate_finalizer
 from polymythcal_adapters import (
+    classify_adapter_event_type,
     creator_attendance_confirmed,
     creator_interaction_format,
     creator_presence_claims,
@@ -27,6 +28,19 @@ from validate_polymythcal_sources import validation_errors
 FIXTURES = ROOT / "scripts" / "fixtures" / "polymythcal"
 
 class AdapterTests(unittest.TestCase):
+    def test_digital_source_default_preserves_event_type_evidence(self):
+        source = {"default_type": "digital"}
+        for title, expected in (
+            ("Veterans Day - Free Museum Admission", "other"),
+            ("Online public lecture", "lecture"),
+            ("Alumni career webinar", "webinar"),
+        ):
+            with self.subTest(title=title):
+                self.assertEqual(
+                    classify_adapter_event_type("university", title, source),
+                    expected,
+                )
+
     def parse(self, name, adapter, **source):
         html = (FIXTURES / f"{name}.html").read_text(encoding="utf-8")
         cfg = {

@@ -94,6 +94,7 @@ function runtimeFor({ lang = 'en-CA', dataset = {}, pathname = '/polymythseminar
   const windowObject = {
     __polymythcalDiscoveryMounted: false,
     PolymythcalDiscoveryCore: discoveryCore,
+    PolymythcalPolicy: require('../js/polymythcal-policy'),
     location: { origin: 'https://example.test', pathname, search: '', hash: '' },
     history: { pushState() {}, replaceState() {} },
   };

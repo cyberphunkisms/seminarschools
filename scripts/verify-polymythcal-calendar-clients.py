@@ -170,11 +170,12 @@ def main() -> int:
     monitoring_feed_uid_leaks = len(monitoring_uids & feed_uids)
 
     failed_names = {
-        case.id()
+        case.id().split(' (', 1)[0]
         for case, _ in [*result.failures, *result.errors]
     }
+    skipped_names = {case.id() for case, _ in result.skipped}
     checks = [
-        {"name": name.rsplit(".", 1)[-1], "passed": name not in failed_names}
+        {"name": name.rsplit(".", 1)[-1], "passed": name not in failed_names and name not in skipped_names, "skipped": name in skipped_names}
         for name in names
     ]
     release = json.loads((ROOT / "RELEASE_MANIFEST.json").read_text(encoding="utf-8"))
@@ -186,7 +187,7 @@ def main() -> int:
         "status": "pass" if result.wasSuccessful() else "fail",
         "checks": checks,
         "metrics": {
-            "tests_passed": result.testsRun - len(result.failures) - len(result.errors),
+            "tests_passed": result.testsRun - len(failed_names) - len(skipped_names),
             "tests_run": result.testsRun,
             "canonical_events": len(canonical_events),
             "chronology_events": len(events),

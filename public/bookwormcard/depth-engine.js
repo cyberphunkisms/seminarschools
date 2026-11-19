@@ -450,7 +450,7 @@
     };
   }
 
-  function scoreAnswer(field, input, ctx){
+  function historicalLexicalScoreAnswer(field, input, ctx){
     ctx = ctx || {};
     var ageRange = ctx.ageRange || 'adult';
     var prevHp = (typeof ctx.hp === 'number') ? ctx.hp : 100;
@@ -622,6 +622,10 @@
   // ============================================================
   // EXPORTS
   // ============================================================
+  function scoreAnswer(field, input, ctx){
+    return {xpDelta:0,hpDelta:0,statsHit:[],quirksHit:[],reasons:[]};
+  }
+
   global.DepthEngine = {
     scoreAnswer: scoreAnswer,
     tierFor: tierFor,

@@ -7,6 +7,20 @@
  */
 const ASSISTANT_TWISTING_ALWAYSALREADY_ADDENDUM = Object.freeze([
   Object.freeze({
+  "id": "method-assistant-twist-triolithic-invented-trio-2026-10-09",
+  "s": "methodology",
+  "r": "ai",
+  "t": "Assistant-twisting worked example — Inventing a trio during literal ironmanning",
+  "b": "CONVERSATION AND SOURCE. Human–AI exchange on 2026-10-09, preserved verbatim in UPDATE_SOURCES/ML_STAR_UPDATE_SOURCE_IRONMAN_NOT_A_GUESS_2026-10-09.md.\n\nORIGINAL MATERIAL. “I completely disagree. In my opinion we need to \"focus the pathway of greatest carriage\" on the triolithic peri-fixation of prismotic neoambulism. Without it we are all just subjects of factorial co-transcription operating under socio-maligned dictates.” The user asked what it meant, then requested “Ironman it regardless” and “Ironman it fully LITERSLLY”.\n\nSUBSTITUTION. Asked “So what is the trio in the triolithic”, the assistant proposed “Shared principles”, “Multiple perspectives”, and “Collective agency”. No supplied passage identified those three members. The assistant had constructed a coordinated-change argument around assigned meanings for the undefined terms.\n\nSEMANTIC ALTERATION AND CONSEQUENCE. An unresolved threefold reference became a named normative programme. The assistant strengthened an argument it had supplied, so the result failed the requested literal Ironman. Labelling the trio a proposal did not fulfill that request.\n\nUSER CORRECTION. “Wait is it given in the text tho or are you just guessing”; “That’s not a fucking Ironman”; “Remember Ironman is not a guess . Remember that for all\nConversation put it in ml*”.\n\nCORRECTED MEANING. Preserve the actual argument and its unresolved referents. Ground strengthening and deductions in evidence. The passage does not identify the trio. The three assistant-proposed members and the reconstruction dependent on them are withdrawn.\n\nSTATUS. The conversation records the correction and withdrawal. This entry preserves the failure and ruling; it does not certify future model conduct or automatic cross-conversation memory. Verification of the canonical edit and generated surfaces is recorded with this update.",
+  "x": "Ironmanning; UBERMYNSCH IRONMANNING; current-turn semantic fidelity; organized assistant-twisting examples; front-facing Platformstrawmanculture prevention.",
+  "tg": "methodology, anti-twisting, ironmanning, ironman-is-not-a-guess, triolithic, invented-trio, source-fidelity, 2026-10-09",
+  "xr": [
+    "method-assistant-twisting-worked-examples-index-2026-09-06",
+    "coreplus-handler-current-turn-scope-semantic-fidelity-2026-08-23",
+    "method-front-facing-outputs-avoid-platformstrawmanculture-2026-09-06"
+  ]
+}),
+  Object.freeze({
     id: 'citation-ml-star-assistant-twisting-alwaysalready-source-2026-09-06',
     s: 'citation',
     r: 'both',
@@ -43,6 +57,7 @@ SEPARATE INCIDENTS STAY RECOVERABLE. Related incidents may share edges, but none
 CURRENT INDEX.
 1. Anti-twisting worked example, psychologism and gorgonwars session — preserved pre-existing anchor covering the antipsychology chain and later premise, attribution, quantifier, and source-status failures.
 2. Assistant-twisting worked example — Exempting actual agents from the Medusa critique — the assistant preserved “Gorgon” while changing its referent and categorically exempting the advocates the user had included.
+3. Assistant-twisting worked example — Inventing a trio during literal ironmanning — the assistant supplied three unnamed members and strengthened the invented position. Canonical owner method-assistant-twist-triolithic-invented-trio-2026-10-09.
 
 STATUS DISCIPLINE. A conversation can establish that the error was challenged and acknowledged. It cannot by itself establish that a document containing the substitution was corrected. Each affected output must be opened and checked before its status becomes verified-corrected. An unsaved or unverified record remains pending.
 

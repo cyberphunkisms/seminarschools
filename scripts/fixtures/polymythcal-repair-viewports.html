@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polymythcal responsive verification fixture</title>
+<style>body{margin:0;background:#ddd;font:14px system-ui}nav{padding:4px;display:flex;gap:8px;align-items:center}iframe{display:block;border:0;background:white}a{padding:4px}</style>
+<nav><strong id="dimensions"></strong><a id="normal" href="#">Show geometry</a><a id="hide" href="#">Hide geometry for comparison</a></nav>
+<iframe id="sample" title="Polymythcal verification viewport"></iframe>
+<script>
+const params=new URLSearchParams(location.search),width=Number(params.get('width'))||390,height=Number(params.get('height'))||844;
+const path=params.get('page')||'/polymythseminars/';
+const frame=document.getElementById('sample');frame.style.width=width+'px';frame.style.height=height+'px';frame.src=path.startsWith('/')&&!path.startsWith('//')?path:'/polymythseminars/';
+document.getElementById('dimensions').textContent=width+' × '+height;
+function geometry(event,visible){event.preventDefault();const layer=frame.contentDocument.querySelector('#indraLayer');if(layer)layer.style.visibility=visible?'visible':'hidden';}
+document.getElementById('normal').onclick=event=>geometry(event,true);document.getElementById('hide').onclick=event=>geometry(event,false);
+</script></html>

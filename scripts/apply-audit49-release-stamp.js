@@ -22,7 +22,8 @@ const FALLBACK_PREVIOUS_ASSETS = Object.freeze([
   '20260907-audit-v4',
 ]);
 const SOURCE_HTML_ROOTS = [
-  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bookwormcard', 'campaigns',
+  'Archipelagos', 'dominusmundi', 'games', 'projects',
+  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bbinvite', 'bookwormcard', 'campaigns',
   'cfps', 'fellowships', 'florilegium', 'humanities', 'lectures', 'leizu',
   'about', 'main', 'marginalia', 'nutrition', 'ohm-dome', 'philosophy',
   'polymyth', 'polymythcal', 'polymythseminars', 'reviews', 'saul', 'seminars',

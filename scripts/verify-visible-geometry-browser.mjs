@@ -62,7 +62,7 @@ const NESTED_SCROLL_PROBES = Object.freeze([
     viewport: Object.freeze({ width: 1280, height: 720 }),
   }),
   Object.freeze({
-    route: '/bookwormcard/',
+    route: '/bookwormcard/workshop/',
     selectors: Object.freeze(['#chat', '#menu', '#card-preview']),
     viewport: Object.freeze({ width: 1280, height: 700 }),
     activate: '#start-wormcard',
@@ -1312,6 +1312,15 @@ async function verifyExemptPage(representative, viewport, label) {
   const prefix = `${representative.exemption}:${label}:${representative.route}`;
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
+    // The source-only control is checked by this static geometry harness.
+    // Its Python health service is outside the fixture. Model an explicit
+    // unavailable state without representing a working backend or data count.
+    if (representative.exemption === 'internal-control' && url.origin === origin && url.pathname === '/api/health') {
+      return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:false,ontology_lock:'Static geometry fixture. Backend not checked.',total_docs:0,total_terms:0,star_file_counts:{},reports:[]})});
+    }
+    if (representative.exemption === 'internal-control' && url.origin === origin && url.pathname === '/api/search') {
+      return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({count:0,star:url.searchParams.get('star')||'all',results:[],fixture:'Static geometry only. Search backend not checked.'})});
+    }
     return url.origin === origin ? route.continue() : route.abort();
   });
   try {

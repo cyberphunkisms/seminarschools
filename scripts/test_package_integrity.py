@@ -527,6 +527,16 @@ class PackageSelectionTests(unittest.TestCase):
             # to the original selection set.
             self.assertLessEqual(stats["files_considered"], 18)
 
+    def test_selector_excludes_atomic_partial_copies_and_keeps_real_hidden_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'payload.json').write_text('{"complete":true}')
+            (root / '.payload.json.aB12cD').write_text('{"complete":')
+            (root / '.env.example').write_text('EXAMPLE=1')
+            (root / '.orphan.keep01').write_text('intentional hidden file without target')
+            files, _ = collect_package_files(root, root.parent / 'atomic-copy-probe.zip')
+            self.assertEqual([p.name for p in files], ['.env.example', '.orphan.keep01', 'payload.json'])
+
 
 if __name__ == "__main__":
     unittest.main()

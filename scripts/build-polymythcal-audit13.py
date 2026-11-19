@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import datetime, hashlib, html, json, os, re, shutil, sys, urllib.parse
+from polymythcal_public_evidence import evidence_html, decision_html, status_label, description_notice, readable_dates, verification_note
 from geometry_asset_version import geometry_asset_version, geometry_body_attributes
 ROOT=Path(__file__).resolve().parents[1]
 payload=json.loads((ROOT/'polymythseminars/events.json').read_text(encoding='utf-8'))
@@ -142,6 +143,8 @@ def calendar_event_signature(value):
   'lifecycle_status':tag_attribute(body.group(0),'data-lifecycle-status') or class_state(lifecycle,'pm-lifecycle') or 'active',
   'robots':tag_attribute(robots,'content').lower(),
   'official_source':tag_attribute(official,'href'),
+  'official_target':tag_attribute(official,'target'),
+  'official_rel':sorted(tag_attribute(official,'rel').split()),
   'official_source_label':visible_fragment(official_body.group(1)) if official_body else '',
   'calendar_file':tag_attribute(calendar,'href'),
   'archived':bool(re.search(r'\bdata-event-archive-note\s*=\s*["\']true["\']',value,flags=re.I)),
@@ -228,7 +231,7 @@ def clean_dirs(valid_ids,valid_aliases,valid_ics_ids=None,valid_ics_aliases=None
    if CHECK: check_errors.append(f'stale generated file: {old.relative_to(ROOT)}')
    else: old.unlink()
 labels={'time-unconfirmed':'Time unconfirmed · Heure non confirmée','date-unconfirmed':'Date unconfirmed · Date non confirmée','location-unconfirmed':'Location unconfirmed · Lieu non confirmé','current-edition-unconfirmed':'Current edition unconfirmed · Édition actuelle non confirmée','public-access-unconfirmed':'Public access unconfirmed · Accès public non confirmé','registration-unconfirmed':'Registration unconfirmed · Inscription non confirmée','participant-attendance-unconfirmed':'Participant attendance unconfirmed · Présence non confirmée','official-source-unconfirmed':'Official detail page unconfirmed · Source officielle non confirmée','aggregator-only':'Aggregator source only · Source agrégée seulement','private-status-unconfirmed':'Public/private status unconfirmed · Statut public ou privé non confirmé'}
-lifecycle_labels={'active':'Active','missing-on-source':'Missing on source · Absent de la source','postponed':'Postponed · Reporté','rescheduled':'Rescheduled · Reprogrammé','cancelled':'Cancelled · Annulé','sold-out':'Sold out · Complet','registration-closed':'Registration closed · Inscriptions fermées','superseded':'Superseded · Remplacé','archived':'Archived · Archivé'}
+lifecycle_labels={'paused':'Programme paused · Programme en pause','active':'Active','missing-on-source':'Missing on source · Absent de la source','postponed':'Postponed · Reporté','rescheduled':'Rescheduled · Reprogrammé','cancelled':'Cancelled · Annulé','sold-out':'Sold out · Complet','registration-closed':'Registration closed · Inscriptions fermées','superseded':'Superseded · Remplacé','archived':'Archived · Archivé'}
 def json_script(obj): return json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 def ics_escape(value): return str(value or '').replace('\\','\\\\').replace(';','\\;').replace(',','\\,').replace('\r\n','\\n').replace('\n','\\n').replace('\r','\\n')
 def parse_iso(value,tz_name=DEFAULT_TZ):
@@ -286,6 +289,7 @@ def public_temporal_value(e,projected,key='date'):
   return moment.isoformat(timespec='minutes') if moment else ''
  return str(projected.get(key) or '')
 def temporal_presentation(e,projected,is_watch=False):
+ if e.get('availability_model')=='rolling':return ('Rolling submissions without a fixed deadline','','Rolling submissions')
  if is_watch:return ('Date awaiting confirmation · Date à confirmer','', 'Date pending')
  temporal_type=str((projected.get('temporal') or {}).get('type') or '')
  if e.get('time_precision')=='exact' and e.get('end_date'):
@@ -525,8 +529,8 @@ for e in events:
  # final English content here too so the canonical generator is already the
  # fixed point before localization and the geometry finalizer run.
  desc=str(e.get('description') or e.get('raw_excerpt') or '')
- context_html=event_context_html(e)
- indexable=not is_watch and confirmation=='confirmed' and (e.get('date_precision')=='exact' or e.get('time_precision')=='exact') and e.get('record_kind')!='opportunity' and valid_location(e) and lifecycle not in {'cancelled','missing-on-source','archived'} and not past
+ context_html=event_context_html(e)+decision_html(e,public_record,'en')+evidence_html(e,public_record,'en')
+ indexable=not is_watch and confirmation=='confirmed' and (e.get('date_precision')=='exact' or e.get('time_precision')=='exact') and e.get('record_kind')!='opportunity' and valid_location(e) and lifecycle not in {'cancelled','paused','missing-on-source','archived','postponed','registration-closed'} and not past
  robots='index,follow' if indexable else 'noindex,follow'
  canonical=f'https://seminarschools.com/polymythseminars/events/{urllib.parse.quote(sid)}/'
  schema={'@context':'https://schema.org','@type':'Event','name':title_text,'startDate':public_temporal_value(e,public_record),'description':event_meta_description(e,title_text,venue,city,public_record,is_watch,desc),'eventStatus':{'postponed':'https://schema.org/EventPostponed','rescheduled':'https://schema.org/EventRescheduled'}.get(lifecycle,'https://schema.org/EventScheduled'),'url':canonical,'sameAs':destination_text or None,'inLanguage':content_language or 'en-CA'} if indexable else None
@@ -549,8 +553,9 @@ for e in events:
  elif destination_scope=='series':destination_label='Open official series page'
  elif destination_source:destination_label='Open event source page'
  else:destination_label='Open official event page'
- status_text='Confirmed · Confirmé' if confirmation=='confirmed' else 'Some details pending · Certains détails à confirmer'
+ status_text=status_label(e,public_record,'en')
  when_text,date_value_raw,date_token=temporal_presentation(e,public_record,is_watch)
+ if not is_watch and e.get('availability_model')!='rolling':when_text=readable_dates(e,public_record,'en') or when_text
  when_text=html.escape(when_text)
  date_value=html.escape(date_value_raw,quote=True)
  page_title_parts=[title_text,date_token]
@@ -574,7 +579,7 @@ for e in events:
  related_html=f'<nav class="pm-event-related" aria-labelledby="pm-related-title"><h2 id="pm-related-title">Related listings · Fiches connexes</h2><ul>{"".join(related_items)}</ul></nav>' if related_items else ''
  schema_markup=f'<script type="application/ld+json">{json_script(schema)}</script>\n' if schema else ''
  date_fact_html=when_text if is_watch else f'<time datetime="{date_value}">{when_text}</time>'
- calendar_action='' if is_watch else f'<a class="pm-event-action" type="text/calendar" href="/polymythseminars/ics/{html.escape(sid,quote=True)}.ics">Add to calendar · Ajouter au calendrier</a>'
+ calendar_action='' if is_watch or e.get('availability_model')=='rolling' else f'<a class="pm-event-action" type="text/calendar" href="/polymythseminars/ics/{html.escape(sid,quote=True)}.ics">Add to calendar · Ajouter au calendrier</a>'
  page=f'''<!doctype html>
 <html lang="en-CA">
 <head>
@@ -618,8 +623,8 @@ for e in events:
 <div><dt>Status · Statut</dt><dd>{status_text}</dd></div>
 </dl>
 <section class="pm-event-primary-path" aria-label="Listing actions · Actions de la fiche"><p>Listing actions · Actions de la fiche</p>
-<div class="pm-event-actions">{f'<a class="pm-event-action primary" href="{destination}" rel="noopener noreferrer">{destination_label} ↗</a>' if destination_text else ''}{calendar_action}<a class="pm-event-action" href="/polymythseminars/correct/?event={html.escape(canonical,quote=True)}">Correct this listing · Corriger cette fiche</a></div></section>
-{f'<section class="pm-event-description"><h2>About this listing · À propos</h2><p{content_lang_attr}>{html.escape(desc)}</p></section>' if desc else ''}
+<div class="pm-event-actions">{f'<a class="pm-event-action primary" href="{destination}" target="_blank" rel="noopener noreferrer">{destination_label} ↗</a>' if destination_text else ''}{calendar_action}<a class="pm-event-action" href="/polymythseminars/correct/?event={html.escape(canonical,quote=True)}">Correct this listing · Corriger cette fiche</a></div></section>
+{f'<section class="pm-event-description"><h2>About this listing · À propos</h2>{description_notice(public_record, 'en')}<p lang="{html.escape(str(public_record.get('description_language') or 'und'))}">{html.escape(desc)}</p></section>' if desc else ''}
 {context_html}
 {f'<details class="pm-event-pending" data-qualification-reasons="{html.escape(qualification_tokens,quote=True)}"><summary>Details still pending · Détails à confirmer</summary><p><strong>Qualification · Précision:</strong> {html.escape(reasons)}</p></details>' if reasons else ''}
 {f'<p class="pm-event-previous"><strong>Previous date · Date précédente:</strong> {html.escape(" · ".join(e.get("previous_dates") or []))}</p>' if e.get('previous_dates') else ''}
@@ -639,6 +644,11 @@ for e in events:
 
  write_if_changed(folder/'index.html',page)
  if sid not in chronology_public:continue
+ if e.get('availability_model')=='rolling':
+  text='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Seminar Schools//Polymythcal//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:Rolling submission route; no fixed deadline\r\nEND:VCALENDAR\r\n'
+  canonical_ics[sid]=text
+  write_if_changed(icsdir/(sid+'.ics'),text)
+  continue
  lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Seminar Schools//Polymythcal//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',f'UID:{ics_escape(e.get("identity_key") or sid)}@seminarschools.com',f'DTSTAMP:{deterministic_stamp(e)}']
  if e.get('time_precision')=='exact':
   exact_start=parse_iso(e.get('date'),e.get('timezone') or DEFAULT_TZ)
@@ -649,7 +659,8 @@ for e in events:
  if start:lines.append(start)
  end=ics_end(e.get('end_date'),e.get('time_precision'),e.get('timezone') or DEFAULT_TZ) if e.get('end_date_precision') != 'month' else ''
  if end:lines.append(end)
- lines+=['SUMMARY:'+ics_escape(title_text),'LOCATION:'+ics_escape(venue),'DESCRIPTION:'+ics_escape(desc[:800]),'URL:'+canonical,'STATUS:'+status_ics(e),'END:VEVENT','END:VCALENDAR','']
+ lines+=['SUMMARY:'+ics_escape(title_text),'LOCATION:'+ics_escape(venue),'DESCRIPTION:'+ics_escape(verification_note(e)+' '+desc[:800]),'URL:'+canonical,'STATUS:'+status_ics(e),'END:VEVENT','END:VCALENDAR','']
+ if lifecycle not in {'active',''}:lines.insert(-3,'X-POLYMYTHCAL-LIFECYCLE:'+ics_escape(lifecycle))
  ics_text='\r\n'.join(fold_ics(line) for line in lines)
  canonical_ics[sid]=ics_text
  write_if_changed(icsdir/(sid+'.ics'),ics_text)

@@ -8,7 +8,7 @@ const routes = {
   home: ['index.html', 'audit35-home-ui'],
   about: ['about/index.html', 'audit35-about-ui'],
   bb: ['bb/index.html', 'audit35-bb-ui'],
-  bookwormcard: ['bookwormcard/index.html', 'audit35-bookwormcard-ui'],
+  bookwormcard: ['bookwormcard/workshop/index.html', 'audit35-bookwormcard-ui'],
   aa: ['aa/index.html', 'audit35-aa-ui'],
   leizu: ['leizu/index.html', 'audit35-leizu-ui'],
   cv: ['saul/index.html', 'audit35-cv-ui'],

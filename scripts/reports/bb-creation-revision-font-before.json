@@ -1,0 +1,83 @@
+{
+  "scope": "Additional interruption, shared-computer, print and transfer checks on the production creator",
+  "checks": [
+    {
+      "name": "a stale tab cannot overwrite another tab’s character edits",
+      "status": "pass"
+    },
+    {
+      "name": "opening an identical second tab does not block ordinary saving",
+      "status": "pass"
+    },
+    {
+      "name": "a card cleared in another tab stays cleared",
+      "status": "pass"
+    },
+    {
+      "name": "failed previous-card storage keeps the current card before new-card",
+      "status": "pass"
+    },
+    {
+      "name": "failed previous-card storage keeps the current card before apply-import",
+      "status": "pass"
+    },
+    {
+      "name": "malformed previous-card sharing data cannot partly replace active answers",
+      "status": "pass"
+    },
+    {
+      "name": "the direct print page uses the latest draft rather than an older preview",
+      "status": "pass"
+    },
+    {
+      "name": "direct printing defaults to excluding private and generated fields",
+      "status": "pass"
+    },
+    {
+      "name": "PDF saving captures the card at the click before its library loads",
+      "status": "pass"
+    },
+    {
+      "name": "copied answers retain the selected creation choices",
+      "status": "pass"
+    },
+    {
+      "name": "a slow workshop PDF cannot replace a newer JSON card",
+      "status": "pass"
+    },
+    {
+      "name": "loading another workshop card does not mix in a previous character’s private answers",
+      "status": "pass"
+    },
+    {
+      "name": "previous-card restore keeps the card it replaces for a return trip",
+      "status": "pass"
+    },
+    {
+      "name": "missing preview data cannot fall back to a different saved card",
+      "status": "pass"
+    },
+    {
+      "name": "an older nickname is excluded from a direct print by default",
+      "status": "pass"
+    },
+    {
+      "name": "an imported D&D card reveals its optional details when edited",
+      "status": "pass"
+    },
+    {
+      "name": "printing still honors a player’s explicit choice to include a fictional secret",
+      "status": "pass"
+    },
+    {
+      "name": "imported numeric and list answers stay visible and can be saved without changing their stored types",
+      "status": "pass"
+    },
+    {
+      "name": "damaged reading preferences cannot make text controls unusable",
+      "status": "fail",
+      "error": "18 == 20"
+    }
+  ],
+  "errors": []
+}

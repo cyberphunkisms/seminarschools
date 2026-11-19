@@ -96,7 +96,7 @@ const publicHtml = walk(PUBLIC, PUBLIC_SKIP, ['.html']);
 inspectHtml(sourceHtml, ROOT, 'source');
 inspectHtml(publicHtml, PUBLIC, 'public');
 
-const activeRoots = ['index.html', '404.html', 'aa', 'about', 'agora', 'aitr', 'bb', 'bookwormcard', 'campaigns', 'cfps', 'css', 'dashboard', 'fellowships', 'florilegium', 'humanities', 'js', 'lectures', 'leizu', 'main', 'marginalia', 'nutrition', 'ohm-dome', 'philosophy', 'polymyth', 'polymythcal', 'polymythseminars', 'reviews', 'saul', 'seminars', 'sitemap', 'teacherresources', 'university', 'writingclub', 'writinggrads', 'writingjuniors', 'writingkids', 'writingteens'];
+const activeRoots = ['index.html', '404.html', 'aa', 'about', 'agora', 'aitr', 'bb', 'bbinvite', 'bookwormcard', 'campaigns', 'cfps', 'css', 'dashboard', 'fellowships', 'florilegium', 'humanities', 'js', 'lectures', 'leizu', 'main', 'marginalia', 'nutrition', 'ohm-dome', 'philosophy', 'polymyth', 'polymythcal', 'polymythseminars', 'reviews', 'saul', 'seminars', 'sitemap', 'teacherresources', 'university', 'writingclub', 'writinggrads', 'writingjuniors', 'writingkids', 'writingteens'];
 const runtimeFiles = [];
 for (const item of activeRoots) {
   const full = path.join(ROOT, item);
@@ -141,7 +141,10 @@ if (!/const PAGE_SIZE = 24;/.test(poly)) errors.push('Polymythcal initial render
 if (/scrollIntoView\(\{\s*behavior:\s*["']smooth/.test(poly)) errors.push('Polymythcal still smooth-scrolls after interaction');
 if (!/setTimeout\(\(\) => \{\s*render\(\)/.test(poly)) warnings.push('Polymythcal search debounce was not detected');
 
-const bookworm = read(path.join(ROOT, 'bookwormcard', 'index.html'));
+// The bounded terminal and its focus model moved to the optional workshop.
+const bookworm = read(path.join(ROOT, 'bookwormcard', 'workshop', 'index.html'));
+const creator=read(path.join(ROOT,'bookwormcard','index.html')),flow=read(path.join(ROOT,'bookwormcard','game-flow.js'));
+if(!creator.includes('/js/indra.js')||!creator.includes('/bookwormcard/game-flow.js')||!flow.includes('target.focus({preventScroll:true})')||!flow.includes('if(focus)'))errors.push('Current character creator lost its shared geometry or deliberate navigation focus');
 const bookwormRain = read(path.join(ROOT, 'js', 'bookworm-rain.js'));
 if (!bookworm.includes('/js/bookworm-rain.js?v=20260724-rain-lifecycle')) errors.push('Bookwormcard does not use the shared bounded rain lifecycle');
 if (/setInterval\s*\(/.test(bookwormRain)) errors.push('Bookwormcard rain lifecycle retains a permanent interval');

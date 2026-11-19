@@ -257,7 +257,7 @@ function applyAllSourcePages() {
   let geometryPages = 0;
   let starPages = 0;
   let controlPages = 0;
-  const files = walk(ROOT);
+  const files = require('./lib/current-html-files').currentHtmlFiles(ROOT);
   for (const file of files) {
     const r = rel(file);
     const priorMtimeMs = fs.statSync(file).mtimeMs;

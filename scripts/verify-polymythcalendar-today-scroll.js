@@ -32,7 +32,8 @@ function runtimeFor(dataset = {}, fixedNow = '') {
     matchesDate(mode, today, start, end = start) {
       state.date = mode;
       activeToday = dayValue(today);
-      return eventMatchesDate({ _startDay: dayValue(start), _endDay: dayValue(end) });
+      activeNow = new Date(today + 'T12:00:00-05:00');
+      return eventMatchesDate({ date: start, end_date: end, date_status: 'confirmed', _startDay: dayValue(start), _endDay: dayValue(end) });
     },
     routeMatchesFor(event) { return routeMatches(event); },
     target(targetSurface) { return targetUrl(targetSurface); },
@@ -57,6 +58,7 @@ function runtimeFor(dataset = {}, fixedNow = '') {
   const windowObject = {
     __polymythcalDiscoveryMounted: false,
     PolymythcalDiscoveryCore: discoveryCore,
+    PolymythcalPolicy: require('../js/polymythcal-policy'),
     location: { origin: 'https://example.test', pathname: '/polymythseminars/', search: '', hash: '' },
     history: { pushState() {}, replaceState() {} },
   };

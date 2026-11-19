@@ -159,7 +159,14 @@ function copyProbeSource(destination, ignoredTopLevel) {
   // a directory link would let a faulty lifecycle hook mutate the canonical
   // dependencies while both durable snapshots deliberately exclude them.
   const dependencyRoot = path.join(ROOT, 'node_modules');
-  const dependencyStat = fs.lstatSync(dependencyRoot);
+  let dependencyStat;
+  try { dependencyStat = fs.lstatSync(dependencyRoot); }
+  catch (error) {
+    // Some complete archives build using only the vendored and runtime-owned
+    // tools. The isolated canonical build below still has to succeed itself.
+    if (error.code === 'ENOENT') return;
+    throw error;
+  }
   if (dependencyStat.isSymbolicLink() || !dependencyStat.isDirectory()) {
     throw new Error('BUILD IDEMPOTENCE CHECK FAILED — audited node_modules is unavailable.');
   }
@@ -214,6 +221,14 @@ function main() {
       timeout: 10 * 60 * 1000,
       maxBuffer: 16 * 1024 * 1024,
     });
+    if (process.env.SS_IDEMPOTENCE_BUILD_LOG) {
+      const destination = path.resolve(process.env.SS_IDEMPOTENCE_BUILD_LOG);
+      if (destination === ROOT || destination.startsWith(ROOT + path.sep)) {
+        throw new Error('Idempotence build log must stay outside the canonical source tree.');
+      }
+      fs.mkdirSync(path.dirname(destination), {recursive:true});
+      fs.writeFileSync(destination, String(result.stdout || '') + String(result.stderr || ''));
+    }
     if (result.error || result.status !== 0) {
       const details = ['BUILD IDEMPOTENCE CHECK FAILED — isolated probe build did not complete.'];
       if (result.error) details.push(result.error.message);

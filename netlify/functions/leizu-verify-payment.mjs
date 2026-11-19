@@ -38,6 +38,7 @@ export default async function(req){
   let session;
   try {
     const stripeResponse = await fetch('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(sessionId), {
+      signal:AbortSignal.timeout(10000),
       headers:{Authorization:'Bearer ' + stripeKey}
     });
     if(!stripeResponse.ok){

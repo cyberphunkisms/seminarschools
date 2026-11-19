@@ -1,0 +1,129 @@
+{
+  "schema": "bb-scenario-priority-verification-v1",
+  "status": "scoped-update-verified-full-site-certification-blocked",
+  "generated_at": "2026-10-24T20:39:11.888Z",
+  "source": "UPDATE_SOURCES/BB_SCENARIO_PRIORITY_SOURCE_2026-10-24.md",
+  "predecessor_library_version": 19,
+  "predecessor_sha256": "482e564b8b5e9faa84e3f861dc2de507c2544c592ee88cb60d81035dd9310123",
+  "persisted_clarifications": [
+    "particular-book encounter fit",
+    "adventure priority with continuous source and consistency checks",
+    "optional campaign pursuit of ultimate explanation"
+  ],
+  "reveal_condition_clarified": "ordinary wrongdoing alone does not establish a hidden monster",
+  "semantic_preservation": {
+    "status": "passed",
+    "canonical_counts": {
+      "bb": 246,
+      "ml": 1271
+    },
+    "changed_owners": {
+      "bb": [
+        "dm-047",
+        "mlx-954",
+        "bw-012"
+      ],
+      "ml": [
+        "Campaign Codex (adventure catalog)"
+      ]
+    },
+    "unchanged_owners": {
+      "bb": 243,
+      "ml": 1270
+    },
+    "append_only": true,
+    "exact_approved_appendices": true,
+    "scenario_predecessor_projection": true,
+    "continuing_predecessor_projection": true,
+    "rejected_tampering": [
+      "unlisted ML owner altered",
+      "ML owner removed",
+      "authorized owner changed after approval",
+      "BB body altered after approval"
+    ],
+    "student_summary_source_parity": true,
+    "child_copy_plain_language_scan": true,
+    "static_section_body_parity": true,
+    "compiled_inline_scripts": 2,
+    "parsed_json_metadata": 7,
+    "modified_star_surfaces_geometry_free": true,
+    "artifact_hash_forwarding": true
+  },
+  "scoped_checks": [
+    {
+      "command": [
+        "node",
+        "scripts/verify-bb-kid-friendly.js"
+      ],
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-bb-mechanics-synthesis.js"
+      ],
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-methodologylist-manifest.js"
+      ],
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-meaninglib-dataset.js"
+      ],
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-meaninglib-search.js"
+      ],
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/verify-ai-access-pack.js"
+      ],
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/sync-core-personal-rules.js",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": "passed"
+    }
+  ],
+  "build_idempotence": {
+    "compared_files": 21469,
+    "changed_durable_files": [],
+    "passed": true
+  },
+  "inherited_full_release_failure": {
+    "exit_code": 1,
+    "baseline_failure": "CORE reconciliation predecessor owner changed: AI-as-active-concrescence-finder (Indra’s-net edge-rendering rule)",
+    "successor_failure": "CORE reconciliation predecessor owner changed: AI-as-active-concrescence-finder (Indra’s-net edge-rendering rule)",
+    "same_inherited_failure": true
+  },
+  "accepted_new_encounters": 0,
+  "unresolved_narrative_decisions": [],
+  "prior_optional_material_count": 29,
+  "live_campaigns_changed": false,
+  "account_memory_changed": false,
+  "deployment_performed": false,
+  "full_site_certification": false
+}

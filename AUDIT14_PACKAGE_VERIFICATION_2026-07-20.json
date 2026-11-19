@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-15T18:00:00-04:00",
+  "generated_at": "2026-11-02T03:39:20.330937+00:00",
   "audit": "Polymythcal Audit 14 completion verification",
   "checks": [
     {
@@ -16,7 +16,7 @@
       "passed": true,
       "details": {
         "municipal": 4,
-        "university": 44,
+        "university": 43,
         "library": 24,
         "festival": 81,
         "french-language": 1,
@@ -116,11 +116,11 @@
       "passed": true,
       "details": {
         "canonical": 2086,
-        "chronology": 1950,
-        "watchlist": 136,
+        "chronology": 1874,
+        "watchlist": 212,
         "partitionUnion": 2086,
-        "reasons": 136,
-        "markerRecords": 136
+        "reasons": 212,
+        "markerRecords": 212
       }
     },
     {
@@ -204,7 +204,7 @@
       "name": "Monitoring-marker records retain stable noindex undated details while remaining absent from ICS and sitemap",
       "passed": true,
       "details": {
-        "records": 136,
+        "records": 212,
         "failures": []
       }
     },
@@ -216,9 +216,9 @@
         "aliasPages": 2150,
         "expectedAliases": 2150,
         "explicitLegacyAliases": 32,
-        "icsCount": 1982,
+        "icsCount": 1906,
         "canonicalEvents": 2086,
-        "chronologyEvents": 1950,
+        "chronologyEvents": 1874,
         "exactIcsSet": true,
         "englishRouteSet": {
           "exact": true,
@@ -328,21 +328,21 @@
   "failed": 0,
   "metrics": {
     "registered_sources": 779,
-    "dedicated_adapter_sources": 167,
+    "dedicated_adapter_sources": 166,
     "adapter_profile_counts": {
       "municipal": 4,
-      "university": 44,
+      "university": 43,
       "library": 24,
       "festival": 81,
       "french-language": 1,
       "civic-action": 13
     },
     "canonical_events": 2086,
-    "chronology_events": 1950,
-    "quarantined_monitoring_records": 136,
+    "chronology_events": 1874,
+    "quarantined_monitoring_records": 212,
     "canonical_event_pages": 2086,
     "legacy_redirect_aliases": 2150,
-    "event_ics_files": 1982,
+    "event_ics_files": 1906,
     "focused_feed_pairs": 11,
     "browser_wcag_checks_passed": 42,
     "browser_wcag_checks_failed": 0,

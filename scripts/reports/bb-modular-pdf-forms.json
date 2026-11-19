@@ -1,0 +1,25 @@
+{
+  "pdfs": [
+    {
+      "file": "bookwormcard.pdf",
+      "pages": 2,
+      "fields": 13,
+      "widgets": 13,
+      "field_widget_parity": true
+    },
+    {
+      "file": "bookwormcard-more.pdf",
+      "pages": 20,
+      "fields": 31,
+      "widgets": 31,
+      "field_widget_parity": true
+    }
+  ],
+  "checks": [
+    "bookwormcard.pdf logical fields, geometry, copyable URLs and two-parser links",
+    "bookwormcard-more.pdf logical fields, geometry, copyable URLs and two-parser links",
+    "independent filled AcroForm fixture reopened with field/widget values and appearances",
+    "sample-card.pdf exact attached answers and complete long text",
+    "long-card.pdf exact attached answers and complete long text"
+  ]
+}

@@ -13,13 +13,12 @@ const crypto = require('crypto');
 const {parseSeedWithAddenda} = require('./lib/parse-seed-with-addenda');
 
 const ROOT = path.resolve(__dirname, '..');
-const DELIVERY_ROOT = path.resolve(ROOT, '..');
 const CANONICAL_PATH = path.join(ROOT, 'polymyth', 'methodologylist', 'index.html');
 const CORE_ID = 'core-personal-rules-current-2026-08-12';
 const CORE_MAX_CHARACTERS = 5000;
 const MIRRORS = [
   path.join(ROOT, 'CHARTER.txt'),
-  path.join(DELIVERY_ROOT, 'Mephistodata_CORE_Personal_Rules_2026-08-12.md'),
+  path.join(ROOT, 'Mephistodata_CORE_Personal_Rules_2026-08-12.md'),
 ];
 
 function sha256(text) {
@@ -119,12 +118,12 @@ function syncCorePersonalRules({check = false, dryRun = false, quiet = false} = 
       + `${core.lengthMetrics.utf16Units}/${CORE_MAX_CHARACTERS} UTF-16 units)`,
     );
     for (const target of MIRRORS) {
-      const relative = path.relative(DELIVERY_ROOT, target).replace(/\\/g, '/');
+      const relative = path.relative(ROOT, target).replace(/\\/g, '/');
       console.log(` - ${relative}${stale.includes(target) ? (check ? ' [STALE]' : dryRun ? ' [WOULD WRITE]' : ' [WRITTEN]') : ' [CURRENT]'}`);
     }
   }
   if (check && stale.length) {
-    const names = stale.map(target => path.relative(DELIVERY_ROOT, target).replace(/\\/g, '/'));
+    const names = stale.map(target => path.relative(ROOT, target).replace(/\\/g, '/'));
     throw new Error(`portable CORE mirrors differ from canonical entry: ${names.join(', ')}`);
   }
   return {...core, stale};

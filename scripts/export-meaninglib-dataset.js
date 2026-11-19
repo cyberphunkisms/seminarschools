@@ -150,6 +150,7 @@ function parseCanonicalMethodologylist() {
 function parseSeparatorFile({ star, sectionFallback, rel, htmlRel }) {
   const text = read(rel);
   const rows = [];
+  const reusableIds=star==='cc'&&exists('polymyth/modulecanon/thank-you-maam.json')?new Set(JSON.parse(read('polymyth/modulecanon/thank-you-maam.json')).records.map(r=>r.id)):new Set();
   const parts = text.split(/\n-{40,}\n/g).map(s => s.trim()).filter(Boolean);
   let i = 0;
   for (const part of parts) {
@@ -174,6 +175,7 @@ function parseSeparatorFile({ star, sectionFallback, rel, htmlRel }) {
       source_txt: rel,
       source_html: htmlRel,
       canonical_status: 'derived_txt',
+      current_status: reusableIds.has(id)?'CURRENT ROUTING. This preserved cc-cmp001 record is a legacy reference to the MC-owned reusable Thank You, Ma’am dossier. Load MC mc-thank-you-maam and /polymyth/modulecanon/thank-you-maam.json. CC* records individual playthroughs and saved state. The preserved identifier does not transfer module ownership to CC.': '',
       tags: [star, section],
       crossrefs: extractCrossrefs(part)
     }));
@@ -229,8 +231,8 @@ function buildStarFileMap() {
   const files = [
     { star_file: 'ml', name: 'methodologylist', function: 'first-load AI scanner, methodology, citation discipline, anti-TWIST, writing rules, and canonical CORE / CORE+ rules', source_txt: 'polymyth/methodologylist.txt', source_html: 'polymyth/methodologylist/index.html' },
     { star_file: 'bb', name: 'bookwormburrows', function: 'dimensional pedagogy game operations substrate', source_txt: 'polymyth/bookwormburrows.txt', source_html: 'polymyth/bookwormburrows/index.html' },
-    { star_file: 'mc', name: 'modulecanon', function: 'delivery-agnostic curriculum module substrate', source_txt: 'polymyth/modulecanon.txt', source_html: 'polymyth/modulecanon/index.html' },
-    { star_file: 'cc', name: 'campaigncodex', function: 'campaign-level curriculum and game content substrate', source_txt: 'polymyth/campaigncodex.txt', source_html: 'polymyth/campaigncodex/index.html' },
+    { star_file: 'mc', name: 'modulecanon', function: 'delivery-agnostic reusable teaching modules and source dossiers, including Thank You, Ma’am', source_txt: 'polymyth/modulecanon.txt', source_html: 'polymyth/modulecanon/index.html' },
+    { star_file: 'cc', name: 'campaigncodex', function: 'individual campaigns and playthroughs, accepted narrative consequences and saved state, with preserved legacy dossier references', source_txt: 'polymyth/campaigncodex.txt', source_html: 'polymyth/campaigncodex/index.html' },
     { star_file: 'aa', name: 'archetype archive', function: 'archetype/archive access route when available', source_txt: '', source_html: 'aa/index.html' },
     { star_file: 'aitr', name: 'AI teacher resources route', function: 'AI/teacher-resource access route when available', source_txt: '', source_html: 'aitr/index.html' },
     { star_file: 'core', name: 'core/coreplus', function: 'portable CORE Personal Rules plus current CORE+ dispatch and active-handler access', source_txt: 'polymyth/methodologylist-coreplus.txt', source_html: 'polymyth/methodologylist/coreplus/index.html' }
@@ -292,6 +294,10 @@ function main() {
     writeJsonl('data/manifest/polymyth-file-map.jsonl', mapRows);
     allRows.push(...mapRows);
   }
+  if (exists('polymyth/methodologylist-writing.json')) {
+    writeText('data/manifest/writing-rule-context.json', read('polymyth/methodologylist-writing.json'));
+    writeText('data/manifest/writing-rule-reading.txt', read('polymyth/methodologylist-writing.txt'));
+  }
 
   const aaRows = parseHtmlRoute({ star: 'aa', rel: 'aa/index.html', title: 'archetype archive route' });
   if (aaRows.length) { writeJsonl('data/aa/archetype_archive_route.jsonl', aaRows); allRows.push(...aaRows); }
@@ -328,6 +334,7 @@ function main() {
   }, null, 2));
 
   writeText('eval/retrieval_golden.jsonl', [
+    { query: 'critical thinking', expected_star_files: ['ml'], expected_terms: ['Critical thinking', 'Dewey', 'Ennis', 'Facione'] },
     { query: 'Meaninglib mother category star files', expected_star_files: ['ml'], expected_terms: ['Meaninglib', 'access routes'] },
     { query: 'interdependence bb mc cc incomplete substrate', expected_star_files: ['bb', 'mc', 'cc'], expected_terms: ['incomplete substrate', 'cross-references'] },
     { query: 'stop psychologism operator-facing diagnosis', expected_star_files: ['ml'], expected_terms: ['psychologism'] },
@@ -359,8 +366,104 @@ function refreshGameMirrors(){
   writeText('reports/game_module_refresh_20260927.json',JSON.stringify({generated_at:now,scope:'BB/MC/CC content refreshed; all snapshot timestamps refreshed; other row content preserved',counts:Object.fromEntries([...replacements].map(([k,v])=>[k,v.length]))},null,2)+'\n');
   console.log('Game mirrors refreshed:',Object.fromEntries([...replacements].map(([k,v])=>[k,v.length])));
 }
+function exportWithRetainedReports(){
+  const retained=[];
+  function collect(dir){
+    if(!fs.existsSync(dir))return;
+    for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+      const file=path.join(dir,entry.name);
+      if(entry.isDirectory())collect(file);
+      else if(entry.isFile())retained.push([file,fs.readFileSync(file)]);
+    }
+  }
+  collect(REPORTS);
+  collect(path.join(OUT,'ai_access_pack','reports'));
+  // Regeneration owns current outputs; older report records retain their
+  // paths and exact bytes unless the owning generator replaces that output.
+  try {main();} finally {
+    for(const [file,bytes] of retained)if(!fs.existsSync(file)){
+      fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,bytes);
+    }
+  }
+}
+function refreshManifestMirror(){
+  const rows=parseWholeDocument({star:'manifest',rel:'polymyth/manifest.txt',title:'methodologylist section manifest',section:'manifest'});
+  const previous=read('hf_export/data/all_meaninglib_rows.jsonl').trim().split(/\n/).map(x=>JSON.parse(x));
+  const matches=previous.filter(row=>row.star_file==='manifest'&&row.source_txt==='polymyth/manifest.txt');
+  if(matches.length!==1||rows.length!==1)throw Error('Expected one current manifest export row');
+  // A scoped source refresh retains the dataset snapshot timestamp and every
+  // unrelated row, instead of cleaning or re-exporting the whole dataset.
+  rows[0].exported_at=matches[0].exported_at;
+  writeJsonl('data/manifest/manifest.jsonl',rows);
+  writeJsonl('data/all_meaninglib_rows.jsonl',previous.map(row=>row===matches[0]?rows[0]:row));
+  console.log('Manifest source mirror refreshed; unrelated dataset rows preserved');
+}
+function refreshBBMirror(){
+  const fresh=parseSeparatorFile({star:'bb',sectionFallback:'bookwormburrows',rel:'polymyth/bookwormburrows.txt',htmlRel:'polymyth/bookwormburrows/index.html'});
+  const previous=read('hf_export/data/all_meaninglib_rows.jsonl').trim().split(/\n/).map(x=>JSON.parse(x));
+  const prior=previous.filter(row=>row.star_file==='bb');
+  const snapshotTimes=[...new Set(previous.filter(row=>row.star_file!=='bb').map(row=>row.exported_at))];
+  if(snapshotTimes.length!==1||!snapshotTimes[0])throw Error('BB refresh needs one existing dataset snapshot timestamp');
+  const snapshotTime=snapshotTimes[0];
+  const byId=new Map(prior.map(row=>[row.id,row]));
+  const rows=fresh.map(row=>{
+    // Historical entries without an explicit source ID used a positional ID.
+    // Retain that identity when new named entries shift their position.
+    if(!byId.has(row.id) && /^bb:\d{4}:/.test(row.id)){
+      const originalTitle=(row.body.match(/^ORIGINAL TITLE:\s*(.+)$/m)||[])[1];
+      const matches=prior.filter(old=>/^bb:\d{4}:/.test(old.id) && (old.body.match(/^ORIGINAL TITLE:\s*(.+)$/m)||[])[1]===originalTitle);
+      if(matches.length!==1)throw Error('Ambiguous historical BB identity: '+row.title);
+      row.id=matches[0].id;
+    }
+    const old=byId.get(row.id);
+    row.exported_at=snapshotTime;
+    if(old&&old.source_hash===row.source_hash)return {...old,exported_at:snapshotTime};
+    return row;
+  });
+  const ids=new Set(rows.map(row=>row.id));
+  for(const old of prior)if(!ids.has(old.id))throw Error('BB refresh would remove existing record '+old.id);
+  let inserted=false;const combined=[];
+  for(const row of previous){if(row.star_file==='bb'){if(!inserted){combined.push(...rows);inserted=true;}}else combined.push(row);}
+  if(!inserted)throw Error('No original BB block found');
+  writeJsonl('data/bb/bookwormburrows.jsonl',rows);writeJsonl('data/all_meaninglib_rows.jsonl',combined);
+  console.log('BB mirror refreshed: '+rows.length+' rows; unrelated dataset rows retained');
+}
+function refreshCCMirror(){
+  const fresh=parseSeparatorFile({star:'cc',sectionFallback:'campaigncodex',rel:'polymyth/campaigncodex.txt',htmlRel:'polymyth/campaigncodex/index.html'});
+  const previous=read('hf_export/data/all_meaninglib_rows.jsonl').trim().split(/\n/).map(x=>JSON.parse(x));
+  const prior=previous.filter(row=>row.star_file==='cc');
+  const snapshotTimes=[...new Set(previous.filter(row=>row.star_file!=='cc').map(row=>row.exported_at))];
+  if(snapshotTimes.length!==1||!snapshotTimes[0])throw Error('CC refresh needs one existing dataset snapshot timestamp');
+  const snapshotTime=snapshotTimes[0];
+  const byId=new Map(prior.map(row=>[row.id,row]));
+  const rows=fresh.map(row=>{
+    // Historical entries without an explicit source ID used a positional ID.
+    // Retain that identity when new named entries shift their position.
+    if(!byId.has(row.id) && /^cc:\d{4}:/.test(row.id)){
+      const originalTitle=(row.body.match(/^ORIGINAL TITLE:\s*(.+)$/m)||[])[1];
+      const matches=prior.filter(old=>/^cc:\d{4}:/.test(old.id) && (old.body.match(/^ORIGINAL TITLE:\s*(.+)$/m)||[])[1]===originalTitle);
+      if(matches.length!==1)throw Error('Ambiguous historical CC identity: '+row.title);
+      row.id=matches[0].id;
+    }
+    const old=byId.get(row.id);
+    row.exported_at=snapshotTime;
+    if(old&&old.source_hash===row.source_hash)return {...old,exported_at:snapshotTime};
+    return row;
+  });
+  const ids=new Set(rows.map(row=>row.id));
+  for(const old of prior)if(!ids.has(old.id))throw Error('CC refresh would remove existing record '+old.id);
+  let inserted=false;const combined=[];
+  for(const row of previous){if(row.star_file==='cc'){if(!inserted){combined.push(...rows);inserted=true;}}else combined.push(row);}
+  if(!inserted)throw Error('No original CC block found');
+  writeJsonl('data/cc/campaigncodex.jsonl',rows);writeJsonl('data/all_meaninglib_rows.jsonl',combined);
+  console.log('CC mirror refreshed: '+rows.length+' rows; unrelated dataset rows retained');
+}
+
 try {
-  if(process.argv.includes('--game-only')) refreshGameMirrors(); else main();
+  if(process.argv.includes('--bb-only')) refreshBBMirror();
+  else if(process.argv.includes('--cc-only')) refreshCCMirror();
+  else if(process.argv.includes('--manifest-only')) refreshManifestMirror();
+  else if(process.argv.includes('--game-only')) refreshGameMirrors(); else exportWithRetainedReports();
 } catch (err) {
   console.error(err && err.stack ? err.stack : err);
   process.exit(1);

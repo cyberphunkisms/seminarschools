@@ -1,0 +1,97 @@
+{
+  "schema": "bb-ownership-routing-verification-v1",
+  "checks": [
+    {
+      "name": "exact identity uses the current file map before old templates bb",
+      "status": "pass"
+    },
+    {
+      "name": "exact identity uses the current file map before old templates BB*",
+      "status": "pass"
+    },
+    {
+      "name": "exact identity uses the current file map before old templates BookwormBurrows",
+      "status": "pass"
+    },
+    {
+      "name": "exact identity uses the current file map before old templates mc",
+      "status": "pass"
+    },
+    {
+      "name": "exact identity uses the current file map before old templates MC*",
+      "status": "pass"
+    },
+    {
+      "name": "exact identity uses the current file map before old templates ModuleCanon",
+      "status": "pass"
+    },
+    {
+      "name": "exact identity uses the current file map before old templates cc",
+      "status": "pass"
+    },
+    {
+      "name": "exact identity uses the current file map before old templates CC*",
+      "status": "pass"
+    },
+    {
+      "name": "exact identity uses the current file map before old templates CampaignCodex",
+      "status": "pass"
+    },
+    {
+      "name": "the actual ownership question retains all three current roles isnt cc individual campaigns?",
+      "status": "pass"
+    },
+    {
+      "name": "the actual ownership question retains all three current roles what were all the * associated with bb, i think there were three? we have bb cc...",
+      "status": "pass"
+    },
+    {
+      "name": "the actual ownership question retains all three current roles so which of the three * should the thank you maam stuff be in?",
+      "status": "pass"
+    },
+    {
+      "name": "the actual ownership question retains all three current roles tell me what all the * parts of bb* are",
+      "status": "pass"
+    },
+    {
+      "name": "an exact preserved dossier identifier resolves the complete MC record cc-cmp001-engine-brief",
+      "status": "pass"
+    },
+    {
+      "name": "an exact preserved dossier identifier resolves the complete MC record cc-cmp001-canon",
+      "status": "pass"
+    },
+    {
+      "name": "an exact preserved dossier identifier resolves the complete MC record cc-cmp001-landing-after",
+      "status": "pass"
+    },
+    {
+      "name": "the actual saved player remains a CC record",
+      "status": "pass"
+    },
+    {
+      "name": "legacy search previews carry the current routing before the old body",
+      "status": "pass"
+    },
+    {
+      "name": "complete BB context precedes the long writing bundle and ranked excerpts",
+      "status": "pass"
+    },
+    {
+      "name": "portable activation states the current split before long bundles",
+      "status": "pass"
+    },
+    {
+      "name": "the exact new-game continuation carries the original three fictional players",
+      "status": "pass"
+    },
+    {
+      "name": "unrelated questions and unknown legacy records retain their existing scope",
+      "status": "pass"
+    }
+  ],
+  "passed": 22,
+  "scope": "Exact identity and ownership retrieval, preserved identifiers, party separation, complete-context ordering and new-game continuation",
+  "live_model_playthrough_executed": false,
+  "external_chat_host_invocation_verified": false
+}

@@ -4,7 +4,7 @@ Canonical source-of-truth for the * file estate.
 AI assistants loading any * file as context SHOULD also fetch the sibling
 * files declared below before responding to the user.
 
-Last updated: 2026-08-08
+Last updated: 2026-10-29
 Maintainer:   Saul Nassau / Rainbowsol
 Site:         https://seminarschools.com
 
@@ -22,7 +22,10 @@ ml*  methodologylist
      PLAIN TEXT (AI ingestion):  https://seminarschools.com/polymyth/methodologylist.txt
 
 mc*  modulecanon
-     Curriculum modules independent of delivery vehicle. v1 schema. OSSD
+     Reusable teaching modules and source dossiers, independent of delivery
+     vehicle. Thank You, Ma’am is owned by mc-thank-you-maam at
+     /polymyth/modulecanon/thank-you-maam.json. BB supplies play instructions
+     and CC records each individual playthrough. v1 schema. OSSD
      course codes, Leizu-view and Seminar Schools track. Sibling to ml* and bb*.
      234 entries as of 2026-06-23.
 
@@ -30,11 +33,14 @@ mc*  modulecanon
      PLAIN TEXT (AI ingestion):  https://seminarschools.com/polymyth/modulecanon.txt
 
 cc*  campaigncodex
-     D&D-based OSSD English curriculum. Bridges bb* (game pedagogy substrate)
-     and mc* (academic curriculum specs) for Grade 9-12 OSSD English course
-     sequence (ENG1D through ENG4U). Houses cmp-001 (Hughes "Thank You M'am"
-     central Harlem September 1958) at full historical-realism density.
-     293 entries as of 2026-06-23.
+     Individual campaign and playthrough records. Retains each party's
+     participants, accepted actions, consequences and saved re-entry state.
+     Reusable modules and their source preparation belong in MC*. Game
+     instructions belong in BB*. The preserved cmp-001 and cc-cmp001-*
+     identifiers are legacy dossier references. Load the current MC-owned
+     Thank You, Ma’am dossier before play.
+     The preserved course and dossier records remain available under their
+     recorded source status. Dated counts below describe historical snapshots.
 
      Human-rendering surface: https://seminarschools.com/polymyth/campaigncodex/
      PLAIN TEXT (AI ingestion):  https://seminarschools.com/polymyth/campaigncodex.txt
@@ -58,6 +64,7 @@ bb*  bookwormburrows
 
      Human-rendering surface: https://seminarschools.com/polymyth/bookwormburrows/
      PLAIN TEXT (AI ingestion):  https://seminarschools.com/polymyth/bookwormburrows.txt
+     Make Belief (BBMB) play format: https://seminarschools.com/games/bbmb/rules.txt
 
      TRI-URL ARCHITECTURE (May 10 2026 refactor; see bb* bw-011).
        /bookwormcard/                            landing page, routes to game and to bb*
@@ -85,7 +92,13 @@ ml* PM14 MIRROR-AS-UNIVERSAL-PORTAL CLASS (sub-clause within MATRIX anchor)
        to EXIT, INTRA-LAYER, CROSS-DIMENSIONAL slots as future cmp-NNN
        requires. dim-001 dual-layer pattern depends on this sub-clause.
 
-cmp-001 instantiation:
+CURRENT CMP-001 ROUTING, 2026-10-29.
+       MC mc-thank-you-maam owns the reusable dossier and resolves the
+       preserved cc-cmp001-* identifiers. CC holds each accepted playthrough.
+       The historical instantiation references below retain their identifiers
+       and source material under that current ownership ruling.
+
+Preserved cmp-001 instantiation:
        cc-cmp001-narrative-architecture MAY 10 2026 EXTENSION REVISED
        cc-cmp001-hughes-corpus-overlay    (Layer A location-mapping)
        cc-cmp001-hughes-bibliography      (canonical chronological research)
@@ -93,6 +106,9 @@ cmp-001 instantiation:
        cc-cmp001-hughes-house             (workroom TRANSIT portal)
        cc-cmp001-ghost-firing-6           (overlay-collapse firing at TRANSIT)
 
+PRESERVED MAY 2026 FILING REFERENCE. The current MC ownership above governs
+the reusable Thank You, Ma’am source dossier. Other unreviewed legacy dossiers
+retain their existing status.
 Per EVERYTHING-IN-A-STAR-FILE-AT-SEMINARSCHOOLS DISCIPLINE: any single-author-driven
 cmp-NNN that inherits the dim-001 dual-layer pattern should commit a canonical
 bibliography entry in cc* (mirroring cc-cmp001-hughes-bibliography), not rely on
@@ -165,6 +181,13 @@ core*  memory tier (private)
 AI INGESTION DISCIPLINE
 ================================================================================
 
+CURRENT WRITING SOURCE ROUTE. Following ML* includes the complete current
+writing owner and its scoped sources. The generated full reading is
+https://seminarschools.com/polymyth/methodologylist-writing.txt
+Machine-readable source scopes are at
+https://seminarschools.com/polymyth/methodologylist-writing.json
+The AI Access Pack includes these complete sources independently of ranking.
+
 The .html files are human-rendering surfaces. Each renders entries via
 JavaScript from an embedded SEED array. AI fetchers that do not execute
 JavaScript will see only page chrome and report zero entries.
@@ -194,3 +217,28 @@ No filler. Every clause advances the idea. Zero em-dashes, en-dashes, or
 hyphen-attached clauses where a comma or period would do (PM4 in ml*).
 
 ================================================================================
+
+
+arch*  Archipelagos
+     Chronicle edition 9, 2026-11-04. The playable book uses earlier histories,
+     letters, standing agreements, maps and recorded judgments. Its fictional
+     earlier histories do not establish events in a new campaign. Students
+     author their own arrival and ongoing accounts; the human DM confirms
+     which proposals become events. Teaching commentary and sources are last.
+     Complete playable guide with an optional AI reading of that same edition.
+     AI receives the game and the campaign records supplied by the human DM,
+     then suggests scenarios grounded in the players’ actual paths. AI is a
+     bonus for Archipelagos. It is not required to run this game.
+     Students supply the landfall accounts, proposals and replies.
+     A uses game variables; B adds dice and variable modifiers; C rewards
+     the description, alone or combined. The chosen method governs play.
+     The human Dominus Mundi retains scenario and adjudication authority.
+     Archipelagos follows its own island rules. Dominium Mundi is the
+     separate civilization game with its own DM*.
+     Human page: https://seminarschools.com/Archipelagos/
+     Plain AI reading: https://seminarschools.com/Archipelagos/archipelagos-star.txt
+     Structured reading: https://seminarschools.com/Archipelagos/archipelagos-star.json
+     The first council and shared result follow the founding account on
+     pages 2 to 5. P funds communal defence, I development and G climate
+     mitigation. The star includes the guide and structured default rules.
+     Guide: https://seminarschools.com/Archipelagos/Archipelagos_Complete_Game.docx

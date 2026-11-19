@@ -51,7 +51,7 @@ function evidenceFor(context,c,draft){const body=draft.slice(g.DEFAULT_OPENER.le
 function makeHost(c,{contextMutation,selectionMutation,applicationMutation,omitSelector,omitReviewer}={}) {
   const issued=new Map(),approvedDrafts=new Map(); let currentSources=true,currentRulings=true;
   const sid='controlled-concept-selector.v1',aid='controlled-concept-reviewer.v1',did='controlled-work-status.v1';
-  const config={conceptSelectionVerifierId:sid,conceptApplicationVerifierId:aid,draftVerifierId:did,
+  const config={...require('./fixtures/ml-execution-gates/legacy-task-fixture-host')('legacy-concept-task-fixture'),conceptSelectionVerifierId:sid,conceptApplicationVerifierId:aid,draftVerifierId:did,
     verifyDraftWorkStatusAttestation(q){
       // These curated concept drafts assert no completed operator work. Each
       // local parser hit is still returned with its exact occurrence binding.

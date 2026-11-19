@@ -1,0 +1,102 @@
+{
+  "schema": "task-fidelity-release-validation.v1.2026-10-15",
+  "source_archive_version": 5,
+  "canonical_archive_library_file_id": "libfile_08b0551ef0b0819190a92a05888c2118",
+  "checks": [
+    {
+      "check": "verify-task-fidelity",
+      "status": "passed",
+      "output_sha256": "b05a0f417f3a46e140391a732d8abd94c4d17040f7e503fedba210514d08f424",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    },
+    {
+      "check": "verify-core-coreplus-alignment",
+      "status": "passed",
+      "output_sha256": "72237cd7ed6148508fe1bc66fe241ea46cb5b7f7bb94a932cb7154c51497539d",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    },
+    {
+      "check": "verify-mephistodata-runtime-gate",
+      "status": "passed",
+      "output_sha256": "8dc8da52b37c4a8b730b9cb4dc5012a0c12542abe43d8f85466a5ad123c67e0d",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    },
+    {
+      "check": "verify-mephistodata-concept-application",
+      "status": "passed",
+      "output_sha256": "a29263aeb5bb1e9e28e64e2905cce2443234e0e7b7fadb97dcba932c5b4a1fda",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    },
+    {
+      "check": "verify-ml-concept-update-preservation",
+      "status": "passed",
+      "output_sha256": "b70ed05641db35501af5b998cb3fe0def0cdfe37707d33ca9d1ea6608d6a19e7",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    },
+    {
+      "check": "verify-ml-execution-gates",
+      "status": "passed",
+      "output_sha256": "4a397bd7895e13dfb72a259e3b2b1bb6d3fbc6913703485cc377d380cfc1829b",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    },
+    {
+      "check": "verify-ai-access-pack",
+      "status": "passed",
+      "output_sha256": "8e46e5ce87f45ecd3bb283ef941133e1187ea070a86bbf55de495e45e8dc31c9",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    },
+    {
+      "check": "verify-meaninglib-search",
+      "status": "passed",
+      "output_sha256": "104c1b3a7745b4d21ebe2d4b9babc2542af7afdc8f5983215bdb00c0212aff39",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    },
+    {
+      "check": "verify-meaninglib-dataset",
+      "status": "passed",
+      "output_sha256": "e32fe070959a665e39474121a8fad4e7ec731d88b093fe966693732ad12d72ec",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    },
+    {
+      "check": "verify-ouroboros-claim-fidelity",
+      "status": "passed",
+      "output_sha256": "03ef3c1efef6d9806382fd7fcc2908fa3883791e1decff38a44e0f5f96c6f308",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    },
+    {
+      "check": "verify-ml-dialectical-hardening",
+      "status": "passed",
+      "output_sha256": "1f2c66a9d1cc633d8a13766f09264995c9cfce9615f5f6bc2e74aff45ac15b1b",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    },
+    {
+      "check": "verify-ml-active-form-conflicts",
+      "status": "passed",
+      "output_sha256": "f053b77e190f21d6e99fc5be891a3366ef6197b70f945a1af9c94a4267f5b29c",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    },
+    {
+      "check": "verify-methodologylist-manifest",
+      "status": "passed",
+      "output_sha256": "fc3bc029539f16bbd814819e845256330e62ac62bf7ff6a3445a382e22165cfc",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    },
+    {
+      "check": "verify-ml-writing-rules",
+      "status": "passed",
+      "output_sha256": "817b3cb43934b5075c6feb0a6e0b698551a6190aa0b2d168bd5926e67844a056",
+      "operation_scope": "Related scoped verifier; no full-site or external host certification."
+    }
+  ],
+  "specific_task_fidelity_tests": 43,
+  "controlled_semantic_pairs": 10,
+  "runtime_fixtures": 152,
+  "concept_application_fixtures": 92,
+  "scope_limits": [
+    "Normalized regression cases are not exact recovered assistant quotations.",
+    "Curated judgments do not form a general semantic classifier.",
+    "The archive and portable mirrors are updated; account-wide installation and host invocation are unverified.",
+    "Unchanged website features have preservation checks, not fresh full-site browser certification.",
+    "The 42-work Medusa research request remains incomplete."
+  ]
+}

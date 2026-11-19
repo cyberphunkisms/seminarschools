@@ -1,0 +1,15 @@
+{
+  "schema": "bb-session-context-cases.v1.2026-10-27",
+  "provenance": "User-supplied BB conversation in this thread. Original start and continuation are exact user turns. Other cases are explicitly synthetic structural regressions, not recovered conversations or live model runs.",
+  "original_start": "START BB GAME PRETEND LIKE WE HAVE 3 PPL ENTERING THANK YOU MAM",
+  "continued_start": "NEW GAME GO",
+  "architecture_questions": [
+    "isnt cc individual campaigns?",
+    "what were all the * associated with bb, i think there were three? we have bb cc...",
+    "so which of the three * should the thank you maam stuff be in?",
+    "tell me what all the * parts of bb* are"
+  ],
+  "original_bad_role_assignment": "PLAYER 1 — ROGER\nPLAYER 2 — MRS. JONES\nPLAYER 3 — THE WITNESS",
+  "original_bad_opening": "Three bookworms · Harlem, New York · September 20, 1958",
+  "source_of_correction": "Current BB dm-115, MC mc-thank-you-maam, MC mc-cc-bb-substrate-boundary and MC dossier cc-cmp001-landing-after. These owners predate this repair."
+}

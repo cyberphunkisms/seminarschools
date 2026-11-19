@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Archipelagos campaign briefing",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "game_id",
+    "campaign",
+    "round_or_date",
+    "audience",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "game_id": {
+      "const": "archipelagos"
+    },
+    "campaign": {
+      "type": "string"
+    },
+    "round_or_date": {
+      "type": "string"
+    },
+    "audience": {
+      "enum": [
+        "public",
+        "dm-private"
+      ]
+    },
+    "records": {
+      "type": "string"
+    },
+    "guide_edition": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

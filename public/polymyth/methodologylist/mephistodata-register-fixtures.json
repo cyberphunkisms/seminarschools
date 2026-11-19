@@ -3,7 +3,7 @@
   "source": {
     "allowed_root": "polymyth/methodologylist",
     "path": "polymyth/methodologylist/mephistodata-rule-hardening-addendum.js",
-    "sha256": "d99297fec5cdfdc28bb79452abf71711893a2ade46f6fb8eb85c38e741c66950",
+    "sha256": "47f6e68d35c17603f0b4e60f841a829b5037fbe9d48cee687378364f4a79eabe",
     "spans": [
       {
         "id": "default_opener",
@@ -75,15 +75,15 @@
   "owners": [
     {
       "id": "coreplus-handler-mephistodata-execution-gates-2026-08-26",
-      "semantic_sha256": "d222b6d45f42e4b32b022f9dc609909c238e153068a09dac5b621324de974618"
+      "semantic_sha256": "e54469816e105c9883a1e0582aec8ffc38e6962ac6a4fa601b9710de002d7acb"
     },
     {
       "id": "coreplus-current-map-amendment-2026-08-26",
-      "semantic_sha256": "1a8f1ba098afcd931e8203cd8e15874e653acce80e38a1a182af16f884f4e5e3"
+      "semantic_sha256": "15d2503b9894ef0eaed8e4ac3e53ea91a98b5ee7b530db87087cadf222db999a"
     },
     {
       "id": "method-ouroborosanalyses-current-2026-08-23",
-      "semantic_sha256": "fe04dd861b6ac6871d886dcc81cc7107a1f9887b556b20e68f2cb810d82c9758"
+      "semantic_sha256": "7b834fa859c7a0791888fd8a21aa4fc4e88e34b3cc9af1334a3c8d34532f589c"
     }
   ],
   "fixtures": [
@@ -160,7 +160,7 @@
       "current_turn_mode": "bloom",
       "prior_turn_mode": "default",
       "expected_defect_present": false,
-      "draft": "Mephistodata bloomed: This response uses plain language because Bloom was explicitly requested. The verified owner limits that change to this response, and no conflicting evidence was found.",
+      "draft": "Mephistodata bloomed: Why does this response use plain language?\n\nThis response uses plain language because Bloom was explicitly requested. The verified owner limits that change to this response, and no conflicting evidence was found.",
       "fusion": {
         "task_answer": "This response uses plain language because Bloom was explicitly requested.",
         "defect_present": false,

@@ -125,7 +125,7 @@ function inspect(files, base, label, errors, stats) {
 }
 
 const errors = [];
-const source = walk(ROOT, SOURCE_SKIP);
+const source = require('./lib/current-html-files').currentHtmlFiles(ROOT);
 const deployed = walk(PUBLIC, PUBLIC_SKIP);
 const sourceStats = { pages: 0, starPages: 0, controlPages: 0, redirects: 0, noindex: 0 };
 const publicStats = { pages: 0, starPages: 0, controlPages: 0, redirects: 0, noindex: 0 };

@@ -1,0 +1,355 @@
+{
+  "schema": "audit-repair-check-results-v1",
+  "checks": [
+    {
+      "check": "pdf-structure",
+      "command": "python3 scripts/verify-bookwormcard-pdfs.py",
+      "exit_code": 0,
+      "seconds": 0.63,
+      "passed": true
+    },
+    {
+      "check": "answer-preservation",
+      "command": "node scripts/test-bookwormcard-answer-preservation.cjs",
+      "exit_code": 0,
+      "seconds": 2.07,
+      "passed": true
+    },
+    {
+      "check": "full-rule-context",
+      "command": "node scripts/test-current-rule-context.js",
+      "exit_code": 0,
+      "seconds": 0.98,
+      "passed": true
+    },
+    {
+      "check": "ai-access-pack",
+      "command": "node scripts/verify-ai-access-pack.js",
+      "exit_code": 0,
+      "seconds": 7.51,
+      "passed": true
+    },
+    {
+      "check": "bb-source-runtime-fixtures",
+      "command": "node scripts/verify-bb-session-context.js",
+      "exit_code": 0,
+      "seconds": 3.66,
+      "passed": true
+    },
+    {
+      "check": "archive-decoder-tamper-tests",
+      "command": "node scripts/test-audit-preserved-payloads.js",
+      "exit_code": 0,
+      "seconds": 0.06,
+      "passed": true
+    },
+    {
+      "check": "historical-available-payloads",
+      "command": "node scripts/verify-audit-historical-payloads.js",
+      "exit_code": 0,
+      "seconds": 1.94,
+      "passed": true,
+      "rerun_after_fix": true
+    },
+    {
+      "check": "synthesis-current-and-canonical",
+      "command": "node scripts/verify-conversation-synthesis.js --sources-pending",
+      "exit_code": 0,
+      "seconds": 4.57,
+      "passed": true
+    },
+    {
+      "check": "critical-thinking-current-and-canonical",
+      "command": "node scripts/verify-ml-critical-thinking-recovery.js --sources-pending",
+      "exit_code": 0,
+      "seconds": 2.57,
+      "passed": true
+    },
+    {
+      "check": "charity-current-preservation",
+      "command": "node scripts/verify-ml-charity-stone.js",
+      "exit_code": 0,
+      "seconds": 2.53,
+      "passed": true
+    },
+    {
+      "check": "modular-current-preservation",
+      "command": "node scripts/verify-bb-modular.js",
+      "exit_code": 0,
+      "seconds": 2.62,
+      "passed": true
+    },
+    {
+      "check": "bb-current-preservation",
+      "command": "node scripts/verify-bb-session-preservation.js",
+      "exit_code": 0,
+      "seconds": 2.14,
+      "passed": true
+    },
+    {
+      "check": "package-boundaries",
+      "command": "python3 scripts/test-polymythcal-package-boundary.py",
+      "exit_code": 0,
+      "seconds": 5.74,
+      "passed": true
+    },
+    {
+      "check": "public-private-boundary",
+      "command": "python3 scripts/verify-public-private-boundary.py --site-only",
+      "exit_code": 0,
+      "seconds": 3.65,
+      "passed": true
+    },
+    {
+      "check": "public-source-parity",
+      "command": "node scripts/verify-public-deploy-parity.js",
+      "exit_code": 0,
+      "seconds": 1.02,
+      "passed": true
+    },
+    {
+      "check": "professional-readiness",
+      "command": "node scripts/verify-professional-readiness.js",
+      "exit_code": 0,
+      "seconds": 0.08,
+      "passed": true
+    },
+    {
+      "check": "page-size-regression",
+      "command": "node scripts/verify-page-size-budget.js",
+      "exit_code": 0,
+      "seconds": 0.37,
+      "passed": true
+    },
+    {
+      "check": "asset-weight-regression",
+      "command": "node scripts/verify-asset-weights.js",
+      "exit_code": 0,
+      "seconds": 0.77,
+      "passed": true
+    },
+    {
+      "check": "release-gates",
+      "command": "node scripts/verify-release-gates.js",
+      "exit_code": 0,
+      "seconds": 5.83,
+      "passed": true
+    },
+    {
+      "check": "repository-walk-policy",
+      "command": "node scripts/verify-repository-walk-policy.js",
+      "exit_code": 0,
+      "seconds": 0.06,
+      "passed": true
+    },
+    {
+      "check": "front-facing-boundary",
+      "command": "node scripts/verify-front-facing-boundary.js",
+      "exit_code": 0,
+      "seconds": 4.99,
+      "passed": true
+    },
+    {
+      "check": "isolated-build-idempotence",
+      "command": "node scripts/run-python.js scripts/run-with-build-lock.py -- node scripts/verify-build-idempotence.js",
+      "passed": true,
+      "exit_code": 0,
+      "scope": "22588 durable files byte-identical after an isolated immediate canonical rebuild; source root untouched. Includes the missing-node_modules portability repair."
+    }
+  ],
+  "passed": 22,
+  "failed": 0,
+  "full_202_check_runner_executed": false,
+  "scope": "Canonical build plus targeted current-source, production PDF, preservation and boundary checks. This does not certify all historical versions, every citation, live chat invocation or human use.",
+  "canonical_build": {
+    "command": "SITE_BUILD_DATE=2026-10-28 MEPHISTODATA_GENERATED_AT=2026-10-28T21:26:38.000Z npm run build",
+    "exit_code": 0,
+    "log_sha256": "3b571e84ffed3dda70d53df61cf3bb9194088c45e73e2830f889e52605d0ae42",
+    "translation_assertions": 41207,
+    "source_public_metadata_documents_verified": 7582,
+    "scope": "Full existing canonical build including its calendar, translation, geometry, metadata, runtime and packaging-efficiency gates. The October 28 build date intentionally preserves the verified calendar repair cutoff."
+  },
+  "production_answer_checks": {
+    "schema": "bookwormcard-answer-preservation-v1",
+    "scope": "Production PDF exporter, PDF.js reader, import preparation, sharing selection and reload encoding. Browser observations are separate.",
+    "checks": [
+      "72 threshold-length answers export and reopen exactly",
+      "All 43 optional fields import; all 12 topic fields become editable and included while the private field stays excluded",
+      "Optional PDF to selected web copy to new PDF retains every included answer",
+      "Explicit exclusions and an explicitly empty copy selection survive import",
+      "Long worksheet and medium starter answers retain exact data with visible continuation pages",
+      "Chinese, Farsi and mixed-script answers select multilingual print and retain exact reload data",
+      "Private chosen answers and excluded fields do not enter saved copies"
+    ],
+    "length_cases": 72
+  },
+  "pdf_checks": {
+    "pdfs": [
+      {
+        "file": "bookwormcard.pdf",
+        "pages": 2,
+        "fields": 13,
+        "widgets": 13,
+        "field_widget_parity": true
+      },
+      {
+        "file": "bookwormcard-more.pdf",
+        "pages": 20,
+        "fields": 43,
+        "widgets": 43,
+        "field_widget_parity": true
+      }
+    ],
+    "checks": [
+      "bookwormcard.pdf lined response space on every page, logical fields, geometry, copyable URLs and two-parser links",
+      "bookwormcard-more.pdf lined response space on every page, logical fields, geometry, copyable URLs and two-parser links",
+      "independent filled AcroForm fixture reopened with field/widget values and appearances"
+    ]
+  },
+  "bb_context_fixture_checks": {
+    "passed": 72,
+    "scope": "Current-source retrieval, packet generation, explicit state and structural runtime failure tests",
+    "live_model_playthrough_executed": false,
+    "external_chat_host_invocation_verified": false
+  },
+  "historical_payload_verification": {
+    "schema": "audit-historical-payload-verification-v1",
+    "all_available_payloads_verified": true,
+    "all_historical_payloads_recovered": false,
+    "stages": [
+      {
+        "stage": "seven recovered branches",
+        "payload_references": 151281,
+        "verified_references": 151224,
+        "unavailable_historical_references": 57
+      },
+      {
+        "stage": "v28 predecessor",
+        "payload_references": 22022,
+        "verified_references": 22012,
+        "unavailable_historical_references": 10
+      }
+    ],
+    "distinct_historical_payloads_verified": 11965,
+    "recovered_exact_variants": 6194,
+    "known_unavailable_versions": [
+      {
+        "index": "UPDATE_SOURCES/CRITICAL_THINKING_RECOVERY_2026-10-27/V28_PRESERVED_PAYLOADS.json",
+        "expected_sha256": "6094f2b7a3b88fe07c99892fef93860a900e763846961882905585661f596c7c",
+        "path": "data/polymythcal-lifecycle-state.json",
+        "actual": "2aa7ec197dbabd6a1e1e44c83b94564809ddc5e86a3b467672934e3b1721001a",
+        "reason": "No exact matching historical bytes in the available v32 or v9 archives. Current version retained."
+      },
+      {
+        "index": "UPDATE_SOURCES/CRITICAL_THINKING_RECOVERY_2026-10-27/V28_PRESERVED_PAYLOADS.json",
+        "expected_sha256": "9266536b34e5a6cd6b3586a0f46bb2c2cdd030111942f5f1c7112910f0a5999f",
+        "path": "sitemap.xml",
+        "actual": "eb9704820b87d98bf30065e47bf007b035d7dd2652756716617a5965a0b89e60",
+        "reason": "No exact matching historical bytes in the available v32 or v9 archives. Current version retained."
+      },
+      {
+        "index": "UPDATE_SOURCES/CRITICAL_THINKING_RECOVERY_2026-10-27/V28_PRESERVED_PAYLOADS.json",
+        "expected_sha256": "155461b6c94cb681d24d62bf003d820896bd08ddd1d629fd008cd84cad35d1ab",
+        "path": "scripts/build-search-pages.js",
+        "actual": "4336ef35924e104ac5c6d08d3de622b0dcdf61302e0c5c07a56daf5bf6fc739c",
+        "reason": "No exact matching historical bytes in the available v32 or v9 archives. Current version retained."
+      },
+      {
+        "index": "UPDATE_SOURCES/CRITICAL_THINKING_RECOVERY_2026-10-27/V28_PRESERVED_PAYLOADS.json",
+        "expected_sha256": "1121439913221ba5ad0fb358aeb3342f71f66295dfd63926cf0a8c3ccbf11beb",
+        "path": "scripts/reports/asset-weight-report.json",
+        "actual": "e3ee5b7667861e57bba069129ac532ba3004ae7a3866e1fd581b24a51268a999",
+        "reason": "No exact matching historical bytes in the available v32 or v9 archives. Current version retained."
+      },
+      {
+        "index": "UPDATE_SOURCES/CRITICAL_THINKING_RECOVERY_2026-10-27/V28_PRESERVED_PAYLOADS.json",
+        "expected_sha256": "29f0d7c5434fd25979fe2e2ffef6d09a0780aa1fa922ac3edcdee716b019bd02",
+        "path": "scripts/reports/audit45-translation-static.json",
+        "actual": "32c2a55feeaec550bfefb3536b4630009a3d457929f222d8abc3874696455266",
+        "reason": "No exact matching historical bytes in the available v32 or v9 archives. Current version retained."
+      },
+      {
+        "index": "UPDATE_SOURCES/CRITICAL_THINKING_RECOVERY_2026-10-27/V28_PRESERVED_PAYLOADS.json",
+        "expected_sha256": "4e491f450d69e50695e40041c1ef9dfcba9391508f764ff3be2219f5971b08c4",
+        "path": "scripts/reports/audit49-metadata-surface.json",
+        "actual": "80e8b8ddffe64df1c132f5c3641b595bc4f95cf44f0fddc47ef6d8d842d53671",
+        "reason": "No exact matching historical bytes in the available v32 or v9 archives. Current version retained."
+      },
+      {
+        "index": "UPDATE_SOURCES/CRITICAL_THINKING_RECOVERY_2026-10-27/V28_PRESERVED_PAYLOADS.json",
+        "expected_sha256": "86d1a6a303e9b5688f2eeb52c3b72d931c0cac5f2d712753180de284160b7f95",
+        "path": "scripts/search-surface-manifest.json",
+        "actual": "ee131e268ecee1775cbce32810dc2ad3c8d8028f690d321534a28ab87129055f",
+        "reason": "No exact matching historical bytes in the available v32 or v9 archives. Current version retained."
+      },
+      {
+        "index": "UPDATE_SOURCES/CRITICAL_THINKING_RECOVERY_2026-10-27/V28_PRESERVED_PAYLOADS.json",
+        "expected_sha256": "057ab00ff348a521a1a0e25b978d1f179414729b7bbc1df3e9c8a479ff4a88dc",
+        "path": "public/bookwormcard/guide/index.html",
+        "actual": "5c7c913917c288eddef5c1b617d2ed4ebdd6514c2674fbdcd35d4e8b898cb4b9",
+        "reason": "No exact matching historical bytes in the available v32 or v9 archives. Current version retained."
+      }
+    ],
+    "unseen_conversation_coverage_verified": false,
+    "scope": "Hash-checked available source payloads and explicit pre-existing historical gaps. This is not a claim of complete chat access."
+  },
+  "canonical_owner_preservation": {
+    "canonical_owners": 1276,
+    "exact_record_equality_with_v32": true,
+    "sha256": "98f222f4d77c74105373167cbf9473840d2f0bdfe7418594dd9e58d9711eadbe",
+    "runtime_change": "Entry editing uses three delegated listeners per root instead of per-entry listeners."
+  },
+  "browser_observations": {
+    "environment": "Chrome through the managed local preview",
+    "observed": [
+      "Both original review images and exact selectable quotations visible",
+      "Review and character forms have no horizontal overflow at 320 and 390 pixel iframe widths",
+      "Real 43-field PDF upload and import completed after repairing the preview .mjs MIME type",
+      "All 12 topic answers became editable and checked for copying, with the private field excluded",
+      "Long topic answer survived reload and appeared in review with a direct edit control",
+      "Chinese, Farsi and mixed text visibly rendered in print preview; multilingual fallback guidance appeared",
+      "A temporary ML entry retained its title, Unicode body, tags and changed register after reload; deletion restored the entry count to 1276"
+    ],
+    "limits": [
+      "Browser download completion was not confirmed",
+      "Native print-to-PDF output was not reopened",
+      "No native screen-reader, physical-phone or human study was performed",
+      "No fresh-chat BB gameplay, host invocation or live saved-state resumption was performed"
+    ]
+  },
+  "deployment_performed": false,
+  "unseen_conversation_coverage_verified": false,
+  "all_580_reading_list_entries_verified": false,
+  "full_site_certification_passed": false,
+  "current_input_archive": {
+    "version": 32,
+    "library_file_id": "libfile_08b0551ef0b0819190a92a05888c2118",
+    "sha256": "676bb3ae75b4cc984a89a7e623c267da409f66d1f3b96cc8982dddbef835d742"
+  },
+  "remaining_limits": [
+    "Eight earlier file versions have no exact bytes in the available archives. Current files and expected historical hashes are retained.",
+    "577 reading-list positions remain unchecked, two have primary metadata checks, and one has an edition question. Rankings have not been reassessed.",
+    "Six page outliers, ten asset outliers and the original aggregate size exceedance remain recorded as debt. Passing the regression checks does not erase those original ceilings.",
+    "The 2084 legacy calendar field-receipt gaps and 893 unresolved destinations remain in the inherited calendar ledger.",
+    "Native accessibility, live chat/gameplay and human acceptance procedures remain pending."
+  ],
+  "current_predecessor_raw_route_repairs": {
+    "additional_exact_raw_route_repairs": 2,
+    "records": [
+      {
+        "index": "UPDATE_SOURCES/CONVERSATION_SYNTHESIS_2026-10-27/PRESERVED_PAYLOADS.json",
+        "previous_route": "scripts/verify-build-idempotence.js",
+        "preserved_route": "UPDATE_SOURCES/AUDIT_REPAIR_2026-10-29/preserved-current-predecessors/02af44d7fa89a72e50bfc71f0a83e18f475c8d4284e516246edcc1f08175c453.bin",
+        "sha256": "02af44d7fa89a72e50bfc71f0a83e18f475c8d4284e516246edcc1f08175c453",
+        "bytes": 10363
+      },
+      {
+        "index": "UPDATE_SOURCES/CRITICAL_THINKING_RECOVERY_2026-10-27/V28_PRESERVED_PAYLOADS.json",
+        "previous_route": "scripts/verify-build-idempotence.js",
+        "preserved_route": "UPDATE_SOURCES/AUDIT_REPAIR_2026-10-29/preserved-current-predecessors/02af44d7fa89a72e50bfc71f0a83e18f475c8d4284e516246edcc1f08175c453.bin",
+        "sha256": "02af44d7fa89a72e50bfc71f0a83e18f475c8d4284e516246edcc1f08175c453",
+        "bytes": 10363
+      }
+    ]
+  }
+}

@@ -120,12 +120,13 @@ function buildDocFromObject(obj, file, lineNo) {
     title: String(title || id),
     star_file: star,
     section: obj.section || obj.record_type || null,
+    current_status: obj.current_status || '',
     source_path: rel(file),
     route: obj.route || obj.source_txt || obj.source_html || '',
     tags: obj.tags || [],
     term_count: tokens.length,
     termFreq,
-    preview: String(obj.body || obj.function || obj.relation_model || text).replace(/\s+/g, ' ').slice(0, 600)
+    preview: [star==='cc' ? obj.current_status || '' : '',String(obj.body || obj.function || obj.relation_model || text)].filter(Boolean).join('\n\n').replace(/\s+/g, ' ').slice(0, 600)
   };
 }
 

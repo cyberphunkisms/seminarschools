@@ -1,0 +1,48 @@
+{
+  "schema": "bb-creation-revision-checks-v1",
+  "browser_checks": 30,
+  "main_buttons_exercised": 30,
+  "compatibility_browser_checks": 13,
+  "DOM_checks": 6,
+  "PDF_roundtrip_checks": 9,
+  "PDF_forms": {
+    "starter_fields": 13,
+    "optional_fields": 31
+  },
+  "javascript_errors": 0,
+  "axe_violations": {
+    "start": 0,
+    "question": 0,
+    "review": 0
+  },
+  "accessibility_limit": "Automated scan only. Manual screen-reader and child trials remain necessary.",
+  "public_repeat_build_durable_changes": 0,
+  "full_site_build": {
+    "status": "blocked",
+    "inherited_unchanged_ML_HTML_bytes": 4388736,
+    "raw_limit": 4250000,
+    "inherited_unchanged_ML_gzip_bytes": 1344878,
+    "gzip_limit": 1310720
+  },
+  "child_trial": "not performed",
+  "deployment_performed": false,
+  "canonical_BB_ML_changed": false,
+  "geometry": {
+    "source": "VISIBLE GEOMETRY BROWSER CHECK PASSED \u2014 86 renders at bounded concurrency 1 cover 7 distinct included surface signatures at desktop, phone, and reduced motion, including 9 non-deduplicated natural-input/Reader View regression probes; all 26 canonical star pages plus 1 source-only internal control page render at desktop and phone without shared Indra; every included surface uses the exact 8-colour palette and 121cc099 canonical hash through two bounded-fade scrolling cameras while preserving hit/tab/layout isolation.",
+    "public": "VISIBLE GEOMETRY BROWSER CHECK PASSED \u2014 84 renders at bounded concurrency 1 cover 7 distinct included surface signatures at desktop, phone, and reduced motion, including 9 non-deduplicated natural-input/Reader View regression probes; all 26 canonical star pages render at desktop and phone without shared Indra; every included surface uses the exact 8-colour palette and 121cc099 canonical hash through two bounded-fade scrolling cameras while preserving hit/tab/layout isolation.",
+    "retest_observation": "One earlier concurrent public palette probe found the correct RGB color at progress 0.1408 rather than 0.1429. The unchanged source and public trees each passed a fresh serial run. No geometry engine or tolerance was changed."
+  },
+  "additional_audit": {
+    "additional_distinct_issues_resolved": 11,
+    "initial_cases": 12,
+    "initial_failing_cases": 11,
+    "additional_numeric_case_reproduced": true,
+    "final_cases": 19,
+    "final_failing_cases": 0,
+    "script_errors": 0,
+    "before_report": "scripts/reports/bb-creation-revision-resilience-before.json",
+    "final_report": "scripts/reports/bb-creation-revision-resilience.json",
+    "damaged_reading_preferences_reproduced": true,
+    "printed_reload_metadata_exclusion_reproduced": true
+  }
+}

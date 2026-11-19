@@ -21,7 +21,7 @@ function lacks(rel, token) {
 }
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (['.git', '.netlify', 'public'].includes(entry.name) || isGeneratedDependencyDirectory(entry.name)) continue;
+    if (['.git', '.netlify', 'public', 'UPDATE_SOURCES', 'EDITABLE_MASTERS', 'docs', 'scripts', 'data', 'hf_export'].includes(entry.name) || isGeneratedDependencyDirectory(entry.name)) continue;
     const abs = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(abs, out);
     else if (entry.isFile() && entry.name.endsWith('.html')) out.push(abs);
@@ -82,7 +82,7 @@ for (const rel of ['teacherresources/ela/index.html', 'teacherresources/math/ind
   has(rel, '<h2>');
 }
 for (const token of ['<h2>Categories</h2>', '<h2 id="d-title">Page</h2>', '.legend h2 {', '.detail-panel h2 {']) has('polymyth/sitemap/graph/index.html', token);
-for (const token of ['#toggles button,#toggles a{min-width:44px', 'legend-toggle{width:44px']) has('bookwormcard/index.html', token);
+for (const token of ['#toggles button,#toggles a{min-width:44px', 'legend-toggle{width:44px']) has('bookwormcard/workshop/index.html', token);
 for (const rel of ['polymyth/campaigncodex/index.html', 'polymyth/devilsdiary/1/index.html', 'campaigns/studio-qibla/index.html', 'bb/why/index.html']) has(rel, 'role="main"');
 
 const archivedEvents = [

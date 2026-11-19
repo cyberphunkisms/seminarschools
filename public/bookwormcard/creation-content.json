@@ -1,0 +1,1911 @@
+{
+  "version": "2026-11-12-content-form-v6",
+  "title": "Make your character",
+  "intro": "Answer as many questions as you can to give your character more detail.",
+  "routes": [
+    {
+      "id": "dnd",
+      "name": "Make a D&D character",
+      "help": "Dungeons & Dragons (D&D) is a role-playing game. Choose a species, class and background, or bring a D&D character sheet you already use."
+    },
+    {
+      "id": "original",
+      "name": "Invent someone",
+      "help": "Create a person, animal, creature or another kind of character."
+    },
+    {
+      "id": "mixed",
+      "name": "Mix ideas you like",
+      "help": "Borrow a skill, habit or appearance from a story or person. Decide how to combine the ideas in your character."
+    },
+    {
+      "id": "existing",
+      "name": "Bring your character",
+      "help": "Use a character you have already made. Bring their sheet and add any details your group needs."
+    }
+  ],
+  "core": [
+    {
+      "id": "characterName",
+      "label": "What is their name?",
+      "short": "Character name",
+      "help": "Give your character a name. You can choose it later if you need more time.",
+      "example": "Mira.",
+      "evidence": [
+        "choice",
+        "examples"
+      ]
+    },
+    {
+      "id": "abilities",
+      "label": "What can they do?",
+      "short": "Skills and limits",
+      "help": "Choose one skill or power, such as reading maps or making a small light.",
+      "example": "Reads maps and makes a small light.",
+      "evidence": [
+        "choice",
+        "examples"
+      ]
+    },
+    {
+      "id": "motivation",
+      "label": "What do they want?",
+      "short": "Want",
+      "help": "Find a missing friend, build a boat or learn a new skill.",
+      "example": "Find my sister.",
+      "evidence": [
+        "choice",
+        "examples"
+      ]
+    },
+    {
+      "id": "fear",
+      "label": "What are they afraid of?",
+      "short": "Fear",
+      "help": "For example, losing their way or letting a friend down.",
+      "example": "Getting lost underground.",
+      "evidence": [
+        "choice",
+        "examples"
+      ]
+    },
+    {
+      "id": "carriedObject",
+      "label": "What do they always carry?",
+      "short": "Carried object",
+      "help": "A compass, a photograph or a tool they use every day.",
+      "example": "A broken compass.",
+      "evidence": [
+        "choice",
+        "examples"
+      ]
+    },
+    {
+      "id": "ideal",
+      "label": "What matters to them?",
+      "short": "Value",
+      "help": "For example, keeping promises or protecting their home.",
+      "example": "Keep a promise.",
+      "evidence": [
+        "choice",
+        "examples"
+      ]
+    },
+    {
+      "id": "bond",
+      "label": "Who or what do they care about?",
+      "short": "Connection",
+      "help": "Name a person, group, place or creature that matters to them.",
+      "example": "The crew who taught her to sail.",
+      "evidence": [
+        "choice",
+        "examples"
+      ]
+    }
+  ],
+  "identity": [
+    {
+      "id": "handle",
+      "label": "Player nickname",
+      "help": "Use a nickname to show whose card this is.",
+      "evidence": [
+        "choice",
+        "examples"
+      ]
+    },
+    {
+      "id": "concept",
+      "label": "Kind of character",
+      "help": "For example, an elf wizard, a talking fox or a human explorer.",
+      "evidence": [
+        "choice",
+        "examples"
+      ]
+    },
+    {
+      "id": "species",
+      "label": "Species",
+      "help": "What kind of being are they, such as a human, elf or fox?",
+      "evidence": [
+        "choice",
+        "examples"
+      ]
+    },
+    {
+      "id": "characterClass",
+      "label": "Class",
+      "help": "What role or training do they have, such as wizard, fighter or sailor?",
+      "evidence": [
+        "choice",
+        "examples"
+      ]
+    },
+    {
+      "id": "background",
+      "label": "Background",
+      "help": "What did they do before this adventure?",
+      "evidence": [
+        "choice",
+        "examples"
+      ]
+    },
+    {
+      "id": "startingIdeas",
+      "label": "Other starting ideas (optional)",
+      "help": "Add another idea you want to use in your character.",
+      "evidence": [
+        "choice",
+        "examples"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "title": "Everyday details",
+      "intro": "Describe what your character looks like, how they speak and what people learn about them.",
+      "fields": [
+        [
+          "appearance",
+          "What do they look like?",
+          "Describe their face, clothes, shape or size. You can draw them on paper. Decide with your guide whether their appearance changes in a new book."
+        ],
+        [
+          "register_shift",
+          "How do they speak to different people?",
+          "Write what they would say to a friend and what they would say to a stranger."
+        ],
+        [
+          "idiolect_marker",
+          "How would you recognise their voice?",
+          "Write a phrase they often use, describe their voice or show a gesture they make."
+        ],
+        [
+          "unique_knowledge",
+          "What do they know that others may not?",
+          "How did they learn it? If you use a fact from a real book or place, name the source."
+        ],
+        [
+          "teach_short",
+          "What would you notice when you first meet them?",
+          "Describe something you could see or hear during the conversation."
+        ],
+        [
+          "teach_long",
+          "What would a friend learn about them over time?",
+          "A friend might learn that they tell terrible jokes or secretly repair broken toys."
+        ],
+        [
+          "secret",
+          "Is there something they keep to themselves?",
+          "Write a thought they would hesitate to say aloud. This answer stays out of saved copies unless you include it."
+        ],
+        [
+          "priorityPreferences",
+          "What would you most like to be good at?",
+          "These numbers show what you want to be good at. 3:2 means the same as 30:20. Your ideas and writing earn the actual ability ratings. See the tablet."
+        ]
+      ],
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "title": "Their life",
+      "intro": "Describe their life before the adventure and the habits they bring with them.",
+      "fields": [
+        [
+          "backstory",
+          "What were they doing before the adventure?",
+          "Describe their home, work or a day from their life."
+        ],
+        [
+          "tuesday_mundane",
+          "What do they do on an ordinary day?",
+          "Describe a meal, chore, hobby or journey."
+        ],
+        [
+          "pivotalEvent",
+          "What happened that changed their plans?",
+          "Describe what happened and what they decided to do afterwards."
+        ],
+        [
+          "bond_skill",
+          "Who taught them a useful skill?",
+          "How did they learn from that person? You can also describe a skill they taught themselves."
+        ],
+        [
+          "trait_unlearned",
+          "What habit are they trying to change?",
+          "For example, they want to stop interrupting and let other people finish speaking."
+        ],
+        [
+          "trait_avoided",
+          "What do they try to avoid doing?",
+          "What would tempt them to do it anyway?"
+        ],
+        [
+          "trait_surfacing",
+          "What new habit are they developing?",
+          "Describe something they have recently started doing."
+        ],
+        [
+          "cognition",
+          "How do they work out a problem?",
+          "Do they draw a map, ask questions, experiment or talk it through with a friend?"
+        ],
+        [
+          "flaw",
+          "What sometimes gets in their way?",
+          "Describe a difficulty they face and how it affects what they do."
+        ]
+      ],
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "title": "Difficult choices",
+      "intro": "Decide what your character would do in each situation and explain why.",
+      "fields": [
+        [
+          "belief_loud",
+          "What belief do they tell people about?",
+          "How do they explain it to someone who disagrees?"
+        ],
+        [
+          "belief_quiet",
+          "What belief do they rarely talk about?",
+          "Why do they hesitate to tell other people?"
+        ],
+        [
+          "belief_doubted",
+          "What are they unsure about?",
+          "For example, can they trust someone who helped them?"
+        ],
+        [
+          "dilemma_friend",
+          "A friend asks them to hide a mistake. What do they do?",
+          "Describe the mistake, then explain what your character decides and why."
+        ],
+        [
+          "dilemma_stranger",
+          "A stranger needs help, but stopping will delay their journey. What do they do?",
+          "What does the stranger need? What might happen if your character arrives late?"
+        ],
+        [
+          "dilemma_witness",
+          "They see someone being treated unfairly. What might they do?",
+          "What would they try, and what would they need to find out first?"
+        ],
+        [
+          "driving_principles",
+          "When might they break one of their own rules?",
+          "Describe a situation in which keeping the rule would cause a problem."
+        ]
+      ],
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "title": "Ideas and influences",
+      "intro": "Choose details from stories or people you like and use them in your character.",
+      "fields": [
+        [
+          "influences",
+          "Which ideas are you borrowing, and where are they from?",
+          "Name the story or person and the skill, habit or detail you want to borrow."
+        ],
+        [
+          "mixSynthesis",
+          "How do the borrowed ideas fit together?",
+          "Describe how they work together in a scene. If they clash, show how your character handles the disagreement."
+        ],
+        [
+          "wildcard",
+          "What else should your group know about them?",
+          "Add a detail you have not written elsewhere."
+        ]
+      ],
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "title": "During and after play",
+      "intro": "Write down what happens so you can continue the adventure next time.",
+      "fields": [
+        [
+          "inventory",
+          "What are they carrying now?",
+          "List their items, where they found them and what each item can do."
+        ],
+        [
+          "continuity",
+          "What should the group remember for next time?",
+          "Record a promise, injury, discovery, friend or task the group will need to return to."
+        ],
+        [
+          "face_after",
+          "What has changed since the adventure began?",
+          "Describe or draw a change in your character. Include anything important that stayed the same."
+        ],
+        [
+          "learning",
+          "What did you learn or work out?",
+          "What passage, conversation or action helped you understand it?"
+        ],
+        [
+          "openQuestions",
+          "What do you want to find out next?",
+          "Write a question for the next adventure."
+        ]
+      ],
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    }
+  ],
+  "example": {
+    "characterName": "Mira",
+    "handle": "",
+    "concept": "Elf wizard and former sailor",
+    "species": "Elf",
+    "characterClass": "Wizard",
+    "background": "Sailor",
+    "abilities": "Makes small lights and reads maps. Her magic cannot move heavy objects.",
+    "motivation": "Find my sister.",
+    "fear": "Getting lost underground.",
+    "carriedObject": "A broken compass from her sister.",
+    "ideal": "Keep a promise, even when it is difficult.",
+    "bond": "The crew who taught her to sail.",
+    "creationRoutes": [
+      "dnd",
+      "original"
+    ]
+  },
+  "next": "Show your card to the person leading the game. Decide together how your character's abilities work in the book you are entering. Start with simple abilities and add to your card as you play.",
+  "privacy": "Use a nickname if you want one. Leave your real name, contact details and personal secrets off copies you share.",
+  "pause": "Ask your guide to pause or speak privately whenever you need to. You can also use the rainbow-note signal agreed by your group.",
+  "extraFields": [
+    {
+      "id": "freeCharacter",
+      "label": "Your character in your own words",
+      "help": "Describe your character in any order. You can keep adding to your other answers.",
+      "evidence": [
+        "choice",
+        "expression"
+      ]
+    },
+    {
+      "id": "customQuestions",
+      "label": "Questions you chose or wrote",
+      "help": "Optional questions and their answers.",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "portrait",
+      "label": "Character drawing",
+      "help": "A drawing made here.",
+      "evidence": [
+        "expression"
+      ]
+    },
+    {
+      "id": "portraitDescription",
+      "label": "About the drawing",
+      "help": "Describe anything another player should notice.",
+      "evidence": [
+        "expression"
+      ]
+    },
+    {
+      "id": "readingRecall",
+      "label": "What I remember from the reading",
+      "help": "Recall one detail, then check it in the book.",
+      "evidence": [
+        "retrieval",
+        "guided-retrieval"
+      ]
+    },
+    {
+      "id": "readingEvidence",
+      "label": "What the book actually says",
+      "help": "Record a page, line or short quotation that supports or corrects your recollection.",
+      "evidence": [
+        "explanation"
+      ]
+    },
+    {
+      "id": "readingQuestion",
+      "label": "A question about the book",
+      "help": "What would you like to understand or check next?",
+      "evidence": [
+        "explanation"
+      ]
+    },
+    {
+      "id": "sessionAction",
+      "label": "What my character actually did",
+      "help": "Write what your group invented during play. Use the reading boxes for events and facts from the book.",
+      "evidence": [
+        "explanation"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "start",
+      "title": "1. Start here",
+      "short": "Start here",
+      "intro": "Fill in the starting card, then add more detail in the other sections. You can save and return later.",
+      "purpose": "Describe someone you can play and the details that can travel with them across books.",
+      "fields": [
+        "characterName",
+        "concept",
+        "abilities",
+        "motivation",
+        "fear",
+        "carriedObject",
+        "ideal"
+      ],
+      "evidence": [
+        "choice",
+        "examples",
+        "concrete"
+      ]
+    },
+    {
+      "id": "details",
+      "title": "2. Add everyday details",
+      "short": "Everyday details",
+      "intro": "Describe the details you would like to use in a scene.",
+      "purpose": "Give the group something they can picture, hear or respond to.",
+      "fields": [
+        "bond",
+        "appearance",
+        "register_shift",
+        "idiolect_marker",
+        "unique_knowledge",
+        "teach_short",
+        "teach_long",
+        "secret",
+        "handle",
+        "species",
+        "characterClass",
+        "background",
+        "startingIdeas",
+        "priorityPreferences"
+      ],
+      "evidence": [
+        "choice",
+        "expression",
+        "concrete"
+      ]
+    },
+    {
+      "id": "past",
+      "title": "3. Develop their life",
+      "short": "Their life",
+      "intro": "Describe their home, work and life before the adventure.",
+      "purpose": "Connect abilities and relationships with particular experiences.",
+      "fields": [
+        "backstory",
+        "tuesday_mundane",
+        "pivotalEvent",
+        "bond_skill",
+        "trait_unlearned",
+        "trait_avoided",
+        "trait_surfacing",
+        "cognition",
+        "flaw"
+      ],
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "choices",
+      "title": "4. Explore difficult choices",
+      "short": "Difficult choices",
+      "intro": "Choose a situation and decide what your character would do. You can return to it during play.",
+      "purpose": "Explore reasons, competing commitments and possible consequences.",
+      "fields": [
+        "belief_loud",
+        "belief_quiet",
+        "belief_doubted",
+        "dilemma_friend",
+        "dilemma_stranger",
+        "dilemma_witness",
+        "driving_principles"
+      ],
+      "evidence": [
+        "explanation",
+        "self-explanation",
+        "support"
+      ]
+    },
+    {
+      "id": "influences",
+      "title": "5. Follow your interests",
+      "short": "Ideas and influences",
+      "intro": "Borrow details from stories or people, combine them, or invent your own.",
+      "purpose": "Identify particular borrowed details and decide how they fit this character.",
+      "fields": [
+        "influences",
+        "mixSynthesis",
+        "wildcard"
+      ],
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "play",
+      "title": "During and after play",
+      "short": "During play",
+      "intro": "Return here after something happens. Use the questions that help your group remember or understand it.",
+      "purpose": "Keep the party’s events, remembered reading and checked source evidence distinct.",
+      "fields": [
+        "inventory",
+        "continuity",
+        "sessionAction",
+        "face_after",
+        "learning",
+        "readingRecall",
+        "readingEvidence",
+        "readingQuestion",
+        "openQuestions"
+      ],
+      "evidence": [
+        "retrieval",
+        "guided-retrieval",
+        "explanation"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "choice",
+      "citation": "CAST (2024), UDL 3.0, consideration 7.1",
+      "url": "https://udlguidelines.cast.org/engagement/interests-identities/choice-autonomy/",
+      "kind": "Design guidance",
+      "finding": "Offer purposeful choices in tools, sequence and content.",
+      "limit": "Guidance does not establish that every choice or unlimited choice improves learning."
+    },
+    {
+      "id": "support",
+      "citation": "CAST (2024), UDL 3.0, consideration 8.2",
+      "url": "https://udlguidelines.cast.org/engagement/effort-persistence/challenge-support/",
+      "kind": "Design guidance",
+      "finding": "Vary challenge and available support.",
+      "limit": "Age alone does not determine the help a player needs."
+    },
+    {
+      "id": "expression",
+      "citation": "CAST (2024), UDL 3.0, consideration 5.1",
+      "url": "https://udlguidelines.cast.org/action-expression/expression-communication/multiple-media/",
+      "kind": "Design guidance",
+      "finding": "Offer writing, speech, drawing and other appropriate ways to express ideas.",
+      "limit": "A drawing is not evidence that a particular learning goal has been achieved."
+    },
+    {
+      "id": "examples",
+      "citation": "Pashler et al. (2007), IES, recommendation 2, pp. 9–12",
+      "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+      "kind": "Practice guide, moderate evidence",
+      "finding": "Alternate examples with attempts.",
+      "limit": "A model character answer is a BB design adaptation, not a tested worked solution."
+    },
+    {
+      "id": "concrete",
+      "citation": "Pashler et al. (2007), IES, recommendation 4, pp. 15–18",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+      "kind": "Practice guide, moderate evidence",
+      "finding": "Connect concrete examples and abstract ideas.",
+      "limit": "The particular page order and first-page field count are BB design decisions."
+    },
+    {
+      "id": "explanation",
+      "citation": "Pashler et al. (2007), IES, recommendation 7, pp. 29–32",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+      "kind": "Practice guide, strong evidence",
+      "finding": "Ask for reasons, evidence, comparisons and possible consequences after establishing relevant knowledge.",
+      "limit": "Open fictional choices have no single research-approved answer."
+    },
+    {
+      "id": "self-explanation",
+      "citation": "Chi et al. (1994), Cognitive Science 18, 439–477",
+      "url": "https://doi.org/10.1016/0364-0213(94)90016-7",
+      "kind": "Primary experiment",
+      "finding": "Prompted self-explanation improved learning from a biology text in a small eighth-grade sample.",
+      "limit": "This was not a study of character creation, older adults or BB."
+    },
+    {
+      "id": "retrieval",
+      "citation": "Roediger and Karpicke (2006), Psychological Science 17, 249–255",
+      "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+      "kind": "Primary experiments",
+      "finding": "Retrieving studied prose improved delayed retention relative to repeated study in the reported experiments.",
+      "limit": "Apply to remembered source material, not invented character facts."
+    },
+    {
+      "id": "guided-retrieval",
+      "citation": "Karpicke et al. (2014), JARMAC 3, 198–206",
+      "url": "https://learninglab.psych.purdue.edu/downloads/2014/2014_Karpicke_etal_JARMAC.pdf",
+      "kind": "Primary classroom experiments",
+      "finding": "Elementary readers benefited from appropriately guided retrieval.",
+      "limit": "Unassisted free recall did poorly in the first experiment. Offer cues and check the source."
+    },
+    {
+      "id": "expertise",
+      "citation": "Kalyuga et al. (2003), Educational Psychologist 38, 23–31",
+      "url": "https://doi.org/10.1207/S15326985EP3801_4",
+      "kind": "Research review, abstract verified",
+      "finding": "The usefulness of instructional support can change with prior expertise.",
+      "limit": "The abstract and bibliographic record were verified. BB’s controls remain a design application."
+    }
+  ],
+  "evidenceStatement": "Research informs the methods used here. The exact questions, page order and full BB creator have not been validated across all ages. Fictional details and question topics are design choices. A guide can adjust the support and check the player’s understanding.",
+  "questionTopics": [
+    {
+      "id": "objects",
+      "title": "Objects and equipment"
+    },
+    {
+      "id": "abilities",
+      "title": "Skills and limits"
+    },
+    {
+      "id": "appearance",
+      "title": "Appearance and movement"
+    },
+    {
+      "id": "joy",
+      "title": "Humour and everyday life"
+    },
+    {
+      "id": "relationships",
+      "title": "Friends and other relationships"
+    },
+    {
+      "id": "past",
+      "title": "Their past"
+    },
+    {
+      "id": "wants",
+      "title": "Wants and fears"
+    },
+    {
+      "id": "values",
+      "title": "Values and difficult choices"
+    },
+    {
+      "id": "voice",
+      "title": "Voice and point of view"
+    },
+    {
+      "id": "influences",
+      "title": "Borrowing and combining ideas"
+    },
+    {
+      "id": "reading",
+      "title": "Read, reason and check"
+    },
+    {
+      "id": "return",
+      "title": "After an adventure"
+    }
+  ],
+  "questionBank": [
+    {
+      "id": "objects_01",
+      "topic": "objects",
+      "prompt": "Where did they get the object they carry?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "objects_02",
+      "topic": "objects",
+      "prompt": "Who else would recognise it?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "objects_03",
+      "topic": "objects",
+      "prompt": "What ordinary task can it help with?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "objects_04",
+      "topic": "objects",
+      "prompt": "What can it never do?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "objects_05",
+      "topic": "objects",
+      "prompt": "What would make them lend it to someone?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "objects_06",
+      "topic": "objects",
+      "prompt": "What might make them leave it behind?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "objects_07",
+      "topic": "objects",
+      "prompt": "Who else might claim that the object belongs to them?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "objects_08",
+      "topic": "objects",
+      "prompt": "What can you learn from a worn or repaired part of the object?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "objects_09",
+      "topic": "objects",
+      "prompt": "What could they use if it went missing?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "objects_10",
+      "topic": "objects",
+      "prompt": "Why might the object matter differently to them after an adventure?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "abilities_01",
+      "topic": "abilities",
+      "prompt": "What small task are they unusually good at?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "abilities_02",
+      "topic": "abilities",
+      "prompt": "How did they practise that skill?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "abilities_03",
+      "topic": "abilities",
+      "prompt": "What do they enjoy doing even when they are bad at it?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "abilities_04",
+      "topic": "abilities",
+      "prompt": "What does their skill look like to someone watching?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "abilities_05",
+      "topic": "abilities",
+      "prompt": "What tool or preparation helps them use it?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "abilities_06",
+      "topic": "abilities",
+      "prompt": "When might their usual method fail?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "abilities_07",
+      "topic": "abilities",
+      "prompt": "Who can do something they cannot?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "abilities_08",
+      "topic": "abilities",
+      "prompt": "How could two people combine their skills?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "abilities_09",
+      "topic": "abilities",
+      "prompt": "What would count as a fair test of their ability?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "abilities_10",
+      "topic": "abilities",
+      "prompt": "What might someone mistake for a special power?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "appearance_01",
+      "topic": "appearance",
+      "prompt": "What would someone notice first about them?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "appearance_02",
+      "topic": "appearance",
+      "prompt": "What do their clothes or coverings let them do?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "appearance_03",
+      "topic": "appearance",
+      "prompt": "How do they move through a crowded place?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "appearance_04",
+      "topic": "appearance",
+      "prompt": "What sound accompanies them?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "appearance_05",
+      "topic": "appearance",
+      "prompt": "What small detail would a friend recognise?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "appearance_06",
+      "topic": "appearance",
+      "prompt": "How do they communicate without words?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "appearance_07",
+      "topic": "appearance",
+      "prompt": "What changes when they are in a hurry?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "appearance_08",
+      "topic": "appearance",
+      "prompt": "What might their appearance lead someone to assume?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "appearance_09",
+      "topic": "appearance",
+      "prompt": "Which assumption would be mistaken?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "appearance_10",
+      "topic": "appearance",
+      "prompt": "What part of their appearance would they want to change in a new world?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "joy_01",
+      "topic": "joy",
+      "prompt": "What makes them laugh?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "joy_02",
+      "topic": "joy",
+      "prompt": "What small treat do they look forward to?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "joy_03",
+      "topic": "joy",
+      "prompt": "What game or pastime do they enjoy?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "joy_04",
+      "topic": "joy",
+      "prompt": "What do they collect, mend or make?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "joy_05",
+      "topic": "joy",
+      "prompt": "What do they do while waiting?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "joy_06",
+      "topic": "joy",
+      "prompt": "What harmless habit annoys a friend?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "joy_07",
+      "topic": "joy",
+      "prompt": "What would they cook or prepare for a visitor?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "joy_08",
+      "topic": "joy",
+      "prompt": "What ordinary place feels like home?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "joy_09",
+      "topic": "joy",
+      "prompt": "What would a pleasant uneventful day look like?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "joy_10",
+      "topic": "joy",
+      "prompt": "What joke would only their friends understand?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "relationships_01",
+      "topic": "relationships",
+      "prompt": "Who would they ask for practical help?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "relationships_02",
+      "topic": "relationships",
+      "prompt": "What have they promised someone?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "relationships_03",
+      "topic": "relationships",
+      "prompt": "Who knows a different side of them?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "relationships_04",
+      "topic": "relationships",
+      "prompt": "What do they enjoy doing with a friend?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "relationships_05",
+      "topic": "relationships",
+      "prompt": "Who disagrees with them but still matters to them?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "relationships_06",
+      "topic": "relationships",
+      "prompt": "What might make them trust a stranger?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "relationships_07",
+      "topic": "relationships",
+      "prompt": "How do they repair an ordinary disagreement?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "relationships_08",
+      "topic": "relationships",
+      "prompt": "What does another person want from them?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "relationships_09",
+      "topic": "relationships",
+      "prompt": "Which relationship changes when they get what they want?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "relationships_10",
+      "topic": "relationships",
+      "prompt": "What could they learn from someone they usually overlook?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "past_01",
+      "topic": "past",
+      "prompt": "What did they do before this adventure?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "past_02",
+      "topic": "past",
+      "prompt": "What skill did they need in everyday life at home?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "past_03",
+      "topic": "past",
+      "prompt": "What place do they remember clearly?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "past_04",
+      "topic": "past",
+      "prompt": "Which event changed a plan they had made?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "past_05",
+      "topic": "past",
+      "prompt": "What have they misunderstood about their own past?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "past_06",
+      "topic": "past",
+      "prompt": "Who remembers an event differently?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "past_07",
+      "topic": "past",
+      "prompt": "What evidence could help settle that disagreement?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "past_08",
+      "topic": "past",
+      "prompt": "What are they glad they left behind?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "past_09",
+      "topic": "past",
+      "prompt": "What would they like to return to?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "past_10",
+      "topic": "past",
+      "prompt": "What part of their past would you like to discover as you play?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "wants_01",
+      "topic": "wants",
+      "prompt": "What do they hope will happen next?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "wants_02",
+      "topic": "wants",
+      "prompt": "What would count as a small step towards their goal?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "wants_03",
+      "topic": "wants",
+      "prompt": "Who might help them get there?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "wants_04",
+      "topic": "wants",
+      "prompt": "How might they discover that they wanted something for a different reason?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "wants_05",
+      "topic": "wants",
+      "prompt": "What do they fear losing?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "wants_06",
+      "topic": "wants",
+      "prompt": "What do they do when they are afraid?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "wants_07",
+      "topic": "wants",
+      "prompt": "When could caution help them?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "wants_08",
+      "topic": "wants",
+      "prompt": "When could caution get in their way?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "wants_09",
+      "topic": "wants",
+      "prompt": "Could reaching their goal create a new problem?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "wants_10",
+      "topic": "wants",
+      "prompt": "What would they choose if two goals could not both be met?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "values_01",
+      "topic": "values",
+      "prompt": "What would they try to protect?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "values_02",
+      "topic": "values",
+      "prompt": "What small action shows that value?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "values_03",
+      "topic": "values",
+      "prompt": "Who might have a good reason to disagree with them?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "values_04",
+      "topic": "values",
+      "prompt": "What would make them reconsider a belief?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "values_05",
+      "topic": "values",
+      "prompt": "What if keeping one promise meant breaking another?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "values_06",
+      "topic": "values",
+      "prompt": "What is the strongest reason for a choice they dislike?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "values_07",
+      "topic": "values",
+      "prompt": "What fact would change their decision?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "values_08",
+      "topic": "values",
+      "prompt": "Which consequence have they failed to consider?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "values_09",
+      "topic": "values",
+      "prompt": "How might their choice look to the person affected?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "values_10",
+      "topic": "values",
+      "prompt": "What difference between two similar situations would justify a different response?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "voice_01",
+      "topic": "voice",
+      "prompt": "How would they greet a friend?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "voice_02",
+      "topic": "voice",
+      "prompt": "How would they ask a stranger for help?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "voice_03",
+      "topic": "voice",
+      "prompt": "What phrase, sound or gesture is recognisably theirs?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "voice_04",
+      "topic": "voice",
+      "prompt": "What do they notice that another character might miss?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "voice_05",
+      "topic": "voice",
+      "prompt": "What might they get wrong while feeling sure they are right?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "voice_06",
+      "topic": "voice",
+      "prompt": "How would they describe an event to two different listeners?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "voice_07",
+      "topic": "voice",
+      "prompt": "What would they leave out, and why?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "voice_08",
+      "topic": "voice",
+      "prompt": "What could reveal that their account is incomplete?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "voice_09",
+      "topic": "voice",
+      "prompt": "How could someone else tell the same event differently?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "voice_10",
+      "topic": "voice",
+      "prompt": "What would they ask before deciding whom to believe?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "influences_01",
+      "topic": "influences",
+      "prompt": "Which detail are you borrowing from a story or person?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "influences_02",
+      "topic": "influences",
+      "prompt": "Where does that detail come from?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "influences_03",
+      "topic": "influences",
+      "prompt": "What do you admire about that detail?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "influences_04",
+      "topic": "influences",
+      "prompt": "Which parts of the original character or story will you leave out?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "influences_05",
+      "topic": "influences",
+      "prompt": "Which borrowed ideas support each other?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "influences_06",
+      "topic": "influences",
+      "prompt": "Which borrowed ideas are difficult to combine?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "influences_07",
+      "topic": "influences",
+      "prompt": "How would that difficulty show up in a scene?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "influences_08",
+      "topic": "influences",
+      "prompt": "What will you add to make this character your own?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "influences_09",
+      "topic": "influences",
+      "prompt": "Which details about the original story or person do you need to check?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "influences_10",
+      "topic": "influences",
+      "prompt": "How would you introduce your character to someone who does not know the stories or people you borrowed from?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "reading_01",
+      "topic": "reading",
+      "prompt": "What is one detail you remember from the book?",
+      "depth": "brief",
+      "evidence": [
+        "choice",
+        "guided-retrieval"
+      ]
+    },
+    {
+      "id": "reading_02",
+      "topic": "reading",
+      "prompt": "Where can you check that detail?",
+      "depth": "brief",
+      "evidence": [
+        "choice",
+        "guided-retrieval"
+      ]
+    },
+    {
+      "id": "reading_03",
+      "topic": "reading",
+      "prompt": "Which words support your interpretation?",
+      "depth": "brief",
+      "evidence": [
+        "choice",
+        "guided-retrieval"
+      ]
+    },
+    {
+      "id": "reading_04",
+      "topic": "reading",
+      "prompt": "What is stated directly, and what are you inferring?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "reading_05",
+      "topic": "reading",
+      "prompt": "What else could the passage mean?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "reading_06",
+      "topic": "reading",
+      "prompt": "Which explanation fits the most evidence?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "reading_07",
+      "topic": "reading",
+      "prompt": "What detail challenges your first reading?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "reading_08",
+      "topic": "reading",
+      "prompt": "How does the setting limit what your character could do?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "reading_09",
+      "topic": "reading",
+      "prompt": "Which event belongs to the book, and which did your party invent?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "reading_10",
+      "topic": "reading",
+      "prompt": "What question would help the group understand the passage better?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "return_01",
+      "topic": "return",
+      "prompt": "What did your character decide to do?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "return_02",
+      "topic": "return",
+      "prompt": "What result did your group agree on?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "return_03",
+      "topic": "return",
+      "prompt": "What did you learn from the reading?",
+      "depth": "brief",
+      "evidence": [
+        "choice"
+      ]
+    },
+    {
+      "id": "return_04",
+      "topic": "return",
+      "prompt": "What helped you understand it?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "return_05",
+      "topic": "return",
+      "prompt": "What did you remember differently from what the book says?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "return_06",
+      "topic": "return",
+      "prompt": "What stayed the same about the character?",
+      "depth": "detail",
+      "evidence": [
+        "choice",
+        "concrete"
+      ]
+    },
+    {
+      "id": "return_07",
+      "topic": "return",
+      "prompt": "What did they change their mind about?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "return_08",
+      "topic": "return",
+      "prompt": "What promise or task remains unfinished?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "return_09",
+      "topic": "return",
+      "prompt": "What do you want to ask when you return?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    },
+    {
+      "id": "return_10",
+      "topic": "return",
+      "prompt": "How could you use what you learned in a different book?",
+      "depth": "explore",
+      "evidence": [
+        "choice",
+        "explanation"
+      ]
+    }
+  ],
+  "tabletEdition": "BB-RUBRIC-7.2",
+  "tabletRules": {
+    "guide": "/bookwormcard/tablet/04_Guide.html",
+    "rubric": "/bookwormcard/tablet-rubric.json",
+    "ratios": "preferences_only",
+    "evidence": "Review all supplied work. Every attribute receives a numerical assessment. Reviewed absence earns 0 game points with its reason; unreviewed edits must be completed before publishing.",
+    "experience": "Each distinct completed assignment earns at least 1 XP. Experience and evidence-based ability ratings are recorded separately.",
+    "potentialGrowth": "Potential has no permanent numerical ceiling. Higher ratings require evidence and recorded calibration.",
+    "openDevelopment": "**Choose any direction.** Your starting abilities and attunement describe you now. You can develop magic or any other ability later, even if its score begins at 0. Your current moves and the suggested writing challenge leave your next direction open. Show the new idea and how it develops; your guide records it and follows the rules.",
+    "headWorms": "**Your head-worms.** Every character begins with worms in their head and must resist their growth. Begin with “Present; resist growth.” Keep track of what happens and what your character learns. Some characters you meet can reveal a monster form by choice or because the situation leaves them no choice. Your guide reveals information through the story.",
+    "monsterRevelation": "A supported monster revelation can be voluntary, forced or conditional on established information. See mlx-954 and the Guide; preserve source-world and campaign knowledge rules."
+  }
+}

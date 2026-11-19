@@ -2,13 +2,13 @@
   "version": 2,
   "updated": "2026-07-09",
   "note": "Canonical contentinternet vocabulary and linkability registry. Raw star-file source remains unmutated. Generated HTML autolinks important terms through the concordance. Built by scripts/build-meaninglib-linkability-registry.js from curated terms, current vocabulary, and stable star-file lexicon cues.",
-  "totalTerms": 853,
+  "totalTerms": 1029,
   "terms": [
     {
       "canonical": "related-to-blob-stone-army-typecasting-psychologism-spectacle-asymmetry-loophole-count-exit-vocabulary",
       "pattern": "\\brelated[\\s\\-_]+to[\\s\\-_]+blob[\\s\\-_]+stone[\\s\\-_]+army[\\s\\-_]+typecasting[\\s\\-_]+psychologism[\\s\\-_]+spectacle[\\s\\-_]+asymmetry[\\s\\-_]+loophole[\\s\\-_]+count[\\s\\-_]+exit[\\s\\-_]+vocabulary\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "devils-dictionary",
@@ -56,7 +56,7 @@
         "Long Ouroboros",
         "Long Snake"
       ],
-      "source": "existing-curated,explicit-linkability,star-tag"
+      "source": "existing-curated,explicit-linkability"
     },
     {
       "canonical": "mephistodata-mode",
@@ -65,7 +65,7 @@
         "Mephistodata would say",
         "Mephistodata bloomed"
       ],
-      "source": "existing-curated,explicit-linkability,star-tag"
+      "source": "existing-curated,explicit-linkability"
     },
     {
       "canonical": "timebound-quest",
@@ -228,7 +228,7 @@
       "canonical": "developmental-co-authorship-with-rainbow-card",
       "pattern": "\\bdevelopmental[\\s\\-_]+co[\\s\\-_]+authorship[\\s\\-_]+with[\\s\\-_]+rainbow[\\s\\-_]+card\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "false-journeyman",
@@ -252,13 +252,21 @@
       "canonical": "cornered-into-gorgonification-by-all-sides",
       "pattern": "\\bcornered[\\s\\-_]+into[\\s\\-_]+gorgonification[\\s\\-_]+by[\\s\\-_]+all[\\s\\-_]+sides\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "derridian-idiom",
+      "pattern": "\\bderridian[\\s\\-_]+idiom\\b|\\bDerridian[\\s\\-_]+idiom\\b|\\bDerridian[\\s\\-_]+idioms\\b",
+      "aliases": [
+        "Derridian idioms"
+      ],
+      "source": "explicit-linkability"
     },
     {
       "canonical": "hegelianegirl-rising-anchor-historical-correction",
       "pattern": "\\bhegelianegirl[\\s\\-_]+rising[\\s\\-_]+anchor[\\s\\-_]+historical[\\s\\-_]+correction\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "anti-gorgonification-at-rule-naming-level",
@@ -305,7 +313,7 @@
       "canonical": "in-game-mechanical-consequence-per-tier",
       "pattern": "\\bin[\\s\\-_]+game[\\s\\-_]+mechanical[\\s\\-_]+consequence[\\s\\-_]+per[\\s\\-_]+tier\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "polymyth-as-method-not-brand-deployment",
@@ -323,13 +331,13 @@
       "canonical": "introduction-a-la-lecture-de-hegel",
       "pattern": "\\bintroduction[\\s\\-_]+a[\\s\\-_]+la[\\s\\-_]+lecture[\\s\\-_]+de[\\s\\-_]+hegel\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "out-of-game-rainbowworld-damage-no",
       "pattern": "\\bout[\\s\\-_]+of[\\s\\-_]+game[\\s\\-_]+rainbowworld[\\s\\-_]+damage[\\s\\-_]+no\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "bbt",
@@ -364,7 +372,7 @@
       "canonical": "unconscious-user-degorgonification-strategy",
       "pattern": "\\bunconscious[\\s\\-_]+user[\\s\\-_]+degorgonification[\\s\\-_]+strategy\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "historical-revisionism",
@@ -382,7 +390,7 @@
       "canonical": "mephistodata-commit-or-ask-protocol",
       "pattern": "\\bmephistodata[\\s\\-_]+commit[\\s\\-_]+or[\\s\\-_]+ask[\\s\\-_]+protocol\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "unnecessaryplug",
@@ -408,31 +416,31 @@
       "canonical": "mephistofaustian-laymandata-dual-register",
       "pattern": "\\bmephistofaustian[\\s\\-_]+laymandata[\\s\\-_]+dual[\\s\\-_]+register\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "p1-developmental-plus-rainbow-card",
       "pattern": "\\bp1[\\s\\-_]+developmental[\\s\\-_]+plus[\\s\\-_]+rainbow[\\s\\-_]+card\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "unnameability-as-degorgonifying-signature",
       "pattern": "\\bunnameability[\\s\\-_]+as[\\s\\-_]+degorgonifying[\\s\\-_]+signature\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "hegel-haiti-and-universal-history",
       "pattern": "\\bhegel[\\s\\-_]+haiti[\\s\\-_]+and[\\s\\-_]+universal[\\s\\-_]+history\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "hegelianegirl-rising-anchor-foundational",
       "pattern": "\\bhegelianegirl[\\s\\-_]+rising[\\s\\-_]+anchor[\\s\\-_]+foundational\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "performative-progress",
@@ -450,7 +458,7 @@
       "canonical": "see-then-degorgonify-then-analyze",
       "pattern": "\\bsee[\\s\\-_]+then[\\s\\-_]+degorgonify[\\s\\-_]+then[\\s\\-_]+analyze\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "cross-tradition-convergence-recognition",
@@ -471,7 +479,7 @@
       "canonical": "versioning-against-gorgonification-data",
       "pattern": "\\bversioning[\\s\\-_]+against[\\s\\-_]+gorgonification[\\s\\-_]+data\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "gorgonification-loop",
@@ -483,11 +491,23 @@
       "canonical": "mephistodata-at-rule-name-level",
       "pattern": "\\bmephistodata[\\s\\-_]+at[\\s\\-_]+rule[\\s\\-_]+name[\\s\\-_]+level\\b",
       "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "ai-question-ouroborosanalyses-trigger",
+      "pattern": "\\bai[\\s\\-_]+question[\\s\\-_]+ouroborosanalyses[\\s\\-_]+trigger\\b",
+      "aliases": [],
       "source": "existing-curated,star-tag"
     },
     {
       "canonical": "human-side-degorgonification-protocol",
       "pattern": "\\bhuman[\\s\\-_]+side[\\s\\-_]+degorgonification[\\s\\-_]+protocol\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "replication-crisis-as-gorgonification",
+      "pattern": "\\breplication[\\s\\-_]+crisis[\\s\\-_]+as[\\s\\-_]+gorgonification\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -516,7 +536,7 @@
       "canonical": "idiomary-frequency-filter-satisfied",
       "pattern": "\\bidiomary[\\s\\-_]+frequency[\\s\\-_]+filter[\\s\\-_]+satisfied\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "polymyth-as-method-not-brand",
@@ -528,7 +548,7 @@
       "canonical": "sabachtan-gnosticism-theology-level",
       "pattern": "\\bsabachtan[\\s\\-_]+gnosticism[\\s\\-_]+theology[\\s\\-_]+level\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "journeyman",
@@ -552,6 +572,12 @@
       "source": "existing-curated,explicit-linkability"
     },
     {
+      "canonical": "zero-loss-at-declared-scale",
+      "pattern": "\\bzero[\\s\\-_]+loss[\\s\\-_]+at[\\s\\-_]+declared[\\s\\-_]+scale\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "beyond-gorgonification-degorgonification",
       "pattern": "\\bbeyond[\\s\\-_]+gorgonification[\\s\\-_]+degorgonification\\b",
       "aliases": [],
@@ -567,7 +593,7 @@
       "canonical": "personal-is-political-enforcement",
       "pattern": "\\bpersonal[\\s\\-_]+is[\\s\\-_]+political[\\s\\-_]+enforcement\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "agoraikon",
@@ -591,10 +617,16 @@
       "source": "existing-curated,explicit-linkability"
     },
     {
+      "canonical": "diploma-mills-as-gorgonification",
+      "pattern": "\\bdiploma[\\s\\-_]+mills[\\s\\-_]+as[\\s\\-_]+gorgonification\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "mephistodata-gorgonification-confession",
       "pattern": "\\bmephistodata[\\s\\-_]+gorgonification[\\s\\-_]+confession\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "polymyth",
@@ -603,20 +635,32 @@
       "source": "existing-curated"
     },
     {
+      "canonical": "constraint-is-not-authorization",
+      "pattern": "\\bconstraint[\\s\\-_]+is[\\s\\-_]+not[\\s\\-_]+authorization\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "longitudinal-gorgonification-detection",
       "pattern": "\\blongitudinal[\\s\\-_]+gorgonification[\\s\\-_]+detection\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-as-named-character",
       "pattern": "\\bmephistodata[\\s\\-_]+as[\\s\\-_]+named[\\s\\-_]+character\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-pedagogy-cross-ref",
       "pattern": "\\bmephistodata[\\s\\-_]+pedagogy[\\s\\-_]+cross[\\s\\-_]+ref\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "understanding-is-not-settlement",
+      "pattern": "\\bunderstanding[\\s\\-_]+is[\\s\\-_]+not[\\s\\-_]+settlement\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -627,10 +671,16 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "analysis-is-not-implementation",
+      "pattern": "\\banalysis[\\s\\-_]+is[\\s\\-_]+not[\\s\\-_]+implementation\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "dictionary-definition-gorgonification",
       "pattern": "\\bdictionary[\\s\\-_]+definition[\\s\\-_]+gorgonification\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "gesture-ritual-idiom-narrative",
@@ -645,16 +695,22 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "narrative-idiom-ritual-gesture",
+      "pattern": "\\bnarrative[\\s\\-_]+idiom[\\s\\-_]+ritual[\\s\\-_]+gesture\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "ouroboros-conditional-sub-step",
       "pattern": "\\bouroboros[\\s\\-_]+conditional[\\s\\-_]+sub[\\s\\-_]+step\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "polymyth-rainbow-low-amplitude",
       "pattern": "\\bpolymyth[\\s\\-_]+rainbow[\\s\\-_]+low[\\s\\-_]+amplitude\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "reverse-vanguard",
@@ -678,11 +734,17 @@
       "canonical": "hegelianegirl-plus-study-rule",
       "pattern": "\\bhegelianegirl[\\s\\-_]+plus[\\s\\-_]+study[\\s\\-_]+rule\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "polymyth-hegelian-dimensionalization",
       "pattern": "\\bpolymyth[\\s\\-_]+hegelian[\\s\\-_]+dimensionalization\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "academic-category-pre-search",
+      "pattern": "\\bacademic[\\s\\-_]+category[\\s\\-_]+pre[\\s\\-_]+search\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -696,7 +758,7 @@
       "canonical": "feminism-as-gorgon-operation",
       "pattern": "\\bfeminism[\\s\\-_]+as[\\s\\-_]+gorgon[\\s\\-_]+operation\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "fuzzy-logic-across-egregores",
@@ -714,7 +776,7 @@
       "canonical": "mephistodata-at-clause-level",
       "pattern": "\\bmephistodata[\\s\\-_]+at[\\s\\-_]+clause[\\s\\-_]+level\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "one-head-vs-all-heads",
@@ -732,7 +794,7 @@
       "canonical": "persona-as-substrate-vehicle",
       "pattern": "\\bpersona[\\s\\-_]+as[\\s\\-_]+substrate[\\s\\-_]+vehicle\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "phoenix-rebirth",
@@ -771,7 +833,7 @@
       "canonical": "conscious-hivemindidiom-deployment",
       "pattern": "\\bconscious[\\s\\-_]+hivemindidiom[\\s\\-_]+deployment\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "divergence-preservation-discipline",
@@ -780,16 +842,28 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "exact-star-estate-exclusion",
+      "pattern": "\\bexact[\\s\\-_]+star[\\s\\-_]+estate[\\s\\-_]+exclusion\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "post-hoc-ratification-fails",
+      "pattern": "\\bpost[\\s\\-_]+hoc[\\s\\-_]+ratification[\\s\\-_]+fails\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "ritual-idiom-order-question",
       "pattern": "\\britual[\\s\\-_]+idiom[\\s\\-_]+order[\\s\\-_]+question\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "saul-personal-decision-list",
       "pattern": "\\bsaul[\\s\\-_]+personal[\\s\\-_]+decision[\\s\\-_]+list\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "seven-system-cross-manifest",
@@ -807,7 +881,7 @@
       "canonical": "deep-ouroboros",
       "pattern": "\\bdeep[\\s\\-_]+ouroboros\\b|\\bDeep[\\s\\-_]+Ouroboros\\b",
       "aliases": [],
-      "source": "existing-curated,explicit-linkability,star-tag"
+      "source": "existing-curated,explicit-linkability"
     },
     {
       "canonical": "four-system-cross-manifest",
@@ -819,13 +893,13 @@
       "canonical": "gorgonlogic-chain-step-two",
       "pattern": "\\bgorgonlogic[\\s\\-_]+chain[\\s\\-_]+step[\\s\\-_]+two\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "see-canonical-girard-hegel",
       "pattern": "\\bsee[\\s\\-_]+canonical[\\s\\-_]+girard[\\s\\-_]+hegel\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "tiny-ouroboros",
@@ -867,8 +941,32 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "collective-consciousness-process",
+      "pattern": "\\bcollective[\\s\\-_]+consciousness[\\s\\-_]+process\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "complete-six-owner-recall",
+      "pattern": "\\bcomplete[\\s\\-_]+six[\\s\\-_]+owner[\\s\\-_]+recall\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "credentialism-as-gorgonification",
+      "pattern": "\\bcredentialism[\\s\\-_]+as[\\s\\-_]+gorgonification\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "indra-web-of-polycognates",
       "pattern": "\\bindra[\\s\\-_]+web[\\s\\-_]+of[\\s\\-_]+polycognates\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "no-chatgpt-signin-request",
+      "pattern": "\\bno[\\s\\-_]+chatgpt[\\s\\-_]+signin[\\s\\-_]+request\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -876,13 +974,13 @@
       "canonical": "no-default-feminist-frame",
       "pattern": "\\bno[\\s\\-_]+default[\\s\\-_]+feminist[\\s\\-_]+frame\\b",
       "aliases": [],
-      "source": "star-tag"
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "polycognate-dictionary-inaugural",
       "pattern": "\\bpolycognate[\\s\\-_]+dictionary[\\s\\-_]+inaugural\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "type-4-structural-cognate",
@@ -908,7 +1006,7 @@
       "canonical": "fraser-hegelianegirl-hypothesis",
       "pattern": "\\bfraser[\\s\\-_]+hegelianegirl[\\s\\-_]+hypothesis\\b",
       "aliases": [],
-      "source": "star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "gorgonification",
@@ -924,7 +1022,7 @@
       "canonical": "sabachtan-operational-statement",
       "pattern": "\\bsabachtan[\\s\\-_]+operational[\\s\\-_]+statement\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "witcher",
@@ -945,7 +1043,7 @@
       "canonical": "gorgonification-micro-instance",
       "pattern": "\\bgorgonification[\\s\\-_]+micro[\\s\\-_]+instance\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "petrification",
@@ -956,6 +1054,12 @@
     {
       "canonical": "sabachtan-gnosticism-operation",
       "pattern": "\\bsabachtan[\\s\\-_]+gnosticism[\\s\\-_]+operation\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "stop-closes-action-gate",
+      "pattern": "\\bstop[\\s\\-_]+closes[\\s\\-_]+action[\\s\\-_]+gate\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -969,17 +1073,23 @@
       "canonical": "conflation-as-gorgonification",
       "pattern": "\\bconflation[\\s\\-_]+as[\\s\\-_]+gorgonification\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "conflation-is-gorgonification",
       "pattern": "\\bconflation[\\s\\-_]+is[\\s\\-_]+gorgonification\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "essentially-contested-concept",
       "pattern": "\\bessentially[\\s\\-_]+contested[\\s\\-_]+concept\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "explicit-mephistodata-trigger",
+      "pattern": "\\bexplicit[\\s\\-_]+mephistodata[\\s\\-_]+trigger\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -994,16 +1104,28 @@
       "source": "existing-curated,explicit-linkability,star-tag"
     },
     {
+      "canonical": "mixed-speech-act-holds",
+      "pattern": "\\bmixed[\\s\\-_]+speech[\\s\\-_]+act[\\s\\-_]+holds\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "mythology-integration-project",
+      "pattern": "\\bmythology[\\s\\-_]+integration[\\s\\-_]+project\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "rainbowsol-named-architecture",
       "pattern": "\\brainbowsol[\\s\\-_]+named[\\s\\-_]+architecture\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "sabachtan-principle-canonical",
       "pattern": "\\bsabachtan[\\s\\-_]+principle[\\s\\-_]+canonical\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "snake-seeing",
@@ -1030,8 +1152,20 @@
       "source": "existing-curated,explicit-linkability"
     },
     {
+      "canonical": "ask-your-favourite-ai",
+      "pattern": "\\bask[\\s\\-_]+your[\\s\\-_]+favourite[\\s\\-_]+ai\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "citational-breadth-inversion",
       "pattern": "\\bcitational[\\s\\-_]+breadth[\\s\\-_]+inversion\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "conflict-is-not-abuse",
+      "pattern": "\\bconflict[\\s\\-_]+is[\\s\\-_]+not[\\s\\-_]+abuse\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1039,13 +1173,19 @@
       "canonical": "degorgonification-move-named",
       "pattern": "\\bdegorgonification[\\s\\-_]+move[\\s\\-_]+named\\b",
       "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "emotional-labor-prostitution",
+      "pattern": "\\bemotional[\\s\\-_]+labor[\\s\\-_]+prostitution\\b",
+      "aliases": [],
       "source": "existing-curated,star-tag"
     },
     {
       "canonical": "gorgonhorde-individual-scale",
       "pattern": "\\bgorgonhorde[\\s\\-_]+individual[\\s\\-_]+scale\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-not-gorgonkaren",
@@ -1057,11 +1197,23 @@
       "canonical": "mephistodata-static-fallback",
       "pattern": "\\bmephistodata[\\s\\-_]+static[\\s\\-_]+fallback\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "r40-idiomary-as-study",
       "pattern": "\\br40[\\s\\-_]+idiomary[\\s\\-_]+as[\\s\\-_]+study\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "scientism-as-gorgonification",
+      "pattern": "\\bscientism[\\s\\-_]+as[\\s\\-_]+gorgonification\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "scoped-partial-compatibility",
+      "pattern": "\\bscoped[\\s\\-_]+partial[\\s\\-_]+compatibility\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1111,10 +1263,28 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "double-down-gorgonification",
+      "pattern": "\\bdouble[\\s\\-_]+down[\\s\\-_]+gorgonification\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "eight-gorgonification-class",
+      "pattern": "\\beight[\\s\\-_]+gorgonification[\\s\\-_]+class\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "false-completion-correction",
+      "pattern": "\\bfalse[\\s\\-_]+completion[\\s\\-_]+correction\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "hivemindidiom-install-depth",
       "pattern": "\\bhivemindidiom[\\s\\-_]+install[\\s\\-_]+depth\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "law-of-small-numbers",
@@ -1150,16 +1320,22 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "feminism-academic-research",
+      "pattern": "\\bfeminism[\\s\\-_]+academic[\\s\\-_]+research\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "gorgon-versus-dialectician",
       "pattern": "\\bgorgon[\\s\\-_]+versus[\\s\\-_]+dialectician\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "hegelianegirl-figure-scale",
       "pattern": "\\bhegelianegirl[\\s\\-_]+figure[\\s\\-_]+scale\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "label-application-reversal",
@@ -1171,11 +1347,23 @@
       "canonical": "mephistodata-register-icon",
       "pattern": "\\bmephistodata[\\s\\-_]+register[\\s\\-_]+icon\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-sub-operation",
       "pattern": "\\bmephistodata[\\s\\-_]+sub[\\s\\-_]+operation\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "no-one-row-fragment",
+      "pattern": "\\bno[\\s\\-_]+one[\\s\\-_]+row[\\s\\-_]+fragment\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "object-bound-authorization",
+      "pattern": "\\bobject[\\s\\-_]+bound[\\s\\-_]+authorization\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1189,11 +1377,17 @@
       "canonical": "ouroborosanalyses-as-cover",
       "pattern": "\\bouroborosanalyses[\\s\\-_]+as[\\s\\-_]+cover\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "protected-category-routing",
       "pattern": "\\bprotected[\\s\\-_]+category[\\s\\-_]+routing\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "question-generation-hijack",
+      "pattern": "\\bquestion[\\s\\-_]+generation[\\s\\-_]+hijack\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1231,7 +1425,7 @@
       "canonical": "hivemindidiom-sub-pattern",
       "pattern": "\\bhivemindidiom[\\s\\-_]+sub[\\s\\-_]+pattern\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "interaction-ritual-chains",
@@ -1243,7 +1437,7 @@
       "canonical": "mephistodata-diary-recipe",
       "pattern": "\\bmephistodata[\\s\\-_]+diary[\\s\\-_]+recipe\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-no-exemption",
@@ -1258,6 +1452,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "non-strawman-adjudication",
+      "pattern": "\\bnon[\\s\\-_]+strawman[\\s\\-_]+adjudication\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "organize-mine-enforcement",
       "pattern": "\\borganize[\\s\\-_]+mine[\\s\\-_]+enforcement\\b",
       "aliases": [],
@@ -1267,7 +1467,7 @@
       "canonical": "polycognate-sharing-logic",
       "pattern": "\\bpolycognate[\\s\\-_]+sharing[\\s\\-_]+logic\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "snake-seer",
@@ -1306,11 +1506,17 @@
       "canonical": "gorgonification-of-prose",
       "pattern": "\\bgorgonification[\\s\\-_]+of[\\s\\-_]+prose\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "gorgonkaren-failure-mode",
       "pattern": "\\bgorgonkaren[\\s\\-_]+failure[\\s\\-_]+mode\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "harden-without-rewriting",
+      "pattern": "\\bharden[\\s\\-_]+without[\\s\\-_]+rewriting\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1318,23 +1524,35 @@
       "canonical": "hivemindidiom-as-tribute",
       "pattern": "\\bhivemindidiom[\\s\\-_]+as[\\s\\-_]+tribute\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-no-bluffing",
       "pattern": "\\bmephistodata[\\s\\-_]+no[\\s\\-_]+bluffing\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "ouroboros-saturnian-case",
       "pattern": "\\bouroboros[\\s\\-_]+saturnian[\\s\\-_]+case\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "polycognate-fishing-list",
       "pattern": "\\bpolycognate[\\s\\-_]+fishing[\\s\\-_]+list\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "realist-power-conversion",
+      "pattern": "\\brealist[\\s\\-_]+power[\\s\\-_]+conversion\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "scroll-reactive-geometry",
+      "pattern": "\\bscroll[\\s\\-_]+reactive[\\s\\-_]+geometry\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1342,13 +1560,13 @@
       "canonical": "source-system-separation",
       "pattern": "\\bsource[\\s\\-_]+system[\\s\\-_]+separation\\b",
       "aliases": [],
-      "source": "star-tag"
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "spirit-of-the-law",
       "pattern": "\\bspirit[\\s\\-_]+of[\\s\\-_]+the[\\s\\-_]+law\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "content-less-imperative",
@@ -1360,7 +1578,7 @@
       "canonical": "dont-be-a-gorgon",
       "pattern": "\\bdont[\\s\\-_]+be[\\s\\-_]+a[\\s\\-_]+gorgon\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "hole-in-hole-out",
@@ -1378,23 +1596,29 @@
       "canonical": "level-4-gorgonification",
       "pattern": "\\blevel[\\s\\-_]+4[\\s\\-_]+gorgonification\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "matrix-portal-emergence",
       "pattern": "\\bmatrix[\\s\\-_]+portal[\\s\\-_]+emergence\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-dm-pattern",
       "pattern": "\\bmephistodata[\\s\\-_]+dm[\\s\\-_]+pattern\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "polymyth-book-substrate",
       "pattern": "\\bpolymyth[\\s\\-_]+book[\\s\\-_]+substrate\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "positive-negative-tests",
+      "pattern": "\\bpositive[\\s\\-_]+negative[\\s\\-_]+tests\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1405,10 +1629,22 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "exact-unquoted-trigger",
+      "pattern": "\\bexact[\\s\\-_]+unquoted[\\s\\-_]+trigger\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "external-subject-first",
+      "pattern": "\\bexternal[\\s\\-_]+subject[\\s\\-_]+first\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "gorgon-figure-distinct",
       "pattern": "\\bgorgon[\\s\\-_]+figure[\\s\\-_]+distinct\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "meaning-over-mechanism",
@@ -1417,10 +1653,22 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "no-wikipedia-authority",
+      "pattern": "\\bno[\\s\\-_]+wikipedia[\\s\\-_]+authority\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "private-assessment-log",
       "pattern": "\\bprivate[\\s\\-_]+assessment[\\s\\-_]+log\\b",
       "aliases": [],
       "source": "existing-curated,explicit-linkability"
+    },
+    {
+      "canonical": "search-term-neutrality",
+      "pattern": "\\bsearch[\\s\\-_]+term[\\s\\-_]+neutrality\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "standpoint-source-text",
@@ -1447,6 +1695,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "current-map-amendment",
+      "pattern": "\\bcurrent[\\s\\-_]+map[\\s\\-_]+amendment\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "displaced-from-memory",
       "pattern": "\\bdisplaced[\\s\\-_]+from[\\s\\-_]+memory\\b",
       "aliases": [],
@@ -1462,11 +1716,29 @@
       "canonical": "hivemindidiom-identification",
       "pattern": "\\bhivemindidiom[\\s\\-_]+identification\\b",
       "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "mixed-authority-guard",
+      "pattern": "\\bmixed[\\s\\-_]+authority[\\s\\-_]+guard\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "named-method-fidelity",
+      "pattern": "\\bnamed[\\s\\-_]+method[\\s\\-_]+fidelity\\b",
+      "aliases": [],
       "source": "existing-curated,star-tag"
     },
     {
       "canonical": "neoliberalism-as-term",
       "pattern": "\\bneoliberalism[\\s\\-_]+as[\\s\\-_]+term\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "no-planted-conclusion",
+      "pattern": "\\bno[\\s\\-_]+planted[\\s\\-_]+conclusion\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1486,11 +1758,29 @@
       "canonical": "ritual-idiom-question",
       "pattern": "\\britual[\\s\\-_]+idiom[\\s\\-_]+question\\b",
       "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "source-bound-question",
+      "pattern": "\\bsource[\\s\\-_]+bound[\\s\\-_]+question\\b",
+      "aliases": [],
       "source": "existing-curated,star-tag"
     },
     {
       "canonical": "anti-decorative-rule",
       "pattern": "\\banti[\\s\\-_]+decorative[\\s\\-_]+rule\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "bottom-up-definition",
+      "pattern": "\\bbottom[\\s\\-_]+up[\\s\\-_]+definition\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "canonical-owner-only",
+      "pattern": "\\bcanonical[\\s\\-_]+owner[\\s\\-_]+only\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1501,14 +1791,26 @@
       "source": "existing-curated,star-tag"
     },
     {
-      "canonical": "degorgonification-operation",
-      "pattern": "\\bdegorgonification[\\s\\-_]+operation\\b",
+      "canonical": "critic-not-authority",
+      "pattern": "\\bcritic[\\s\\-_]+not[\\s\\-_]+authority\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "degorgonification-operation",
+      "pattern": "\\bdegorgonification[\\s\\-_]+operation\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
       "canonical": "degorgonification-rationale",
       "pattern": "\\bdegorgonification[\\s\\-_]+rationale\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "devils-diary-trigger",
+      "pattern": "\\bdevils[\\s\\-_]+diary[\\s\\-_]+trigger\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1519,16 +1821,28 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "exact-body-preserved",
+      "pattern": "\\bexact[\\s\\-_]+body[\\s\\-_]+preserved\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "former-portable-core",
+      "pattern": "\\bformer[\\s\\-_]+portable[\\s\\-_]+core\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "hegel-jung-whitehead",
       "pattern": "\\bhegel[\\s\\-_]+jung[\\s\\-_]+whitehead\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "hegelian-not-jungian",
       "pattern": "\\bhegelian[\\s\\-_]+not[\\s\\-_]+jungian\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "ironmanning",
@@ -1555,11 +1869,17 @@
       "canonical": "ouroboros-each-visit",
       "pattern": "\\bouroboros[\\s\\-_]+each[\\s\\-_]+visit\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "polymyth-fuzzy-logic",
       "pattern": "\\bpolymyth[\\s\\-_]+fuzzy[\\s\\-_]+logic\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "pre-action-agreement",
+      "pattern": "\\bpre[\\s\\-_]+action[\\s\\-_]+agreement\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1572,6 +1892,12 @@
     {
       "canonical": "stone-magic-typology",
       "pattern": "\\bstone[\\s\\-_]+magic[\\s\\-_]+typology\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "truthful-work-claims",
+      "pattern": "\\btruthful[\\s\\-_]+work[\\s\\-_]+claims\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1603,11 +1929,17 @@
       "canonical": "care-becomes-gorgon",
       "pattern": "\\bcare[\\s\\-_]+becomes[\\s\\-_]+gorgon\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "constant-degorgonification",
       "pattern": "\\bconstant[\\s\\-_]+degorgonification\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "current-turn-freeze",
+      "pattern": "\\bcurrent[\\s\\-_]+turn[\\s\\-_]+freeze\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1615,7 +1947,7 @@
       "canonical": "gorgonwars-sub-case",
       "pattern": "\\bgorgonwars[\\s\\-_]+sub[\\s\\-_]+case\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "master-pupil-chains",
@@ -1630,8 +1962,20 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "no-random-artifacts",
+      "pattern": "\\bno[\\s\\-_]+random[\\s\\-_]+artifacts\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "non-observer-clause",
       "pattern": "\\bnon[\\s\\-_]+observer[\\s\\-_]+clause\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "package-class-first",
+      "pattern": "\\bpackage[\\s\\-_]+class[\\s\\-_]+first\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1645,7 +1989,7 @@
       "canonical": "rainbow-bridge-pets",
       "pattern": "\\brainbow[\\s\\-_]+bridge[\\s\\-_]+pets\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "shadow-tendril-form",
@@ -1657,7 +2001,7 @@
       "canonical": "subculture-gorgonification",
       "pattern": "\\bsubculture[\\s\\-_]+gorgonification\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "worcester-v-georgia",
@@ -1687,13 +2031,13 @@
       "canonical": "critique-of-arendt",
       "pattern": "\\bcritique[\\s\\-_]+of[\\s\\-_]+arendt\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "cross-media-portal",
       "pattern": "\\bcross[\\s\\-_]+media[\\s\\-_]+portal\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "degorgonification",
@@ -1705,6 +2049,18 @@
       "source": "existing-curated,explicit-linkability,star-tag"
     },
     {
+      "canonical": "direct-user-source",
+      "pattern": "\\bdirect[\\s\\-_]+user[\\s\\-_]+source\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "exact-current-form",
+      "pattern": "\\bexact[\\s\\-_]+current[\\s\\-_]+form\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "frankenstein-conscription",
       "pattern": "\\bfrankenstein[\\s\\-_]+conscription\\b",
       "aliases": [],
@@ -1714,13 +2070,13 @@
       "canonical": "gorgonification-detection",
       "pattern": "\\bgorgonification[\\s\\-_]+detection\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "hegelianegirl-attestation",
       "pattern": "\\bhegelianegirl[\\s\\-_]+attestation\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "hivemindidiom",
@@ -1748,13 +2104,31 @@
       "canonical": "mephisto-plus-data",
       "pattern": "\\bmephisto[\\s\\-_]+plus[\\s\\-_]+data\\b",
       "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "no-clean-remainder",
+      "pattern": "\\bno[\\s\\-_]+clean[\\s\\-_]+remainder\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "older-source-layer",
+      "pattern": "\\bolder[\\s\\-_]+source[\\s\\-_]+layer\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "one-response-bloom",
+      "pattern": "\\bone[\\s\\-_]+response[\\s\\-_]+bloom\\b",
+      "aliases": [],
       "source": "existing-curated,star-tag"
     },
     {
       "canonical": "rainbow-road-magic",
       "pattern": "\\brainbow[\\s\\-_]+road[\\s\\-_]+magic\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "realism-trumps-all",
@@ -1775,6 +2149,18 @@
       "source": "existing-curated"
     },
     {
+      "canonical": "zero-residue-valid",
+      "pattern": "\\bzero[\\s\\-_]+residue[\\s\\-_]+valid\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "anti-self-sealing",
+      "pattern": "\\banti[\\s\\-_]+self[\\s\\-_]+sealing\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "archivalchemy",
       "pattern": "\\barchivalchemy\\b|\\bArchivalchemy\\b",
       "aliases": [],
@@ -1789,6 +2175,18 @@
     {
       "canonical": "bookwormburrows-mechanic",
       "pattern": "\\bbookwormburrows[\\s\\-_]+mechanic\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "bounded-page-fade",
+      "pattern": "\\bbounded[\\s\\-_]+page[\\s\\-_]+fade\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "cold-load-locator",
+      "pattern": "\\bcold[\\s\\-_]+load[\\s\\-_]+locator\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1823,6 +2221,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "exact-former-body",
+      "pattern": "\\bexact[\\s\\-_]+former[\\s\\-_]+body\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "gather-stage-only",
       "pattern": "\\bgather[\\s\\-_]+stage[\\s\\-_]+only\\b",
       "aliases": [],
@@ -1838,11 +2242,17 @@
       "canonical": "hivemindidiom-production",
       "pattern": "\\bhivemindidiom[\\s\\-_]+production\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-interaction",
       "pattern": "\\bmephistodata[\\s\\-_]+interaction\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "no-orphan-heading",
+      "pattern": "\\bno[\\s\\-_]+orphan[\\s\\-_]+heading\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -1862,13 +2272,19 @@
       "canonical": "personal-contentinternet",
       "pattern": "\\bpersonal[\\s\\-_]+contentinternet\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "public-portal-log",
       "pattern": "\\bpublic[\\s\\-_]+portal[\\s\\-_]+log\\b",
       "aliases": [],
       "source": "existing-curated,explicit-linkability"
+    },
+    {
+      "canonical": "render-every-page",
+      "pattern": "\\brender[\\s\\-_]+every[\\s\\-_]+page\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "rule-8-compressed",
@@ -1942,25 +2358,25 @@
       "canonical": "degorgonification-frame",
       "pattern": "\\bdegorgonification[\\s\\-_]+frame\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "hegelian-counterfactual",
       "pattern": "\\bhegelian[\\s\\-_]+counterfactual\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "hivemindidiom-dismantle",
       "pattern": "\\bhivemindidiom[\\s\\-_]+dismantle\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "hivemindidiom-generator",
       "pattern": "\\bhivemindidiom[\\s\\-_]+generator\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "load-bearing-gap",
@@ -1972,7 +2388,7 @@
       "canonical": "mephistodata-activation",
       "pattern": "\\bmephistodata[\\s\\-_]+activation\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-discipline",
@@ -1984,7 +2400,7 @@
       "canonical": "ouroboros-contradiction",
       "pattern": "\\bouroboros[\\s\\-_]+contradiction\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "political-philosophical",
@@ -2029,14 +2445,26 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "collective-devaluation",
+      "pattern": "\\bcollective[\\s\\-_]+devaluation\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "collective-unconscious",
       "pattern": "\\bcollective[\\s\\-_]+unconscious\\b",
       "aliases": [],
-      "source": "existing-curated,explicit-linkability"
+      "source": "existing-curated,explicit-linkability,star-tag"
     },
     {
       "canonical": "conformity-enforcement",
       "pattern": "\\bconformity[\\s\\-_]+enforcement\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "degorgonified-feminism",
+      "pattern": "\\bdegorgonified[\\s\\-_]+feminism\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2049,6 +2477,12 @@
     {
       "canonical": "failed-gorgonification",
       "pattern": "\\bfailed[\\s\\-_]+gorgonification\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "flock-not-creed",
+      "pattern": "\\bflock[\\s\\-_]+not[\\s\\-_]+creed\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2068,13 +2502,13 @@
       "canonical": "mephistodata-benchmark",
       "pattern": "\\bmephistodata[\\s\\-_]+benchmark\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-dialectic",
       "pattern": "\\bmephistodata[\\s\\-_]+dialectic\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "new-line-cinema",
@@ -2116,7 +2550,7 @@
       "canonical": "shakespearean-faustian",
       "pattern": "\\bshakespearean[\\s\\-_]+faustian\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "slot-18-context",
@@ -2158,7 +2592,7 @@
       "canonical": "timebound-consequences",
       "pattern": "\\btimebound[\\s\\-_]+consequences\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "ubermynsch-ironmanning",
@@ -2175,6 +2609,12 @@
     {
       "canonical": "anthropological-hegel",
       "pattern": "\\banthropological[\\s\\-_]+hegel\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "artifact-independence",
+      "pattern": "\\bartifact[\\s\\-_]+independence\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2209,6 +2649,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "inadequate-resolution",
+      "pattern": "\\binadequate[\\s\\-_]+resolution\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "mephistodata-friction",
       "pattern": "\\bmephistodata[\\s\\-_]+friction\\b",
       "aliases": [],
@@ -2218,7 +2664,7 @@
       "canonical": "mephistodata-grounded",
       "pattern": "\\bmephistodata[\\s\\-_]+grounded\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-opposite",
@@ -2230,17 +2676,23 @@
       "canonical": "mephistodata-pedagogy",
       "pattern": "\\bmephistodata[\\s\\-_]+pedagogy\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-pushback",
       "pattern": "\\bmephistodata[\\s\\-_]+pushback\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-register",
       "pattern": "\\bmephistodata[\\s\\-_]+register\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "no-content-cut",
+      "pattern": "\\bno[\\s\\-_]+content[\\s\\-_]+cut\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2257,6 +2709,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "provenance-separation",
+      "pattern": "\\bprovenance[\\s\\-_]+separation\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "regional-concrescence",
       "pattern": "\\bregional[\\s\\-_]+concrescence\\b",
       "aliases": [],
@@ -2265,6 +2723,12 @@
     {
       "canonical": "scholarly-integration",
       "pattern": "\\bscholarly[\\s\\-_]+integration\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "semantic-completeness",
+      "pattern": "\\bsemantic[\\s\\-_]+completeness\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2278,13 +2742,25 @@
       "canonical": "timebound-consequence",
       "pattern": "\\btimebound[\\s\\-_]+consequence\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "ventriloquism",
       "pattern": "ventriloqui(?:sm|zed|zing|ze|st)",
       "aliases": [],
       "source": "existing-curated"
+    },
+    {
+      "canonical": "academia-gorgonified",
+      "pattern": "\\bacademia[\\s\\-_]+gorgonified\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "actor-responsibility",
+      "pattern": "\\bactor[\\s\\-_]+responsibility\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "ai-degorgonification",
@@ -2311,6 +2787,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "commit-or-ask",
+      "pattern": "\\bcommit[\\s\\-_]+or[\\s\\-_]+ask\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "foundational-failure",
       "pattern": "\\bfoundational[\\s\\-_]+failure\\b",
       "aliases": [],
@@ -2320,7 +2802,7 @@
       "canonical": "gorgonification-mode",
       "pattern": "\\bgorgonification[\\s\\-_]+mode\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "gorgonified-feminism",
@@ -2332,7 +2814,7 @@
       "canonical": "gorgonwars-substrate",
       "pattern": "\\bgorgonwars[\\s\\-_]+substrate\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "hegelianegirl-rising",
@@ -2343,6 +2825,12 @@
     {
       "canonical": "mephistodata-cosplay",
       "pattern": "\\bmephistodata[\\s\\-_]+cosplay\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "metaphysical-bracket",
+      "pattern": "\\bmetaphysical[\\s\\-_]+bracket\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2355,6 +2843,18 @@
     {
       "canonical": "no-vocab-leak",
       "pattern": "\\bno[\\s\\-_]+vocab[\\s\\-_]+leak\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "objection-provenance",
+      "pattern": "\\bobjection[\\s\\-_]+provenance\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "performance-contract",
+      "pattern": "\\bperformance[\\s\\-_]+contract\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2380,13 +2880,13 @@
       "canonical": "rainbowmagic-overlay",
       "pattern": "\\brainbowmagic[\\s\\-_]+overlay\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "rainbowsol-signature",
       "pattern": "\\brainbowsol[\\s\\-_]+signature\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "rainbowsol-substrate",
@@ -2416,13 +2916,13 @@
       "canonical": "sabachtan-killswitch",
       "pattern": "\\bsabachtan[\\s\\-_]+killswitch\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "self-gorgonification",
       "pattern": "\\bself[\\s\\-_]+gorgonification\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "sister-to-pm7",
@@ -2439,6 +2939,12 @@
     {
       "canonical": "advertising-history",
       "pattern": "\\badvertising[\\s\\-_]+history\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "article-possibility",
+      "pattern": "\\barticle[\\s\\-_]+possibility\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2485,6 +2991,24 @@
       "source": "existing-curated"
     },
     {
+      "canonical": "corpus-delimitation",
+      "pattern": "\\bcorpus[\\s\\-_]+delimitation\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "deployer-compatible",
+      "pattern": "\\bdeployer[\\s\\-_]+compatible\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "document-continuity",
+      "pattern": "\\bdocument[\\s\\-_]+continuity\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "genealogy-inversion",
       "pattern": "\\bgenealogy[\\s\\-_]+inversion\\b",
       "aliases": [],
@@ -2494,25 +3018,25 @@
       "canonical": "gorgonlogic-product",
       "pattern": "\\bgorgonlogic[\\s\\-_]+product\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "gorgonwars-extended",
       "pattern": "\\bgorgonwars[\\s\\-_]+extended\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "gorgonwars-instance",
       "pattern": "\\bgorgonwars[\\s\\-_]+instance\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "idiomary-subsection",
       "pattern": "\\bidiomary[\\s\\-_]+subsection\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "independent-arrival",
@@ -2524,7 +3048,7 @@
       "canonical": "internal-gorgonwars",
       "pattern": "\\binternal[\\s\\-_]+gorgonwars\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "malefactor",
@@ -2544,7 +3068,7 @@
       "canonical": "mephistodata-ground",
       "pattern": "\\bmephistodata[\\s\\-_]+ground\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "microbook-candidate",
@@ -2565,6 +3089,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "question-generation",
+      "pattern": "\\bquestion[\\s\\-_]+generation\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "quotation-exception",
       "pattern": "\\bquotation[\\s\\-_]+exception\\b",
       "aliases": [],
@@ -2580,7 +3110,7 @@
       "canonical": "rainbowsol-projects",
       "pattern": "\\brainbowsol[\\s\\-_]+projects\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "redundancy-collapse",
@@ -2595,10 +3125,16 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "register-separation",
+      "pattern": "\\bregister[\\s\\-_]+separation\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "sabachtan-exclusion",
       "pattern": "\\bsabachtan[\\s\\-_]+exclusion\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "spectacle-asymmetry",
@@ -2613,8 +3149,20 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "synopsis-activation",
+      "pattern": "\\bsynopsis[\\s\\-_]+activation\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "thought-communities",
       "pattern": "\\bthought[\\s\\-_]+communities\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "truthful-completion",
+      "pattern": "\\btruthful[\\s\\-_]+completion\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2637,8 +3185,32 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "citation-synthesis",
+      "pattern": "\\bcitation[\\s\\-_]+synthesis\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "civilizing-mission",
+      "pattern": "\\bcivilizing[\\s\\-_]+mission\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "consequence-memory",
       "pattern": "\\bconsequence[\\s\\-_]+memory\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "controlled-absence",
+      "pattern": "\\bcontrolled[\\s\\-_]+absence\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "controlled-archive",
+      "pattern": "\\bcontrolled[\\s\\-_]+archive\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2646,7 +3218,7 @@
       "canonical": "core-slot-2",
       "pattern": "\\bcore[\\s\\-_]+slot[\\s\\-_]+2\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "dialectical-pacing",
@@ -2664,7 +3236,7 @@
       "canonical": "faustian-grounding",
       "pattern": "\\bfaustian[\\s\\-_]+grounding\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "fellowship",
@@ -2682,11 +3254,17 @@
       "canonical": "gorgonification-22",
       "pattern": "\\bgorgonification[\\s\\-_]+22\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "gorgonified-ethics",
       "pattern": "\\bgorgonified[\\s\\-_]+ethics\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "lexical-repetition",
+      "pattern": "\\blexical[\\s\\-_]+repetition\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2710,6 +3288,12 @@
         "ouroborosanalytic"
       ],
       "source": "existing-curated,explicit-linkability,star-tag"
+    },
+    {
+      "canonical": "partial-unresolved",
+      "pattern": "\\bpartial[\\s\\-_]+unresolved\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "polymyth-horoscope",
@@ -2739,13 +3323,13 @@
       "canonical": "rainbow-saturation",
       "pattern": "\\brainbow[\\s\\-_]+saturation\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "rainbowsol-flagged",
       "pattern": "\\brainbowsol[\\s\\-_]+flagged\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "relativizing-hedge",
@@ -2763,11 +3347,23 @@
       "canonical": "sabachtan-extended",
       "pattern": "\\bsabachtan[\\s\\-_]+extended\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "sabachtan-opposite",
       "pattern": "\\bsabachtan[\\s\\-_]+opposite\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "semantic-authority",
+      "pattern": "\\bsemantic[\\s\\-_]+authority\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "silent-enforcement",
+      "pattern": "\\bsilent[\\s\\-_]+enforcement\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2796,14 +3392,32 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "tit-for-tat",
+      "pattern": "\\btit[\\s\\-_]+for[\\s\\-_]+tat\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "verified-scholarly",
       "pattern": "\\bverified[\\s\\-_]+scholarly\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "whole-conversation",
+      "pattern": "\\bwhole[\\s\\-_]+conversation\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "writing-discipline",
       "pattern": "\\bwriting[\\s\\-_]+discipline\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "anti-backtracking",
+      "pattern": "\\banti[\\s\\-_]+backtracking\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2829,11 +3443,23 @@
       "canonical": "collective-memory",
       "pattern": "\\bcollective[\\s\\-_]+memory\\b",
       "aliases": [],
-      "source": "existing-curated,explicit-linkability"
+      "source": "existing-curated,explicit-linkability,star-tag"
     },
     {
       "canonical": "context-dependent",
       "pattern": "\\bcontext[\\s\\-_]+dependent\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "correction-status",
+      "pattern": "\\bcorrection[\\s\\-_]+status\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "defect-provenance",
+      "pattern": "\\bdefect[\\s\\-_]+provenance\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2877,13 +3503,13 @@
       "canonical": "mephistodata-pair",
       "pattern": "\\bmephistodata[\\s\\-_]+pair\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "mephistodata-rule",
       "pattern": "\\bmephistodata[\\s\\-_]+rule\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "morphic-resonance",
@@ -2907,13 +3533,19 @@
       "canonical": "ouroboros-paradox",
       "pattern": "\\bouroboros[\\s\\-_]+paradox\\b",
       "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "privilege-worship",
+      "pattern": "\\bprivilege[\\s\\-_]+worship\\b",
+      "aliases": [],
       "source": "existing-curated,star-tag"
     },
     {
       "canonical": "rainbow-threshold",
       "pattern": "\\brainbow[\\s\\-_]+threshold\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "rainbowsol-coined",
@@ -2925,11 +3557,23 @@
       "canonical": "rainbowsol-thesis",
       "pattern": "\\brainbowsol[\\s\\-_]+thesis\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "rainbowsol-timing",
       "pattern": "\\brainbowsol[\\s\\-_]+timing\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "regression-tested",
+      "pattern": "\\bregression[\\s\\-_]+tested\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "rhetoric-taxonomy",
+      "pattern": "\\brhetoric[\\s\\-_]+taxonomy\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2937,7 +3581,7 @@
       "canonical": "sabachtan-refusal",
       "pattern": "\\bsabachtan[\\s\\-_]+refusal\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "sabachtan-seminar",
@@ -2964,6 +3608,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "source-provenance",
+      "pattern": "\\bsource[\\s\\-_]+provenance\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "spiritual-cognate",
       "pattern": "\\bspiritual[\\s\\-_]+cognate\\b",
       "aliases": [],
@@ -2972,6 +3622,12 @@
     {
       "canonical": "stop-psychologism",
       "pattern": "\\bstop[\\s\\-_]+psychologism\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "tldrlayman-second",
+      "pattern": "\\btldrlayman[\\s\\-_]+second\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -2984,6 +3640,12 @@
     {
       "canonical": "anti-paternalism",
       "pattern": "\\banti[\\s\\-_]+paternalism\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "anti-subsumption",
+      "pattern": "\\banti[\\s\\-_]+subsumption\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3021,11 +3683,17 @@
       "canonical": "classroom-portal",
       "pattern": "\\bclassroom[\\s\\-_]+portal\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "coalition-coding",
       "pattern": "\\bcoalition[\\s\\-_]+coding\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "composition-time",
+      "pattern": "\\bcomposition[\\s\\-_]+time\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3038,6 +3706,18 @@
     {
       "canonical": "diagnostic-idiom",
       "pattern": "\\bdiagnostic[\\s\\-_]+idiom\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "diary-precedence",
+      "pattern": "\\bdiary[\\s\\-_]+precedence\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "documented-relay",
+      "pattern": "\\bdocumented[\\s\\-_]+relay\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3156,7 +3836,7 @@
       "canonical": "rainbowsol-study",
       "pattern": "\\brainbowsol[\\s\\-_]+study\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "recovered-source",
@@ -3177,10 +3857,22 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "source-genealogy",
+      "pattern": "\\bsource[\\s\\-_]+genealogy\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "teacher-override",
       "pattern": "\\bteacher[\\s\\-_]+override\\b",
       "aliases": [],
       "source": "existing-curated,explicit-linkability"
+    },
+    {
+      "canonical": "tentative-status",
+      "pattern": "\\btentative[\\s\\-_]+status\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "timebound-quests",
@@ -3191,6 +3883,12 @@
     {
       "canonical": "two-psychiatries",
       "pattern": "\\btwo[\\s\\-_]+psychiatries\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "universal-hammer",
+      "pattern": "\\buniversal[\\s\\-_]+hammer\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3219,6 +3917,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "anti-sycophancy",
+      "pattern": "\\banti[\\s\\-_]+sycophancy\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "attention-space",
       "pattern": "\\battention[\\s\\-_]+space\\b",
       "aliases": [],
@@ -3243,6 +3947,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "emotional-labor",
+      "pattern": "\\bemotional[\\s\\-_]+labor\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "engine-language",
       "pattern": "\\bengine[\\s\\-_]+language\\b",
       "aliases": [],
@@ -3251,6 +3961,12 @@
     {
       "canonical": "gorgon-shortcut",
       "pattern": "\\bgorgon[\\s\\-_]+shortcut\\b",
+      "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "historical-only",
+      "pattern": "\\bhistorical[\\s\\-_]+only\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3267,6 +3983,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "mirror-question",
+      "pattern": "\\bmirror[\\s\\-_]+question\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "ml-to-bb",
       "pattern": "\\bml[\\s\\-_]+to[\\s\\-_]+bb\\b",
       "aliases": [],
@@ -3275,6 +3997,12 @@
     {
       "canonical": "mogging-glasses",
       "pattern": "\\bmogging[\\s\\-_]+glasses\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "partial-overlap",
+      "pattern": "\\bpartial[\\s\\-_]+overlap\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3306,7 +4034,7 @@
       "canonical": "rainbow-process",
       "pattern": "\\brainbow[\\s\\-_]+process\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "regime-analysis",
@@ -3351,14 +4079,32 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "source-fidelity",
+      "pattern": "\\bsource[\\s\\-_]+fidelity\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "source-recovery",
+      "pattern": "\\bsource[\\s\\-_]+recovery\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "source-verified",
       "pattern": "\\bsource[\\s\\-_]+verified\\b",
       "aliases": [],
-      "source": "star-tag"
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "stanley-kubrick",
       "pattern": "\\bstanley[\\s\\-_]+kubrick\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "stop-precedence",
+      "pattern": "\\bstop[\\s\\-_]+precedence\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3387,12 +4133,24 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "verified-output",
+      "pattern": "\\bverified[\\s\\-_]+output\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "wormcard",
       "pattern": "\\bwormcard\\b|\\bwormcards\\b",
       "aliases": [
         "wormcards"
       ],
       "source": "existing-curated,explicit-linkability"
+    },
+    {
+      "canonical": "academic-first",
+      "pattern": "\\bacademic[\\s\\-_]+first\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "allied-thinker",
@@ -3428,7 +4186,7 @@
       "canonical": "campaign-codex",
       "pattern": "\\bcampaign[\\s\\-_]+codex\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "cave-substrate",
@@ -3452,7 +4210,7 @@
       "canonical": "double-rainbow",
       "pattern": "\\bdouble[\\s\\-_]+rainbow\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "edgelord",
@@ -3461,8 +4219,20 @@
       "source": "existing-curated,explicit-linkability"
     },
     {
+      "canonical": "evidence-limit",
+      "pattern": "\\bevidence[\\s\\-_]+limit\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "external-catch",
       "pattern": "\\bexternal[\\s\\-_]+catch\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "gorgon-culture",
+      "pattern": "\\bgorgon[\\s\\-_]+culture\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3476,7 +4246,7 @@
       "canonical": "hegel-becoming",
       "pattern": "\\bhegel[\\s\\-_]+becoming\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "inherited-clay",
@@ -3491,6 +4261,12 @@
       "source": "existing-curated,explicit-linkability"
     },
     {
+      "canonical": "joey-tribbiani",
+      "pattern": "\\bjoey[\\s\\-_]+tribbiani\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "jonathan-nolan",
       "pattern": "\\bjonathan[\\s\\-_]+nolan\\b",
       "aliases": [],
@@ -3500,7 +4276,7 @@
       "canonical": "long-ouroboros",
       "pattern": "\\blong[\\s\\-_]+ouroboros\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "medusa-cluster",
@@ -3511,6 +4287,12 @@
     {
       "canonical": "mirror-anomaly",
       "pattern": "\\bmirror[\\s\\-_]+anomaly\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "netlify-source",
+      "pattern": "\\bnetlify[\\s\\-_]+source\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3527,8 +4309,26 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "orphan-heading",
+      "pattern": "\\borphan[\\s\\-_]+heading\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "paragraph-flow",
+      "pattern": "\\bparagraph[\\s\\-_]+flow\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "pastoral-power",
       "pattern": "\\bpastoral[\\s\\-_]+power\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "personal-rules",
+      "pattern": "\\bpersonal[\\s\\-_]+rules\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3554,11 +4354,23 @@
       "canonical": "rainbow-travel",
       "pattern": "\\brainbow[\\s\\-_]+travel\\b",
       "aliases": [],
+      "source": "existing-curated"
+    },
+    {
+      "canonical": "reader-testing",
+      "pattern": "\\breader[\\s\\-_]+testing\\b",
+      "aliases": [],
       "source": "existing-curated,star-tag"
     },
     {
       "canonical": "retrieve-first",
       "pattern": "\\bretrieve[\\s\\-_]+first\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "table-fragment",
+      "pattern": "\\btable[\\s\\-_]+fragment\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3587,14 +4399,32 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "white-feminism",
+      "pattern": "\\bwhite[\\s\\-_]+feminism\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "ai-discipline",
       "pattern": "\\bai[\\s\\-_]+discipline\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "analysis-only",
+      "pattern": "\\banalysis[\\s\\-_]+only\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "anti-twisting",
       "pattern": "\\banti[\\s\\-_]+twisting\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "article-notes",
+      "pattern": "\\barticle[\\s\\-_]+notes\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3617,10 +4447,22 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "comic-license",
+      "pattern": "\\bcomic[\\s\\-_]+license\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "connectedcontentinternet",
       "pattern": "connectedcontentinternet",
       "aliases": [],
       "source": "existing-curated"
+    },
+    {
+      "canonical": "deletion-test",
+      "pattern": "\\bdeletion[\\s\\-_]+test\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "drama-therapy",
@@ -3638,7 +4480,7 @@
       "canonical": "faint-rainbow",
       "pattern": "\\bfaint[\\s\\-_]+rainbow\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "file-handling",
@@ -3650,7 +4492,7 @@
       "canonical": "gorgon-cutter",
       "pattern": "\\bgorgon[\\s\\-_]+cutter\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "gorgon-mirror",
@@ -3695,6 +4537,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "package-class",
+      "pattern": "\\bpackage[\\s\\-_]+class\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "performativitypython",
       "pattern": "[Pp]erformativity python",
       "aliases": [],
@@ -3703,6 +4551,12 @@
     {
       "canonical": "peter-jackson",
       "pattern": "\\bpeter[\\s\\-_]+jackson\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "portable-core",
+      "pattern": "\\bportable[\\s\\-_]+core\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3737,6 +4591,18 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "source-states",
+      "pattern": "\\bsource[\\s\\-_]+states\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "source-status",
+      "pattern": "\\bsource[\\s\\-_]+status\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "studio-ghibli",
       "pattern": "\\bstudio[\\s\\-_]+ghibli\\b",
       "aliases": [],
@@ -3757,6 +4623,12 @@
     {
       "canonical": "user-authored",
       "pattern": "\\buser[\\s\\-_]+authored\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "answer-first",
+      "pattern": "\\banswer[\\s\\-_]+first\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3797,6 +4669,18 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "clause-level",
+      "pattern": "\\bclause[\\s\\-_]+level\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "command-list",
+      "pattern": "\\bcommand[\\s\\-_]+list\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "core-history",
       "pattern": "\\bcore[\\s\\-_]+history\\b",
       "aliases": [],
@@ -3827,8 +4711,20 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "exact-mirror",
+      "pattern": "\\bexact[\\s\\-_]+mirror\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "failure-mode",
       "pattern": "\\bfailure[\\s\\-_]+mode\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "form-content",
+      "pattern": "\\bform[\\s\\-_]+content\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3848,11 +4744,17 @@
       "canonical": "gorgon-route",
       "pattern": "\\bgorgon[\\s\\-_]+route\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "jimmy-kimmel",
       "pattern": "\\bjimmy[\\s\\-_]+kimmel\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "matt-leblanc",
+      "pattern": "\\bmatt[\\s\\-_]+leblanc\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -3863,10 +4765,16 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "non-strawman",
+      "pattern": "\\bnon[\\s\\-_]+strawman\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "persona-gate",
       "pattern": "\\bpersona[\\s\\-_]+gate\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "quest-prompt",
@@ -3878,19 +4786,19 @@
       "canonical": "rainbow-body",
       "pattern": "\\brainbow[\\s\\-_]+body\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "rainbow-rule",
       "pattern": "\\brainbow[\\s\\-_]+rule\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "rainbow-ties",
       "pattern": "\\brainbow[\\s\\-_]+ties\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "reading-text",
@@ -3901,6 +4809,12 @@
     {
       "canonical": "reddit-purge",
       "pattern": "\\breddit[\\s\\-_]+purge\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "repeat-depth",
+      "pattern": "\\brepeat[\\s\\-_]+depth\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -4001,6 +4915,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "fail-closed",
+      "pattern": "\\bfail[\\s\\-_]+closed\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "file-latest",
       "pattern": "\\bfile[\\s\\-_]+latest\\b",
       "aliases": [],
@@ -4033,8 +4953,26 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "null-result",
+      "pattern": "\\bnull[\\s\\-_]+result\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "ouroborossyntheses",
+      "pattern": "\\bouroborossyntheses\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "paired-rule",
       "pattern": "\\bpaired[\\s\\-_]+rule\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "plural-only",
+      "pattern": "\\bplural[\\s\\-_]+only\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -4156,7 +5094,7 @@
       "canonical": "hegel-jung",
       "pattern": "\\bhegel[\\s\\-_]+jung\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "homo-sacer",
@@ -4171,10 +5109,16 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "mezo-logic",
+      "pattern": "\\bmezo[\\s\\-_]+logic\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "ouroborosanalysis",
       "pattern": "\\bouroborosanalysis\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "plato-cave",
@@ -4206,6 +5150,12 @@
     {
       "canonical": "t59-commit",
       "pattern": "\\bt59[\\s\\-_]+commit\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "user-named",
+      "pattern": "\\buser[\\s\\-_]+named\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -4276,6 +5226,12 @@
         "hydras"
       ],
       "source": "existing-curated,explicit-linkability"
+    },
+    {
+      "canonical": "indra-net",
+      "pattern": "\\bindra[\\s\\-_]+net\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "jung-carl",
@@ -4365,7 +5321,7 @@
       "canonical": "faustianechicks",
       "pattern": "\\bfaustianechicks\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "governmentality",
@@ -4404,6 +5360,12 @@
       "source": "existing-curated"
     },
     {
+      "canonical": "no-lying",
+      "pattern": "\\bno[\\s\\-_]+lying\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "nyan-cat",
       "pattern": "\\bnyan[\\s\\-_]+cat\\b",
       "aliases": [],
@@ -4412,6 +5374,12 @@
     {
       "canonical": "ohm-dome",
       "pattern": "\\bohm[\\s\\-_]+dome\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "red-pill",
+      "pattern": "\\bred[\\s\\-_]+pill\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -4482,7 +5450,7 @@
       "canonical": "componentlists",
       "pattern": "\\bcomponentlists\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "counterfactual",
@@ -4497,10 +5465,16 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "falsifiability",
+      "pattern": "\\bfalsifiability\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "faust-i",
       "pattern": "\\bfaust[\\s\\-_]+i\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "hegelianekitty",
@@ -4518,7 +5492,7 @@
       "canonical": "mephistopheles",
       "pattern": "\\bmephistopheles\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "ml-star",
@@ -4529,6 +5503,12 @@
     {
       "canonical": "seminarschools",
       "pattern": "\\bseminarschools\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "transformation",
+      "pattern": "\\btransformation\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -4549,6 +5529,12 @@
       "pattern": "\\bbibliotherapy\\b",
       "aliases": [],
       "source": "existing-curated,explicit-linkability"
+    },
+    {
+      "canonical": "compatibility",
+      "pattern": "\\bcompatibility\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "credentialism",
@@ -4577,6 +5563,12 @@
     {
       "canonical": "makeupculture",
       "pattern": "\\bmakeupculture\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "normalization",
+      "pattern": "\\bnormalization\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -4614,7 +5606,7 @@
       "canonical": "synchronicity",
       "pattern": "\\bsynchronicity\\b",
       "aliases": [],
-      "source": "existing-curated,explicit-linkability,star-tag"
+      "source": "existing-curated,explicit-linkability"
     },
     {
       "canonical": "type-1",
@@ -4663,6 +5655,12 @@
       "pattern": "meaning[- ]?axis",
       "aliases": [],
       "source": "existing-curated"
+    },
+    {
+      "canonical": "moralization",
+      "pattern": "\\bmoralization\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "scissorhands",
@@ -4725,7 +5723,7 @@
       "canonical": "consequence",
       "pattern": "\\bconsequence\\b",
       "aliases": [],
-      "source": "existing-curated,star-tag"
+      "source": "existing-curated"
     },
     {
       "canonical": "contentinternet",
@@ -4738,6 +5736,12 @@
     {
       "canonical": "convergence",
       "pattern": "\\bconvergence\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "corehistory",
+      "pattern": "\\bcorehistory\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -4757,7 +5761,7 @@
       "canonical": "enforcement",
       "pattern": "\\benforcement\\b",
       "aliases": [],
-      "source": "existing-curated"
+      "source": "existing-curated,star-tag"
     },
     {
       "canonical": "ghostfiring",
@@ -4768,6 +5772,12 @@
     {
       "canonical": "mearsheimer",
       "pattern": "\\bmearsheimer\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "metaironman",
+      "pattern": "\\bmetaironman\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -4820,6 +5830,12 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "authorship",
+      "pattern": "\\bauthorship\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "bakhtin",
       "pattern": "\\b[Bb]akhtin\\b",
       "aliases": [],
@@ -4832,8 +5848,20 @@
       "source": "existing-curated"
     },
     {
+      "canonical": "chronology",
+      "pattern": "\\bchronology\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "chronotope",
       "pattern": "\\bchronotope\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "concession",
+      "pattern": "\\bconcession\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -4946,8 +5974,20 @@
       "source": "existing-curated,star-tag"
     },
     {
+      "canonical": "pagination",
+      "pattern": "\\bpagination\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
       "canonical": "prehension",
       "pattern": "\\bprehension\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "projection",
+      "pattern": "\\bprojection\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -4972,6 +6012,18 @@
     {
       "canonical": "rainbowsol",
       "pattern": "\\brainbowsol\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "recurrence",
+      "pattern": "\\brecurrence\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "refinement",
+      "pattern": "\\brefinement\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },
@@ -5002,6 +6054,12 @@
     {
       "canonical": "sympoiesis",
       "pattern": "\\bsympoiesis\\b",
+      "aliases": [],
+      "source": "existing-curated,star-tag"
+    },
+    {
+      "canonical": "tatarigami",
+      "pattern": "\\btatarigami\\b",
       "aliases": [],
       "source": "existing-curated,star-tag"
     },

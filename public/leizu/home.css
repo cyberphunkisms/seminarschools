@@ -1,0 +1,287 @@
+.leizu-home {
+  --leizu-forest: #182b22;
+  --leizu-wine: #432a38;
+  --leizu-cream: #f5eddb;
+  --leizu-silk: #ddc88d;
+}
+
+.leizu-home .leizu-free-classes {
+  width: min(74rem, calc(100% - 2.5rem));
+  margin-block: 4.3rem 0;
+  padding: .8rem 1rem;
+  gap: .6rem 1.4rem;
+  box-shadow: none;
+  border-radius: .35rem;
+}
+.leizu-home .leizu-free-classes-eyebrow { margin-block-end: .3rem; }
+.leizu-home .leizu-free-classes h2 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); margin-block-end: .3rem; }
+.leizu-home .leizu-free-classes-copy > p:last-child { max-width: 74ch; font-size: 1rem; line-height: 1.35; }
+.leizu-home .leizu-free-classes-cta { min-height: 44px; padding: .5rem .85rem; }
+
+.leizu-home .leizu-site-nav {
+  margin-block: .75rem 1rem;
+  width: min(74rem, calc(100% - 2.5rem));
+  border-radius: .35rem;
+}
+
+.leizu-home header.leizu-hero {
+  background: radial-gradient(ellipse at 94% 25%, var(--leizu-wine), transparent 55%),
+    linear-gradient(115deg, #12251d, #28392a 72%, #2f2833);
+  color: var(--leizu-cream);
+  isolation: isolate;
+  overflow: clip;
+  padding: 0;
+  text-align: start;
+}
+
+.leizu-home .leizu-hero::after { display: none; }
+
+.leizu-home .leizu-hero-inner {
+  width: min(74rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding-block: clamp(3.25rem, 7vw, 6.7rem) 1.35rem;
+}
+
+.leizu-home .leizu-hero .masthead-grid {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 5rem);
+}
+
+.leizu-home .leizu-hero-copy { position: relative; z-index: 2; }
+.leizu-home .leizu-hero .hero-kicker { color: var(--leizu-silk); line-height: 1.55; }
+.leizu-home .leizu-hero .masthead-en {
+  color: var(--leizu-cream);
+  font-size: clamp(3rem, 7.25vw, 6.7rem);
+  font-style: normal;
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.04em;
+  margin-block-end: 1.5rem;
+}
+.leizu-home [lang="fa"] { letter-spacing: normal; }
+:root[dir="rtl"] .leizu-home .leizu-hero .masthead-en { letter-spacing: normal; line-height: 1.16; }
+.leizu-home .leizu-hero .masthead-sub { max-width: 32rem; color: #e9ddca; }
+.leizu-home .leizu-hero-principle {
+  margin-block-start: .95rem;
+  color: var(--leizu-silk);
+  font-size: clamp(1.06rem, 1.8vw, 1.34rem);
+  line-height: 1.45;
+}
+
+.leizu-home .leizu-hero .hero-actions {
+  display: flex;
+  align-items: center;
+  gap: .65rem 1rem;
+  margin-block-start: 1.65rem;
+}
+.leizu-home .leizu-hero .hero-button {
+  background: var(--leizu-silk);
+  border-color: var(--leizu-silk);
+  color: var(--leizu-forest);
+  font-weight: 700;
+  min-block-size: 3.05rem;
+}
+.leizu-home .leizu-hero .hero-button:hover,
+.leizu-home .leizu-hero .hero-button:focus-visible {
+  background: var(--leizu-cream);
+  border-color: var(--leizu-cream);
+  color: var(--leizu-forest);
+}
+.leizu-home .leizu-hero-text {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 3rem;
+  color: var(--leizu-cream);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .28em;
+}
+.leizu-home .leizu-hero-links { display: flex; flex-wrap: wrap; gap: .45rem 1.15rem; margin-block-start: .85rem; }
+.leizu-home .leizu-hero-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: #e9ddca;
+  font-size: .96rem;
+  text-underline-offset: .25em;
+}
+.leizu-home .leizu-hero a:focus-visible,
+.leizu-home .leizu-hero button:focus-visible { outline: 2px solid var(--leizu-silk); outline-offset: 4px; }
+
+.leizu-home .leizu-hero-weave {
+  display: grid;
+  place-items: center;
+  min-block-size: clamp(18rem, 35vw, 31rem);
+  position: relative;
+  overflow: hidden;
+  color: var(--leizu-silk);
+  background: radial-gradient(ellipse at center, #4f414536, transparent 63%);
+}
+.leizu-home .leizu-hero-weave svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .68; }
+.leizu-home .leizu-hero-weave svg g { mask-image: linear-gradient(to right, transparent, #000 13%, #000 87%, transparent); }
+.leizu-home .leizu-hero-weave .masthead-han {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: .55em .38em;
+  writing-mode: vertical-rl;
+  direction: ltr;
+  font-family: var(--han-tc);
+  font-size: clamp(2.45rem, 5.8vw, 5.6rem);
+  letter-spacing: .14em;
+  line-height: 1.04;
+  color: var(--leizu-cream);
+  background: radial-gradient(ellipse at center, #262c24 33%, transparent 74%);
+  text-shadow: 0 3px 24px #111;
+}
+.leizu-home .leizu-hero .hero-facts { border-color: #f5eddb42; margin-block-start: 2rem; }
+.leizu-home .leizu-hero .hero-fact { border: 0; border-inline-end: 1px solid #f5eddb42; }
+.leizu-home .leizu-hero .hero-fact:last-child { border: 0; }
+.leizu-home .leizu-hero .hero-fact strong { color: var(--leizu-silk); }
+.leizu-home .leizu-hero .hero-fact span { color: #e9ddca; }
+.leizu-home .leizu-hero .masthead-meta { color: #e9ddca; }
+.leizu-home .leizu-hero .masthead-meta-btn { color: #e9ddca; }
+.leizu-home .leizu-hero .masthead-meta-btn:hover,
+.leizu-home .leizu-hero .masthead-meta-btn.active { color: var(--leizu-silk); }
+
+.leizu-home .leizu-teacher-intro {
+  display: grid;
+  grid-template-columns: minmax(5rem, 9rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.15rem, 4vw, 2.65rem);
+  padding-block: clamp(2.2rem, 5vw, 4rem);
+  border-block-end: 1px solid var(--leizu-line);
+}
+.leizu-home .leizu-teacher-intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  outline: 1px solid var(--leizu-line);
+  outline-offset: .35rem;
+}
+.leizu-home .leizu-teacher-intro h2 { font-size: clamp(1.7rem, 3.45vw, 3.1rem); line-height: 1.1; margin-block-end: .45rem; }
+.leizu-home .leizu-teacher-intro h2 a { color: inherit; text-underline-offset: .17em; }
+.leizu-home .leizu-teacher-intro p { color: var(--ink-soft); margin-block-start: .18rem; line-height: 1.48; }
+.leizu-home .leizu-teacher-intro .leizu-teacher-credentials { color: var(--mulberry-deep); font-weight: 650; margin-block-end: .55rem; }
+.leizu-home .leizu-free-classes { width: 100%; margin-block-start: clamp(1.5rem, 4vw, 3rem); }
+
+.leizu-home #subjects { scroll-margin-block-start: 5rem; }
+.leizu-home .elements-grid { margin-block-start: 1.5rem; }
+.leizu-home .element-card {
+  min-block-size: 0;
+  padding: .85rem .75rem 1rem;
+  border-block-start-color: var(--leizu-line);
+  border-block-end: 3px solid var(--leizu-line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.leizu-home .element-card:hover,
+.leizu-home .element-card:focus-visible,
+.leizu-home .element-card.is-picked { border-block-end-color: var(--mulberry-deep); background: var(--paper-deep); }
+.leizu-home .element-card:focus-visible { outline: 2px solid var(--mulberry-deep); outline-offset: 3px; }
+.leizu-home .element-card .glyph { display: block; font-size: clamp(1.9rem, 3.8vw, 3rem); }
+.leizu-home .element-card .subject { text-decoration: underline; text-underline-offset: .22em; }
+.leizu-home .element-card .pinyin { font-size:0.72rem; letter-spacing: .11em; }
+.leizu-home .element-card .gloss { font-size: .9rem; }
+.leizu-home .route-btn { min-block-size: 2.75rem; }
+.leizu-home .pillar { scroll-margin-block-start: 5rem; }
+.leizu-home .pillar:focus-visible { outline: 2px solid var(--mulberry-deep); outline-offset: .3rem; }
+.leizu-home .pillar-head { gap: .7rem 1rem; }
+.leizu-home .pillar-han { font-size: clamp(1.55rem, 2.5vw, 2.55rem); }
+.leizu-home .course { background: var(--leizu-panel); border-block: 1px solid var(--leizu-line); border-inline-end: 1px solid var(--leizu-line); border-radius: .2rem; }
+.leizu-home .course.selected { background: var(--silk-pale); }
+.leizu-home .course:hover { transform: none; }
+
+.leizu-home .leizu-selection-rail { display: contents; }
+.leizu-home .leizu-selection-rail > h3,
+.leizu-home .leizu-selection-weave { display: none; }
+.leizu-home .leizu-selection-weave { width: 100%; height: auto; }
+.leizu-home .leizu-selection-weave path { fill: none; stroke: #bdab85; stroke-width: 1.25; opacity: .38; }
+.leizu-home .leizu-selection-weave path.is-picked { stroke: #f5d999; stroke-width: 2.75; opacity: 1; }
+.leizu-home .leizu-selection-weave circle { fill: #f5d999; }
+
+.leizu-home #pricing { scroll-margin-block-start: 5rem; }
+.leizu-home .fee .tier-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.leizu-home .fee .card { margin-block: 0 .75rem; }
+.leizu-home .fee .tier-grid .card { margin-block: 0; }
+.leizu-home .fee .card.flag { border-inline-start: 4px solid var(--mulberry-fruit); }
+.leizu-home .fee .buy,
+.leizu-home .fee .go { justify-self: start; }
+
+.leizu-home #faq .chapter-prose { max-width: 62rem; }
+.leizu-home #faq .faq-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-block-start: 1px solid var(--leizu-line); }
+.leizu-home #faq .faq-item { padding: 0; margin: 0; border: 0; border-block-end: 1px solid var(--leizu-line); background: transparent; }
+.leizu-home #faq .faq-q { cursor: pointer; padding: .85rem .5rem; min-block-size: 2.75rem; }
+.leizu-home #faq .faq-q:focus-visible { outline: 2px solid var(--mulberry-deep); outline-offset: -2px; }
+.leizu-home #faq .faq-a { margin: 0; padding: 0 .5rem 1rem; }
+
+@media (min-width: 58rem) {
+  .leizu-home .leizu-chooser-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, .43fr); gap: clamp(1.5rem, 3.75vw, 4rem); align-items: start; }
+  .leizu-home .leizu-selection-rail {
+    display: block;
+    position: sticky;
+    inset-block-start: 5rem;
+    margin-block-start: 1.3rem;
+    padding: 1rem;
+    background: var(--leizu-forest);
+    color: var(--leizu-cream);
+    border-radius: .35rem;
+  }
+  .leizu-home .leizu-selection-rail > h3 { display: block; color: var(--leizu-cream); font-size: 1.45rem; font-weight: 500; margin: 0 .15rem .45rem; }
+  .leizu-home .leizu-selection-weave { display: block; }
+  .leizu-home .leizu-selection-rail .pricing-panel {
+    position: static;
+    transform: none;
+    transition: none;
+    box-shadow: none;
+    padding: .55rem 0 0;
+    background: transparent;
+  }
+  .leizu-home .leizu-selection-rail .pricing-panel:not(.visible) { display: none; }
+  .leizu-home .leizu-selection-rail .pricing-row { gap: .65rem; }
+  .leizu-home .leizu-selection-rail .pricing-row-top { align-items: flex-start; flex-direction: column; }
+  .leizu-home .leizu-selection-rail .pricing-cart-detail { max-block-size: min(11rem, 23vh); }
+  .leizu-home .leizu-selection-rail .pricing-actions { flex-wrap: wrap; }
+}
+
+@media (min-width: 44rem) {
+  .leizu-home .fee .tier-grid .card { display: grid; grid-template-columns: minmax(8rem, .35fr) minmax(0, 1fr) auto; column-gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+  .leizu-home .fee .tier-grid .tier-name { grid-column: 1; grid-row: 1; }
+  .leizu-home .fee .tier-grid .price { grid-column: 1; grid-row: 2; }
+  .leizu-home .fee .tier-grid .desc { grid-column: 2; grid-row: 1; }
+  .leizu-home .fee .tier-grid .holds { grid-column: 2; grid-row: 2; }
+  .leizu-home .fee .tier-grid .buy,
+  .leizu-home .fee .tier-grid .go { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+}
+
+@media (max-width: 48rem) {
+  .leizu-home .leizu-hero .masthead-grid { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .leizu-home .leizu-hero-weave { min-block-size: 12rem; }
+  .leizu-home .leizu-hero-weave .masthead-han { font-size: clamp(2rem, 7.3vw, 3.35rem); }
+  .leizu-home .leizu-hero .hero-facts { margin-block-start: .8rem; }
+  .leizu-home .elements-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+}
+
+@media (max-width: 34rem) {
+  .leizu-home .leizu-hero-inner { width: calc(100% - 2rem); padding-block-start: 2.15rem; }
+  .leizu-home .leizu-free-classes, .leizu-home .leizu-site-nav { width: calc(100% - 2rem); }
+  .leizu-home .leizu-hero .hero-facts { grid-template-columns: minmax(0, 1fr); }
+  .leizu-home .leizu-hero .hero-fact { border: 0; border-block-end: 1px solid #f5eddb42; padding-inline: 0; }
+  .leizu-home .leizu-teacher-intro { grid-template-columns: minmax(0, 4.35rem) minmax(0, 1fr); }
+}
+
+@media (forced-colors: active) {
+  .leizu-home .leizu-hero .hero-button,
+  .leizu-home .element-card.is-picked { border: 2px solid ButtonText; }
+  .leizu-home .leizu-selection-weave path.is-picked { stroke: Highlight; }
+}
+
+@media print {
+  .leizu-home header.leizu-hero { background: white; }
+  .leizu-home .leizu-hero :is(.masthead-en, .masthead-sub, .hero-kicker, .leizu-hero-principle, .hero-fact strong, .hero-fact span) { color: black; }
+  .leizu-home .leizu-hero-weave, .leizu-home .leizu-selection-rail { display: none; }
+}

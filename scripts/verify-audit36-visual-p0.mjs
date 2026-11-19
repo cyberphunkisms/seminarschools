@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = resolve(process.argv[2] || process.cwd());
 const read = relative => readFileSync(resolve(root, relative), 'utf8');
-const bookwormcard = read('bookwormcard/index.html');
+const bookwormcard = read('bookwormcard/workshop/index.html');
 const aa = read('aa/index.html');
 const leizu = read('leizu/index.html');
 
@@ -188,7 +188,7 @@ for (const held of [
   assert.ok(!test.classes.has('chrome-hidden'), `held chrome hid: ${JSON.stringify(held)}`);
 }
 
-compileInlineScripts('bookwormcard/index.html', bookwormcard);
+compileInlineScripts('bookwormcard/workshop/index.html', bookwormcard);
 compileInlineScripts('aa/index.html', aa);
 compileInlineScripts('leizu/index.html', leizu);
 

@@ -38,3 +38,15 @@ const teacherAfter = teacherBefore
   .replace(/<style(?: data-teacherresources-transition="none")?>@view-transition\{navigation:none\}<\/style>[ \t]*(?:\r?\n)?/g, '')
   .replace(uiSheet, uiSheet + '\n' + teacherTransition);
 if (teacherAfter !== teacherBefore) fs.writeFileSync(teacherFile, teacherAfter);
+
+// Newly recovered public routes use the same transition layer.
+const path = require('path');
+const { sourceHtmlDocuments } = require('./lib/source-html-inventory');
+for (const row of sourceHtmlDocuments(path.resolve(__dirname, '..'))) {
+  const file = path.resolve(__dirname, '..', typeof row === 'string' ? row : row.relative);
+  if (!/\/(projects|rome|maps)\//.test(file)) continue;
+  let html = fs.readFileSync(file, 'utf8');
+  if (/href=["']\/css\/audit43-approved\.css/.test(html)) continue;
+  html = html.replace(/<\/head>/i, uiSheet + '\n</head>');
+  fs.writeFileSync(file, html);
+}

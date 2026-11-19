@@ -1,0 +1,15 @@
+{
+  "scope": "the production PDF exporter and PDF importer executed locally",
+  "checks": [
+    "selected answers round trip exactly through the actual PDF attachment",
+    "visible PDF edits, cleared fields and starting ideas override earlier reload values",
+    "long answers and all four creation choices receive complete continuation pages",
+    "unchanged continuation placeholders preserve their complete long answers after other PDF edits",
+    "independently filled PDF form imports through canonical AcroForm values",
+    "earlier marker-format PDF, TXT and HTML-compatible save data remains readable",
+    "non-Latin answers select the browser-print fallback without dropping text",
+    "Unicode reload markers preserve exact answers",
+    "private fields are absent from selected-copy data"
+  ],
+  "browser_workflow": "blocked by missing local browser and cloud URL policy; not counted as passed"
+}

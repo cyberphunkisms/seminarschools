@@ -1,15 +1,15 @@
 {
   "schema": "external-link-inventory-v1",
-  "generatedAt": "2026-08-15T18:00:00-04:00",
-  "totalExternalLinks": 6940,
+  "generatedAt": "2026-11-02T03:39:20.330937+00:00",
+  "totalExternalLinks": 9501,
   "topHosts": [
     {
       "host": "forms.gle",
-      "count": 695
+      "count": 697
     },
     {
       "host": "www.gutenberg.org",
-      "count": 549
+      "count": 566
     },
     {
       "host": "mitpress.mit.edu",
@@ -33,15 +33,23 @@
     },
     {
       "host": "archive.org",
-      "count": 185
+      "count": 188
+    },
+    {
+      "host": "www.ibo.org",
+      "count": 164
+    },
+    {
+      "host": "seminarschools.com",
+      "count": 153
+    },
+    {
+      "host": "doi.org",
+      "count": 149
     },
     {
       "host": "openstax.org",
       "count": 145
-    },
-    {
-      "host": "seminarschools.com",
-      "count": 134
     },
     {
       "host": "tarragontheatre.com",
@@ -52,15 +60,35 @@
       "count": 102
     },
     {
+      "host": "www.toronto.ca",
+      "count": 98
+    },
+    {
       "host": "jerrywbrown.com",
       "count": 96
     },
     {
+      "host": "www.edu.gov.on.ca",
+      "count": 78
+    },
+    {
       "host": "www.urbandictionary.com",
+      "count": 77
+    },
+    {
+      "host": "www.gananoque.ca",
       "count": 76
     },
     {
       "host": "en.wikipedia.org",
+      "count": 74
+    },
+    {
+      "host": "creativecommons.org",
+      "count": 70
+    },
+    {
+      "host": "www.reddit.com",
       "count": 67
     },
     {
@@ -76,11 +104,27 @@
       "count": 58
     },
     {
+      "host": "www.ahdictionary.com",
+      "count": 54
+    },
+    {
       "host": "www.meetup.com",
-      "count": 48
+      "count": 52
     },
     {
       "host": "www.loc.gov",
+      "count": 48
+    },
+    {
+      "host": "ibo.org",
+      "count": 48
+    },
+    {
+      "host": "harbourfrontcentre.com",
+      "count": 48
+    },
+    {
+      "host": "rsarchive.org",
       "count": 46
     },
     {
@@ -92,7 +136,7 @@
       "count": 44
     },
     {
-      "host": "www.toronto.ca",
+      "host": "tpl.bibliocommons.com",
       "count": 44
     },
     {
@@ -100,27 +144,43 @@
       "count": 44
     },
     {
-      "host": "doi.org",
+      "host": "repaircafetoronto.ca",
       "count": 42
     },
     {
-      "host": "www.reddit.com",
-      "count": 42
-    },
-    {
-      "host": "tpl.bibliocommons.com",
-      "count": 42
+      "host": "www.ontario.ca",
+      "count": 41
     },
     {
       "host": "calendly.com",
       "count": 40
     },
     {
-      "host": "repaircafetoronto.ca",
+      "host": "hotdocs.ca",
       "count": 40
     },
     {
+      "host": "assets-us-01.kc-usercontent.com",
+      "count": 39
+    },
+    {
+      "host": "www.e-rara.ch",
+      "count": 36
+    },
+    {
+      "host": "www.youtube.com",
+      "count": 34
+    },
+    {
       "host": "www.imdb.com",
+      "count": 34
+    },
+    {
+      "host": "agakhanmuseum.org",
+      "count": 34
+    },
+    {
+      "host": "www.rom.on.ca",
       "count": 34
     },
     {
@@ -129,6 +189,18 @@
     },
     {
       "host": "montreal.ca",
+      "count": 34
+    },
+    {
+      "host": "www.cambridge.ca",
+      "count": 34
+    },
+    {
+      "host": "tranzac.org",
+      "count": 32
+    },
+    {
+      "host": "www.nobelprize.org",
       "count": 32
     },
     {
@@ -136,24 +208,16 @@
       "count": 32
     },
     {
-      "host": "www.cca.qc.ca",
+      "host": "festivalofauthors.ca",
+      "count": 30
+    },
+    {
+      "host": "www.doorsopenontario.on.ca",
       "count": 30
     },
     {
       "host": "improvisationinstitute.ca",
       "count": 30
-    },
-    {
-      "host": "hotdocs.ca",
-      "count": 30
-    },
-    {
-      "host": "tranzac.org",
-      "count": 30
-    },
-    {
-      "host": "harbourfrontcentre.com",
-      "count": 28
     },
     {
       "host": "empoweringthespirit.ca",
@@ -162,10 +226,6 @@
     {
       "host": "www.khanacademy.org",
       "count": 28
-    },
-    {
-      "host": "www.youtube.com",
-      "count": 26
     },
     {
       "host": "youtu.be",
@@ -180,68 +240,8 @@
       "count": 26
     },
     {
-      "host": "agakhanmuseum.org",
-      "count": 24
-    },
-    {
-      "host": "philevents.org",
-      "count": 24
-    },
-    {
-      "host": "www.paricilademocratie.com",
-      "count": 24
-    },
-    {
-      "host": "baddogtheatre.com",
-      "count": 22
-    },
-    {
-      "host": "www.doorsopenontario.on.ca",
-      "count": 22
-    },
-    {
-      "host": "www.rcmusic.com",
-      "count": 22
-    },
-    {
-      "host": "ibo.org",
-      "count": 21
-    },
-    {
-      "host": "ago.ca",
-      "count": 20
-    },
-    {
-      "host": "benefitshow.net",
-      "count": 20
-    },
-    {
-      "host": "www.readwritethink.org",
-      "count": 20
-    },
-    {
-      "host": "sjsmiddleschool.weebly.com",
-      "count": 20
-    },
-    {
-      "host": "www.alloprof.qc.ca",
-      "count": 20
-    },
-    {
-      "host": "www.veterans.gc.ca",
-      "count": 20
-    },
-    {
-      "host": "education.historicacanada.ca",
-      "count": 20
-    },
-    {
-      "host": "www.docsteach.org",
-      "count": 20
-    },
-    {
-      "host": "indigenousfoundations.arts.ubc.ca",
-      "count": 20
+      "host": "www.canadianstage.com",
+      "count": 26
     }
   ],
   "importantSample": [
@@ -716,9 +716,19 @@
       "host": "downsviewpark.ca"
     },
     {
+      "source": "polymythseminars/events/0cc0dee6936c/index.html",
+      "href": "https://festivalofauthors.ca/festival/",
+      "host": "festivalofauthors.ca"
+    },
+    {
       "source": "polymythseminars/events/11dda066354e/index.html",
       "href": "https://www.toronto.ca/explore-enjoy/festivals-events/indigenous-arts-festival/",
       "host": "www.toronto.ca"
+    },
+    {
+      "source": "polymythseminars/events/13-going-on-30-the-musical-2026-11-24/index.html",
+      "href": "https://www.mirvish.com/shows/13-going-on-30",
+      "host": "www.mirvish.com"
     },
     {
       "source": "polymythseminars/events/1ce636088711/index.html",
@@ -746,13 +756,18 @@
       "host": "summerworks.ca"
     },
     {
+      "source": "polymythseminars/events/2736bd47af82/index.html",
+      "href": "https://www.luminatofestival.com/play-dead",
+      "host": "www.luminatofestival.com"
+    },
+    {
       "source": "polymythseminars/events/2c6865c009bf/index.html",
       "href": "https://learn.utoronto.ca/university-lecture-series",
       "host": "learn.utoronto.ca"
     },
     {
       "source": "polymythseminars/events/3018f2437e1f/index.html",
-      "href": "https://www.toronto.ca/explore-enjoy/festivals-events/nuitblanche/",
+      "href": "https://www.toronto.ca/news/nuit-blanches-20th-anniversary-edition-features-new-commissions-and-remounts-of-iconic-past-works/",
       "host": "www.toronto.ca"
     },
     {
@@ -767,6 +782,11 @@
     },
     {
       "source": "polymythseminars/events/472ca2aa930b/index.html",
+      "href": "https://harbourfrontcentre.com/event/garden-rhythms-taiko-among-the-trees-smig-2026/",
+      "host": "harbourfrontcentre.com"
+    },
+    {
+      "source": "polymythseminars/events/48a8baf2050f/index.html",
       "href": "https://harbourfrontcentre.com/series/summer-music-in-the-garden/",
       "host": "harbourfrontcentre.com"
     },
@@ -777,13 +797,18 @@
     },
     {
       "source": "polymythseminars/events/55a6ad318e19/index.html",
-      "href": "https://harbourfrontcentre.com/series/summer-music-in-the-garden/",
+      "href": "https://harbourfrontcentre.com/event/and-still-we-sing-walk-together-children-smig-2026/",
       "host": "harbourfrontcentre.com"
     },
     {
       "source": "polymythseminars/events/5efce8fea021/index.html",
       "href": "https://summerworks.ca/show/le-concierge/",
       "host": "summerworks.ca"
+    },
+    {
+      "source": "polymythseminars/events/5fd96f93aff6/index.html",
+      "href": "https://www.luminatofestival.com/lovin--you",
+      "host": "www.luminatofestival.com"
     },
     {
       "source": "polymythseminars/events/7a63d8fd5e8c/index.html",
@@ -811,8 +836,18 @@
       "host": "osheaga.com"
     },
     {
+      "source": "polymythseminars/events/a-year-with-frog-and-toad-shaw-festival-2026-holid-2026-11-15/index.html",
+      "href": "https://www.shawfest.com/playbill/a-year-with-frog-and-toad/",
+      "host": "www.shawfest.com"
+    },
+    {
+      "source": "polymythseminars/events/a0a5a2cffba5/index.html",
+      "href": "https://www.luminatofestival.com/PennTeller",
+      "host": "www.luminatofestival.com"
+    },
+    {
       "source": "polymythseminars/events/a49ab7357b76/index.html",
-      "href": "https://harbourfrontcentre.com/series/summer-music-in-the-garden/",
+      "href": "https://harbourfrontcentre.com/event/the-sovereignty-of-song-smig-2026/",
       "host": "harbourfrontcentre.com"
     },
     {
@@ -821,13 +856,33 @@
       "host": "learn.utoronto.ca"
     },
     {
+      "source": "polymythseminars/events/aar-southeast-region-2027-annual-meeting-2026/index.html",
+      "href": "https://relse.org/call-for-papers",
+      "host": "relse.org"
+    },
+    {
+      "source": "polymythseminars/events/abaa54f489fb/index.html",
+      "href": "https://www.luminatofestival.com/philip-glass-ensemble",
+      "host": "www.luminatofestival.com"
+    },
+    {
       "source": "polymythseminars/events/absolutely-interdisciplinary-2026-2026-05-13/index.html",
       "href": "https://www.artsci.utoronto.ca/events/absolutely-interdisciplinary-2026",
       "host": "www.artsci.utoronto.ca"
     },
     {
+      "source": "polymythseminars/events/acla-2027-houston-meeting/index.html",
+      "href": "https://www.acla.org/annual-meeting/conference-faqs",
+      "host": "www.acla.org"
+    },
+    {
       "source": "polymythseminars/events/acla-2027-proposals/index.html",
       "href": "https://www.acla.org/seminars",
+      "host": "www.acla.org"
+    },
+    {
+      "source": "polymythseminars/events/acla-2027-virtual-meeting/index.html",
+      "href": "https://www.acla.org/annual-meeting/conference-faqs",
       "host": "www.acla.org"
     },
     {
@@ -839,6 +894,21 @@
       "source": "polymythseminars/events/adina-talve-goodman-fellowship-2026/index.html",
       "href": "https://one-story.com/learn/fellowship/",
       "host": "one-story.com"
+    },
+    {
+      "source": "polymythseminars/events/aga-khan-museum-artist-talk-and-demonstration-2026-05-16/index.html",
+      "href": "https://agakhanmuseum.org/whats-on/hammered-sura-desai-talk/",
+      "host": "agakhanmuseum.org"
+    },
+    {
+      "source": "polymythseminars/events/aga-khan-museum-artist-talk-and-demonstration-2026-05-17/index.html",
+      "href": "https://agakhanmuseum.org/whats-on/hammered-amiri-zhang-talk/",
+      "host": "agakhanmuseum.org"
+    },
+    {
+      "source": "polymythseminars/events/aga-khan-museum-crossing-traditions-cimbalom-and-s-2026-05-12/index.html",
+      "href": "https://agakhanmuseum.org/whats-on/hammered-cimbalom-santoor/",
+      "host": "agakhanmuseum.org"
     },
     {
       "source": "polymythseminars/events/ago-introduction-to-everything-fall-2026/index.html",
@@ -861,6 +931,11 @@
       "host": "ago.ca"
     },
     {
+      "source": "polymythseminars/events/aia-field-school-scholarship-2027/index.html",
+      "href": "https://www.archaeological.org/grant/waldbaum-scholarship/",
+      "host": "www.archaeological.org"
+    },
+    {
       "source": "polymythseminars/events/aia-manglisi-archaeological-field-school-2027/index.html",
       "href": "https://www.archaeological.org/fieldwork/manglisi-archaeological-field-school-georgia/",
       "host": "www.archaeological.org"
@@ -871,6 +946,11 @@
       "host": "www.archaeological.org"
     },
     {
+      "source": "polymythseminars/events/all-s-well-2026-11-24/index.html",
+      "href": "https://soulpepper.ca/whats-on/alls-well-at-crows-theatre/",
+      "host": "soulpepper.ca"
+    },
+    {
       "source": "polymythseminars/events/allegheny-review-2026/index.html",
       "href": "https://allegheny.edu/publications/allegheny-review/",
       "host": "allegheny.edu"
@@ -879,6 +959,11 @@
       "source": "polymythseminars/events/alumni-donors-lecture-leadership-lessons-from-rome-2026-04-23/index.html",
       "href": "https://www.classics.utoronto.ca/events/alumni-donors-lecture-emma-dench-harvard-university",
       "host": "www.classics.utoronto.ca"
+    },
+    {
+      "source": "polymythseminars/events/amadeus-shaw-festival-2026-2026-05-26/index.html",
+      "href": "https://www.shawfest.com/playbill/amadeus/",
+      "host": "www.shawfest.com"
     },
     {
       "source": "polymythseminars/events/american-academy-in-rome-rome-prize-projected-2026-11-01-2894fc00/index.html",
@@ -921,6 +1006,16 @@
       "host": "philosophy.utoronto.ca"
     },
     {
+      "source": "polymythseminars/events/annular-solar-eclipse-2026-02-17/index.html",
+      "href": "https://eclipse.gsfc.nasa.gov/OH/OH2026.html#SE2026Feb17A",
+      "host": "eclipse.gsfc.nasa.gov"
+    },
+    {
+      "source": "polymythseminars/events/annular-solar-eclipse-2027-02-06/index.html",
+      "href": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html#SE2027Feb06A",
+      "host": "eclipse.gsfc.nasa.gov"
+    },
+    {
       "source": "polymythseminars/events/apa-eastern-2028-submissions/index.html",
       "href": "https://my.apaonline.org/events/event-description?CalendarEventKey=f2546a8a-ab55-4b84-b9d7-019a6ef43466&amp;Home=%2Fevents%2Fcalendar",
       "host": "my.apaonline.org"
@@ -939,6 +1034,11 @@
       "source": "polymythseminars/events/apa-pacific-2027-submissions/index.html",
       "href": "https://www.apaonline.org/events/EventDetails.aspx?id=2009785",
       "host": "www.apaonline.org"
+    },
+    {
+      "source": "polymythseminars/events/aporia-st-andrews-2027-watch/index.html",
+      "href": "https://ojs.st-andrews.ac.uk/index.php/aporia",
+      "host": "ojs.st-andrews.ac.uk"
     },
     {
       "source": "polymythseminars/events/applied-philosophy-postdoc-2027/index.html",
@@ -961,6 +1061,11 @@
       "host": "www.anthropology.utoronto.ca"
     },
     {
+      "source": "polymythseminars/events/ariadne-auf-naxos-r-strauss-2027-02-04/index.html",
+      "href": "https://www.coc.ca/tickets/2627-season/ariadne-auf-naxos",
+      "host": "www.coc.ca"
+    },
+    {
       "source": "polymythseminars/events/asa-midyear-methodology-meeting-2026-04-24/index.html",
       "href": "https://www.sociology.utoronto.ca/events/asa-midyear-methodology-meeting-university-toronto",
       "host": "www.sociology.utoronto.ca"
@@ -971,9 +1076,19 @@
       "host": "aynrand.org"
     },
     {
+      "source": "polymythseminars/events/azrieli-postdoctoral-2027/index.html",
+      "href": "https://azrielifoundation.org/fellows/internationalpostdoctoral/",
+      "host": "azrielifoundation.org"
+    },
+    {
       "source": "polymythseminars/events/b36ec2702947/index.html",
       "href": "https://www.kingstonwritersfest.ca/2026-festival/",
       "host": "www.kingstonwritersfest.ca"
+    },
+    {
+      "source": "polymythseminars/events/b55174632dbf/index.html",
+      "href": "https://festivalofauthors.ca/event/tifa-presents-r-f-kuang/",
+      "host": "festivalofauthors.ca"
     },
     {
       "source": "polymythseminars/events/backus-war-of-1812-reenactment-2026/index.html",
@@ -1086,6 +1201,11 @@
       "host": "www.rom.on.ca"
     },
     {
+      "source": "polymythseminars/events/beethoven-s-fifth-angela-hewitt-2026-10-08/index.html",
+      "href": "https://www.tso.ca/concerts-and-events/events/beethovens-fifth",
+      "host": "www.tso.ca"
+    },
+    {
       "source": "polymythseminars/events/bennington-young-writers-awards-2026/index.html",
       "href": "https://www.bennington.edu/events/bennington-young-creators-awards/bennington-young-writers-awards",
       "host": "www.bennington.edu"
@@ -1094,6 +1214,16 @@
       "source": "polymythseminars/events/berggruen-prize-essay-2026/index.html",
       "href": "https://berggruen.org/essay-competition-open",
       "host": "berggruen.org"
+    },
+    {
+      "source": "polymythseminars/events/berkeley-essay-prize-2026/index.html",
+      "href": "https://www.sas.rochester.edu/phl/about/prize.html",
+      "host": "www.sas.rochester.edu"
+    },
+    {
+      "source": "polymythseminars/events/berkeley-essay-prize-2027-result/index.html",
+      "href": "https://www.sas.rochester.edu/phl/about/prize.html",
+      "host": "www.sas.rochester.edu"
     },
     {
       "source": "polymythseminars/events/beyond-earth-a-conversation-on-artemis-leadership--2026-06-24/index.html",
@@ -1129,6 +1259,11 @@
       "source": "polymythseminars/events/breakthrough-junior-challenge-2026-submission/index.html",
       "href": "https://breakthroughjuniorchallenge.org/enter",
       "host": "breakthroughjuniorchallenge.org"
+    },
+    {
+      "source": "polymythseminars/events/brian-groombridge-first-ago-solo-exhibition-2026-09-12/index.html",
+      "href": "https://ago.ca/exhibitions/brian-groombridge-new-models-measurement",
+      "host": "ago.ca"
     },
     {
       "source": "polymythseminars/events/british-legends-hamilton-benefit-2026/index.html",
@@ -1176,6 +1311,11 @@
       "host": "canadacouncil.ca"
     },
     {
+      "source": "polymythseminars/events/canada-milton-seminar-xix-2026-05-08/index.html",
+      "href": "https://accute.ca/2025/12/04/canada-milton-seminar-xix/",
+      "host": "accute.ca"
+    },
+    {
       "source": "polymythseminars/events/canada-wide-science-fair-2027/index.html",
       "href": "https://cwsf-espc.ca/visit/",
       "host": "cwsf-espc.ca"
@@ -1199,6 +1339,26 @@
       "source": "polymythseminars/events/canadian-economics-association-2027-conference/index.html",
       "href": "https://www.economics.ca/annual-meeting",
       "host": "www.economics.ca"
+    },
+    {
+      "source": "polymythseminars/events/canadian-geographic-challenge-2027-series/index.html",
+      "href": "https://challenge.canadiangeographic.ca/about-the-challenge/rules-and-regulations/",
+      "host": "challenge.canadiangeographic.ca"
+    },
+    {
+      "source": "polymythseminars/events/canadian-geographic-challenge-level-1-2027-watch/index.html",
+      "href": "https://challenge.canadiangeographic.ca/about-the-challenge/rules-and-regulations/",
+      "host": "challenge.canadiangeographic.ca"
+    },
+    {
+      "source": "polymythseminars/events/canadian-geographic-challenge-level-2-2027-watch/index.html",
+      "href": "https://challenge.canadiangeographic.ca/about-the-challenge/rules-and-regulations/",
+      "host": "challenge.canadiangeographic.ca"
+    },
+    {
+      "source": "polymythseminars/events/canadian-geographic-challenge-level-3-2027-watch/index.html",
+      "href": "https://challenge.canadiangeographic.ca/about-the-challenge/rules-and-regulations/",
+      "host": "challenge.canadiangeographic.ca"
     },
     {
       "source": "polymythseminars/events/canadian-life-sciences-networking-reception-2026-05-13/index.html",
@@ -1356,6 +1516,11 @@
       "host": "www.atiner.gr"
     },
     {
+      "source": "polymythseminars/events/cfp-international-association-for-philosophy-of-time-eastern-2026-07-03/index.html",
+      "href": "https://www.philtimesociety.com/calls-for-papers/",
+      "host": "www.philtimesociety.com"
+    },
+    {
       "source": "polymythseminars/events/cfp-toronto-workshop-on-moral-psychology-and-moral-2026-07-01/index.html",
       "href": "https://philevents.org/event/show/147097",
       "host": "philevents.org"
@@ -1396,6 +1561,11 @@
       "host": "www.cigionline.org"
     },
     {
+      "source": "polymythseminars/events/cinderella-holiday-panto-2026-12-05/index.html",
+      "href": "https://www.canadianstage.com/shows-events/season/cinderella",
+      "host": "www.canadianstage.com"
+    },
+    {
       "source": "polymythseminars/events/cjf-emerging-news-voices-2026-deadline/index.html",
       "href": "https://cjf-fjc.ca/emerging-news-voices/",
       "host": "cjf-fjc.ca"
@@ -1404,6 +1574,11 @@
       "source": "polymythseminars/events/cnib-braille-creative-writing-contest-2027/index.html",
       "href": "https://www.cnib.ca/en/about-contest",
       "host": "www.cnib.ca"
+    },
+    {
+      "source": "polymythseminars/events/coc-centre-stage-ensemble-studio-competition-gala-2026-10-22/index.html",
+      "href": "https://www.coc.ca/tickets/2627-season/centre-stage",
+      "host": "www.coc.ca"
     },
     {
       "source": "polymythseminars/events/concepcion-teaching-prize-2026/index.html",
@@ -1656,6 +1831,11 @@
       "host": "www.concordia.ca"
     },
     {
+      "source": "polymythseminars/events/concours-philosopher-2027-watch/index.html",
+      "href": "https://www.concoursphilosopher.org/%C3%A9tudiant-e-s/pour-participer",
+      "host": "www.concoursphilosopher.org"
+    },
+    {
       "source": "polymythseminars/events/congress-humanities-social-sciences-2027/index.html",
       "href": "https://www.federationhss.ca/en/congress/congress-2027",
       "host": "www.federationhss.ca"
@@ -1664,6 +1844,36 @@
       "source": "polymythseminars/events/connecther-film-festival-2026-deadline/index.html",
       "href": "https://connectherfilmfest.org/submit/",
       "host": "connectherfilmfest.org"
+    },
+    {
+      "source": "polymythseminars/events/connectur-2027-online/index.html",
+      "href": "https://www.cur.org/events-services/connectur/",
+      "host": "www.cur.org"
+    },
+    {
+      "source": "polymythseminars/events/connectur-2027-onsite/index.html",
+      "href": "https://www.cur.org/events-services/connectur/",
+      "host": "www.cur.org"
+    },
+    {
+      "source": "polymythseminars/events/connectur-2027-submission-deadline/index.html",
+      "href": "https://www.cur.org/events-services/connectur/",
+      "host": "www.cur.org"
+    },
+    {
+      "source": "polymythseminars/events/connectur-2027-submissions-open/index.html",
+      "href": "https://www.cur.org/events-services/connectur/",
+      "host": "www.cur.org"
+    },
+    {
+      "source": "polymythseminars/events/cos-fan-tutte-mozart-2026-10-03/index.html",
+      "href": "https://www.coc.ca/tickets/2627-season/cosi-fan-tutte",
+      "host": "www.coc.ca"
+    },
+    {
+      "source": "polymythseminars/events/counter-strike-2-ewc-2026-digital-broadcast/index.html",
+      "href": "https://esportsworldcup.com/en/news/prize-pool-and-full-game-schedule",
+      "host": "esportsworldcup.com"
     },
     {
       "source": "polymythseminars/events/country-greats-brantford-benefit-2026/index.html",
@@ -1691,9 +1901,24 @@
       "host": "www.canadianstage.com"
     },
     {
+      "source": "polymythseminars/events/crilcq-scholarships-2026-27/index.html",
+      "href": "https://crilcq.org/actualites/concours-de-bourses-2026-2027-de-la-chaire-de-recherche-en-histoire-culturelle-des-pratiques-non-dominantes/",
+      "host": "crilcq.org"
+    },
+    {
       "source": "polymythseminars/events/critical-feminist-histories-2026/index.html",
       "href": "https://niche-canada.org/2026/03/20/call-for-papers-critical-feminist-histories-in-canada/",
       "host": "niche-canada.org"
+    },
+    {
+      "source": "polymythseminars/events/crossfire-ewc-2026-digital-broadcast/index.html",
+      "href": "https://esportsworldcup.com/en/news/prize-pool-and-full-game-schedule",
+      "host": "esportsworldcup.com"
+    },
+    {
+      "source": "polymythseminars/events/crossing-traditions-cimbalom-and-santoor-in-dialog-2026-05-16/index.html",
+      "href": "https://agakhanmuseum.org/whats-on/hammered-cimbalom-santoor/",
+      "host": "agakhanmuseum.org"
     },
     {
       "source": "polymythseminars/events/crystal-jukebox-barrie-benefit-2026/index.html",
@@ -1709,6 +1934,11 @@
       "source": "polymythseminars/events/d01293323905/index.html",
       "href": "https://www.kingstonwritersfest.ca/advanced-workshop-for-stage-or-screen/",
       "host": "www.kingstonwritersfest.ca"
+    },
+    {
+      "source": "polymythseminars/events/d13a12bba177/index.html",
+      "href": "https://festivalofauthors.ca/event/in-conversation-with-maggie-ofarrell/",
+      "host": "festivalofauthors.ca"
     },
     {
       "source": "polymythseminars/events/dae6c0d27ea4/index.html",
@@ -1741,14 +1971,54 @@
       "host": "dc-canada.ca"
     },
     {
+      "source": "polymythseminars/events/de-profundis-oscar-wilde-in-jail-2026-11-03/index.html",
+      "href": "https://soulpepper.ca/whats-on/de-profundis-oscar-wilde-in-jail/",
+      "host": "soulpepper.ca"
+    },
+    {
       "source": "polymythseminars/events/dead-by-daylight-10th-anniversary-twitch-watch-parties-2026-06-14/index.html",
       "href": "https://meetups.twitch.tv/events/details/twitch-creator-organized-and-powered-by-twitch-presents-official-dead-by-daylight-10-year-anniversary-community-meetup-watch-parties-powered-by-twitch/",
       "host": "meetups.twitch.tv"
     },
     {
+      "source": "polymythseminars/events/dee27d9f5a83/index.html",
+      "href": "https://www.luminatofestival.com/katma",
+      "host": "www.luminatofestival.com"
+    },
+    {
+      "source": "polymythseminars/events/democracyxchange-summit-2026-dxc26-side-by-side-bu-2026-04-16/index.html",
+      "href": "https://www.democracyxchange.org/event-details/dxc26",
+      "host": "www.democracyxchange.org"
+    },
+    {
       "source": "polymythseminars/events/dhrupad-vocal-recital-by-pt-uday-bhawalkar-2026-05-30/index.html",
       "href": "https://agakhanmuseum.org/whats-on/dhrupad-vocal-recital/",
       "host": "agakhanmuseum.org"
+    },
+    {
+      "source": "polymythseminars/events/diamond-challenge-2027-advancing-teams/index.html",
+      "href": "https://diamondchallenge.org/competition/",
+      "host": "diamondchallenge.org"
+    },
+    {
+      "source": "polymythseminars/events/diamond-challenge-2027-deadline/index.html",
+      "href": "https://diamondchallenge.org/competition/",
+      "host": "diamondchallenge.org"
+    },
+    {
+      "source": "polymythseminars/events/diamond-challenge-2027-finalists/index.html",
+      "href": "https://diamondchallenge.org/competition/",
+      "host": "diamondchallenge.org"
+    },
+    {
+      "source": "polymythseminars/events/diamond-challenge-2027-opens/index.html",
+      "href": "https://diamondchallenge.org/competition/",
+      "host": "diamondchallenge.org"
+    },
+    {
+      "source": "polymythseminars/events/diamond-challenge-summit-2027/index.html",
+      "href": "https://diamondchallenge.org/competition/",
+      "host": "diamondchallenge.org"
     },
     {
       "source": "polymythseminars/events/diego-marcon-2026-06-05/index.html",
@@ -1761,6 +2031,11 @@
       "host": "adho.org"
     },
     {
+      "source": "polymythseminars/events/diverse-minds-manitoba-2027/index.html",
+      "href": "https://bnaibrith.ca/diverseminds/",
+      "host": "bnaibrith.ca"
+    },
+    {
       "source": "polymythseminars/events/does-canada-need-a-foreign-intelligence-agency-2026-04-20/index.html",
       "href": "https://munkschool.utoronto.ca/event/does-canada-need-foreign-intelligence-agency",
       "host": "munkschool.utoronto.ca"
@@ -1771,9 +2046,24 @@
       "host": "www.doorsopenontario.on.ca"
     },
     {
+      "source": "polymythseminars/events/doors-open-aurora-2026/index.html",
+      "href": "https://www.doorsopenontario.on.ca/pages/events/aurora",
+      "host": "www.doorsopenontario.on.ca"
+    },
+    {
+      "source": "polymythseminars/events/doors-open-barrie-2026/index.html",
+      "href": "https://www.doorsopenontario.on.ca/pages/events/barrie",
+      "host": "www.doorsopenontario.on.ca"
+    },
+    {
       "source": "polymythseminars/events/doors-open-belleville-2026/index.html",
       "href": "https://www.doorsopenontario.on.ca/pages/events/belleville",
       "host": "www.doorsopenontario.on.ca"
+    },
+    {
+      "source": "polymythseminars/events/doors-open-guelph-2026/index.html",
+      "href": "https://guelph.ca/living/arts-and-culture/doors-open-guelph",
+      "host": "guelph.ca"
     },
     {
       "source": "polymythseminars/events/doors-open-hamilton-2026/index.html",
@@ -1783,6 +2073,16 @@
     {
       "source": "polymythseminars/events/doors-open-kawartha-lakes-2026/index.html",
       "href": "https://www.doorsopenontario.on.ca/pages/events/kawartha-lakes",
+      "host": "www.doorsopenontario.on.ca"
+    },
+    {
+      "source": "polymythseminars/events/doors-open-london-2026/index.html",
+      "href": "https://www.doorsopenontario.on.ca/pages/events/london",
+      "host": "www.doorsopenontario.on.ca"
+    },
+    {
+      "source": "polymythseminars/events/doors-open-oshawa-2026/index.html",
+      "href": "https://www.doorsopenontario.on.ca/pages/events/oshawa",
       "host": "www.doorsopenontario.on.ca"
     },
     {
@@ -1861,9 +2161,29 @@
       "host": "www.kingstonwritersfest.ca"
     },
     {
+      "source": "polymythseminars/events/elf-in-concert-2026-12-03/index.html",
+      "href": "https://www.tso.ca/concerts-and-events/events/elf-in-concert",
+      "host": "www.tso.ca"
+    },
+    {
       "source": "polymythseminars/events/elizabeth-heaton-ma-thesis-defence-the-shaping-of--2026-04-23/index.html",
       "href": "https://www.uoguelph.ca/arts/history/events/elizabeth-heaton-thesis-defence",
       "host": "www.uoguelph.ca"
+    },
+    {
+      "source": "polymythseminars/events/emergence-silent-screen-2026-11-13/index.html",
+      "href": "https://national.ballet.ca/productions/silent-screen-and-emergence/",
+      "host": "national.ballet.ca"
+    },
+    {
+      "source": "polymythseminars/events/empire-of-wild-world-premiere-2027-05-01/index.html",
+      "href": "https://www.coc.ca/tickets/2627-season/empire-of-wild",
+      "host": "www.coc.ca"
+    },
+    {
+      "source": "polymythseminars/events/esports-world-cup-2026-digital-broadcast/index.html",
+      "href": "https://esportsworldcup.com/en/news/prize-pool-and-full-game-schedule",
+      "host": "esportsworldcup.com"
     },
     {
       "source": "polymythseminars/events/esse-young-critics-2027-watch/index.html",
@@ -1971,9 +2291,19 @@
       "host": "gallaudet.edu"
     },
     {
+      "source": "polymythseminars/events/game-on-exhibition-2026-04-03/index.html",
+      "href": "https://agakhanmuseum.org/whats-on/game-on/",
+      "host": "agakhanmuseum.org"
+    },
+    {
       "source": "polymythseminars/events/games-for-change-student-challenge-2027-watch/index.html",
       "href": "https://learn.gamesforchange.org/student-challenge",
       "host": "learn.gamesforchange.org"
+    },
+    {
+      "source": "polymythseminars/events/getty-scholar-grants-projected-2026-10-01-409d574a/index.html",
+      "href": "https://www.getty.edu/projects/getty-scholars-program/",
+      "host": "www.getty.edu"
     },
     {
       "source": "polymythseminars/events/glengarry-war-of-1812-reenactment-2026/index.html",
@@ -2014,6 +2344,11 @@
       "source": "polymythseminars/events/grand-evolution-kingston-benefit-2026/index.html",
       "href": "https://benefitshow.net/event/grand-evolution-in-kingston/",
       "host": "benefitshow.net"
+    },
+    {
+      "source": "polymythseminars/events/greenventure-laidlaw-rain-garden-club-2026/index.html",
+      "href": "https://www.greenventure.ca/urbangardenclub_july23",
+      "host": "www.greenventure.ca"
     },
     {
       "source": "polymythseminars/events/guelph-colloquium-archive-archiving-improvisatory-2026-09-11/index.html",
@@ -2106,23 +2441,28 @@
       "host": "teens.hpl.ca"
     },
     {
+      "source": "polymythseminars/events/handel-s-messiah-toronto-mendelssohn-choir-2026-12-15/index.html",
+      "href": "https://www.tso.ca/concerts-and-events/events/messiah",
+      "host": "www.tso.ca"
+    },
+    {
       "source": "polymythseminars/events/harbourfront-dancing-on-square-2026/index.html",
       "href": "https://harbourfrontcentre.com/series/dancing-on-the-square/",
       "host": "harbourfrontcentre.com"
     },
     {
       "source": "polymythseminars/events/harbourfront-dancing-on-square-2026-08-19/index.html",
-      "href": "https://harbourfrontcentre.com/series/dancing-on-the-square/",
+      "href": "https://harbourfrontcentre.com/event/cajun-with-tom-myra-dancing-on-the-square-2026/",
       "host": "harbourfrontcentre.com"
     },
     {
       "source": "polymythseminars/events/harbourfront-dancing-on-square-2026-08-26/index.html",
-      "href": "https://harbourfrontcentre.com/series/dancing-on-the-square/",
+      "href": "https://harbourfrontcentre.com/event/lindy-hop-dancing-on-the-square-2026/",
       "host": "harbourfrontcentre.com"
     },
     {
       "source": "polymythseminars/events/harbourfront-dancing-on-square-2026-09-02/index.html",
-      "href": "https://harbourfrontcentre.com/series/dancing-on-the-square/",
+      "href": "https://harbourfrontcentre.com/event/scottish-country-dance-dancing-on-the-square-2026/",
       "host": "harbourfrontcentre.com"
     },
     {
@@ -2164,6 +2504,16 @@
       "source": "polymythseminars/events/hayv-kahraman-nabog-2026-03-10/index.html",
       "href": "https://agakhanmuseum.org/whats-on/hayv-kahraman/",
       "host": "agakhanmuseum.org"
+    },
+    {
+      "source": "polymythseminars/events/heartbreak-house-shaw-festival-2026-2026-05-26/index.html",
+      "href": "https://www.shawfest.com/playbill/heartbreak-house/",
+      "host": "www.shawfest.com"
+    },
+    {
+      "source": "polymythseminars/events/hell-s-kitchen-2026-09-23/index.html",
+      "href": "https://www.mirvish.com/shows/hells-kitchen",
+      "host": "www.mirvish.com"
     },
     {
       "source": "polymythseminars/events/heritage-fairs-2027-parent/index.html",
@@ -2321,6 +2671,36 @@
       "host": "www.history.org.uk"
     },
     {
+      "source": "polymythseminars/events/historical-thinking-institute-2026/index.html",
+      "href": "https://www.canadashistory.ca/education/professional-learning/virtual-historical-thinking",
+      "host": "www.canadashistory.ca"
+    },
+    {
+      "source": "polymythseminars/events/hot-docs-2027-early-deadline/index.html",
+      "href": "https://hotdocs.ca/industry/submit-a-film",
+      "host": "hotdocs.ca"
+    },
+    {
+      "source": "polymythseminars/events/hot-docs-2027-festival/index.html",
+      "href": "https://hotdocs.ca/industry/submit-a-film",
+      "host": "hotdocs.ca"
+    },
+    {
+      "source": "polymythseminars/events/hot-docs-2027-late-deadline/index.html",
+      "href": "https://hotdocs.ca/industry/submit-a-film",
+      "host": "hotdocs.ca"
+    },
+    {
+      "source": "polymythseminars/events/hot-docs-2027-regular-deadline/index.html",
+      "href": "https://hotdocs.ca/industry/submit-a-film",
+      "host": "hotdocs.ca"
+    },
+    {
+      "source": "polymythseminars/events/hot-docs-2027-submissions-open/index.html",
+      "href": "https://hotdocs.ca/industry/submit-a-film",
+      "host": "hotdocs.ca"
+    },
+    {
       "source": "polymythseminars/events/hot-docs-antidiva-carole-pope-director-q-and-a-2026-08-16/index.html",
       "href": "https://boxoffice.hotdocs.ca/websales/pages/info.aspx?epguid=a2104450-7e47-4369-a17d-c247570c3939&amp;evtinfo=637214~cf285ddd-dacb-4f18-89b8-1252c6dcffa6&amp;mdy=8%2F16%2F2026",
       "host": "boxoffice.hotdocs.ca"
@@ -2364,386 +2744,6 @@
       "source": "polymythseminars/events/hot-docs-doc-soup-2026-27/index.html",
       "href": "https://hotdocs.ca/whats-on/doc-soup",
       "host": "hotdocs.ca"
-    },
-    {
-      "source": "polymythseminars/events/hot-docs-doc-soup-2027-01-13-1900/index.html",
-      "href": "https://hotdocs.ca/whats-on/doc-soup",
-      "host": "hotdocs.ca"
-    },
-    {
-      "source": "polymythseminars/events/hot-docs-doc-soup-2027-01-14-1030/index.html",
-      "href": "https://hotdocs.ca/whats-on/doc-soup",
-      "host": "hotdocs.ca"
-    },
-    {
-      "source": "polymythseminars/events/hot-docs-doc-soup-2027-02-03-1900/index.html",
-      "href": "https://hotdocs.ca/whats-on/doc-soup",
-      "host": "hotdocs.ca"
-    },
-    {
-      "source": "polymythseminars/events/hot-docs-doc-soup-2027-02-04-1030/index.html",
-      "href": "https://hotdocs.ca/whats-on/doc-soup",
-      "host": "hotdocs.ca"
-    },
-    {
-      "source": "polymythseminars/events/hot-docs-doc-soup-2027-03-03-1900/index.html",
-      "href": "https://hotdocs.ca/whats-on/doc-soup",
-      "host": "hotdocs.ca"
-    },
-    {
-      "source": "polymythseminars/events/hot-docs-doc-soup-2027-03-04-1030/index.html",
-      "href": "https://hotdocs.ca/whats-on/doc-soup",
-      "host": "hotdocs.ca"
-    },
-    {
-      "source": "polymythseminars/events/hot-docs-doc-soup-2027-04-07-1900/index.html",
-      "href": "https://hotdocs.ca/whats-on/doc-soup",
-      "host": "hotdocs.ca"
-    },
-    {
-      "source": "polymythseminars/events/hot-docs-doc-soup-2027-04-08-1030/index.html",
-      "href": "https://hotdocs.ca/whats-on/doc-soup",
-      "host": "hotdocs.ca"
-    },
-    {
-      "source": "polymythseminars/events/hot-docs-green-valley-director-q-and-a-2026-08-15/index.html",
-      "href": "https://boxoffice.hotdocs.ca/websales/pages/info.aspx?evtinfo=637211~cf285ddd-dacb-4f18-89b8-1252c6dcffa6",
-      "host": "boxoffice.hotdocs.ca"
-    },
-    {
-      "source": "polymythseminars/events/hot-docs-ian-brown-seventy-author-talk-2026-09-03/index.html",
-      "href": "https://boxoffice.hotdocs.ca/websales/pages/info.aspx?evtinfo=643175~cf285ddd-dacb-4f18-89b8-1252c6dcffa6",
-      "host": "boxoffice.hotdocs.ca"
-    },
-    {
-      "source": "polymythseminars/events/hot-docs-nekai-walks-director-subject-q-and-a-2026-08-14/index.html",
-      "href": "https://boxoffice.hotdocs.ca/websales/pages/info.aspx?evtinfo=635512~cf285ddd-dacb-4f18-89b8-1252c6dcffa6",
-      "host": "boxoffice.hotdocs.ca"
-    },
-    {
-      "source": "polymythseminars/events/hot-docs-wild-inside-director-virtual-q-and-a-2026-08-16/index.html",
-      "href": "https://boxoffice.hotdocs.ca/websales/pages/info.aspx?evtinfo=635533~cf285ddd-dacb-4f18-89b8-1252c6dcffa6",
-      "host": "boxoffice.hotdocs.ca"
-    },
-    {
-      "source": "polymythseminars/events/huntington-library-fellowships-projected-2026-11-15-309085c1/index.html",
-      "href": "https://huntington.org/fellowships",
-      "host": "huntington.org"
-    },
-    {
-      "source": "polymythseminars/events/iia-enterprise-risk-management-virtual-conference-2026-09-08/index.html",
-      "href": "https://www.theiia.org/en/events/conference/virtual-conferences/risk-management/",
-      "host": "www.theiia.org"
-    },
-    {
-      "source": "polymythseminars/events/imagine-a-canada-art-and-essay-stream-2027/index.html",
-      "href": "https://nctr.ca/education/imagine-a-canada/art-and-essay-stream/",
-      "host": "nctr.ca"
-    },
-    {
-      "source": "polymythseminars/events/imaginenative-film-media-arts-festival-2026-in-per-2026-06-02/index.html",
-      "href": "https://imaginenative.org/festival/",
-      "host": "imaginenative.org"
-    },
-    {
-      "source": "polymythseminars/events/immerse-philosophy-essay-2026/index.html",
-      "href": "https://www.immerse.education/essay-competition/",
-      "host": "www.immerse.education"
-    },
-    {
-      "source": "polymythseminars/events/indspire-awards-2027/index.html",
-      "href": "https://indspire.ca/events/indspire-awards/",
-      "host": "indspire.ca"
-    },
-    {
-      "source": "polymythseminars/events/inklings-book-contest-2027/index.html",
-      "href": "https://www.younginklings.org/inklingsbookcontest/",
-      "host": "www.younginklings.org"
-    },
-    {
-      "source": "polymythseminars/events/inquiry-network-workshop-2026-04-27/index.html",
-      "href": "https://philevents.org/event/show/139370",
-      "host": "philevents.org"
-    },
-    {
-      "source": "polymythseminars/events/international-congress-on-medieval-studies-kalamazoo-62nd-2026/index.html",
-      "href": "https://icms.confex.com/icms/2027/prelim.cgi/Home/0",
-      "host": "icms.confex.com"
-    },
-    {
-      "source": "polymythseminars/events/international-studies-association-2027-convention-2026/index.html",
-      "href": "https://www.isanet.org/Conferences/ISA2027/Call",
-      "host": "www.isanet.org"
-    },
-    {
-      "source": "polymythseminars/events/isa-world-congress-2027-abstract-deadline/index.html",
-      "href": "https://www.isa-sociology.org/isa-events/xxi-world-congress-of-sociology/congress-guidelines/duties-and-deadlines",
-      "host": "www.isa-sociology.org"
-    },
-    {
-      "source": "polymythseminars/events/isa-world-congress-sociology-2027/index.html",
-      "href": "https://www.isa-sociology.org/isa-events/xxi-world-congress-of-sociology",
-      "host": "www.isa-sociology.org"
-    },
-    {
-      "source": "polymythseminars/events/isaac-virtual-conference-aac-everyday-life-2026/index.html",
-      "href": "https://isaac-online.org/english/news/isaac-virtual-conference-2026-call-for-papers/",
-      "host": "isaac-online.org"
-    },
-    {
-      "source": "polymythseminars/events/isee-essay-contest-2027-watch/index.html",
-      "href": "https://iseepi.org/ethics_and_philosophy_essay_co.php",
-      "host": "iseepi.org"
-    },
-    {
-      "source": "polymythseminars/events/islands-as-other-spaces-in-latin-poetry-workshop-2026-04-24/index.html",
-      "href": "https://www.humanities.utoronto.ca/events/islands-%E2%80%98other%E2%80%99-spaces-latin-poetry",
-      "host": "www.humanities.utoronto.ca"
-    },
-    {
-      "source": "polymythseminars/events/jasna-student-essay-2027-watch/index.html",
-      "href": "https://jasna.org/programs/essay-contest/",
-      "host": "jasna.org"
-    },
-    {
-      "source": "polymythseminars/events/jcb-internships-2027-28-applications-open/index.html",
-      "href": "https://www.paricilademocratie.com/participer/980-stages-de-la-fondation-jean-charles-bonenfant",
-      "host": "www.paricilademocratie.com"
-    },
-    {
-      "source": "polymythseminars/events/jcha-submissions-2026-2027/index.html",
-      "href": "https://cha-shc.ca/publications/cha-journal/",
-      "host": "cha-shc.ca"
-    },
-    {
-      "source": "polymythseminars/events/jea-media-poster-2026-deadline/index.html",
-      "href": "https://jea.org/wp/blog/2026/08/03/media-matters-poster-contest/",
-      "host": "jea.org"
-    },
-    {
-      "source": "polymythseminars/events/kids-world-travel-guide-writing-competition-2026/index.html",
-      "href": "https://www.kids-world-travel-guide.com/writing-competition.html",
-      "host": "www.kids-world-travel-guide.com"
-    },
-    {
-      "source": "polymythseminars/events/kids-write-4-kids-2027/index.html",
-      "href": "https://kidswrite4kids.ripplefoundation.ca/kids-write-4-kids-contest-rules/",
-      "host": "kidswrite4kids.ripplefoundation.ca"
-    },
-    {
-      "source": "polymythseminars/events/lance-ton-balado-2027/index.html",
-      "href": "https://slo.qc.ca/prix-et-concours/lance-ton-balado/",
-      "host": "slo.qc.ca"
-    },
-    {
-      "source": "polymythseminars/events/law-and-society-association-2027-international-meeting-2026/index.html",
-      "href": "https://www.lawandsociety.org/annual-meetings/",
-      "host": "www.lawandsociety.org"
-    },
-    {
-      "source": "polymythseminars/events/library-of-congress-national-book-festival-main-stage-livestream-2026-08-22/index.html",
-      "href": "https://www.loc.gov/events/2026-national-book-festival/festival-information/attendee-guides/attend-virtually/",
-      "host": "www.loc.gov"
-    },
-    {
-      "source": "polymythseminars/events/library-of-congress-national-book-festival-opening-livestream-2026-08-21/index.html",
-      "href": "https://www.loc.gov/events/2026-national-book-festival/festival-information/attendee-guides/attend-virtually/",
-      "host": "www.loc.gov"
-    },
-    {
-      "source": "polymythseminars/events/library-of-congress-national-book-festival-virtual-2026/index.html",
-      "href": "https://www.loc.gov/events/2026-national-book-festival/festival-information/attendee-guides/attend-virtually/",
-      "host": "www.loc.gov"
-    },
-    {
-      "source": "polymythseminars/events/lions-peace-essay-2027-watch/index.html",
-      "href": "https://www.lionsclubs.org/en/member-resource-center/marketing-events/events-programs/international-peace-contests/peace-essay-contest",
-      "host": "www.lionsclubs.org"
-    },
-    {
-      "source": "polymythseminars/events/lydia-kinasewich-mrp-defence-got-raw-milk-pasteuri-2026-04-16/index.html",
-      "href": "https://www.uoguelph.ca/arts/history/events/lydia-kinasewich-mrp-defence",
-      "host": "www.uoguelph.ca"
-    },
-    {
-      "source": "polymythseminars/events/massey-alumni-agm-summer-bbq-2026-07-25/index.html",
-      "href": "https://masseycollege.ca/events/massey-college-alumni-association-agm-summer-bbq/",
-      "host": "masseycollege.ca"
-    },
-    {
-      "source": "polymythseminars/events/massey-house-of-anansi-cbc-massey-book-launch-2026-09-09/index.html",
-      "href": "https://masseycollege.ca/events/house-of-anansi-cbc-massey-book-launch/",
-      "host": "masseycollege.ca"
-    },
-    {
-      "source": "polymythseminars/events/massey-ideas-ideals-civic-responsibility-2026-06-18/index.html",
-      "href": "https://masseycollege.ca/events/ideas-ideals-the-ethics-of-civic-responsibility/",
-      "host": "masseycollege.ca"
-    },
-    {
-      "source": "polymythseminars/events/massey-making-amends-historic-wrongs-book-launch-2026-09-14/index.html",
-      "href": "https://masseycollege.ca/events/making-amends-for-historic-wrongs-by-dr-mayo-moran/",
-      "host": "masseycollege.ca"
-    },
-    {
-      "source": "polymythseminars/events/mccall-macbain-2027-canada-us-deadline/index.html",
-      "href": "https://apply.mccallmacbainscholars.org/apply/",
-      "host": "apply.mccallmacbainscholars.org"
-    },
-    {
-      "source": "polymythseminars/events/mccall-macbain-2027-international-deadline/index.html",
-      "href": "https://mccallmacbainscholars.org/apply/",
-      "host": "mccallmacbainscholars.org"
-    },
-    {
-      "source": "polymythseminars/events/mcgill-fall-convocation-2026/index.html",
-      "href": "https://www.mcgill.ca/graduation/fall-convocation-ceremonies",
-      "host": "www.mcgill.ca"
-    },
-    {
-      "source": "polymythseminars/events/mcgill-fall-convocation-am-2026/index.html",
-      "href": "https://www.mcgill.ca/graduation/fall-convocation-ceremonies",
-      "host": "www.mcgill.ca"
-    },
-    {
-      "source": "polymythseminars/events/mcgill-fall-convocation-pm-2026/index.html",
-      "href": "https://www.mcgill.ca/graduation/fall-convocation-ceremonies",
-      "host": "www.mcgill.ca"
-    },
-    {
-      "source": "polymythseminars/events/mcmaster-philosophy-department-speaker-series-2026-05-04/index.html",
-      "href": "https://philos.humanities.mcmaster.ca/philosophy-department-speaker-series/",
-      "host": "philos.humanities.mcmaster.ca"
-    },
-    {
-      "source": "polymythseminars/events/mcmaster-philosophy-speaker-series-2026-05-08/index.html",
-      "href": "https://philos.humanities.mcmaster.ca/philosophy-department-speaker-series/",
-      "host": "philos.humanities.mcmaster.ca"
-    },
-    {
-      "source": "polymythseminars/events/mcmaster-terri-lynne-defino-author-talk-2026-09-24/index.html",
-      "href": "https://library.mcmaster.ca/events/author-talk-terri-lynne-defino",
-      "host": "library.mcmaster.ca"
-    },
-    {
-      "source": "polymythseminars/events/meta-connect-virtual-livestream-2026/index.html",
-      "href": "https://www.meta.com/connect/",
-      "host": "www.meta.com"
-    },
-    {
-      "source": "polymythseminars/events/metaphysical-society-of-america-2027-meeting-2026/index.html",
-      "href": "https://philevents.org/event/show/148885",
-      "host": "philevents.org"
-    },
-    {
-      "source": "polymythseminars/events/michener-fall-open-house-2026/index.html",
-      "href": "https://michener.ca/announcements-news/michener-fall-open-house-2026/",
-      "host": "michener.ca"
-    },
-    {
-      "source": "polymythseminars/events/michener-orientation-2026/index.html",
-      "href": "https://michener.ca/announcements-news/michener-orientation-2026/",
-      "host": "michener.ca"
-    },
-    {
-      "source": "polymythseminars/events/miles-away-film-screening-and-director-s-panel-2026-04-15/index.html",
-      "href": "https://www.humanities.utoronto.ca/events/miles-away-film-screening-and-directors-panel",
-      "host": "www.humanities.utoronto.ca"
-    },
-    {
-      "source": "polymythseminars/events/mississauga-halal-food-festival-2026-2026-06-12/index.html",
-      "href": "https://halalfoodfest.com/mississauga/",
-      "host": "halalfoodfest.com"
-    },
-    {
-      "source": "polymythseminars/events/mla-2027-convention/index.html",
-      "href": "https://www.mla.org/Events/2027-MLA-Convention",
-      "host": "www.mla.org"
-    },
-    {
-      "source": "polymythseminars/events/mla-2027-convention-just-in-time-sessions-2026/index.html",
-      "href": "https://www.mla.org/Events/Planning-a-Convention-Session/Calls-for-Papers",
-      "host": "www.mla.org"
-    },
-    {
-      "source": "polymythseminars/events/montreal-city-council-fall-2026/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-municipal",
-      "host": "montreal.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-city-council-fall-2026-2026-08-24/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-municipal",
-      "host": "montreal.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-city-council-fall-2026-2026-08-25/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-municipal",
-      "host": "montreal.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-city-council-fall-2026-2026-09-21/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-municipal",
-      "host": "montreal.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-city-council-fall-2026-2026-09-22/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-municipal",
-      "host": "montreal.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-city-council-fall-2026-2026-10-19/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-municipal",
-      "host": "montreal.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-city-council-fall-2026-2026-10-20/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-municipal",
-      "host": "montreal.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-city-council-fall-2026-2026-11-16/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-municipal",
-      "host": "montreal.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-city-council-fall-2026-2026-11-17/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-municipal",
-      "host": "montreal.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-city-council-fall-2026-2026-12-14/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-municipal",
-      "host": "montreal.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-city-council-fall-2026-2026-12-15/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-municipal",
-      "host": "montreal.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-nord-aga-2026-09-24/index.html",
-      "href": "https://tqmn.ca/nos-evenements/assemblee-generale-annuelle-2026/",
-      "host": "tqmn.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-nord-assemblee-de-quartier-2026-02-05/index.html",
-      "href": "https://tqmn.ca/nos-evenements/assemblee-de-quartier/",
-      "host": "tqmn.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-nord-borough-council-fall-2026/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-darrondissement-de-montreal-nord",
-      "host": "montreal.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-nord-borough-council-fall-2026-2026-09-08/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-darrondissement-de-montreal-nord",
-      "host": "montreal.ca"
-    },
-    {
-      "source": "polymythseminars/events/montreal-nord-borough-council-fall-2026-2026-10-06/index.html",
-      "href": "https://montreal.ca/conseils-decisionnels/conseil-darrondissement-de-montreal-nord",
-      "host": "montreal.ca"
     }
   ]
 }

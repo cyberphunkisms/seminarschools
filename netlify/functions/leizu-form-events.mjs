@@ -4,19 +4,7 @@
  * the final confirmation is sent only by cal-booking-webhook after Cal.com
  * creates the appointment. Unpaid enquiries continue to receive a receipt.
  */
-async function sendResend({to, subject, text}){
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM;
-  if(!apiKey || !from) throw new Error('RESEND_API_KEY or RESEND_FROM is not configured.');
-  const payload = {from, to:[to], subject, text};
-  if(process.env.LEIZU_REPLY_TO) payload.reply_to = process.env.LEIZU_REPLY_TO;
-  const res = await fetch('https://api.resend.com/emails', {
-    method:'POST',
-    headers:{Authorization:'Bearer ' + apiKey, 'Content-Type':'application/json'},
-    body:JSON.stringify(payload)
-  });
-  if(!res.ok) throw new Error('Resend returned ' + res.status + ': ' + await res.text());
-}
+import { queueReceipt } from './_leizu-receipts.mjs';
 
 function plain(value){ return String(value || '').trim(); }
 
@@ -65,11 +53,11 @@ export default {
     }
 
     try {
-      await sendResend({to:email, subject, text:body});
+      await queueReceipt({to:email, subject, text:body}, plain(data['intake-id']) || event.id);
     } catch(error) {
-      // Netlify records the verified submission regardless; logging keeps retry
-      // diagnostics in Functions logs without blocking form processing.
+      // Let the platform observe failures, including a failed initial queue write.
       console.error('Leizu form receipt failed:', error);
+      throw error;
     }
   }
 };

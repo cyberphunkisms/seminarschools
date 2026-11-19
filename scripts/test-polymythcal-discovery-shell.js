@@ -4,8 +4,10 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const ROOT = path.resolve(__dirname, '..');
+const assetVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'RELEASE_MANIFEST.json'), 'utf8')).polymythcal_discovery_asset_version;
 const SITE = 'https://seminarschools.com';
 const focused = ['writingclub', 'writingkids', 'writingjuniors', 'writingteens', 'writinggrads', 'university', 'philosophy', 'humanities', 'cfps', 'lectures', 'fellowships'];
 const surfaces = [
@@ -29,10 +31,11 @@ for (const [relative, route, language, kind] of surfaces) {
   const html = read(relative);
   assert.match(html, /data-pm-app="discovery-v2"/, `${relative} mounts Discovery v2`);
   assert.doesNotMatch(html, /polymythcal-revamp\.(?:js|css)/, `${relative} has no legacy assets`);
-  assert.match(html, /\/css\/polymythcal-discovery\.css\?v=20261004-discovery-v9/);
-  const coreAt = html.indexOf('/js/polymythcal-discovery-core.js?v=20261004-discovery-v9');
-  const runtimeAt = html.indexOf('/js/polymythcal-discovery.js?v=20261004-discovery-v9');
-  assert.ok(coreAt >= 0 && runtimeAt > coreAt, `${relative} loads core before runtime`);
+  assert.ok(html.includes(`/css/polymythcal-discovery.css?v=${assetVersion}`));
+  const coreAt = html.indexOf(`/js/polymythcal-discovery-core.js?v=${assetVersion}`);
+  const runtimeAt = html.indexOf(`/js/polymythcal-discovery.js?v=${assetVersion}`);
+  const policyAt = html.indexOf(`/js/polymythcal-policy.js?v=${assetVersion}`);
+  assert.ok(policyAt >= 0 && coreAt > policyAt && runtimeAt > coreAt, `${relative} loads core before runtime`);
   assert.match(html, new RegExp(`<html lang="${language}"`));
   assert.match(html, new RegExp(`<link rel="canonical" href="${SITE.replaceAll('.', '\\.')}${route.replaceAll('/', '\\/')}"`));
   const schemaMatch = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html);
@@ -54,16 +57,57 @@ for (const [relative, route, language, kind] of surfaces) {
   }
   if (kind === 'focused') assert.match(html, /data-pm-route="[a-z]+"/);
   if (kind === 'monitoring') assert.doesNotMatch(html, /"@type":"Event"/);
+  const drawerId = kind === 'research' ? 'pmdResearchCommonDrawer' : 'pmdFilterDrawer';
+  assert.match(html, new RegExp(`<button[^>]*id="pmdFiltersToggle"[^>]*aria-expanded="false"[^>]*aria-controls="${drawerId}"`), `${relative} exposes the collapsed filters through a labelled button`);
+  assert.match(html, new RegExp(`<details[^>]*id="${drawerId}"[^>]*hidden>`), `${relative} starts with one collapsed filter drawer`);
+  assert.equal((html.match(/id="pmdSearch"/g) || []).length, 1, `${relative} has one search input`);
+  assert.match(html, /<details class="pmd-more">/, `${relative} keeps the secondary-tools menu`);
+  for (const id of ['pmdPersonalTools','pmdShare','pmdLanguageLink']) assert.match(html, new RegExp(`id="${id}"`), `${relative} retains ${id}`);
+  if (kind === 'focused') {
+    const alternate = language === 'fr-CA' ? route.replace(/fr\/$/,'') : route + 'fr/';
+    assert.match(html, new RegExp(`id="pmdLanguageLink" href="${SITE.replaceAll('.', '\\.')}${alternate.replaceAll('/', '\\/')}"`), `${relative} switches language within its focused calendar`);
+    assert.match(html, /id="polymythContext"/, `${relative} retains its focused description`);
+  }
+  const fallback = html.match(/<section id="pmdFallback"[^>]*>([\s\S]*?)<\/section>/);
+  assert(fallback, `${relative} retains its static listing fallback`);
+  const fallbackRows = [...fallback[1].matchAll(/<li>([\s\S]*?)<\/li>/g)];
+  for (const [, row] of fallbackRows) {
+    assert.doesNotMatch(row, /^<a href="\//, `${relative} never sends a fallback title to an internal record`);
+    assert.match(row, /<a href="\/polymythseminars\/(?:fr\/)?events\/[^\"]+\/">[^<]+<\/a>$/, `${relative} keeps the explicit calendar-record link`);
+    if (row.startsWith('<a ')) assert.match(row, /^<a href="https:\/\/[^\"]+" target="_blank" rel="noopener noreferrer"/, `${relative} opens the fallback official title in a protected new tab`);
+    else assert.match(row, /^<span(?:\s[^>]*)?>/, `${relative} keeps an unavailable official title as plain text`);
+  }
+  if (kind === 'focused') {
+    const noScriptRows = html.match(/<!-- SS_STATIC_EVENTS_START -->([\s\S]*?)<!-- SS_STATIC_EVENTS_END -->/);
+    assert(noScriptRows, `${relative} retains its no-JavaScript listings`);
+    for (const [, row] of noScriptRows[1].matchAll(/<li>([\s\S]*?)<\/li>/g)) {
+      assert.doesNotMatch(row, /^<a href="\//, `${relative} keeps no-JavaScript titles separate from internal record links`);
+      assert.match(row, /<a href="\/polymythseminars\/(?:fr\/)?events\/[^\"]+\/">[^<]+<\/a>$/, `${relative} retains explicit no-JavaScript record access`);
+      if (row.startsWith('<a ')) assert.match(row, /^<a href="https:\/\/[^\"]+" target="_blank" rel="noopener noreferrer"/, `${relative} protects no-JavaScript external title links`);
+    }
+  }
 }
 
 const runtime = read('js/polymythcal-discovery.js');
 for (const call of ['CORE.matchesFacets', 'CORE.facetCounts', 'CORE.sortRecords', 'CORE.compareRecords', 'CORE.groupSeries', 'CORE.paginate']) assert.match(runtime, new RegExp(call.replace('.', '\\.')));
 assert.doesNotMatch(runtime, /\.map\(axisMarkup\)/, 'Array.map index must not enter axisMarkup as visibleOptions');
-assert.equal(
-  (runtime.match(/\.map\(key => axisMarkup\(key\)\)/g) || []).length,
-  2,
-  'main and Research common filters must call axisMarkup through unary wrappers',
-);
+// Exercise both callers: Array.map's index must never be mistaken for an
+// options array, whether a family is wrapped in a disclosure or shown directly.
+for (const [name, rootId] of [['renderCommonFilters', '#pmdCommonFilters'], ['renderResearchFamilies', '#pmdResearchCommonFilters']]) {
+  const definition = runtime.match(new RegExp('  function ' + name + '\\([^]*?\\n  }'));
+  assert(definition, `${name} exists`);
+  const root = {innerHTML:''};
+  const called = [];
+  const context = {
+    $: selector => selector === rootId ? root : null, $$: () => [], surface:'main',
+    COMMON_AXES:['topics','audiences'], MONITORING_AXES:['topics'], axes:new Map([['kind',{}],['places',{}],['topics',{}],['audiences',{}]]),
+    axisLabel:key=>key, axisSelectionCount:()=>0, escapeHtml:value=>String(value), tr:en=>en,
+    axisMarkup:(...args)=>{ assert.equal(args.length,1,'axisMarkup receives exactly its axis key'); called.push(args[0]); return `<section>${args[0]}</section>`; },
+  };
+  vm.createContext(context); vm.runInContext(definition[0] + `\n${name}();`,context);
+  assert(called.includes('topics') && called.includes('audiences'), `${name} renders the common taxonomy`);
+  assert.match(root.innerHTML, /<section>topics<\/section>/);
+}
 assert.match(runtime, /urlNeedsResearchProjection\(\)/);
 assert.match(runtime, /event\.key !== '\/'/);
 assert.doesNotMatch(runtime, /ArrowLeft|ArrowRight/);

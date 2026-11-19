@@ -1,0 +1,385 @@
+{
+  "release_id": "website-technical-repairs-2026-11-16",
+  "input_source_library_version": 121,
+  "scope": "Two separate CC records, Coming soon notices, technical source and standalone prebuilt-website repairs.",
+  "status": "repaired candidate; full release certification incomplete",
+  "published": false,
+  "release_certified": false,
+  "public_files": 10478,
+  "public_bytes": 594688293,
+  "catalogue_entries": 101,
+  "recovered_routes": 12,
+  "speech_entries": 348,
+  "focused_project_assertions": 1326,
+  "canonical_diagnostic_inventory": {
+    "total": 209,
+    "passed": 171,
+    "blocked": 21,
+    "failed": 17
+  },
+  "audit": "UPDATE_SOURCES/TECHNICAL_REPAIRS_2026-11-15/checks/results.json",
+  "focused_checks": "UPDATE_SOURCES/WEBSITE_COMPLETION_2026-11-14/final-checks.json",
+  "project_coverage": "UPDATE_SOURCES/WEBSITE_COMPLETION_2026-11-14/project-coverage.json",
+  "complete_account_wide_conversation_inventory_verified": false,
+  "current_sources": {
+    "BB": "polymyth/bookwormburrows/index.html",
+    "CC": "polymyth/campaigncodex/index.html",
+    "ML": "polymyth/methodologylist/index.html and current addenda",
+    "DM": "data/dominusmundi/dm-star.json (0.3.30)",
+    "Medusa": "EDITABLE_MASTERS/RECOVERED_2026-11-14/CURRENT.json (revision 49)"
+  },
+  "handoff": "AI_START_HERE.md",
+  "remaining_gates": [
+    "The exact failed and blocked commands remain in the current 209-command inventory. A passing canonical build does not replace full release certification.",
+    "Historical ML/BB release-chain and frozen-evidence checks still conflict with later accepted artifacts. The current owners and original evidence are preserved; these checks were not bypassed.",
+    "Three possible calendar duplicate pairs require source adjudication before any merge or removal. The prose checker flags retained authored content; no rewrite is authorized by a technical repair.",
+    "The full required browser/native-assistive-technology/physical-device matrix remains unexecuted. Focused managed-browser checks passed; calendar HTTP MIME verification remains separate.",
+    "Exact retained large assets remain size debt with original ceilings unchanged. China HTML no longer embeds the 11.9 MB dataset; that byte-identical dataset is still a route-specific download.",
+    "Complete original cross-conversation inventory is unavailable. The original 68-game bank, 230-node map, five incomplete game histories and eight historical byte witnesses remain unrecovered or unverified.",
+    "Unfinished projects show Coming soon while existing content stays accessible. No completion claim replaces missing project work."
+  ],
+  "transport_verification": "The final transport receipt verifies file bytes and ordered predecessors independently of website release readiness.",
+  "campaign_checkpoint": {
+    "DM_library_version": "resolve current by identity and checkpoint hash",
+    "updated_at": "2026-11-15T05:31:46.278550+00:00",
+    "restart_count": 4,
+    "phase": "origin_legend unanswered",
+    "day": 0,
+    "language_policy": {
+      "mode": "bilingual",
+      "order": [
+        "en",
+        "zh-Hant"
+      ],
+      "format": "English followed by the corresponding Traditional Chinese passage or option, with shared choice identifiers, colors and source references.",
+      "scope": "All subsequent passages in this DM session, until explicitly changed.",
+      "authority": "give english for above and then give english AND chinese from now on",
+      "account_memory_changed": false
+    },
+    "canonical_rules_edition": "0.3.25",
+    "world_advanced_by_this_update": false,
+    "source": "UPDATE_SOURCES/DM_FRONT_FACING_2026-11-15/scene-review.json",
+    "snapshot_policy": "Verify later connected saves before continuing play.",
+    "checkpoint_sha256": "3b836dd7d3d100d6b684cb6b8b663e7ed640ac8c1df91e05f1c94caf71b38b8e"
+  },
+  "dm_scoped_revision": {
+    "id": "dm-allocation-2026-11-16",
+    "input_source_library_version": 125,
+    "edition": "0.3.26",
+    "audit": "UPDATE_SOURCES/DM_ALLOCATION_2026-11-16/validation.json",
+    "scope": "Shared setup effort and bounded live reservation checks; current livelihood question restarted.",
+    "human_turns_completed": 0,
+    "public_website_rebuilt": false,
+    "deployed": false
+  },
+  "latest_amendment": {
+    "id": "ml-bloom-question-form-2026-11-17",
+    "generated_at": "2026-11-17T22:04:46.393871Z",
+    "input_source_library_version": 128,
+    "result_source_library_version": 129,
+    "website_library_version": 14,
+    "current_project_update_library_version": 7,
+    "source_record": "UPDATE_SOURCES/ML_STAR_BLOOM_QUESTION_FORM_2026-11-17.json",
+    "scope": "Every invoked Bloom uses question headings and explanations in plain language in conversation and in ML* files.",
+    "canonical_owner_count": 1277,
+    "changed_owners": 8,
+    "other_canonical_owners_preserved": 1269,
+    "deployment_performed": false,
+    "account_memory_changed": false,
+    "full_release_certified": false
+  },
+  "previous_latest_amendment": {
+    "id": "dm-allocation-2026-11-16",
+    "input_source_library_version": 125,
+    "edition": "0.3.26",
+    "audit": "UPDATE_SOURCES/DM_ALLOCATION_2026-11-16/validation.json",
+    "scope": "Shared setup effort and bounded live reservation checks; current livelihood question restarted.",
+    "human_turns_completed": 0,
+    "public_website_rebuilt": false,
+    "deployed": false
+  },
+  "prior_status_preserved": "UPDATE_SOURCES/TECHNICAL_REPAIRS_2026-11-15/input-v121-replaced-files.zip:RELEASE_STATUS.json",
+  "technical_revision": {
+    "build_passed": true,
+    "build_idempotence_passed": true,
+    "two_separate_cc_records": true,
+    "nyc_checkpoint_byte_identical": true,
+    "island_play_and_character_fields_unchanged": true,
+    "current_bb_materials_inventory_byte_identical": true,
+    "campaign_advanced": false,
+    "coming_soon_catalogue_items": 35,
+    "standalone_public_export": "Included prebuilt verification command; full source builds remain in the complete source package.",
+    "browser_evidence": "UPDATE_SOURCES/TECHNICAL_REPAIRS_2026-11-15/browser-checks.json",
+    "full_release_certified": false
+  },
+  "latest_upload_package": {
+    "archive_bytes": 508589492,
+    "sha256": "ddeec1c48f1578dc2b74d774089d7bb5a2ad25008a4c73035e12527122ecfc3a",
+    "physical_files": 11713,
+    "public_files": 10488,
+    "restorable_source_files": 11251,
+    "logical_files": 22964,
+    "all_member_hashes_verified": true,
+    "original_public_paths_retained": true,
+    "prior_physical_files_retained": 11711,
+    "prior_logical_files_retained": 22961,
+    "source_restoration_verified": true,
+    "source_restoration_idempotent": true,
+    "private_source_paths_excluded": 71,
+    "FINAL9_required_list_rechecked": true,
+    "FINAL9_static_package_check_passed": true,
+    "FINAL9_cmd_sha256": "69a3efe67a424958960321bcfbd43ea1f86744b3dc0a5811b69742976d5d3b3b",
+    "full_release_certified": false,
+    "scope": "polymythcal-audit-2026-11-18",
+    "source": "UPDATE_SOURCES/POLYMYTHCAL_AUDIT_2026-11-18",
+    "source_master_version": 134,
+    "result_master_version": 135,
+    "deployed": false
+  },
+  "previous_upload_package": {
+    "archive_bytes": 508562989,
+    "sha256": "ec131ab74acd2afb2d0748b098c2543630a4bd085285df0840ebd2ee03420bc1",
+    "physical_files": 11711,
+    "public_files": 10488,
+    "restorable_source_files": 11250,
+    "logical_files": 22961,
+    "all_member_hashes_verified": true,
+    "original_public_paths_retained": true,
+    "prior_physical_files_retained": 11710,
+    "prior_logical_files_retained": 22959,
+    "source_restoration_verified": true,
+    "source_restoration_idempotent": true,
+    "private_source_paths_excluded": 71,
+    "FINAL9_required_list_rechecked": false,
+    "full_release_certified": false,
+    "scope": "polymythcal-minimal-2026-11-17",
+    "source": "UPDATE_SOURCES/POLYMYTHCAL_MINIMAL_2026-11-17",
+    "source_master_version": 132,
+    "result_master_version": 133,
+    "deployed": false
+  },
+  "ml_star_bloom_question_form_2026_11_17": {
+    "id": "ml-bloom-question-form-2026-11-17",
+    "generated_at": "2026-11-17T22:04:46.393871Z",
+    "input_source_library_version": 128,
+    "result_source_library_version": 129,
+    "website_library_version": 14,
+    "current_project_update_library_version": 7,
+    "source_record": "UPDATE_SOURCES/ML_STAR_BLOOM_QUESTION_FORM_2026-11-17.json",
+    "scope": "Every invoked Bloom uses question headings and explanations in plain language in conversation and in ML* files.",
+    "canonical_owner_count": 1277,
+    "changed_owners": 8,
+    "other_canonical_owners_preserved": 1269,
+    "deployment_performed": false,
+    "account_memory_changed": false,
+    "full_release_certified": false
+  },
+  "dm_crur_option_expansion_2026_11_17": {
+    "id": "dm-crur-option-expansion-2026-11-17",
+    "at": "2026-11-18T01:13:36.567115+00:00",
+    "source_record": "UPDATE_SOURCES/DM_CRUR_2026-11-17/source-and-decisions.json",
+    "rules_edition": "0.3.27",
+    "base_source_library_version": 129,
+    "result_source_library_version": 130,
+    "companion_version": 8,
+    "checkpoint_version": 11,
+    "status": "scoped rule and trial update; full trial reset",
+    "current_mode": "god_mode",
+    "campaign_adopted": false,
+    "origin_choices": 5,
+    "food_candidates": 8,
+    "validation": {
+      "status": "passed",
+      "scope": "CRUR reset, declared command, unchanged-rule preservation, citation links and expanded allocation arithmetic",
+      "food_subsets_checked": 256,
+      "origin_choices": 5,
+      "new_food_candidates": 8,
+      "campaign_adopted": false,
+      "human_turns": 0,
+      "long_term_balance_verified": false
+    },
+    "deployment_performed": false,
+    "account_memory_changed": false,
+    "full_release_certified": false
+  },
+  "dm_origin_alignment_2026_11_17": {
+    "id": "dm-origin-alignment-2026-11-17",
+    "at": "2026-11-18T04:35:33.467897+00:00",
+    "source_record": "UPDATE_SOURCES/DM_ORIGIN_ALIGNMENT_2026-11-17/source-and-decisions.json",
+    "rules_edition": "0.3.28",
+    "base_source_library_version": 130,
+    "result_source_library_version": 131,
+    "companion_version": 9,
+    "checkpoint_version": 12,
+    "status": "scoped rule and trial update; full trial reset",
+    "current_mode": "god_mode",
+    "campaign_adopted": false,
+    "origin_choices": 5,
+    "food_candidates": 8,
+    "validation": {
+      "status": "passed",
+      "scope": "Current prompt and option alignment, bilingual scene/evidence parity, canonical derivatives, unchanged mechanics and reset state",
+      "origin_choices": 5,
+      "nearest_pair": [
+        "legend.joining-households",
+        "legend.joined-groups"
+      ],
+      "visible_distinction": "Separate households arriving at different times; two already-existing camps joining as whole groups.",
+      "gradual_history_retained": true,
+      "question_allows_multiple_stages": true,
+      "combinations_and_open_responses_retained": true,
+      "source_interpretations_unchanged": true,
+      "source_coverage": {
+        "status": "passed",
+        "verification_groups": 9,
+        "current_option_records": 115,
+        "sources": 34,
+        "pending_evidence_options": 6,
+        "answers": 0,
+        "world_advanced": false,
+        "limit": "Coverage and record integrity only; no automated semantic evidence certification."
+      },
+      "prior_rule_paragraphs_retained": true,
+      "food_review_unchanged": true,
+      "allocation_mechanics_changed": false,
+      "actual_glyph_proofs_inspected": [
+        360,
+        736
+      ],
+      "browser_runtime_tested": false,
+      "campaign_adopted": false,
+      "origin_unselected": true,
+      "day": 0,
+      "human_turns": 0,
+      "long_term_balance_verified": false
+    },
+    "deployment_performed": false,
+    "account_memory_changed": false,
+    "full_release_certified": false
+  },
+  "dm_crur_preservation_2026_11_18": {
+    "id": "dm-crur-preservation-2026-11-18",
+    "at": "2026-11-18T06:01:40.139389+00:00",
+    "source_record": "UPDATE_SOURCES/DM_CRUR_PRESERVATION_2026-11-18/source-and-decisions.json",
+    "rules_edition": "0.3.29",
+    "base_source_library_version": 133,
+    "result_source_library_version": 134,
+    "companion_version": 12,
+    "checkpoint_version": 15,
+    "status": "scoped rule and trial update; full trial reset",
+    "current_mode": "god_mode",
+    "campaign_adopted": false,
+    "origin_choices": 5,
+    "food_candidates": 8,
+    "validation": {
+      "status": "passed",
+      "requirements_reviewed": 38,
+      "prior_owner_sections_retained": 29,
+      "prior_owner_paragraphs_retained_or_explicitly_refined": 301,
+      "explicit_prior_clause_refinements": 1,
+      "origin_copy_colors_evidence_unchanged": true,
+      "history_preserved": true,
+      "full_trial_reset": true,
+      "mode": "god_mode",
+      "clock": 0,
+      "campaign_adopted": false,
+      "connected_input_regressions": {
+        "test_dm_setup_interaction.py": {
+          "passed": true,
+          "output": "{\"status\": \"passed\", \"groups\": [\"partial_then_complete\", \"all_127_subsets_share_one_budget\", \"all_valid_unique_priorities\", \"scoped_conflicts_no_silent_additions\", \"prose_exact_shares_and_single_method\", \"actual_full_and_partial_scene_contracts\"], \"scope\": \"Setup input progression, real current scene bindings, conservation and invalid inputs. No empirical calibration, world simulation or human balance claim.\"}"
+        },
+        "test_dm_allocation.py": {
+          "passed": true,
+          "output": "{\"tests_run\": 15, \"failures\": 0, \"errors\": 0, \"setup_subsets_checked\": 16, \"scope\": \"Synthetic allocation and scheduling only; no human turn played\"}"
+        },
+        "verify-dm-option-grounding.py": {
+          "passed": true,
+          "output": "{\"status\": \"passed\", \"verification_groups\": 9, \"current_option_records\": 123, \"sources\": 35, \"pending_evidence_options\": 6, \"answers\": 0, \"world_advanced\": false, \"limit\": \"Coverage and record integrity only; no automated semantic evidence certification.\"}"
+        }
+      },
+      "visual_review": {
+        "status": "reviewed_actual_glyph_proofs_and_fragment_structure",
+        "origin_widths": [
+          360,
+          736
+        ],
+        "food_widths": [
+          736
+        ],
+        "partial_widths": [
+          360
+        ],
+        "neutral_intro_in_both_languages": true,
+        "stable_colors_and_font_files": true,
+        "glyph_and_copy_bindings": [
+          {
+            "file": "dm-origin-restart.html",
+            "sha256": "ee52c96453931ca003940a9188c4ffa27ec68aa31f4e4ac6bf794ffd29586d8d",
+            "labels": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "source_links": 12
+          },
+          {
+            "file": "dm-food-joined-choices.html",
+            "sha256": "52166e22a3566a761b07b56bbe3f0435ae6cdeb93d2cdccc5736d0a1b9476bdd",
+            "labels": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "source_links": 8
+          },
+          {
+            "file": "dm-sharing-only.html",
+            "sha256": "fc1ce27e11182f6d89e1baec573c563222a06a7872b9fb1ab8cf3c966462f8d5",
+            "labels": [
+              "A",
+              "B",
+              "C",
+              "F",
+              "G"
+            ],
+            "source_links": 5
+          }
+        ],
+        "browser_runtime_tested": false,
+        "scope_limit": "Pillow proofs verify words and font glyphs; they do not certify live CSS layout. HTML structural relations, links and glyph references separately checked."
+      },
+      "limits": [
+        "No human strategic turn completed",
+        "No live browser runtime certification",
+        "No complete account-wide conversation coverage claim",
+        "No claim of guaranteed future compliance or whole-game balance"
+      ],
+      "different_numbers_during_sharing_keep_settled_methods": true
+    },
+    "deployment_performed": false,
+    "account_memory_changed": false,
+    "full_release_certified": false
+  },
+  "dm_crur_completion_2026_11_18": {
+    "id": "dm-crur-completion-2026-11-18",
+    "at": "2026-11-19T01:08:23.855569+00:00",
+    "rules_edition": "0.3.30",
+    "base_source_library_version": 135,
+    "result_source_library_version": 136,
+    "checkpoint_version": 16,
+    "source_record": "UPDATE_SOURCES/DM_CRUR_COMPLETION_2026-11-18/source-and-decisions.json",
+    "validation": "UPDATE_SOURCES/DM_CRUR_COMPLETION_2026-11-18/checks/completion.json",
+    "mode": "god_mode",
+    "campaign_adopted": false,
+    "restart": "unanswered origin",
+    "source_identity_preserved": true,
+    "full_site_release_certified": false,
+    "deployment_performed": false
+  }
+}

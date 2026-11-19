@@ -25,12 +25,16 @@ jobs:
         with:
           node-version: "24.14.0"
           cache: npm
+      - name: Restore packaged website source
+        run: node scripts/restore-upload-source.cjs
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12.13"
           cache: pip
-          cache-dependency-path: requirements-audit.lock
-      - run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock
+          cache-dependency-path: |
+            requirements-audit.lock
+            requirements-readers.lock
+      - run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm run build
@@ -49,12 +53,16 @@ jobs:
         with:
           node-version: "24.14.0"
           cache: npm
+      - name: Restore packaged website source
+        run: node scripts/restore-upload-source.cjs
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12.13"
           cache: pip
-          cache-dependency-path: requirements-audit.lock
-      - run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock
+          cache-dependency-path: |
+            requirements-audit.lock
+            requirements-readers.lock
+      - run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm run build
@@ -75,12 +83,16 @@ jobs:
         with:
           node-version: "24.14.0"
           cache: npm
+      - name: Restore packaged website source
+        run: node scripts/restore-upload-source.cjs
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12.13"
           cache: pip
-          cache-dependency-path: requirements-audit.lock
-      - run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock
+          cache-dependency-path: |
+            requirements-audit.lock
+            requirements-readers.lock
+      - run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm run build

@@ -42,7 +42,7 @@ body{
 .wrap{max-width:980px;margin:0 auto;padding:28px 22px 80px}
 
 /* HEADER WITH HEXAGONAL THRESHOLDS MOTIF */
-header{text-align:center;padding:14px 0 36px}
+header{text-align:center;padding:14px 0 22px}
 .threshold{
   width:120px;height:120px;margin:0 auto 28px;display:block;
 }
@@ -57,32 +57,39 @@ h1 .mid{color:var(--fnt);font-weight:400;margin:0 8px}
   max-width:540px;margin:0 auto;line-height:1.5;
 }
 
-/* ENTRY-PATH GRID */
-main{
-  display:grid;grid-template-columns:1fr 1fr;gap:24px;
-  margin-top:44px;
-}
+/* A continuous route from the first letter to the table. */
+main{display:grid;gap:24px;margin-top:20px}
+#games-directory-return{display:flex;flex-wrap:wrap;gap:.3rem .7rem;font:.78rem/1.5 'JetBrains Mono',monospace}
+#games-directory-return a[href],.entry-path a[href],.how-play :is(p,li) > a[href]{color:var(--teal2);text-underline-offset:.22em}
+.entry-path a[href]:visited,.how-play :is(p,li) > a[href]:visited{color:var(--teal2)}
+.burrow-path{position:relative;padding-inline-start:clamp(1.5rem,4vw,3rem)}
+.burrow-path::before{content:"";position:absolute;inset-block:.45rem 0;inset-inline-start:.35rem;border-inline-start:1px solid var(--brd2);pointer-events:none}
+.entry-path,.burrow-path .card{position:relative}
+.entry-path::before,.burrow-path .card::before{content:"";position:absolute;inline-size:.65rem;block-size:.65rem;inset-inline-start:calc(-1 * clamp(1.5rem,4vw,3rem) + .05rem);inset-block-start:1.25rem;background:var(--bg);border:1px solid var(--path-jewel,#c47a2e);transform:rotate(45deg);pointer-events:none}
+.entry-path{--path-jewel:#c47a2e;padding:0 0 .85rem}
+.entry-path ul{display:flex;align-items:center;flex-wrap:wrap;gap:.15rem 1.2rem;list-style:none}
+.entry-path li{max-inline-size:100%}
+.entry-path a{display:inline-flex;align-items:center;min-block-size:44px}
+.entry-path a.first-letter-action[href],.entry-path a.first-letter-action[href]:visited{padding:.5rem .85rem;background:var(--fire2);color:var(--bg);font-weight:700;text-decoration:none}
+.entry-path a.first-letter-action:hover{text-decoration:underline}
+.burrow-path .student{--path-jewel:#3d8a5a}
+.burrow-path .session{--path-jewel:#4070a8}
 .card{
-  background:var(--bg1);border:1px solid var(--brd);
-  padding:32px 28px 28px;
+  border-block-start:1px solid var(--brd2);
+  padding:1.2rem clamp(.35rem,2vw,1rem);
   text-decoration:none;color:inherit;
-  display:flex;flex-direction:column;
-  transition:border-color .2s, transform .2s;
-  position:relative;
+  display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:.3rem 1.25rem;
 }
-.card:hover{transform:translateY(-2px)}
-.card.student:hover{border-color:var(--fire)}
-.card.teacher:hover{border-color:var(--teal)}
-.card.case:hover{border-color:#c4a878}
-.card.session:hover{border-color:#8fae67}
-.card.future{border-color:rgba(184,154,212,.38);background:linear-gradient(145deg,rgba(184,154,212,.08),var(--bg1) 54%)}
-.card.future:hover{border-color:var(--violet);transform:translateY(-2px)}
-.card.wide{grid-column:1/-1}
+.card:hover,.card:focus-visible{background:var(--bg1)}
+.card:hover h2,.card:focus-visible h2{text-decoration:underline;text-underline-offset:.2em}
+.entry-path a:focus-visible,.card:focus-visible{outline:2px solid var(--teal2);outline-offset:3px}
+.card.future{border-block-start-color:rgba(184,154,212,.45)}
 .card .audience{
   font-family:'JetBrains Mono',monospace;font-size:11px;
   text-transform:uppercase;letter-spacing:1.6px;
-  margin-bottom:18px;
+  padding-block-start:.38rem;
 }
+.card :is(h2,.blurb,.cta,.status-pill){grid-column:2;min-inline-size:0}
 .student .audience{color:var(--fire)}
 .teacher .audience{color:var(--teal)}
 .case .audience{color:#c4a878}
@@ -91,26 +98,24 @@ main{
 .card h2{
   font-family:'EB Garamond',Georgia,serif;
   font-size:30px;font-weight:500;letter-spacing:-.3px;
-  margin-bottom:14px;line-height:1.15;
+  line-height:1.15;
 }
 .card .blurb{
   color:var(--dim);font-size:16px;line-height:1.55;
-  margin-bottom:24px;flex:1;
+  max-inline-size:64ch;
 }
 .card .blurb em{color:var(--txt);font-style:italic}
 .card .cta{
   font-family:'JetBrains Mono',monospace;font-size:13px;
-  color:var(--txt);border-top:1px solid var(--brd);
-  padding-top:16px;display:flex;justify-content:space-between;align-items:center;
+  color:var(--txt);padding-top:.3rem;display:flex;justify-content:space-between;align-items:center;
 }
 .card .url{color:var(--fnt);font-size:11px;letter-spacing:.4px}
-.card .arrow{font-size:16px;transition:transform .2s}
+.card .arrow{font-size:16px}
 .student .arrow{color:var(--fire)}
 .teacher .arrow{color:var(--teal)}
 .case .arrow{color:#c4a878}
 .session .arrow{color:#8fae67}
 .future .arrow{color:var(--violet)}
-.card:hover .arrow{transform:translateX(4px)}
 .how-play{grid-column:1/-1;background:var(--bg1);border:1px solid var(--brd);border-left:4px solid var(--fire);padding:22px 24px;margin:6px 0 0;color:var(--txt)}
 .how-play h2{font-size:26px;font-weight:500;margin-bottom:10px}
 .how-play ol{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin-left:1.2rem;color:var(--dim);font-size:16px;line-height:1.45}
@@ -118,7 +123,7 @@ main{
 .where-play{grid-column:1/-1;border:1px solid var(--brd);border-left:4px solid var(--teal);padding:18px 22px;margin:0;background:rgba(123,158,168,.045)}
 .where-play h2{font-size:22px;font-weight:500;margin-bottom:6px}
 .where-play p{color:var(--dim);font-size:16px;line-height:1.55}
-.status-pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--violet2);border:1px solid rgba(184,154,212,.45);padding:4px 8px;margin-bottom:14px}
+.status-pill{justify-self:start;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--violet2);border:1px solid rgba(184,154,212,.45);padding:4px 8px;margin-bottom:.4rem}
 @media (max-width:720px){.how-play ol{grid-template-columns:1fr}.how-play{padding:18px 20px}}
 
 /* FOOTER */
@@ -136,10 +141,12 @@ footer a:hover{color:var(--txt);border-bottom-color:var(--fnt)}
 @media (max-width:720px){
   body{background-attachment:scroll}
   .wrap{padding:22px 16px 60px}
-  main{grid-template-columns:1fr;gap:18px}
+  main{gap:18px}
   h1{font-size:34px}
   .lede{font-size:16px}
-  .card{padding:26px 22px 24px}
+  .card{grid-template-columns:minmax(0,1fr)}
+  .card :is(h2,.blurb,.cta,.status-pill){grid-column:1}
+  .card .audience{padding:0}
   .card h2{font-size:25px}
   .notice{flex-direction:column;align-items:stretch}
   .notice button{align-self:flex-end}
@@ -166,6 +173,10 @@ footer a:hover{color:var(--txt);border-bottom-color:var(--fnt)}
   body{background-image:none!important}
   .skip-link,.ss-fz,#indraLayer {display:none!important}
   .wrap{max-width:none!important;padding:0!important}
+  .burrow-path::before,.entry-path::before,.burrow-path .card::before{display:none}
+  .entry-path a{color:#111!important;min-block-size:0}
+  .entry-path a.first-letter-action[href]{background:none;border:1px solid #111}
+  #games-directory-return a[href],.how-play :is(p,li) > a[href]{color:#111!important}
   header{padding-top:0!important}
   .threshold{width:72px!important;height:72px!important;margin-bottom:12px!important}
   .card,.how-play{background:#fff!important;color:#111!important;border:1px solid #666!important;
@@ -217,42 +228,54 @@ footer a:hover{color:var(--txt);border-bottom-color:var(--fnt)}
     <circle cx="60" cy="60" r="2.5" fill="url(#rb)"/>
   </svg>
   <h1>bookwormburrows<span class="mid">·</span>enter the burrow</h1>
-  <p class="lede">BB turns a text into a world. Make a wormcard, then play with a human guide and an AI-assisted Dimensional Master.</p>
+  <p class="lede">Enter the world of a text. Start with the First Letters or bring a character card to your human guide.</p>
 </header>
 
+<nav id="games-directory-return" aria-label="Games directory"><a href="/games/">All games</a> <span aria-hidden="true">·</span> <a href="/games/#bookworm-burrows">Bookworm Burrows materials</a></nav>
 <main id="main-content">
+  <div class="burrow-path">
+    <nav class="entry-path" aria-label="Choose how to begin">
+      <ul>
+        <li><a class="first-letter-action" href="/bbinvite/">Open the First Letters</a></li>
+        <li><a href="/bookwormcard/#starter-character">Try Mira’s ready-made card</a></li>
+        <li><a href="/bbinvite/guide/">Read the First Letters guide</a></li>
+      </ul>
+    </nav>
+    <a class="card student" href="/bookwormcard/" aria-label="Enter the bookwormburrows character-creation game">
+      <div class="audience">For players</div>
+      <h2>Make your wormcard.</h2>
+      <p class="blurb">Make a D&amp;D character, invent someone, mix ideas or bring your own character. Answer seven short questions and save a card for your group’s text-world.</p>
+      <div class="cta">
+        <span class="url">seminarschools.com/bookwormcard/</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </div>
+    </a>
 
-  <a class="card student" href="/bookwormcard/" aria-label="Enter the bookwormburrows character-creation game">
-    <div class="audience">For players</div>
-    <h2>Make your wormcard.</h2>
-    <p class="blurb">Answer a few questions, build a burrowing character, and save the card for your group’s text-world.</p>
-    <div class="cta">
-      <span class="url">seminarschools.com/bookwormcard/</span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </div>
-  </a>
-
-  <a class="card session" href="/polymyth/dmboard/" aria-label="Open the BookwormBurrows Dimensional Master workflow">
-    <div class="audience">For guides and teachers</div>
-    <h2>Run a burrow with wormcards.</h2>
-    <p class="blurb">AI-assisted BB is the priority workflow. The human Dimensional Master and AI work together; the human Dimensional Master mediates the table and protects the source. A paper or document version remains playable.</p>
-    <div class="cta">
-      <span class="url">seminarschools.com/polymyth/dmboard/</span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </div>
-  </a>
+    <a class="card session" href="/polymyth/dmboard/" aria-label="Open the BookwormBurrows Dimensional Master workflow">
+      <div class="audience">For guides and teachers</div>
+      <h2>Run a burrow with wormcards.</h2>
+      <p class="blurb">AI-assisted BB is the priority workflow. The human Dimensional Master and AI work together; the human Dimensional Master mediates the table and protects the source. A paper or document version remains playable.</p>
+      <div class="cta">
+        <span class="url">seminarschools.com/polymyth/dmboard/</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </div>
+    </a>
+  </div>
 
   <section class="how-play" aria-labelledby="bb-how-play-title">
     <h2 id="bb-how-play-title">How BB is played</h2>
+    <p>Start with the First Letters and make an opening move as your character takes shape. If your group brings cards, the guide makes a group picture first, then suggests adventures or a story. Once you choose a world, your human guide prepares it before the session begins.</p>
     <ol>
-      <li><strong>Choose the anchor text and module.</strong> A story, poem, article, film, image, song, game, or historical document becomes the world. Read its reusable module in <a href="/polymyth/modulecanon/">ModuleCanon (MC)</a> before play.</li>
-      <li><strong>Make wormcards.</strong> Each player builds a character who can cross into that world.</li>
+      <li><strong>Prepare the anchor text and module.</strong> A story, poem, article, film, image, song, game, or historical document becomes the world. Read its reusable module in <a href="/polymyth/modulecanon/">ModuleCanon (MC)</a> before play.</li>
+      <li><strong>Make or collect wormcards.</strong> Each player brings a character who can cross into that world.</li>
       <li><strong>Give the wormcards to the Dimensional Master.</strong> The human guide and AI translate them into play.</li>
       <li><strong>Turn assignments into quests.</strong> There are no dice. Reading, writing, research, revision, and discussion drive the consequences.</li>
       <li><strong>Let time matter.</strong> Record this group’s players, choices, consequences, discoveries, and next steps in <a href="/polymyth/campaigncodex/">CampaignCodex (CC)</a>.</li>
     </ol>
-    <p><a href="/polymyth/bookwormburrows.txt">Download the BB play instructions</a>. For <a href="/campaigns/thank-you-mam/">Thank You, Ma’am</a>, start with the <a href="/polymyth/modulecanon/thank-you-maam/">MC module</a> and its source dossier.</p>
-    <p><strong>Trying it out?</strong> Ask for “a new Thank You, Ma’am demo with three fictional players.” The DM starts fresh, keeps the story’s characters separate from the players, and saves the demonstration separately from real sessions.</p>
+    <p><a href="/polymyth/bookwormburrows.txt">Download the BB play instructions</a>. For <a href="/campaigns/thank-you-mam/">Thank You, Ma’am</a>, start with the <a href="/polymyth/modulecanon/thank-you-maam/">MC module</a> and its source dossier. For <a href="/campaigns/studio-qibla/">Studio Qibla</a>, start with its <a href="/campaigns/studio-qibla/pregame/">pregame guide</a>.</p>
+    <p>For the Skill Tablet, <a href="/bookwormcard/tablet/04_Guide.html">read the Expanded Guide</a> or <a href="/bookwormcard/tablet/">browse all eight packet versions</a>.</p>
+    <p><a href="/projects/teaching/bookworm-burrows-pedagogical-rubric/">Open the Bookworm Burrows Pedagogical Rubric</a> to prepare assessment for your class, or <a href="/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf">print the two-page rubric</a>.</p>
+    <p><strong>Trying it out?</strong> Ask “Start a BB demo in Thank You, Ma’am with three players.” The DM starts fresh, keeps the story’s characters separate from the players, and saves the demonstration separately from real sessions.</p>
   </section>
   <section class="where-play" aria-labelledby="bb-where-title">
     <h2 id="bb-where-title">Made first for voluntary seminar play</h2>
@@ -291,6 +314,7 @@ footer a:hover{color:var(--txt);border-bottom-color:var(--fnt)}
     </div>
   </a>
 
+<section class="where-play" aria-labelledby="bb-print-title"><h2 id="bb-print-title">Take the books to your table</h2><p><a href="/bookwormcard/pdf/#illustrated-books">Download the First Letters and illustrated books</a>. Choose pages for your group, or continue with the online letters.</p></section>
 </main>
 
 <footer>

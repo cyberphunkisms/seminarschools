@@ -1,0 +1,162 @@
+{
+  "schema": "bb-rainbow-glasses-verification-v1",
+  "canonical_counts": {
+    "bb": 246,
+    "ml": 1271
+  },
+  "changed_canonical_owners": {
+    "bb": [
+      "bw-012",
+      "mlx-954"
+    ],
+    "ml": []
+  },
+  "projection_versions": [
+    20,
+    19,
+    18,
+    "pre-CORE-reconciliation"
+  ],
+  "student_summary_parity": true,
+  "inline_scripts_compiled": 1,
+  "protected_artifacts": 185,
+  "tamper_rejections": [
+    "unlisted ML content change",
+    "missing ML owner",
+    "unauthorized append to an authorized BB owner",
+    "changed preservation contract",
+    "changed historical source",
+    "changed inherited release metadata",
+    "forged historical artifact continuation"
+  ],
+  "anticipatory_scope": "Bounded rules-consistency review; no live encounter or Full Polymyth Coherence certification",
+  "full_site_certification": false,
+  "unresolved_authorial_questions_for_this_update": [],
+  "encounter_topics": [
+    {
+      "index": 1,
+      "topic": "location",
+      "disposition": "establish per encounter"
+    },
+    {
+      "index": 2,
+      "topic": "boundary",
+      "disposition": "establish per encounter"
+    },
+    {
+      "index": 3,
+      "topic": "body location",
+      "disposition": "establish per encounter"
+    },
+    {
+      "index": 4,
+      "topic": "time",
+      "disposition": "establish per encounter"
+    },
+    {
+      "index": 5,
+      "topic": "mid-fight crossing",
+      "disposition": "establish actual openings"
+    },
+    {
+      "index": 6,
+      "topic": "split party",
+      "disposition": "preserve accepted locations and any actual transport"
+    },
+    {
+      "index": 7,
+      "topic": "ordinary NPC identity",
+      "disposition": "source identity and accepted capabilities govern"
+    },
+    {
+      "index": 8,
+      "topic": "perception",
+      "disposition": "selected glasses rule adopted"
+    },
+    {
+      "index": 9,
+      "topic": "intervention",
+      "disposition": "actual reach and capabilities govern"
+    },
+    {
+      "index": 10,
+      "topic": "recognition",
+      "disposition": "record each observer knowledge"
+    },
+    {
+      "index": 11,
+      "topic": "wrong accusation",
+      "disposition": "full existing evidence conditions preserved"
+    },
+    {
+      "index": 12,
+      "topic": "report spread",
+      "disposition": "record attributable knowledge and transmission"
+    },
+    {
+      "index": 13,
+      "topic": "fight ending",
+      "disposition": "establish actual sustaining and ending conditions"
+    },
+    {
+      "index": 14,
+      "topic": "escape",
+      "disposition": "preserve position and continuing effects"
+    },
+    {
+      "index": 15,
+      "topic": "injury",
+      "disposition": "appearance alone does not reset accepted injury"
+    },
+    {
+      "index": 16,
+      "topic": "NPC death",
+      "disposition": "establish bodies and harm without granting player recovery automatically"
+    },
+    {
+      "index": 17,
+      "topic": "captives and corpses",
+      "disposition": "actual body and disguise conditions govern"
+    },
+    {
+      "index": 18,
+      "topic": "hosts",
+      "disposition": "full existing scope and viable separation conditions preserved"
+    },
+    {
+      "index": 19,
+      "topic": "voluntary revelation",
+      "disposition": "requires established capability"
+    },
+    {
+      "index": 20,
+      "topic": "masked powers",
+      "disposition": "requires established capability"
+    },
+    {
+      "index": 21,
+      "topic": "rewards",
+      "disposition": "no automatic reward rule installed"
+    },
+    {
+      "index": 22,
+      "topic": "item appearance and crossing",
+      "disposition": "existing item owners preserved"
+    },
+    {
+      "index": 23,
+      "topic": "tracking through items",
+      "disposition": "requires established mechanism"
+    },
+    {
+      "index": 24,
+      "topic": "NPC future travel",
+      "disposition": "source identity, decision and viable crossing govern"
+    }
+  ],
+  "additional_glasses_topics": [
+    "access, borrowing, loss and recovery are campaign facts",
+    "range, reflections, recordings and shared views need consistent established optics",
+    "seeing a form supplies no automatic verdict about motives, hosts or the ultimate mystery"
+  ]
+}

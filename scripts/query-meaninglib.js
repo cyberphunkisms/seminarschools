@@ -4,6 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
 const {generatedAt} = require('./lib/deterministic-timestamp');
+const {controlledSearch} = require('./lib/bb-session-context');
+const {dmSearchResult} = require('./lib/dm-session-context');
 
 const root = process.cwd();
 const indexPath = path.join(root, 'hf_export', 'search', 'meaninglib_search_index.json');
@@ -83,6 +85,7 @@ function exactRouteAlias(query) {
 }
 
 const EXACT_CANONICAL_OWNER_ALIASES = new Map([
+  ['critical thinking', 'methodology-critical-thinking'],
   ['t114j', 'method-ouroborossyntheses-2026-08-23'],
   ['oa', 'coreplus-handler-ouroborosanalyses'],
   ['ouroborosanalyses', 'method-ouroborosanalyses-current-2026-08-23'],
@@ -253,22 +256,32 @@ function scoreDoc(doc, tokens, query, idf) {
 }
 
 function search(rawQuery, topK = 10) {
+  const dm=dmSearchResult(rawQuery,root);
+  if (dm) return [dm].slice(0,topK);
+  const directBB = controlledSearch(rawQuery, null, root);
+  if (directBB) return directBB.results.slice(0, topK);
   const query = cleanQuery(rawQuery);
   const index = loadIndex();
+  const bb = controlledSearch(rawQuery, index, root);
+  if(bb?.exclusive) return bb.results.slice(0,topK);
   const tokens = tokenize(query);
   if (!tokens.length) return [];
   const scored = index.docs
     .map(doc => ({ doc, score: scoreDoc(doc, tokens, query, index.idf || {}) }))
     .filter(r => r.score > 0)
     .sort((a, b) => b.score - a.score);
-  const seen = new Set();
-  const deduped = [];
+  const seen = new Set((bb?.results || []).map(result=>result.doc.id));
+  const deduped = (bb?.results || []).slice(0,topK);
+  if(deduped.length>=topK) return deduped;
   for (const r of scored) {
     let key = r.doc.id || `${r.doc.star_file}:${r.doc.title}`;
     if (r.doc.star_file === 'relations') key = `${r.doc.star_file}:${r.doc.source_path}:${r.doc.title}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    deduped.push(r);
+    if(bb?.legacy_ids.has(r.doc.id)) {
+      deduped.push({ ...r, doc:{...r.doc,authority_notice:bb.notice,
+        preview:bb.notice+' '+r.doc.preview,legacy_scope:'reusable Thank You, Ma’am module',current_owner:'mc*'} });
+    } else deduped.push(r);
     if (deduped.length >= topK) break;
   }
   return deduped;
@@ -290,8 +303,12 @@ function printResults(rawQuery, results) {
     console.log(`   id: ${d.id}`);
     console.log(`   source: ${d.source_path}`);
     if (d.route) console.log(`   route: ${d.route}`);
+    if (d.authority_notice) console.log(`   authority: ${d.authority_notice}`);
     const preview = (d.preview || '').replace(/\s+/g, ' ').trim();
-    if (preview) console.log(`   preview: ${preview.slice(0, 280)}${preview.length > 280 ? '...' : ''}`);
+    if(d.full_body) {
+      console.log(`   complete current body (SHA-256 ${d.body_sha256}):`);
+      console.log(d.full_body);
+    } else if (preview) console.log(`   preview: ${preview.slice(0, 280)}${preview.length > 280 ? '...' : ''}`);
     console.log('');
   });
 }
@@ -317,7 +334,8 @@ function writeLastReport(rawQuery, results) {
     lines.push(`- Source: ${d.source_path}`);
     if (d.route) lines.push(`- Route: ${d.route}`);
     lines.push('');
-    lines.push((d.preview || '').replace(/\s+/g, ' ').trim().slice(0, 700));
+    if(d.authority_notice) lines.push('Authority: '+d.authority_notice,'');
+    lines.push(d.full_body || (d.preview || '').replace(/\s+/g, ' ').trim().slice(0, 700));
     lines.push('');
   });
   fs.writeFileSync(lastReportPath, lines.join('\n'), 'utf8');

@@ -30,15 +30,15 @@ must('BB landing routes the priority AI-assisted workflow with manual fallback',
 must('BB landing keeps setupnpc/improvnpc jargon out of public copy', !landing.includes('setupnpcs') && !landing.includes('improvnpcs'));
 must('BB landing removes future assistant app wording', !landing.includes('Future DM table assistant') && !landing.includes('coming soon: DM assistant mode'));
 
-must('Bookwormcard sends saved card to the Dimensional Master', app.includes('give it to the Dimensional Master'));
-must('Bookwormcard keeps burrowing character premise', app.includes('burrowing character') && app.includes('burrow'));
+must('Bookwormcard sends saved card to the Dimensional Master', app.includes('Show your card to the person leading the game'));
+must('Bookwormcard keeps burrowing character premise', app.includes('You keep the same character across books'));
 must('Bookwormcard avoids stale AI-helper handoff wording', !app.includes('teacher, DM, or AI helper'));
 
-must('About page routes the AI-assisted workflow and manual fallback', about.includes('teacher manual workflow') && about.includes('AI-assisted BB is the priority workflow') && about.includes('run manually'));
+must('About page routes the AI-assisted workflow and manual fallback', about.includes('teacher manual workflow') && about.includes('AI-assisted BB is the priority workflow') && about.includes('paper'));
 must('About page links BB plain-text manual', about.includes('/polymyth/bookwormburrows.txt'));
-must('About page protects sealed exegesis', about.includes('keeps the exegesis sealed'));
+must('About page protects sealed exegesis', about.includes('Keep protected source figures and events sealed under the BB rules'));
 must('About page removes public bootstrap block', !about.includes('copy bootstrap') && !about.includes('first ask me for the wormcards') && !about.includes('setupnpcs') && !about.includes('improvnpcs'));
-must('About page keeps teacher as human filter', about.includes('The teacher remains the voice at the table') || about.includes('the human filter stays active'));
+must('About page keeps teacher as human filter', about.includes('The human guide explicitly starts the session'));
 
 must('BB operations include clarification and startup synthesis entries', ['dm-108','dm-109','dm-110','ses-006','pen-015','dm-115','dm-116','dm-117','dm-118','dm-119','can-004','char-007','char-008','ses-007','ses-008'].every(id => require('./lib/parse-seed-with-addenda').parseSeedWithAddenda(bb).some(e=>e.id===id)));
 const seedMatch = bb.match(/const SEED = \[([\s\S]*?)\];\n\nlet entries/);
@@ -46,8 +46,8 @@ let seedCount = 0;
 if(seedMatch){
   seedCount = vm.runInNewContext('const SEED = [' + seedMatch[1] + ']; SEED.length;', {});
 }
-must('BB operation library now carries 246 entries', seedCount === 246);
-must('BB plain text mirror carries 246 entries', /TOTAL ENTRIES:\s+246/.test(txt));
+must('BB operation library now carries 272 entries', seedCount === 272);
+must('BB plain text mirror carries 272 entries', /TOTAL ENTRIES:\s+272/.test(txt));
 must('BB plain text mirror includes assignment and NPC rulings', txt.includes('Assignments-as-quests motivation rule') && txt.includes('SetupNPC and ImprovNPC taxonomy'));
 
 must('PolymythDND rules capture current clarification pass', rules.includes('Current BB clarification pass') && rules.includes('same game in different registers'));
@@ -69,4 +69,4 @@ if(failures.length){
   for(const f of failures) console.error(' - ' + f);
   process.exit(1);
 }
-console.log('BB clarification verification passed: alias, wormcards, teacher-AI Dimensional Master, assignments-as-quests, AI-assisted workflow, manual fallback, public-copy boundary, adult mode, studylist, and 246-entry mirror checked.');
+console.log('BB clarification verification passed: alias, wormcards, teacher-AI Dimensional Master, assignments-as-quests, AI-assisted workflow, manual fallback, public-copy boundary, adult mode, studylist, and 272-entry mirror checked.');

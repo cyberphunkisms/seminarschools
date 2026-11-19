@@ -1,0 +1,26 @@
+{
+  "schema": "bb-character-creation-verification-v1",
+  "canonical_counts": {
+    "bb": 246,
+    "ml": 1271
+  },
+  "bb_append_only_owners": [
+    "dm-115",
+    "char-007",
+    "char-001",
+    "char-002",
+    "char-003",
+    "ses-001",
+    "char-004"
+  ],
+  "ML_owners_matching_prior_after_inherited_note_projection": 1271,
+  "existing_monster_glasses_resolution_and_continuity_owners_unchanged": true,
+  "tamper_rejections": 3,
+  "inline_scripts_compiled": true,
+  "public_page_parity": true,
+  "pdf_checks": "scripts/reports/bb-creation-pdf-report.json",
+  "save_roundtrip_checks": "scripts/reports/bb-creation-roundtrip-report.json",
+  "browser_status": "scripts/reports/bb-creation-browser-status.json",
+  "full_site_certification": false,
+  "child_comprehension": "not yet retested"
+}

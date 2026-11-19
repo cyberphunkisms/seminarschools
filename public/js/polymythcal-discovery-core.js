@@ -7,13 +7,16 @@
   'use strict';
 
   const SEARCH_FIELDS = Object.freeze([
-    'title', 'aliases', 'description', 'people', 'organizer', 'place', 'topics', 'format'
+    'title', 'aliases', 'description', 'people', 'organizer', 'place', 'topics', 'format',
+    'prompt', 'eligibility', 'fee', 'limits', 'genres', 'themes'
   ]);
 
   const FIELD_ALIASES = Object.freeze({
     titre: 'title', person: 'people', people: 'people', personne: 'people', personnes: 'people',
     organizer: 'organizer', organisateur: 'organizer', organisme: 'organizer', org: 'organizer',
-    lieu: 'place', topic: 'topics', topics: 'topics', sujet: 'topics', sujets: 'topics', forme: 'format'
+    lieu: 'place', topic: 'topics', topics: 'topics', sujet: 'topics', sujets: 'topics', forme: 'format',
+    brief: 'prompt', consigne: 'prompt', admissibilite: 'eligibility', frais: 'fee',
+    limites: 'limits', genre: 'genres', theme: 'themes', themes: 'themes'
   });
 
   function asArray(value) {
@@ -53,10 +56,18 @@
     return [...new Set(values.flatMap(value => flattenStrings(value)).filter(Boolean))];
   }
 
+  function submissionPrompt(record) {
+    const submission = record?.submission || record?.display?.submission;
+    return ['themed', 'open-topic'].includes(submission?.prompt_status) && typeof submission?.prompt === 'string'
+      ? submission.prompt.trim()
+      : '';
+  }
+
   function buildSearchFields(record) {
     const display = record && record.display && typeof record.display === 'object' ? record.display : (record || {});
     const persisted = record && record.search && typeof record.search === 'object' ? record.search : {};
     const facets = record && record.facets && typeof record.facets === 'object' ? record.facets : {};
+    const submission = record?.submission || display.submission || {};
     const source = {
       title: [display.title || record?.title, persisted.title],
       aliases: [persisted.aliases],
@@ -65,7 +76,15 @@
       organizer: [display.organizer || record?.organizer, persisted.organizer],
       place: [display.venue || record?.venue, display.city || record?.city, display.country || record?.country, persisted.place],
       topics: [persisted.topics, facets.topics, facets.what, facets.celestialKinds],
-      format: [persisted.format, facets.formats, facets.academicForms, facets.artsFormats, facets.participationFormats, facets.civicFormats, facets.communityFormats, facets.digitalFormats, facets.programFormats]
+      format: [persisted.format, facets.formats, facets.academicForms, facets.artsFormats, facets.participationFormats, facets.civicFormats, facets.communityFormats, facets.digitalFormats, facets.programFormats],
+      // A topic, title, eligibility rule, or excluded genre is not a brief.
+      // Rebuild this group from the validated public submission projection.
+      prompt: [submissionPrompt(record)],
+      eligibility: [submission.eligibility],
+      fee: [submission.fee],
+      limits: [submission.limits],
+      genres: [submission.genres],
+      themes: [submission.themes]
     };
     const normalized = {};
     const visible = {};
@@ -73,7 +92,7 @@
       visible[field] = [...new Set(flattenStrings(source[field]).filter(Boolean))];
       normalized[field] = [...new Set([
         ...normalizedArray(source[field]),
-        ...normalizedArray(persisted[field])
+        ...normalizedArray(['prompt', 'eligibility', 'fee', 'limits', 'genres', 'themes'].includes(field) ? [] : persisted[field])
       ])];
     }
     return { search: normalized, display: visible };
@@ -81,7 +100,7 @@
 
   function queryTerms(query) {
     const terms = [];
-    const expression = /(?:(title|titre|description|people?|person|personnes?|organizer|organisateur|organisme|org|place|lieu|topics?|sujets?|format|forme):)?(?:"([^"\n]+)"|(\S+))/giu;
+    const expression = /(?:(title|titre|description|people?|person|personnes?|organizer|organisateur|organisme|org|place|lieu|topics?|sujets?|format|forme|prompt|brief|consigne|eligibility|admissibilit[eé]|fee|frais|limits|limites|genres?|th[eè]mes?):)?(?:"([^"\n]+)"|(\S+))/giu;
     let match;
     while ((match = expression.exec(String(query || '')))) {
       const value = normalizeText(match[2] || match[3]);
@@ -104,6 +123,16 @@
     return Boolean(String(query || '').trim()) && terms.length === 0;
   }
 
+  function pluralForm(word) {
+    // Compare ordinary singular/plural forms only. This is deliberately not
+    // stemming or fuzzy search: short words and proper-name fragments keep
+    // their exact boundary, and quoted phrases never enter this branch.
+    if (!/^[a-z]{4,}$/.test(word)) return '';
+    if (/[^aeiou]y$/.test(word)) return `${word.slice(0, -1)}ies`;
+    if (/(?:s|x|z|ch|sh)$/.test(word)) return `${word}es`;
+    return `${word}s`;
+  }
+
   function termMatchNormalized(normalized, term, labels) {
     if (!normalized || !term?.value) return null;
     if (term.phrase) {
@@ -113,6 +142,10 @@
     }
     const words = normalized.split(' ');
     if (words.includes(term.value)) return { kind: labels?.exact || 'exact wording', value: term.value, score: 8 };
+    const plural = pluralForm(term.value);
+    if (words.some(word => word === plural || pluralForm(word) === term.value)) {
+      return { kind: labels?.form || 'word form', value: term.value, score: 6 };
+    }
     // Short forward prefixes were the source of Mars→Marshall collisions.
     // Four characters and fewer therefore require an exact word.
     if ([...term.value].length >= 5 && words.some(word => word.startsWith(term.value))) {
@@ -127,6 +160,8 @@
 
   function searchMatch(eventOrSearch, queryOrTerms, options = {}) {
     const terms = Array.isArray(queryOrTerms) ? queryOrTerms : queryTerms(queryOrTerms);
+    const scope = ['prompt', 'brief', 'consigne'].includes(options.scope) ? 'prompt' : '';
+    if (scope && !submissionPrompt(eventOrSearch)) return { matched: false, score: 0, reason: null };
     if (!terms.length) {
       return String(Array.isArray(queryOrTerms) ? '' : (queryOrTerms || '')).trim()
         ? { matched: false, score: 0, reason: null }
@@ -139,7 +174,9 @@
     for (const term of terms) {
       let best = null;
       for (const field of SEARCH_FIELDS) {
+        if (scope && field !== scope) continue;
         if (term.field && term.field !== field) continue;
+        if (field === 'prompt' && !submissionPrompt(eventOrSearch)) continue;
         const values = asArray(built.search[field]);
         for (let index = 0; index < values.length; index += 1) {
           // `buildSearchFields()` guarantees that every value in `search` is
@@ -407,9 +444,14 @@
 
   function safeHttpUrl(value, base = 'https://seminarschools.com') {
     if (typeof value !== 'string' || !value.trim()) return '';
+    const raw = value.trim();
+    // URL() would otherwise turn arbitrary prose into a local page, and
+    // silently repair malformed protocols or embedded control characters.
+    if (/[\u0000-\u0020\u007f\\]/u.test(raw)) return '';
+    if (!/^https?:\/\/[^/?#]/iu.test(raw) && !/^\/(?!\/)/u.test(raw)) return '';
     try {
-      const url = new URL(value.trim(), base);
-      return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
+      const url = new URL(raw, base);
+      return (url.protocol === 'http:' || url.protocol === 'https:') && url.hostname && !url.username && !url.password ? url.href : '';
     } catch (_error) {
       return '';
     }

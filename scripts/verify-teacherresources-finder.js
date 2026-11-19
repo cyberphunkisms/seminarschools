@@ -245,7 +245,7 @@ if (shells !== entries.length) failures.push(`expected ${entries.length} source/
 if (sourceCtas !== entries.length) failures.push(`expected ${entries.length} visible original-resource actions, found ${sourceCtas}`);
 if (detailLinks !== entries.length) failures.push(`expected ${entries.length} secondary detail actions, found ${detailLinks}`);
 if (areaCards !== 7) failures.push(`expected 7 plain-language teaching-area cards, found ${areaCards}`);
-if (entries.length !== 646) failures.push(`resource inventory changed: expected 646, found ${entries.length}`);
+if (entries.length !== 648) failures.push(`resource inventory changed: expected 648, found ${entries.length}`);
 if (groups !== 7) failures.push(`group inventory changed: expected 7, found ${groups}`);
 if (categories !== 25) failures.push(`collection inventory changed: expected 25, found ${categories}`);
 const reportedCurricula = new Set(['alberta', 'bc', 'common-core']);
@@ -282,11 +282,11 @@ const feedGuids = feedItems
   .map(item => (item.match(/<guid\b[^>]*>([^<]+)<\/guid>/) || [])[1])
   .filter(Boolean);
 if (
-  feedItems.length !== 646 ||
-  feedGuids.length !== 646 ||
-  new Set(feedGuids).size !== 646
+  feedItems.length !== 648 ||
+  feedGuids.length !== 648 ||
+  new Set(feedGuids).size !== 648
 ) {
-  failures.push('Teacher Resources feed must expose all 646 stable records');
+  failures.push('Teacher Resources feed must expose all 648 stable records');
 }
 
 // These source URLs are intentionally retained as provenance after confirmed 404s.
@@ -448,7 +448,7 @@ if (singularCollectionCounts !== expectedSingularCollectionCounts) {
 }
 // September 27 adds ranked result data and explicit metadata (100 KB gzip cap).
 // Audit 53 adds task-first orientation, semantic shelf headings, and Commons
-// provenance while retaining the complete 646-card no-script catalog.
+// provenance while retaining the complete 648-card no-script catalog.
 // The source-first model adds one explicit original-resource action and one
 // stable catalog-detail action per record. These caps retain headroom without
 // pretending the necessary 1,288 visible actions are free.

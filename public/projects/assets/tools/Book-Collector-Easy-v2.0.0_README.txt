@@ -1,0 +1,92 @@
+BOOK COLLECTOR EASY v2.0.0
+==============================
+
+THE NORMAL WAY TO USE IT
+
+1. Double-click BOOK-COLLECTOR-EASY.bat.
+2. Choose 1 to search Downloads, Desktop, Documents, and Books.
+3. Wait for the scan to finish.
+4. Choose:
+   1 = move every found PDF and ebook file
+   2 = move ebook, comic, and audiobook formats while leaving PDFs alone
+   3 = open the full file list, then return to the same menu
+   0 = cancel
+5. Answer Y when the final count and destination look right.
+6. The Collected Book Library opens when the transfer finishes.
+
+FILES GO HERE
+
+C:\Users\<your name>\Books\Collected Book Library
+
+The library uses simple folders:
+
+PDF
+EPUB
+Kindle
+Other eBooks
+Comics
+Audiobooks
+
+WHAT IT SEARCHES
+
+Option 1:
+Downloads, Desktop, Documents, and Books, including redirected OneDrive
+Desktop or Documents folders when Windows reports them there.
+
+Option 2:
+Your whole Windows user account.
+
+Option 3:
+A folder or drive you type yourself. C, C:, and C:\ all work.
+Separate several paths with semicolons.
+
+INCLUDED FORMATS
+
+PDF
+EPUB
+MOBI
+AZW, AZW3, AZW4, KFX, TPZ
+DJVU, DJV, FB2, CHM
+LIT, LRF, PDB, PRC, TCR, PML, PMLZ, SNB, EBK, IBOOKS
+XPS, OXPS, BRF
+CBZ, CBR, CB7, CBT
+M4B, AA, AAX, AAXC
+
+IMPORTANT PDF RULE
+
+Option 1 moves every valid PDF it finds. A PDF may be a book, resume,
+invoice, form, manual, article, scan, or school document. Choose option 3
+to inspect the list first, or choose option 2 to leave every PDF where it is.
+
+SAFETY
+
+The scan changes no source files.
+Blank or invalid menu entries stay at the same question.
+The program shows the count and total size before moving anything.
+The final move uses one clear Y/N confirmation.
+OneDrive and other cloud sources receive a visible warning.
+Windows folders, application data, Git/software projects, managed ebook
+libraries, backups, archives, hidden folders, system folders, junctions,
+and symbolic links stay protected.
+Zero-byte files, offline cloud placeholders, encrypted filesystem files,
+and falsely named PDFs are blocked.
+Same-name collisions receive numbered filenames.
+Exact duplicates already present in the library are skipped and left at
+their source.
+Same-volume moves are verified after movement.
+Cross-volume moves copy and verify before the original is removed.
+Every transfer creates a checksum-protected restore manifest.
+Main-menu option 4 restores the most recent collection.
+A restore never overwrites an occupied original path.
+
+DRAG AND DROP
+
+You may drag a folder onto BOOK-COLLECTOR-EASY.bat. The dragged folder
+becomes the search location and the normal Collected Book Library remains
+the destination.
+
+FIRST TEST
+
+Use option 3 on a small expendable folder containing two or three copied
+PDF or EPUB files. Move them, confirm the library result, then use option 4
+to restore the most recent collection.

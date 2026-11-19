@@ -1,0 +1,8 @@
+(function(root){'use strict';
+function atoms(value,p=6){if(!Number.isInteger(p)||p<0||p>12)throw Error('Declare zero to twelve decimal places.');if(!['number','string'].includes(typeof value)||typeof value==='number'&&!Number.isFinite(value))throw Error('A finite decimal is required.');const m=String(value).trim().match(/^([+-]?)(\d+)(?:\.(\d*))?(?:e([+-]?\d+))?$/i);if(!m)throw Error('A valid decimal is required.');const e=Number(m[4]||0);if(Math.abs(e)>100)throw Error('Quantity exceeds the exact range.');const f=m[3]||'';let n=BigInt(m[2]+f),s=p+e-f.length;if(s>=0)n*=10n**BigInt(s);else{const d=10n**BigInt(-s);if(n%d)throw Error('Quantity needs finer declared precision.');n/=d;}if(m[1]==='-')n=-n;check(n);return n;}
+function check(n){if(n>BigInt(Number.MAX_SAFE_INTEGER)||n< -BigInt(Number.MAX_SAFE_INTEGER))throw Error('Quantity exceeds the exact range.');}
+function number(n,p=6){check(n);const sign=n<0n?'-':'';const t=(n<0n?-n:n).toString().padStart(p+1,'0');return Number(sign+(p?t.slice(0,-p)+'.'+t.slice(-p):t));}
+function nonnegative(v,p=6){const n=atoms(v,p);if(n<0n)throw Error('Quantity cannot be negative.');return n;}
+function intervalAmount(rate,start,end,p=6){if(!Number.isFinite(start)||!Number.isFinite(end)||end<start)throw Error('Use an ordered finite interval.');const a=nonnegative(rate,p)*(atoms(end)-atoms(start));if(a%1000000n)throw Error('Interval amount needs finer precision.');return number(a/1000000n,p);}
+const api={atoms,number,nonnegative,intervalAmount};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMQuantities=api;
+})(globalThis);

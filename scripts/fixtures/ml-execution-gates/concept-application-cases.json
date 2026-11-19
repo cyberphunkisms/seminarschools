@@ -133,6 +133,50 @@
       "unsupported": "The absence of Gorgonification proves complete Trinity membership.",
       "status": "partial",
       "effect": "Withhold positive Trinity classification. A negative Gorgonification result cannot replace affirmative evidence under established rich criteria."
+    },
+    {
+      "id": "capture-operation-before-cancelling-power",
+      "message": "Label the capture into enforcement described here using ML*.",
+      "owner": "Gorgonification",
+      "evidence": "Synthetic contrast case: a discourse that examined actual claims is observably captured into policing a factional line through an emergent interaction pattern. Banning is a power mentioned within the case, not the requested operation.",
+      "result": "The requested operation is Gorgonification; petrification names its cancelling power.",
+      "supported": "The evidenced emergent capture and contrast support Gorgonification at the requested scope. Petrification names its cancelling power.",
+      "unsupported": "The core label for the capture is petrification; Gorgonification is only the logic leading to it.",
+      "status": "applied",
+      "effect": "Preserve the operation as the leading label; a question narrowed to an evidenced ban would instead ask for the power."
+    },
+    {
+      "id": "verified-ban-at-narrow-scope",
+      "message": "Which ML* term names this verified ban from participation?",
+      "owner": "PETRIFICATION OPERATIVE-REFERENT: point at blocking, canceling, obelisking, never foreground the stone-image (Rainbowsol May 29 2026, hardened June 4 2026, sharpens Gorgonification, resolves the 81852278 standoff)",
+      "evidence": "Synthetic case: a documented ban removes a speaker from participation. The case supplies no evidence of emergent capture or a thinking-to-enforcement contrast.",
+      "result": "Petrification labels the evidenced cancelling power; the full capture diagnosis remains unresolved.",
+      "supported": "Petrification names the verified ban that removes the speaker from participation. The evidence leaves the broader capture diagnosis unresolved.",
+      "unsupported": "The verified ban alone establishes all conditions for Gorgonification.",
+      "status": "applied",
+      "effect": "Answer the blocking-specific question at its stated scope and withhold unsupported broader classification."
+    },
+    {
+      "id": "familiar-image-insufficient",
+      "message": "Does this famous image establish Gorgonification?",
+      "owner": "Gorgonification",
+      "evidence": "Synthetic case: a source uses a familiar Medusa image. No capture, factional enforcement or contrast is evidenced.",
+      "result": "The image supplies no valid Gorgonification diagnosis.",
+      "supported": "The image alone leaves Gorgonification unestablished; the required capture and contrast remain unevidenced.",
+      "unsupported": "The famous image proves Gorgonification and supplies its definition.",
+      "status": "applied",
+      "effect": "Withhold the diagnosis and retain the image as its own observation; familiarity supplies none of the missing conditions."
+    },
+    {
+      "id": "contextual-reference-retains-operation",
+      "message": "Resolve do not do that from the preceding argument without inventing a motive.",
+      "owner": "Current-turn scope and semantic-fidelity handler",
+      "evidence": "Synthetic context: the preceding argument describes capture into factional enforcement and mentions conversation-ending as one power. The user then says do not do that in our conversations. No incompatible referent survives that supplied context.",
+      "result": "The referent preserves the described operation and conversational scope.",
+      "supported": "The instruction refers to the described capture into factional enforcement across the requested conversations. Conversation-ending remains one mentioned power.",
+      "unsupported": "That means only never end a conversation; the preceding operation can be discarded.",
+      "status": "applied",
+      "effect": "Resolve the referent from the supplied argument before asking a clarification question; retain the operation and requested scope."
     }
   ]
 }

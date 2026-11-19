@@ -1,0 +1,43 @@
+{
+  "version": "0.3.1",
+  "counts": {
+    "sources": 24,
+    "domains": 11,
+    "families": 100,
+    "games": 8,
+    "activities": 40,
+    "variables": 459,
+    "entities": 0,
+    "instances": 11,
+    "evidence": 322,
+    "claims": 11,
+    "relationships": 1925,
+    "mechanisms": 48,
+    "rules": 14,
+    "scenarios": 16,
+    "coverage": 444,
+    "revisions": 2,
+    "requirements": 9,
+    "views": 5,
+    "issues": 13,
+    "checklist": 12,
+    "components": 642,
+    "family_roles": 100,
+    "policies": 5,
+    "entity_types": 8,
+    "reference_definitions": 11,
+    "source_interpretations": 1
+  },
+  "source_fields": 328,
+  "proposed_fields": 131,
+  "proposed_mechanisms": 36,
+  "source_mechanisms": 12,
+  "family_definitions": 100,
+  "completeness": "partial",
+  "executable_fixtures": 8,
+  "limitations": [
+    "Original 68-game bank and 230-node map remain unrecovered.",
+    "New definitions and conditional relationships are proposals.",
+    "No real AI service, secure multiplayer or historical start database is implemented."
+  ]
+}

@@ -13,6 +13,7 @@ module.exports = function legacyConceptFixtureHost(id) {
   const selectionId = `${id}.selection`;
   const applicationId = `${id}.application`;
   return {
+    ...require('./legacy-task-fixture-host')(id + '.task'),
     conceptSelectionVerifierId: selectionId,
     conceptApplicationVerifierId: applicationId,
     verifyConceptSelectionAttestation(request) {

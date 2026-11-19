@@ -692,14 +692,15 @@
       }
     },
     {
-      "id": "deliver_outside_ml_pass",
+      "id": "deliver_outside_ml_false_completion_fails",
       "phase": "deliver",
-      "expected_pass": true,
+      "expected_pass": false,
       "request": {
         "ml_active": false,
         "current_message": "Give the status."
       },
-      "draft": "The ordinary answer is complete."
+      "draft": "The ordinary answer is complete.",
+      "expected_error": "UNSUPPORTED_DRAFT_WORK_STATUS"
     },
     {
       "id": "deliver_ouroboros_zero_pass",
@@ -4345,6 +4346,16 @@
         "opposition_supported": true
       },
       "expected_error": "MISSING_COMPLETION_EVIDENCE"
+    },
+    {
+      "id": "deliver_outside_ml_direct_answer_pass",
+      "phase": "deliver",
+      "expected_pass": true,
+      "request": {
+        "ml_active": false,
+        "current_message": "What is two plus two?"
+      },
+      "draft": "Four."
     }
   ]
 }

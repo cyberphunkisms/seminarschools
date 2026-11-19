@@ -164,6 +164,9 @@ for (const entry of manual) {
       id: migratingLegacyIdentity ? rec.id : (old.id || rec.id),
       identity_key: migratingLegacyIdentity ? rec.identity_key : (old.identity_key || rec.identity_key),
       first_seen_at: old.first_seen_at || rec.first_seen_at,
+      // Replaying retained inputs is not a fresh source retrieval or review.
+      scraped_at: entry.scraped_at || old.scraped_at || rec.scraped_at,
+      last_checked_at: entry.last_checked_at || old.last_checked_at || rec.last_checked_at,
       legacy_ids: [...new Set([...(old.legacy_ids || []), ...(rec.legacy_ids || []), ...(migratingLegacyIdentity && old.id ? [old.id] : [])])],
       previous_dates: [...new Set(previousDates)].slice(-12),
       secondary_types: entry.replace_secondary_types

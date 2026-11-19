@@ -73,24 +73,17 @@ COALITION LIMIT. Goths, Muses, Witches, Jesters, Trolls, Hegelian Egirls, and ad
     tg: 'methodology, register-separation, typed-scale, variant-preservation, chronology, literal-symbolic-coexistence, bounded-tool, universal-hammer, disputed-causation, archetype-limit, coalition-limit, source-tradition, 2026-07-28'
   },
   {
-    id: 'mythology-integration-mythos-logos-relation',
-    s: 'methodology',
-    r: 'both',
-    t: 'Mythos carries logos under traceability and reader testing',
-    b: `MYTHOLOGY-FIRST RULE. Mythology remains the primary narrative surface. Autobiographical and philosophical material works in the background unless the author moves it forward.
-
-METHOD BEFORE FINAL PLOT. Polymorphousmythology and its source controls stabilize before detailed Gorgonwars plot construction. Gorgonwars then performs the framework through characters, worlds, monsters, transformations, and allusions.
-
-MYTHOS AND LOGOS. Mythos carries difficult logos while remaining answerable to the philosophy it shadows. Indirect mythic treatment may approach taboo material while preserving the exact claim, source, and register.
-
-TESTABLE PEDAGOGICAL CLAIMS. Claims that myth awakens readers, reaches reluctant readers, or produces reflection remain hypotheses until reader evidence supports them.
-
-AUTHORIAL CONTROL. For open construction, AI supplies concise sourced options. The author selects, rejects, combines, or leaves them unresolved.
-
-EARLY DIRECT SOURCE. The 10-page project export states that mythology is primary, the autobiographical material from Saul and Hannah Arendt remains covert, Marguerite Yourcenar's Memoirs of Hadrian supplies a background influence, the story is “somewhat” mainly about the Gorgon Wars, and Gorgons refuse to view themselves or introspect.`,
-    x: 'The first five source claims are direct user statements on page 1 of the 10-page PDF. The later routing language is a status-safe synthesis supported by the 249-page source and current project decisions. Cross-reference Polymorphousmythology, Gorgonwars, Source-tradition USE versus REDUCTION, and the source-corpus entry.',
-    tg: 'methodology, mythology-first, mythos-logos, autobiography-background, gorgonwars-routing, reader-testing, authorial-control, marguerite-yourcenar, memoirs-of-hadrian, direct-user-source, 2026-07-28'
-  },
+  "id": "mythology-integration-mythos-logos-relation",
+  "s": "methodology",
+  "r": "both",
+  "t": "Mythos carries logos under traceability and reader testing",
+  "b": "MYTHOLOGY-FIRST RULE. Mythology remains the primary narrative surface. Autobiographical and philosophical material works in the background unless the author moves it forward.\n\nMETHOD BEFORE FINAL PLOT. Polymorphousmythology and its source controls stabilize before detailed Gorgonwars plot construction. Gorgonwars then performs the framework through characters, worlds, monsters, transformations, and allusions.\n\nMYTHOS AND LOGOS. Mythos carries difficult logos while remaining answerable to the philosophy it shadows. Indirect mythic treatment may approach taboo material while preserving the exact claim, source, and register.\n\nTESTABLE PEDAGOGICAL CLAIMS. Claims that myth awakens readers, reaches reluctant readers, or produces reflection remain hypotheses until reader evidence supports them.\n\nAUTHORIAL CONTROL. For open construction, AI supplies concise sourced options. The author selects, rejects, combines, or leaves them unresolved.\n\nEARLY DIRECT SOURCE. The 10-page project export states that mythology is primary, the autobiographical material from Saul and Hannah Arendt remains covert, Marguerite Yourcenar's Memoirs of Hadrian supplies a background influence, the story is “somewhat” mainly about the Gorgon Wars, and Gorgons refuse to view themselves or introspect.\n\nWilson citation [291], connection 8, recorded 17 November 2026. Consilience, printed pages 30, 72, 73. Wilson casts Bacon as the herald of adventure and Descartes as the mentor in his history of Enlightenment science. He subsequently organizes consilient inquiry through Theseus, the labyrinth and Ariadne’s thread. This supplies a concrete parallel to mythos carrying logos. Mythic roles and relations help make the scientific argument intelligible. Wilson’s deliberate use of these figures remains attributable to his own work. Recorded interpretive comparison anchored to explicit passages.",
+  "x": "The first five source claims are direct user statements on page 1 of the 10-page PDF. The later routing language is a status-safe synthesis supported by the 249-page source and current project decisions. Cross-reference Polymorphousmythology, Gorgonwars, Source-tradition USE versus REDUCTION, and the source-corpus entry.",
+  "tg": "methodology, mythology-first, mythos-logos, autobiography-background, gorgonwars-routing, reader-testing, authorial-control, marguerite-yourcenar, memoirs-of-hadrian, direct-user-source, 2026-07-28",
+  "xr": [
+    "cite-291-wilson-consilience-1998-1999"
+  ]
+},
   {
     id: 'mythology-integration-mezo-logic',
     s: 'methodology',

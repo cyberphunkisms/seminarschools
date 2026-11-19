@@ -118,9 +118,9 @@ for (const [text, label] of controllingBlocks) {
   for (const phrase of requiredDoctrine) requirePhrase(text, phrase, label);
 }
 
-requirePhrase(charter, 'Continuity reference=>retrieve only.', 'portable CORE continuity trigger');
-requirePhrase(charter, 'Before use/revision/claim,retrieve newest canonical source;', 'portable CORE newest-source trigger');
-requirePhrase(charter, 'never reconstruct.', 'portable CORE reconstruction boundary');
+requirePhrase(charter, 'Before replying,recover/freeze goal,target,scope,definitions,evidence,corrections,accepted/rejected decisions,unresolved issues,commitments,verified state.', 'portable CORE continuity trigger');
+requirePhrase(charter, 'Before cross-chat edits,fetch newest canonical artifact;verify identity/version/manifest/hash;merge later work;never overwrite.', 'portable CORE newest-source trigger');
+requirePhrase(charter, 'never reconstruct it from memory.', 'portable CORE reconstruction boundary');
 requirePhrase(coreplus, 'the current CORE+ map, the active handler, and relevant sibling files', 'CORE+ handler load order');
 
 if (JSON.stringify(sortedNormalized(canonicalQ7)) !== JSON.stringify(sortedNormalized(mirrorQ7))) {

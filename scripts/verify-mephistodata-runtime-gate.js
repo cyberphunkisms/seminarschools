@@ -287,13 +287,13 @@ const fixtures = fixtureDocument.fixtures;
 if (fixtureDocument.schema_version !== 'mephistodata-runtime-gate-fixtures.v5.2026-09-08') {
   fail(`runtime fixture schema drifted: ${fixtureDocument.schema_version || '<missing>'}`);
 }
-if (!Array.isArray(fixtures) || fixtures.length !== 151) {
-  fail(`expected exactly 151 runtime fixtures and found ${Array.isArray(fixtures) ? fixtures.length : 'non-array'}`);
+if (!Array.isArray(fixtures) || fixtures.length !== 152) {
+  fail(`expected exactly 152 runtime fixtures and found ${Array.isArray(fixtures) ? fixtures.length : 'non-array'}`);
 }
 const permittedFixtures = (fixtures || []).filter(fixture => fixture.expected_pass).length;
 const rejectedFixtures = (fixtures || []).filter(fixture => !fixture.expected_pass).length;
-if (permittedFixtures !== 43 || rejectedFixtures !== 108) {
-  fail(`expected runtime fixture polarity 43 permits / 108 rejections and found ${permittedFixtures} / ${rejectedFixtures}`);
+if (permittedFixtures !== 43 || rejectedFixtures !== 109) {
+  fail(`expected runtime fixture polarity 43 permits / 109 rejections and found ${permittedFixtures} / ${rejectedFixtures}`);
 }
 const ids = new Set();
 const phases = new Set(['plan', 'deliver']);

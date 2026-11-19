@@ -1,0 +1,13 @@
+{
+  "schema": "bb-modular-pdf-extra-v1",
+  "checks": [
+    "selected custom questions and free text match actual PDF reload attachment",
+    "private chosen answer absent from attachment and visible text",
+    "long free writing continues without losing the final line",
+    "drawing embedded as an actual PDF image",
+    "13 original starter fields remain interactive"
+  ],
+  "pages": 5,
+  "images": 1,
+  "fields": 13
+}

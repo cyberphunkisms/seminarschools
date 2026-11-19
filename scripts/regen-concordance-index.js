@@ -159,17 +159,49 @@ function buildConcordance({root = projectRoot, timestamp = generatedAt()} = {}) 
 }
 
 function main() {
-  const dryRun = process.argv.slice(2).includes('--dry-run');
-  const output = buildConcordance();
+  const args = process.argv.slice(2);
+  const dryRun = args.includes('--dry-run');
+  let timestamp;
+  if (args.includes('--canonical-timestamp')) {
+    const indexPath = path.join(projectRoot, 'hf_export/search/meaninglib_search_index.json');
+    const canonicalTime = JSON.parse(fs.readFileSync(indexPath, 'utf8')).generated_at;
+    if (!canonicalTime || Number.isNaN(Date.parse(canonicalTime))) {
+      throw new Error('The canonical search export is missing a valid generated_at timestamp');
+    }
+    timestamp = new Date(canonicalTime).toISOString();
+  }
+  const output = buildConcordance({timestamp});
   const outputPath = path.join(projectRoot, 'polymyth/concordance/concordance-index.json');
+  const landingPath = path.join(projectRoot, 'polymyth/concordance/index.html');
+  const landing = fs.readFileSync(landingPath, 'utf8');
+  const browseScript = /(<script id="concordance-browse-index" type="application\/json">)[\s\S]*?(<\/script>)/g;
+  if (Array.from(landing.matchAll(browseScript)).length !== 1) {
+    throw new Error('Concordance landing must contain one browse index script');
+  }
+  const browseIndex = JSON.stringify({
+    totalReferences: output.totalReferences,
+    totalEntries: output.totalEntries,
+    terms: Object.entries(output.terms).map(([term, record]) => [term, record.count]),
+  }).replace(/</g, '\\u003c');
+  const renderedLanding = landing.replace(browseScript, (_match, open, close) => open + browseIndex + close);
   console.log(`Concordance index: ${output.totalTerms} terms, ${output.totalReferences} references across ${output.totalEntries} entries`);
   if (dryRun) {
     console.log(`[DRY RUN] Would write ${outputPath}`);
+    console.log(`[DRY RUN] Would update the browse index in ${landingPath}`);
     return;
   }
   fs.mkdirSync(path.dirname(outputPath), {recursive:true});
-  fs.writeFileSync(outputPath, JSON.stringify(output));
-  console.log(`Wrote ${outputPath} (${Math.round(fs.statSync(outputPath).size / 1024)} KB)`);
+  const content = JSON.stringify(output);
+  if (fs.existsSync(outputPath) && fs.readFileSync(outputPath, 'utf8') === content) {
+    console.log('Concordance index is current.');
+  } else {
+    fs.writeFileSync(outputPath, content);
+    console.log(`Wrote ${outputPath} (${Math.round(fs.statSync(outputPath).size / 1024)} KB)`);
+  }
+  if (renderedLanding !== landing) {
+    fs.writeFileSync(landingPath, renderedLanding);
+    console.log(`Updated browse index in ${landingPath}`);
+  }
 }
 
 if (require.main === module) main();

@@ -222,6 +222,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
       <input type="hidden" name="selected-course-names" id="selected-course-names" value="">
       <input type="hidden" name="selected-esl-course-ids" id="selected-esl-course-ids" value="">
       <input type="hidden" name="selected-esl-course-names" id="selected-esl-course-names" value="">
+      <input type="hidden" name="selected-esl-goals" id="selected-esl-goals"><input type="hidden" name="selected-deep-mastery" id="selected-deep-mastery">
+      <input type="hidden" name="selected-in-person-course-ids" id="selected-in-person-course-ids"><input type="hidden" name="selected-paper-course-ids" id="selected-paper-course-ids">
       <input type="hidden" name="selected-path" id="selected-path" value="">
       <input type="hidden" name="source" id="source" value="">
       <input type="hidden" name="language" id="language" value="">
@@ -407,6 +409,10 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
   var selectedEslCourses = document.getElementById('selected-esl-course-ids');
   var selectedEslCourseNames = document.getElementById('selected-esl-course-names');
   var selectedPath = document.getElementById('selected-path');
+  var selectedGoals = document.getElementById('selected-esl-goals');
+  var selectedDeepMastery = document.getElementById('selected-deep-mastery');
+  var selectedInPerson = document.getElementById('selected-in-person-course-ids');
+  var selectedPaper = document.getElementById('selected-paper-course-ids');
   var sourceInput = document.getElementById('source');
   var languageInput = document.getElementById('language');
   var intakeId = document.getElementById('intake-id');
@@ -511,6 +517,11 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
     if(selectedPath && pathLabels[selectedPath.value]) appendCourseRow(box, 'Selected path', [pathLabels[selectedPath.value]]);
     appendCourseRow(box, 'Selected subjects', courseNames);
     appendCourseRow(box, 'ESL support', eslCourseNames);
+    var optionCopy = {en:['In person','Paper materials'],fr:['En personne','Documents imprimés'],zh:['面授','紙本教材'],zhs:['面授','纸本教材'],fa:['حضوری','مطالب چاپی']}[languageInput.value] || ['In person','Paper materials'];
+    appendCourseRow(box, optionCopy[0], labelList(listFromParam(selectedInPerson.value)));
+    appendCourseRow(box, optionCopy[1], labelList(listFromParam(selectedPaper.value)));
+    appendCourseRow(box, 'English learning goals', listFromParam(selectedGoals.value).map(id=>goalLabels[id]));
+    if(selectedDeepMastery.value) appendCourseRow(box,'English Intensive',['Deep Mastery']);
     appendText(box, 'p', 'selection-summary-note', 'These choices are included with your intake. Add context below.');
     box.hidden = false;
     updateSubjectPrompt();
@@ -571,6 +582,10 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
     if(selectedTier.value) query.set('tier', selectedTier.value);
     if(selectedCourses.value) query.set('courses', selectedCourses.value);
     if(selectedEslCourses.value) query.set('esl_courses', selectedEslCourses.value);
+    if(selectedInPerson.value) query.set('in_person', selectedInPerson.value);
+    if(selectedPaper.value) query.set('paper', selectedPaper.value);
+    if(selectedGoals.value) query.set('esl_goals',selectedGoals.value);
+    if(selectedDeepMastery.value) query.set('deep_mastery',selectedDeepMastery.value);
     if(selectedPath && pathLabels[selectedPath.value]) query.set('path', selectedPath.value);
     if(sourceInput && sourceInput.value) query.set('source', sourceInput.value);
     if(languageInput && /^(fr|zh|zhs|fa)$/.test(languageInput.value)) query.set('lang', languageInput.value);
@@ -581,6 +596,13 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
   if(!intakeId.value) intakeId.value = createIntakeId();
   selectedCourses.value = listFromParam(params.get('courses')).join(',');
   selectedEslCourses.value = listFromParam(params.get('esl_courses')).join(',');
+  selectedInPerson.value = listFromParam(params.get('in_person')).filter(id=>listFromParam(selectedCourses.value).includes(id)).join(',');
+  selectedPaper.value = listFromParam(params.get('paper')).filter(id=>listFromParam(selectedInPerson.value).includes(id)).join(',');
+  var goalLabels = {ielts:'IELTS',toefl:'TOEFL',osslt:'OSSLT',univ:'University English',business:'Business English'};
+  if(listFromParam(selectedCourses.value).includes('e6')){
+    selectedDeepMastery.value = params.get('deep_mastery') === '1' ? '1' : '';
+    selectedGoals.value = selectedDeepMastery.value ? '' : listFromParam(params.get('esl_goals')).filter(id=>goalLabels[id]).join(',');
+  }
   var incomingPath = String(params.get('path') || '').toLowerCase();
   if(selectedPath) selectedPath.value = pathLabels[incomingPath] ? incomingPath : '';
   var storedLanguage = '';

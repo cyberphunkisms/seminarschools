@@ -31,6 +31,8 @@ jobs:
         with:
           node-version: "24.14.0"
           cache: npm
+      - name: Restore packaged website source
+        run: node scripts/restore-upload-source.cjs
       - name: Install locked production dependencies
         run: npm ci --omit=dev --no-audit --no-fund
       - name: Verify lockfile and dependency contract

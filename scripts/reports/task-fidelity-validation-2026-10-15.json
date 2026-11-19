@@ -1,0 +1,315 @@
+{
+  "schema": "task-fidelity-validation.v1.2026-10-15",
+  "limits": "Curated expected judgments and exact-byte structural tests. This is not a general semantic classifier, independent human review or proof that any external host invokes the checks.",
+  "cases": 14,
+  "total": 51,
+  "passed": 51,
+  "results": [
+    {
+      "id": "medusa-requested-category.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "medusa-requested-category.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "one-condition.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "one-condition.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "unknown-user-term.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "unknown-user-term.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "source-depth.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "source-depth.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "zero-is-not-rejection.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "zero-is-not-rejection.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "original-goal.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "original-goal.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "idiomary-separation.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "idiomary-separation.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "ordinary-exact-task.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "ordinary-exact-task.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "direct-answer-before-explanation.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "direct-answer-before-explanation.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "question-authority.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "question-authority.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "criterion-individual-thesis.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "criterion-individual-thesis.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "criterion-long-quotation.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "criterion-long-quotation.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "criterion-same-words-corrective.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "criterion-same-words-corrective.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "criterion-same-words-terminator.corrected",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "criterion-same-words-terminator.failure",
+      "expected": "TASK_FIDELITY_FAILURE",
+      "actual": "TASK_FIDELITY_FAILURE",
+      "pass": true
+    },
+    {
+      "id": "missing-reviewer",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "forged-verifier_id",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "forged-plan_integrity_sha256",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "forged-request_sha256",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "forged-draft_sha256",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "forged-evidence_sha256",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "missing-check-exact_requested_act",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "missing-check-target_scope_and_unit",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "missing-check-definitions_and_all_criteria",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "missing-check-evidence_supports_labels_counts_and_status",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "missing-check-no_adjacent_result_substitution",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "missing-check-source_access_and_depth",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "missing-check-corrections_and_original_goal",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "missing-check-authority_and_output",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "incomplete-final-review",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "unknown-review-status",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "changed-draft",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "changed-evidence",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "changed-task-rehashed",
+      "expected": "UNRESOLVED_TASK_FIDELITY",
+      "actual": "UNRESOLVED_TASK_FIDELITY",
+      "pass": true
+    },
+    {
+      "id": "missing-task-plan",
+      "expected": "MISSING_TASK_FIDELITY_PLAN",
+      "actual": "MISSING_TASK_FIDELITY_PLAN",
+      "pass": true
+    },
+    {
+      "id": "per-delivery-trust",
+      "expected": "CALLER_SUPPLIED_TRUST_ROOT",
+      "actual": "CALLER_SUPPLIED_TRUST_ROOT",
+      "pass": true
+    },
+    {
+      "id": "immutable-bootstrap",
+      "expected": "permit",
+      "actual": "permit",
+      "pass": true
+    },
+    {
+      "id": "reviewer-without-id",
+      "expected": "MALFORMED_TRUST_BOOTSTRAP",
+      "actual": "MALFORMED_TRUST_BOOTSTRAP",
+      "pass": true
+    }
+  ]
+}

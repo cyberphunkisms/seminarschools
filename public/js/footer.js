@@ -100,9 +100,9 @@
     }
     var prototypeMark = '<span class="prototype-mark" aria-label="' + copy.prototype + '" title="' + copy.prototype + '">P</span>';
     var cols = [
-      [copy.learn, [['Leizu Academy', localPath('leizu', '/leizu/')], [copy.teacher, '/teacherresources/'], [copy.aiTeacher, '/aitr/'], ['The Agora', '/agora/']]],
+      [copy.learn, [['Leizu Academy', localPath('leizu', '/leizu/')], [copy.teacher, '/teacherresources/'], [copy.aiTeacher, '/aitr/'], ['Games', '/games/'], ['The Agora', '/agora/']]],
       [copy.whatsOn, [['Polymythcal', localPath('polymythcal', '/polymythseminars/')], ['Polymyth Commons', '/polymythcommons/'], ['Polymythlib', '/polymythlib/']]],
-      [copy.work, [['Marginalia', '/marginalia/'], ['Florilegium', '/florilegium/'], ['polymorphousmythology', '/polymyth/'], ['AA*', '/aa/'], ['bookwormburrows', '/bb/']]],
+      [copy.work, [['Project catalogue', '/projects/'], ['Marginalia', '/marginalia/'], ['Florilegium', '/florilegium/'], ['polymorphousmythology', '/polymyth/'], ['AA*', '/aa/'], ['bookwormburrows', '/bb/'], ['Bookworm invitation', '/bbinvite/'], ['First Letters guide', '/bbinvite/guide/']]],
       [copy.projects, [['Ohm Dome ' + prototypeMark, '/ohm-dome/'], ['Sabachtan Seminar ' + prototypeMark, '/agora/#sabachtan'], [copy.nutrition, '/nutrition/']]],
       [copy.aboutGroup, [[copy.cv, localPath('saul', '/saul/')], [copy.reviews, '/reviews/'], [copy.about, '/about/'], [copy.sitemap, '/polymyth/sitemap/'], [copy.email, 'mailto:saulnassau@protonmail.com']]]
     ];

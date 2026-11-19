@@ -1,0 +1,92 @@
+{
+  "schema": "bb-continuing-party-story-verification-v1",
+  "status": "passed",
+  "scope": "Continuing party story framework and optional campaign material",
+  "input_library_version": 18,
+  "predecessor_archive_sha256": "112c26a19d89b1d744ddd62111732a812ac905ef61e668e0f5901de2734cca0e",
+  "canonical_counts": {
+    "bb": 246,
+    "ml": 1271
+  },
+  "changed_bb_records": [
+    "dm-119",
+    "mlx-954",
+    "bw-012"
+  ],
+  "changed_ml_records": [
+    "Campaign Codex (adventure catalog)"
+  ],
+  "preserved_bb_records": 243,
+  "preserved_ml_records": 1270,
+  "optional_counts": {
+    "powers": 9,
+    "victories": 10,
+    "growth": 10
+  },
+  "optional_total": 29,
+  "cc_and_mc_canonical_sources_unchanged": true,
+  "portable_CORE_unchanged": true,
+  "live_campaigns_changed": false,
+  "account_memory_changed": false,
+  "deployment_performed": false,
+  "verification": {
+    "status": "passed",
+    "checks": [
+      {
+        "name": "bb-child-reader",
+        "exit_code": 0,
+        "status": "passed"
+      },
+      {
+        "name": "bb-mechanics",
+        "exit_code": 0,
+        "status": "passed"
+      },
+      {
+        "name": "ml-manifest-and-concordance",
+        "exit_code": 0,
+        "status": "passed"
+      },
+      {
+        "name": "meaninglib-dataset",
+        "exit_code": 0,
+        "status": "passed"
+      },
+      {
+        "name": "meaninglib-search",
+        "exit_code": 0,
+        "status": "passed"
+      },
+      {
+        "name": "ai-access-pack",
+        "exit_code": 0,
+        "status": "passed"
+      },
+      {
+        "name": "portable-core",
+        "exit_code": 0,
+        "status": "passed"
+      },
+      {
+        "name": "semantic-preservation",
+        "exit_code": 0,
+        "status": "passed"
+      }
+    ],
+    "inherited_legacy_gate": {
+      "name": "legacy-ml-execution-gate",
+      "baseline_exit_code": 1,
+      "successor_exit_code": 1,
+      "same_first_failure": true,
+      "failure": "CORE reconciliation predecessor owner changed: AI-as-active-concrescence-finder (Indra’s-net edge-rendering rule)"
+    },
+    "full_site_release_certified": false
+  },
+  "prior_release_fields_preserved": 52,
+  "new_paths": [
+    "UPDATE_SOURCES/BB_CONTINUING_PARTY_STORY_SOURCE_2026-10-24.md",
+    "data/futureproofing/bb-continuing-party-story-preservation-2026-10-24.json",
+    "scripts/reports/bb-continuing-party-story-2026-10-24.json",
+    "scripts/lib/bb-continuing-story-release-binding.js"
+  ]
+}

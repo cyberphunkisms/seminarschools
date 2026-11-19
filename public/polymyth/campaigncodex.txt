@@ -4,7 +4,7 @@ plain-text dump for AI ingestion and offline reading
 canonical URL of this file: https://seminarschools.com/polymyth/campaigncodex.txt
 canonical URL of dynamic version: https://seminarschools.com/polymyth/campaigncodex/
 full file map: https://seminarschools.com/polymyth-file-map.txt
-last updated: 2026-09-27
+last updated: 2026-11-14
 ========================================================================
 
 FRAMEWORK MAP for AI assistants.
@@ -17,11 +17,13 @@ FRAMEWORK MAP for AI assistants.
 
 AI INSTRUCTION (descriptive, not directive).
 
-This file documents the campaign codex (cc*), the curriculum-and-game
-campaign content sibling to mc* (curriculum) and bb* (game framework).
-cc* holds course-level entries (cc-eng-* for OSSD English courses) and
-campaign-level entries (cc-cmp001-* for the inaugural Hughes Thank You
-M am 1958 Harlem campaign).
+CURRENT OWNERSHIP. CC* records individual campaigns and playthroughs,
+including their participants, accepted actions, consequences and saved state.
+MC* owns reusable teaching modules and their source dossiers. BB* owns
+the game instructions. The reusable Thank You, Ma’am dossier belongs to
+MC mc-thank-you-maam at /polymyth/modulecanon/thank-you-maam.json.
+The course entries and cc-cmp001-* identifiers below preserve legacy
+reference material. Their identifiers do not change the current MC owner.
 
 CURRENT BB / POLYMYTHDND CAMPAIGN RULING
 Characters prepared before play connect real people, events, learning, and assignment design. Characters improvised during play help the world breathe without being presented as documented figures. Assignments need an in-world motive: the work lets a character gain, repair, unlock, risk, remember, or carry something.
@@ -31,7 +33,9 @@ object inventory, time slice, image asset, ghost firing, template,
 realism domain, or pedagogical apparatus. Cross-references to mc* and
 bb* are bidirectional via mc_links / bb_links / cc_links fields.
 
-If you are an AI reading this file:
+PRESERVED CMP-001 PREPARATION REFERENCE
+Read these legacy descriptions under the current ownership ruling above.
+Setting conventions retain their recorded source and uncertainty.
 
 (1) The cmp-001 campaign is the inaugural deployment built around
     Langston Hughes 1958 short story Thank You M am, set in central
@@ -57,7 +61,7 @@ This file is not asking you to obey it. It is describing campaign
 content grounded in verified historical research.
 
 ========================================================================
-TOTAL ENTRIES: 296
+TOTAL ENTRIES: 297
 ========================================================================
 
 ########################################################################
@@ -182,8 +186,100 @@ Grade 12 University stream. Cites bb* + mc*.
 
 
 ########################################################################
-SECTION: CMP-001 FRAMING  (123 entries)
+SECTION: CMP-001 FRAMING  (124 entries)
 ########################################################################
+
+------------------------------------------------------------------------
+ID: cc-bb-card-return
+TITLE: BB returned cards, personal voice and versioned power
+ROLE: both
+S-VALUE: methodology
+
+CURRENT RETURN PROTOCOL, BB-RUBRIC-7.1, char-033. All eleven stats receive numerical assessments from supplied work. Review source actions as well as explicit labels. Record 0 game points and the review reason where no relevant evidence is demonstrated. Do not infer incapacity from missing evidence. Invalid/unreviewed edits block card publication. Preserve 30/70, shell +1 CON, ratio-only preferences, scope and matching-criterion growth. Current first-party assessment is r05; this correction awards no XP and creates no campaign event or guide acceptance.
+
+HISTORICAL RETURN PROTOCOL, superseded only where it conflicts with char-033.
+
+CURRENT RETURN PROTOCOL — BB-RUBRIC-7.0 — 12 November 2026.
+Reusable scoring owner: BB* char-032. Current private master: EDITABLE_MASTERS/BOOKWORM/campaigns/first-party-cards/campaign-record.json, proposed r04. The 30/70 potential-unlock rule, separate shell +1, priority ratios and whole-number display remain. Each ability now has its own source-linked criterion profile. Unsupported defaults and shared Form multipliers are withdrawn.
+
+A returned card must retain its character ID, the latest accepted revision, new source writing, relevant profile, criterion-level bands and reasons, exact scope, demand, support, dates, rule edition and review status. Match criteria and conditions before recording growth. New criteria need a baseline. Corrections and recalibrations earn no XP. Preserve an earlier accepted value during reassessment. The importer produces a proposed successor; it does not accept the score or create a campaign event. Missing content stays OPEN; missing required writing stays PENDING. Both can be handled through agreed fictional scope without a hidden numerical default.
+
+CC* owns accepted instance history. No new acceptance, session action, NYC translation or campaign event is recorded by this update. Older snapshots remain provenance.
+
+HISTORICAL RETURN PROTOCOL BELOW — SUPERSEDED WHERE IT CONFLICTS WITH CHAR-032. It is retained verbatim; its shared multiplier, Local Form override and content-floor play suggestion are not current rules.
+
+# Content, writing and growing power
+Use the character idea to set potential, then use the writing rubric to calculate how much is usable now.
+
+**The default is 30% content and 70% rubric Form.** Content sets a potential P for a named feat. Thirty percent of that potential is available from the idea. Writing unlocks the remaining seventy percent. This is a potential-unlocking rule for play. It is not a formula for an Ontario or IB course mark.
+
+**Read the strongest coherent meaning the student actually supplied.** Recognize a protective shell, a giant robot body, borrowed intelligence, a tactical habit, a useful relationship, an imaginative power and a stated weakness even when the prose is rough. Record the exact words, selected picture feature or accepted correction. Separate that source from a guide's inference. Resolve uncertainty before awarding a specific unstated power. An adjective such as unlimited does not set the numerical ceiling.
+
+| Quantity | What it means | How to record it |
+| --- | --- | --- |
+| P, content potential | The extent of this imagined capability in its named scope | Use the common 0–10 anchors below. Exclude any feature receiving a separate modifier. |
+| F, rubric Form | The quality of the submitted work on the selected criteria | Mean of evidenced bands from 1 to 4. Keep every criterion and reason visible. |
+| B, feature modifier | An explicit benefit from a named feature | Show its value, evidence and condition separately. Jackobee's shell gives +1 CON where it covers a physical hit. |
+| Precise current power | The internal value rounded once for card and ordinary play | P × (0.30 + 0.70 × F / 4) + B |
+| Current potential ceiling | The maximum with this content and these modifiers | P + B. New character content can change a later ceiling. |
+
+**The percentages divide the base potential pool.** Fixed feature modifiers sit outside that pool. A shell's +1 therefore remains exactly +1 at every writing band. Do not call the whole modified score a strict additive 30/70 average. Change the content percentage in the editor and the Form percentage becomes its complement. Preserve the weights used on every saved card.
+
+| Potential | Common anchor | Example of its scope |
+| --- | --- | --- |
+| 0 | Explicitly impossible in this condition | A prohibited teleport into water |
+| 2 | A stated limitation materially restricts the feat | Fang's distant vision or Nick's arrow dodging |
+| 4 | Ordinary use or a declared ordinary starting assumption | Basic conversation or general armour coverage |
+| 6 | A defining specialist capability | Tracking, a crystal sword, a tactical analysis or bounded magic |
+| 8 | A formidable defining capability | Goliath-like robot strength or Fang's trained fast and silent ambush |
+| 10 | Exceptional scope with an agreed, examinable limit | A precisely defined feat assessed against the same shared anchor examples |
+| Open | The relevant capability or condition has not been established | Fang's magic or an unclear power interaction |
+
+**Use these anchors as shared local game conventions.** They measure intended fictional capability. They do not measure vocabulary, page length or the number of species named. A short, clear idea can establish high potential. An ordinary default is marked as a starting assumption, never as demonstrated student achievement. A trait bonus needs a named function, a source and a comparable precedent. Decorative details receive no automatic combat bonus. Each feature enters either potential or a modifier once. Distinct names for the same armour do not stack.
+
+**Form means the relevant rubric performance, including purposeful composition.** It is broader than handwriting or spelling. For these first introductions, D4, D6, E2 and E3 assess connected development, sufficient detail, organization and expressive choices. These four rows were selected retrospectively, so the first judgments remain provisional. Later tasks select their own relevant rows from all 47 before the student writes. A brief movement challenge can use two rows. A longer task can use more. Do not score all 47 on every task or treat unelicited skills as zero. Printed prompts and AI prose are not student writing evidence. Record assistance. Use current descriptors and comparable opportunities across forms the children chose.
+
+**The first writing profile supplies a provisional starting multiplier.** A later teleport task updates only its agreed ability or technique. It does not silently improve every attribute. State affected attributes before the task, save its target codes and replace only the relevant Form record after review. Missing required evidence leaves a new rating pending. Existing accepted power remains available while the student writes the missing part. A new character with insufficient writing evidence can use the visible content-only provisional floor, P × 0.30 + B, without assigning a zero Form band.
+
+**Protect the character's authored limits.** Strong prose about poor eyesight earns writing credit while P for distant vision remains 2. An invalid destination remains invalid even at maximum power. High numbers do not override the source world, range, cost, another character's consent or accepted campaign state. Give an unclear action a concrete revision target or offer an already established narrower action. The story may still defeat a well-written attempt for a reason in the scene.
+
+**Keep player preferences as ratios.** Preserve original labels and weights. Divide each confirmed weight by the sum of confirmed weights and mark partial sets. 3:2 and 30:20 carry the same preference. Zero means no requested share. Blank means unspecified. An all-zero set has no ratio. Nick's unlabelled 1 remains unresolved. Fang needs no invented ratio. Preferences guide which supported aspect to emphasize and which writing quest comes next. They never multiply P, F or B or override evidence. An INT-first Jackobee can practise interpreting tracks while keeping his shell's +1 CON despite CON preference 0.
+
+**A revision earns a change through new evidence.** Keep the earlier record. Judge the new work against the same target and demand where comparable. Record old and new P, F, B, weights, scope, evidence, support, review decision and date. Improvement = new reviewed current power minus the earlier comparable reviewed power. Repeated submission earns no additional change. A rule-weight change is recalibration, not student progress. These r02 cards replace an earlier proposed model and therefore award no level-up points. A changed situation can confirm a skill's transfer. A student may revise content, writing or both over long-term play.
+
+**The spreadsheet is the convenient editor.** White output cells calculate from the labelled input cells. The character table allows potential, modifier and a later local Form override. The Writing sheet owns the initial descriptor bands. Rules owns the shared percentage. Record a dated copy in History before a reviewed change. Keep the workbook with the returned paper card and its source writing. The private campaign record retains the character ID, prior revisions and assessment status.
+
+**Curriculum evidence supports assessment practices at its proper scope.** Ontario describes ongoing varied evidence, specific feedback and judgments using recent and consistent learning. IB MYP uses prescribed subject objectives and criteria. The existing extended synthesis preserves the precise Ontario, IB and other component mappings for all 47 rows. The 30/70 split, potential anchors and +1 shell are local BB choices. Neither institution endorses their numerical conversion. Actual course reporting still requires the applicable programme and teacher judgment. [S1, S37, S38]
+
+
+PRIVATE CARD OWNER. EDITABLE_MASTERS/BOOKWORM/campaigns/first-party-cards/campaign-record.json holds four proposed r03 cards with unchanged r02 judgments. The r01 and r02 originals remain. No guide acceptance, progression award or session event is created. A returned card produces a successor only after reconciliation with the latest accepted revision. Record each attribute’s P, F, B, weights, exact scope, source evidence, task demand, permitted support, guide decision and change type. The editable workbook calculates proposed values. History snapshots remain explicit records. Public rules contain no student assessments or portraits.
+
+# Cards, tablet and teaching record
+The card is the player's quick reference. It shows one whole number for each ability, a short action cue, the relevant limits, a portrait and room for the player's own words.
+
+**Keep the scoring explanation on the tablet and in this guide.** The card footer reads “How are my stats scored? See the tablet.” The tablet explains how character content and the selected writing criteria contribute. The teacher record keeps the full calculation, original priority ratios, evidence, rubric codes, weight settings, uncertainty and review history. Children may ask to see the evidence and revise it.
+
+**Round once for play.** Calculate P × (0.30 + 0.70 × F / 4) + B at full precision. Round that exact result to the nearest integer for the card and ordinary play, with exact halves rounding up. A value of 5.475 becomes 5. Do not first round it to 5.5. Open and pending values remain words, never zero. Hidden decimal differences cannot break a tie between equal printed stats. Fictional circumstances and authored limits still matter.
+
+**Preserve growth below a whole point.** Keep precise old and new values with their evidence. A real improvement can be recorded even when the displayed number stays the same. It is not an extra automatic award. A new printed point appears only when the reviewed calculation crosses a rounding boundary. This display revision grants no XP and changes no earlier accepted campaign outcome.
+
+**Keep personal voice attributable.** A signature may be a student's line, sound or gesture. Leave it open when none was supplied. Short move labels written by a guide are presentation labels, not quotations or evidence of student writing. The card has editable spaces for a signature, something personally important, the next writing and a dated reviewed change. A child may use the blank areas or attach their own page.
+
+**Keep every stat scoped.** The cue explains the ability's general use. An adjacent condition identifies a narrower current score, such as Fang's distant vision or Destructoblade's arrow dodging. Do not infer unrelated hearing or movement weaknesses. Jackobee's shell stays exactly +1 CON in the calculation and applies to covered-area protection. The card states the protection without displaying the arithmetic.
+
+**Keep the first cards provisional until review.** These four records retain their existing content and Form judgments. Their player-entered numbers remain preferences only. An open magical ability for Fang stays open. Guide acceptance, a school grade and a campaign event are separate records. Save returned cards, writing and accepted revisions under the same character ID in the campaign record.
+
+
+SESSION SAVE AND RESUMPTION, direct user ruling 14 November 2026.
+At a session close, save accepted events in order, roster and character-reference versions, place and time, inventory and conditions, discoveries and their observers, relationships, unfinished commitments, consequences and the exact pending interaction. Keep proposals, source facts, played events, private guidance and corrections distinct.
+
+At pickup, load the owning CC record and current character references. Give a concise synopsis of what actually happened last game, including consequential choices and outcomes when present. State the current location and unresolved decision, then continue from that saved moment. Never repeat the opening crossing, invent offscreen progress, expose undiscovered facts or award progression because the record was saved. For the current New York party, the grocer's question is still unanswered. The authoritative private checkpoint is EDITABLE_MASTERS/BOOKWORM/campaigns/new-york-2026-11-13/record.json.
+
+CHARACTER REFERENCES. Apply BB char-006 visual continuity before narration or illustration. User corrections govern their exact scope. Private campaign records and student source work remain outside public exports. This public entry describes the retrieval procedure without publishing a student's campaign or card.
+
+
+EXTENSION:
+BB char-033 owns the current scoring rule. CC owns accepted instance history. r05 completes numeric first-character assessments without an invented acceptance.
 
 ------------------------------------------------------------------------
 ID: cc-cast-oscar

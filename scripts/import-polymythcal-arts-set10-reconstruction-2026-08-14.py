@@ -8,6 +8,7 @@ without inventing source verification or replacing established identities.
 from __future__ import annotations
 from pathlib import Path
 import collections, json, re
+from atomic_json import write_text_atomic
 
 ROOT = Path(__file__).resolve().parents[1]
 MANUAL = ROOT / "data" / "manual-events.json"
@@ -159,7 +160,7 @@ def main():
         "occurrence_roles":dict(sorted(role_counts.items())),"change_list_components":CL,
         "reconstruction_note":"Rebuilt from the verified Set 9 archive because the previously claimed Set 10 output was not present. No new source-verification claim is made for legacy records.",
     }
-    MANUAL.write_text(json.dumps(manual_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    write_text_atomic(MANUAL, json.dumps(manual_doc,ensure_ascii=False,indent=2)+"\n")
     ledger={
         "schema":"polymythcal-arts-set10-reconstruction-ledger-v1","generated_at":CHECKED,
         "source_batch":SRC,"research_set":SET,"record_count":len(enriched),

@@ -68,8 +68,8 @@ assert(mythology.length === 24, 'mythology addendum changed from 24 to ' + mytho
 assert(rhetoric.length === 12, 'rhetoric addendum must contain 12 entries, found ' + rhetoric.length);
 assert(coherence.length === 1, 'Polymyth Coherence routing addendum must contain one entry, found ' + coherence.length);
 assert(hardening.length === 18, 'Mephistodata hardening addendum must contain 18 entries, found ' + hardening.length);
-assert(assistantTwistingAlwaysAlready.length === 7, 'assistant-twisting / Always Already addendum must contain 7 entries, found ' + assistantTwistingAlwaysAlready.length);
-assert(combined.length === 1233, 'combined ML* must contain 1,233 entries, found ' + combined.length);
+assert(assistantTwistingAlwaysAlready.length === 8, 'assistant-twisting / Always Already addendum must contain 8 entries, found ' + assistantTwistingAlwaysAlready.length);
+assert(combined.length === 1234, 'combined ML* must contain 1,234 entries, found ' + combined.length);
 assert(
   combined.filter(entry => entry.s === 'corehistory').length === 30,
   'combined ML* must contain 30 CORE History entries'
@@ -210,5 +210,5 @@ for (const relative of parityFiles) {
 }
 
 console.log(
-  'ML RHETORIC TAXONOMY VERIFIED — 1,165 canonical SEED + 6 inherited Snakelogic examples + 24 mythology + 12 rhetoric + 1 Polymyth Coherence route + 18 Mephistodata hardening + 7 assistant-twisting / Always Already entries = 1,233 unique entries; restored register controls, document-continuity control, organized anti-twisting examples, reciprocal evidence links, mirrors, static pages, source ledgers, collision corrections, and public parity passed.'
+  'ML RHETORIC TAXONOMY VERIFIED — 1,165 canonical SEED + 6 inherited Snakelogic examples + 24 mythology + 12 rhetoric + 1 Polymyth Coherence route + 18 Mephistodata hardening + 7 assistant-twisting / Always Already entries = 1,234 unique entries; restored register controls, document-continuity control, organized anti-twisting examples, reciprocal evidence links, mirrors, static pages, source ledgers, collision corrections, and public parity passed.'
 );

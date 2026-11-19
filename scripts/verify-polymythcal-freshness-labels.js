@@ -16,7 +16,7 @@ const statuses = browse.taxonomy?.axes?.statuses;
 if (statuses?.label?.en !== 'Details' || statuses?.label?.fr !== 'Renseignements') {
   failures.push('browse taxonomy lacks bilingual listing-status labels');
 }
-if (statuses?.values?.confirmed?.en !== 'Confirmed details' || statuses?.values?.confirmed?.fr !== 'Renseignements confirmés') {
+if (statuses?.values?.confirmed?.en !== 'Recorded confirmation' || statuses?.values?.confirmed?.fr !== 'Confirmation consignée') {
   failures.push('browse taxonomy lacks bilingual confirmed-details labels');
 }
 if (statuses?.values?.pending?.en !== 'Some details pending' || statuses?.values?.pending?.fr !== 'Certains renseignements à confirmer') {
@@ -42,7 +42,7 @@ for (const item of watchlist.items || []) {
 
 for (const needle of [
   'function trustLine(event)',
-  'event.confirmation_status',
+  'POLICY.evidenceLabel(event, locale)',
   'event.destination_status',
   'event.checked_on || event.last_checked_at',
   'COPY.checked',

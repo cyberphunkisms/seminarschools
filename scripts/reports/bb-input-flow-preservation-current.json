@@ -1,0 +1,22 @@
+{
+  "schema": "bb-input-flow-preservation-verification-v1",
+  "predecessor_version": 23,
+  "predecessor_sha256": "9da04bc1a7b697bab1bdea9884c0a2443af610ec26388e68586e0a7bc6616408",
+  "preserved_baseline_paths": 21558,
+  "preserved_editable_masters": 116,
+  "preserved_prior_release_fields": 57,
+  "canonical_owners": {
+    "bb": 246,
+    "ml": 1271
+  },
+  "canonical_owners_changed_in_this_update": 0,
+  "starter_and_optional_pdfs_unchanged": false,
+  "earlier_PDFs_preserved": true,
+  "public_bookwormcard_tree_byte_identical": true,
+  "inherited_note_tamper_rejections": 5,
+  "browser_checks": 13,
+  "dom_checks": 6,
+  "full_site_certification": false,
+  "deployment_performed": false,
+  "child_comprehension": "needs another trial with children"
+}

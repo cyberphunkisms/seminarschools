@@ -67,6 +67,7 @@ const explicit = [
   ['waking-life', ['Waking Life', 'waking life']],
   ['devils-dictionary', ["Devil's Dictionary", 'The Devils Dictionary', "The Devil's Dictionary", 'Devils Dictionary']],
   ['idiomary', ['idiomary']],
+  ['derridian-idiom', ['Derridian idiom', 'Derridian idioms']],
   ['malefactor', ['malefactor', 'malefactors']],
   ['persona', ['Persona', 'Persona 5', 'Persona 5 Royal', 'P5R']],
   ['sabachtan-gnostic', ['sabachtan gnostic', 'sabachtan gnosticism', 'sabachtan gnostic polymyth']],

@@ -126,7 +126,7 @@ function collectFiles(baseRel, predicate, skipTopLevel = new Set()) {
   return out.sort();
 }
 
-const sourceHtml = collectFiles('.', (_rel, name) => name.endsWith('.html'), new Set(['public']));
+const sourceHtml = require('./lib/current-html-files').currentHtmlFiles(ROOT).map(file => path.relative(ROOT,file).replace(/\\/g,'/'));
 const publicHtml = collectFiles('public', (_rel, name) => name.endsWith('.html'));
 const allHtml = [...sourceHtml, ...publicHtml];
 const GOOGLE_TOKEN = 'google20234ae70106ee9d.html';
@@ -663,7 +663,7 @@ requireVisible('bb/index.html', [
 requireVisible('bookwormcard/about/index.html', [
   'teacher manual workflow',
   'AI-assisted BB is the priority workflow',
-  'open the BB plain-text manual',
+  'Read the BB manual',
 ]);
 requireVisible('polymyth/dmboard/index.html', [
   'The priority AI-assisted workflow for opening a burrow with wormcards',

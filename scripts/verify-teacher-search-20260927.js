@@ -1,15 +1,32 @@
 #!/usr/bin/env node
 'use strict';
 const assert=require('assert'),fs=require('fs'),path=require('path');
-const {chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'playwright'):'playwright');
+const SOURCE_ONLY=process.argv.includes('--source-only');
+// The September catalogue had646 records. The accepted Archipelagos entry
+// TR-0647 extends that inventory without replacing any of those source IDs.
+const RESOURCE_COUNT=648;
 const E=require('../teacherresources/search-engine'),D=require('../teacherresources/resources-data.json');
 const entries=D.groups.flatMap(g=>g.categories.flatMap(c=>c.entries));
-assert.equal(entries.length,646);assert.equal(new Set(entries.map(e=>e.id)).size,646);
+assert.equal(entries.length,RESOURCE_COUNT);assert.equal(new Set(entries.map(e=>e.id)).size,RESOURCE_COUNT);
+const entryIds=new Set(entries.map(e=>e.id));
+for(let n=1;n<=RESOURCE_COUNT;n++)assert(entryIds.has('TR-'+String(n).padStart(4,'0')),'Missing preserved teacher-resource ID '+n);
+const archipelagos=entries.find(e=>e.id==='TR-0647');
+assert.equal(archipelagos.title,'Archipelagos Complete Island Country Game');assert.equal(archipelagos.url,'/Archipelagos/');
 const tell=entries.find(e=>e.title==='The Tell-Tale Heart');
 for(const q of ['telltale heart','Tell-Tale Heart','tell tale heart','THE TELL—TALE HEART'])assert(E.match(tell,q).score,q);
 assert(!E.match({title:'Macbeth',author:'Shakespeare'},'Poe').score);assert(E.materialMatches(tell.format,'anthology'));
 const reportDir=path.join(__dirname,'reports/teacher-search-20260927');fs.mkdirSync(reportDir,{recursive:true});
 const results=[];function pass(n){results.push({test:n,status:'passed'});console.log('PASS',n);}
+pass('Current648-record catalogue preserves all source IDs including Archipelagos TR-0647');
+pass('Joined, separated, case-insensitive and dash-variant Tell-Tale Heart titles match');
+pass('Author precision excludes unrelated Macbeth');
+pass('Tell-Tale Heart retains anthology classification');
+if(SOURCE_ONLY){
+ fs.writeFileSync(path.join(__dirname,'reports/teacher-search-20260927-source.json'),JSON.stringify({status:'passed',scope:'source-only; no browser execution',resource_count:RESOURCE_COUNT,browser_checks_performed:false,tests:results},null,2)+'\n');
+ console.log('SOURCE-ONLY CHECK PASSED; browser, print and responsive checks remain separate.');
+ process.exit(0);
+}
+const {chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'playwright'):'playwright');
 (async()=>{
  const root=path.resolve(__dirname,'..');
  const server=require('http').createServer((req,res)=>{let file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}try{if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');res.setHeader('Content-Type',({'.html':'text/html','.css':'text/css','.js':'application/javascript','.json':'application/json'})[path.extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));}catch(e){res.writeHead(404).end();}});
@@ -37,10 +54,10 @@ const results=[];function pass(n){results.push({test:n,status:'passed'});console
  await page.locator('#clear').click();await search('Thank You Mam');assert(await page.locator('#result-list .work-result').count()>0);pass('Thank You Mam title alias');
  await search('未来课本');await count(0);pass('Non-Latin query does not return the entire catalog');
  await page.goto(origin+'/teacherresources/?file=PDF');await page.waitForSelector('#result-list .work-result');await page.locator('#more-results').click();await count(60);pass('Pagination expands without dropping source records');
- await page.locator('#clear').click();await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));assert.equal(await page.locator('#result-list .entry-shell').count(),646);await page.evaluate(()=>dispatchEvent(new Event('afterprint')));await count(30);pass('Print includes all matching sources and restores pagination');
+ await page.locator('#clear').click();await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));assert.equal(await page.locator('#result-list .entry-shell').count(),RESOURCE_COUNT);await page.evaluate(()=>dispatchEvent(new Event('afterprint')));await count(30);pass('Print includes all matching sources and restores pagination');
  await search('tell tale heart');
  if(await page.locator('#filter-toggle').getAttribute('aria-expanded')==='true')await page.locator('#filter-toggle').click();
- const noJs=await browser.newContext({javaScriptEnabled:false});const staticPage=await noJs.newPage();await staticPage.goto(origin+'/teacherresources/');assert.equal(await staticPage.locator('#catalog .entry').count(),646);await staticPage.emulateMedia({media:'print'});assert(await staticPage.locator('#catalog').isVisible());await noJs.close();pass('No-JavaScript catalog and print remain available');
+ const noJs=await browser.newContext({javaScriptEnabled:false});const staticPage=await noJs.newPage();await staticPage.goto(origin+'/teacherresources/');assert.equal(await staticPage.locator('#catalog .entry').count(),RESOURCE_COUNT);await staticPage.emulateMedia({media:'print'});assert(await staticPage.locator('#catalog').isVisible());await noJs.close();pass('No-JavaScript catalog and print remain available');
  await page.setViewportSize({width:375,height:850});await page.locator('#search').press('Enter');await page.screenshot({path:path.join(reportDir,'mobile.png')});
  await page.setViewportSize({width:1280,height:850});await page.evaluate(()=>window.scrollTo(0,document.querySelector('#search').getBoundingClientRect().top+scrollY-25));await page.screenshot({path:path.join(reportDir,'desktop.png')});
  await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await page.locator('#search-results').evaluate(el=>getComputedStyle(el).scrollBehavior),'auto');pass('Reduced motion');
@@ -50,6 +67,6 @@ const results=[];function pass(n){results.push({test:n,status:'passed'});console
  await page.goto(origin+'/polymyth/modulecanon/thank-you-maam/');assert.equal(await page.locator('details.module-record').count(),185);await page.locator('details.module-record summary').first().click();assert(await page.locator('details.module-record').first().getAttribute('open')!==null);pass('Readable module dossier opens preserved source records');
  await page.goto(origin+'/bb/');assert((await page.locator('.how-play').innerText()).includes('three fictional players'));pass('Public how-to-play guidance');
  assert.deepEqual(errors,[]);pass('No runtime errors');
- await browser.close();fs.writeFileSync(path.join(__dirname,'reports/teacher-search-20260927.json'),JSON.stringify({status:'passed',resource_count:646,browser:await browser.version(),tests:results},null,2)+'\n');
+ await browser.close();fs.writeFileSync(path.join(__dirname,'reports/teacher-search-20260927.json'),JSON.stringify({status:'passed',resource_count:RESOURCE_COUNT,browser:await browser.version(),tests:results},null,2)+'\n');
  }finally{server.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

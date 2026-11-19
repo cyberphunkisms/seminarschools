@@ -12,6 +12,8 @@ const {PublicBuildLock} = require('./lib/public-build-lock');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
+const {loadPreservedDownloads, verifyPreservedDownloads} = require('./lib/preserved-public-downloads');
+const PRESERVED_DOWNLOADS = loadPreservedDownloads(ROOT);
 const PUBLIC_BUILD_STAGING = path.join(ROOT, '.public-build-staging');
 const PUBLIC_BUILD_PREVIOUS = path.join(ROOT, '.public-build-previous');
 
@@ -51,8 +53,9 @@ if (!postReconciliationIsClean) {
   throw new Error('PUBLIC DEPLOY PARITY FAILED — public-build transient state survived reconciliation');
 }
 const PUBLIC_DIRS = [
-  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bookwormcard', 'campaigns',
-  'cfps', 'css', 'fellowships', 'florilegium', 'humanities', 'img', 'js',
+  'Archipelagos', 'dominusmundi', 'games', 'projects', 'rome', 'maps',
+  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bbinvite', 'bookwormcard', 'campaigns',
+  'cfps', 'css', 'fellowships', 'florilegium', 'grammarlogic', 'humanities', 'img', 'js',
   'lectures', 'leizu', 'about', 'main', 'marginalia', 'nutrition', 'ohm-dome',
   'philosophy', 'polymyth', 'polymythcal', 'polymythseminars', 'reviews',
   'polymythcommons', 'polymythlib', 'saul', 'seminars', 'sitemap', 'teacherresources', 'university',
@@ -67,6 +70,16 @@ const ROOT_PUBLIC_FILES = [
 ];
 const ROOT_PUBLIC_PATTERNS = [/^google.*\.html$/i, /^fb[a-f0-9]+\.txt$/i];
 const BLOCKED_EXACT = new Set([
+  'polymyth/campaigncodex/cmp-003-research-codex-substrate.md',
+  'polymyth/campaigncodex/cmp-003-research-films.md',
+  'polymyth/campaigncodex/cmp-003-research-stage-unblock.md',
+  'polymyth/campaigncodex/cmp-003-research-substrate.md',
+  'polymyth/research.md',
+  'polymyth/research/metoo-critical-academic-premise-audit-WITHDRAWN-90-38-1-2026-07-27.jsonl',
+  'polymyth/research/metoo-critical-academic-premise-audit-WITHDRAWN-90-38-1-2026-07-27.jsonl.sha256',
+  'polymyth/research/metoo-critical-academic-premise-audit-WITHDRAWN-90-38-1-2026-07-27.xlsx',
+  'polymyth/research/metoo-critical-academic-premise-audit-WITHDRAWN-90-38-1-2026-07-27.xlsx.sha256',
+  'polymyth/research/mezo-logic-lucas-six-film-source-2026-07-28.txt',
   'polymythseminars/events.json',
   // Source-history only: every public Polymythcal surface uses Discovery v2.
   'js/polymythcal-revamp.js',
@@ -209,6 +222,8 @@ function shouldSkip(rel, name) {
   if (rel.startsWith('teacherresources/') && /\.md$/i.test(name)) return true;
   if (rel === 'marginalia/posts/example-review.md') return true;
   if (name.startsWith('.DS_Store')) return true;
+  // Atomic-write scratch files must never become published assets.
+  if (/^\..+\.[A-Za-z0-9_-]{6,}$/.test(name)) return true;
   if (!rel.startsWith('polymyth/') && !rel.startsWith('aa/') && !rel.startsWith('bb/') && !rel.startsWith('bookwormcard/')) {
     if (OPERATOR_RE.test(name) && /\.(?:md|json|txt|log|csv)$/i.test(name)) return true;
   }
@@ -218,7 +233,7 @@ function shouldSkip(rel, name) {
 function collectExpected(dir, relBase = '') {
   if (!fs.existsSync(dir)) return;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const allowPolymythlibData = relBase === 'polymythlib' && entry.name === 'data';
+    const allowPolymythlibData = ['polymythlib', 'rome'].includes(relBase) && entry.name === 'data';
     if (
       (BLOCKED_DIRS.has(entry.name) && !allowPolymythlibData)
       || isGeneratedDependencyDirectory(entry.name)
@@ -260,8 +275,10 @@ for (const name of fs.readdirSync(ROOT)) {
 }
 for (const dir of PUBLIC_DIRS) collectExpected(path.join(ROOT, dir), dir);
 
+for (const rel of PRESERVED_DOWNLOADS.keys()) expected.add(rel);
+failures.push(...verifyPreservedDownloads(ROOT, PUBLIC, PRESERVED_DOWNLOADS));
 for (const rel of expected) {
-  const source = path.join(ROOT, rel);
+  const source = path.join(ROOT, PRESERVED_DOWNLOADS.get(rel)?.source || rel);
   const published = path.join(PUBLIC, rel);
   if (!fs.existsSync(published)) {
     failures.push(`public/${rel} is missing`);

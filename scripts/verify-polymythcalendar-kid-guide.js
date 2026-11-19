@@ -32,6 +32,7 @@ function runtimeFor(lang = 'en-CA') {
   const windowObject = {
     __polymythcalDiscoveryMounted: false,
     PolymythcalDiscoveryCore: discoveryCore,
+    PolymythcalPolicy: require('../js/polymythcal-policy'),
     location: { origin: 'https://example.test', pathname: '/polymythseminars/', search: '', hash: '' },
     history: { pushState() {}, replaceState() {} },
   };

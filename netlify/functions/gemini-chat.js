@@ -70,6 +70,8 @@ exports.handler = async function(event, context) {
     return { statusCode: 200, headers: headers, body: JSON.stringify({
       ok: true,
       diagnostic: true,
+      provider_configured: Boolean(process.env.GEMINI_API_KEY),
+      provider_checked: false,
       runtime: 'netlify-function',
       function_responding: true,
       timestamp: new Date().toISOString()
@@ -113,6 +115,17 @@ exports.handler = async function(event, context) {
   var promptCap = (body.mode === 'augment-stats') ? 8000 : 4000;
   if(typeof prompt !== 'string' || prompt.length > promptCap){
     return { statusCode: 400, headers: headers, body: JSON.stringify({ ok:false, fallback:true, reason:'prompt-too-long' }) };
+  }
+
+  if(!['reaction','why','stat-eval','morpheus','augment-stats'].includes(mode)) {
+    return {statusCode:400,headers:headers,body:JSON.stringify({ok:false,fallback:true,reason:'bad-mode'})};
+  }
+  try {
+    var reserveAiRequest = (await import('./_ai-budget.mjs')).reserveAiRequest;
+    if(!await reserveAiRequest(ip)) return {statusCode:429, headers:headers, body:JSON.stringify({ok:false, fallback:true, reason:'request-budget-exhausted'})};
+  } catch(error) {
+    console.error('AI request budget unavailable');
+    return {statusCode:503, headers:headers, body:JSON.stringify({ok:false, fallback:true, reason:'budget-unavailable'})};
   }
 
   // === POLYMYTH-MORPHEUS BASE CONTEXT ===

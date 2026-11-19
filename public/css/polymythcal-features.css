@@ -15,6 +15,16 @@
 .save-event { margin-top:.55rem; width:max-content; }
 .pm-event-actions { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; }
 .pm-screenreader-status { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
+.pm-status-toast {
+ position:fixed; z-index:10000; inset:auto auto max(1rem, env(safe-area-inset-bottom)) 50%;
+ transform:translateX(-50%); width:max-content; max-width:calc(100vw - 2rem);
+ margin:0; padding:.75rem 1rem; border:1px solid var(--hairline);
+ border-radius:.75rem; background:var(--ink,#28241f); color:var(--paper,#fffaf0);
+ box-shadow:0 .4rem 1.4rem #0002; font:600 .95rem/1.45 var(--sans,system-ui,sans-serif);
+ overflow-wrap:anywhere; text-align:center; pointer-events:none;
+}
+.pm-status-toast[hidden] { display:none; }
+.pmd-preview-record .save-event { margin-top:0; font-size:1rem; }
 .pm-form-shell { max-width:48rem; margin:auto; padding:clamp(1rem,4vw,3rem); }
 .pm-form-shell form { display:grid; gap:1rem; }
 .pm-field { display:grid; gap:.35rem; }
@@ -39,11 +49,12 @@
  *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
 }
 @media (forced-colors:active) {
+ .pm-status-toast { background:Canvas; color:CanvasText; border-color:CanvasText; }
  .pm-tools,.pm-saved-panel,.pm-subscriptions,.event,.truth-chip,.type-tag,.topic-tag { forced-color-adjust:auto; border-color:CanvasText !important; }
  .pm-tools [aria-pressed="true"],.save-event[aria-pressed="true"] { background:Highlight !important; color:HighlightText !important; }
  :where(a,button,input,select,textarea,summary):focus-visible { outline-color:Highlight !important; }
 }
-@media print { .pm-tools,.pm-saved-panel,.save-event,.pm-subscriptions { display:none !important; } }
+@media print { .pm-tools,.pm-saved-panel,.save-event,.pm-subscriptions,.pm-status-toast { display:none !important; } }
 /* Audit14 narrow-screen box-model hardening */
 .pm-form-shell { width:auto; min-width:0; box-sizing:border-box; }
 .pm-form-shell * { box-sizing:border-box; min-width:0; }
@@ -176,3 +187,12 @@ body[data-route-type="calendar-event"] .pm-form-shell {
 .pm-saved-panel[hidden] { display: none; }
 .pm-saved-panel button { font-size: 1rem; }
 .pm-event-detail .truth-chip, .pm-lifecycle { border-radius: 0; border: 0; padding-inline: 0; }
+
+.pm-event-evidence, .pm-event-decision { margin:0; padding:1.2rem; border-top:1px solid var(--hairline); }
+.pm-event-evidence h2, .pm-event-decision h2 { margin:0 0 .75rem; font-size:1.25rem; }
+.pm-evidence-receipts { padding-left:1.2rem; overflow-wrap:anywhere; }
+.pm-evidence-receipts li + li { margin-top:1rem; }
+.pm-event-evidence p, .pm-description-language, .pm-form-privacy { line-height:1.55; overflow-wrap:anywhere; }
+.pm-event-evidence time { font-variant-numeric:tabular-nums; }
+.pm-event-actions .pm-save-event, .pm-card-actions .pm-save-event { min-height:44px; padding:.6rem .8rem; border:1px solid currentColor; border-radius:.6rem; }
+.pm-event-detail a:focus-visible, .pm-event-detail button:focus-visible { outline:3px solid currentColor; outline-offset:3px; }

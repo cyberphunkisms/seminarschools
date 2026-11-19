@@ -1,70 +1,80 @@
 {
   "schema": "seminar-schools-audit48-calendar-client-interoperability-v1",
   "audit": "Audit 48 calendar-client interoperability",
-  "generated_at": "2026-08-15T18:00:00-04:00",
-  "release_id": "2026-08-15-polymythcal-sets1-15-sitewide-fixes-synthesized-final",
+  "generated_at": "2026-11-02T03:39:20.330937+00:00",
+  "release_id": "2026-11-01-archipelagos-chronicle-7",
   "status": "pass",
   "checks": [
     {
       "name": "test_builders_preserve_utf8_folding_dst_all_day_and_legacy_identity",
-      "passed": true
+      "passed": true,
+      "skipped": false
     },
     {
       "name": "test_canonical_single_event_files_match_source_semantics",
-      "passed": true
+      "passed": true,
+      "skipped": false
     },
     {
       "name": "test_current_and_legacy_inventory_is_exact",
-      "passed": true
+      "passed": true,
+      "skipped": false
     },
     {
       "name": "test_discovery_partition_and_monitoring_quarantine_are_exact",
-      "passed": true
+      "passed": true,
+      "skipped": false
     },
     {
       "name": "test_every_file_has_strict_rfc5545_transport_framing",
-      "passed": true
+      "passed": true,
+      "skipped": false
     },
     {
       "name": "test_explicit_legacy_files_preserve_canonical_identity_and_bytes",
-      "passed": true
+      "passed": true,
+      "skipped": false
     },
     {
       "name": "test_focused_feeds_match_manifest_predicates_and_stable_uids",
-      "passed": true
+      "passed": true,
+      "skipped": false
     },
     {
       "name": "test_http_and_link_contract_is_explicit_for_calendar_clients",
-      "passed": true
+      "passed": true,
+      "skipped": false
     },
     {
       "name": "test_independent_parser_accepts_and_roundtrips_every_file",
-      "passed": true
+      "passed": true,
+      "skipped": false
     },
     {
       "name": "test_local_http_delivery_returns_calendar_mime_and_exact_bytes",
-      "passed": true
+      "passed": false,
+      "skipped": true
     }
   ],
   "metrics": {
-    "tests_passed": 10,
+    "tests_passed": 9,
     "tests_run": 10,
     "canonical_events": 2086,
-    "chronology_events": 1950,
-    "quarantined_monitoring_records": 136,
-    "browse_records": 1950,
-    "watchlist_records": 136,
+    "chronology_events": 1874,
+    "quarantined_monitoring_records": 212,
+    "browse_records": 1874,
+    "watchlist_records": 212,
     "monitoring_ics_leaks": 0,
-    "monitoring_detail_or_alias_routes_expected": 816,
+    "monitoring_detail_or_alias_routes_expected": 1272,
     "monitoring_detail_or_alias_routes_missing": 0,
     "monitoring_detail_public_mismatches": 0,
     "monitoring_unsafe_canonical_details": 0,
     "monitoring_feed_uid_leaks": 0,
     "explicit_legacy_ics_aliases": 32,
-    "single_event_ics_files": 1982,
+    "single_event_ics_files": 1906,
     "focused_and_historical_feed_ics_files": 12,
-    "total_ics_files": 1994,
-    "independently_parsed_vevent_components": 9568,
+    "total_ics_files": 1918,
+    "independently_parsed_vevent_components": 9263,
     "maximum_physical_line_octets": 75,
     "independent_parser": "icalendar 7.2.0"
   },

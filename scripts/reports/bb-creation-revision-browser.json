@@ -1,0 +1,587 @@
+{
+  "scope": "Character creator revision against version 24, isolated Chromium over local HTTP.",
+  "checks": [
+    {
+      "name": "all four compatible starting choices retain selected values",
+      "status": "pass"
+    },
+    {
+      "name": "start, previous to choices, next and leave for later",
+      "status": "pass"
+    },
+    {
+      "name": "extra help toggles the current example on and off",
+      "status": "pass"
+    },
+    {
+      "name": "A+ and A- apply bounds and persist text size",
+      "status": "pass"
+    },
+    {
+      "name": "theme and contrast switch, announce state and persist",
+      "status": "pass"
+    },
+    {
+      "name": "review, all-question mode and all seven Edit buttons",
+      "status": "pass"
+    },
+    {
+      "name": "clipboard copies exactly included answers",
+      "status": "pass"
+    },
+    {
+      "name": "PDF save creates a downloadable file and reenables the button",
+      "status": "pass"
+    },
+    {
+      "name": "print preview opens included answers and invokes print",
+      "status": "pass"
+    },
+    {
+      "name": "PDF input opens an import preview, cancel preserves current answers, apply loads",
+      "status": "pass"
+    },
+    {
+      "name": "new card and restore previous card preserve the prior character",
+      "status": "pass"
+    },
+    {
+      "name": "legacy browser load, import cancel and apply",
+      "status": "pass"
+    },
+    {
+      "name": "clear saved cards cancel preserves data, confirm removes all card keys",
+      "status": "pass"
+    },
+    {
+      "name": "phone card toggle, normal and enlarged text reflow",
+      "status": "pass"
+    },
+    {
+      "name": "slow-load Extra help remains effective once questions arrive",
+      "status": "pass",
+      "detail": {
+        "pressed": "true",
+        "exampleVisible": true
+      }
+    },
+    {
+      "name": "storage-unavailable warning is visible during a question",
+      "status": "pass",
+      "detail": {
+        "message": "This browser cannot save your draft. Choose Review and save before leaving.",
+        "visible": true
+      }
+    },
+    {
+      "name": "unreadable saved draft is preserved and an opening error remains visible",
+      "status": "pass",
+      "detail": {
+        "current": "{\"data\":{\"characterName\":\"RECOVER ME\"}",
+        "previous": null,
+        "message": "The old draft could not be opened and is being kept. Ask your guide for help recovering it."
+      }
+    },
+    {
+      "name": "bad JSON import retains the current character",
+      "status": "pass"
+    },
+    {
+      "name": "drag and drop loads a card preview without replacing immediately",
+      "status": "pass"
+    },
+    {
+      "name": "PDF network failure is recoverable and keeps answers",
+      "status": "pass"
+    },
+    {
+      "name": "reduced motion leaves background still during scroll",
+      "status": "pass"
+    },
+    {
+      "name": "automated accessibility scan on start, question and review",
+      "status": "pass"
+    },
+    {
+      "name": "unreadable draft recovery downloads exact original bytes without overwriting them",
+      "status": "pass"
+    },
+    {
+      "name": "backup export obeys sharing choices and can reopen as a card",
+      "status": "pass"
+    },
+    {
+      "name": "PDF and typed starter reopen in the workshop through its real local reader",
+      "status": "pass"
+    },
+    {
+      "name": "invalid replacement file closes the earlier preview and preserves current answers",
+      "status": "pass"
+    },
+    {
+      "name": "newer import wins when an older PDF finishes late",
+      "status": "pass"
+    },
+    {
+      "name": "fresh Start, review heading and PDF action are in view on desktop and phone",
+      "status": "pass"
+    },
+    {
+      "name": "shared-computer link opens the removal controls",
+      "status": "pass"
+    },
+    {
+      "name": "typing and navigation remain responsive with four-times CPU throttling",
+      "status": "pass",
+      "detail": {
+        "inputEvents": 20,
+        "meanHandlerMs": 2.209999999590218,
+        "maxHandlerMs": 5.300000000745058,
+        "overflow": -15
+      }
+    }
+  ],
+  "inventory": [
+    {
+      "key": "plain-help",
+      "text": "Extra help",
+      "aria": null
+    },
+    {
+      "key": "text-down",
+      "text": "A-",
+      "aria": "Smaller text"
+    },
+    {
+      "key": "text-up",
+      "text": "A+",
+      "aria": "Larger text"
+    },
+    {
+      "key": "theme",
+      "text": "Dark",
+      "aria": null
+    },
+    {
+      "key": "contrast",
+      "text": "High contrast",
+      "aria": null
+    },
+    {
+      "key": "begin-game",
+      "text": "Start my character",
+      "aria": null
+    },
+    {
+      "key": "save-recovery",
+      "text": "Save the unreadable draft",
+      "aria": null
+    },
+    {
+      "key": "all-questions",
+      "text": "See all questions",
+      "aria": null
+    },
+    {
+      "key": "review-anytime",
+      "text": "Review and save anytime",
+      "aria": null
+    },
+    {
+      "key": "toggle-live-card",
+      "text": "Show my card",
+      "aria": null
+    },
+    {
+      "key": "previous-question",
+      "text": "Previous question",
+      "aria": null
+    },
+    {
+      "key": "later-question",
+      "text": "Leave for later",
+      "aria": null
+    },
+    {
+      "key": "next-question",
+      "text": "Next question",
+      "aria": null
+    },
+    {
+      "key": "edit-0",
+      "text": "Edit",
+      "aria": "Edit Who is your character?"
+    },
+    {
+      "key": "edit-1",
+      "text": "Edit",
+      "aria": "Edit What can they do?"
+    },
+    {
+      "key": "edit-2",
+      "text": "Edit",
+      "aria": "Edit What do they want?"
+    },
+    {
+      "key": "edit-3",
+      "text": "Edit",
+      "aria": "Edit What are they afraid of?"
+    },
+    {
+      "key": "edit-4",
+      "text": "Edit",
+      "aria": "Edit What do they always carry?"
+    },
+    {
+      "key": "edit-5",
+      "text": "Edit",
+      "aria": "Edit What matters to them?"
+    },
+    {
+      "key": "edit-6",
+      "text": "Edit",
+      "aria": "Edit Who or what do they care about?"
+    },
+    {
+      "key": "save-pdf",
+      "text": "Save my card as PDF",
+      "aria": null
+    },
+    {
+      "key": "print-card",
+      "text": "Preview and print",
+      "aria": null
+    },
+    {
+      "key": "copy-card",
+      "text": "Copy included answers",
+      "aria": null
+    },
+    {
+      "key": "save-backup",
+      "text": "Save a backup file",
+      "aria": null
+    },
+    {
+      "key": "load-older",
+      "text": "Load an earlier browser card",
+      "aria": null
+    },
+    {
+      "key": "undo-load",
+      "text": "Restore my previous card",
+      "aria": null
+    },
+    {
+      "key": "apply-import",
+      "text": "Use this card",
+      "aria": null
+    },
+    {
+      "key": "cancel-import",
+      "text": "Cancel",
+      "aria": null
+    },
+    {
+      "key": "new-card",
+      "text": "Start another card",
+      "aria": null
+    },
+    {
+      "key": "clear-browser",
+      "text": "Remove saved cards from this browser",
+      "aria": null
+    }
+  ],
+  "measurements": {
+    "desktopStart": {
+      "top": 355.578125,
+      "height": 53.265625,
+      "viewport": 768,
+      "visibleWithoutScroll": true
+    },
+    "phoneStart": {
+      "top": 611.75,
+      "height": 53.265625,
+      "viewport": 844
+    },
+    "revisedPlacement": [
+      {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "start": {
+          "top": 355.578125,
+          "bottom": 408.84375,
+          "height": 768
+        },
+        "review": {
+          "title": {
+            "top": 63.09375,
+            "bottom": 101.328125
+          },
+          "save": {
+            "top": 217.859375,
+            "bottom": 271.125
+          },
+          "notice": {
+            "top": 0,
+            "bottom": 46.6875
+          },
+          "height": 768,
+          "focused": "review-title"
+        }
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "start": {
+          "top": 611.75,
+          "bottom": 665.015625,
+          "height": 844
+        },
+        "review": {
+          "title": {
+            "top": 89.953125,
+            "bottom": 166.421875
+          },
+          "save": {
+            "top": 422.265625,
+            "bottom": 475.53125
+          },
+          "notice": {
+            "top": 0,
+            "bottom": 74.375
+          },
+          "height": 844,
+          "focused": "review-title"
+        }
+      }
+    ],
+    "cpuThrottle": {
+      "rate": 4,
+      "inputEvents": 20,
+      "meanHandlerMs": 2.209999999590218,
+      "maxHandlerMs": 5.300000000745058,
+      "overflow": -15,
+      "scope": "Isolated Chromium and local HTTP. Physical devices and network performance were not measured."
+    }
+  },
+  "runtime_errors": [],
+  "limitations": [
+    "No children participated",
+    "No real printer",
+    "No Safari/Firefox or physical mobile device",
+    "Optional external AI service not exercised"
+  ],
+  "axe": [
+    {
+      "phase": "start",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "phase": "question",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr"
+      ]
+    },
+    {
+      "phase": "review",
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    }
+  ],
+  "buttonCoverage": [
+    {
+      "key": "plain-help",
+      "text": "Extra help",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "text-down",
+      "text": "A-",
+      "aria": "Smaller text",
+      "clicked": true
+    },
+    {
+      "key": "text-up",
+      "text": "A+",
+      "aria": "Larger text",
+      "clicked": true
+    },
+    {
+      "key": "theme",
+      "text": "Dark",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "contrast",
+      "text": "High contrast",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "begin-game",
+      "text": "Start my character",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "save-recovery",
+      "text": "Save the unreadable draft",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "all-questions",
+      "text": "See all questions",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "review-anytime",
+      "text": "Review and save anytime",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "toggle-live-card",
+      "text": "Show my card",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "previous-question",
+      "text": "Previous question",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "later-question",
+      "text": "Leave for later",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "next-question",
+      "text": "Next question",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "edit-0",
+      "text": "Edit",
+      "aria": "Edit Who is your character?",
+      "clicked": true
+    },
+    {
+      "key": "edit-1",
+      "text": "Edit",
+      "aria": "Edit What can they do?",
+      "clicked": true
+    },
+    {
+      "key": "edit-2",
+      "text": "Edit",
+      "aria": "Edit What do they want?",
+      "clicked": true
+    },
+    {
+      "key": "edit-3",
+      "text": "Edit",
+      "aria": "Edit What are they afraid of?",
+      "clicked": true
+    },
+    {
+      "key": "edit-4",
+      "text": "Edit",
+      "aria": "Edit What do they always carry?",
+      "clicked": true
+    },
+    {
+      "key": "edit-5",
+      "text": "Edit",
+      "aria": "Edit What matters to them?",
+      "clicked": true
+    },
+    {
+      "key": "edit-6",
+      "text": "Edit",
+      "aria": "Edit Who or what do they care about?",
+      "clicked": true
+    },
+    {
+      "key": "save-pdf",
+      "text": "Save my card as PDF",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "print-card",
+      "text": "Preview and print",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "copy-card",
+      "text": "Copy included answers",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "save-backup",
+      "text": "Save a backup file",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "load-older",
+      "text": "Load an earlier browser card",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "undo-load",
+      "text": "Restore my previous card",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "apply-import",
+      "text": "Use this card",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "cancel-import",
+      "text": "Cancel",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "new-card",
+      "text": "Start another card",
+      "aria": null,
+      "clicked": true
+    },
+    {
+      "key": "clear-browser",
+      "text": "Remove saved cards from this browser",
+      "aria": null,
+      "clicked": true
+    }
+  ]
+}

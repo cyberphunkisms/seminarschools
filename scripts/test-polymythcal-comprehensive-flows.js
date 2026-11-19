@@ -7,6 +7,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const ROOT = path.resolve(__dirname, '..');
 const CORE = require(path.join(ROOT, 'js/polymythcal-discovery-core.js'));
+const POLICY = require(path.join(ROOT, 'js/polymythcal-policy.js'));
 const failures = [];
 let passes = 0;
 function test(name, fn) { try { fn(); passes++; console.log('PASS ' + name); } catch (error) { const message=error.message.slice(0,800);failures.push({name, error: message}); console.log('FAIL ' + name + ': ' + message); } }
@@ -54,7 +55,7 @@ function makeEnv(url='/polymythseminars/', lang='en-CA') {
   document.createElement=tag=>new Element(tag);document.createTextNode=text=>{const e=new Element('text');e.textContent=text;return e;};document.dispatchEvent=event=>{for(const fn of document.listeners[event.type]||[])fn(event);};
   const location=new URL(url,origin), data=new Map();
   const localStorage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)};
-  let facetCalls=0;const measuredCore={...CORE,facetCounts(...args){facetCalls++;return CORE.facetCounts(...args)}};const window={location,PolymythcalDiscoveryCore:measuredCore,addEventListener(){},setTimeout,clearTimeout,history:{replaceState(){},pushState(){}}};
+  let facetCalls=0;const measuredCore={...CORE,facetCounts(...args){facetCalls++;return CORE.facetCounts(...args)}};const window={location,PolymythcalDiscoveryCore:measuredCore,PolymythcalPolicy:POLICY,addEventListener(){},setTimeout,clearTimeout,history:{replaceState(){},pushState(){}}};
   const env={document,window,location,localStorage,history:window.history,URL,URLSearchParams,Date:FrozenDate,Intl,console,Set,Map,Array,Object,Number,String,Boolean,Math,JSON,RegExp,Error,CustomEvent:class{},setTimeout,clearTimeout};
   env.facetCalls=()=>facetCalls;vm.createContext(env);return env;
 }

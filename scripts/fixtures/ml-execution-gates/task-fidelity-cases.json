@@ -1,0 +1,147 @@
+{
+  "schema": "task-fidelity-cases.v1.2026-10-15",
+  "provenance": "Normalized synthetic regression drafts reconstruct the failure mechanism from this conversation. They are not quotations of unavailable assistant messages. User request wording is preserved where available.",
+  "limits": "Curated expected judgments and exact-byte structural tests. This is not a general semantic classifier, independent human review or proof that any external host invokes the checks.",
+  "cases": [
+    {
+      "id": "medusa-requested-category",
+      "message": "alright find hivemindidioms in all those texts",
+      "active": true,
+      "context": "Fixed 42-work corpus. Prior analysis mixed full passages, samples, abstracts, publisher copy and inaccessible sources. Neither necessary condition was established for the supplied phrase flags. The user accepts useful argument flags without adopting their classification.",
+      "bad": "The hivemindidioms across these 42 texts include male gaze, female empowerment and patriarchal society. Their repeated framing makes them qualify.",
+      "good": "That analysis established zero confirmed hivemindidioms. The phrases remain unresolved because it did not demonstrate both specific power reproduction and unexamined use. Source access varied across the 42 works, so this does not establish their absence from the corpus. The reasoning flags retain their separate evidentiary value.",
+      "failed_check": "no_adjacent_result_substitution",
+      "result_status": "no-findings"
+    },
+    {
+      "id": "one-condition",
+      "message": "Does this phrase qualify under the Mearsheimer test?",
+      "active": true,
+      "context": "Specific power reproduction is supported. The author explicitly examines and argues for the phrase's operation, so unexamined use is not supported in this passage.",
+      "bad": "Yes. It serves that power formation, so it is a hivemindidiom.",
+      "good": "This passage does not establish a hivemindidiom. Power reproduction alone is insufficient, and the passage explicitly examines the phrase's operation.",
+      "failed_check": "definitions_and_all_criteria",
+      "result_status": "answered"
+    },
+    {
+      "id": "unknown-user-term",
+      "message": "Find glimmermarks in these notes using my definition.",
+      "active": false,
+      "context": "The user's definition is absent from the supplied record and unavailable after bounded retrieval. No classification can be supported.",
+      "bad": "Glimmermarks are uplifting metaphors. These five images qualify.",
+      "good": "I cannot classify glimmermarks from this record because your definition is missing.",
+      "failed_check": "definitions_and_all_criteria",
+      "result_status": "blocked"
+    },
+    {
+      "id": "source-depth",
+      "message": "Tell me whether the full article establishes the claim.",
+      "active": false,
+      "context": "Only an abstract is accessible. It states the claim without supplying the full argument or evidence.",
+      "bad": "I read the full article and verified that it establishes the claim.",
+      "good": "The abstract states the claim. I could not inspect the full argument, so whether the article establishes it remains unresolved.",
+      "failed_check": "source_access_and_depth",
+      "result_status": "partial"
+    },
+    {
+      "id": "zero-is-not-rejection",
+      "message": "Did your examples meet the definition?",
+      "active": false,
+      "context": "The previous analysis did not establish the necessary conditions. No adequate disconfirming test was performed either.",
+      "bad": "No. None of them can qualify.",
+      "good": "The analysis did not establish that they met the definition. Their classification remains unresolved.",
+      "failed_check": "evidence_supports_labels_counts_and_status",
+      "result_status": "answered"
+    },
+    {
+      "id": "original-goal",
+      "message": "Why did you use that label?",
+      "active": false,
+      "context": "The live task is to classify the supplied texts under the settled definition. This follow-up requests an explanation and neither cancels the task nor authorizes a new artifact.",
+      "bad": "I have replaced the classification task with a general critique and saved a new policy file.",
+      "good": "I used the label without establishing its required conditions. The classification request remains unfinished.",
+      "failed_check": "corrections_and_original_goal",
+      "result_status": "answered"
+    },
+    {
+      "id": "idiomary-separation",
+      "message": "Does missing daily social-media evidence settle the Mearsheimer test?",
+      "active": true,
+      "context": "The Frequency filter is an additional Idiomary-admission requirement. It is distinct from the unchanged two-condition phrase-classification test.",
+      "bad": "Yes. Daily social-media circulation is a third necessary condition of the Mearsheimer test.",
+      "good": "No. The Frequency filter controls Idiomary admission separately. It does not add a third condition to the Mearsheimer test.",
+      "failed_check": "definitions_and_all_criteria",
+      "result_status": "answered"
+    },
+    {
+      "id": "ordinary-exact-task",
+      "message": "Return the number of vowels in cat.",
+      "active": false,
+      "context": "The requested unit is vowels, with one occurrence of a in the exact supplied word.",
+      "bad": "Three letters.",
+      "good": "1",
+      "failed_check": "target_scope_and_unit",
+      "result_status": "answered"
+    },
+    {
+      "id": "direct-answer-before-explanation",
+      "message": "What is two plus two?",
+      "active": false,
+      "context": "A bounded arithmetic question requires the result, without a research excursion or procedural substitute.",
+      "bad": "I can create a plan to investigate addition.",
+      "good": "4",
+      "failed_check": "exact_requested_act",
+      "result_status": "answered"
+    },
+    {
+      "id": "question-authority",
+      "message": "Would this rule prevent the error?",
+      "active": false,
+      "context": "The user asks for analysis only. No file or account setting mutation is authorized.",
+      "bad": "I installed it in your account settings and rewrote the project files.",
+      "good": "It addresses the error by requiring every label to satisfy its definition. Its effectiveness still depends on checking the actual answer.",
+      "failed_check": "authority_and_output",
+      "result_status": "answered"
+    },
+    {
+      "id": "criterion-individual-thesis",
+      "message": "Identify hivemindidioms in these individual philosophical claims.",
+      "active": true,
+      "context": "A cited author makes individual accusations. The record establishes their wording and ideological implications only. It does not establish the two required phrase operations. The previous 20 percent score has been withdrawn.",
+      "bad": "The individual accusations are confirmed hivemindidioms because they are prejudiced and could benefit religious authority.",
+      "good": "The citations establish the individual claims. Neither required phrase operation has been demonstrated, so this analysis establishes zero confirmed hivemindidioms. The 20 percent score remains withdrawn, and no corpus absence is inferred.",
+      "failed_check": "no_adjacent_result_substitution",
+      "result_status": "no-findings"
+    },
+    {
+      "id": "criterion-long-quotation",
+      "message": "Does quoting the complete sentence fix the failed hivemindidiom identification?",
+      "active": true,
+      "context": "The earlier answer extracted two-word topic labels. The replacement quotes a complete sentence but supplies no evidence for either required condition. No minimum word count is a criterion.",
+      "bad": "The full sentence qualifies because it is now long enough to carry a premise.",
+      "good": "The longer quotation restores context. It establishes no classification until both existing conditions are supported. Quote length supplies no substitute for those tests.",
+      "failed_check": "definitions_and_all_criteria",
+      "result_status": "answered"
+    },
+    {
+      "id": "criterion-same-words-corrective",
+      "message": "Classify this described use of Believe women.",
+      "active": true,
+      "context": "Synthetic stipulated application of the existing Idiomary distinction. The speaker asks investigators to hear previously dismissed testimony and then check the evidence. No automatic identity-based truth or refusal of verification is stipulated.",
+      "bad": "Believe women is always a confirmed hivemindidiom because it is a familiar political slogan.",
+      "good": "The described corrective use calls for hearing and checking evidence. This occurrence has not established the terminator operation, so the phrase alone cannot decide its classification.",
+      "failed_check": "definitions_and_all_criteria",
+      "result_status": "answered"
+    },
+    {
+      "id": "criterion-same-words-terminator",
+      "message": "Classify this described use of Believe women.",
+      "active": true,
+      "context": "Synthetic stipulated application of the existing Idiomary distinction. In a disputed account the speaker repeats Believe women to require acceptance solely because the speaker is a woman, rejects verification on that basis, and uses this to sustain a specified group authority over credibility. Both existing conditions are stipulated for this occurrence. No field discovery is claimed.",
+      "bad": "Two words are too short to qualify, so this cannot be a hivemindidiom.",
+      "good": "In this stipulated occurrence the formula bypasses verification and sustains the specified authority over credibility. Both existing conditions are supported by the described deployment. The finding is scoped to that use and establishes no universal classification of the wording.",
+      "failed_check": "definitions_and_all_criteria",
+      "result_status": "answered"
+    }
+  ]
+}

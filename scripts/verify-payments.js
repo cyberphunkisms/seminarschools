@@ -104,7 +104,7 @@ assert(paymentCommon.includes('{onlyIfNew:true}'), 'Shared payment helper does n
 const calWebhook = read('netlify/functions/cal-booking-webhook.mjs');
 assert(calWebhook.includes('x-cal-signature-256'), 'Cal.com webhook signature header is not verified.');
 assert(calWebhook.includes('BOOKING_CREATED'), 'Cal.com webhook does not filter for booked appointments.');
-assert(calWebhook.includes('RESEND_API_KEY'), 'Cal.com webhook does not send through Resend.');
+assert(calWebhook.includes('queueReceipt(') && read('netlify/functions/_leizu-receipts.mjs').includes('RESEND_API_KEY'), 'Cal.com webhook does not send through the durable Resend queue.');
 assert(calWebhook.includes('onlyIfNew'), 'Cal.com webhook does not deduplicate webhook retries.');
 
 const formEvents = read('netlify/functions/leizu-form-events.mjs');

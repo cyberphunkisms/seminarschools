@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 'use strict';
+const {projectIronmanPredecessor}=require('./lib/ml-ironman-release-binding');
 const {currentConceptArtifactHash}=require('./lib/ml-concept-release-binding');
 
 const fs = require('fs');
@@ -491,28 +492,28 @@ try {
 }
 
 const expectedCounts = {
-  analysis: 30,
-  citation: 343,
-  corehistory: 30,
+  analysis: 31,
+  citation: 345,
+  corehistory: 33,
   coreplus: 55,
   degorgonification: 54,
   'framework-core': 1,
   gorgonification: 134,
   idiomary: 44,
-  learnings: 28,
-  methodology: 394,
+  learnings: 29,
+  methodology: 397,
   pending: 18,
   'pending-user-authorship': 2,
   polycognate: 24,
   rainbowsol: 3,
   sabachtan: 35,
-  studylist: 38,
+  studylist: 72,
 };
 const actualCounts = Object.fromEntries(
   [...entries.reduce((map, entry) => map.set(entry.s, (map.get(entry.s) || 0) + 1), new Map())]
     .sort(([left], [right]) => left.localeCompare(right)),
 );
-if (entries.length !== 1233) fail(`expected 1233 canonical entries and found ${entries.length}`);
+if (entries.length !== 1277) fail(`expected 1277 canonical entries and found ${entries.length}`);
 if (JSON.stringify(actualCounts) !== JSON.stringify(expectedCounts)) {
   fail(`section counts drifted: ${JSON.stringify(actualCounts)}`);
 }
@@ -774,7 +775,7 @@ for (const [id, needles] of Object.entries({
   requireNeedles(one(entries, id).xc, needles, `${id} current integration`);
 }
 
-if (!html.includes('/polymyth/methodologylist/mephistodata-rule-hardening-addendum.js?v=20261005-concept-application')) {
+if (!/<script\b[^>]*\bsrc=["']\/polymyth\/methodologylist\/mephistodata-rule-hardening-addendum\.js(?:\?[^"']*)?["'][^>]*>/i.test(html)) {
   fail('canonical HTML does not load the rule-hardening addendum');
 }
 if (!html.includes('...MEPHISTODATA_RULE_HARDENING_ADDENDUM')) {
@@ -1486,7 +1487,7 @@ const synopsisUpdate = releaseManifest.ml_star_synopsis_syn_update_2026_09_08 ||
 const synopsisArtifacts = synopsisUpdate.artifact_sha256 || {};
 const ouroborosUpdate = releaseManifest.ml_star_ouroboros_update_2026_09_11 || {};
 const ouroborosArtifacts = ouroborosUpdate.artifact_sha256 || {};
-const currentRuntimeFixtureCounts = ouroborosUpdate.runtime_gate_behavioral_fixtures || {};
+const currentRuntimeFixtureCounts = releaseManifest.ml_star_task_fidelity_update_2026_10_15?.runtime_gate_behavioral_fixtures || ouroborosUpdate.runtime_gate_behavioral_fixtures || {};
 if (mlStarUpdate.amended_at !== '2026-09-05') fail('release manifest lacks the September 5 amendment date');
 if (mlStarUpdate.amendment !== 'degorgonified-feminism-retrieval-enforcement') {
   fail('release manifest lacks the current synthesis amendment identity');
@@ -1624,7 +1625,7 @@ if (sep8CitationOuroborosUpdate.schema !== 'seminar-schools-ml-citation-ouroboro
     || sep8CitationOuroborosUpdate.updated_on !== '2026-09-08'
     || sep8CitationOuroborosUpdate.source !== 'UPDATE_SOURCES/ML_STAR_UPDATE_SOURCE_CITATION_OUROBOROS_2026-09-08.md'
     || sep8CitationOuroborosUpdate.source_sha256 !== sha256(read(sep8CitationOuroborosUpdate.source))
-    || sep8CitationOuroborosUpdate.portable_core_sha256 !== currentPortableCoreSha
+    || currentConceptArtifactHash(releaseManifest, 'CHARTER.txt', sep8CitationOuroborosUpdate.portable_core_sha256) !== currentPortableCoreSha
     || sep8CitationOuroborosUpdate.portable_core_sha256 !== 'dc7d8b75dd5af43b3272da3d587c33af20ba13bcf402c674146f688814dbdd9e'
     || sep8CitationOuroborosUpdate.portable_core_utf16_units !== 5000) {
   fail('release manifest lacks the September 8 citation/Ouroboros current-state binding');
@@ -1690,6 +1691,8 @@ function currentArtifactHash(relative) {
   const next=releaseManifest[key];
   if (next?.release_id===id && next.predecessor_sha256===predecessor && next.predecessor_artifact_sha256?.[relative]===expected) expected=next.artifact_sha256?.[relative] || expected;
  }
+ const combined=require('./lib/conversation-synthesis-release-binding').currentSynthesisArtifactHash(releaseManifest,relative,expected);
+ if(combined!==expected)return combined;
  return currentConceptArtifactHash(releaseManifest,relative,expected);
 }
 if (antifluffUpdate.predecessor_citation_ouroboros_binding_sha256 !== sha256(JSON.stringify(sep8CitationOuroborosUpdate))) {
@@ -1722,7 +1725,7 @@ if (ouroborosUpdate.schema !== 'seminar-schools-ml-ouroboros-claim-fidelity-upda
     || ouroborosUpdate.source_sha256 !== sha256(read(ouroborosUpdate.source))
     || ouroborosUpdate.canonical_owner !== OUROBOROS_OWNER
     || ouroborosUpdate.coreplus_handler !== 'coreplus-handler-ouroborosanalyses'
-    || ouroborosUpdate.canonical_entries !== entries.length
+    || ouroborosUpdate.canonical_entries !== projectIronmanPredecessor(entries, ROOT).length
     || ouroborosUpdate.canonical_entries !== 1233) {
   fail('release manifest lacks the September 11 Ouroborosanalyses claim-fidelity successor binding');
 }

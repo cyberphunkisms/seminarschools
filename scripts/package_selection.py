@@ -219,6 +219,12 @@ def is_output_transaction_artifact(path: Path, output: Path) -> bool:
     )
 
 
+def is_atomic_write_scratch(path: Path) -> bool:
+    """Recognize a six-character atomic-write suffix beside its real target."""
+    match = re.fullmatch(r"\.(.+)\.[A-Za-z0-9]{6}", path.name)
+    return bool(match and path.with_name(match.group(1)).is_file())
+
+
 def collect_package_files(
     root: Path,
     output: Path,
@@ -266,6 +272,16 @@ def collect_package_files(
             # represented as files. Prune them before stat/selection work,
             # just as the directory form is pruned before descent above.
             if at_root and name in FIXED_GENERATED_DIRECTORIES:
+                continue
+            if is_atomic_write_scratch(current_path / name):
+                continue
+            relative_name = (current_path / name).relative_to(root).as_posix()
+            # Cheap filename decisions happen before filesystem metadata work.
+            if relative_name in EXCLUDED_FILES or relative_name == MANIFEST_NAME:
+                continue
+            if name == '.seminar-schools-build.lease' or Path(name).suffix.lower() in {'.log', '.pyc'}:
+                continue
+            if name == '.env' or (name.startswith('.env.') and not name.endswith('.example')):
                 continue
             stats["files_considered"] += 1
             candidate = current_path / name

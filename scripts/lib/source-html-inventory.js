@@ -8,8 +8,9 @@ const path = require('path');
 // Operator-only trees (including dashboard, data, docs, scripts, and hf_export)
 // are intentionally outside the active public/source HTML inventory.
 const HTML_ROUTE_ROOTS = [
-  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bookwormcard', 'campaigns',
-  'cfps', 'fellowships', 'florilegium', 'humanities', 'lectures', 'leizu',
+  'Archipelagos', 'dominusmundi', 'games', 'projects', 'rome', 'maps',
+  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bbinvite', 'bookwormcard', 'campaigns',
+  'cfps', 'fellowships', 'florilegium', 'grammarlogic', 'humanities', 'lectures', 'leizu',
   'about', 'main', 'marginalia', 'nutrition', 'ohm-dome', 'philosophy',
   'polymyth', 'polymythcal', 'polymythcommons', 'polymythlib',
   'polymythseminars', 'reviews', 'saul', 'seminars', 'sitemap',
@@ -233,6 +234,7 @@ function summarizeValues(values, limit = 12) {
 }
 
 module.exports = {
+  HTML_ROUTE_ROOTS,
   classifySourceHtml,
   difference,
   expectedPolymythcalEventRoutes,

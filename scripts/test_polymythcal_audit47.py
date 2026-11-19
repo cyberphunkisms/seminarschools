@@ -42,7 +42,7 @@ CARIBANA_PARENT_EXPECTATIONS = {
     '119d86af47de': None,
     'caribana-pan-alive-closing-day-2026-08-02': None,
 }
-EXPECTED_DISCOVERY_COUNTS = {'canonical': 2_086, 'chronology': 1_950, 'watchlist': 136}
+EXPECTED_DISCOVERY_COUNTS = {'canonical': 2_086, 'chronology': 1_874, 'watchlist': 212}
 WATCHLIST_REASON = {
     'code': 'monitoring-marker',
     'detail': 'Displayed date is a monitoring marker, not a confirmed event or deadline date.',
@@ -208,6 +208,7 @@ class LegacyIcsTests(unittest.TestCase):
             for relative in (
                 'scripts/build-polymythcal-audit13.py',
                 'scripts/geometry_asset_version.py',
+                'scripts/polymythcal_public_evidence.py',
                 'scripts/apply-sitewide-type-zoom-link.js',
                 'data/geometry-route-contracts.json',
                 'css/alive.css',
@@ -332,13 +333,16 @@ class PublicationSurfaceTests(unittest.TestCase):
         self.assertEqual(self.watchlist['count'], len(watchlist_ids))
         self.assertEqual(self.watchlist['_canonical_count'], len(canonical_ids))
 
-    def test_watchlist_exactly_matches_explicit_monitoring_markers(self):
+    def test_watchlist_exactly_matches_current_monitoring_evidence(self):
         marker_ids = []
         for event in self.canonical['events']:
             evidence = f"{event.get('description', '')} {event.get('raw_excerpt', '')}"
             if (
-                event.get('date_precision') == 'estimated'
-                and re.search(r'\bmonitoring marker\b', evidence, flags=re.I)
+                event.get('date_precision') == 'unknown'
+                or (event.get('confirmation_status') == 'unconfirmed' and (
+                    re.search(r'\bProjected source watch\b', evidence, flags=re.I)
+                    or re.search(r'\b(?:date|deadline|window|calls?)\b[^.!?]{0,100}\b(?:projected|placeholder)\b|\b(?:projected|placeholder)\b[^.!?]{0,100}\b(?:date|deadline|window|cycle)\b', evidence, flags=re.I)))
+                or (event.get('date_precision') == 'estimated' and re.search(r'\bmonitoring marker\b', evidence, flags=re.I))
             ):
                 marker_ids.append(event['id'])
         watchlist_ids = [event['id'] for event in self.watchlist['items']]

@@ -24,7 +24,8 @@ if (PUBLISH_DIR !== '.' && !fs.existsSync(SITE_ROOT)) {
   process.exit(1);
 }
 const EXCLUDE = new Set(['node_modules','.git','.github','public']);
-const errors=[];
+const {verifyPreservedDownloads} = require('./lib/preserved-public-downloads');
+const errors=verifyPreservedDownloads(ROOT, SITE_ROOT);
 const warnings=[];
 const fail=(m)=>errors.push(m);
 const warn=(m)=>warnings.push(m);
@@ -167,7 +168,8 @@ for(const f of html) {
   const text=fs.readFileSync(f,'utf8'); const name=rel(f); let i=0;
   for(const m of text.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     const attrs=m[1], code=m[2]; i++;
-    if(/\bsrc\s*=/.test(attrs)||/application\/(?:ld\+)?json|application\/json/i.test(attrs)||!code.trim()) continue;
+    const scriptType=attrs.match(/\btype\s*=\s*["']([^"']*)["']/i)?.[1].trim().toLowerCase() || '';
+    if(/\bsrc\s*=/.test(attrs)||!['','text/javascript','application/javascript','module'].includes(scriptType)||!code.trim()) continue;
     try { new vm.Script(code, {filename:`${name}#inline-${i}`}); }
     catch (err) { fail(`${name}: inline script ${i} parse error: ${String(err.message||err).split('\n')[0]}`); }
   }

@@ -24,6 +24,8 @@ const {
 } = require('./lib/release-asset-identity');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'public');
+const {loadPreservedDownloads, verifyPreservedDownloads} = require('./lib/preserved-public-downloads');
+const PRESERVED_DOWNLOADS = loadPreservedDownloads(ROOT);
 const BUILD_OUT = path.join(ROOT, '.public-build-staging');
 const PREVIOUS_OUT = path.join(ROOT, '.public-build-previous');
 const RELEASE_LOCK_TOKEN_ENV = 'SS_RELEASE_BUILD_LOCK_TOKEN';
@@ -64,8 +66,9 @@ function delegateToReleaseBuildLockWhenNeeded(){
 
 delegateToReleaseBuildLockWhenNeeded();
 const PUBLIC_DIRS = [
-  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bookwormcard', 'campaigns',
-  'cfps', 'css', 'fellowships', 'florilegium', 'humanities',
+  'Archipelagos', 'dominusmundi', 'games', 'projects', 'rome', 'maps',
+  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bbinvite', 'bookwormcard', 'campaigns',
+  'cfps', 'css', 'fellowships', 'florilegium', 'grammarlogic', 'humanities',
   'img', 'js', 'lectures', 'leizu', 'about', 'main', 'marginalia', 'nutrition',
   'ohm-dome', 'philosophy', 'polymyth', 'polymythcal', 'polymythseminars', 'reviews', 'saul',
   'polymythcommons', 'polymythlib',
@@ -81,6 +84,16 @@ const ROOT_PUBLIC_FILES = [
 ];
 const ROOT_PUBLIC_PATTERNS = [/^google.*\.html$/i, /^fb[a-f0-9]+\.txt$/i];
 const BLOCKED_EXACT = new Set([
+  'polymyth/campaigncodex/cmp-003-research-codex-substrate.md',
+  'polymyth/campaigncodex/cmp-003-research-films.md',
+  'polymyth/campaigncodex/cmp-003-research-stage-unblock.md',
+  'polymyth/campaigncodex/cmp-003-research-substrate.md',
+  'polymyth/research.md',
+  'polymyth/research/metoo-critical-academic-premise-audit-WITHDRAWN-90-38-1-2026-07-27.jsonl',
+  'polymyth/research/metoo-critical-academic-premise-audit-WITHDRAWN-90-38-1-2026-07-27.jsonl.sha256',
+  'polymyth/research/metoo-critical-academic-premise-audit-WITHDRAWN-90-38-1-2026-07-27.xlsx',
+  'polymyth/research/metoo-critical-academic-premise-audit-WITHDRAWN-90-38-1-2026-07-27.xlsx.sha256',
+  'polymyth/research/mezo-logic-lucas-six-film-source-2026-07-28.txt',
   'polymythseminars/events.json',
   // Source-history only: every public Polymythcal surface uses Discovery v2.
   'js/polymythcal-revamp.js',
@@ -291,7 +304,7 @@ function pruneBlockedArtifactsAfterCommit(){
     }
     fs.unlinkSync(target);
   };
-  for (const rel of BLOCKED_EXACT) removeBlockedFile(rel);
+  for (const rel of BLOCKED_EXACT) if (!PRESERVED_DOWNLOADS.has(rel)) removeBlockedFile(rel);
   const icsDir = path.join(OUT, 'polymythseminars', 'ics');
   if (!fs.existsSync(icsDir)) return;
   for (const entry of fs.readdirSync(icsDir, { withFileTypes: true })) {
@@ -307,6 +320,8 @@ function shouldSkip(rel, name){
   if (rel.startsWith('teacherresources/') && /\.md$/i.test(name)) return true;
   if (rel === 'marginalia/posts/example-review.md') return true;
   if (name.startsWith('.DS_Store')) return true;
+  // Atomic-write scratch files must never become published assets.
+  if (/^\..+\.[A-Za-z0-9_-]{6,}$/.test(name)) return true;
   // Keep public polymyth/star sources intact; block generic operator files elsewhere.
   if (!rel.startsWith('polymyth/') && !rel.startsWith('aa/') && !rel.startsWith('bb/') && !rel.startsWith('bookwormcard/')) {
     if (OPERATOR_RE.test(name) && /\.(?:md|json|txt|log|csv)$/i.test(name)) return true;
@@ -316,7 +331,7 @@ function shouldSkip(rel, name){
 function copyDir(srcDir, relBase=''){
   if (!fs.existsSync(srcDir)) return;
   for (const ent of fs.readdirSync(srcDir, { withFileTypes: true })) {
-    const allowPolymythlibData = relBase === 'polymythlib' && ent.name === 'data';
+    const allowPolymythlibData = ['polymythlib', 'rome'].includes(relBase) && ent.name === 'data';
     if ((BLOCKED_DIRS.has(ent.name) && !allowPolymythlibData) || isGeneratedDependencyDirectory(ent.name)) continue;
     const src = path.join(srcDir, ent.name);
     const rel = posix(path.join(relBase, ent.name));
@@ -339,6 +354,9 @@ for (const name of fs.readdirSync(ROOT)) {
 for (const dir of PUBLIC_DIRS) {
   copyDir(path.join(ROOT, dir), dir);
 }
+for (const row of PRESERVED_DOWNLOADS.values()) copyFile(path.join(ROOT, row.source), path.join(BUILD_OUT, row.path));
+const preservedFailures = verifyPreservedDownloads(ROOT, BUILD_OUT, PRESERVED_DOWNLOADS);
+if (preservedFailures.length) throw Error(preservedFailures.join('\n'));
 // Release marker for humans checking a deployed build.
 const releaseManifestPath = path.join(ROOT, 'RELEASE_MANIFEST.json');
 const releaseManifest = fs.existsSync(releaseManifestPath) ? JSON.parse(fs.readFileSync(releaseManifestPath, 'utf8')) : {};
@@ -357,6 +375,7 @@ const release = {
 };
 for (const field of [
   'base_release_id',
+  'current_scope_release_id',
   'polymythcal_discovery_release_id',
   'polymythcal_discovery_built_at',
   'polymythcal_discovery_asset_version',

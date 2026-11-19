@@ -41,6 +41,7 @@ const {
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://seminarschools.com';
 const MODULE_ROUTES = [SITE+'/polymyth/modulecanon/thank-you-maam/'];
+const GAME_ROUTES = ['/games/', '/bbinvite/', '/bbinvite/letters/', '/bbinvite/guide/', '/games/scramble-for-africa/', '/dominusmundi/', '/dominusmundi/mindmap/'].map(route => SITE + route);
 // These connected discovery shells are emitted later in the canonical build,
 // but they are stable, indexable routes owned by Polymythcal. Register them in
 // the canonical sitemap set here so build order cannot leave a real surface
@@ -52,6 +53,8 @@ const POLYMYTHCAL_DISCOVERY_ROUTES = [
   '/polymythseminars/fr/research/',
   '/polymythseminars/monitoring/',
   '/polymythseminars/fr/monitoring/',
+  '/polymythseminars/method/',
+  '/polymythseminars/fr/method/',
 ].map(route => SITE + route);
 const POLYMYTHCAL_PUBLICATION_SURFACES = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'data', 'polymythcal-publication-surfaces.json'), 'utf8'),
@@ -971,8 +974,12 @@ function generateMethodologyPages(seed) {
         .map(alias=>`<span id="${attr(alias)}" class="legacy-anchor-alias" aria-hidden="true"></span>`)
         .join('');
       const tags=entry.tg ? `<div class="resource-meta">${esc(entry.tg)}</div>` : '';
+      const width = Number(entry.img_width), height = Number(entry.img_height);
+      const dimensions = Number.isInteger(width) && width > 0 && Number.isInteger(height) && height > 0
+        ? ` width="${width}" height="${height}"` : '';
+      const illustration = entry.img ? `<figure class="efig"><img src="${attr(entry.img)}" alt="${attr(entry.t)}"${dimensions} loading="lazy" decoding="async" style="max-width:100%;height:auto"></figure>` : '';
       const currentStatus=entry.xc ? `<p class="current-status">${linkExternalUrls(entry.xc)}</p>` : '';
-      return `${aliasMarkup}<article class="resource-row" id="${attr(anchor)}"><h2>${esc(entry.t || 'Untitled entry')}</h2>${currentStatus}<p>${linkExternalUrls(entry.b || '')}</p>${entry.x ? `<p>${linkExternalUrls(entry.x)}</p>`:''}${tags}<p><a href="#${attr(anchor)}">Permanent link</a></p></article>`;
+      return `${aliasMarkup}<article class="resource-row" id="${attr(anchor)}"><h2>${esc(entry.t || 'Untitled entry')}</h2>${currentStatus}<p>${linkExternalUrls(entry.b || '')}</p>${illustration}${entry.x ? `<p>${linkExternalUrls(entry.x)}</p>`:''}${tags}<p><a href="#${attr(anchor)}">Permanent link</a></p></article>`;
     }).join('\n');
     const desc=`${entries.length} polymyth framework entries in the ${label} section, presented as a static HTML reference edition.`;
     const crumbs=[{name:'Seminar Schools',url:SITE+'/'},{name:'Polymyth Methodologylist',url:SITE+'/polymyth/methodologylist/'},{name:label,url}];
@@ -1012,14 +1019,23 @@ function generateSitemap(generated, previousManifest = {}) {
     SITE+'/saul/cv/',
     SITE+'/saul/hospitality/',
   ];
-  const keep=existingUrls.filter(u=> !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
+  const projectRoutes=require('./build-project-catalogue').sitemapRoutes();
+  const tabletDirectory=path.join(ROOT,'bookwormcard','tablet');
+  const tabletRoutes=fs.existsSync(tabletDirectory)
+    ? fs.readdirSync(tabletDirectory,{withFileTypes:true})
+      .filter(entry=>entry.isFile()&&(entry.name==='index.html'||/^0[1-8]_[A-Za-z_]+\.html$/.test(entry.name)))
+      .map(entry=>SITE+'/bookwormcard/tablet/'+(entry.name==='index.html'?'':entry.name))
+    : [];
+  const keep=existingUrls.filter(u=> !u.startsWith(SITE+'/projects/') && !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
   const bilingualEvents=generated.events.flatMap(item=>[
     item.url,
     item.url.replace('/polymythseminars/events/','/polymythseminars/fr/events/'),
   ]);
-  const all=[...new Set([...keep, SITE+'/teacherresources/', SITE+'/polymythseminars/subscribe/', ...POLYMYTHCAL_DISCOVERY_ROUTES, ...MODULE_ROUTES, ...generated.resources.map(x=>x.url), ...bilingualEvents, ...generated.methodology.map(x=>x.url)])].sort((a,b)=>a.localeCompare(b));
+  const all=[...new Set([...keep, SITE+'/teacherresources/', SITE+'/polymythseminars/subscribe/', ...POLYMYTHCAL_DISCOVERY_ROUTES, ...MODULE_ROUTES, ...GAME_ROUTES, ...require('../data/recovered-project-routes.json').map(route=>SITE+route), ...projectRoutes, ...tabletRoutes, ...['guide','pdf','workshop'].map(route=>SITE+'/bookwormcard/'+route+'/'), ...generated.resources.map(x=>x.url), ...bilingualEvents, ...generated.methodology.map(x=>x.url)])].sort((a,b)=>a.localeCompare(b));
   const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
-  for(const url of all) xml.push(`  <url><loc>${escapeXml(url)}</loc><lastmod>${TODAY}</lastmod></url>`);
+  const contentDates=require('./sitemap-content-dates');
+  const dateState=contentDates.load();
+  for(const url of all) xml.push(`  <url><loc>${escapeXml(url)}</loc><lastmod>${contentDates.lastModified(url,dateState,TODAY)}</lastmod></url>`);
   xml.push('</urlset>','');
   write('sitemap.xml',xml.join('\n'));
   return all;

@@ -26,9 +26,11 @@ const publicCoherencePage = path.join(ROOT, 'public', 'polymyth', 'coherence', '
 const publicCoherenceWorkbook = path.join(ROOT, 'public', 'polymyth', 'coherence', 'Polymyth_Coherence_Assessment_Instrument_V5.1.2.xlsx');
 const publicCoherenceProtocol = path.join(ROOT, 'public', 'polymyth', 'coherence', 'Polymyth_Coherence_AI_Application_Protocol_V5.1.2.md');
 const publicCoherenceSchema = path.join(ROOT, 'public', 'polymyth', 'coherence', 'Polymyth_Coherence_Assessment_Schema_V5.1.2.json');
-const editableCoherenceInstrument = path.join(ROOT, '..', 'EDITABLE_MASTERS', '07_POLYMYTH_COHERENCE', 'Polymyth_Coherence_Assessment_Instrument.xlsx');
-const editableCoherenceApplications = path.join(ROOT, '..', 'EDITABLE_MASTERS', '07_POLYMYTH_COHERENCE', 'Polymyth_Coherence_Worked_Applications.xlsx');
-const editableCoherenceReadme = path.join(ROOT, '..', 'EDITABLE_MASTERS', '07_POLYMYTH_COHERENCE', 'README.md');
+const editableRoot = fs.existsSync(path.join(ROOT, 'EDITABLE_MASTERS'))
+  ? path.join(ROOT, 'EDITABLE_MASTERS') : path.join(ROOT, '..', 'EDITABLE_MASTERS');
+const editableCoherenceInstrument = path.join(editableRoot, '07_POLYMYTH_COHERENCE', 'Polymyth_Coherence_Assessment_Instrument.xlsx');
+const editableCoherenceApplications = path.join(editableRoot, '07_POLYMYTH_COHERENCE', 'Polymyth_Coherence_Worked_Applications.xlsx');
+const editableCoherenceReadme = path.join(editableRoot, '07_POLYMYTH_COHERENCE', 'README.md');
 const coherenceAddendum = path.join(ROOT, 'polymyth', 'methodologylist', 'polymyth-coherence-routing-addendum.js');
 const publicCoherenceAddendum = path.join(ROOT, 'public', 'polymyth', 'methodologylist', 'polymyth-coherence-routing-addendum.js');
 const coherenceHash = '0624c76e0ae1351dcfe6a9d2cabf6e4e581820b63a0fc40e5ad755bbd1d93550';
@@ -119,6 +121,7 @@ function findNamedFiles(directory, basename, found = []) {
   if (!fs.existsSync(directory)) return found;
   for (const entry of fs.readdirSync(directory, {withFileTypes: true})) {
     if (entry.name === 'node_modules' || entry.name === '.git') continue;
+    if (directory === ROOT && ['EDITABLE_MASTERS','UPDATE_SOURCES','DEPLOY_TOOLS','hf_export'].includes(entry.name)) continue;
     const full = path.join(directory, entry.name);
     if (entry.isDirectory()) findNamedFiles(full, basename, found);
     else if (entry.isFile() && entry.name === basename) found.push(full);
@@ -241,7 +244,7 @@ const obsoleteWorkbooks = [
   path.join(ROOT, 'public', 'polymyth', 'coherence', 'Polymyth_Coherence_V5.1.1.xlsx'),
 ];
 if (!siteOnly) {
-  obsoleteWorkbooks.push(path.join(ROOT, '..', 'EDITABLE_MASTERS', '07_POLYMYTH_COHERENCE', 'Polymyth_Coherence.xlsx'));
+  obsoleteWorkbooks.push(path.join(editableRoot, '07_POLYMYTH_COHERENCE', 'Polymyth_Coherence.xlsx'));
 }
 for (const obsolete of obsoleteWorkbooks) {
   if (fs.existsSync(obsolete)) fail(`obsolete Coherence workbook remains: ${path.relative(ROOT, obsolete)}`);

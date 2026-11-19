@@ -27,7 +27,8 @@ const FUTURE_OUTPUT_MTIME = REQUESTED_OUTPUT_MTIME
   ? new Date(REQUESTED_OUTPUT_MTIME.getTime() + 2_000)
   : new Date('2035-01-01T00:00:00Z');
 const PUBLIC_ROOTS = [
-  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bookwormcard', 'campaigns',
+  'Archipelagos', 'dominusmundi', 'games', 'projects',
+  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bbinvite', 'bookwormcard', 'campaigns',
   'cfps', 'fellowships', 'florilegium', 'humanities', 'lectures', 'leizu',
   'about', 'main', 'marginalia', 'nutrition', 'ohm-dome', 'philosophy',
   'polymyth', 'polymythcal', 'polymythseminars', 'reviews', 'saul', 'seminars',
@@ -103,7 +104,7 @@ for (const file of [...new Set(files)].sort()) {
   }
   const style = keepFirst(original, STYLE_RE, STYLE_TAG);
   const reader = keepFirst(style.normalized, READER_RE, READER_TAG);
-  const normalized = reader.normalized;
+  const normalized = reader.normalized.replace(/(["'])\/js\/footer\.js(?:\?[^"']*)?\1/g, '$1/js/footer.js?v=20260805-predeploy-audit$1');
 
   if (style.seen) stylePages += 1;
   if (reader.seen) readerPages += 1;

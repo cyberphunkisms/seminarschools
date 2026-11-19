@@ -9,6 +9,7 @@ for(const candidate of candidates){
   const result=spawnSync(candidate.cmd,[...candidate.prefix,...args],{stdio:'inherit'});
   if(result.error && result.error.code==='ENOENT') continue;
   if(result.error){console.error(result.error.message);process.exit(1);}
+  if (result.signal) console.error(`Python child terminated by ${result.signal}: ${args[0]}`);
   process.exit(result.status ?? 1);
 }
 console.error('Python 3 was not found. Install Python 3 or set PYTHON_BIN.');

@@ -368,8 +368,10 @@ function currentArtifactMatches(relative, expected) {
   if (maintenance?.release_id === '2026-10-01-polymythcal-maintenance-v6'
     && maintenance.predecessor_sha256 === 'b963e1eed45eab5fe4118e0b6670f0dbc1ecceda2b650fb91c195f9d3537c33a'
     && maintenance.predecessor_artifact_sha256?.[relative] === expected)expected=maintenance.artifact_sha256?.[relative];
-  expected=currentConceptArtifactHash(manifest,relative,expected);
-  return /^[0-9a-f]{64}$/.test(expected||'') && fileSha(relative)===expected;
+  expected=require('./lib/audit-repair-release-binding').currentAuditArtifactHash(manifest,relative,currentConceptArtifactHash(manifest,relative,expected));
+  const actual=fileSha(relative),matches=/^[0-9a-f]{64}$/.test(expected||'')&&actual===expected;
+  if(!matches)failures.push(`Artifact binding mismatch ${relative}: expected ${expected}, actual ${actual}`);
+  return matches;
 }
 const currentArtifactHashes = currentMlStar.artifact_sha256 || {};
 const requiredSep5ArtifactPaths = Object.freeze([
@@ -414,9 +416,9 @@ const requiredSep5ArtifactPaths = Object.freeze([
 ]);
 check(
   Object.keys(currentArtifactHashes).length >= 84
-    && Object.entries(currentArtifactHashes).every(([relative, expected]) => (
+    && Object.entries(currentArtifactHashes).map(([relative, expected]) => (
       currentArtifactMatches(relative, expected)
-    ))
+    )).every(Boolean)
     && requiredSep5ArtifactPaths.every(relative => (
       currentArtifactMatches(relative, currentArtifactHashes[relative])
     )),
@@ -466,9 +468,9 @@ check(
       'ml:gorgonification:platformstrawmanculture:b1e10aeffc03',
     )
     && Object.keys(assistantTwistingAlwaysAlreadyArtifacts).length >= 14
-    && Object.entries(assistantTwistingAlwaysAlreadyArtifacts).every(([relative, expected]) => (
+    && Object.entries(assistantTwistingAlwaysAlreadyArtifacts).map(([relative, expected]) => (
       currentArtifactMatches(relative, expected)
-    )),
+    )).every(Boolean),
   'September 6 assistant-twisting / Always Already release record is missing or stale',
 );
 check(
@@ -675,9 +677,9 @@ check(
     && articleSynthesis.deployment === 'No deployment performed.',
   'Aug29 archive and article synthesis identity, sources, counts, or status drifted',
 );
-check(manifest.polymythcal_asset_version === '20261004-repair-v9', `current asset version is ${manifest.polymythcal_asset_version}`);
+check(manifest.polymythcal_asset_version === '20261029-repair-v10', `current asset version is ${manifest.polymythcal_asset_version}`);
 check(
-  manifest.polymythcal_discovery_release_id === '2026-10-01-polymythcal-maintenance-v6',
+  manifest.polymythcal_discovery_release_id === '2026-10-29-polymythcal-evidence-action-repairs',
   `current Discovery release is ${manifest.polymythcal_discovery_release_id}`,
 );
 check(
@@ -685,7 +687,7 @@ check(
   `current Discovery build timestamp is ${manifest.polymythcal_discovery_built_at}`,
 );
 check(
-  manifest.polymythcal_discovery_asset_version === '20261004-discovery-v9',
+  manifest.polymythcal_discovery_asset_version === '20261029-discovery-v10',
   `current Discovery asset version is ${manifest.polymythcal_discovery_asset_version}`,
 );
 check(/^sha256-[0-9a-f]{12}$/.test(manifest.geometry_asset_version || ''), 'release manifest lacks a content-derived geometry asset version');

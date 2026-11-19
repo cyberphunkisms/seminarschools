@@ -50,6 +50,16 @@ function main() {
 
   const tests = [
     {
+      name: 'Critical thinking resolves the recovered canonical owner',
+      query: 'critical thinking',
+      check: results => topResult(results, r => r.doc.id === 'methodology-critical-thinking')
+    },
+    {
+      name: 'Hyphenated critical-thinking resolves the same owner',
+      query: 'critical-thinking',
+      check: results => topResult(results, r => r.doc.id === 'methodology-critical-thinking')
+    },
+    {
       name: 'Meaninglib ontology top result is README or relations',
       query: 'Meaninglib ontology',
       check: results => topResult(results, r => ['readme','relations'].includes(r.doc.star_file) && resultText(r).includes('meaninglib'))

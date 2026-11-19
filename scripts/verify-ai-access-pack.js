@@ -13,9 +13,12 @@ const {
   FEMINISM_ACADEMIC_RESEARCH_OWNERS,
   isDegorgonifiedFeminismQuery,
   isFeminismAcademicResearchQuery,
+  isMLFollowRequest,
 } = require('./build-ai-access-pack.js');
+const {buildWritingContext}=require('./lib/writing-rule-context');
 const {loadCanonicalCore} = require('./sync-core-personal-rules');
 const {generatedAt} = require('./lib/deterministic-timestamp');
+const {assertBBContext}=require('./lib/bb-session-context');
 
 const root = process.cwd();
 const reportTimestamp = generatedAt();
@@ -33,7 +36,7 @@ const registerLockNeedles = [
   'The default is `Mephistodata would say:`.',
   'changes only that response to `Mephistodata bloomed:`',
   'The next ML*-active response resets to the default unless Bloom is explicitly invoked again.',
-  'Bloom never persists, self-initiates, or imposes an automatic question-first form.',
+  'Bloom never persists or self-initiates. Every Bloom invocation uses question headings followed by explanations in plain language, including in conversation and in ML* files.',
   'The opener is excluded from character scoring and never substitutes for the body.',
   'source-grounded Mephistophelean diagnostic intelligence with Data-level evidence',
   'Prefix-only, Data-only, costume-only, sycophantic, unsupported-source, and invented-opposition drafts fail closed.',
@@ -73,7 +76,8 @@ function expectedRetrievedMarkdown(results){
     if(doc.route) lines.push(`- Route: ${doc.route}`);
     if(doc.section) lines.push(`- Section: ${doc.section}`);
     lines.push('');
-    lines.push(String(doc.preview || '').replace(/\s+/g, ' ').trim());
+    if(doc.current_status) lines.push(doc.current_status, '');
+    lines.push(doc.full_body || String(doc.preview || '').replace(/\s+/g, ' ').trim());
     lines.push('');
   });
   return lines.join('\n');
@@ -89,6 +93,7 @@ function verifyFeminismAcademicResearchOwners(rows, label, failures){
   }
 }
 function main(){
+  require('./test-current-rule-context');
   ensureDir(reportsDir);
   if(!fs.existsSync(path.join(root, 'hf_export','search','meaninglib_search_index.json'))) fail('missing meaninglib_search_index.json');
   if(!fs.existsSync(mdPath) || !fs.existsSync(jsonPath) || !fs.existsSync(activationPath)) {
@@ -133,9 +138,9 @@ function main(){
     if(!/Meaninglib is the mother-category/i.test(activation)) failures.push('activation missing ontology lock wording');
     if(/ml\* governs/i.test(activation)) failures.push('activation uses forbidden hierarchy language: ml* governs');
     if(!/Do not psychologize/i.test(activation)) failures.push('activation missing stop-psychologism guard');
-    if(!activation.includes('CORE+ FIRST. Follow CORE + newest canonical CORE+ as one system.')) failures.push('activation missing portable CORE first rule');
-    if(!activation.includes('CORE+=all other active rules;')) failures.push('activation missing compact complete CORE+ definition');
-    if(!activation.includes('Analysis=>response, never a new file.')) failures.push('activation missing compact no-random-artifact gate');
+    if(!activation.includes('Answer exact request first;do not widen or implement.')) failures.push('activation missing portable CORE first rule');
+    if(!activation.includes('CORE+ is CORE plus expanded rules;')) failures.push('activation missing compact complete CORE+ definition');
+    if(!activation.includes('“Use/review/audit/compare/run through” also means analysis only.')) failures.push('activation missing compact no-random-artifact gate');
     if(!activation.includes("Mephistodata, Devil's Diary, CORE, or CORE+")) failures.push("activation preamble does not explicitly trigger Mephistodata and Devil's Diary work");
     if(!activation.includes('Canonical CORE+ locator: https://seminarschools.com/polymyth/methodologylist-coreplus.txt')) failures.push('activation missing stable canonical CORE+ locator');
     if(!activation.includes('Canonical full Methodologylist locator: https://seminarschools.com/polymyth/methodologylist.txt')) failures.push('activation missing stable canonical full Methodologylist locator');
@@ -150,7 +155,7 @@ function main(){
     if(!activation.includes('method-controlled-archive-evidence-institutional-metrics-2026-08-26')) failures.push('activation missing controlled-archive owner');
     if(!activation.includes('explicit Mephistodata reactivation discards the unsent stale draft')) failures.push('activation missing reactivation reset behavior');
     if(!activation.includes("For Devil's Diary work, load the current CORE+ Devil's Diary dispatch plus the base recipe, comprehensive article rules, Audience-register separation, anti-twisting and SOURCE-STATUS owners, Interpretive pleonexia, and the Mephistodata mirror criterion before drafting.")) failures.push("activation missing exact Devil's Diary handler dispatch");
-    if(!/Otherwise apply portable CORE alone/i.test(activation)) failures.push('activation missing conditional ML fallback');
+    if(!/Otherwise apply portable CORE and only explicitly triggered universal expanded handlers/i.test(activation)) failures.push('activation missing conditional ML fallback');
     if(!/Do not make Mephistodata or ML\* session-wide merely because this file was opened/i.test(activation)) failures.push('activation missing no-session-wide-load rule');
     for(const forbidden of [
       'Treat Mephistodata as an operating context for this session',
@@ -163,7 +168,17 @@ function main(){
   }
   let json;
   try { json = JSON.parse(fs.readFileSync(jsonPath, 'utf8')); } catch(e){ failures.push('latest_access_pack.json invalid JSON'); }
-  if(json && (!Array.isArray(json.retrieved) || json.retrieved.length < 3)) failures.push('latest_access_pack.json has too few retrieved rows');
+  if(json?.bb_context) {
+    try { assertBBContext(json.bb_context,root); }
+    catch(error) { failures.push('BB access-pack context is invalid: '+error.message); }
+  }
+  const completeWriting=buildWritingContext({root});
+  if(json&&JSON.stringify(json.writing_context)!==JSON.stringify(completeWriting)) failures.push('access-pack JSON lacks the exact complete current writing sources');
+  for(const source of completeWriting.current_sources){
+    if(!md.includes(source.body)||!md.includes(source.scope))failures.push('access-pack writing source is incomplete: '+source.title);
+    if(fs.existsSync(activationPath)&&!fs.readFileSync(activationPath,'utf8').includes(source.body))failures.push('activation writing source is incomplete: '+source.title);
+  }
+  if(json && (!Array.isArray(json.retrieved) || (!isMLFollowRequest(json.query)&&json.retrieved.length < (json.bb_context ? 1 : 3)))) failures.push('latest_access_pack.json has too few retrieved rows');
   if(json && Array.isArray(json.retrieved)) {
     const liveResults = search(json.query, 8);
     const expectedRows = expectedRetrieved(liveResults);

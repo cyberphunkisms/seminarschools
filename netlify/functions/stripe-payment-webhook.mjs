@@ -1,5 +1,6 @@
 import { Buffer } from 'node:buffer';
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { claimWork, finishWork } from './_leizu-work-claims.mjs';
 import {
   calendarUrlFor,
   claimReference,
@@ -119,16 +120,17 @@ export default async function(req){
 
   const store = getLeizuStore();
   const eventKey = 'stripe-event/' + String(event.id);
-  const claimed = await store.set(eventKey, JSON.stringify({state:'processing', eventType:event.type, createdAt:new Date().toISOString()}), {onlyIfNew:true});
-  if(!claimed.modified) return response('Duplicate Stripe webhook ignored', 200);
+  const claim = await claimWork(store, eventKey);
+  if(claim.state === 'done') return response('Duplicate Stripe webhook ignored', 200);
+  if(claim.state !== 'claimed') return response('Payment event is still processing; retry delivery', 503);
 
   try {
     await recordPaidCheckout(event.data && event.data.object || {});
-    await store.set(eventKey, JSON.stringify({state:'processed', eventType:event.type, processedAt:new Date().toISOString()}));
+    if(!await finishWork(store, eventKey, claim.owner, 'processed')) return response('Payment event requires another delivery', 503);
     return response('Stripe payment recorded', 200);
   } catch(error) {
     console.error('Stripe payment webhook error:', error);
-    await store.delete(eventKey);
+    await finishWork(store, eventKey, claim.owner, 'failed');
     return response('Temporary processing failure', 500);
   }
 };

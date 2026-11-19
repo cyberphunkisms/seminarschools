@@ -1,0 +1,113 @@
+{
+  "schema": "ml-charity-stone-validation-v1",
+  "date": "2026-10-27",
+  "input_library_version": 25,
+  "scope": "Focused canonical amendment, its derived reading and retrieval surfaces, public boundaries, and complete predecessor preservation. This is not a fresh global site certification or deployment.",
+  "checks": [
+    {
+      "name": "canonical-content-and-whole-predecessor-preservation",
+      "status": "pass",
+      "evidence": "1271 existing owners retained, 8 body-only appends, 4 added owners, 580 exact source positions, 177 uncertainty labels, 116 unchanged editable masters and five tamper rejections"
+    },
+    {
+      "name": "manifest-and-concordance",
+      "status": "pass",
+      "evidence": "1275 entries across 16 sections, exact concordance membership and current-status bindings"
+    },
+    {
+      "name": "static-section-generation",
+      "status": "pass",
+      "evidence": "Methodology-only build reproduces the current section pages"
+    },
+    {
+      "name": "meaninglib-dataset",
+      "status": "pass",
+      "evidence": "2056 rows, exact canonical body mapping, zero warnings"
+    },
+    {
+      "name": "meaninglib-search",
+      "status": "pass",
+      "evidence": "Existing golden retrieval checks pass and both new research and reading-list titles retrieve their canonical notes first"
+    },
+    {
+      "name": "task-access-pack",
+      "status": "pass",
+      "evidence": "Source, ontology, current execution and writing controls verified"
+    },
+    {
+      "name": "methodology-runtime-and-execution-gates",
+      "status": "pass",
+      "evidence": "Existing runtime and hostile operational fixtures pass"
+    },
+    {
+      "name": "ml-browser-reading-and-reflow",
+      "status": "pass",
+      "evidence": "30 new checks across seven changed ML sections, desktop and phone, interactive and static reading, fresh and returning storage, no runtime errors"
+    },
+    {
+      "name": "existing-ml-overlap-and-reflow",
+      "status": "pass",
+      "evidence": "28 scenarios, 196 scroll probes, 862 named anchors, 15771 focus targets and 96 real Tab steps"
+    },
+    {
+      "name": "static-geometry-and-exclusions",
+      "status": "pass",
+      "evidence": "Source and public geometry checks retain the canonical asset and exclude the star-file estate"
+    },
+    {
+      "name": "front-facing-boundary",
+      "status": "pass",
+      "evidence": "Source, public and generated reader documents retain their applicable content boundary"
+    },
+    {
+      "name": "public-deploy-parity",
+      "status": "pass",
+      "evidence": "9839 allowlisted source counterparts are byte-identical"
+    },
+    {
+      "name": "public-private-boundary",
+      "status": "pass",
+      "evidence": "9840 public files scanned without private handoff roots"
+    },
+    {
+      "name": "retained-bb-revision-preservation",
+      "status": "pass",
+      "evidence": "Previous revision payloads, 116 masters and historical browser receipts remain valid under the new artifact continuation"
+    },
+    {
+      "name": "changed-javascript-and-python-syntax",
+      "status": "pass",
+      "evidence": "Nine JavaScript source or inline blocks parse and the packaging script compiles"
+    }
+  ],
+  "retained_or_external_scope_findings": [
+    {
+      "name": "Historical concept-preservation report binding",
+      "status": "preexisting_mismatch_preserved",
+      "path": "scripts/reports/release-gate-report.json",
+      "baseline_file_sha256": "25b818c01494ebb74f46753975e637a00db36105e6a028fb16ed345154917edc",
+      "actual_file_sha256": "25b818c01494ebb74f46753975e637a00db36105e6a028fb16ed345154917edc",
+      "baseline_and_current_resolved_binding": "b41d02a74b7d18dd58626c172f15b1af635b4a777b45b3e2c1855d6e5a226ac4",
+      "note": "The original v25 file already differs from this older resolved binding. This amendment retains that file unchanged. Its own full predecessor preservation check passes."
+    },
+    {
+      "name": "Historical CORE-reconciliation manifest binding",
+      "status": "preexisting_manifest_mismatch_preserved",
+      "field": "asset_digests",
+      "unchanged_from_v25": true,
+      "note": "The earlier verifier fails on a historical manifest-field expectation. The current portable CORE, exact mirrors, source replay and predecessor canonical projection pass before that historical check. All v25 manifest fields are preserved by the new full preservation check."
+    },
+    {
+      "name": "Shared-geometry browser causal probe outside the changed ML estate",
+      "status": "timeout_on_unchanged_route",
+      "route": "/leizu/fa/cloud/",
+      "timeout_ms": 1200,
+      "route_unchanged_from_v25": true,
+      "route_sha256": "d19045c9ec1dcd3cf8a6d8214d3f42acd87b32bc304132f3a497bc8cf0b655a5",
+      "note": "A rerun at concurrency one resolved the other first-run timing failures. This remaining natural fullscreen-scroll probe timed out. The changed ML content passed its dedicated 30-check browser run and the existing 28-scenario ML overlap run."
+    }
+  ],
+  "browser_report": "scripts/reports/ml-charity-stone-browser-2026-10-27.json",
+  "canonical_preservation_contract": "data/futureproofing/ml-charity-stone-preservation-2026-10-27.json",
+  "visual_review": "Desktop and phone screenshots inspected internally. Text wraps within the viewport and the new source-separated note is legible."
+}

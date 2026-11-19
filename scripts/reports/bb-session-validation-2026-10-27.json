@@ -1,0 +1,256 @@
+{
+  "schema": "bb-session-validation-v1",
+  "status": "focused-checks-and-lineage-passed",
+  "checks": [
+    {
+      "name": "bb-session-context",
+      "command": [
+        "node",
+        "scripts/verify-bb-session-context.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "access-pack-build",
+      "command": [
+        "node",
+        "scripts/build-ai-access-pack.js",
+        "--query",
+        "START BB GAME PRETEND LIKE WE HAVE 3 PPL ENTERING THANK YOU MAM"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "access-pack-verification",
+      "command": [
+        "node",
+        "scripts/verify-ai-access-pack.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "runtime-regressions",
+      "command": [
+        "node",
+        "scripts/verify-mephistodata-runtime-gate.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "task-fidelity",
+      "command": [
+        "node",
+        "scripts/verify-task-fidelity.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "meaninglib-search",
+      "command": [
+        "node",
+        "scripts/verify-meaninglib-search.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "meaninglib-dataset",
+      "command": [
+        "node",
+        "scripts/verify-meaninglib-dataset.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "methodology-manifest",
+      "command": [
+        "node",
+        "scripts/verify-methodologylist-manifest.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "public-build",
+      "command": [
+        "node",
+        "scripts/build-public-deploy.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "public-parity",
+      "command": [
+        "python3",
+        "scripts/run-with-build-lock.py",
+        "--delivery-root",
+        "..",
+        "--",
+        "node",
+        "scripts/verify-public-deploy-parity.js"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "prior_attempt": {
+        "command": [
+          "node",
+          "scripts/verify-public-deploy-parity.js"
+        ],
+        "exit_code": 1,
+        "reason": "Required repository release-build lease was absent"
+      }
+    }
+  ],
+  "regeneration": {
+    "command": "node scripts/regen-all-txt.js",
+    "exit_code": 0,
+    "content_timestamp": "2026-10-26T00:50:53.962Z",
+    "metadata_only_date_refreshes_reconciled_to_unchanged_predecessor": [
+      "polymyth/bookwormburrows.txt",
+      "polymyth/campaigncodex.txt",
+      "polymyth/manifest.txt",
+      "polymyth/methodologylist-analysis.txt",
+      "polymyth/methodologylist-citation.txt",
+      "polymyth/methodologylist-corehistory.txt",
+      "polymyth/methodologylist-coreplus.txt",
+      "polymyth/methodologylist-degorgonification.txt",
+      "polymyth/methodologylist-gorgonification.txt",
+      "polymyth/methodologylist-idiomary.txt",
+      "polymyth/methodologylist-learnings.txt",
+      "polymyth/methodologylist-methodology.txt",
+      "polymyth/methodologylist-pending-user-authorship.txt",
+      "polymyth/methodologylist-pending.txt",
+      "polymyth/methodologylist-polycognate.txt",
+      "polymyth/methodologylist-rainbowsol.txt",
+      "polymyth/methodologylist-sabachtan.txt",
+      "polymyth/methodologylist-studylist.txt",
+      "polymyth/modulecanon.txt",
+      "public/polymyth/bookwormburrows.txt",
+      "public/polymyth/campaigncodex.txt",
+      "public/polymyth/manifest.txt",
+      "public/polymyth/methodologylist-analysis.txt",
+      "public/polymyth/methodologylist-citation.txt",
+      "public/polymyth/methodologylist-corehistory.txt",
+      "public/polymyth/methodologylist-coreplus.txt",
+      "public/polymyth/methodologylist-degorgonification.txt",
+      "public/polymyth/methodologylist-gorgonification.txt",
+      "public/polymyth/methodologylist-idiomary.txt",
+      "public/polymyth/methodologylist-learnings.txt",
+      "public/polymyth/methodologylist-methodology.txt",
+      "public/polymyth/methodologylist-pending-user-authorship.txt",
+      "public/polymyth/methodologylist-pending.txt",
+      "public/polymyth/methodologylist-polycognate.txt",
+      "public/polymyth/methodologylist-rainbowsol.txt",
+      "public/polymyth/methodologylist-sabachtan.txt",
+      "public/polymyth/methodologylist-studylist.txt",
+      "public/polymyth/modulecanon.txt"
+    ]
+  },
+  "broad_site_gate": {
+    "name": "full-site-verification",
+    "command": [
+      "npm",
+      "run",
+      "verify:all",
+      "--",
+      "--reuse-build",
+      "--concurrency=4"
+    ],
+    "exit_code": 1,
+    "status": "blocked",
+    "log_tail": "Invalid collector response: Expecting value: line 1 column 1 (char 0)\nInvalid collector response: harvest must be an object\nInvalid collector response: harvest events must be an array of objects\nInvalid collector response: harvest events must be an array of objects\n..FATAL: jsonschema not installed. pip install jsonschema\nE...\n======================================================================\nERROR: test_every_accepted_manual_record_passes_harvest_schema (scripts.test_readonly_harvest.ReadOnlyHarvestTests.test_every_accepted_manual_record_passes_harvest_schema)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/adc54006c9c2/bb_work/SITE_PACKAGE/scripts/merge_and_finalize.py\", line 27, in <module>\n    from jsonschema import Draft7Validator\nModuleNotFoundError: No module named 'jsonschema'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/scratch/adc54006c9c2/bb_work/SITE_PACKAGE/scripts/test_readonly_harvest.py\", line 64, in test_every_accepted_manual_record_passes_harvest_schema\n    import merge_and_finalize as seminars\n  File \"/workspace/scratch/adc54006c9c2/bb_work/SITE_PACKAGE/scripts/merge_and_finalize.py\", line 30, in <module>\n    sys.exit(1)\nSystemExit: 1\n\n======================================================================\nERROR: test_manual_precedence_retains_conflicting_source_evidence (scripts.test_readonly_harvest.ReadOnlyHarvestTests.test_manual_precedence_retains_conflicting_source_evidence)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/adc54006c9c2/bb_work/SITE_PACKAGE/scripts/merge_and_finalize.py\", line 27, in <module>\n    from jsonschema import Draft7Validator\nModuleNotFoundError: No module named 'jsonschema'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/scratch/adc54006c9c2/bb_work/SITE_PACKAGE/scripts/test_readonly_harvest.py\", line 76, in test_manual_precedence_retains_conflicting_source_evidence\n    import merge_and_finalize as seminars\n  File \"/workspace/scratch/adc54006c9c2/bb_work/SITE_PACKAGE/scripts/merge_and_finalize.py\", line 30, in <module>\n    sys.exit(1)\nSystemExit: 1\n\n----------------------------------------------------------------------\nRan 9 tests in 4.941s\n\nFAILED (errors=2)\n",
+    "known_inherited_blocker": "Page-size budget failures in unchanged BB and ML source pages. No budget was raised and no accepted content was cut.",
+    "additional_environment_blocker": "The supplied primary and system Python runtimes do not have jsonschema; the full site suite stopped in unrelated harvest-schema tests.",
+    "inherited_page_size_failures": [
+      "BB page exceeds its existing 630000-byte ceiling",
+      "CORE+ and other Methodologylist views exceed inherited size budgets; current-release size baselines are also stale"
+    ]
+  },
+  "live_model_playthrough_executed": false,
+  "external_chat_host_invocation_verified": false,
+  "deployment_performed": false,
+  "focused_bb_cases": 72,
+  "lineage_checks": [
+    {
+      "name": "creation-revision-preservation",
+      "command": [
+        "node",
+        "scripts/verify-bb-creation-revision.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "ml-execution-gates",
+      "command": [
+        "node",
+        "scripts/verify-ml-execution-gates.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "release-gates",
+      "command": [
+        "node",
+        "scripts/verify-release-gates.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ],
+  "final_source_checks": [
+    {
+      "name": "final-runtime",
+      "command": [
+        "node",
+        "scripts/verify-mephistodata-runtime-gate.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "final-task-fidelity",
+      "command": [
+        "node",
+        "scripts/verify-task-fidelity.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "final-creation-preservation",
+      "command": [
+        "node",
+        "scripts/verify-bb-creation-revision.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "final-execution-gates",
+      "command": [
+        "node",
+        "scripts/verify-ml-execution-gates.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "name": "final-release-gates",
+      "command": [
+        "node",
+        "scripts/verify-release-gates.js"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ]
+}

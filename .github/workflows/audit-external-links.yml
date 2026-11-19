@@ -20,6 +20,8 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: "24.14.0"
+      - name: Restore packaged website source
+        run: node scripts/restore-upload-source.cjs
       - name: Offline external link inventory
         run: node scripts/audit-external-links.js
       - name: Verify rotating weekly shard coverage

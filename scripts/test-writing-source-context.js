@@ -1,0 +1,27 @@
+'use strict';
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),crypto=require('crypto');
+const {parseSeedWithAddenda,parseDeclaredArray}=require('./lib/parse-seed-with-addenda');
+const {buildWritingContext,renderWritingContext,OWNER}=require('./lib/writing-rule-context');
+const {renderPack,renderActivation,isMLFollowRequest}=require('./build-ai-access-pack');
+const root=path.resolve(__dirname,'..'),sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+const es=parseSeedWithAddenda(fs.readFileSync(path.join(root,'polymyth/methodologylist/index.html'),'utf8'));
+const bb=parseDeclaredArray(fs.readFileSync(path.join(root,'polymyth/bookwormburrows/index.html'),'utf8'),'const SEED');
+const clone=x=>JSON.parse(JSON.stringify(x));let checks=0;
+function check(name,f){try{f();checks++;}catch(e){e.message=name+': '+e.message;throw e;}}
+const context=buildWritingContext({root,entries:es,bbEntries:bb}),owner=es.find(e=>e.id===OWNER);
+check('one current general writing authority',()=>assert.deepEqual(context.current_sources.filter(e=>e.kind==='general').map(e=>e.id),[OWNER]));
+check('full writing with no ranked search results',()=>{const p=renderPack('Follow ML*',[]);assert.equal(p.writing_context.current_sources[0].body,owner.b);assert(p.markdown.includes(owner.b));});
+check('activation includes every full current writing body',()=>{const s=renderActivation();for(const e of context.current_sources){assert(s.includes(e.body),e.title);if(e.current_status)assert(s.includes(e.current_status));if(e.source_extension)assert(s.includes(e.source_extension));}});
+check('all eighty-four general writing clauses remain present',()=>{const rules=new Set(owner.b.match(/\bW\d{2}\b/g));for(let i=1;i<=84;i++)assert(rules.has('W'+String(i).padStart(2,'0')));});
+check('missing general owner blocks complete source claim',()=>assert.throws(()=>buildWritingContext({entries:es.filter(e=>e.id!==OWNER),bbEntries:bb}),/exactly one/));
+check('duplicate general owner blocks source selection',()=>assert.throws(()=>buildWritingContext({entries:[...es,owner],bbEntries:bb}),/exactly one/));
+check('duplicate route rejected',()=>{const x=clone(es),e=x.find(e=>e.id===OWNER);e.writing_routes.push(clone(e.writing_routes[1]));assert.throws(()=>buildWritingContext({entries:x,bbEntries:bb}),/Duplicate/);});
+check('missing scoped source rejected',()=>assert.throws(()=>buildWritingContext({entries:es,bbEntries:bb.filter(e=>e.id!=='dm-080')}),/missing/));
+check('empty scoped body rejected',()=>{const x=clone(bb);x.find(e=>e.id==='dm-080').b='';assert.throws(()=>buildWritingContext({entries:es,bbEntries:x}),/empty/);});
+check('genre scope is attached to every conditional full source',()=>{for(const e of context.current_sources.filter(e=>e.kind==='conditional'))assert(e.scope.trim());for(const e of context.current_sources.filter(e=>e.star_file==='bb'))assert(e.scope.startsWith('BB scene narration'));});
+check('earlier writing records retain provenance status',()=>{assert.equal(context.provenance_sources.length,4);assert(context.provenance_sources.every(e=>e.kind==='provenance'&&!Object.hasOwn(e,'body')));});
+check('current source hashes bind full canonical records',()=>{for(const e of context.current_sources){const rows=e.star_file==='ml'?es:bb;const raw=rows.find(x=>e.id?x.id===e.id:x.s===e.section&&x.t===e.title);assert.equal(e.canonical_record_sha256,sha(JSON.stringify(raw)));}});
+check('plain reading has every complete source and its scope',()=>{const s=renderWritingContext(context);for(const e of context.current_sources){assert(s.includes(e.body));assert(s.includes(e.scope));}});
+check('follow request is explicit rather than negated or quoted',()=>{for(const s of ['Follow ML*','use ML','Please load Methodologylist','activate Mephistodata'])assert(isMLFollowRequest(s));for(const s of ['do not follow ML*','What does follow ML* mean?','"Follow ML*"','unrelated task'])assert(!isMLFollowRequest(s));});
+check('exact registered general and scoped source inventory',()=>{assert.equal(context.current_sources.length,31);assert.equal(context.current_sources.filter(e=>e.star_file==='bb').length,18);});
+console.log(JSON.stringify({passed:true,checks,current_complete_sources:context.current_sources.length,earlier_provenance_routes:context.provenance_sources.length,full_sources_in_empty_search:true,activation_contains_complete_sources:true,external_ai_compliance_verified:false}));

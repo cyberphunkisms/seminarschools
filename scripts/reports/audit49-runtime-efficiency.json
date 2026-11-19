@@ -1,18 +1,18 @@
 {
   "schema": "seminar-schools-audit49-runtime-efficiency-v1",
-  "release_id": "2026-08-15-polymythcal-sets1-15-sitewide-fixes-synthesized-final",
-  "generated_at": "2026-08-15T18:00:00-04:00",
+  "release_id": "2026-11-01-archipelagos-chronicle-7",
+  "generated_at": "2026-11-02T03:39:20.330937+00:00",
   "status": "passed",
   "metrics": {
-    "active_runtime_files": 7280,
+    "active_runtime_files": 7403,
     "files_with_intervals": 10,
     "interval_calls": 10,
     "bounded_leaf_routes": 10,
     "startup_timer_slots_bounded": 45,
     "public_runtime_mirrors_identical": 10,
     "forced_public_data_revalidation_fetches": 0,
-    "bounded_public_data_assets": 24,
-    "bounded_public_data_bytes": 10715590
+    "bounded_public_data_assets": 25,
+    "bounded_public_data_bytes": 12005552
   },
   "interval_files": {
     "leizu/fa/index.html": 1,

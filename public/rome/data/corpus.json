@@ -1,0 +1,836 @@
+{
+  "title": "Rome · An Atlas of Belonging",
+  "version": "1.0",
+  "scope": "Selected testimonies from the second to the fifteenth century CE.",
+  "evidence": [
+    {
+      "id": "aristides",
+      "title": "A common Roman name",
+      "person": "Aelius Aristides",
+      "place": "Rome",
+      "coords": [
+        12.496,
+        41.903
+      ],
+      "region": "Greek-speaking East",
+      "language": "Greek",
+      "category": "pride",
+      "start": 144,
+      "end": 155,
+      "dateLabel": "144 or 155 CE",
+      "locationRole": "Place of the speech",
+      "locationPrecision": "city",
+      "passage": "Aristides praises the extension of citizenship and presents the Roman name as a shared affiliation across the empire.",
+      "reading": "A Greek orator and Roman citizen celebrates the standing that Roman citizenship offers to provincial elites.",
+      "limits": "The speech is a formal encomium. Its praise represents this author and occasion. The dating has been disputed between 144 and 155.",
+      "sourceIds": [
+        "aristides",
+        "aristides-date"
+      ],
+      "original": ""
+    },
+    {
+      "id": "caracalla",
+      "title": "Citizenship on an imperial scale",
+      "person": "Caracalla",
+      "place": "Rome",
+      "coords": [
+        12.496,
+        41.903
+      ],
+      "region": "Empire-wide",
+      "language": "Greek document",
+      "category": "law",
+      "start": 212,
+      "end": 213,
+      "dateLabel": "212/213 CE",
+      "locationRole": "Imperial issuing centre",
+      "locationPrecision": "city",
+      "passage": "The Constitutio Antoniniana grants Roman citizenship to nearly all free inhabitants of the empire.",
+      "reading": "A change in legal membership provides context for the later spread of Roman self-identification.",
+      "limits": "Legal citizenship alone establishes neither affection for Rome nor a uniform cultural identity. This pin marks the imperial centre, not the findspot of the surviving papyrus.",
+      "sourceIds": [
+        "edict"
+      ],
+      "original": ""
+    },
+    {
+      "id": "dio",
+      "title": "A Greek historian writes as an insider",
+      "person": "Cassius Dio",
+      "place": "Nicaea",
+      "coords": [
+        29.722,
+        40.428
+      ],
+      "region": "Greek-speaking East",
+      "language": "Greek",
+      "category": "identity",
+      "start": 220,
+      "end": 235,
+      "dateLabel": "Early 3rd century",
+      "locationRole": "Author’s homeland",
+      "locationPrecision": "city",
+      "passage": "Dio uses the first-person plural for Romans, Bithynians, and, especially, senators in different passages of his history.",
+      "reading": "His Greek language and Bithynian homeland coexist with identification with Roman political institutions.",
+      "limits": "The selected date range represents his later career and writing. This is evidence of identification, with emphasis on his senatorial position.",
+      "sourceIds": [
+        "dio"
+      ],
+      "original": ""
+    },
+    {
+      "id": "ausonius",
+      "title": "Bordeaux loved, Rome revered",
+      "person": "Ausonius",
+      "place": "Burdigala · Bordeaux",
+      "coords": [
+        -0.579,
+        44.839
+      ],
+      "region": "Gaul",
+      "language": "Latin",
+      "category": "pride",
+      "start": 380,
+      "end": 394,
+      "dateLabel": "Late 4th century",
+      "locationRole": "City celebrated as the author’s homeland",
+      "locationPrecision": "city",
+      "passage": "I love Bordeaux, Rome I venerate.",
+      "reading": "In the final Bordeaux passage of his catalogue of famous cities, Ausonius celebrates local attachment and his Roman public career together.",
+      "limits": "The interval is an approximate late-fourth-century display range. It is the testimony of a highly placed poet and former consul.",
+      "sourceIds": [
+        "ausonius"
+      ],
+      "original": ""
+    },
+    {
+      "id": "rutilius",
+      "title": "One fatherland from many peoples",
+      "person": "Rutilius Namatianus",
+      "place": "Rome",
+      "coords": [
+        12.496,
+        41.903
+      ],
+      "region": "Gaul",
+      "language": "Latin",
+      "category": "pride",
+      "start": 416,
+      "end": 417,
+      "dateLabel": "416/417 CE",
+      "locationRole": "City addressed in the poem",
+      "locationPrecision": "city",
+      "passage": "Rutilius praises Rome for making a shared fatherland from diverse peoples and extending its law to the conquered.",
+      "reading": "A Gallic aristocrat presents Roman belonging as a valued unity, in a poem about his return from Rome to Gaul.",
+      "limits": "Rome is the addressee and departure point. The pin does not locate all Gallic opinion. The author’s aristocratic and religious perspective shapes the praise.",
+      "sourceIds": [
+        "rutilius",
+        "kultzen"
+      ],
+      "original": ""
+    },
+    {
+      "id": "orosius",
+      "title": "At home among Romans",
+      "person": "Orosius",
+      "place": "Hispania",
+      "coords": [
+        -6,
+        40.5
+      ],
+      "region": "Hispania",
+      "language": "Latin",
+      "category": "identity",
+      "start": 416,
+      "end": 418,
+      "dateLabel": "Early 5th century",
+      "locationRole": "Author’s region of origin",
+      "locationPrecision": "region",
+      "passage": "Among Romans, as I have said, I am a Roman; among Christians, a Christian; among men, a man.",
+      "reading": "Orosius links shared laws and religious affiliation to his experience of travelling across the empire.",
+      "limits": "The marker anchors the author’s broad region of origin. His history was completed in North Africa. The passage is a Christian apologetic argument.",
+      "sourceIds": [
+        "orosius",
+        "orosius-study"
+      ],
+      "original": ""
+    },
+    {
+      "id": "frank",
+      "title": "Frankish origin, Roman service",
+      "person": "Unnamed soldier",
+      "place": "Aquincum · Budapest",
+      "coords": [
+        19.05,
+        47.564
+      ],
+      "region": "Danube frontier",
+      "language": "Latin",
+      "category": "pride",
+      "start": 200,
+      "end": 499,
+      "dateLabel": "Late Roman period · uncertain date",
+      "locationRole": "Inscription findspot",
+      "locationPrecision": "city",
+      "passage": "The epitaph pairs Frankish origin with Roman military service and celebrates the soldier’s courage.",
+      "reading": "A claim to Roman military honour appears alongside another named affiliation. The verse form also participates in Roman literary culture.",
+      "limits": "The absolute date and punctuation have been debated. The 200–499 interval is a deliberately broad display bracket. It does not establish that a whole Frankish community shared this identity.",
+      "sourceIds": [
+        "frank",
+        "frank-study"
+      ],
+      "original": "Francus ego cives Romanus miles in armis"
+    },
+    {
+      "id": "patrick",
+      "title": "A Briton among non-Roman peoples",
+      "person": "Patrick",
+      "place": "Ireland",
+      "coords": [
+        -8,
+        53.3
+      ],
+      "region": "Britain and Ireland",
+      "language": "Latin",
+      "category": "identity",
+      "start": 400,
+      "end": 499,
+      "dateLabel": "5th century",
+      "locationRole": "Broad setting of the letter",
+      "locationPrecision": "region",
+      "passage": "I live as an alien among non-Roman peoples.",
+      "reading": "Patrick’s letter positions him within a Roman Christian community while condemning the killing and enslavement of his Irish converts.",
+      "limits": "His exact location and the date of the letter are uncertain. The marker represents Ireland as a broad setting. Roman and Christian belonging overlap in the argument.",
+      "sourceIds": [
+        "patrick"
+      ],
+      "original": ""
+    },
+    {
+      "id": "edessa",
+      "title": "A public Roman acclamation",
+      "person": "Protesters in Edessa",
+      "place": "Edessa · Şanlıurfa",
+      "coords": [
+        38.796,
+        37.16
+      ],
+      "region": "Syriac-speaking East",
+      "language": "Syriac",
+      "category": "pride",
+      "start": 400,
+      "end": 499,
+      "dateLabel": "5th century",
+      "locationRole": "Location of the reported protest",
+      "locationPrecision": "city",
+      "passage": "Long live the Roman Empire.",
+      "reading": "Acclamations recorded in the dispute over Bishop Ibas invoke Roman government as a source of local legitimacy.",
+      "limits": "This is a reported public cry within a religious controversy. Its recording does not measure the beliefs of all residents. The broad interval reflects this atlas’s current dating resolution.",
+      "sourceIds": [
+        "kavvadas"
+      ],
+      "original": ""
+    },
+    {
+      "id": "masties",
+      "title": "Keeping faith with Romans and Mauri",
+      "person": "Masties",
+      "place": "Aurès · near Arris",
+      "coords": [
+        6.33,
+        35.25
+      ],
+      "region": "North Africa",
+      "language": "Latin",
+      "category": "reported",
+      "start": 450,
+      "end": 525,
+      "dateLabel": "Late 5th or early 6th century",
+      "locationRole": "Inscription find region",
+      "locationPrecision": "region",
+      "passage": "Masties’s inscription declares that he kept faith with both Romans and Mauri.",
+      "reading": "Roman communities remained a named constituency in a local ruler’s statement of legitimacy.",
+      "limits": "The date and reading of the abbreviated title IMPR are debated. Naming Romans as subjects does not make this an explicit declaration that Masties himself was Roman.",
+      "sourceIds": [
+        "steinacher",
+        "conant"
+      ],
+      "original": ""
+    },
+    {
+      "id": "masuna",
+      "title": "Romans under a local king",
+      "person": "Masuna",
+      "place": "Altava · Ouled Mimoun",
+      "coords": [
+        -1.033,
+        34.903
+      ],
+      "region": "North Africa",
+      "language": "Latin",
+      "category": "reported",
+      "start": 508,
+      "end": 508,
+      "dateLabel": "508 CE",
+      "locationRole": "Inscription findspot",
+      "locationPrecision": "city",
+      "passage": "An inscription honours Masuna as ruler of Romans and Mauri.",
+      "reading": "The Roman name retained political significance in North Africa outside direct imperial rule.",
+      "limits": "The title distinguishes two named populations. It is evidence for recognized Roman communities, with no direct statement of individual pride.",
+      "sourceIds": [
+        "steinacher",
+        "conant"
+      ],
+      "original": ""
+    },
+    {
+      "id": "john",
+      "title": "Writing Roman in Syriac",
+      "person": "John of Ephesus",
+      "place": "Amida · Diyarbakır",
+      "coords": [
+        40.231,
+        37.914
+      ],
+      "region": "Syriac-speaking East",
+      "language": "Syriac",
+      "category": "identity",
+      "start": 550,
+      "end": 580,
+      "dateLabel": "Mid to late 6th century",
+      "locationRole": "Author’s birthplace",
+      "locationPrecision": "city",
+      "passage": "The Republic of us, the Romans.",
+      "reading": "John claims the Roman polity as his own while praising an anti-Chalcedonian church leader persecuted by imperial authorities.",
+      "limits": "Amida marks his origin, not a demonstrated place of composition. The passage is from his hagiographical writing. It speaks for this author, whose relation to imperial religious policy was complex.",
+      "sourceIds": [
+        "kavvadas",
+        "leppin",
+        "tannous"
+      ],
+      "original": ""
+    },
+    {
+      "id": "captives",
+      "title": "Roman belonging carried into exile",
+      "person": "Captive families in the Miracles of St Demetrios",
+      "place": "Thessalonike",
+      "coords": [
+        22.944,
+        40.64
+      ],
+      "region": "Balkans",
+      "language": "Greek",
+      "category": "reported",
+      "start": 650,
+      "end": 699,
+      "dateLabel": "Late 7th-century account",
+      "locationRole": "City associated with the narrative source",
+      "locationPrecision": "city",
+      "passage": "The account describes captive families passing Roman customs to their children and longing to return to their homeland.",
+      "reading": "A provincial religious narrative depicts Roman affiliation as something maintained through upbringing outside imperial territory.",
+      "limits": "The source narrates others’ experience. The pin marks Thessalonike and the narrative context, rather than an exact place for every captive or descendant.",
+      "sourceIds": [
+        "social"
+      ],
+      "original": ""
+    },
+    {
+      "id": "constantine",
+      "title": "Courage in the Roman name",
+      "person": "Constantine VII",
+      "place": "Constantinople",
+      "coords": [
+        28.978,
+        41.008
+      ],
+      "region": "Greek-speaking East",
+      "language": "Greek",
+      "category": "pride",
+      "start": 958,
+      "end": 958,
+      "dateLabel": "958 CE",
+      "locationRole": "Imperial issuing centre",
+      "locationPrecision": "city",
+      "passage": "Champions of the Roman genos.",
+      "reading": "The address calls on soldiers to display the courage of the Roman people. The court expected Roman affiliation to help motivate its army.",
+      "limits": "An exhortation shows what the speaker sought to evoke. The pin denotes the imperial centre, while the intended soldiers served on the eastern frontier.",
+      "sourceIds": [
+        "social"
+      ],
+      "original": ""
+    },
+    {
+      "id": "liutprand",
+      "title": "Defending the Roman title",
+      "person": "Imperial officials, reported by Liutprand",
+      "place": "Constantinople",
+      "coords": [
+        28.978,
+        41.008
+      ],
+      "region": "Greek-speaking East",
+      "language": "Latin report",
+      "category": "reported",
+      "start": 968,
+      "end": 968,
+      "dateLabel": "968 CE",
+      "locationRole": "Place of the diplomatic encounter",
+      "locationPrecision": "city",
+      "passage": "Liutprand reports outrage at a papal letter that called the ruler in Constantinople emperor of the Greeks and Otto emperor of the Romans.",
+      "reading": "Officials defended the prestige and legitimacy of the Roman imperial name.",
+      "limits": "Liutprand was a hostile foreign envoy. His account requires that perspective to remain visible. The dispute chiefly concerns imperial legitimacy.",
+      "sourceIds": [
+        "liutprand"
+      ],
+      "original": ""
+    },
+    {
+      "id": "nikon",
+      "title": "Roman ancestry as a credential",
+      "person": "Nikon of the Black Mountain",
+      "place": "Black Mountain · near Antioch",
+      "coords": [
+        36.12,
+        36.2
+      ],
+      "region": "Northern Syria",
+      "language": "Greek",
+      "category": "pride",
+      "start": 1050,
+      "end": 1099,
+      "dateLabel": "11th century",
+      "locationRole": "Author’s region of activity",
+      "locationPrecision": "region",
+      "passage": "A Roman root.",
+      "reading": "Nikon invokes his Roman ancestry to vouch for the inherited orthodoxy of his faith. Roman descent functions as a valued distinction.",
+      "limits": "The location is regional. His claim concerns his own ancestry and religious standing. It cannot establish how all inhabitants of northern Syria identified.",
+      "sourceIds": [
+        "social"
+      ],
+      "original": ""
+    },
+    {
+      "id": "digenis",
+      "title": "An honourable answer about ancestry",
+      "person": "The hero’s maternal uncles in Digenis Akritis",
+      "place": "Anatolikon",
+      "coords": [
+        30.7,
+        38.6
+      ],
+      "region": "Anatolia",
+      "language": "Greek",
+      "category": "pride",
+      "start": 1100,
+      "end": 1199,
+      "dateLabel": "12th-century version",
+      "locationRole": "Region claimed by fictional characters",
+      "locationPrecision": "region",
+      "passage": "From the Anatolikon theme, of well-born Roman stock.",
+      "reading": "The epic presents Roman ancestry as an honourable response to questions about origin.",
+      "limits": "These are fictional speakers. The marker is a representative regional anchor, not a reconstructed boundary of the theme. The date is the version’s composition period, not its earlier story setting.",
+      "sourceIds": [
+        "matheou"
+      ],
+      "original": ""
+    },
+    {
+      "id": "chrysoloras",
+      "title": "Greek and Roman together",
+      "person": "Manuel Chrysoloras",
+      "place": "Constantinople",
+      "coords": [
+        28.978,
+        41.008
+      ],
+      "region": "Greek-speaking East",
+      "language": "Greek",
+      "category": "identity",
+      "start": 1414,
+      "end": 1414,
+      "dateLabel": "1414 CE",
+      "locationRole": "Location of the imperial addressee",
+      "locationPrecision": "city",
+      "passage": "Whether someone calls us Hellenes or Romans, that is what we are.",
+      "reading": "Chrysoloras claims both Greek and Roman inheritance in an appeal to the emperor.",
+      "limits": "The pin denotes the imperial recipient, not an established place of composition. The quotation is presented through a modern scholarly reproduction citing Han Lamers.",
+      "sourceIds": [
+        "chrysoloras"
+      ],
+      "original": ""
+    }
+  ],
+  "sources": [
+    {
+      "id": "aristides",
+      "title": "To Rome, §§59–64",
+      "author": "Aelius Aristides, translated by James H. Oliver",
+      "year": "2nd century CE",
+      "url": "https://stuff.mit.edu/afs/athena/course/21/21h.403/www/local/aeliusAristides_romOr.pdf",
+      "kind": "Primary text in scholarly edition",
+      "note": ""
+    },
+    {
+      "id": "aristides-date",
+      "title": "En l’honneur de Rome, new edition reviewed",
+      "author": "Laurent Pernot and Marco di Franco",
+      "year": "2025",
+      "url": "https://revue-etudes-anciennes.fr/aelius-aristide-en-lhonneur-de-rome-discours-26-texte-etabli-et-traduit-par-l-pernot-avec-la-collaboration-de-m-di-franco-paris-les-belles-lettres-2025-cclxvi366-p-b/",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "edict",
+      "title": "The text of the Constitutio Antoniniana",
+      "author": "University Library, Giessen",
+      "year": "212/213 CE",
+      "url": "https://www.constitutio.de/en/constitutio-antoniniana/the-text-of-the-edict",
+      "kind": "Primary text and scholarly commentary",
+      "note": ""
+    },
+    {
+      "id": "dio",
+      "title": "Cassius Dio revived",
+      "author": "John Rich",
+      "year": "2025",
+      "url": "https://www.cambridge.org/core/journals/journal-of-roman-studies/article/cassius-dio-revived/ABDFBE250261A31B9F51EDEFB22BB6C8",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "ausonius",
+      "title": "Ordo urbium nobilium, Bordeaux, final passage",
+      "author": "Ausonius, translated by Hugh G. Evelyn White",
+      "year": "Late 4th century",
+      "url": "https://resources.warburg.sas.ac.uk/pdf/eph400b2449344v1.pdf",
+      "kind": "Primary text in scholarly edition",
+      "note": ""
+    },
+    {
+      "id": "rutilius",
+      "title": "De reditu suo 1.63–66",
+      "author": "Rutilius Namatianus",
+      "year": "Early 5th century",
+      "url": "https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Rutilius_Namatianus/text*.html",
+      "kind": "Primary Latin text",
+      "note": ""
+    },
+    {
+      "id": "kultzen",
+      "title": "The sack of Rome and the resilience of western Roman aristocracies",
+      "author": "Sophie Kultzen",
+      "year": "2025",
+      "url": "https://doi.org/10.1111/emed.12755",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "orosius",
+      "title": "Histories Against the Pagans 5.2.2–6",
+      "author": "Orosius, translated by Irving Woodworth Raymond",
+      "year": "Early 5th century",
+      "url": "https://www.attalus.org/translate/orosius5A.html",
+      "kind": "Primary text in translation",
+      "note": ""
+    },
+    {
+      "id": "orosius-study",
+      "title": "Orosius and the Rhetoric of History",
+      "author": "Peter Van Nuffelen",
+      "year": "2012",
+      "url": "https://academic.oup.com/book/4482",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "frank",
+      "title": "Epitaph from Aquincum, CIL III 3576 / CLE 620",
+      "author": "MAPPOLA epigraphic database",
+      "year": "Late Roman period",
+      "url": "https://db.mappola.eu/r/Inscriptions/show/1061",
+      "kind": "Inscription",
+      "note": ""
+    },
+    {
+      "id": "frank-study",
+      "title": "A Danubian epitaph reconsidered, CLE 1.620 Francus ego…",
+      "author": "Willum Westenholz",
+      "year": "2024",
+      "url": "https://publications.dainst.org/journals/chiron/article/view/4164",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "patrick",
+      "title": "Letter to the soldiers of Coroticus, §§1–2",
+      "author": "Patrick, translated by Pádraig McCarthy",
+      "year": "5th century",
+      "url": "https://www.confessio.ie/etexts/epistola_english",
+      "kind": "Primary text in translation",
+      "note": ""
+    },
+    {
+      "id": "kavvadas",
+      "title": "Defining “Romans” in the Late Antique Near East",
+      "author": "Nestor Kavvadas",
+      "year": "2024",
+      "url": "https://doi.org/10.1515/jiqsa-2024-0001",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "leppin",
+      "title": "The Roman Empire in John of Ephesus’s Church History, Being Roman, Writing Syriac",
+      "author": "Hartmut Leppin",
+      "year": "2019",
+      "url": "https://www.cambridge.org/core/books/abs/historiography-and-space-in-late-antiquity/roman-empire-in-john-of-ephesuss-church-history/93AA556778B6BCAB2B30722178CA338C",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "tannous",
+      "title": "Romanness in the Syriac East",
+      "author": "Jack Tannous",
+      "year": "2018",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/9783110598384-030/pdf?licenseType=open-access",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "steinacher",
+      "title": "When not in Rome, still do as the Romans do? Africa from 146 BCE to the 7th century",
+      "author": "Roland Steinacher",
+      "year": "2018",
+      "url": "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/18/03/62/83/2018036283/2018036283.pdf",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "conant",
+      "title": "Staying Roman, Conquest and Identity in Africa and the Mediterranean, 439–700",
+      "author": "Jonathan Conant",
+      "year": "2012",
+      "url": "https://www.cambridge.org/core/books/abs/staying-roman/introduction/276DABAC0603D3197C224215B5B3FE96",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "social",
+      "title": "The Social Scope of Roman Identity in Byzantium",
+      "author": "Anthony Kaldellis",
+      "year": "2017",
+      "url": "https://doi.org/10.12681/byzsym.10476",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "liutprand",
+      "title": "Report of his Mission to Constantinople",
+      "author": "Liutprand of Cremona, translated by Ernest F. Henderson",
+      "year": "968 CE",
+      "url": "https://sourcebooks.web.fordham.edu/source/liudprand1.asp",
+      "kind": "Primary text in translation",
+      "note": ""
+    },
+    {
+      "id": "matheou",
+      "title": "Nationcraft and the Origins of Territory, Experiencing Romanía in the Medieval Empire of New Rome",
+      "author": "Nicholas S. M. Matheou",
+      "year": "2026, first online 2025",
+      "url": "https://doi.org/10.1093/pastj/gtaf003",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "chrysoloras",
+      "title": "History and Religion as Sources of Hellenic Identity in Late Byzantium and the Post-Byzantine Era, §4.1",
+      "author": "Georgios Steiris, quoting Chrysoloras through Han Lamers",
+      "year": "2020",
+      "url": "https://doi.org/10.3390/genealogy4010016",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "romanland",
+      "title": "Romanland, Ethnicity and Empire in Byzantium",
+      "author": "Anthony Kaldellis",
+      "year": "2019",
+      "url": "https://www.jstor.org/stable/j.ctvckq5d6",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "stouraitis",
+      "title": "What Did It Mean to Be “Roman” in Byzantium?",
+      "author": "Yannis Stouraitis",
+      "year": "2025",
+      "url": "https://doi.org/10.1093/9780191896361.003.0004",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "page",
+      "title": "Being Byzantine, Greek Identity Before the Ottomans, 1200–1420",
+      "author": "Gill Page",
+      "year": "2008",
+      "url": "https://doi.org/10.1017/CBO9780511496578",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "woolf",
+      "title": "Becoming Roman, The Origins of Provincial Civilization in Gaul",
+      "author": "Greg Woolf",
+      "year": "1998",
+      "url": "https://www.cambridge.org/core/books/becoming-roman/A33D558AE5D4B61CAE3B214EA06B783F",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "angold",
+      "title": "Byzantine “Nationalism” and the Nicaean Empire",
+      "author": "Michael Angold",
+      "year": "1975",
+      "url": "https://www.cambridge.org/core/journals/byzantine-and-modern-greek-studies/article/abs/byzantine-nationalism-and-the-nicaean-empire/BDF04FE360192F11BC9A59C048358A58",
+      "kind": "Study",
+      "note": ""
+    },
+    {
+      "id": "1453",
+      "title": "1453, The Conquest and Tragedy of Constantinople",
+      "author": "Anthony Kaldellis",
+      "year": "2026",
+      "url": "https://academic.oup.com/book/62441",
+      "kind": "Study",
+      "note": ""
+    }
+  ],
+  "chapters": [
+    {
+      "id": "homes",
+      "year": 417,
+      "record": "orosius",
+      "title": "More than one homeland",
+      "subtitle": "Gaul, Hispania, and Roman citizenship",
+      "text": "Compare Ausonius’s attachment to Bordeaux with Orosius’s confidence in a shared Roman legal world.",
+      "sources": [
+        "ausonius",
+        "orosius"
+      ]
+    },
+    {
+      "id": "after",
+      "year": 508,
+      "record": "masuna",
+      "title": "Beyond imperial government",
+      "subtitle": "Britain, Ireland, and North Africa",
+      "text": "Patrick writes among non-Roman peoples. At Altava, Romans appear in the title of a local king. Their evidence describes different forms of belonging.",
+      "sources": [
+        "patrick",
+        "steinacher"
+      ]
+    },
+    {
+      "id": "syriac",
+      "year": 565,
+      "record": "john",
+      "title": "Roman, in Syriac",
+      "subtitle": "The eastern provinces",
+      "text": "John of Ephesus writes of his Roman community while honouring a victim of imperial religious persecution.",
+      "sources": [
+        "kavvadas",
+        "leppin"
+      ]
+    },
+    {
+      "id": "name",
+      "year": 968,
+      "record": "liutprand",
+      "title": "Who owns the Roman name?",
+      "subtitle": "Constantinople and western envoys",
+      "text": "A diplomatic dispute makes the prestige attached to the Roman imperial title explicit. Read the account with its hostile narrator in view.",
+      "sources": [
+        "liutprand"
+      ]
+    },
+    {
+      "id": "inheritance",
+      "year": 1414,
+      "record": "chrysoloras",
+      "title": "Greek and Roman together",
+      "subtitle": "The fifteenth-century claim",
+      "text": "Chrysoloras invokes two inheritances as part of the same community’s history.",
+      "sources": [
+        "chrysoloras"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "year": 212,
+      "title": "Citizenship grant",
+      "text": "Caracalla’s grant dates to 212 or 213 and extends citizenship to nearly all free inhabitants.",
+      "sources": [
+        "edict"
+      ]
+    },
+    {
+      "year": 476,
+      "title": "Western imperial court ends",
+      "text": "This conventional political marker is separate from the dates of Roman self-identification in the western provinces.",
+      "sources": [
+        "conant",
+        "woolf"
+      ]
+    },
+    {
+      "year": 1204,
+      "title": "Constantinople taken by crusaders",
+      "text": "The Latin conquest disrupts the empire and its political geography. The atlas suppresses the older border backdrop during the unmapped interval.",
+      "sources": [
+        "angold",
+        "page"
+      ]
+    },
+    {
+      "year": 1261,
+      "title": "Constantinople recovered",
+      "text": "The recovery of Constantinople forms part of the later history of Roman imperial government.",
+      "sources": [
+        "angold"
+      ]
+    },
+    {
+      "year": 1453,
+      "title": "Constantinople falls",
+      "text": "The timeline ends with the fall of Constantinople. Other successor polities and later Roman identities extend beyond this atlas’s current scope.",
+      "sources": [
+        "1453"
+      ]
+    }
+  ],
+  "categories": {
+    "pride": {
+      "label": "Pride and praise",
+      "color": "#a24c35",
+      "symbol": "diamond"
+    },
+    "identity": {
+      "label": "Self-identification",
+      "color": "#256562",
+      "symbol": "circle"
+    },
+    "law": {
+      "label": "Legal citizenship",
+      "color": "#967021",
+      "symbol": "square"
+    },
+    "reported": {
+      "label": "Reported communities and claims",
+      "color": "#665a80",
+      "symbol": "triangle"
+    }
+  }
+}

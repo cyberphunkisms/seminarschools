@@ -71,7 +71,19 @@ if (process.env.SS_BUILD_OUTPUT_MTIME) {
 // amendment hashes. Refresh only its current-release binding after measuring
 // the real public tree so legitimate new records can pass later release gates.
 const maintenance = release.polymythcal_maintenance_20261001;
-if (release.ml_star_concept_application_update_2026_10_05) {
+if (release.ml_writing_reconciliation_2026_10_29) {
+  require('./lib/ml-writing-reconciliation-release-binding').amendment(release);
+  // The successor finalizer binds this report in its exact artifact receipt.
+  // Earlier release hashes remain historical source evidence.
+} else if (release.audit_repair_2026_10_29) {
+  const update=require('./lib/audit-repair-release-binding').amendment(release),relative='scripts/reports/asset-weight-report.json',digest=crypto.createHash('sha256').update(text).digest('hex');
+  if(update.artifact_sha256[relative]!==digest){update.artifact_sha256[relative]=digest;writeJsonAtomic(path.join(ROOT,'RELEASE_MANIFEST.json'),release);}
+} else if (release.bb_creation_revision_2026_10_26) {
+  const update=release.bb_creation_revision_2026_10_26,relative='scripts/reports/asset-weight-report.json';
+  if(update.schema!=='bb-creation-revision-v1'||update.input_version!==24||update.predecessor_sha256!=='05814bf6d8f45ed1ffa5fcd121bdcde833c28bd51406a05465f06ca20701c491'||!/^[0-9a-f]{64}$/.test(update.predecessor_artifact_sha256?.[relative]||''))throw Error('Asset report revision binding is incomplete');
+  const digest=crypto.createHash('sha256').update(text).digest('hex');
+  if(update.artifact_sha256[relative]!==digest){update.artifact_sha256[relative]=digest;writeJsonAtomic(path.join(ROOT,'RELEASE_MANIFEST.json'),release);}
+} else if (release.ml_star_concept_application_update_2026_10_05) {
   const update=release.ml_star_concept_application_update_2026_10_05;
   const relative='scripts/reports/asset-weight-report.json';
   const digest=crypto.createHash('sha256').update(text).digest('hex');

@@ -1,0 +1,22 @@
+D3.js 7.9.0
+Copyright 2010–2023 Mike Bostock. ISC licence.
+https://github.com/d3/d3/blob/main/LICENSE
+
+Natural Earth 1:50m land
+Public domain. https://www.naturalearthdata.com/about/terms-of-use/
+Geometry simplified and rounded for this regional view.
+
+Historical-basemaps
+André Ourednik and contributors. GPL-3.0.
+https://github.com/aourednik/historical-basemaps
+Licence included as historical-basemaps-LICENSE.txt.
+Named Roman imperial features are selected and geometry simplified.
+Client states and the Holy Roman Empire are excluded from this imperial-extent layer.
+The unlabeled 300 CE layer is omitted. The 500 CE features named Western Roman Empire are excluded.
+Original downloaded-file SHA-256 values are retained in data/cartography.json.
+Border shapes are contextual reconstructions, requiring further review for scholarly use.
+
+Scholarly quotations and paraphrases
+Individual sources, authors, dates, and links are retained in data/corpus.json.
+Short translated excerpts are identified in the interface.
+Passage summaries and interpretive readings were drafted for this atlas.

@@ -1,0 +1,24 @@
+{
+  "schema": "bb-input-flow-checks-v1",
+  "guided_dom_checks": 6,
+  "guided_browser_checks": 13,
+  "browser_errors": 0,
+  "pdf_roundtrip_checks": 9,
+  "pdf_fields": {
+    "starter": 13,
+    "optional": 31
+  },
+  "geometry": {
+    "bb-input-flow-geometry-browser-public.log": "VISIBLE GEOMETRY BROWSER CHECK PASSED \u2014 81 renders at bounded concurrency 2 cover 6 distinct included surface signatures at desktop, phone, and reduced motion, including 9 non-deduplicated natural-input/Reader View regression probes; all 26 canonical star pages render at desktop and phone without shared Indra; every included surface uses the exact 8-colour palette and 121cc099 canonical hash through two bounded-fade scrolling cameras while preserving hit/tab/layout isolation.",
+    "bb-input-flow-geometry-browser-source.log": "VISIBLE GEOMETRY BROWSER CHECK PASSED \u2014 83 renders at bounded concurrency 2 cover 6 distinct included surface signatures at desktop, phone, and reduced motion, including 9 non-deduplicated natural-input/Reader View regression probes; all 26 canonical star pages plus 1 source-only internal control page render at desktop and phone without shared Indra; every included surface uses the exact 8-colour palette and 121cc099 canonical hash through two bounded-fade scrolling cameras while preserving hit/tab/layout isolation."
+  },
+  "geometry_source_control_fixtures": "The source-only dashboard health and search service are modeled explicitly as unavailable/empty. Real backend behavior is not tested.",
+  "ML_execution_fixtures": {
+    "positive": 52,
+    "negative": 87,
+    "register_positive": 7,
+    "register_negative": 26
+  },
+  "scope": "BB input overhaul and preserved current corpus. Full-site release certification and live deployment are outside this result.",
+  "child_comprehension": "Requires another trial with children."
+}

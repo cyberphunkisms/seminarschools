@@ -106,6 +106,26 @@ const FAMILIES = Object.freeze([
   { id: 'aitr', match: route => route === '/aitr/', fixtures: ['/aitr/'] },
   { id: 'bb', match: route => /^\/bb(?:\/|$)/.test(route), fixtures: ['/bb/'] },
   {
+    id: 'bb-invitation',
+    match: route => /^\/bbinvite\/(?:guide\/|letters\/)?$/.test(route),
+    fixtures: ['/bbinvite/', '/bbinvite/letters/', '/bbinvite/guide/'],
+  },
+  {
+    id: 'game-directory-and-guides',
+    match: route => /^\/(?:games\/(?:scramble-for-africa\/)?|Archipelagos\/)$/.test(route),
+    fixtures: ['/games/', '/games/scramble-for-africa/', '/Archipelagos/'],
+  },
+  {
+    id: 'dominium-mundi',
+    match: route => /^\/dominusmundi\/(?:mindmap\/)?$/.test(route),
+    fixtures: ['/dominusmundi/', '/dominusmundi/mindmap/'],
+  },
+  {
+    id: 'project-catalogue',
+    match: route => /^\/projects\/(?:[a-z-]+\/(?:[a-z0-9-]+\/)?)?$/.test(route),
+    fixtures: ['/projects/', '/projects/games/', '/projects/teaching/bookworm-burrows-pedagogical-rubric/'],
+  },
+  {
     id: 'bookwormcard',
     match: route => /^\/bookwormcard(?:\/|$)/.test(route),
     fixtures: ['/bookwormcard/'],
@@ -162,12 +182,14 @@ const FAMILIES = Object.freeze([
   },
   {
     id: 'polymythseminars-discovery-secondary',
-    match: route => /^\/polymythseminars\/(?:fr\/)?(?:research|monitoring)\/$/.test(route),
+    match: route => /^\/polymythseminars\/(?:fr\/)?(?:research|monitoring|method)\/$/.test(route),
     fixtures: [
       '/polymythseminars/research/',
       '/polymythseminars/monitoring/',
       '/polymythseminars/fr/research/',
       '/polymythseminars/fr/monitoring/',
+      '/polymythseminars/method/',
+      '/polymythseminars/fr/method/',
     ],
   },
   {

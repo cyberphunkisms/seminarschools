@@ -19,7 +19,7 @@ Disallow: /data/
 Disallow: /aa/cloud/
 Disallow: /leizu/cloud/
 Disallow: /bookwormcard/print/
-Disallow: /bookwormcard/pdf/
+Disallow: /bookwormcard/pdf/*.pdf$
 Disallow: /scripts/
 
 # AI training and retrieval crawlers — public research material is welcome; private pathways remain excluded
@@ -56,7 +56,7 @@ Disallow: /data/
 Disallow: /aa/cloud/
 Disallow: /leizu/cloud/
 Disallow: /bookwormcard/print/
-Disallow: /bookwormcard/pdf/
+Disallow: /bookwormcard/pdf/*.pdf$
 Disallow: /scripts/
 
 # XML sitemap for canonical, indexable public URLs

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -78,7 +79,11 @@ def validate_boundary(
             continue
         scanned += 1
         relative = target.relative_to(public_root).as_posix()
-        if relative in forbidden_exact_paths:
+        preserved_hash = (policy.get("preserved_public_files") or {}).get(relative)
+        preserved = preserved_hash and hashlib.sha256(target.read_bytes()).hexdigest() == preserved_hash
+        if preserved_hash and not preserved:
+            failures.append(f"preserved public download changed: {relative}")
+        if relative in forbidden_exact_paths and not preserved:
             failures.append(f"private/source artifact reached public deploy: {relative}")
         if target.name in forbidden_files:
             failures.append(f"private/operator file reached public deploy: {relative}")

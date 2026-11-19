@@ -11,7 +11,8 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://seminarschools.com';
 const HTML_ROOTS = [
-  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bookwormcard', 'campaigns',
+  'Archipelagos', 'dominusmundi', 'games', 'projects', 'grammarlogic', 'rome', 'maps',
+  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bbinvite', 'bookwormcard', 'campaigns',
   'cfps', 'fellowships', 'florilegium', 'humanities', 'lectures', 'leizu',
   'about', 'main', 'marginalia', 'nutrition', 'ohm-dome', 'philosophy',
   'polymyth', 'polymythcal', 'polymythcommons', 'polymythlib',

@@ -5,35 +5,35 @@
   "budgetedLargePages": [
     {
       "path": "polymyth/methodologylist/index.html",
-      "baselineBytes": 4234686,
+      "baselineBytes": 4413587,
       "ceilingBytes": 4250000,
       "route": "/polymyth/methodologylist/",
       "status": "canonical long-form reference; narrow ceiling blocks accidental corpus duplication"
     },
     {
       "path": "polymyth/methodologylist/methodology/index.html",
-      "baselineBytes": 2017157,
+      "baselineBytes": 2056332,
       "ceilingBytes": 2050000,
       "route": "/polymyth/methodologylist/methodology/",
       "status": "canonical methodology section; explicit long-form exception"
     },
     {
       "path": "polymyth/methodologylist/coreplus/index.html",
-      "baselineBytes": 408285,
+      "baselineBytes": 445378,
       "ceilingBytes": 410000,
       "route": "/polymyth/methodologylist/coreplus/",
       "status": "canonical CORE+ section after the writing-owner synthesis; narrow ceiling blocks accidental rule duplication"
     },
     {
       "path": "aa/index.html",
-      "baselineBytes": 1510531,
+      "baselineBytes": 1521965,
       "ceilingBytes": 1550000,
       "route": "/aa/",
       "status": "canonical archive interface; explicit long-form exception"
     },
     {
       "path": "aa/cloud/index.html",
-      "baselineBytes": 1321841,
+      "baselineBytes": 1331152,
       "ceilingBytes": 1360000,
       "route": "/aa/cloud/",
       "status": "canonical cloud archive; explicit long-form exception"
@@ -47,105 +47,105 @@
     },
     {
       "path": "polymyth/bookwormburrows/index.html",
-      "baselineBytes": 602568,
+      "baselineBytes": 656683,
       "ceilingBytes": 630000,
       "route": "/polymyth/bookwormburrows/",
       "status": "canonical rule library with render containment"
     },
     {
       "path": "polymyth/methodologylist/citation/index.html",
-      "baselineBytes": 594808,
+      "baselineBytes": 652081,
       "ceilingBytes": 610000,
       "route": "/polymyth/methodologylist/citation/",
       "status": "canonical citation register; explicit link-rich exception"
     },
     {
       "path": "teacherresources/index.html",
-      "baselineBytes": 702685,
+      "baselineBytes": 724344,
       "ceilingBytes": 730000,
       "route": "/teacherresources/",
       "status": "Complete server-rendered 646-resource source-first finder. V4 removes duplicate URL attributes and unused default attributes while retaining every source and details link. Ceiling unchanged."
     },
     {
       "path": "leizu/fa/index.html",
-      "baselineBytes": 388321,
+      "baselineBytes": 391940,
       "ceilingBytes": 405000,
       "route": "/leizu/fa/",
       "status": "Persian localized programme composition with bounded English source fallback"
     },
     {
       "path": "leizu/fr/index.html",
-      "baselineBytes": 381931,
+      "baselineBytes": 385394,
       "ceilingBytes": 405000,
       "route": "/leizu/fr/",
       "status": "French localized programme composition with bounded English source fallback"
     },
     {
       "path": "leizu/zh-hans/index.html",
-      "baselineBytes": 378871,
+      "baselineBytes": 382330,
       "ceilingBytes": 405000,
       "route": "/leizu/zh-hans/",
       "status": "Simplified Chinese localized programme composition with bounded English source fallback"
     },
     {
       "path": "leizu/zh-hant/index.html",
-      "baselineBytes": 378861,
+      "baselineBytes": 382320,
       "ceilingBytes": 405000,
       "route": "/leizu/zh-hant/",
       "status": "Traditional Chinese localized programme composition with bounded English source fallback"
     },
     {
       "path": "leizu/fa/flyer/index.html",
-      "baselineBytes": 377358,
+      "baselineBytes": 378389,
       "ceilingBytes": 410000,
       "route": "/leizu/fa/flyer/",
       "status": "Persian localized print/flyer composition"
     },
     {
       "path": "leizu/zh-hant/flyer/index.html",
-      "baselineBytes": 377340,
+      "baselineBytes": 378258,
       "ceilingBytes": 410000,
       "route": "/leizu/zh-hant/flyer/",
       "status": "Traditional Chinese localized print/flyer composition"
     },
     {
       "path": "leizu/zh-hans/flyer/index.html",
-      "baselineBytes": 377340,
+      "baselineBytes": 378258,
       "ceilingBytes": 410000,
       "route": "/leizu/zh-hans/flyer/",
       "status": "Simplified Chinese localized print/flyer composition"
     },
     {
       "path": "leizu/fr/flyer/index.html",
-      "baselineBytes": 377334,
+      "baselineBytes": 378305,
       "ceilingBytes": 410000,
       "route": "/leizu/fr/flyer/",
       "status": "French localized print/flyer composition"
     },
     {
       "path": "polymyth/methodologylist/gorgonification/index.html",
-      "baselineBytes": 462200,
+      "baselineBytes": 475538,
       "ceilingBytes": 470000,
       "route": "/polymyth/methodologylist/gorgonification/",
       "status": "canonical methodology section; updated for the verified July 28 mythology-source integration and provenance controls"
     },
     {
       "path": "polymyth/modulecanon/index.html",
-      "baselineBytes": 394323,
+      "baselineBytes": 402254,
       "ceilingBytes": 425000,
       "route": "/polymyth/modulecanon/",
       "status": "canonical module reference with render containment"
     },
     {
       "path": "leizu/flyer/index.html",
-      "baselineBytes": 375616,
+      "baselineBytes": 376796,
       "ceilingBytes": 410000,
       "route": "/leizu/flyer/",
       "status": "intentional print/flyer composition"
     },
     {
       "path": "leizu/index.html",
-      "baselineBytes": 371999,
+      "baselineBytes": 382295,
       "ceilingBytes": 405000,
       "route": "/leizu/",
       "status": "multilingual canonical programme page"
@@ -160,5 +160,6 @@
   ],
   "unbudgetedLimitBytes": 350000,
   "warningLimitBytes": 250000,
-  "antifluff_release_note": "Three Methodologylist baselines updated to measured current output. Effective ceilings already enforced by verify-page-size-budget.js remain unchanged; the methodology JSON ceiling is synchronized with its pre-existing 2050000-byte verifier ceiling."
+  "antifluff_release_note": "Three Methodologylist baselines updated to measured current output. Effective ceilings already enforced by verify-page-size-budget.js remain unchanged; the methodology JSON ceiling is synchronized with its pre-existing 2050000-byte verifier ceiling.",
+  "current_metadata_note": "Measured baselines refreshed after the authorized audit repair. Original byte ceilings are retained. Six inherited violations are exact-hash-bound and disclosed in the current release amendment. This records size debt and is not a mobile performance certification."
 }

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 const {currentConceptArtifactHash}=require('./lib/ml-concept-release-binding');
+const {projectBookNotePredecessor}=require('./lib/ml-book-note-recovery-release-binding');
 
 const crypto = require('crypto');
 const fs = require('fs');
@@ -49,8 +50,10 @@ function exportedId(section, title) {
 
 const canonicalHtml = read('polymyth/methodologylist/index.html');
 let entries = [];
+let beforeBookNoteRecovery = [];
 try {
   entries = parseSeedWithAddenda(canonicalHtml);
+  beforeBookNoteRecovery = projectBookNotePredecessor(entries, ROOT);
 } catch (error) {
   failures.push(`canonical parser failed: ${error.message}`);
 }
@@ -77,7 +80,8 @@ if (anchor) {
   check(anchor.xr?.includes('method-assistant-twisting-worked-examples-index-2026-09-06'), 'existing anti-twisting anchor lacks the organized-index back-edge');
 }
 if (platform) {
-  check(sha256(platform.b) === '11481c2fabcbfbf6ff8c91b493c9677ae34fce6ffe161c59255b77e38226b1d4', 'existing Platformstrawmanculture body changed');
+  const originalPlatform = beforeBookNoteRecovery.find(entry => entry.s === 'gorgonification' && entry.t === platformTitle);
+  check(originalPlatform && sha256(originalPlatform.b) === '11481c2fabcbfbf6ff8c91b493c9677ae34fce6ffe161c59255b77e38226b1d4', 'existing Platformstrawmanculture body changed before the explicitly bound book-note addition');
   check(exportedId(platform.s, platform.t) === 'ml:gorgonification:platformstrawmanculture:b1e10aeffc03', 'existing Platformstrawmanculture identity changed');
   check(platform.xr?.includes('method-front-facing-outputs-avoid-platformstrawmanculture-2026-09-06'), 'Platformstrawmanculture lacks the new front-facing-rule back-edge');
 }
@@ -147,7 +151,7 @@ check(releaseUpdate.predecessor_sha256 === 'af450e9bb65977514d9d8a04865fdc3d0035
 check(releaseUpdate.source_sha256 === sha256(read(releaseUpdate.source || 'missing-source')), 'release manifest source hash differs');
 check(releaseUpdate.transcript_sha256 === sha256(read(releaseUpdate.transcript_source || 'missing-transcript')), 'release manifest transcript hash differs');
 check(releaseUpdate.screenshot_sha256 === sha256(read(releaseUpdate.screenshot || 'missing-screenshot', null)), 'release manifest screenshot hash differs');
-check(releaseUpdate.addendum_sha256 === sha256(addendum), 'release manifest addendum hash differs');
+check(currentConceptArtifactHash(releaseManifest, 'polymyth/methodologylist/assistant-twisting-alwaysalready-addendum.js', releaseUpdate.addendum_sha256) === sha256(addendum), 'release manifest addendum hash differs');
 check(releaseUpdate.canonical_entries === 1233 && releaseUpdate.new_records === 7, 'release manifest canonical/new-record counts differ');
 check(JSON.stringify(releaseUpdate.section_counts) === JSON.stringify({
   analysis: 30,

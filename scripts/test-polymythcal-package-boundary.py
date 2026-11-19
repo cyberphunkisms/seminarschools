@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import json
+import tempfile
+import shutil
 from pathlib import Path
 
 from package_selection import collect_package_files, polymythcal_publication_exclusions
@@ -32,7 +34,13 @@ for event_id in watch_ids:
     retired_ics_ids.update(event_by_id[event_id].get("legacy_ids") or [])
 
 inner_exclusions = polymythcal_publication_exclusions(ROOT)
-outer_exclusions = polymythcal_publication_exclusions(DELIVERY_ROOT)
+with tempfile.TemporaryDirectory(prefix='polymythcal-outer-') as temporary:
+    outer_root=Path(temporary)
+    for name in ('polymythcal-publication-surfaces.json','polymyth-seminar-events.json'):
+        target=outer_root/'SITE_PACKAGE'/'data'/name
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(ROOT/'data'/name,target)
+    outer_exclusions = polymythcal_publication_exclusions(outer_root)
 require(
     outer_exclusions == {f"SITE_PACKAGE/{relative}" for relative in inner_exclusions},
     "inner and outer archive exclusions differ",

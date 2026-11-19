@@ -1,0 +1,335 @@
+{
+  "schema": "bb-session-context-verification.v1.2026-10-27",
+  "checks": [
+    {
+      "name": "exact original request loads three fictional players without assigning source NPCs",
+      "status": "pass"
+    },
+    {
+      "name": "all required operating and preparation bodies are complete and source-bound",
+      "status": "pass"
+    },
+    {
+      "name": "NEW GAME GO recovers module and count from the actual earlier request",
+      "status": "pass"
+    },
+    {
+      "name": "latest explicit count overrides the prior three-player request",
+      "status": "pass"
+    },
+    {
+      "name": "a clear current count discharges an ambiguous earlier request",
+      "status": "pass"
+    },
+    {
+      "name": "an ungrounded contextual start remains blocked",
+      "status": "pass"
+    },
+    {
+      "name": "unknown module is not silently replaced by Thank You Maam",
+      "status": "pass"
+    },
+    {
+      "name": "quoted commands and analytical questions do not authorize play",
+      "status": "pass"
+    },
+    {
+      "name": "conflicting player counts are not guessed",
+      "status": "pass"
+    },
+    {
+      "name": "valid prepared demo trace passes the structural guard",
+      "status": "pass"
+    },
+    {
+      "name": "the required first-entry dependency includes the actual two-layer burrow ritual",
+      "status": "pass"
+    },
+    {
+      "name": "a player may independently have the same first name as a source NPC",
+      "status": "pass"
+    },
+    {
+      "name": "wrong player count",
+      "status": "pass"
+    },
+    {
+      "name": "Roger assigned as the source NPC",
+      "status": "pass"
+    },
+    {
+      "name": "Mrs Jones assigned as the source NPC",
+      "status": "pass"
+    },
+    {
+      "name": "actual student substituted into a fictional demo",
+      "status": "pass"
+    },
+    {
+      "name": "unprepared character",
+      "status": "pass"
+    },
+    {
+      "name": "superseded Saturday opening",
+      "status": "pass"
+    },
+    {
+      "name": "old party resumed on new game",
+      "status": "pass"
+    },
+    {
+      "name": "first crossing omitted",
+      "status": "pass"
+    },
+    {
+      "name": "page-as-threshold omitted",
+      "status": "pass"
+    },
+    {
+      "name": "one character claim omitted",
+      "status": "pass"
+    },
+    {
+      "name": "compulsory multiple-choice opening",
+      "status": "pass"
+    },
+    {
+      "name": "another context substituted",
+      "status": "pass"
+    },
+    {
+      "name": "resume preserves the identified party, its later time, location and event record",
+      "status": "pass"
+    },
+    {
+      "name": "fresh game ignores a supplied saved party",
+      "status": "pass"
+    },
+    {
+      "name": "resume without identified CC state remains blocked",
+      "status": "pass"
+    },
+    {
+      "name": "resume requires the selected party rather than accepting any supplied state",
+      "status": "pass"
+    },
+    {
+      "name": "an explicitly named different entry does not inherit the earlier module",
+      "status": "pass"
+    },
+    {
+      "name": "resume with another module remains blocked",
+      "status": "pass"
+    },
+    {
+      "name": "wrong resumed party",
+      "status": "pass"
+    },
+    {
+      "name": "saved time replaced by the default opening",
+      "status": "pass"
+    },
+    {
+      "name": "first crossing repeated on re-entry",
+      "status": "pass"
+    },
+    {
+      "name": "saved players replaced",
+      "status": "pass"
+    },
+    {
+      "name": "saved event history omitted",
+      "status": "pass"
+    },
+    {
+      "name": "stop holds state",
+      "status": "pass"
+    },
+    {
+      "name": "primary reading and historical verification are not invented",
+      "status": "pass"
+    },
+    {
+      "name": "image questions distinguish inspected page media from whole-site absence",
+      "status": "pass"
+    },
+    {
+      "name": "the image guard permits a bounded unresolved answer",
+      "status": "pass"
+    },
+    {
+      "name": "a page containing only a QR image cannot establish whole-site photograph absence",
+      "status": "pass"
+    },
+    {
+      "name": "conclusive image claims require an identified image",
+      "status": "pass"
+    },
+    {
+      "name": "actual embedded source evidence supports its own bounded category",
+      "status": "pass"
+    },
+    {
+      "name": "missing module fails closed",
+      "status": "pass"
+    },
+    {
+      "name": "changed source without manifest update is rejected",
+      "status": "pass"
+    },
+    {
+      "name": "missing startup owner is rejected even with a matching manifest",
+      "status": "pass"
+    },
+    {
+      "name": "duplicate module record is rejected",
+      "status": "pass"
+    },
+    {
+      "name": "missing preparation record is rejected",
+      "status": "pass"
+    },
+    {
+      "name": "stale prepared context is rejected after its source changes",
+      "status": "pass"
+    },
+    {
+      "name": "rehashed fake instructions cannot replace current source bodies",
+      "status": "pass"
+    },
+    {
+      "name": "the actual CLI carries the earlier request into NEW GAME GO",
+      "status": "pass"
+    },
+    {
+      "name": "the actual CLI resumes only the selected saved party",
+      "status": "pass"
+    },
+    {
+      "name": "required current owners precede lexical results for START BB GAME PRETEND LIKE WE HAVE 3 PPL ENTERING THANK YOU MAM",
+      "status": "pass"
+    },
+    {
+      "name": "required current owners precede lexical results for isnt cc individual campaigns?",
+      "status": "pass"
+    },
+    {
+      "name": "required current owners precede lexical results for what were all the * associated with bb, i think there were three? we have bb cc...",
+      "status": "pass"
+    },
+    {
+      "name": "required current owners precede lexical results for so which of the three * should the thank you maam stuff be in?",
+      "status": "pass"
+    },
+    {
+      "name": "required current owners precede lexical results for tell me what all the * parts of bb* are",
+      "status": "pass"
+    },
+    {
+      "name": "exact dm-115 lookup bypasses lexical ranking",
+      "status": "pass"
+    },
+    {
+      "name": "direct BB lookup uses the normal search entry without opening the index or an unselected module",
+      "status": "pass"
+    },
+    {
+      "name": "direct lookup cannot advance play",
+      "status": "pass"
+    },
+    {
+      "name": "a rehashed direct lookup still requires its canonical rule",
+      "status": "pass"
+    },
+    {
+      "name": "the actual query entry point returns required startup sources without lexical filler",
+      "status": "pass"
+    },
+    {
+      "name": "unrelated BB content retains normal retrieval",
+      "status": "pass"
+    },
+    {
+      "name": "unrelated nonproject content does not receive a BB packet",
+      "status": "pass"
+    },
+    {
+      "name": "portable packet contains complete required bodies beyond the former preview cutoff",
+      "status": "pass"
+    },
+    {
+      "name": "normal runtime planning treats readiness and character receipt questions as lookups",
+      "status": "pass"
+    },
+    {
+      "name": "existing runtime planner binds the BB context before generation",
+      "status": "pass"
+    },
+    {
+      "name": "runtime continuation uses the original goal already frozen for task fidelity",
+      "status": "pass"
+    },
+    {
+      "name": "runtime uses the clear current count after the earlier count was ambiguous",
+      "status": "pass"
+    },
+    {
+      "name": "starting BB implementation is not misclassified as starting a game",
+      "status": "pass"
+    },
+    {
+      "name": "continuing a BB review is not misclassified as resuming play",
+      "status": "pass"
+    },
+    {
+      "name": "runtime planning blocks an unidentified re-entry",
+      "status": "pass"
+    },
+    {
+      "name": "runtime delivery rejects the original NPC-assignment defect before delivery",
+      "status": "pass"
+    },
+    {
+      "name": "a correct structural trace still requires the existing trusted semantic reviewers",
+      "status": "pass"
+    },
+    {
+      "name": "configured runtime permits the corrected bounded draft through existing semantic review",
+      "status": "pass"
+    },
+    {
+      "name": "correct metadata cannot hide the original wrong roles in the actual draft",
+      "status": "pass"
+    },
+    {
+      "name": "correct metadata cannot hide the original wrong opening in the actual draft",
+      "status": "pass"
+    },
+    {
+      "name": "First Letters opens only as the requested Burrows draft and keeps later modules separate",
+      "status": "pass"
+    }
+  ],
+  "passed": 77,
+  "source_bindings": [
+    {
+      "path": "polymyth/bookwormburrows/index.html",
+      "sha256": "014312691e9380ef6f47e9e9c96104c8dedb1a951ba1f552a8b09cc7a4c7cb7f",
+      "bytes": 1408220
+    },
+    {
+      "path": "polymyth/modulecanon/index.html",
+      "sha256": "aaf66212f675611b9672d1faab526f1aa7f6aaf70c80facdca9f28294f51d8d6",
+      "bytes": 402455
+    },
+    {
+      "path": "polymyth/modulecanon/thank-you-maam.json",
+      "sha256": "feba8797e71c0a73d788e785f11631a1af9c0d0934ddabd508cd582643ddceb4",
+      "bytes": 818764
+    }
+  ],
+  "scope": "Current-source retrieval, packet generation, explicit state and structural runtime failure tests",
+  "live_model_playthrough_executed": false,
+  "external_chat_host_invocation_verified": false,
+  "semantic_gameplay_certified": false
+}

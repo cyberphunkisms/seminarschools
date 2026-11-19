@@ -4,6 +4,8 @@
   if (window.__polymythcalDiscoveryMounted) return;
   window.__polymythcalDiscoveryMounted = true;
   const CORE = window.PolymythcalDiscoveryCore;
+  const POLICY = window.PolymythcalPolicy;
+  if (!POLICY) throw new Error('Calendar availability policy did not load');
   if (!CORE) throw new Error('Polymythcal discovery core did not load');
 
   const PAGE_SIZE = 24;
@@ -15,6 +17,7 @@
   const surface = document.body.dataset.pmdSurface || 'main';
   const focusedRoute = document.body.dataset.pmRoute || '';
   const defaultContent = document.body.dataset.pmDefaultContent || '';
+  const localAgenda = document.body.dataset.pmdLanding === 'local-agenda';
   const FOCUSED_ROUTES = Object.freeze(['writingclub', 'writingkids', 'writingjuniors', 'writingteens', 'writinggrads', 'university', 'philosophy', 'humanities', 'cfps', 'lectures', 'fellowships']);
   const ROUTE_LABELS = Object.freeze(locale === 'fr' ? {
     writingclub: 'Club d’écriture', writingkids: 'Écriture : enfants', writingjuniors: 'Écriture : juniors', writingteens: 'Écriture : adolescents', writinggrads: 'Écriture : cycles supérieurs', university: 'Université', philosophy: 'Philosophie', humanities: 'Sciences humaines', cfps: 'Appels à contributions', lectures: 'Conférences', fellowships: 'Bourses',
@@ -26,11 +29,11 @@
     : { confirmed: 'Confirmed', unconfirmed: 'Unconfirmed' });
   const LIFECYCLE_LABELS = Object.freeze(locale === 'fr' ? {
     'missing-on-source': 'Absent de la source', postponed: 'Reporté', rescheduled: 'Reprogrammé',
-    cancelled: 'Annulé ou suspendu', 'sold-out': 'Complet', 'registration-closed': 'Inscriptions fermées',
+    paused: 'Programme en pause', cancelled: 'Annulé', 'sold-out': 'Complet', 'registration-closed': 'Inscriptions fermées',
     superseded: 'Remplacé', archived: 'Archivé',
   } : {
     'missing-on-source': 'Missing on source', postponed: 'Postponed', rescheduled: 'Rescheduled',
-    cancelled: 'Cancelled or paused', 'sold-out': 'Sold out', 'registration-closed': 'Registration closed',
+    paused: 'Programme paused', cancelled: 'Cancelled', 'sold-out': 'Sold out', 'registration-closed': 'Registration closed',
     superseded: 'Superseded', archived: 'Archived',
   });
   const DESTINATION_LABELS = Object.freeze(locale === 'fr' ? {
@@ -60,10 +63,10 @@
   const COPY = Object.freeze(locale === 'fr' ? {
     loading: 'Chargement des fiches', unavailable: 'Les fiches sont temporairement indisponibles', unavailableHelp: 'Actualisez la page ou utilisez les fils du calendrier pendant l’indisponibilité des données.', retry: 'Réessayer',
     noResults: 'Aucune fiche ne correspond à cette vue', noResultsHelp: 'Retirez un filtre ou effacez la recherche pour élargir les résultats.', noFilters: 'Aucun filtre sélectionné', filtersSelected: count => `${count} sélectionné${count === 1 ? '' : 's'}`,
-    results: count => `${count.toLocaleString(UI_LOCALE)} ${count === 1 ? 'fiche' : 'fiches'}`, groups: (eventCount, groupCount) => `${eventCount.toLocaleString(UI_LOCALE)} fiches dans ${groupCount.toLocaleString(UI_LOCALE)} groupes de résultats`, showing: (first, last, total) => `Affichage de ${first.toLocaleString(UI_LOCALE)} à ${last.toLocaleString(UI_LOCALE)} sur ${total.toLocaleString(UI_LOCALE)}`, calendarShowing: (monthCount, total, month) => `${monthCount.toLocaleString(UI_LOCALE)} en ${month} · ${total.toLocaleString(UI_LOCALE)} correspondance${total === 1 ? '' : 's'} au total`,
-    matched: (field, value) => `Correspondance — ${field} : ${value}`, remove: label => `Retirer ${label}`, clearAll: 'Tout effacer', reviewMore: count => `Voir ${count} autre${count === 1 ? '' : 's'} dans les filtres de recherche`, scope: label => `Calendrier ciblé : ${label}`, details: 'Détails', source: 'Fiche source', official: 'Page officielle', officialSeries: 'Page officielle de la série', officialEvent: 'Page officielle de l’événement', sourceEvent: 'Page source de l’événement', noVerifiedLink: 'Aucun lien public vérifié n’est disponible.', datePending: 'Date confirmée à venir', timePending: 'Heure non publiée', timeNotApplicable: 'Heure sans objet', allDay: 'Toute la journée', estimatedDate: value => `Date estimée : ${value}`, approximateTime: value => `Environ ${value}`, estimatedTime: value => `Heure estimée : ${value}`, placePending: 'Lieu non publié', checked: 'Dernière vérification', filters: 'Filtres', viewResults: count => `Voir ${count.toLocaleString(UI_LOCALE)} résultats`, compactResults: count => `${count.toLocaleString(UI_LOCALE)} résultat${count === 1 ? '' : 's'}`, page: number => `Page ${number}`, previous: 'Précédent', next: 'Suivant', today: 'Aujourd’hui', previousMonth: 'Mois précédent', nextMonth: 'Mois suivant', showMoreDay: count => `Afficher ${count} de plus`, showFewerDay: 'Afficher moins', seriesOccurrences: count => `${count.toLocaleString(UI_LOCALE)} occurrence${count === 1 ? '' : 's'}`, matchingOccurrences: (matching, total) => `${matching.toLocaleString(UI_LOCALE)} occurrence${matching === 1 ? '' : 's'} correspondante${matching === 1 ? '' : 's'} sur ${total.toLocaleString(UI_LOCALE)}`, openOccurrences: 'Afficher les occurrences', exact: 'mot exact', phrase: 'expression', prefix: 'préfixe de mot',
+    results: count => `${count.toLocaleString(UI_LOCALE)} ${count === 1 ? 'fiche' : 'fiches'}`, groups: (eventCount, groupCount) => `${eventCount.toLocaleString(UI_LOCALE)} fiches dans ${groupCount.toLocaleString(UI_LOCALE)} groupes de résultats`, showing: (first, last, total) => `Affichage de ${first.toLocaleString(UI_LOCALE)} à ${last.toLocaleString(UI_LOCALE)} sur ${total.toLocaleString(UI_LOCALE)}`, calendarShowing: (monthCount, total, month) => `${monthCount.toLocaleString(UI_LOCALE)} datées en ${month} · ${total.toLocaleString(UI_LOCALE)} fiches datées au total`,
+    matched: (field, value) => `Correspondance — ${field} : ${value}`, remove: label => `Retirer ${label}`, clearAll: 'Tout effacer', reviewMore: count => `Voir ${count} autre${count === 1 ? '' : 's'} dans les filtres de recherche`, scope: label => `Calendrier ciblé : ${label}`, details: 'Détails', source: 'Fiche source', official: 'Page officielle', officialSeries: 'Page officielle de la série', officialEvent: 'Page officielle de l’événement', sourceEvent: 'Page source de l’événement', noVerifiedLink: 'Aucun lien public vérifié n’est disponible.', datePending: 'Date confirmée à venir', timePending: 'Heure non publiée', timeNotApplicable: 'Heure sans objet', allDay: 'Toute la journée', estimatedDate: value => `Date estimée : ${value}`, approximateTime: value => `Environ ${value}`, estimatedTime: value => `Heure estimée : ${value}`, placePending: 'Lieu non publié', checked: 'Dernière vérification', filters: 'Filtres', viewResults: count => `Voir ${count.toLocaleString(UI_LOCALE)} résultats`, compactResults: count => `${count.toLocaleString(UI_LOCALE)} résultat${count === 1 ? '' : 's'}`, page: number => `Page ${number}`, previous: 'Précédent', next: 'Suivant', today: 'Aujourd’hui', previousMonth: 'Mois précédent', nextMonth: 'Mois suivant', showMoreDay: count => `Afficher ${count} de plus`, showFewerDay: 'Afficher moins', seriesOccurrences: count => `${count.toLocaleString(UI_LOCALE)} occurrence${count === 1 ? '' : 's'}`, matchingOccurrences: (matching, total) => `${matching.toLocaleString(UI_LOCALE)} occurrence${matching === 1 ? '' : 's'} correspondante${matching === 1 ? '' : 's'} sur ${total.toLocaleString(UI_LOCALE)}`, openOccurrences: 'Afficher les occurrences', exact: 'mot exact', phrase: 'expression', prefix: 'préfixe de mot', form: 'forme du mot',
   } : {
-    loading: 'Loading listings', unavailable: 'Listings are temporarily unavailable', unavailableHelp: 'Refresh the page or use the calendar feeds while the data is unavailable.', retry: 'Try again', noResults: 'No listings match this view', noResultsHelp: 'Remove one filter or clear the search to widen the results.', noFilters: 'No filters selected', filtersSelected: count => `${count} selected`, results: count => `${count.toLocaleString(UI_LOCALE)} ${count === 1 ? 'listing' : 'listings'}`, groups: (eventCount, groupCount) => `${eventCount.toLocaleString(UI_LOCALE)} listings in ${groupCount.toLocaleString(UI_LOCALE)} result groups`, showing: (first, last, total) => `Showing ${first.toLocaleString(UI_LOCALE)}–${last.toLocaleString(UI_LOCALE)} of ${total.toLocaleString(UI_LOCALE)}`, calendarShowing: (monthCount, total, month) => `${monthCount.toLocaleString(UI_LOCALE)} in ${month} · ${total.toLocaleString(UI_LOCALE)} matching overall`, matched: (field, value) => `Matched ${field}: ${value}`, remove: label => `Remove ${label}`, clearAll: 'Clear all', reviewMore: count => `Review ${count} more in Research filters`, scope: label => `Focused calendar: ${label}`, details: 'Details', source: 'Source record', official: 'Official page', officialSeries: 'Official series page', officialEvent: 'Official event page', sourceEvent: 'Source event page', noVerifiedLink: 'No verified public link is available.', datePending: 'Awaiting confirmed date', timePending: 'Time unpublished', timeNotApplicable: 'Time not applicable', allDay: 'All day', estimatedDate: value => `Estimated date: ${value}`, approximateTime: value => `Approx. ${value}`, estimatedTime: value => `Estimated time: ${value}`, placePending: 'Location unpublished', checked: 'Last checked', filters: 'Filters', viewResults: count => `View ${count.toLocaleString(UI_LOCALE)} results`, compactResults: count => `${count.toLocaleString(UI_LOCALE)} ${count === 1 ? 'result' : 'results'}`, page: number => `Page ${number}`, previous: 'Previous', next: 'Next', today: 'Today', previousMonth: 'Previous month', nextMonth: 'Next month', showMoreDay: count => `Show ${count} more`, showFewerDay: 'Show fewer', seriesOccurrences: count => `${count.toLocaleString(UI_LOCALE)} ${count === 1 ? 'occurrence' : 'occurrences'}`, matchingOccurrences: (matching, total) => `${matching.toLocaleString(UI_LOCALE)} matching of ${total.toLocaleString(UI_LOCALE)} occurrences`, openOccurrences: 'Show occurrences', exact: 'exact wording', phrase: 'phrase', prefix: 'word prefix',
+    loading: 'Loading listings', unavailable: 'Listings are temporarily unavailable', unavailableHelp: 'Refresh the page or use the calendar feeds while the data is unavailable.', retry: 'Try again', noResults: 'No listings match this view', noResultsHelp: 'Remove one filter or clear the search to widen the results.', noFilters: 'No filters selected', filtersSelected: count => `${count} selected`, results: count => `${count.toLocaleString(UI_LOCALE)} ${count === 1 ? 'listing' : 'listings'}`, groups: (eventCount, groupCount) => `${eventCount.toLocaleString(UI_LOCALE)} listings in ${groupCount.toLocaleString(UI_LOCALE)} result groups`, showing: (first, last, total) => `Showing ${first.toLocaleString(UI_LOCALE)}–${last.toLocaleString(UI_LOCALE)} of ${total.toLocaleString(UI_LOCALE)}`, calendarShowing: (monthCount, total, month) => `${monthCount.toLocaleString(UI_LOCALE)} dated in ${month} · ${total.toLocaleString(UI_LOCALE)} dated overall`, matched: (field, value) => `Matched ${field}: ${value}`, remove: label => `Remove ${label}`, clearAll: 'Clear all', reviewMore: count => `Review ${count} more in Research filters`, scope: label => `Focused calendar: ${label}`, details: 'Details', source: 'Source record', official: 'Official page', officialSeries: 'Official series page', officialEvent: 'Official event page', sourceEvent: 'Source event page', noVerifiedLink: 'No verified public link is available.', datePending: 'Awaiting confirmed date', timePending: 'Time unpublished', timeNotApplicable: 'Time not applicable', allDay: 'All day', estimatedDate: value => `Estimated date: ${value}`, approximateTime: value => `Approx. ${value}`, estimatedTime: value => `Estimated time: ${value}`, placePending: 'Location unpublished', checked: 'Last checked', filters: 'Filters', viewResults: count => `View ${count.toLocaleString(UI_LOCALE)} results`, compactResults: count => `${count.toLocaleString(UI_LOCALE)} ${count === 1 ? 'result' : 'results'}`, page: number => `Page ${number}`, previous: 'Previous', next: 'Next', today: 'Today', previousMonth: 'Previous month', nextMonth: 'Next month', showMoreDay: count => `Show ${count} more`, showFewerDay: 'Show fewer', seriesOccurrences: count => `${count.toLocaleString(UI_LOCALE)} ${count === 1 ? 'occurrence' : 'occurrences'}`, matchingOccurrences: (matching, total) => `${matching.toLocaleString(UI_LOCALE)} matching of ${total.toLocaleString(UI_LOCALE)} occurrences`, openOccurrences: 'Show occurrences', exact: 'exact wording', phrase: 'phrase', prefix: 'word prefix', form: 'word form',
   });
 
   const TEXT = Object.freeze(locale === 'fr' ? {
@@ -77,8 +80,8 @@
   });
 
   const FIELD_LABELS = Object.freeze(locale === 'fr'
-    ? { title: 'titre', aliases: 'terme associé', description: 'description', people: 'personne', organizer: 'organisme', place: 'lieu', topics: 'sujet', format: 'forme' }
-    : { title: 'title', aliases: 'known term', description: 'description', people: 'person', organizer: 'organizer', place: 'place', topics: 'topic', format: 'format' });
+    ? { title: 'titre', aliases: 'terme associé', description: 'description', people: 'personne', organizer: 'organisme', place: 'lieu', topics: 'sujet', format: 'forme', prompt: 'consigne', eligibility: 'admissibilité', fee: 'frais', limits: 'format demandé', genres: 'forme', themes: 'thème' }
+    : { title: 'title', aliases: 'known term', description: 'description', people: 'person', organizer: 'organizer', place: 'place', topics: 'topic', format: 'format', prompt: 'brief', eligibility: 'eligibility', fee: 'fee', limits: 'length / format', genres: 'form', themes: 'theme' });
 
   const AXIS_LABELS = Object.freeze(locale === 'fr' ? {
     kind: 'Assister ou postuler', date: 'Quand', what: 'Quoi', places: 'Où', topics: 'Sujets', formats: 'En ligne ou en personne', audiences: 'Public', statuses: 'État de la fiche', presence: 'Qui est présent', academicForms: 'Forme universitaire', artsFormats: 'Forme artistique', participationFormats: 'Forme de participation', civicFormats: 'Forme civique, juridique et syndicale', communityFormats: 'Forme communautaire, caritative, patrimoniale et locale', digitalFormats: 'Média en direct et forme numérique', programFormats: 'Forme de cours et de programme', grades: 'Niveau', celestialKinds: 'Type de phénomène céleste',
@@ -100,14 +103,14 @@
     { value: '7d', label: 'Next 7 days' }, { value: '30d', label: 'Next 30 days' }, { value: 'all', label: 'All dates' },
   ]);
 
-  const COMMON_AXES = Object.freeze(['kind', 'date', 'places', 'topics', 'audiences', 'formats']);
+  const COMMON_AXES = Object.freeze(['topics', 'audiences', 'formats']);
   const REQUIRED_PUBLIC_FACETS = Object.freeze(['kind', 'what', 'places', 'topics', 'formats', 'audiences', 'statuses']);
-  const MONITORING_AXES = Object.freeze(['kind', 'places', 'topics', 'audiences', 'formats']);
+  const MONITORING_AXES = Object.freeze(['topics', 'audiences', 'formats']);
   const RESEARCH_SPECIALIST_ORDER = Object.freeze([
     'what', 'celestialKinds', 'presence', 'academicForms', 'artsFormats', 'participationFormats',
     'civicFormats', 'communityFormats', 'digitalFormats', 'programFormats', 'grades', 'statuses',
   ]);
-  const RESEARCH_ORDER = Object.freeze([...COMMON_AXES, ...RESEARCH_SPECIALIST_ORDER]);
+  const RESEARCH_ORDER = Object.freeze(['kind','date','places',...COMMON_AXES, ...RESEARCH_SPECIALIST_ORDER]);
   const RESEARCH_ONLY_AXES = Object.freeze([
     'celestialKinds', 'presence', 'academicForms', 'artsFormats', 'participationFormats',
     'civicFormats', 'communityFormats', 'digitalFormats', 'programFormats', 'grades',
@@ -127,14 +130,17 @@
   const state = {
     q: '', date: 'upcoming', facets: Object.create(null), sort: surface === 'monitoring' ? 'checked' : 'soonest',
     sortExplicit: false, kindExplicitAll: false, view: 'list', month: '', page: 1,
+    purpose: '', sky: 'occurrences', scope: 'all', promptStatus: '', genre: '', theme: '',
   };
 
   let payload = null;
   let events = [];
   let filteredEvents = [];
   let resultGroups = [];
+  let nextSeriesOccurrences = new Map();
   let axes = new Map();
   let searchTimer = null;
+  const activeFetchControllers = new Set();
   let activeFetchController = null;
   let loadGeneration = 0;
   let pageIsHiding = false;
@@ -144,6 +150,7 @@
   let activeQueryInvalid = false;
   let activeQueryMatchCount = 0;
   let activeToday = null;
+  let activeNow = Date.now();
   let loadFailed = false;
   const expandedDays = new Set();
 
@@ -336,6 +343,189 @@
     return CORE.safeHttpUrl(rawUrl, window.location.origin);
   }
 
+  function tr(en, fr) { return locale === 'fr' ? fr : en; }
+
+  function submissionLabel(key) {
+    return ({ promptStatus: tr('Brief', 'Consigne'), genre: tr('Medium', 'Forme'), theme: tr('Theme', 'Thème') })[key] || key;
+  }
+
+  function submissionValueLabel(key, value) {
+    return key === 'promptStatus' ? ({ verified: tr('Brief available', 'Consigne disponible'), themed: tr('Themed call', 'Appel thématique'), 'open-topic': tr('Open topic', 'Sujet libre'), unknown: tr('Brief not recorded', 'Consigne non enregistrée') })[value] || value : locale === 'fr' ? (SUBMISSION_TRANSLATIONS[normalizeText(value)] || titleCase(value)) : titleCase(value);
+  }
+
+  function hasPrompt(event) {
+    return ['themed', 'open-topic'].includes(event.submission?.prompt_status) && Boolean(event.submission?.prompt);
+  }
+
+  function submissionPasses(event) {
+    if (state.scope === 'prompt' && !hasPrompt(event)) return false;
+    if (state.promptStatus === 'verified' && !hasPrompt(event)) return false;
+    if (state.promptStatus && state.promptStatus !== 'verified' && (event.submission?.prompt_status || 'unknown') !== state.promptStatus) return false;
+    if (state.genre && !asArray(event.submission?.genres).some(value => normalizeText(value) === normalizeText(state.genre))) return false;
+    if (state.theme && !asArray(event.submission?.themes).some(value => normalizeText(value) === normalizeText(state.theme))) return false;
+    return true;
+  }
+
+  function officialUrl(event) {
+    const priority = { application: 0, submission: 0, registration: 1, tickets: 1, detail: 2, source: 3 };
+    const actions = asArray(event.actions).filter(action => action?.kind !== 'details').sort((a, b) => (priority[a.kind] ?? 4) - (priority[b.kind] ?? 4));
+    for (const action of actions) {
+      const url = safeUrl(action.url);
+      if (url && new URL(url).origin !== window.location.origin) return url;
+    }
+    const briefSource = hasPrompt(event) ? safeUrl(event.submission.source_url) : '';
+    return briefSource && new URL(briefSource).origin !== window.location.origin ? briefSource : '';
+  }
+
+  function displayTitle(event) {
+    // The source title remains intact in the full record and Quick look. The
+    // chronology already supplies the local date; do not repeat a UTC date here.
+    return event.facets.what?.includes('event:celestial-occurrence')
+      ? event.title.replace(/\s*[—–-]\s*\d{4}-\d{2}-\d{2}\s*$/, '') : event.title;
+  }
+
+  function titleMarkup(event, label = displayTitle(event)) {
+    const url = officialUrl(event);
+    return url
+      ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" lang="${escapeHtml(eventLanguage(event))}">${escapeHtml(label)} <span aria-hidden="true">↗</span><span class="visually-hidden">${tr(' (official site, opens in a new tab)', ' (site officiel, nouvel onglet)')}</span></a>`
+      : `<span lang="${escapeHtml(eventLanguage(event))}">${escapeHtml(label)}</span>`;
+  }
+
+  function submissionMarkup(event, full = false) {
+    if (!POLICY.isOpportunity(event)) return '';
+    const item = event.submission || {};
+    const recorded = hasPrompt(event);
+    const prompt = recorded ? (full || item.prompt.length < 280 ? item.prompt : item.prompt.slice(0, 277).trim() + '…') : '';
+    const facts = [['eligibility', tr('Who', 'Pour qui')], ['fee', tr('Fee', 'Frais')], ['limits', tr('Length / format', 'Longueur / format')], ['genres',tr('Forms and categories','Formes et catégories')], ['themes',tr('Themes','Thèmes')], ['exclusions',tr('Exclusions','Exclusions')]];
+    return `${recorded ? `<div class="pmd-prompt-excerpt"><strong>${escapeHtml(submissionValueLabel('promptStatus', item.prompt_status))}</strong> <small>${tr('Brief checked', 'Consigne vérifiée le')} ${escapeHtml(item.checked_on)}</small><p>${escapeHtml(prompt)}</p></div>` : `<p class="pmd-prompt-unknown">${tr('Brief not yet recorded. Check the official call.', 'Consigne non enregistrée. Consultez l’appel officiel.')}</p>`}<div class="pmd-submission-facts">${facts.filter(([key]) => item[key]).map(([key, label]) => `<span><strong>${label}</strong> ${escapeHtml(item[key])}</span>`).join('')}</div>`;
+  }
+
+  function domainMarkup(event) {
+    const url = officialUrl(event);
+    return url ? `<span class="pmd-result-domain">${escapeHtml(new URL(url).hostname.replace(/^www\./, ''))} · ${tr('opens in a new tab', 'nouvel onglet')}</span>` : '';
+  }
+
+  function selectMarkup(id, label, options, chosen, attribute) {
+    return `<label class="pmd-quick-field" for="${id}"><span>${escapeHtml(label)}</span><select id="${id}" ${attribute}>${options.map(option => `<option value="${escapeHtml(option.value)}"${option.value === chosen ? ' selected' : ''}>${escapeHtml(option.label)}</option>`).join('')}</select></label>`;
+  }
+
+  function currentPurpose() {
+    return state.purpose === 'sky' ? 'sky' : selectedFor('kind').has('apply') ? 'apply' : selectedFor('kind').has('attend') ? 'attend' : 'all';
+  }
+
+  function skyFacets() {
+    // The Sky selector owns these restrictions. Ordinary facet choices remain
+    // independent so changing purpose/category cannot erase a visitor's filters.
+    const facets = { kind: new Set(['attend']) };
+    if (state.sky === 'astrology' || state.sky === 'astronomy') {
+      const values = taxonomyValuesMatching('topics', state.sky === 'astrology' ? /astrolog/ : /astronom/);
+      facets.topics = new Set(values);
+    } else if (state.sky === 'observances') {
+      facets.what = new Set(['event:seasonal-observance', 'event:ritual-observance']);
+    } else {
+      facets.what = new Set(['event:celestial-occurrence']);
+      const kind = { moon: 'moon-phase', eclipse: 'eclipse', meteor: 'meteor-shower' }[state.sky];
+      if (kind) facets.celestialKinds = new Set([kind]);
+    }
+    return facets;
+  }
+
+  function skyPasses(event) {
+    if (state.purpose !== 'sky') return true;
+    const facets = skyFacets();
+    if (facets.topics && !facets.topics.size) return false;
+    return CORE.matchesFacets(event, facets);
+  }
+
+  const FORM_VALUES = new Set(['poetry','poem','poems','fiction','short fiction','short story','short stories','flash fiction','nonfiction','non-fiction','creative nonfiction','essay','essays','writing','art','visual art','photography','film','video','music','drama','play','plays','screenplay','screenwriting','prose','hybrid','mixed media','translation','comics','asl','art criticism','critical essay','panel proposal','research paper proposal','roundtable proposal','short film','workshop proposal','academic essay','audio storytelling','comic','creative representation','creative writing','criticism','haiku','heritage interpretation','historical fiction','historical research','literary writing','long-form fiction','mythology-inspired fiction','novel','oratory','persuasive speech','playwriting','podcast','tanka','travel writing']);
+  const SUBMISSION_TRANSLATIONS = {"asl":"Langue des signes américaine","art criticism":"Critique d’art","critical essay":"Essai critique","panel proposal":"Proposition de table ronde","research paper proposal":"Proposition de communication","roundtable proposal":"Proposition de table ronde","short film":"Court métrage","workshop proposal":"Proposition d’atelier","academic essay":"Dissertation","audio storytelling":"Récit audio","comic":"Bande dessinée","comics":"Bandes dessinées","creative representation":"Représentation créative","creative writing":"Écriture créative","criticism":"Critique","haiku":"Haïku","heritage interpretation":"Interprétation du patrimoine","historical fiction":"Fiction historique","historical research":"Recherche historique","literary writing":"Écriture littéraire","long-form fiction":"Fiction longue","mythology-inspired fiction":"Fiction mythologique","novel":"Roman","oratory":"Art oratoire","persuasive speech":"Discours persuasif","playwriting":"Écriture dramatique","podcast":"Balado","tanka":"Tanka","travel writing":"Récit de voyage","video":"Vidéo","animals":"Animaux","architecture":"Architecture","belonging":"Appartenance","collective action":"Action collective","community change":"Transformation communautaire","conflict":"Conflit","displacement":"Déplacement","environment":"Environnement","failure":"Échec","history":"Histoire","housing":"Logement","inequality":"Inégalité","labour":"Travail","landscape":"Paysage","migration":"Migration","movement":"Mouvement","nostalgia":"Nostalgie","people":"Personnes","personal perspective":"Point de vue personnel","personal transitions":"Transitions personnelles","portraits":"Portraits","repeating history":"Répétition de l’histoire","sport":"Sport","street life":"Vie dans la rue","success":"Réussite","travel":"Voyage","war":"Guerre","work":"Travail", poetry:'Poésie', fiction:'Fiction', 'short fiction':'Fiction courte', 'short story':'Nouvelle', 'short stories':'Nouvelles', 'flash fiction':'Fiction très courte', nonfiction:'Non-fiction', 'non-fiction':'Non-fiction', 'creative nonfiction':'Non-fiction créative', essay:'Essai', essays:'Essais', writing:'Écriture', art:'Art', 'visual art':'Arts visuels', photography:'Photographie', film:'Cinéma', music:'Musique', drama:'Théâtre', prose:'Prose', hybrid:'Hybride', 'mixed media':'Techniques mixtes', translation:'Traduction', memory:'Mémoire', memories:'Souvenirs', home:'Chez soi', journeys:'Voyages', journey:'Voyage', nature:'Nature', identity:'Identité', community:'Communauté', love:'Amour', 'open topic':'Sujet libre' };
+
+  function renderQuickControls() {
+    const purpose = currentPurpose();
+    $$('[data-purpose]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.purpose === purpose)));
+    const root = $('#pmdQuickFilters');
+    if (root) {
+      const chosen = [...selectedFor('places')];
+      const options = [{ value:'', label:tr('Anywhere','Partout') }, ...(chosen.length > 1 ? [{value:'__multiple',label:tr('Multiple places','Plusieurs lieux')}] : []), ...(axes.get('places')?.options || [])];
+      root.innerHTML = (surface === 'monitoring' ? '' : selectMarkup('pmdQuickDate', tr('When','Quand'), DATE_OPTIONS, state.date, 'data-quick-axis="date"')) + selectMarkup('pmdQuickPlace', tr('Where','Où'), options, chosen.length > 1 ? '__multiple' : chosen[0] || '', 'data-quick-axis="places"');
+    }
+    const scope = $('#pmdSearchScope');
+    if (scope) {
+      scope.hidden = purpose !== 'apply';
+      scope.innerHTML = scope.hidden ? '' : selectMarkup('pmdScopeSelect', tr('Search in','Chercher dans'), [{value:'all',label:tr('All details','Toute la fiche')},{value:'prompt',label:tr('Prompt text','Consignes')}], state.scope, 'data-scope-select');
+    }
+    const promptRoot = $('#pmdPromptControls');
+    if (promptRoot) {
+      promptRoot.hidden = purpose !== 'apply';
+      if (!promptRoot.hidden) {
+        const candidates = events.filter(event => POLICY.isOpportunity(event) && routeMatches(event) && eventMatchesDate(event) && CORE.matchesFacets(event,state.facets));
+        const covered = candidates.filter(hasPrompt).length;
+        const select = (key, values) => selectMarkup('pmdPrompt-' + key, submissionLabel(key), [{value:'',label:tr('Any','Tous')}, ...values.map(value => ({value,label:submissionValueLabel(key,value)}))],state[key],`data-submission-filter="${key}"`);
+        const forms = [...new Set(candidates.flatMap(event => asArray(event.submission?.genres).map(normalizeText)).filter(value => FORM_VALUES.has(value)))].sort();
+        if (state.genre && !forms.includes(state.genre)) forms.push(state.genre);
+        const themes = [...new Set(candidates.flatMap(event => asArray(event.submission?.themes)))].sort();
+        if (state.theme && !themes.includes(state.theme)) themes.push(state.theme);
+        promptRoot.innerHTML = `<div class="pmd-prompt-filters">${select('promptStatus',['verified','themed','open-topic','unknown'])}${select('genre',forms)}${select('theme',themes)}</div><p class="pmd-help">${tr(`${covered} of ${candidates.length} matching opportunities have a sourced brief. All details also includes listings whose brief has not been recorded.`,`${covered} possibilités sur ${candidates.length} ont une consigne sourcée. Toute la fiche inclut aussi les appels sans consigne enregistrée.`)}</p>`;
+      }
+    }
+    const sky = $('#pmdSkyControls');
+    if (sky) {
+      sky.hidden = purpose !== 'sky';
+      sky.innerHTML = sky.hidden ? '' : selectMarkup('pmdSkySelect',tr('Explore','Explorer'),[['occurrences',tr('All sky events','Tous les phénomènes')],['moon',tr('Moon phases','Phases de la Lune')],['eclipse',tr('Eclipses','Éclipses')],['meteor',tr('Meteor showers','Pluies de météores')],['astronomy',tr('Astronomy events','Événements d’astronomie')],['astrology',tr('Astrology & symbolism','Astrologie et symbolisme')],['observances',tr('Seasons & observances','Saisons et célébrations')]].map(([value,label])=>({value,label})),state.sky,'data-sky-select');
+    }
+    const counter = $('#pmdActiveFilterCount');
+    if (counter) { const count = countSelections(); counter.textContent = count ? ` (${count})` : ''; }
+  }
+
+  function setPurpose(value) {
+    if (value === currentPurpose()) return;
+    window.clearTimeout(searchTimer);
+    state.purpose = value;
+    state.kindExplicitAll = value === 'all';
+    setFacet('kind', value === 'all' ? [] : [value === 'apply' ? 'apply' : 'attend']);
+    const compatibleWhat = [...selectedFor('what')].filter(item => value === 'all' || item.startsWith(value === 'apply' ? 'opportunity:' : 'event:'));
+    setFacet('what',compatibleWhat);
+    if (value !== 'apply') { state.scope='all'; state.promptStatus=''; state.genre=''; state.theme=''; }
+    if (value === 'sky') state.sky='occurrences';
+    state.page=1;
+    renderAll({history:'push'});
+    $(`[data-purpose="${value}"]`)?.focus({preventScroll:true});
+  }
+
+  function setSkyCategory(value) {
+    state.purpose='sky'; state.sky=value;
+    setFacet('kind',['attend']);
+    state.page=1;
+    if (['moon','eclipse','meteor'].includes(value) && !axes.has('celestialKinds')) { writeUrl('push'); loadData(); return; }
+    renderAll({history:'push',focus:{id:'pmdSkySelect'}});
+  }
+
+  let previewOpener = null;
+  function openPreview(id, opener) {
+    const event = events.find(item => item.id === id);
+    if (!event) return;
+    let dialog = $('#pmdPreview');
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.id = 'pmdPreview'; dialog.className = 'pmd-preview-dialog';
+      dialog.setAttribute('aria-labelledby', 'pmdPreviewTitle');
+      document.body.append(dialog);
+      dialog.addEventListener('close', () => previewOpener?.isConnected && previewOpener.focus());
+      dialog.addEventListener('click', click => { if (click.target === dialog) dialog.close(); });
+    }
+    const wasOpen = dialog.open;
+    if (!wasOpen) previewOpener = opener;
+    const item = event.submission;
+    const group = resultGroups.find(group => group.type === 'series' && group.events.some(item => item.id === id));
+    const occurrences = group?.occurrences?.length ? `<section class="pmd-preview-occurrences"><h3>${tr('Occurrences','Séances')}</h3><ul>${group.occurrences.map(item => `<li>${titleMarkup(item)}<p>${escapeHtml(displayDate(item))} · ${escapeHtml(displayTime(item))}</p>${previewButton(item)}</li>`).join('')}</ul></section>` : '';
+    const source = hasPrompt(event) ? safeUrl(item.source_url) : '';
+    dialog.innerHTML = `<div class="pmd-preview-head"><span>${tr('Quick look', 'Aperçu')}</span><button type="button" class="pmd-preview-close" data-close-preview aria-label="${tr('Close preview', 'Fermer l’aperçu')}">×</button></div><article class="pmd-preview-body pm-event-card pmd-preview-record" data-event-id="${escapeHtml(event.id)}"><h2 id="pmdPreviewTitle">${escapeHtml(event.title)}</h2><p>${escapeHtml(displayDate(event))} · ${escapeHtml(displayTime(event))}</p><p>${escapeHtml(displayPlace(event))}</p>${submissionMarkup(event, true)}${descriptionMarkup(event, event.description)}${decisionSummary(event)}<p class="pmd-card-trust">${escapeHtml(trustLine(event))}</p>${source ? `<p><a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${tr('Brief source', 'Source de la consigne')} ↗</a> · ${tr('Checked', 'Vérifié le')} ${escapeHtml(item.checked_on)}</p>` : ''}${eventActions(event)}${occurrences}</article>`;
+    dialog.dataset.eventId = event.id;
+    document.dispatchEvent(new CustomEvent('polymythcal:preview',{detail:{id:event.id}}));
+    if (!dialog.open) dialog.showModal();
+    else dialog.querySelector('[data-close-preview]')?.focus();
+  }
+
   function axisLabel(key) {
     return axes.get(key)?.label || AXIS_LABELS[key] || titleCase(key);
   }
@@ -355,6 +545,7 @@
 
   function searchMatch(event, terms) {
     return CORE.searchMatch(event, terms, {
+      scope: state.scope,
       fieldLabels: FIELD_LABELS,
       matchLabels: { exact: COPY.exact, phrase: COPY.phrase, prefix: COPY.prefix }
     });
@@ -376,7 +567,7 @@
     }
     const controlledWords = locale === 'fr'
       ? ['celeste', 'astronomie', 'astrologie', 'eclipse', 'festival', 'atelier', 'conference', 'spectacle']
-      : ['celestial', 'astronomy', 'astrology', 'eclipse', 'festival', 'workshop', 'conference', 'performance'];
+      : ['celestial', 'astronomy', 'astrology', 'eclipse', 'festival', 'workshop', 'conference', 'performance', 'poetry', 'fiction', 'photography', 'residency', 'scholarship', 'essay'];
     for (const word of controlledWords) {
       vocabulary.set(word, titleCase(word));
     }
@@ -396,7 +587,13 @@
     const params = new URLSearchParams(window.location.search);
     const requestedRoute = String(params.get('route') || '');
     routeScope = focusedRoute || (FOCUSED_ROUTES.includes(requestedRoute) ? requestedRoute : '');
+    state.purpose = params.get('purpose') === 'sky' ? 'sky' : '';
+    state.sky = ['occurrences','moon','eclipse','meteor','astronomy','astrology','observances'].includes(params.get('sky')) ? params.get('sky') : 'occurrences';
     state.q = String(params.get('q') || '').trim().slice(0, 240);
+    state.scope = params.get('scope') === 'prompt' ? 'prompt' : 'all';
+    state.promptStatus = ['themed', 'open-topic', 'unknown', 'verified'].includes(params.get('promptStatus')) ? params.get('promptStatus') : '';
+    if (state.promptStatus === 'unknown') state.scope = 'all';
+    for (const key of ['genre', 'theme']) state[key] = String(params.get(key) || '').slice(0, 100);
     state.date = surface === 'monitoring' ? 'all' : (DATE_OPTIONS.some(option => option.value === params.get('date')) ? params.get('date') : 'upcoming');
     const rawSort = params.get('sort');
     state.sort = validSort(rawSort);
@@ -428,6 +625,17 @@
     }
     if (params.get('content') === 'events') selectedFor('kind').add('attend');
     if (params.get('content') === 'opportunities') selectedFor('kind').add('apply');
+    if (state.scope === 'prompt' || state.promptStatus || state.genre || state.theme) state.facets.kind = new Set(['apply']);
+    // Start broadly. Place and date restrictions are choices, not hidden defaults.
+    if (!state.purpose && selectedFor('what').has('event:celestial-occurrence')) state.purpose='sky';
+    if (state.purpose === 'sky' && params.get('skyFilters') !== 'independent') {
+      // Older URLs serialized the Sky preset into ordinary facets. Remove only
+      // its redundant values so changing that preset cannot leave an old one
+      // active. New URLs mark explicit filters to preserve their ownership.
+      for (const [key, values] of Object.entries(skyFacets())) {
+        if (key !== 'kind') for (const value of values) selectedFor(key).delete(value);
+      }
+    }
     if (!selectedFor('kind').size && !state.kindExplicitAll && ['attend', 'apply'].includes(defaultContent)) selectedFor('kind').add(defaultContent);
     if (!params.has('date') && params.has('time')) {
       const oldTime = params.get('time');
@@ -440,6 +648,9 @@
     const values = { q: state.q, date: targetDate, sort: state.sort, view: state.view, month: state.month, page: state.page, ...overrides };
     const params = new URLSearchParams();
     if (values.q) params.set('q', values.q);
+    if (state.purpose === 'sky') { params.set('purpose','sky'); params.set('sky',state.sky); params.set('skyFilters','independent'); }
+    if (state.scope === 'prompt') params.set('scope', 'prompt');
+    for (const key of ['promptStatus', 'genre', 'theme']) if (state[key]) params.set(key, state[key]);
     if (targetSurface !== 'monitoring' && values.date && values.date !== 'upcoming') params.set('date', values.date);
     const defaultSort = targetSurface === 'monitoring' ? 'checked' : 'soonest';
     const allowedSorts = targetSurface === 'monitoring' ? ['checked', 'relevance', 'title'] : ['soonest', 'relevance', 'latest', 'title'];
@@ -453,7 +664,7 @@
       if (targetSurface === 'monitoring' && RESEARCH_ONLY_AXES.includes(key)) continue;
       const chosen = [...(state.facets[key] || [])].sort();
       if (chosen.length) params.set(key, chosen.join(','));
-      else if (key === 'kind' && state.kindExplicitAll && ['attend', 'apply'].includes(defaultContent)) params.set('kind', 'all');
+      else if (key === 'kind' && state.kindExplicitAll && (localAgenda || ['attend', 'apply'].includes(defaultContent))) params.set('kind', 'all');
     }
     return params;
   }
@@ -494,8 +705,10 @@
 
   function eventMatchesDate(event) {
     if (surface === 'monitoring' || state.date === 'all') return true;
+    if (event.series?.role === 'parent' && event.series.occurrence_count > 0 && !nextSeriesOccurrences.has(event.series.id)) return false;
     // Keep cancelled occurrences in all-date history, outside attendance windows.
-    if (event.lifecycle_status === 'cancelled') return false;
+    if (!(event._availability || POLICY.availability(event, activeNow)).available) return false;
+    if (event.temporal?.availability === 'rolling') return state.date === 'upcoming';
     if (!event._startDay) return false;
     const today = activeToday || calendarToday();
     if (state.date === 'upcoming') return event._endDay ? event._endDay >= today : event._startDay >= today;
@@ -521,6 +734,8 @@
 
   function eventPasses(event, omittedAxis = '') {
     if (!routeMatches(event)) return false;
+    if (!skyPasses(event)) return false;
+    if (!submissionPasses(event)) return false;
     if (omittedAxis !== 'date' && !eventMatchesDate(event)) return false;
     if (state.q && !event._queryMatched) return false;
     return CORE.matchesFacets(event, state.facets, omittedAxis);
@@ -543,7 +758,7 @@
       optionCounts.set(cacheKey, count);
       return count;
     }
-    if (!eligibleForCounts) eligibleForCounts = events.filter(event => routeMatches(event) && eventMatchesDate(event) && (!state.q || event._queryMatched));
+    if (!eligibleForCounts) eligibleForCounts = events.filter(event => routeMatches(event) && skyPasses(event) && eventMatchesDate(event) && submissionPasses(event) && (!state.q || event._queryMatched));
     if (key === 'kind' && value === 'all') {
       const count = eligibleForCounts.filter(event => CORE.matchesFacets(event, state.facets, key)).length;
       optionCounts.set(cacheKey, count);
@@ -554,9 +769,7 @@
   }
 
   function countSelections() {
-    return Object.values(state.facets).reduce((sum, values) => sum + values.size, 0)
-      + (surface !== 'monitoring' && state.date !== 'upcoming' ? 1 : 0)
-      + (routeScope && !focusedRoute ? 1 : 0);
+    return allSelectedItems().filter(item => item.key !== 'kind').length;
   }
 
   function focusToken(element = document.activeElement) {
@@ -598,7 +811,7 @@
     const options = key === 'kind'
       ? [{ value: 'all', label: TEXT.allListings, group: '' }, ...axis.options]
       : axis.options;
-    return options.filter(option => optionIsSelected(key, option.value) || optionCount(key, option.value) > 0);
+    return options;
   }
 
   function axisSelectionCount(key) {
@@ -608,7 +821,6 @@
 
   function renderOption(key, option, count, inputType = 'checkbox') {
     const checked = optionIsSelected(key, option.value);
-    if (count === 0 && !checked) return '';
     const name = key === 'date' ? 'pmd-date' : `pmd-${key}`;
     const id = `pmd-${key}-${option.value}`.replace(/[^a-zA-Z0-9_-]/g, '-');
     return `<label class="pmd-option" for="${escapeHtml(id)}"><input id="${escapeHtml(id)}" type="${inputType}" name="${escapeHtml(name)}" value="${escapeHtml(option.value)}" data-axis="${escapeHtml(key)}" data-value="${escapeHtml(option.value)}"${checked ? ' checked' : ''}><span>${escapeHtml(option.label)}</span><span class="pmd-option-count" aria-label="${escapeHtml(TEXT.countLabel(count))}">${count.toLocaleString(UI_LOCALE)}</span></label>`;
@@ -636,13 +848,14 @@
     const root = $('#pmdCommonFilters');
     if (!root) return;
     const order = surface === 'monitoring' ? MONITORING_AXES : COMMON_AXES;
-    root.innerHTML = order.map(key => axisMarkup(key)).join('');
+    const opened = new Set($$('details[open][data-common-axis]',root).map(item=>item.dataset.commonAxis));
+    root.innerHTML = order.map(key => `<details class="pmd-common-axis" data-common-axis="${key}"${opened.has(key) ? ' open' : ''}><summary>${escapeHtml(axisLabel(key))}${axisSelectionCount(key) ? ` (${axisSelectionCount(key)})` : ''}</summary>${axisMarkup(key)}</details>`).join('') + `<details class="pmd-more-places" data-common-axis="places"${opened.has('places') ? ' open' : ''}><summary>${tr('Choose multiple places','Choisir plusieurs lieux')}</summary>${axisMarkup('places')}</details>`;
   }
 
   function renderResearchFamilies() {
     const commonRoot = $('#pmdResearchCommonFilters');
     if (commonRoot) {
-      commonRoot.innerHTML = COMMON_AXES.filter(key => axes.has(key)).map(key => axisMarkup(key)).join('');
+      commonRoot.innerHTML = ['kind','places',...COMMON_AXES].filter(key => axes.has(key)).map(key => axisMarkup(key)).join('');
     }
     const root = $('#pmdResearchFilters');
     if (!root) return;
@@ -665,7 +878,10 @@
     const key = details?.dataset.axis;
     const body = details?.querySelector('[data-lazy-axis]');
     if (!key || !body) return;
-    body.innerHTML = axisMarkup(key, options);
+    const markup = axisMarkup(key, options);
+    if (body.dataset.markup === markup) return;
+    body.innerHTML = markup;
+    body.dataset.markup = markup;
     body.dataset.mounted = 'true';
   }
 
@@ -704,6 +920,8 @@
 
   function allSelectedItems() {
     const items = [];
+    if (state.scope === 'prompt') items.push({ key: 'scope', value: 'prompt', label: tr('Submission prompts only', 'Consignes de soumission') });
+    for (const key of ['promptStatus', 'genre', 'theme']) if (state[key]) items.push({ key, value: state[key], label: `${submissionLabel(key)}: ${submissionValueLabel(key, state[key])}` });
     if (routeScope && !focusedRoute) items.push({ key: 'route', value: routeScope, label: COPY.scope(ROUTE_LABELS[routeScope] || titleCase(routeScope)) });
     if (surface !== 'monitoring' && state.date !== 'upcoming') items.push({ key: 'date', value: state.date, label: `${axisLabel('date')}: ${optionLabel('date', state.date)}` });
     for (const key of RESEARCH_ORDER) {
@@ -718,13 +936,13 @@
 
   function renderSelected() {
     const root = $('#pmdSelected');
-    const items = allSelectedItems();
+    const items = allSelectedItems().filter(item => item.key !== 'kind');
     if (!root) return;
     root.hidden = items.length === 0;
     if (!items.length) {
       root.innerHTML = '';
     } else {
-      const visible = surface === 'main' ? items.slice(0, 3) : items;
+      const visible = items;
       const hiddenCount = items.length - visible.length;
       root.innerHTML = `<strong>${TEXT.selected}</strong>${visible.map(item => `<button type="button" data-action="remove-filter" data-axis="${escapeHtml(item.key)}" data-value="${escapeHtml(item.value)}" aria-label="${escapeHtml(COPY.remove(item.label))}">${escapeHtml(item.label)} <span aria-hidden="true">×</span></button>`).join('')}${hiddenCount ? `<a href="${escapeHtml(targetUrl('research', { page: 1 }))}" data-state-link="research">${escapeHtml(COPY.reviewMore(hiddenCount))}</a>` : ''}<button type="button" data-action="clear-filters">${COPY.clearAll}</button>`;
     }
@@ -747,7 +965,7 @@
   }
 
   function facetActionCount(key, rawValues) {
-    const eligible = events.filter(event => routeMatches(event) && eventMatchesDate(event));
+    const eligible = events.filter(event => routeMatches(event) && skyPasses(event) && eventMatchesDate(event));
     const selections = { ...state.facets, [key]: new Set(asArray(rawValues)) };
     return eligible.filter(event => CORE.matchesFacets(event, selections)).length;
   }
@@ -804,10 +1022,15 @@
   function updateSearchControls() {
     const input = $('#pmdSearch');
     const clear = $('#pmdClearSearch');
-    if (input && input.value !== state.q) input.value = state.q;
+    // Preserve a trailing space while the visitor pauses between query words.
+    // Only an actual query change (navigation, clearing, suggestion) replaces it.
+    if (input && input.value.trim().slice(0, 240) !== state.q) input.value = state.q;
+    if (input) input.placeholder = state.scope === 'prompt' ? tr('Search the actual brief: journeys, home, memory…', 'Rechercher dans le texte de l’appel…') : tr('Search titles, people, places, topics…', 'Titres, personnes, lieux, sujets…');
     if (clear) clear.hidden = !state.q;
     const status = $('#pmdSearchStatus');
-    if (status) status.textContent = state.q ? TEXT.searchStatus(state.q) : '';
+    if (status) status.textContent = state.q ? (state.scope === 'prompt' ? tr(`Searching briefs for “${state.q}”.`, `Recherche de « ${state.q} » dans les consignes.`) : tr(`Searching for “${state.q}”.`, `Recherche de « ${state.q} ».`)) : '';
+    const label = $('#pmdSearchLabel');
+    if (label) label.textContent = state.scope === 'prompt' ? tr('Search submission prompts', 'Chercher des consignes') : surface === 'monitoring' ? tr('Search monitored listings', 'Chercher les fiches suivies') : tr('Search the calendar', 'Chercher dans le calendrier');
   }
 
   function effectiveSort() {
@@ -815,7 +1038,15 @@
   }
 
   function compareEvents(left, right, sort = effectiveSort()) {
+    if (selectedFor('kind').has('apply') && ['soonest', 'latest'].includes(sort)) {
+      const leftDay = decisionDay(left), rightDay = decisionDay(right);
+      if (leftDay && rightDay && +leftDay !== +rightDay) return (+leftDay - +rightDay) * (sort === 'latest' ? -1 : 1);
+    }
     return CORE.compareRecords(left, right, sort, UI_LOCALE);
+  }
+
+  function decisionDay(event) {
+    return POLICY.isOpportunity(event) && isDateRange(event) ? event._endDay : event._startDay;
   }
 
   function groupTitle(group) {
@@ -825,6 +1056,7 @@
 
   function groupSortEvent(group, sort = effectiveSort()) {
     if (group.event) return group.event;
+    if (state.date !== 'all' && !group.occurrences.length && nextSeriesOccurrences.has(group.parent?.series?.id)) return nextSeriesOccurrences.get(group.parent.series.id);
     const chronology = ['soonest', 'latest'].includes(sort);
     const candidates = chronology && group.occurrences.length ? group.occurrences : group.events;
     // A series can mix months-long open periods with forthcoming sessions.
@@ -850,6 +1082,9 @@
     activeQueryInvalid = queryIsInvalid(state.q, activeQueryTerms);
     activeQueryMatchCount = 0;
     activeToday = calendarToday();
+    activeNow = Date.now();
+    for (const event of events) event._availability = POLICY.availability(event, activeNow);
+    nextSeriesOccurrences = POLICY.nextOccurrences(events, activeNow);
     filteredEvents = [];
     for (const event of events) {
       const match = activeQueryInvalid
@@ -859,7 +1094,7 @@
       event._queryMatched = match.matched;
       event._match = match.reason;
       event._matchScore = match.score;
-      if (!routeMatches(event) || !match.matched || !eventMatchesDate(event)) continue;
+      if (!routeMatches(event) || !skyPasses(event) || !match.matched || !eventMatchesDate(event) || !submissionPasses(event)) continue;
       if (CORE.matchesFacets(event, state.facets)) filteredEvents.push(event);
     }
     filteredEvents = CORE.sortRecords(filteredEvents, effectiveSort(), UI_LOCALE);
@@ -888,6 +1123,7 @@
   }
 
   function displayDate(event, compact = false) {
+    if (event.temporal?.availability === 'rolling') return locale === 'fr' ? 'Soumissions continues' : 'Rolling submissions';
     if (!event._startDay) return COPY.datePending;
     const monthOnly = event.date_precision === 'month';
     const options = monthOnly
@@ -905,6 +1141,7 @@
 
   function displayTime(event) {
     if (event.time_precision === 'all-day') return COPY.allDay;
+    if (POLICY.isOpportunity(event) && event.time_precision !== 'exact') return locale === 'fr' ? 'Heure limite non publiée' : 'Closing time unpublished';
     if (event.time_precision === 'not-applicable') return COPY.timeNotApplicable;
     if (event.time_precision === 'unknown') return COPY.timePending;
     const clock = CORE.temporalClock(event.date, event.temporal || {}, UI_LOCALE);
@@ -916,7 +1153,16 @@
   }
 
   function displayPlace(event) {
-    return [event.venue, event.city, event.country].filter(Boolean).filter((value, index, all) => all.indexOf(value) === index).join(' · ') || COPY.placePending;
+    const venue = event.venue && !event.description.startsWith(event.venue) && event.venue.length < 140 ? event.venue : '';
+    const city = event.city && !normalizeText(venue).includes(normalizeText(event.city)) ? event.city : '';
+    return [venue, city, event.country].filter(Boolean).filter((value, index, all) => all.indexOf(value) === index).join(' · ') || COPY.placePending;
+  }
+
+  function descriptionMarkup(event, description) {
+    if (!description) return '';
+    const language = event.description_language || 'und';
+    const notice = locale === 'fr' && !/^fr(?:-|$)/.test(language) ? '<p class="pm-description-language">Description originale; traduction française non validée.</p>' : '';
+    return notice + `<p class="pmd-card-description" lang="${escapeHtml(language)}">${escapeHtml(description)}</p>`;
   }
 
   function eventDomId(event) {
@@ -927,12 +1173,17 @@
   function trustLine(event) {
     const parts = [];
     if (LIFECYCLE_LABELS[event.lifecycle_status]) parts.push(LIFECYCLE_LABELS[event.lifecycle_status]);
-    if (event.confirmation_status) parts.push(CONFIRMATION_LABELS[event.confirmation_status] || titleCase(event.confirmation_status));
+    parts.push(POLICY.evidenceLabel(event, locale));
+    if (POLICY.reviewOverdue(event, activeNow)) parts.push(locale === 'fr' ? 'Révision à renouveler' : 'Review overdue');
     if (event.destination_status) parts.push(`${TEXT.link}${locale === 'fr' ? ' :' : ':'} ${DESTINATION_LABELS[event.destination_status] || titleCase(event.destination_status).toLocaleLowerCase(UI_LOCALE)}`);
     const checkedValue = event.checked_on || event.last_checked_at;
     if (checkedValue) {
       const checked = parseDate(checkedValue);
       parts.push(`${COPY.checked} ${checked ? dateFormatter({ month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(checked) : checkedValue}`);
+    }
+    if (surface === 'monitoring') {
+      const review = POLICY.review(event);
+      if (review.due_on) parts.push((locale === 'fr' ? 'Révision visée ' : 'Review target ') + review.due_on);
     }
     return parts.join(' · ');
   }
@@ -945,14 +1196,15 @@
       if (!url || seen.has(url)) return;
       seen.add(url);
       const external = new URL(url).origin !== window.location.origin;
-      rendered.push(`<a class="pm-action${className ? ` ${className}` : ''}" href="${escapeHtml(url)}"${external ? ' rel="noopener noreferrer"' : ''}>${escapeHtml(label)}<span class="visually-hidden">${TEXT.forTitle}${escapeHtml(event.title)}</span></a>`);
+      rendered.push(`<a class="pm-action${className ? ` ${className}` : ''}" href="${escapeHtml(url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(label)}${external ? ` <span aria-hidden="true">↗</span><span class="visually-hidden"> (${tr('opens in a new tab','nouvel onglet')})</span>` : ''}<span class="visually-hidden">${TEXT.forTitle}${escapeHtml(event.title)}</span></a>`);
     };
     // Every public record, including an undated monitoring record, owns a
     // stable internal detail route. The payload repeats this as a `details`
     // action so either layer can fail independently without removing the
     // visitor's path; `seen` makes the rendered action singular.
     let externalCount = 0;
-    for (const action of asArray(event.actions).filter(action => action?.kind !== 'details')) {
+    const priority = {application:0, submission:0, registration:1, tickets:1};
+    for (const action of asArray(event.actions).filter(action => action?.kind !== 'details').sort((a,b) => (priority[a.kind] ?? 2) - (priority[b.kind] ?? 2))) {
       if (!action || typeof action !== 'object') continue;
       const kind = String(action.kind || 'detail');
       const scope = String(action.scope || '');
@@ -968,58 +1220,56 @@
       addAction(href, label, externalCount === 0 ? 'primary-link' : 'pm-source-action');
       if (rendered.length > before) externalCount += 1;
     }
-    addAction(detailHref(event), COPY.details);
+    if (!externalCount && officialUrl(event)) { addAction(officialUrl(event), tr('Official call', 'Appel officiel'), 'primary-link'); externalCount += 1; }
+    if (surface === 'monitoring') addAction(`/polymythseminars/watches/${encodeURIComponent(event.id)}.xml`, locale === 'fr' ? 'Suivre (RSS)' : 'Follow updates (RSS)');
+    addAction(detailHref(event), tr('Full calendar record','Fiche complète'));
     return `${externalCount ? '' : `<p class="pmd-link-missing">${COPY.noVerifiedLink}</p>`}<div class="pmd-card-actions pm-card-actions">${rendered.join('')}</div>`;
   }
 
+  function decisionSummary(event) {
+    if (!event.decision) return '';
+    const pairs = [['eligibility', locale === 'fr' ? 'Admissibilité' : 'Eligibility'], ['cost', locale === 'fr' ? 'Frais' : 'Cost']];
+    const parts = pairs.map(([key,label]) => {
+      const value = (locale === 'fr' && event.decision[key+'_fr']) || event.decision[key];
+      return value ? `<span><strong>${label}</strong> ${escapeHtml(value)}</span>` : '';
+    }).filter(Boolean);
+    return parts.length ? `<p class="pmd-decision">${parts.join(' · ')}</p>` : '';
+  }
+
+  function previewButton(event) {
+    return `<button type="button" class="pmd-row-preview" data-preview="${escapeHtml(event.id)}" aria-label="${escapeHtml(tr('Preview: ','Aperçu : ') + event.title)}">${tr('Preview','Aperçu')}</button>`;
+  }
+
+  function rowDate(event) {
+    if (event.temporal?.availability === 'rolling') return tr('Rolling','En continu');
+    if (surface === 'monitoring') return LIFECYCLE_LABELS[event.lifecycle_status] || COPY.datePending;
+    return POLICY.isOpportunity(event) && isDateRange(event) ? tr('Closes ','Clôture ') + dateFormatter({month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(event._endDay) : displayDate(event,true);
+  }
+
+  function rowContent(event) {
+    const text = hasPrompt(event) ? event.submission.prompt : event.description;
+    const excerpt = text.length > 190 ? text.slice(0,187).trim() + '…' : text;
+    const reason = state.q && event._match ? `<p class="pmd-match-reason">${escapeHtml(COPY.matched(event._match.field,event._match.source))}</p>` : '';
+    return `<p class="pmd-card-meta">${escapeHtml([event.speaker_or_director,displayPlace(event)].filter(Boolean).join(' · '))}</p>${descriptionMarkup(event,excerpt)}${reason}`;
+  }
+
   function eventCard(event) {
-    const lang = eventLanguage(event);
-    const kind = event.facets.kind?.[0] || 'attend';
-    const what = event.facets.what?.[0];
-    const description = event.description.length > 420 ? `${event.description.slice(0, 417).trim()}…` : event.description;
-    const title = `<a href="${escapeHtml(detailHref(event))}">${escapeHtml(event.title)}</a>`;
-    const datePanel = surface === 'monitoring'
-      ? `<div class="pmd-card-date"><strong>${escapeHtml(LIFECYCLE_LABELS[event.lifecycle_status] || COPY.datePending)}</strong></div>`
-      : `<div class="pmd-card-date"><strong>${escapeHtml(displayDate(event, true))}</strong><span>${escapeHtml(displayTime(event))}</span></div>`;
-    const reason = state.q && event._match ? `<p class="pmd-match-reason">${escapeHtml(COPY.matched(event._match.field, event._match.source))} <span>(${escapeHtml(event._match.kind)})</span></p>` : '';
-    return `<article class="pmd-card pm-event-card" data-event-id="${escapeHtml(event.id)}" id="${escapeHtml(eventDomId(event))}">${datePanel}<div class="pmd-card-main"><div class="pmd-card-badges"><span class="pmd-badge ${escapeHtml(kind)}">${kind === 'apply' ? (locale === 'fr' ? 'Possibilité' : 'Opportunity') : (locale === 'fr' ? 'Événement' : 'Event')}</span>${what ? `<span class="pmd-badge">${escapeHtml(optionLabel('what', what))}</span>` : ''}</div><h3 lang="${escapeHtml(lang)}">${title}</h3>${event.speaker_or_director ? `<p class="pmd-card-meta" lang="${escapeHtml(lang)}">${escapeHtml(event.speaker_or_director)}</p>` : ''}<p class="pmd-card-meta">${escapeHtml(displayPlace(event))}</p>${description ? `<p class="pmd-card-description" lang="${escapeHtml(lang)}">${escapeHtml(description)}</p>` : ''}${reason}${trustLine(event) ? `<p class="pmd-card-trust">${escapeHtml(trustLine(event))}</p>` : ''}${eventActions(event)}</div></article>`;
+    return `<article class="pmd-card pm-event-card" data-event-id="${escapeHtml(event.id)}" id="${escapeHtml(eventDomId(event))}"><div class="pmd-card-date"><strong>${escapeHtml(rowDate(event))}</strong><span>${escapeHtml(displayTime(event))}</span></div><div class="pmd-card-main"><h3 lang="${escapeHtml(eventLanguage(event))}">${titleMarkup(event)}</h3>${rowContent(event)}</div>${previewButton(event)}</article>`;
   }
 
   function seriesCard(group) {
-    const representative = group.parent || group.occurrences[0];
-    if (!representative) return '';
-    const matchingCount = group.occurrences.length;
-    const declaredCount = Math.max(Number(representative.series?.occurrence_count) || 0, matchingCount);
-    const occurrenceLabel = matchingCount < declaredCount
-      ? COPY.matchingOccurrences(matchingCount, declaredCount)
-      : COPY.seriesOccurrences(declaredCount);
-    const title = representative.series?.title || representative.title;
-    const summarySort = surface === 'monitoring' ? 'checked' : effectiveSort() === 'latest' ? 'latest' : 'soonest';
-    const summaryEvent = groupSortEvent(group, summarySort) || representative;
-    const heading = surface === 'monitoring'
-      ? escapeHtml(title)
-      : `<a href="${escapeHtml(detailHref(representative))}">${escapeHtml(title)}</a>`;
-    const visibleOccurrences = group.occurrences;
-    const reasonEvent = group.events.find(event => event._match);
-    const reason = state.q && reasonEvent?._match ? `<p class="pmd-match-reason">${escapeHtml(COPY.matched(reasonEvent._match.field, reasonEvent._match.source))} <span>(${escapeHtml(reasonEvent._match.kind)})</span></p>` : '';
-    const occurrences = visibleOccurrences.length
-      ? `<details class="pmd-series-occurrences"><summary>${COPY.openOccurrences}</summary><ol>${visibleOccurrences.map(event => surface === 'monitoring'
-        ? `<li lang="${escapeHtml(eventLanguage(event))}">${escapeHtml(event.title)}</li>`
-        : `<li><a href="${escapeHtml(detailHref(event))}" lang="${escapeHtml(eventLanguage(event))}">${escapeHtml(displayDate(event))} · ${escapeHtml(displayTime(event))}: ${escapeHtml(event.title)}</a></li>`).join('')}</ol></details>`
-      : '';
-    const occurrencePrefix = matchingCount && surface !== 'monitoring'
-      ? `${locale === 'fr' ? 'Séance correspondante' : 'Matching occurrence'}: ${summaryEvent.title} · ` : '';
-    const summaryMeta = surface === 'monitoring'
-      ? displayPlace(summaryEvent)
-      : `${occurrencePrefix}${displayDate(summaryEvent)} · ${displayTime(summaryEvent)} · ${displayPlace(summaryEvent)}`;
-    const trust = trustLine(representative);
-    return `<article class="pmd-series-card pm-event-card" data-event-id="${escapeHtml(representative.id)}"><div class="pmd-series-summary"><div><div class="pmd-card-badges"><span class="pmd-badge">${TEXT.series}</span></div><h3 lang="${escapeHtml(eventLanguage(representative))}">${heading}</h3></div><span class="pmd-series-count">${escapeHtml(occurrenceLabel)}</span></div><p class="pmd-card-meta">${escapeHtml(summaryMeta)}</p>${representative.description ? `<p class="pmd-card-description" lang="${escapeHtml(eventLanguage(representative))}">${escapeHtml(representative.description.slice(0, 420))}</p>` : ''}${reason}${trust ? `<p class="pmd-card-trust">${escapeHtml(trust)}</p>` : ''}${occurrences}${eventActions(representative)}</article>`;
+    const event = (!group.occurrences.length && group.parent) || groupSortEvent(group) || group.parent || group.occurrences[0];
+    if (!event) return '';
+    const title = selectedFor('kind').has('apply') ? event.title : event.series?.title || event.title;
+    const total = Math.max(Number(event.series?.occurrence_count) || 0,group.occurrences.length);
+    const count = group.occurrences.length < total ? COPY.matchingOccurrences(group.occurrences.length,total) : COPY.seriesOccurrences(total);
+    return `<article class="pmd-card pmd-series-card pm-event-card" data-event-id="${escapeHtml(event.id)}"><div class="pmd-card-date"><strong>${escapeHtml(rowDate(event))}</strong><span>${escapeHtml(count)}</span></div><div class="pmd-card-main"><h3>${titleMarkup(event,title)}</h3>${rowContent(event)}</div>${previewButton(event)}</article>`;
   }
 
   function chronologyHeading(group) {
     const representative = groupSortEvent(group, effectiveSort());
     if (!representative?._startDay) return TEXT.dateConfirm;
-    return dateFormatter({ month: 'long', year: 'numeric', timeZone: 'UTC' }).format(representative._startDay);
+    return dateFormatter({ month: 'long', year: 'numeric', timeZone: 'UTC' }).format(selectedFor('kind').has('apply') ? decisionDay(representative) : representative._startDay);
   }
 
   function renderPagination(totalPages) {
@@ -1048,11 +1298,13 @@
   function renderList() {
     const root = $('#pmdList');
     if (!root) return;
-    const ongoing = state.date === 'all' || state.q ? [] : resultGroups.filter(group => {
+    const ongoing = state.date === 'all' || state.q || selectedFor('kind').has('apply') ? [] : resultGroups.filter(group => {
       const candidates = group.occurrences?.length ? group.occurrences : group.events;
-      return candidates.every(event => isDateRange(event) && event._startDay < (activeToday || calendarToday()));
+      return candidates.every(event => event.temporal?.availability !== 'rolling' && isDateRange(event) && event._startDay < (activeToday || calendarToday()));
     });
-    const datedGroups = resultGroups.filter(group => !ongoing.includes(group));
+    const rolling = resultGroups.filter(group => group.events.every(event => event.temporal?.availability === 'rolling'));
+    const inactiveWatches = surface === 'monitoring' ? resultGroups.filter(group => group.events.every(event => ['paused','registration-closed','archived','superseded','cancelled'].includes(event.lifecycle_status))) : [];
+    const datedGroups = resultGroups.filter(group => !ongoing.includes(group) && !rolling.includes(group) && !inactiveWatches.includes(group));
     const page = CORE.paginate(datedGroups, state.page, PAGE_SIZE);
     const totalPages = page.pages;
     state.page = page.page;
@@ -1073,12 +1325,17 @@
     if (ongoing.length) {
       const label = locale === 'fr' ? 'En cours et périodes ouvertes' : 'Ongoing events and open periods';
       if (!pageGroups.length) root.innerHTML = '';
-      root.insertAdjacentHTML('afterbegin', `<details class="pmd-ongoing"><summary>${label} (${ongoing.length})</summary>${ongoing.map(group => group.type === 'series' ? seriesCard(group) : rangeList([group.event])).join('')}</details>`);
+      root.insertAdjacentHTML('beforeend', `<details class="pmd-ongoing"><summary>${label} (${ongoing.length})</summary>${ongoing.map(group => group.type === 'series' ? seriesCard(group) : rangeList([group.event])).join('')}</details>`);
     }
+    if (rolling.length) {
+      if (!pageGroups.length && !ongoing.length) root.innerHTML = '';
+      root.insertAdjacentHTML('beforeend', `<details class="pmd-ongoing"${state.q || selectedFor('kind').has('apply') ? ' open' : ''}><summary>${locale === 'fr' ? 'Soumissions continues sans date limite fixe' : 'Rolling submissions without a fixed deadline'} (${rolling.length})</summary>${rolling.map(group => group.type === 'series' ? seriesCard(group) : eventCard(group.event)).join('')}</details>`);
+    }
+    if (inactiveWatches.length) root.insertAdjacentHTML('beforeend', `<details class="pmd-ongoing"${state.q ? ' open' : ''}><summary>${locale === 'fr' ? 'Programmes en pause ou clos' : 'Paused or closed programmes'} (${inactiveWatches.length})</summary>${inactiveWatches.map(group => group.type === 'series' ? seriesCard(group) : eventCard(group.event)).join('')}</details>`);
     renderPagination(totalPages);
     const first = resultGroups.length ? start + 1 : 0;
     const last = page.end;
-    $('#pmdLiveStatus').textContent = [datedGroups.length ? COPY.showing(start + 1, last, datedGroups.length) : '', ongoing.length ? `${ongoing.length} ${locale === 'fr' ? 'périodes en cours' : 'ongoing ranges'}` : ''].filter(Boolean).join(' · ') || COPY.noResults;
+    $('#pmdLiveStatus').textContent = [datedGroups.length ? COPY.showing(start + 1, last, datedGroups.length) : '', ongoing.length ? `${ongoing.length} ${locale === 'fr' ? 'périodes en cours' : 'ongoing ranges'}` : '', rolling.length ? `${rolling.length} ${locale === 'fr' ? 'soumissions continues' : 'rolling submissions'}` : ''].filter(Boolean).join(' · ') || COPY.noResults;
   }
 
   function calendarMonth() {
@@ -1086,23 +1343,23 @@
       const [year, month] = state.month.split('-').map(Number);
       if (year >= 1900 && month >= 1 && month <= 12) return new Date(Date.UTC(year, month - 1, 1, 12));
     }
-    const firstDated = filteredEvents.find(event => event._startDay && event.series?.role !== 'parent');
-    const basis = state.date === 'all' ? (firstDated?._startDay || calendarToday()) : calendarToday();
+    const firstDated = [...calendarVisibleEvents()].sort((a,b) => decisionDay(a)-decisionDay(b))[0];
+    const basis = state.date === 'all' ? (firstDated ? decisionDay(firstDated) : calendarToday()) : calendarToday();
     state.month = monthValue(basis);
     return new Date(Date.UTC(basis.getUTCFullYear(), basis.getUTCMonth(), 1, 12));
   }
 
   function calendarEventLink(event) {
-    const text = escapeHtml(event.title);
-    return `<a href="${escapeHtml(detailHref(event))}" lang="${escapeHtml(eventLanguage(event))}">${text}</a>`;
+    return `<div class="pmd-calendar-entry">${titleMarkup(event)}${POLICY.isOpportunity(event) ? `<small>${tr('Deadline','Date limite')}</small>` : ''}${previewButton(event)}</div>`;
   }
 
   function eventOccursOnDay(event, day) {
     return event.series?.role !== 'parent'
       && Boolean(event._startDay)
-      && !isDateRange(event)
+      && event.temporal?.availability !== 'rolling'
+      && (!isDateRange(event) || POLICY.isOpportunity(event))
       && dayInSelectedWindow(day)
-      && isoDay(event._startDay) === isoDay(day);
+      && isoDay(decisionDay(event)) === isoDay(day);
   }
 
   function isDateRange(event) {
@@ -1126,7 +1383,7 @@
   }
 
   function calendarVisibleEvents() {
-    return filteredEvents.filter(event => event.series?.role !== 'parent' && event._startDay);
+    return filteredEvents.filter(event => event.series?.role !== 'parent' && event._startDay && event.temporal?.availability !== 'rolling');
   }
 
   function calendarMonthEvents(month = calendarMonth()) {
@@ -1134,7 +1391,14 @@
     const today = activeToday || calendarToday();
     const days = { today: 1, '7d': 7, '30d': 30 }[state.date];
     if (state.date !== 'all' && (monthEnd <= today || (days && month >= addDays(today, days)))) return [];
-    return calendarVisibleEvents().filter(event => event._startDay < monthEnd && (event._endDay || event._startDay) >= month);
+    return calendarVisibleEvents().filter(event => POLICY.isOpportunity(event)
+      ? decisionDay(event) >= month && decisionDay(event) < monthEnd && dayInSelectedWindow(decisionDay(event))
+      : event._startDay < monthEnd && (event._endDay || event._startDay) >= month);
+  }
+
+  function emptyMonthMarkup(title) {
+    const next = [...calendarVisibleEvents()].filter(event => decisionDay(event) >= addMonths(calendarMonth(),1)).sort((a,b) => decisionDay(a)-decisionDay(b))[0];
+    return `<div class="pmd-empty"><h3>${escapeHtml(TEXT.emptyMonth(title))}</h3><p>${tr('Your current filters are still applied.', 'Vos filtres sont toujours actifs.')}</p>${next ? `<button type="button" data-next-month="${monthValue(decisionDay(next))}">${tr('Next matching month', 'Prochain mois correspondant')}</button>` : ''}<button type="button" data-action="clear-filters">${tr('Clear filters', 'Effacer les filtres')}</button></div>`;
   }
 
   function renderCalendar(focusDay = '') {
@@ -1168,9 +1432,9 @@
       }
       weeks.push(`<tr>${cells.join('')}</tr>`);
     }
-    const ranges = calendarMonthEvents(month).filter(isDateRange);
+    const ranges = calendarMonthEvents(month).filter(event => isDateRange(event) && !POLICY.isOpportunity(event));
     const rangeSection = ranges.length ? `<details class="pmd-ongoing"><summary>${locale === 'fr' ? 'Périodes en cours ce mois-ci' : 'Date ranges this month'} (${ranges.length})</summary><p>${locale === 'fr' ? 'Consultez la fiche pour les séances et heures d’ouverture.' : 'Open a listing for individual sessions and opening hours.'}</p>${rangeList(ranges)}</details>` : '';
-    root.innerHTML = `${rangeSection}<div class="pmd-calendar-head"><div class="pmd-calendar-nav"><button type="button" data-action="calendar-previous" aria-label="${COPY.previousMonth}">${COPY.previous}</button><button class="pmd-calendar-today" type="button" data-action="calendar-today">${COPY.today}</button></div><h3 aria-live="polite"><span>${escapeHtml(title)}</span><small>${escapeHtml(calendarSummary)}</small></h3><div class="pmd-calendar-nav"><button type="button" data-action="calendar-next" aria-label="${COPY.nextMonth}">${COPY.next}</button></div></div><div class="pmd-calendar-table-wrap"><table class="pmd-calendar-table"><caption>${escapeHtml(TEXT.calendarCaption(title))} ${escapeHtml(calendarSummary)}</caption><thead><tr>${weekdayNames.map(name => `<th scope="col">${escapeHtml(name)}</th>`).join('')}</tr></thead><tbody>${weeks.join('')}</tbody></table></div><div class="pmd-calendar-agenda" aria-label="${escapeHtml(`${title} ${locale === 'fr' ? 'ordre du jour' : 'agenda'}`)}">${agenda.length ? agenda.join('') : ranges.length ? `<p class="pmd-help">${locale === 'fr' ? 'Les périodes figurent ci-dessus; aucune séance distincte n’est publiée pour cette vue.' : 'Date ranges are listed above; no individual sessions are listed in this view.'}</p>` : `<div class="pmd-empty"><h3>${escapeHtml(TEXT.emptyMonth(title))}</h3><p>${TEXT.changeMonth}</p></div>`}</div>`;
+    root.innerHTML = `${rangeSection}${!monthCount ? emptyMonthMarkup(title) : ''}<div class="pmd-calendar-head"><div class="pmd-calendar-nav"><button type="button" data-action="calendar-previous" aria-label="${COPY.previousMonth}">${COPY.previous}</button><button class="pmd-calendar-today" type="button" data-action="calendar-today">${COPY.today}</button></div><h3><label for="pmdMonthJump" class="visually-hidden">${tr('Jump to month', 'Choisir un mois')}</label><input type="month" id="pmdMonthJump" value="${state.month}" aria-label="${tr('Jump to month', 'Choisir un mois')}"></h3><div class="pmd-calendar-nav"><button type="button" data-action="calendar-next" aria-label="${COPY.nextMonth}">${COPY.next}</button></div></div><div class="pmd-calendar-table-wrap"><table class="pmd-calendar-table"><caption class="visually-hidden">${escapeHtml(TEXT.calendarCaption(title))}</caption><thead><tr>${weekdayNames.map(name => `<th scope="col">${escapeHtml(name)}</th>`).join('')}</tr></thead><tbody>${weeks.join('')}</tbody></table></div><div class="pmd-calendar-agenda" aria-label="${escapeHtml(`${title} ${locale === 'fr' ? 'ordre du jour' : 'agenda'}`)}">${agenda.length ? agenda.join('') : ranges.length ? `<p class="pmd-help">${locale === 'fr' ? 'Les périodes figurent ci-dessus; aucune séance distincte n’est publiée pour cette vue.' : 'Date ranges are listed above; no individual sessions are listed in this view.'}</p>` : ''}</div>`;
     renderPagination(1);
     $('#pmdLiveStatus').textContent = calendarSummary;
     if (focusDay) restoreFocus({ action: 'toggle-day', value: focusDay }, '#pmdCalendar h3');
@@ -1180,7 +1444,7 @@
     const list = $('#pmdList');
     const calendar = $('#pmdCalendar');
     const inCalendar = state.view === 'calendar' && surface !== 'monitoring';
-    const visibleCount = inCalendar ? calendarVisibleEvents().length : filteredEvents.length;
+    const visibleCount = filteredEvents.length;
     if (list) list.hidden = inCalendar;
     if (calendar) calendar.hidden = !inCalendar;
     if (inCalendar) renderCalendar();
@@ -1189,9 +1453,14 @@
     const title = $('#pmdResultsTitle');
     if (title) title.textContent = surface === 'monitoring' ? TEXT.monitored : inCalendar ? TEXT.calendarResults : TEXT.listings;
     const count = $('#pmdResultsCount');
-    if (count) count.textContent = inCalendar
-      ? COPY.calendarShowing(calendarMonthEvents().length, visibleCount, dateFormatter({ month: 'long', year: 'numeric', timeZone: 'UTC' }).format(calendarMonth()))
-      : resultGroups.some(group => group.type === 'series') ? COPY.groups(filteredEvents.length, resultGroups.length) : COPY.results(filteredEvents.length);
+    if (count) count.textContent = COPY.compactResults(resultGroups.length);
+    const note = $('#pmdCountNote');
+    if (note) {
+      const parents = filteredEvents.filter(event => event.series?.role === 'parent').length;
+      const rolling = filteredEvents.filter(event => event.temporal?.availability === 'rolling').length;
+      note.textContent = inCalendar ? (parents || rolling ? tr('Series headers and rolling calls appear in List view.', 'Les séries et appels continus figurent dans la liste.') : '')
+        : ''; 
+    }
     const preview = $('#pmdFilterPreview');
     if (preview) preview.textContent = COPY.results(visibleCount);
     const mobile = $('#pmdMobileResults');
@@ -1224,6 +1493,7 @@
     const returnQuery = `?from=${encodeURIComponent(targetUrl())}`;
     document.dispatchEvent(new CustomEvent('polymythcal:results', { detail: {
       catalogue: events.map(event => ({ id: event.id, title: event.title,
+        official_href: officialUrl(event),
         href: `${detailBase}${encodeURIComponent(event.id)}/${returnQuery}`,
         // Only visible or saved records need a formatted description.
         get date() { return savedDisplay(event).date; },
@@ -1246,6 +1516,7 @@
     }
     else renderCommonFilters();
     renderSelected();
+    renderQuickControls();
     renderResults();
     renderSearchAssist();
     updateSearchControls();
@@ -1254,15 +1525,18 @@
   }
 
   function clearFilters(includeSearch = false) {
+    window.clearTimeout(searchTimer);
     state.facets = Object.create(null);
-    state.kindExplicitAll = false;
+    state.purpose=''; state.sky='occurrences';
+    state.scope = 'all'; state.promptStatus = ''; state.genre = ''; state.theme = '';
+    state.kindExplicitAll = localAgenda;
     if (!focusedRoute) routeScope = '';
     if (['attend', 'apply'].includes(defaultContent)) selectedFor('kind').add(defaultContent);
     state.date = surface === 'monitoring' ? 'all' : 'upcoming';
     state.page = 1;
     state.month = '';
     expandedDays.clear();
-    if (includeSearch) state.q = '';
+    if (includeSearch) { state.q = ''; if ($('#pmdSearch')) $('#pmdSearch').value = ''; }
   }
 
   function handleFilterChange(input) {
@@ -1271,6 +1545,8 @@
     const token = focusToken(input);
     if (key === 'date') { state.date = value; state.month = ''; }
     else if (key === 'kind') {
+      state.purpose='';
+      if (value !== 'apply') { state.scope = 'all'; state.promptStatus = ''; state.genre = ''; state.theme = ''; }
       if (value === 'all') {
         selectedFor('kind').clear();
         state.kindExplicitAll = true;
@@ -1302,9 +1578,9 @@
     });
     $('#pmdSearch')?.addEventListener('input', event => {
       window.clearTimeout(searchTimer);
+      state.q = event.target.value.trim().slice(0, 240);
+      state.page = 1;
       searchTimer = window.setTimeout(() => {
-        state.q = event.target.value.trim().slice(0, 240);
-        state.page = 1;
         renderAll({ history: 'replace' });
       }, 180);
     });
@@ -1315,6 +1591,7 @@
       renderAll({ history: 'push' });
     });
     $('#pmdClearSearch')?.addEventListener('click', () => {
+      window.clearTimeout(searchTimer);
       state.q = '';
       state.page = 1;
       $('#pmdSearch').value = '';
@@ -1330,6 +1607,31 @@
     $('#pmdFacetSearch')?.addEventListener('input', filterResearchFamilies);
 
     document.addEventListener('change', event => {
+      if (event.target.matches('[data-sky-select]')) { setSkyCategory(event.target.value); return; }
+      if (event.target.matches('[data-scope-select]')) { state.scope=event.target.value; if (state.scope==='prompt' && state.promptStatus==='unknown') state.promptStatus=''; state.page=1; renderAll({history:'push',focus:{id:'pmdScopeSelect'}}); return; }
+      const quick = event.target.closest('[data-quick-axis]');
+      if (quick) {
+        if (quick.value === '__multiple') return;
+        if (quick.dataset.quickAxis === 'date') { state.date = quick.value; state.month = ''; }
+        else setFacet(quick.dataset.quickAxis, quick.value ? [quick.value] : []);
+        state.page = 1;
+        renderAll({ history: 'push', focus: focusToken(quick) });
+        return;
+      }
+      const submission = event.target.closest('[data-submission-filter]');
+      if (submission) {
+        state[submission.dataset.submissionFilter] = submission.value;
+        if (state.promptStatus === 'unknown') state.scope = 'all';
+        state.page = 1;
+        renderAll({ history: 'push', focus: focusToken(submission) });
+        return;
+      }
+      const month = event.target.closest('#pmdMonthJump');
+      if (month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month.value)) {
+        state.month = month.value;
+        renderAll({ history: 'push', focus: focusToken(month) });
+        return;
+      }
       const input = event.target.closest('input[data-axis][data-value]');
       if (input) handleFilterChange(input);
     });
@@ -1337,9 +1639,47 @@
       const details = event.target.closest?.('.pmd-research-family');
       if (!details) return;
       if (!facetSearchUpdating && event.isTrusted) details.dataset.userOpen = String(details.open);
-      if (details.open) mountResearchFamily(details);
+      if (details.open && !details.querySelector('[data-lazy-axis]')?.dataset.mounted) mountResearchFamily(details);
     }, true);
     document.addEventListener('click', event => {
+      const nextMonth = event.target.closest('[data-next-month]');
+      if (nextMonth) {
+        state.month = nextMonth.dataset.nextMonth;
+        renderAll({ history: 'push', focus: { id: 'pmdMonthJump' } });
+        return;
+      }
+      const close = event.target.closest('[data-close-preview]');
+      if (close) { $('#pmdPreview')?.close(); return; }
+      const preview = event.target.closest('[data-preview]');
+      if (preview) { openPreview(preview.dataset.preview, preview); return; }
+      const purpose = event.target.closest('[data-purpose]');
+      if (purpose) { setPurpose(purpose.dataset.purpose); return; }
+      const scope = event.target.closest('[data-search-scope]');
+      if (scope) {
+        state.scope = scope.dataset.searchScope;
+        if (state.scope === 'prompt' && state.promptStatus === 'unknown') state.promptStatus = '';
+        state.page = 1;
+        renderAll({ history: 'push' });
+        $('#pmdSearch')?.focus();
+        return;
+      }
+      const skyQuery = event.target.closest('[data-sky-query]');
+      if (skyQuery) {
+        state.q = skyQuery.dataset.skyQuery;
+        state.page = 1;
+        renderAll({ history: 'push' });
+        $('#pmdResultsTitle')?.focus();
+        return;
+      }
+      const sky = event.target.closest('[data-sky-topic]');
+      if (sky) {
+        state.q = ''; setFacet('what', []); setFacet('topics', []);
+        if (sky.dataset.skyTopic === 'observances') setFacet('what', ['event:seasonal-observance', 'event:ritual-observance']);
+        else setFacet('topics', taxonomyValuesMatching('topics', sky.dataset.skyTopic === 'astrology' ? /astrolog/ : /astronom/));
+        renderAll({ history: 'push' });
+        $('#pmdResultsTitle')?.focus();
+        return;
+      }
       const pageLink = event.target.closest('#pmdPagination a[data-page]');
       if (pageLink) {
         event.preventDefault();
@@ -1377,9 +1717,12 @@
       if (action.dataset.action === 'remove-filter') {
         const key = action.dataset.axis;
         if (key === 'route' && !focusedRoute) routeScope = '';
+        else if (key === 'scope') state.scope = 'all';
+        else if (['promptStatus', 'genre', 'theme'].includes(key)) state[key] = '';
         else if (key === 'date') state.date = 'upcoming';
         else {
           selectedFor(key).delete(action.dataset.value);
+          if (key === 'kind' && !selectedFor(key).size) { state.scope = 'all'; state.promptStatus = ''; state.genre = ''; state.theme = ''; }
           if (key === 'kind' && selectedFor(key).size === 0 && ['attend', 'apply'].includes(defaultContent)) state.kindExplicitAll = true;
         }
         state.page = 1;
@@ -1403,6 +1746,13 @@
       }
     });
 
+    $('#pmdFiltersToggle')?.addEventListener('click', event => {
+      const drawer = $('#pmdFilterDrawer') || $('#pmdResearchCommonDrawer');
+      if (!drawer) return;
+      drawer.hidden=false; drawer.open=!drawer.open; drawer.hidden=!drawer.open;
+      event.currentTarget.setAttribute('aria-expanded',String(drawer.open));
+    });
+    for (const drawer of [$('#pmdFilterDrawer'),$('#pmdResearchCommonDrawer')].filter(Boolean)) drawer.addEventListener('toggle',()=>{ drawer.hidden=!drawer.open; $('#pmdFiltersToggle')?.setAttribute('aria-expanded',String(drawer.open)); });
     $('#pmdMobileFilters')?.addEventListener('click', event => {
       if (surface === 'research') {
         const common = $('#pmdResearchCommonDrawer');
@@ -1432,8 +1782,9 @@
         if (navigator.share) await navigator.share(share);
         else await navigator.clipboard.writeText(share.url);
         $('#pmdLiveStatus').textContent = navigator.share ? TEXT.shareOpened : TEXT.copied;
+        document.dispatchEvent(new CustomEvent('polymythcal:notice',{detail:{message:navigator.share ? TEXT.shareOpened : TEXT.copied}}));
       } catch (error) {
-        if (error?.name !== 'AbortError') $('#pmdLiveStatus').textContent = TEXT.copyFailed;
+        if (error?.name !== 'AbortError') { $('#pmdLiveStatus').textContent=TEXT.copyFailed; document.dispatchEvent(new CustomEvent('polymythcal:notice',{detail:{message:TEXT.copyFailed}})); }
       }
     });
     window.addEventListener('popstate', () => {
@@ -1475,7 +1826,7 @@
         if (Object.hasOwn(item, 'date') || Object.hasOwn(item, 'end_date')) throw new Error(`Monitoring listing ${id} exposes a date marker`);
         if (item.temporal?.type !== 'undated' || item.temporal?.start || item.temporal?.end) throw new Error(`Monitoring listing ${id} exposes a dated temporal value`);
       } else {
-        if (!validCalendarDay(item.date)) throw new Error(`Listing ${id} has an invalid chronology date`);
+        if (item.temporal?.availability !== 'rolling' && !validCalendarDay(item.date)) throw new Error(`Listing ${id} has an invalid chronology date`);
         if (item.end_date && !validCalendarDay(item.end_date)) throw new Error(`Listing ${id} has an invalid chronology end date`);
       }
     }
@@ -1484,6 +1835,7 @@
 
   function validateResearchPayload(candidate, discovery) {
     if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) throw new Error('Research payload is not an object');
+    if (!POLICY.researchCompatible(discovery, candidate)) throw new Error('Research and calendar data versions differ. Refresh to load matching data.');
     if (candidate._schema !== 'polymythcal-research-v1') throw new Error(`Unexpected Research schema: ${String(candidate._schema || 'missing')}`);
     if (!Array.isArray(candidate.records) || !Number.isInteger(candidate.count) || candidate.count !== candidate.records.length) throw new Error('Research payload count does not match its public records');
     const chronology = new Map((discovery?.events || []).map(item => [String(item.id), item]));
@@ -1513,7 +1865,7 @@
     if (surface === 'research') return true;
     if (surface !== 'main') return false;
     const params = new URLSearchParams(window.location.search);
-    return RESEARCH_ONLY_AXES.some(key => String(params.get(key) || '').split(',').some(Boolean));
+    return (params.get('purpose') === 'sky' && ['moon','eclipse','meteor'].includes(params.get('sky'))) || RESEARCH_ONLY_AXES.some(key => String(params.get(key) || '').split(',').some(Boolean));
   }
 
   async function fetchPayload(url, generation) {
@@ -1522,6 +1874,7 @@
       if (generation !== loadGeneration || pageIsHiding) throw new DOMException('Discovery load superseded', 'AbortError');
       const controller = new AbortController();
       activeFetchController = controller;
+      activeFetchControllers.add(controller);
       const timeout = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
       try {
         const response = await fetch(url, {
@@ -1537,6 +1890,7 @@
         finalError = error;
       } finally {
         window.clearTimeout(timeout);
+        activeFetchControllers.delete(controller);
         if (activeFetchController === controller) activeFetchController = null;
       }
     }
@@ -1546,14 +1900,16 @@
   async function loadData() {
     const results = $('#pmdResults');
     const generation = ++loadGeneration;
-    activeFetchController?.abort();
+    for (const controller of activeFetchControllers) controller.abort();
     results?.setAttribute('aria-busy', 'true');
     try {
-      let candidate = await fetchPayload(dataUrl, generation);
+      const needsResearch = urlNeedsResearchProjection();
+      const fetched = await Promise.all([fetchPayload(dataUrl, generation), needsResearch ? fetchPayload(researchDataUrl, generation) : Promise.resolve(null)]);
+      let candidate = fetched[0];
       if (generation !== loadGeneration) return;
       validatePayload(candidate);
-      if (urlNeedsResearchProjection()) {
-        const researchCandidate = await fetchPayload(researchDataUrl, generation);
+      if (needsResearch) {
+        const researchCandidate = fetched[1];
         if (generation !== loadGeneration) return;
         validateResearchPayload(researchCandidate, candidate);
         candidate = CORE.mergeResearchProjection(candidate, researchCandidate);
@@ -1565,12 +1921,23 @@
       registerFacetSearchAliases();
       readStateFromUrl();
       dataReady = true;
+      const status = $('#pmdDataStatus');
+      if (status) {
+        const built = POLICY.validDay(payload.freshness?.built_at || payload._generated_at);
+        status.textContent = (locale === 'fr' ? 'Catalogue généré le ' : 'Catalogue generated ') + built + '. ' + (locale === 'fr' ? 'Les dates de vérification des sources sont propres à chaque fiche. Aujourd’hui suit le fuseau de Toronto.' : 'Source-check dates belong to individual listings. Today uses Toronto calendar time.');
+      }
       loadFailed = false;
       renderAll();
       results?.setAttribute('aria-busy', 'false');
+      scheduleClockRefresh();
       const mobileBar = $('#pmdMobileBar');
       if (mobileBar) {
-        mobileBar.hidden = false;
+        const updateMobileBar = () => { mobileBar.hidden = window.scrollY < 180; };
+        updateMobileBar();
+        if (!mobileBar.dataset.scrollBound) {
+          window.addEventListener('scroll', updateMobileBar, {passive:true});
+          mobileBar.dataset.scrollBound = 'true';
+        }
         if (surface === 'research') {
           $('#pmdMobileFilters')?.setAttribute('aria-controls', 'pmdResearchCommonDrawer pmdResearchFilters');
           $('#pmdMobileFilters')?.removeAttribute('aria-expanded');
@@ -1601,15 +1968,30 @@
     }
   }
 
+  let clockTimer = null;
+  function scheduleClockRefresh() {
+    window.clearTimeout(clockTimer);
+    if (!dataReady || document.hidden || pageIsHiding) return;
+    clockTimer = window.setTimeout(() => {
+      renderAll({focus:focusToken()});
+      scheduleClockRefresh();
+    }, POLICY.nextRefreshDelay(events));
+  }
+
   bindEvents();
   window.addEventListener('pagehide', () => {
     pageIsHiding = true;
-    activeFetchController?.abort();
+    window.clearTimeout(clockTimer);
+    for (const controller of activeFetchControllers) controller.abort();
   });
   window.addEventListener('pageshow', event => {
     const shouldResume = pageIsHiding;
     pageIsHiding = false;
     if (shouldResume && (!dataReady || event.persisted)) loadData();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (dataReady && !document.hidden) renderAll({focus:focusToken()});
+    scheduleClockRefresh();
   });
   loadData();
 })();

@@ -1,0 +1,47 @@
+{
+  "schema": "bb-modular-browser-observations-v1",
+  "date": "2026-10-27",
+  "surface": "Cloud Chrome, desktop 1348 by 936, local managed preview",
+  "scope": "Observed interactions, not a complete browser-button, accessibility, physical-device or learning-outcome certification.",
+  "observations": [
+    {
+      "name": "Brief starting character reaches Review and Save with other fields open",
+      "status": "observed"
+    },
+    {
+      "name": "Values topic and explore depth show four matching questions",
+      "status": "observed"
+    },
+    {
+      "name": "Chosen library and player-written questions accept answers",
+      "status": "observed"
+    },
+    {
+      "name": "A chosen answer excluded from sharing is absent from review",
+      "status": "observed"
+    },
+    {
+      "name": "Free-writing answer and selected view survive browser reload",
+      "status": "observed"
+    },
+    {
+      "name": "Settled desktop starting page has no horizontal overflow; first input is approximately document y 776",
+      "status": "observed"
+    },
+    {
+      "name": "PDF preparation reaches its ready status",
+      "status": "observed"
+    }
+  ],
+  "unverified": [
+    {
+      "name": "Completed browser PDF download",
+      "reason": "The tool download-event wait timed out after the ready status."
+    },
+    {
+      "name": "Browser file-picker reopen",
+      "reason": "The cloud browser file picker timed out. No successful browser transfer is claimed."
+    }
+  ],
+  "independent_checks": "Actual PDF parser and reload-attachment tests separately pass for saved extended answers, a real PNG drawing and excluded private answers."
+}

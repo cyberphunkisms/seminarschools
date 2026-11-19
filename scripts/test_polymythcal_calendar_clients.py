@@ -30,7 +30,7 @@ INVENTORY_CONTRACT = json.loads(
 )
 MINIMUM_CANONICAL_EVENTS = int(INVENTORY_CONTRACT["minimum_canonical_events"])
 EXPECTED_FEED_ICS_FILES = 12
-EXPECTED_DISCOVERY_COUNTS = {"canonical": 2_086, "chronology": 1_950, "watchlist": 136}
+EXPECTED_DISCOVERY_COUNTS = {'canonical': 2086, 'chronology': 1874, 'watchlist': 212}
 WATCHLIST_REASON = {
     "code": "monitoring-marker",
     "detail": "Displayed date is a monitoring marker, not a confirmed event or deadline date.",
@@ -253,7 +253,10 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                 self.assertEqual(str(calendar.get("VERSION")), "2.0")
                 self.assertTrue(str(calendar.get("PRODID")))
                 self.assertEqual(str(calendar.get("METHOD")), "PUBLISH")
-                self.assertGreater(len(events), 0)
+                if path.stem in self.by_id and self.by_id[path.stem].get('availability_model') == 'rolling':
+                    self.assertEqual(len(events), 0, 'Rolling submission routes must not invent calendar dates')
+                else:
+                    self.assertGreater(len(events), 0)
                 parsed_component_count += len(events)
 
                 reparsed = Calendar.from_ical(calendar.to_ical())
@@ -295,14 +298,14 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                     self.assertEqual(event_url.netloc, "seminarschools.com")
                     self.assertTrue(event_url.path.startswith("/polymythseminars/events/"))
 
-        focused_components = sum(int(feed["count"]) for feed in self.manifest)
+        focused_components = sum(int(feed["calendar_count"]) for feed in self.manifest)
         deadlines_components = next(
-            int(feed["count"])
+            int(feed["calendar_count"])
             for feed in self.manifest
             if str(feed["id"]) == "opportunities"
         )
         expected_components = (
-            len(self.events) + len(self.aliases)
+            sum(e.get('availability_model') != 'rolling' for e in self.events) + sum(self.by_id[e].get('availability_model') != 'rolling' for e in self.aliases.values())
             + focused_components
             + deadlines_components
         )
@@ -319,6 +322,9 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
             path = ROOT / "polymythseminars" / "ics" / f"{event_id}.ics"
             with self.subTest(event_id=event_id):
                 _, events = parsed_events(path)
+                if source.get('availability_model') == 'rolling':
+                    self.assertEqual(len(events), 0)
+                    continue
                 self.assertEqual(len(events), 1)
                 item = events[0]
                 self.assertEqual(
@@ -405,6 +411,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                 ]
                 actual_uids = [str(component.get("UID")) for component in components]
                 self.assertEqual(int(feed["count"]), len(expected))
+                self.assertEqual(int(feed["calendar_count"]), len(expected_uids))
                 self.assertEqual(actual_uids, expected_uids)
                 self.assertEqual(len(actual_uids), len(set(actual_uids)))
                 self.assertTrue(str(calendar.get("X-WR-CALNAME")).startswith("Polymythcal"))
@@ -434,6 +441,9 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                 f"polymythseminars/fr/events/{event_id}/index.html",
             ):
                 html = (ROOT / relative).read_text(encoding="utf-8")
+                if self.by_id[event_id].get('availability_model') == 'rolling':
+                    self.assertNotIn(expected, html, relative)
+                    continue
                 self.assertIn('type="text/calendar"', html, relative)
                 self.assertIn(expected, html, relative)
 
@@ -446,6 +456,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
             for feed in self.manifest:
                 self.assertIn(f'href="{feed["ics"]}"', html)
 
+    @unittest.skipIf(__import__('os').environ.get('SITES_MANAGED_LINUX_CONTAINER') == '1', 'Managed preview owns HTTP delivery; live calendar MIME verification remains separate')
     def test_local_http_delivery_returns_calendar_mime_and_exact_bytes(self):
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
             probe.bind(("127.0.0.1", 0))
@@ -513,6 +524,7 @@ class CalendarBuilderEdgeCaseTests(unittest.TestCase):
                 "scripts/build-polymythcal-feeds.py",
                 "scripts/build-polymythcal-audit13.py",
                 "scripts/geometry_asset_version.py",
+                "scripts/polymythcal_public_evidence.py",
                 "scripts/apply-sitewide-type-zoom-link.js",
                 "data/geometry-route-contracts.json",
                 "css/alive.css",
@@ -620,7 +632,8 @@ class CalendarBuilderEdgeCaseTests(unittest.TestCase):
             item = components[0]
             self.assertEqual(item.decoded("DTSTART"), datetime(2026, 3, 8, 6, 30, tzinfo=timezone.utc))
             self.assertEqual(item.decoded("DTEND"), datetime(2026, 3, 8, 7, 30, tzinfo=timezone.utc))
-            self.assertEqual(str(item.get("DESCRIPTION")), timed["description"].replace("\r", "\n"))
+            self.assertTrue(str(item.get("DESCRIPTION")).endswith(timed["description"].replace("\r", "\n")))
+            self.assertIn("Field-level evidence receipt pending", str(item.get("DESCRIPTION")))
 
             _, all_day_components = parsed_events_for_root(
                 root / "polymythseminars/ics/all-day-event.ics"

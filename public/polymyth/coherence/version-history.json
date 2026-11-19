@@ -1,0 +1,232 @@
+{
+  "schema": "polymyth-coherence-public-version-history-v1",
+  "established_version": "5.1.2",
+  "latest_candidate_version": "6.15.0",
+  "versions": [
+    {
+      "version": "5.1.2",
+      "standing": "established-instrument",
+      "release_authorized": null,
+      "summary": "Established blank workbook, model-neutral protocol and separate case applications."
+    },
+    {
+      "version": "6.5.0",
+      "standing": "unreleased-candidate",
+      "release_authorized": false,
+      "summary": "Text-native method and case records separated from applications."
+    },
+    {
+      "version": "6.7.0",
+      "standing": "unreleased-candidate",
+      "release_authorized": false,
+      "summary": "General six-ring corpus profile and schema-bound corpus execution."
+    },
+    {
+      "version": "6.8.0",
+      "standing": "unreleased-candidate",
+      "release_authorized": false,
+      "summary": "Source-bound warrants, adversarial review and challenge controls."
+    },
+    {
+      "version": "6.9.0",
+      "standing": "unreleased-candidate",
+      "release_authorized": false,
+      "summary": "Contextual adjudication before a mismatch becomes a finding."
+    },
+    {
+      "version": "6.10.0",
+      "standing": "unreleased-candidate",
+      "release_authorized": false,
+      "summary": "Separate post-run grouping, salience and ranking records."
+    },
+    {
+      "version": "6.10.1",
+      "standing": "unreleased-candidate",
+      "release_authorized": false,
+      "summary": "Frozen zero-result grouping baseline and successor lifecycle."
+    },
+    {
+      "version": "6.11.0",
+      "standing": "unreleased-candidate",
+      "release_authorized": false,
+      "summary": "Separate Direct and Analogue relation strata."
+    },
+    {
+      "version": "6.12.0",
+      "standing": "unreleased-candidate",
+      "release_authorized": false,
+      "summary": "Source, target and transformation grounding for relation credit."
+    },
+    {
+      "version": "6.13.0",
+      "standing": "unreleased-candidate",
+      "release_authorized": false,
+      "summary": "Artifact-first reconstruction and frozen Internal results before later comparison."
+    },
+    {
+      "version": "6.14.0",
+      "standing": "unreleased-candidate",
+      "release_authorized": false,
+      "summary": "Symmetric evidence, capability reuse, problem resolution and eight-question robustness checks."
+    },
+    {
+      "version": "6.15.0",
+      "standing": "unreleased-candidate",
+      "release_authorized": false,
+      "summary": "Separate delta revalidation and full successor reruns, with preserved provisional standing and zero-advance stop controls."
+    }
+  ],
+  "archival_native_workbooks": [
+    {
+      "version": "5.1",
+      "standing": "archival-native-workbook",
+      "release_authorized": false,
+      "variants": [
+        {
+          "variant_id": "sha256-91fd1c8a3e90de89",
+          "label": "Polymyth_Coherence_V5.1_Comedy_Reception_Revision_2026-08-06",
+          "source_status": "preserved-unreleased-workbook"
+        }
+      ]
+    },
+    {
+      "version": "6.0.4",
+      "standing": "archival-native-workbook",
+      "release_authorized": false,
+      "variants": [
+        {
+          "variant_id": "sha256-c9b973c360e4fe45",
+          "label": "Polymyth_Coherence_V6.0.4_Whole_Work_Two_Pass_2026-08-11(1)",
+          "source_status": "preserved-unreleased-workbook"
+        }
+      ]
+    },
+    {
+      "version": "6.0.5",
+      "standing": "archival-native-workbook",
+      "release_authorized": false,
+      "variants": [
+        {
+          "variant_id": "sha256-5f880f4e2f37b679",
+          "label": "Polymyth_Coherence_V6.0.5_Repair_and_Jesus_Control_2026-08-11",
+          "source_status": "preserved-unreleased-workbook"
+        },
+        {
+          "variant_id": "sha256-70336929c2fe2aaf",
+          "label": "Polymyth_Coherence_V6.0.5_Whole_Work_Two_Pass_2026-08-11_UNRELEASED_RECOVERED_SEMANTIC_REBUILD_candidate6",
+          "source_status": "preserved-unreleased-workbook"
+        },
+        {
+          "variant_id": "sha256-2dea361d11ec21ed",
+          "label": "Polymyth_Coherence_V6.0.5_Whole_Work_Two_Pass_2026-08-11_UNRELEASED_RECOVERED_SEMANTIC_REBUILD_candidate6_XML_REPAIRED",
+          "source_status": "preserved-unreleased-workbook"
+        },
+        {
+          "variant_id": "sha256-efd1dcb62c5d0df3",
+          "label": "Polymyth_Coherence_V6.0.5_Whole_Work_Two_Pass_2026-08-11_UNRELEASED_STRUCTURAL_SMOKE_CANDIDATE",
+          "source_status": "preserved-unreleased-workbook"
+        }
+      ]
+    },
+    {
+      "version": "6.0.6",
+      "standing": "archival-native-workbook",
+      "release_authorized": false,
+      "variants": [
+        {
+          "variant_id": "sha256-6e4fda31e6d7467c",
+          "label": "Polymyth_Coherence_V6.0.6_Whole_Work_Two_Pass_2026-08-11_UNRELEASED_RECOVERED_SEMANTIC_REBUILD_candidate4f_FINAL_PRESENTATION_ONLY",
+          "source_status": "preserved-unreleased-workbook"
+        },
+        {
+          "variant_id": "sha256-831b2790e024b6fd",
+          "label": "Polymyth_Coherence_V6.0.6_Whole_Work_Two_Pass_2026-08-11_UNRELEASED_RECOVERED_SEMANTIC_REBUILD_candidate4f_FINAL_PRESENTATION_ONLY_XML_REPAIRED",
+          "source_status": "preserved-unreleased-workbook"
+        },
+        {
+          "variant_id": "sha256-8e09d0b0aad0bf92",
+          "label": "Polymyth_Coherence_V6.0.6_Relationship_Vocabulary_Repair_2026-08-13_UNRELEASED",
+          "source_status": "preserved-unreleased-workbook"
+        }
+      ]
+    },
+    {
+      "version": "6.0.7",
+      "standing": "archival-native-workbook",
+      "release_authorized": false,
+      "variants": [
+        {
+          "variant_id": "sha256-708cc22b1f201c0a",
+          "label": "Polymyth_Coherence_V6.0.7_Risk_Triggered_Inventory_Ontology_and_Engine_Repair_2026-08-13_UNRELEASED",
+          "source_status": "preserved-unreleased-workbook"
+        }
+      ]
+    },
+    {
+      "version": "6.0.8",
+      "standing": "archival-native-workbook",
+      "release_authorized": false,
+      "variants": [
+        {
+          "variant_id": "sha256-eb65e02bca57030f",
+          "label": "Polymyth_Coherence_V6.0.8_Relationship_Protocol_and_Registry_Hardening_2026-08-14_UNRELEASED",
+          "source_status": "preserved-unreleased-workbook"
+        }
+      ]
+    },
+    {
+      "version": "6.0.9",
+      "standing": "archival-native-workbook",
+      "release_authorized": false,
+      "variants": [
+        {
+          "variant_id": "sha256-bfcdf85d6f18d43e",
+          "label": "Polymyth_Coherence_V6.0.9_Critic_and_Evidence_Contract_Hardening_2026-08-14_UNRELEASED",
+          "source_status": "preserved-unreleased-workbook"
+        }
+      ]
+    },
+    {
+      "version": "6.0.10",
+      "standing": "archival-native-workbook",
+      "release_authorized": false,
+      "variants": [
+        {
+          "variant_id": "sha256-adba889ddb64c912",
+          "label": "Polymyth_Coherence_V6.0.10_Dialectical_Critic_Adjudication_2026-08-15_UNRELEASED",
+          "source_status": "preserved-unreleased-workbook"
+        }
+      ]
+    },
+    {
+      "version": "6.1.0",
+      "standing": "archival-native-workbook",
+      "release_authorized": false,
+      "variants": [
+        {
+          "variant_id": "sha256-2834cf648e596474",
+          "label": "Polymyth_Coherence_V6.1.0_Universal_Relation_Registry_2026-08-13_UNRELEASED_candidate12",
+          "source_status": "preserved-unreleased-workbook"
+        }
+      ]
+    },
+    {
+      "version": "6.3.0",
+      "standing": "archival-native-workbook",
+      "release_authorized": false,
+      "variants": [
+        {
+          "variant_id": "sha256-a6b5e91727710df1",
+          "label": "Polymyth_Coherence_V6.3.0_UNRELEASED(1)",
+          "source_status": "preserved-unreleased-workbook"
+        },
+        {
+          "variant_id": "sha256-ea3be4163f9fa2bb",
+          "label": "Polymyth_Coherence_V6.3.0_UNRELEASED",
+          "source_status": "preserved-unreleased-workbook"
+        }
+      ]
+    }
+  ],
+  "limits": "Candidates remain unreleased. A later version number or passing package test supplies no release, completed case or certified verdict. Archival native workbook entries establish preserved availability and variant identities; they do not supply a complete extracted method or assessed result."
+}

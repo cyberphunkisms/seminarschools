@@ -2,9 +2,11 @@
 'use strict';
 
 const crypto = require('crypto');
+const {SCHEMA: TASK_FIDELITY_SCHEMA, createTaskFidelityControls} = require('./task-fidelity');
 const fs = require('fs');
 const path = require('path');
 const {parseSeedWithAddenda} = require('./parse-seed-with-addenda');
+const {requestIntent:bbRequestIntent,readBBHandoff,buildBBContext,assertBBTurn} = require('./bb-session-context');
 const {CONTEXT_SCHEMA: CONCEPT_CONTEXT_SCHEMA, SELECTION_SCHEMA: CONCEPT_SELECTION_SCHEMA,
   APPLICATION_SCHEMA: CONCEPT_APPLICATION_SCHEMA, createConceptControls} = require('./mephistodata-concept-application');
 
@@ -15,7 +17,7 @@ const DEGORGONIFIED_FEMINISM_LABEL = 'degorgonified feminism';
 const SYNOPSIS_LABEL = 'Synopsis';
 const SYN_CODEWORD = 'syn';
 const SYNOPSIS_OWNER = 'coreplus-handler-mephistodata-execution-gates-2026-08-26';
-const PLAN_VERSION = 'mephistodata-runtime-gate.v7.2026-10-05';
+const PLAN_VERSION = 'mephistodata-runtime-gate.v8.2026-10-15';
 const OUROBOROS_CONTEXT_SCHEMA = 'ouroboros-claim-fidelity.v1.2026-09-11';
 const DRAFT_SCAN_ATTESTATION_SCHEMA = 'mephistodata-draft-work-status-scan.v1.2026-09-05';
 const WORK_ATTESTATION_SCHEMA = 'mephistodata-work-attestation.v1.2026-09-05';
@@ -1349,7 +1351,7 @@ function resolveNamedMethod(request, ownerRecords) {
     'TRIGGER AND AUTHORITY.',
     'FOUR STEPS.',
     'OUTPUT CONTRACT.',
-    'QUESTION-GENERATION HIJACK.',
+    'QUESTION-GENERATION BOUNDARY, procedural revision 2026-10-15.',
     'review the whole conversation',
     'ironmanning all sides',
     'answer every question as far as the record permits',
@@ -1405,14 +1407,17 @@ function planRequest(request, options = {}) {
   if (typeof request.current_message !== 'string') {
     reject('MALFORMED_REQUEST', 'current_message must be a string.');
   }
+  const taskFidelity = taskFidelityControls.freezeTask(request);
+  const handoff = readBBHandoff(request.current_message);
+  const instruction = handoff ? {...request, current_message:handoff.request} : request;
   const ownerRecords = options.owner_records || canonicalOwnerRecords(options.root);
   if (!Array.isArray(ownerRecords)) reject('MALFORMED_OWNER_REGISTRY', 'Owner registry must be an array.');
-  const namedMethod = resolveNamedMethod(request, ownerRecords);
+  const namedMethod = resolveNamedMethod(instruction, ownerRecords);
   const ouroborosContext = namedMethod && request.ouroboros_context !== undefined
     ? validateOuroborosContext(request.ouroboros_context)
     : null;
-  const definitionBundleInvoked = invokesDegorgonifiedFeminism(request.current_message);
-  const synopsisInvoked = invokesSyn(request.current_message);
+  const definitionBundleInvoked = invokesDegorgonifiedFeminism(instruction.current_message);
+  const synopsisInvoked = invokesSyn(instruction.current_message);
   const correctionRequired = correctionRequirement(request);
   if (!request.ml_active) {
     if (namedMethod || definitionBundleInvoked || synopsisInvoked || correctionRequired || request.mode === 'bloom' || request.bloom_explicit === true) {
@@ -1420,6 +1425,7 @@ function planRequest(request, options = {}) {
     }
     const plan = {
       version: PLAN_VERSION,
+      task_fidelity: taskFidelity,
       ml_active: false,
       mode: 'outside-ml',
       opener: null,
@@ -1434,12 +1440,23 @@ function planRequest(request, options = {}) {
     return deepFreeze(plan);
   }
   const definitionBundle = definitionBundleInvoked
-    ? resolveDefinitionBundle(request, ownerRecords)
+    ? resolveDefinitionBundle(instruction, ownerRecords)
     : null;
-  const synopsisOperation = resolveSynopsisOperation(request, ownerRecords);
-  const bloom = inferBloom(request);
+  const synopsisOperation = resolveSynopsisOperation(instruction, ownerRecords);
+  const bloom = inferBloom(instruction);
+  const suppliedBB=request.bb || {};
+  if(typeof suppliedBB!=='object' || Array.isArray(suppliedBB)) reject('BB_REQUEST_CONTEXT','BB context options must be an object');
+  const originalGoal=typeof request.intent_context?.original_goal==='string' ? request.intent_context.original_goal : '';
+  const priorBBIntent=originalGoal ? bbRequestIntent(originalGoal,{},false) : null;
+  const inheritedBB=priorBBIntent?.bb_explicit && (priorBBIntent.action==='new' || priorBBIntent.direct_lookup?.kind==='readiness') ? originalGoal : null;
+  const bbOptions={...suppliedBB,...(!suppliedBB.prior_query && inheritedBB ? {prior_query:inheritedBB} : {})};
+  const bbIntent=bbRequestIntent(request.current_message,bbOptions);
+  const bbContext=bbIntent && (['new','resume','hold'].includes(bbIntent.action) || bbIntent.media_question || bbIntent.direct_lookup) && (bbIntent.bb_explicit || request.bb || inheritedBB)
+    ? buildBBContext(request.current_message,{...bbOptions,root:options.root || process.cwd()}) : null;
+  if(bbContext?.context_status==='blocked') reject('BB_STARTUP_BLOCKED',bbContext.blockers.join('; '));
   const plan = {
     version: PLAN_VERSION,
+    task_fidelity: taskFidelity,
     ml_active: true,
     mode: bloom ? 'bloom' : 'default',
     opener: bloom ? BLOOM_OPENER : DEFAULT_OPENER,
@@ -1452,6 +1469,7 @@ function planRequest(request, options = {}) {
     current_message_sha256: sha256(request.current_message),
     allow_question_first: Boolean(request.surviving_question || namedMethod),
     required_host_calls: ['planRequest:before-generation', 'assertDeliverable:before-delivery'],
+    ...(bbContext ? {bb_context:bbContext,bb_source_root:path.resolve(options.root || process.cwd())} : {}),
   };
   plan.integrity_sha256 = sha256(JSON.stringify(plan));
   return deepFreeze(plan);
@@ -1899,12 +1917,17 @@ function firstSentenceIsQuestion(body) {
 function assertDeliverableWithTrust(plan, draft, evidence = {}, trust = null) {
   verifyPlanIntegrity(plan);
   if (typeof draft !== 'string' || !draft.trim()) reject('EMPTY_DRAFT', 'Draft is empty.');
+  if(plan.bb_context) assertBBTurn(plan.bb_context,evidence.bb_turn,plan.bb_source_root);
   const draftScan = validateDraftWorkStatusScan(plan, draft, evidence, trust);
+  const taskFidelity = taskFidelityControls.review(plan, draft, evidence, trust);
   if (!plan.ml_active) {
+    if (draftScan.unsupported_claim_ids.length) {
+      reject('UNSUPPORTED_DRAFT_WORK_STATUS', 'The full-draft scan found an unsupported work-status claim.');
+    }
     if (draft.includes(DEFAULT_OPENER) || draft.includes(BLOOM_OPENER)) {
       reject('OUTSIDE_ML_OPENER', 'Project opener appeared outside ML*.');
     }
-    return deepFreeze({ok: true, mode: plan.mode, draft_sha256: sha256(draft)});
+    return deepFreeze({ok: true, mode: plan.mode, task_fidelity: taskFidelity, draft_sha256: sha256(draft)});
   }
   if (!draft.startsWith(plan.opener)) reject('WRONG_OR_DELAYED_OPENER', 'Required opener is absent from byte zero.');
   const openerCount = countOccurrences(draft, DEFAULT_OPENER) + countOccurrences(draft, BLOOM_OPENER);
@@ -1940,6 +1963,7 @@ function assertDeliverableWithTrust(plan, draft, evidence = {}, trust = null) {
     definition_bundle: plan.definition_bundle ? plan.definition_bundle.token : null,
     synopsis_operation: plan.synopsis_operation ? plan.synopsis_operation.mode : null,
     concept_application: conceptApplication,
+    task_fidelity: taskFidelity,
     draft_sha256: sha256(draft),
   });
 }
@@ -1948,6 +1972,9 @@ function createRuntimeGate(configuration = {}) {
   if (!configuration || typeof configuration !== 'object' || Array.isArray(configuration)) {
     reject('MALFORMED_TRUST_BOOTSTRAP', 'Runtime trust bootstrap must be an object.');
   }
+  const taskFidelityVerifier = typeof configuration.verifyTaskFidelityAttestation === 'function'
+    ? configuration.verifyTaskFidelityAttestation : null;
+  const taskFidelityVerifierId = taskFidelityVerifier && String(configuration.taskFidelityVerifierId || '').trim();
   const workVerifier = typeof configuration.verifyWorkAttestation === 'function'
     ? configuration.verifyWorkAttestation
     : null;
@@ -1966,13 +1993,15 @@ function createRuntimeGate(configuration = {}) {
   const draftVerifierId = draftVerifier && String(configuration.draftVerifierId || '').trim();
   const conceptSelectionVerifierId = conceptSelectionVerifier && String(configuration.conceptSelectionVerifierId || '').trim();
   const conceptApplicationVerifierId = conceptApplicationVerifier && String(configuration.conceptApplicationVerifierId || '').trim();
-  if ((workVerifier && !workVerifierId) || (correctionVerifier && !correctionVerifierId)
+  if ((taskFidelityVerifier && !taskFidelityVerifierId) || (workVerifier && !workVerifierId) || (correctionVerifier && !correctionVerifierId)
       || (draftVerifier && !draftVerifierId)
       || (conceptSelectionVerifier && !conceptSelectionVerifierId)
       || (conceptApplicationVerifier && !conceptApplicationVerifierId)) {
     reject('MALFORMED_TRUST_BOOTSTRAP', 'Each bootstrap verifier requires one exact immutable verifier identity.');
   }
   const trust = Object.freeze({
+    verifyTaskFidelityAttestation: taskFidelityVerifier,
+    taskFidelityVerifierId: taskFidelityVerifierId || null,
     verifyWorkAttestation: workVerifier,
     verifyCorrectionAttestation: correctionVerifier,
     verifyDraftWorkStatusAttestation: draftVerifier,
@@ -1988,7 +2017,7 @@ function createRuntimeGate(configuration = {}) {
     planRequest(request, options = {}) {
       if (arguments.length > 2) reject('CALLER_SUPPLIED_TRUST_ROOT', 'Per-plan trust-root injection is forbidden.');
       const owners = options.owner_records || canonicalOwnerRecords(options.root);
-      return conceptControls.plan(planRequest(request, {owner_records: owners}), request, owners, trust);
+      return conceptControls.plan(planRequest(request, {owner_records: owners,root:options.root}), request, owners, trust);
     },
     assertDeliverable(plan, draft, evidence = {}) {
       if (arguments.length > 3) {
@@ -1999,6 +2028,7 @@ function createRuntimeGate(configuration = {}) {
   });
 }
 
+const taskFidelityControls = createTaskFidelityControls({reject, sha256, deepFreeze});
 const conceptControls = createConceptControls({reject, sha256, deepFreeze, canonicalEntrySha});
 const DEFAULT_RUNTIME_GATE = createRuntimeGate();
 
@@ -2010,6 +2040,7 @@ function assertDeliverable(plan, draft, evidence = {}) {
 }
 
 module.exports = {
+  TASK_FIDELITY_SCHEMA,
   BLOOM_OPENER,
   DEGORGONIFIED_FEMINISM_LABEL,
   DEGORGONIFIED_FEMINISM_OWNER_SPECS,

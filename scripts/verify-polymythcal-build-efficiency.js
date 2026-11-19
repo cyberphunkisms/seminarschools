@@ -118,7 +118,7 @@ const invalidWatchDetails = monitored.filter(event => {
   if (!exists(relative)) return false;
   const detail = read(relative);
   return !detail.includes('data-publication-surface="watchlist"')
-    || /<time\s+datetime=/i.test(detail)
+    || /<time\s+datetime=/i.test(detail.match(/<dl class="pm-event-facts">([\s\S]*?)<\/dl>/)?.[1] || '')
     || detail.includes(`/polymythseminars/ics/${event.id}.ics`)
     || /"@type"\s*:\s*"Event"/.test(detail);
 });

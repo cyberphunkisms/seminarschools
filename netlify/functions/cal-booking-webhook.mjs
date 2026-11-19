@@ -1,4 +1,5 @@
 import { Buffer } from 'node:buffer';
+import { queueReceipt } from './_leizu-receipts.mjs';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import {
   getLeizuStore,
@@ -50,14 +51,7 @@ function bookingReference(payload){
   return match ? match[1] : null;
 }
 
-function emailIdempotencyKey(bookingUid){
-  return ('leizu_booking_' + String(bookingUid).replace(/[^A-Za-z0-9_]/g, '_')).slice(0, 240);
-}
-
-async function sendResendEmail({to, name, payload, bookingUid}){
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM;
-  if(!apiKey || !from) throw new Error('RESEND_API_KEY or RESEND_FROM is not configured.');
+async function sendResendEmail({to, name, payload, bookingUid, createdAt}){
 
   const timezone = (firstAttendee(payload) || {}).timeZone || 'America/Toronto';
   const when = friendlyTime(payload.startTime, timezone);
@@ -78,19 +72,9 @@ async function sendResendEmail({to, name, payload, bookingUid}){
     'seminarschools.com/leizu'
   ];
 
-  const body = {from, to:[to], subject:'Your Leizu session is booked', text:lines.join('\n')};
-  if(process.env.LEIZU_REPLY_TO) body.reply_to = process.env.LEIZU_REPLY_TO;
-
-  const result = await fetch('https://api.resend.com/emails', {
-    method:'POST',
-    headers:{
-      Authorization:'Bearer ' + apiKey,
-      'Content-Type':'application/json',
-      'Idempotency-Key':emailIdempotencyKey(bookingUid)
-    },
-    body:JSON.stringify(body)
-  });
-  if(!result.ok) throw new Error('Resend returned ' + result.status + ': ' + await result.text());
+  // Retain the provider key used before durable retries were introduced.
+  const providerIdempotencyKey = ('leizu_booking_' + String(bookingUid).replace(/[^A-Za-z0-9_]/g, '_')).slice(0, 240);
+  await queueReceipt({to, subject:'Your Leizu session is booked', text:lines.join('\n')}, 'booking:' + bookingUid, {providerIdempotencyKey, createdAt});
 }
 
 export default async function(req){
@@ -169,7 +153,7 @@ export default async function(req){
     // Resend receives an idempotency key tied to the Cal.com booking UID.
     // Safe retries can therefore finish a partially interrupted webhook without
     // delivering a second confirmation email.
-    await sendResendEmail({to:attendeeEmail, name:attendee.name, payload, bookingUid});
+    await sendResendEmail({to:attendeeEmail, name:attendee.name, payload, bookingUid, createdAt:existingClaim?.createdAt});
 
     const bookedRecord = {...claimedRecord, state:'booked', bookedAt:new Date().toISOString()};
     await writeSession(store, bookedRecord);
@@ -177,7 +161,7 @@ export default async function(req){
     await store.set(claimKey, JSON.stringify({state:'booked', reference, sessionId:bookedRecord.sessionId, bookingUid, attendeeEmail, bookedAt:bookedRecord.bookedAt}));
     await store.set('email/' + bookingUid, JSON.stringify({state:'sent', sentAt:new Date().toISOString(), email:attendeeEmail, bookingUid}));
 
-    return response('Booking confirmation sent', 200);
+    return response('Booking recorded', 200);
   } catch(error) {
     console.error('Cal.com booking confirmation error:', error);
     // Keep the claim for the same booking so a retry cannot race a different
