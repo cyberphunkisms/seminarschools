@@ -21,15 +21,15 @@ function load(name){
  if(urls.has(name))return urls.get(name);
  let code=fs.readFileSync(path.join(root,name),'utf8');
  code=code.replace("import { getStore } from '@netlify/blobs';","const getStore=()=>globalThis.__leizuFixtureStore;");
- code=code.replace(/from '(\.\/[^']+)'/g,(all,p)=>'from '+JSON.stringify(load(p.slice(2))));
+ code=code.replace(/from '(\.\/[^']+)'/g,(all,p)=>'from '+JSON.stringify(load(path.posix.join(path.posix.dirname(name),p))));
  const u=url(code);urls.set(name,u);return u;
 }
 const webhook=(await import(load('stripe-payment-webhook.mjs'))).default;
 const booking=(await import(load('cal-booking-webhook.mjs'))).default;
 const formEvents=(await import(load('leizu-form-events.mjs'))).default;
-const {queueReceipt}=await import(load('_leizu-receipts.mjs'));
+const {queueReceipt}=await import(load('lib/_leizu-receipts.mjs'));
 const retry=(await import(load('leizu-retry-receipts.mjs'))).default;
-const {reserveAiRequest}=await import(load('_ai-budget.mjs'));
+const {reserveAiRequest}=await import(load('lib/_ai-budget.mjs'));
 process.env.STRIPE_WEBHOOK_SECRET='fixture-secret';process.env.STRIPE_PAYMENT_LINK_ID_STARTER_BLOCK='plink_fixture';process.env.CAL_BOOKING_URL_STARTER_BLOCK='https://cal.com/fixture/session';process.env.RESEND_API_KEY='fixture-only';process.env.RESEND_FROM='fixture@example.invalid';
 const session={id:'cs_test_fixture',status:'complete',payment_status:'paid',payment_link:'plink_fixture',client_reference_id:'leizu_fixture_123456789',customer_details:{email:'fixture@example.invalid'}};
 function req(id,valid=true,object=session){const raw=JSON.stringify({id,type:'checkout.session.completed',data:{object}}),t=Math.floor(Date.now()/1000),sig=createHmac('sha256',process.env.STRIPE_WEBHOOK_SECRET).update(t+'.'+raw).digest('hex');return new Request('https://example.invalid/webhook',{method:'POST',headers:{'stripe-signature':valid?'t='+t+',v1='+sig:'invalid'},body:raw});}

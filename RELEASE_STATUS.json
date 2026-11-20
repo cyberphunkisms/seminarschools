@@ -1,320 +1,182 @@
 {
-  "release_id": "website-technical-repairs-2026-11-16",
-  "input_source_library_version": 121,
-  "scope": "Two separate CC records, Coming soon notices, technical source and standalone prebuilt-website repairs.",
-  "status": "repaired candidate; full release certification incomplete",
-  "published": false,
-  "release_certified": false,
-  "public_files": 10478,
-  "public_bytes": 594688293,
-  "catalogue_entries": 101,
-  "recovered_routes": 12,
-  "speech_entries": 348,
-  "focused_project_assertions": 1326,
-  "canonical_diagnostic_inventory": {
-    "total": 209,
-    "passed": 171,
-    "blocked": 21,
-    "failed": 17
-  },
   "audit": "UPDATE_SOURCES/TECHNICAL_REPAIRS_2026-11-15/checks/results.json",
-  "focused_checks": "UPDATE_SOURCES/WEBSITE_COMPLETION_2026-11-14/final-checks.json",
-  "project_coverage": "UPDATE_SOURCES/WEBSITE_COMPLETION_2026-11-14/project-coverage.json",
-  "complete_account_wide_conversation_inventory_verified": false,
-  "current_sources": {
-    "BB": "polymyth/bookwormburrows/index.html",
-    "CC": "polymyth/campaigncodex/index.html",
-    "ML": "polymyth/methodologylist/index.html and current addenda",
-    "DM": "data/dominusmundi/dm-star.json (0.3.30)",
-    "Medusa": "EDITABLE_MASTERS/RECOVERED_2026-11-14/CURRENT.json (revision 49)"
+  "bb_new_york_preparation_2026_11_18": {
+    "accepted_play_state_changed": false,
+    "cards_or_scores_changed": false,
+    "checks": "UPDATE_SOURCES/BB_NEW_YORK_PREPARATION_2026-11-18/checks/results.json",
+    "closed_items": [
+      "CL-1",
+      "CL-2",
+      "CL-3"
+    ],
+    "continuation_predecessor_sha256": "f86c87832c78c674060ef04a75ba5d7e98c9c757689ffbb0d44fa92a03bca086",
+    "continuation_predecessor_version": 5,
+    "current_dm_edition_preserved": "0.3.33",
+    "full_site_release_certified": false,
+    "notes_sha256": "195f954de3ea4b365a409cee4e80e58ab569ef609153b8ffb699e68abb3cb352",
+    "played_events_changed": false,
+    "public_site_changed": false,
+    "result_source_library_version": 141,
+    "scope": "Three private New York scenario preparation items, current Party 1 roster and a separate prepared Fang run.",
+    "shared_preparation": "EDITABLE_MASTERS/BOOKWORM/campaigns/new-york-shared-2026-11-18/PREPARATION.md",
+    "source_carrier_sha256": "ab2eca0f93056dd90181671ea9afb02443797fa2b46dd417ab8c13f446431b81",
+    "source_library_version": 140,
+    "validation": "EDITABLE_MASTERS/BOOKWORM/campaigns/new-york-shared-2026-11-18/validation.json"
   },
-  "handoff": "AI_START_HERE.md",
-  "remaining_gates": [
-    "The exact failed and blocked commands remain in the current 209-command inventory. A passing canonical build does not replace full release certification.",
-    "Historical ML/BB release-chain and frozen-evidence checks still conflict with later accepted artifacts. The current owners and original evidence are preserved; these checks were not bypassed.",
-    "Three possible calendar duplicate pairs require source adjudication before any merge or removal. The prose checker flags retained authored content; no rewrite is authorized by a technical repair.",
-    "The full required browser/native-assistive-technology/physical-device matrix remains unexecuted. Focused managed-browser checks passed; calendar HTTP MIME verification remains separate.",
-    "Exact retained large assets remain size debt with original ceilings unchanged. China HTML no longer embeds the 11.9 MB dataset; that byte-identical dataset is still a route-specific download.",
-    "Complete original cross-conversation inventory is unavailable. The original 68-game bank, 230-node map, five incomplete game histories and eight historical byte witnesses remain unrecovered or unverified.",
-    "Unfinished projects show Coming soon while existing content stays accessible. No completion claim replaces missing project work."
-  ],
-  "transport_verification": "The final transport receipt verifies file bytes and ordered predecessors independently of website release readiness.",
   "campaign_checkpoint": {
     "DM_library_version": "resolve current by identity and checkpoint hash",
-    "updated_at": "2026-11-15T05:31:46.278550+00:00",
-    "restart_count": 4,
-    "phase": "origin_legend unanswered",
+    "canonical_rules_edition": "0.3.25",
+    "checkpoint_sha256": "3b836dd7d3d100d6b684cb6b8b663e7ed640ac8c1df91e05f1c94caf71b38b8e",
     "day": 0,
     "language_policy": {
+      "account_memory_changed": false,
+      "authority": "give english for above and then give english AND chinese from now on",
+      "format": "English followed by the corresponding Traditional Chinese passage or option, with shared choice identifiers, colors and source references.",
       "mode": "bilingual",
       "order": [
         "en",
         "zh-Hant"
       ],
-      "format": "English followed by the corresponding Traditional Chinese passage or option, with shared choice identifiers, colors and source references.",
-      "scope": "All subsequent passages in this DM session, until explicitly changed.",
-      "authority": "give english for above and then give english AND chinese from now on",
-      "account_memory_changed": false
+      "scope": "All subsequent passages in this DM session, until explicitly changed."
     },
-    "canonical_rules_edition": "0.3.25",
-    "world_advanced_by_this_update": false,
-    "source": "UPDATE_SOURCES/DM_FRONT_FACING_2026-11-15/scene-review.json",
+    "phase": "origin_legend unanswered",
+    "restart_count": 4,
     "snapshot_policy": "Verify later connected saves before continuing play.",
-    "checkpoint_sha256": "3b836dd7d3d100d6b684cb6b8b663e7ed640ac8c1df91e05f1c94caf71b38b8e"
+    "source": "UPDATE_SOURCES/DM_FRONT_FACING_2026-11-15/scene-review.json",
+    "updated_at": "2026-11-15T05:31:46.278550+00:00",
+    "world_advanced_by_this_update": false
   },
-  "dm_scoped_revision": {
-    "id": "dm-allocation-2026-11-16",
-    "input_source_library_version": 125,
-    "edition": "0.3.26",
-    "audit": "UPDATE_SOURCES/DM_ALLOCATION_2026-11-16/validation.json",
-    "scope": "Shared setup effort and bounded live reservation checks; current livelihood question restarted.",
-    "human_turns_completed": 0,
-    "public_website_rebuilt": false,
-    "deployed": false
+  "canonical_diagnostic_inventory": {
+    "blocked": 21,
+    "failed": 17,
+    "passed": 171,
+    "total": 209
   },
-  "latest_amendment": {
-    "id": "ml-bloom-question-form-2026-11-17",
-    "generated_at": "2026-11-17T22:04:46.393871Z",
-    "input_source_library_version": 128,
-    "result_source_library_version": 129,
-    "website_library_version": 14,
-    "current_project_update_library_version": 7,
-    "source_record": "UPDATE_SOURCES/ML_STAR_BLOOM_QUESTION_FORM_2026-11-17.json",
-    "scope": "Every invoked Bloom uses question headings and explanations in plain language in conversation and in ML* files.",
-    "canonical_owner_count": 1277,
-    "changed_owners": 8,
-    "other_canonical_owners_preserved": 1269,
+  "catalogue_entries": 101,
+  "complete_account_wide_conversation_inventory_verified": false,
+  "current_sources": {
+    "BB": "polymyth/bookwormburrows/index.html",
+    "CC": "polymyth/campaigncodex/index.html",
+    "DM": "data/dominusmundi/dm-star.json (0.3.33)",
+    "ML": "polymyth/methodologylist/index.html and current addenda",
+    "Medusa": "EDITABLE_MASTERS/RECOVERED_2026-11-14/CURRENT.json (revision 49)"
+  },
+  "dm_choice_relations_2026_11_18": {
+    "base_source_library_version": 137,
+    "checkpoint_version": 18,
+    "continuation_version": 3,
     "deployment_performed": false,
-    "account_memory_changed": false,
-    "full_release_certified": false
+    "full_site_release_certified": false,
+    "id": "dm-choice-relations-2026-11-18",
+    "mode": "god_mode",
+    "restart": "unanswered origin",
+    "result_source_library_version": 138,
+    "rules_edition": "0.3.31",
+    "source_record": "UPDATE_SOURCES/DM_CHOICE_RELATIONS_2026-11-18/source-and-decisions.json",
+    "validation": "UPDATE_SOURCES/DM_CHOICE_RELATIONS_2026-11-18/checks/acceptance.json"
   },
-  "previous_latest_amendment": {
-    "id": "dm-allocation-2026-11-16",
-    "input_source_library_version": 125,
-    "edition": "0.3.26",
-    "audit": "UPDATE_SOURCES/DM_ALLOCATION_2026-11-16/validation.json",
-    "scope": "Shared setup effort and bounded live reservation checks; current livelihood question restarted.",
-    "human_turns_completed": 0,
-    "public_website_rebuilt": false,
-    "deployed": false
-  },
-  "prior_status_preserved": "UPDATE_SOURCES/TECHNICAL_REPAIRS_2026-11-15/input-v121-replaced-files.zip:RELEASE_STATUS.json",
-  "technical_revision": {
-    "build_passed": true,
-    "build_idempotence_passed": true,
-    "two_separate_cc_records": true,
-    "nyc_checkpoint_byte_identical": true,
-    "island_play_and_character_fields_unchanged": true,
-    "current_bb_materials_inventory_byte_identical": true,
-    "campaign_advanced": false,
-    "coming_soon_catalogue_items": 35,
-    "standalone_public_export": "Included prebuilt verification command; full source builds remain in the complete source package.",
-    "browser_evidence": "UPDATE_SOURCES/TECHNICAL_REPAIRS_2026-11-15/browser-checks.json",
-    "full_release_certified": false
-  },
-  "latest_upload_package": {
-    "archive_bytes": 508589492,
-    "sha256": "ddeec1c48f1578dc2b74d774089d7bb5a2ad25008a4c73035e12527122ecfc3a",
-    "physical_files": 11713,
-    "public_files": 10488,
-    "restorable_source_files": 11251,
-    "logical_files": 22964,
-    "all_member_hashes_verified": true,
-    "original_public_paths_retained": true,
-    "prior_physical_files_retained": 11711,
-    "prior_logical_files_retained": 22961,
-    "source_restoration_verified": true,
-    "source_restoration_idempotent": true,
-    "private_source_paths_excluded": 71,
-    "FINAL9_required_list_rechecked": true,
-    "FINAL9_static_package_check_passed": true,
-    "FINAL9_cmd_sha256": "69a3efe67a424958960321bcfbd43ea1f86744b3dc0a5811b69742976d5d3b3b",
-    "full_release_certified": false,
-    "scope": "polymythcal-audit-2026-11-18",
-    "source": "UPDATE_SOURCES/POLYMYTHCAL_AUDIT_2026-11-18",
-    "source_master_version": 134,
-    "result_master_version": 135,
-    "deployed": false
-  },
-  "previous_upload_package": {
-    "archive_bytes": 508562989,
-    "sha256": "ec131ab74acd2afb2d0748b098c2543630a4bd085285df0840ebd2ee03420bc1",
-    "physical_files": 11711,
-    "public_files": 10488,
-    "restorable_source_files": 11250,
-    "logical_files": 22961,
-    "all_member_hashes_verified": true,
-    "original_public_paths_retained": true,
-    "prior_physical_files_retained": 11710,
-    "prior_logical_files_retained": 22959,
-    "source_restoration_verified": true,
-    "source_restoration_idempotent": true,
-    "private_source_paths_excluded": 71,
-    "FINAL9_required_list_rechecked": false,
-    "full_release_certified": false,
-    "scope": "polymythcal-minimal-2026-11-17",
-    "source": "UPDATE_SOURCES/POLYMYTHCAL_MINIMAL_2026-11-17",
-    "source_master_version": 132,
-    "result_master_version": 133,
-    "deployed": false
-  },
-  "ml_star_bloom_question_form_2026_11_17": {
-    "id": "ml-bloom-question-form-2026-11-17",
-    "generated_at": "2026-11-17T22:04:46.393871Z",
-    "input_source_library_version": 128,
-    "result_source_library_version": 129,
-    "website_library_version": 14,
-    "current_project_update_library_version": 7,
-    "source_record": "UPDATE_SOURCES/ML_STAR_BLOOM_QUESTION_FORM_2026-11-17.json",
-    "scope": "Every invoked Bloom uses question headings and explanations in plain language in conversation and in ML* files.",
-    "canonical_owner_count": 1277,
-    "changed_owners": 8,
-    "other_canonical_owners_preserved": 1269,
+  "dm_crur_completion_2026_11_18": {
+    "at": "2026-11-19T01:08:23.855569+00:00",
+    "base_source_library_version": 135,
+    "campaign_adopted": false,
+    "checkpoint_version": 16,
     "deployment_performed": false,
-    "account_memory_changed": false,
-    "full_release_certified": false
+    "full_site_release_certified": false,
+    "id": "dm-crur-completion-2026-11-18",
+    "mode": "god_mode",
+    "restart": "unanswered origin",
+    "result_source_library_version": 136,
+    "rules_edition": "0.3.30",
+    "source_identity_preserved": true,
+    "source_record": "UPDATE_SOURCES/DM_CRUR_COMPLETION_2026-11-18/source-and-decisions.json",
+    "validation": "UPDATE_SOURCES/DM_CRUR_COMPLETION_2026-11-18/checks/completion.json"
   },
   "dm_crur_option_expansion_2026_11_17": {
-    "id": "dm-crur-option-expansion-2026-11-17",
+    "account_memory_changed": false,
     "at": "2026-11-18T01:13:36.567115+00:00",
-    "source_record": "UPDATE_SOURCES/DM_CRUR_2026-11-17/source-and-decisions.json",
-    "rules_edition": "0.3.27",
     "base_source_library_version": 129,
-    "result_source_library_version": 130,
-    "companion_version": 8,
+    "campaign_adopted": false,
     "checkpoint_version": 11,
-    "status": "scoped rule and trial update; full trial reset",
+    "companion_version": 8,
     "current_mode": "god_mode",
-    "campaign_adopted": false,
-    "origin_choices": 5,
+    "deployment_performed": false,
     "food_candidates": 8,
+    "full_release_certified": false,
+    "id": "dm-crur-option-expansion-2026-11-17",
+    "origin_choices": 5,
+    "result_source_library_version": 130,
+    "rules_edition": "0.3.27",
+    "source_record": "UPDATE_SOURCES/DM_CRUR_2026-11-17/source-and-decisions.json",
+    "status": "scoped rule and trial update; full trial reset",
     "validation": {
-      "status": "passed",
-      "scope": "CRUR reset, declared command, unchanged-rule preservation, citation links and expanded allocation arithmetic",
+      "campaign_adopted": false,
       "food_subsets_checked": 256,
-      "origin_choices": 5,
+      "human_turns": 0,
+      "long_term_balance_verified": false,
       "new_food_candidates": 8,
-      "campaign_adopted": false,
-      "human_turns": 0,
-      "long_term_balance_verified": false
-    },
-    "deployment_performed": false,
-    "account_memory_changed": false,
-    "full_release_certified": false
-  },
-  "dm_origin_alignment_2026_11_17": {
-    "id": "dm-origin-alignment-2026-11-17",
-    "at": "2026-11-18T04:35:33.467897+00:00",
-    "source_record": "UPDATE_SOURCES/DM_ORIGIN_ALIGNMENT_2026-11-17/source-and-decisions.json",
-    "rules_edition": "0.3.28",
-    "base_source_library_version": 130,
-    "result_source_library_version": 131,
-    "companion_version": 9,
-    "checkpoint_version": 12,
-    "status": "scoped rule and trial update; full trial reset",
-    "current_mode": "god_mode",
-    "campaign_adopted": false,
-    "origin_choices": 5,
-    "food_candidates": 8,
-    "validation": {
-      "status": "passed",
-      "scope": "Current prompt and option alignment, bilingual scene/evidence parity, canonical derivatives, unchanged mechanics and reset state",
       "origin_choices": 5,
-      "nearest_pair": [
-        "legend.joining-households",
-        "legend.joined-groups"
-      ],
-      "visible_distinction": "Separate households arriving at different times; two already-existing camps joining as whole groups.",
-      "gradual_history_retained": true,
-      "question_allows_multiple_stages": true,
-      "combinations_and_open_responses_retained": true,
-      "source_interpretations_unchanged": true,
-      "source_coverage": {
-        "status": "passed",
-        "verification_groups": 9,
-        "current_option_records": 115,
-        "sources": 34,
-        "pending_evidence_options": 6,
-        "answers": 0,
-        "world_advanced": false,
-        "limit": "Coverage and record integrity only; no automated semantic evidence certification."
-      },
-      "prior_rule_paragraphs_retained": true,
-      "food_review_unchanged": true,
-      "allocation_mechanics_changed": false,
-      "actual_glyph_proofs_inspected": [
-        360,
-        736
-      ],
-      "browser_runtime_tested": false,
-      "campaign_adopted": false,
-      "origin_unselected": true,
-      "day": 0,
-      "human_turns": 0,
-      "long_term_balance_verified": false
-    },
-    "deployment_performed": false,
-    "account_memory_changed": false,
-    "full_release_certified": false
+      "scope": "CRUR reset, declared command, unchanged-rule preservation, citation links and expanded allocation arithmetic",
+      "status": "passed"
+    }
   },
   "dm_crur_preservation_2026_11_18": {
-    "id": "dm-crur-preservation-2026-11-18",
+    "account_memory_changed": false,
     "at": "2026-11-18T06:01:40.139389+00:00",
-    "source_record": "UPDATE_SOURCES/DM_CRUR_PRESERVATION_2026-11-18/source-and-decisions.json",
-    "rules_edition": "0.3.29",
     "base_source_library_version": 133,
-    "result_source_library_version": 134,
-    "companion_version": 12,
-    "checkpoint_version": 15,
-    "status": "scoped rule and trial update; full trial reset",
-    "current_mode": "god_mode",
     "campaign_adopted": false,
-    "origin_choices": 5,
+    "checkpoint_version": 15,
+    "companion_version": 12,
+    "current_mode": "god_mode",
+    "deployment_performed": false,
     "food_candidates": 8,
+    "full_release_certified": false,
+    "id": "dm-crur-preservation-2026-11-18",
+    "origin_choices": 5,
+    "result_source_library_version": 134,
+    "rules_edition": "0.3.29",
+    "source_record": "UPDATE_SOURCES/DM_CRUR_PRESERVATION_2026-11-18/source-and-decisions.json",
+    "status": "scoped rule and trial update; full trial reset",
     "validation": {
-      "status": "passed",
-      "requirements_reviewed": 38,
-      "prior_owner_sections_retained": 29,
-      "prior_owner_paragraphs_retained_or_explicitly_refined": 301,
-      "explicit_prior_clause_refinements": 1,
-      "origin_copy_colors_evidence_unchanged": true,
-      "history_preserved": true,
-      "full_trial_reset": true,
-      "mode": "god_mode",
-      "clock": 0,
       "campaign_adopted": false,
+      "clock": 0,
       "connected_input_regressions": {
-        "test_dm_setup_interaction.py": {
-          "passed": true,
-          "output": "{\"status\": \"passed\", \"groups\": [\"partial_then_complete\", \"all_127_subsets_share_one_budget\", \"all_valid_unique_priorities\", \"scoped_conflicts_no_silent_additions\", \"prose_exact_shares_and_single_method\", \"actual_full_and_partial_scene_contracts\"], \"scope\": \"Setup input progression, real current scene bindings, conservation and invalid inputs. No empirical calibration, world simulation or human balance claim.\"}"
-        },
         "test_dm_allocation.py": {
-          "passed": true,
-          "output": "{\"tests_run\": 15, \"failures\": 0, \"errors\": 0, \"setup_subsets_checked\": 16, \"scope\": \"Synthetic allocation and scheduling only; no human turn played\"}"
+          "output": "{\"tests_run\": 15, \"failures\": 0, \"errors\": 0, \"setup_subsets_checked\": 16, \"scope\": \"Synthetic allocation and scheduling only; no human turn played\"}",
+          "passed": true
+        },
+        "test_dm_setup_interaction.py": {
+          "output": "{\"status\": \"passed\", \"groups\": [\"partial_then_complete\", \"all_127_subsets_share_one_budget\", \"all_valid_unique_priorities\", \"scoped_conflicts_no_silent_additions\", \"prose_exact_shares_and_single_method\", \"actual_full_and_partial_scene_contracts\"], \"scope\": \"Setup input progression, real current scene bindings, conservation and invalid inputs. No empirical calibration, world simulation or human balance claim.\"}",
+          "passed": true
         },
         "verify-dm-option-grounding.py": {
-          "passed": true,
-          "output": "{\"status\": \"passed\", \"verification_groups\": 9, \"current_option_records\": 123, \"sources\": 35, \"pending_evidence_options\": 6, \"answers\": 0, \"world_advanced\": false, \"limit\": \"Coverage and record integrity only; no automated semantic evidence certification.\"}"
+          "output": "{\"status\": \"passed\", \"verification_groups\": 9, \"current_option_records\": 123, \"sources\": 35, \"pending_evidence_options\": 6, \"answers\": 0, \"world_advanced\": false, \"limit\": \"Coverage and record integrity only; no automated semantic evidence certification.\"}",
+          "passed": true
         }
       },
+      "different_numbers_during_sharing_keep_settled_methods": true,
+      "explicit_prior_clause_refinements": 1,
+      "full_trial_reset": true,
+      "history_preserved": true,
+      "limits": [
+        "No human strategic turn completed",
+        "No live browser runtime certification",
+        "No complete account-wide conversation coverage claim",
+        "No claim of guaranteed future compliance or whole-game balance"
+      ],
+      "mode": "god_mode",
+      "origin_copy_colors_evidence_unchanged": true,
+      "prior_owner_paragraphs_retained_or_explicitly_refined": 301,
+      "prior_owner_sections_retained": 29,
+      "requirements_reviewed": 38,
+      "status": "passed",
       "visual_review": {
-        "status": "reviewed_actual_glyph_proofs_and_fragment_structure",
-        "origin_widths": [
-          360,
-          736
-        ],
+        "browser_runtime_tested": false,
         "food_widths": [
           736
         ],
-        "partial_widths": [
-          360
-        ],
-        "neutral_intro_in_both_languages": true,
-        "stable_colors_and_font_files": true,
         "glyph_and_copy_bindings": [
           {
             "file": "dm-origin-restart.html",
-            "sha256": "ee52c96453931ca003940a9188c4ffa27ec68aa31f4e4ac6bf794ffd29586d8d",
             "labels": [
               "1",
               "2",
@@ -322,11 +184,11 @@
               "4",
               "5"
             ],
+            "sha256": "ee52c96453931ca003940a9188c4ffa27ec68aa31f4e4ac6bf794ffd29586d8d",
             "source_links": 12
           },
           {
             "file": "dm-food-joined-choices.html",
-            "sha256": "52166e22a3566a761b07b56bbe3f0435ae6cdeb93d2cdccc5736d0a1b9476bdd",
             "labels": [
               "1",
               "2",
@@ -336,11 +198,11 @@
               "6",
               "7"
             ],
+            "sha256": "52166e22a3566a761b07b56bbe3f0435ae6cdeb93d2cdccc5736d0a1b9476bdd",
             "source_links": 8
           },
           {
             "file": "dm-sharing-only.html",
-            "sha256": "fc1ce27e11182f6d89e1baec573c563222a06a7872b9fb1ab8cf3c966462f8d5",
             "labels": [
               "A",
               "B",
@@ -348,38 +210,1355 @@
               "F",
               "G"
             ],
+            "sha256": "fc1ce27e11182f6d89e1baec573c563222a06a7872b9fb1ab8cf3c966462f8d5",
             "source_links": 5
           }
         ],
-        "browser_runtime_tested": false,
-        "scope_limit": "Pillow proofs verify words and font glyphs; they do not certify live CSS layout. HTML structural relations, links and glyph references separately checked."
-      },
-      "limits": [
-        "No human strategic turn completed",
-        "No live browser runtime certification",
-        "No complete account-wide conversation coverage claim",
-        "No claim of guaranteed future compliance or whole-game balance"
-      ],
-      "different_numbers_during_sharing_keep_settled_methods": true
-    },
+        "neutral_intro_in_both_languages": true,
+        "origin_widths": [
+          360,
+          736
+        ],
+        "partial_widths": [
+          360
+        ],
+        "scope_limit": "Pillow proofs verify words and font glyphs; they do not certify live CSS layout. HTML structural relations, links and glyph references separately checked.",
+        "stable_colors_and_font_files": true,
+        "status": "reviewed_actual_glyph_proofs_and_fragment_structure"
+      }
+    }
+  },
+  "dm_dual_question_2026_11_18": {
+    "base_source_library_version": 138,
+    "checkpoint_version": 19,
+    "continuation_version": 4,
     "deployment_performed": false,
+    "full_site_release_certified": false,
+    "id": "dm-dual-question-2026-11-18",
+    "mode": "god_mode",
+    "restart": "unanswered origin",
+    "result_source_library_version": 139,
+    "rules_edition": "0.3.32",
+    "source_record": "UPDATE_SOURCES/DM_DUAL_QUESTION_2026-11-18/source-and-decisions.json",
+    "validation": "UPDATE_SOURCES/DM_DUAL_QUESTION_2026-11-18/checks/acceptance.json"
+  },
+  "dm_origin_alignment_2026_11_17": {
     "account_memory_changed": false,
+    "at": "2026-11-18T04:35:33.467897+00:00",
+    "base_source_library_version": 130,
+    "campaign_adopted": false,
+    "checkpoint_version": 12,
+    "companion_version": 9,
+    "current_mode": "god_mode",
+    "deployment_performed": false,
+    "food_candidates": 8,
+    "full_release_certified": false,
+    "id": "dm-origin-alignment-2026-11-17",
+    "origin_choices": 5,
+    "result_source_library_version": 131,
+    "rules_edition": "0.3.28",
+    "source_record": "UPDATE_SOURCES/DM_ORIGIN_ALIGNMENT_2026-11-17/source-and-decisions.json",
+    "status": "scoped rule and trial update; full trial reset",
+    "validation": {
+      "actual_glyph_proofs_inspected": [
+        360,
+        736
+      ],
+      "allocation_mechanics_changed": false,
+      "browser_runtime_tested": false,
+      "campaign_adopted": false,
+      "combinations_and_open_responses_retained": true,
+      "day": 0,
+      "food_review_unchanged": true,
+      "gradual_history_retained": true,
+      "human_turns": 0,
+      "long_term_balance_verified": false,
+      "nearest_pair": [
+        "legend.joining-households",
+        "legend.joined-groups"
+      ],
+      "origin_choices": 5,
+      "origin_unselected": true,
+      "prior_rule_paragraphs_retained": true,
+      "question_allows_multiple_stages": true,
+      "scope": "Current prompt and option alignment, bilingual scene/evidence parity, canonical derivatives, unchanged mechanics and reset state",
+      "source_coverage": {
+        "answers": 0,
+        "current_option_records": 115,
+        "limit": "Coverage and record integrity only; no automated semantic evidence certification.",
+        "pending_evidence_options": 6,
+        "sources": 34,
+        "status": "passed",
+        "verification_groups": 9,
+        "world_advanced": false
+      },
+      "source_interpretations_unchanged": true,
+      "status": "passed",
+      "visible_distinction": "Separate households arriving at different times; two already-existing camps joining as whole groups."
+    }
+  },
+  "dm_scoped_revision": {
+    "audit": "UPDATE_SOURCES/DM_ALLOCATION_2026-11-16/validation.json",
+    "deployed": false,
+    "edition": "0.3.26",
+    "human_turns_completed": 0,
+    "id": "dm-allocation-2026-11-16",
+    "input_source_library_version": 125,
+    "public_website_rebuilt": false,
+    "scope": "Shared setup effort and bounded live reservation checks; current livelihood question restarted."
+  },
+  "dm_strategy_opening_2026_11_18": {
+    "base_source_library_version": 139,
+    "checkpoint_version": 20,
+    "continuation_version": 5,
+    "deployment_performed": false,
+    "full_site_release_certified": false,
+    "id": "dm-strategy-opening-2026-11-18",
+    "mode": "god_mode",
+    "restart": "unanswered origin",
+    "result_source_library_version": 140,
+    "rules_edition": "0.3.33",
+    "source_record": "UPDATE_SOURCES/DM_STRATEGY_OPENING_2026-11-18/source-and-decisions.json",
+    "validation": "UPDATE_SOURCES/DM_STRATEGY_OPENING_2026-11-18/checks/acceptance.json"
+  },
+  "focused_checks": "UPDATE_SOURCES/WEBSITE_COMPLETION_2026-11-14/final-checks.json",
+  "focused_project_assertions": 1326,
+  "handoff": "AI_START_HERE.md",
+  "input_source_library_version": 121,
+  "latest_amendment": {
+    "name": "BB_New_York_Preparation_2026-11-18.zip",
+    "scope": "private BB/CC scenario preparation",
+    "scope_release_id": "bb-new-york-preparation-2026-11-18",
+    "source_version": 141
+  },
+  "latest_upload_package": {
+    "archive_bytes": 508618116,
+    "sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+    "physical_files": 11720,
+    "public_files": 10488,
+    "restorable_source_files": 11255,
+    "logical_files": 22975,
+    "all_member_hashes_verified": true,
+    "original_public_paths_retained": true,
+    "prior_physical_files_retained": 11711,
+    "prior_logical_files_retained": 22962,
+    "approved_helper_relocations": {
+      "netlify/functions/_ai-budget.mjs": {
+        "bytes": 1316,
+        "sha256": "80144f33a2558ff82a4fc62c4b919763851d488df303bae1e89dd99c7fe18c9e",
+        "preserved_as": "netlify/functions/lib/_ai-budget.mjs"
+      },
+      "netlify/functions/_leizu-payment-common.mjs": {
+        "bytes": 4234,
+        "sha256": "fe36f49d2380f8d4b559238023d630639464f9e8ee15b496a35ad9d80bfdb75f",
+        "preserved_as": "netlify/functions/lib/_leizu-payment-common.mjs"
+      },
+      "netlify/functions/_leizu-receipts.mjs": {
+        "bytes": 3006,
+        "sha256": "8cf12371e76fdf940830c37d1feb3655f156c3873378c391815a2d0738093dac",
+        "preserved_as": "netlify/functions/lib/_leizu-receipts.mjs"
+      },
+      "netlify/functions/_leizu-work-claims.mjs": {
+        "bytes": 1590,
+        "sha256": "1bb9289e077957d8667db0f9b0de0f2dfed5f90c2c0a2c6a1d4e3c46254cf70c",
+        "preserved_as": "netlify/functions/lib/_leizu-work-claims.mjs"
+      }
+    },
+    "source_restoration_verified": true,
+    "source_restoration_idempotent": true,
+    "private_source_paths_excluded": 71,
+    "FINAL9_required_list_rechecked": true,
+    "FINAL9_static_package_check_passed": true,
+    "FINAL9_cmd_sha256": "69a3efe67a424958960321bcfbd43ea1f86744b3dc0a5811b69742976d5d3b3b",
+    "full_release_certified": false,
+    "git_npm_function_verification": {
+      "passed": true,
+      "status": "passed",
+      "scope": "Exact final ZIP metadata-only binding: full physical/logical diff, FINAL9 existing-index staging, Linux checkout, fresh npm ci and npm install, and exact configured build; unchanged structural proof explicitly reused",
+      "archive": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/output/SeminarSchools_01_Website.zip",
+      "previous_archive": "/workspace/scratch/a1dc874d6bf0/projection_synthesis_20261118/output/SeminarSchools_01_Website.zip",
+      "started_at": "2026-11-19T04:16:18.191395+00:00",
+      "commands": [
+        {
+          "command": [
+            "node",
+            "--version"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.077,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-001.log",
+          "log_sha256": "1f8b08c3da9d8fb5bf34bee6b4fd4372c9c98b13c67920d58ae89ca2c6810d3c"
+        },
+        {
+          "command": [
+            "npm",
+            "--version"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.262,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-002.log",
+          "log_sha256": "59550ff3e41236bbd4f811b02a8d562b0d0d80e6afeca1505f3e6fb04086d1f4"
+        },
+        {
+          "command": [
+            "git",
+            "init",
+            "-q",
+            "--initial-branch=main",
+            "--object-format=sha1"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.024,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-003.log",
+          "log_sha256": "7064cf8cce6279ee3f1704eafd2693b759520e657a0f5c8b7a813c261955b737"
+        },
+        {
+          "command": [
+            "git",
+            "config",
+            "user.name",
+            "Deployment Transport Regression"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.005,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-004.log",
+          "log_sha256": "b39be0efef3d644b903c2fed4a17374ccd399e1a036f8cc85828e82c4d58b886"
+        },
+        {
+          "command": [
+            "git",
+            "config",
+            "user.email",
+            "transport@example.invalid"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.004,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-005.log",
+          "log_sha256": "b3a4802406d57ecca0db4192abaef98e2ce1b2fecd1848b3f0de222814bd24d0"
+        },
+        {
+          "command": [
+            "git",
+            "config",
+            "core.autocrlf",
+            "true"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.004,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-006.log",
+          "log_sha256": "8daaa6da1b948e0c94ae69410b1cb6a70c159592b9d797cda0665bacd15709fb"
+        },
+        {
+          "command": [
+            "git",
+            "add",
+            "-A",
+            "--",
+            "."
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 3.809,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-007.log",
+          "log_sha256": "b5762bbe86e180b1ab5b3a05b2776b400a3ebe5a5c68b1e3f9c4771b11097b24"
+        },
+        {
+          "command": [
+            "git",
+            "add",
+            "--force",
+            "-A",
+            "--",
+            "public"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 23.394,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-008.log",
+          "log_sha256": "8dc495f2241f60a6afa53cf7d37aef905ba8625080687ca49485f7419ecfbbb9"
+        },
+        {
+          "command": [
+            "git",
+            "commit",
+            "-qm",
+            "Reproduce website17 transport"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 1.645,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-009.log",
+          "log_sha256": "29aec4f8db4949347168a3e9baeb72b7b9caad16ecc5c095cd9d06dd063d8b28"
+        },
+        {
+          "command": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.003,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-010.log",
+          "log_sha256": "8230ab3edec72b81fb6e7578639369ccfd672441e431136a33c2e6b311260bbe"
+        },
+        {
+          "command": [
+            "git",
+            "show",
+            "HEAD:public/grammarlogic/catalog.csv"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.005,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-011.log",
+          "log_sha256": "175aefeeae3cf79f554ae260121c4331f6a2e0f6f0c11aa2799995eb69a729b8"
+        },
+        {
+          "command": [
+            "git",
+            "ls-files",
+            "--stage",
+            "-z"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.015,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-012.log",
+          "log_sha256": "e6aeaf45e4c9b9e0d16d04ca3a2aed565f081d7621a7f6b57c96edbf95f5b886"
+        },
+        {
+          "command": [
+            "git",
+            "add",
+            "-A",
+            "--",
+            "."
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 6.634,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-013.log",
+          "log_sha256": "ba6c64d048a29ee70f628924d6b9602ad53bd753a1de0f2abe8a2a678330f0ca"
+        },
+        {
+          "command": [
+            "git",
+            "add",
+            "--force",
+            "-A",
+            "--",
+            "public"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.174,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-014.log",
+          "log_sha256": "9635325ba556370cc5dfd9661aa20f56a1a7210cb0f769fdd202304b8d9e47d8"
+        },
+        {
+          "command": [
+            "git",
+            "ls-files",
+            "--stage",
+            "-z"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.045,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-015.log",
+          "log_sha256": "3f3679824855a523144140eb635730173a0e4d869aa776385525ff61755ee885"
+        },
+        {
+          "command": [
+            "git",
+            "commit",
+            "-qm",
+            "Import final repaired website18 package"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.241,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-016.log",
+          "log_sha256": "caee9769b48deb5ea3337a1adb542441e5bc3e6ffc0ad5fd9ec51dabb6eedd66"
+        },
+        {
+          "command": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.003,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-017.log",
+          "log_sha256": "da20107e87e4645b44852337af14827f646648afe5cb0129a1db755964218fb1"
+        },
+        {
+          "command": [
+            "git",
+            "diff",
+            "--quiet",
+            "HEAD",
+            "--"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.038,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-018.log",
+          "log_sha256": "990962e4592f6c3b3dd9609c72c1c78fca788d6d32955e99ac83ab59e3705805"
+        },
+        {
+          "command": [
+            "node",
+            "scripts/netlify-ignore-build.js"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 1,
+          "expected_exit": 1,
+          "seconds": 0.181,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-019.log",
+          "log_sha256": "e9f147c302b6a0e5f382dabd38b0b956258ba6058760021a383758b170948cec"
+        },
+        {
+          "command": [
+            "git",
+            "add",
+            "-A",
+            "--",
+            "."
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.03,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-020.log",
+          "log_sha256": "ba6c64d048a29ee70f628924d6b9602ad53bd753a1de0f2abe8a2a678330f0ca"
+        },
+        {
+          "command": [
+            "git",
+            "add",
+            "--force",
+            "-A",
+            "--",
+            "public"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.103,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-021.log",
+          "log_sha256": "9635325ba556370cc5dfd9661aa20f56a1a7210cb0f769fdd202304b8d9e47d8"
+        },
+        {
+          "command": [
+            "git",
+            "ls-files",
+            "--stage",
+            "-z"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.023,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-022.log",
+          "log_sha256": "3f3679824855a523144140eb635730173a0e4d869aa776385525ff61755ee885"
+        },
+        {
+          "command": [
+            "git",
+            "diff",
+            "--cached",
+            "--quiet",
+            "HEAD",
+            "--"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.011,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-023.log",
+          "log_sha256": "8fba35959349074dfb65e8b02337cadbada0bc55c2cb51d491df3efc139c7345"
+        },
+        {
+          "command": [
+            "git",
+            "diff",
+            "--quiet",
+            "HEAD",
+            "--"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.016,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-024.log",
+          "log_sha256": "990962e4592f6c3b3dd9609c72c1c78fca788d6d32955e99ac83ab59e3705805"
+        },
+        {
+          "command": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.003,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-025.log",
+          "log_sha256": "da20107e87e4645b44852337af14827f646648afe5cb0129a1db755964218fb1"
+        },
+        {
+          "command": [
+            "git",
+            "-c",
+            "core.autocrlf=false",
+            "clone",
+            "--no-local",
+            "-q",
+            "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/migration-repo",
+            "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/clone-false"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 60.47,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-026.log",
+          "log_sha256": "570617ddb439d313746d87b849c55f621b4d53042deb21536699045e20479840"
+        },
+        {
+          "command": [
+            "git",
+            "ls-files",
+            "--stage",
+            "-z"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/clone-false",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.022,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-027.log",
+          "log_sha256": "54aa3c5cb8efc726f78f35818e9204d80128f6ca8361831985177a17f41447bb"
+        },
+        {
+          "command": [
+            "npm",
+            "ci",
+            "--ignore-scripts=false",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/clone-false",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 12.849,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-028.log",
+          "log_sha256": "e444cd22ecdccac186a7f4246a7bef780526ae02e114c0a18d0ab9518a1f1670"
+        },
+        {
+          "command": [
+            "bash",
+            "-e",
+            "-c",
+            "node scripts/restore-upload-source.cjs && node scripts/verify-prebuilt-site.cjs"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/clone-false",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 1.837,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-029.log",
+          "log_sha256": "7c7f4ea389cab731046d2bf4add4da40e07ee5970557c9e48fca803e51006b4b"
+        },
+        {
+          "command": [
+            "node",
+            "scripts/restore-upload-source.cjs"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/clone-false",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.145,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-030.log",
+          "log_sha256": "f37e87bce8bcaef58d8fc984e889d6d97772819b426a1bc8ce1cac924ec8fc6e"
+        },
+        {
+          "command": [
+            "npm",
+            "install",
+            "--ignore-scripts=false",
+            "--no-audit",
+            "--no-fund"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/clone-false",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 8.547,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-031.log",
+          "log_sha256": "96f7d3b9959320f9f6dd0f7d0082c5908bf088131ea88f2438305eb6661d063c"
+        },
+        {
+          "command": [
+            "bash",
+            "-e",
+            "-c",
+            "node scripts/restore-upload-source.cjs && node scripts/verify-prebuilt-site.cjs"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/clone-false",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 1.596,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-032.log",
+          "log_sha256": "7c7f4ea389cab731046d2bf4add4da40e07ee5970557c9e48fca803e51006b4b"
+        },
+        {
+          "command": [
+            "node",
+            "scripts/restore-upload-source.cjs"
+          ],
+          "cwd": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/clone-false",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "seconds": 0.149,
+          "log": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/git-regression-033.log",
+          "log_sha256": "f37e87bce8bcaef58d8fc984e889d6d97772819b426a1bc8ce1cac924ec8fc6e"
+        }
+      ],
+      "checks": [
+        {
+          "name": "exact final archive inventory and runtime pins",
+          "passed": true
+        },
+        {
+          "name": "complete physical and logical metadata-only diff permits structural evidence reuse",
+          "passed": true,
+          "physical_paths": 11720,
+          "restored_paths": 11255,
+          "physical_changed_paths": [
+            "CURRENT_RELEASE_STATUS.json",
+            "PACKAGE_CONTENTS_SHA256.json",
+            "RELEASE_MANIFEST.json",
+            "RELEASE_STATUS.json"
+          ],
+          "restored_changed_paths": []
+        },
+        {
+          "name": "fresh Git checkout exact physical bytes",
+          "passed": true,
+          "core_autocrlf": "true",
+          "checked_files": 11719,
+          "public_files": 10488,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "fresh npm ci lifecycle and Netlify build",
+          "passed": true,
+          "core_autocrlf": "true",
+          "restored_files": 11255,
+          "public_files": 10488,
+          "repeat_restore_idempotent": true,
+          "package_and_lock_byte_identical": true,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "fresh Git checkout exact physical bytes",
+          "passed": true,
+          "core_autocrlf": "input",
+          "checked_files": 11719,
+          "public_files": 10488,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "fresh npm ci lifecycle and Netlify build",
+          "passed": true,
+          "core_autocrlf": "input",
+          "restored_files": 11255,
+          "public_files": 10488,
+          "repeat_restore_idempotent": true,
+          "package_and_lock_byte_identical": true,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "official Netlify bundler and route/header parsers",
+          "passed": true,
+          "functions": 6,
+          "redirects": 292,
+          "headers": 72,
+          "tools": {
+            "bundler": "16.6.0",
+            "redirects": "16.1.1",
+            "headers": "10.1.1"
+          },
+          "hosted_deployment_verified": false,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "existing local source edits retained",
+          "passed": true,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "corrupt physical alias rejected by strict restoration and public verification",
+          "passed": true,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "corrupt compressed payload rejected; pristine state restored and verified",
+          "passed": true,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "existing normalized Git index reproduced",
+          "passed": true,
+          "path": "public/grammarlogic/catalog.csv",
+          "original_bytes": 201144,
+          "original_sha256": "88d15237342dd45e8f637c783d40719774e626a507f3c710e447585d159be522",
+          "index_bytes": 200528,
+          "index_sha256": "f948327046342905de7200b7732471e622696cf085a4f33e4844b9f200eeb7d9"
+        },
+        {
+          "name": "every original Git-normalized path selected by actual copy metadata",
+          "passed": true,
+          "byte_sensitive_paths": 1936,
+          "public_byte_sensitive_paths": 1922
+        },
+        {
+          "name": "FINAL9 ordinary staging repairs existing normalized index",
+          "passed": true,
+          "staged_blob_hashes_verified": 11719,
+          "exempt_protected_paths": [
+            ".gitignore"
+          ],
+          "metadata_selected_copy_paths": 11719,
+          "retired_tracked_paths": [
+            "netlify/functions/_ai-budget.mjs",
+            "netlify/functions/_leizu-payment-common.mjs",
+            "netlify/functions/_leizu-receipts.mjs",
+            "netlify/functions/_leizu-work-claims.mjs"
+          ],
+          "renormalize_used": false,
+          "deploy_ignore_requires_build": true
+        },
+        {
+          "name": "repeat website18 overlay is idempotent",
+          "passed": true,
+          "copied_files": 0,
+          "removed_files": 0,
+          "index_blob_changes": 0,
+          "commit_unchanged": true,
+          "gitignore_bytes_stable": true
+        },
+        {
+          "name": "fresh Git checkout exact physical bytes",
+          "passed": true,
+          "core_autocrlf": "false",
+          "checked_files": 11719,
+          "public_files": 10488
+        },
+        {
+          "name": "fresh npm ci lifecycle and Netlify build",
+          "passed": true,
+          "core_autocrlf": "false",
+          "restored_files": 11255,
+          "public_files": 10488,
+          "repeat_restore_idempotent": true,
+          "package_and_lock_byte_identical": true
+        },
+        {
+          "name": "fresh npm install lifecycle and Netlify build",
+          "passed": true,
+          "core_autocrlf": "false",
+          "restored_files": 11255,
+          "public_files": 10488,
+          "repeat_restore_idempotent": true,
+          "package_json_byte_identical": true,
+          "package_lock_byte_identical": false,
+          "package_lock_semantic_identity": true,
+          "package_lock_serialization": {
+            "scope": "Only package-lock.json after successful npm install in this disposable clone",
+            "before_sha256": "d705d82ace25fdcb5d653b128d827803c55ad89655d4591057adc62b7549460c",
+            "after_sha256": "f5c1dc0c856ba2557289f7dfceac06b4ea008ebba88a32dae5e546bcc53726de",
+            "before_bytes": 15567,
+            "after_bytes": 15567,
+            "byte_identical": false,
+            "semantic_identity": true,
+            "change": "JSON member ordering only",
+            "canonical_json_sha256": "cbdf60b874c4d342bbc6049537ae32fd2d3a69deb4f8251fd6e716df4d1dd7a9",
+            "restoration_alias_source_count": 0,
+            "package_json_and_all_other_physical_hashes_remain_strict": true,
+            "all_restored_and_public_hashes_remain_strict": true
+          }
+        }
+      ],
+      "clone_results": [
+        {
+          "core_autocrlf": "true",
+          "passed": true,
+          "physical_files_checked": 11719,
+          "restored_files_checked": 11255,
+          "public_files_checked": 10488,
+          "npm_methods": [
+            "ci"
+          ],
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22"
+        },
+        {
+          "core_autocrlf": "input",
+          "passed": true,
+          "physical_files_checked": 11719,
+          "restored_files_checked": 11255,
+          "public_files_checked": 10488,
+          "npm_methods": [
+            "ci"
+          ],
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22"
+        },
+        {
+          "core_autocrlf": "false",
+          "passed": true,
+          "execution": "fresh_on_final_archive",
+          "physical_files_checked": 11719,
+          "restored_files_checked": 11255,
+          "public_files_checked": 10488,
+          "npm_methods": [
+            "ci",
+            "install"
+          ]
+        }
+      ],
+      "actual_windows_uploader_executed": false,
+      "github_push_executed": false,
+      "netlify_hosted_build_executed": false,
+      "production_deployment_verified": false,
+      "archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+      "archive_bytes": 508618116,
+      "previous_archive_sha256": "bc94ffef1933dcdb580a80723eb46c50e2da13efaf4d62013f9e4604707fba0d",
+      "uploader_sha256": "69a3efe67a424958960321bcfbd43ea1f86744b3dc0a5811b69742976d5d3b3b",
+      "local_clone_transport": {
+        "mode": "git clone --no-local"
+      },
+      "copy_model": "Original FINAL9 size/mtime/default-normal-attribute copy selection; ZIP metadata retained",
+      "node": "v24.14.0",
+      "npm": "11.9.0",
+      "relocations": [
+        {
+          "path": "netlify/functions/_ai-budget.mjs",
+          "preserved_as": "netlify/functions/lib/_ai-budget.mjs",
+          "bytes": 1316,
+          "sha256": "80144f33a2558ff82a4fc62c4b919763851d488df303bae1e89dd99c7fe18c9e"
+        },
+        {
+          "path": "netlify/functions/_leizu-payment-common.mjs",
+          "preserved_as": "netlify/functions/lib/_leizu-payment-common.mjs",
+          "bytes": 4234,
+          "sha256": "fe36f49d2380f8d4b559238023d630639464f9e8ee15b496a35ad9d80bfdb75f"
+        },
+        {
+          "path": "netlify/functions/_leizu-receipts.mjs",
+          "preserved_as": "netlify/functions/lib/_leizu-receipts.mjs",
+          "bytes": 3006,
+          "sha256": "8cf12371e76fdf940830c37d1feb3655f156c3873378c391815a2d0738093dac"
+        },
+        {
+          "path": "netlify/functions/_leizu-work-claims.mjs",
+          "preserved_as": "netlify/functions/lib/_leizu-work-claims.mjs",
+          "bytes": 1590,
+          "sha256": "1bb9289e077957d8667db0f9b0de0f2dfed5f90c2c0a2c6a1d4e3c46254cf70c"
+        }
+      ],
+      "physical_files": 11720,
+      "restorable_source_files": 11255,
+      "public_files": 10488,
+      "metadata_binding": {
+        "path": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/final-git-metadata-binding.json",
+        "sha256": "69679a14d276a5f0d2fb17d72bf238a5ec196afa90ff7938137ab005339be6b1",
+        "passed": true,
+        "prior_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+        "final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+        "prior_receipt_path": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/superseded140/package_evidence/final-git-regression.json",
+        "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db",
+        "physical": {
+          "paths": 11720,
+          "unchanged_paths": 11716,
+          "changed_paths": [
+            {
+              "path": "CURRENT_RELEASE_STATUS.json",
+              "before": {
+                "bytes": 3301,
+                "sha256": "b9db1206e54f363132bf18c379c16c0b8a37273575fb0b77f113dd488ea5e943"
+              },
+              "after": {
+                "bytes": 3301,
+                "sha256": "d1d7c91ffa9608dd8fa91aa860308183f12b30ad2fc993f1350a6051a8f99b58"
+              }
+            },
+            {
+              "path": "PACKAGE_CONTENTS_SHA256.json",
+              "before": {
+                "bytes": 2429071,
+                "sha256": "f1cd3d99bff3cdd27ed00e4acb0d595801c089d468ef00263c004dd4a16f723b"
+              },
+              "after": {
+                "bytes": 2429071,
+                "sha256": "8b8cc0ebe2c29066b71af84fa73ca1dd2f552b5fd420db3cc65222f293e54809"
+              }
+            },
+            {
+              "path": "RELEASE_MANIFEST.json",
+              "before": {
+                "bytes": 14592208,
+                "sha256": "e752bc7524b9272d0f50ba80272074d7658e045aa6f14225b347014a11f9726c"
+              },
+              "after": {
+                "bytes": 14593392,
+                "sha256": "79609062618cea7eb405c15890affefbb85d5f328dff95f41144c6a01faac6c8"
+              }
+            },
+            {
+              "path": "RELEASE_STATUS.json",
+              "before": {
+                "bytes": 18744,
+                "sha256": "6ff85fff7331d8d0f53cbb0188889ec86a66b907998025bdfe38c041cf68688a"
+              },
+              "after": {
+                "bytes": 19742,
+                "sha256": "c593086a6c20c22adf39fbe88661eb69252942a4b0e7fcc93da51ad13ed4b6d2"
+              }
+            }
+          ],
+          "added_paths": [],
+          "removed_paths": []
+        },
+        "restored_logical": {
+          "paths": 11255,
+          "unchanged_paths": 11255,
+          "changed_paths": [],
+          "added_paths": [],
+          "removed_paths": []
+        },
+        "explicit_allowed_metadata_paths": [
+          "CURRENT_README.txt",
+          "CURRENT_RELEASE_STATUS.json",
+          "PACKAGE_CONTENTS_SHA256.json",
+          "RELEASE_MANIFEST.json",
+          "RELEASE_STATUS.json"
+        ],
+        "explicit_allowed_container_paths": [
+          "SOURCE_RESTORE_MANIFEST.json",
+          "SOURCE_SUPPORT.br"
+        ],
+        "public_files_all_byte_identical": true,
+        "all_non_metadata_runtime_config_dependency_and_source_bytes_identical": true,
+        "packed_order_and_alias_wiring_identical": true,
+        "source_payload_actual_restoration_verified_by_fresh_lifecycle": true,
+        "private_paths_added": [],
+        "prior_source_library_version": 140,
+        "final_source_library_version": 141,
+        "prior_claims_are_bound_evidence_not_commands_rerun_on_final_archive": true
+      },
+      "reused_structural_evidence": [
+        {
+          "name": "fresh Git checkout exact physical bytes",
+          "passed": true,
+          "core_autocrlf": "true",
+          "checked_files": 11719,
+          "public_files": 10488,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "fresh npm ci lifecycle and Netlify build",
+          "passed": true,
+          "core_autocrlf": "true",
+          "restored_files": 11255,
+          "public_files": 10488,
+          "repeat_restore_idempotent": true,
+          "package_and_lock_byte_identical": true,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "fresh Git checkout exact physical bytes",
+          "passed": true,
+          "core_autocrlf": "input",
+          "checked_files": 11719,
+          "public_files": 10488,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "fresh npm ci lifecycle and Netlify build",
+          "passed": true,
+          "core_autocrlf": "input",
+          "restored_files": 11255,
+          "public_files": 10488,
+          "repeat_restore_idempotent": true,
+          "package_and_lock_byte_identical": true,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "official Netlify bundler and route/header parsers",
+          "passed": true,
+          "functions": 6,
+          "redirects": 292,
+          "headers": 72,
+          "tools": {
+            "bundler": "16.6.0",
+            "redirects": "16.1.1",
+            "headers": "10.1.1"
+          },
+          "hosted_deployment_verified": false,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "existing local source edits retained",
+          "passed": true,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "corrupt physical alias rejected by strict restoration and public verification",
+          "passed": true,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        },
+        {
+          "name": "corrupt compressed payload rejected; pristine state restored and verified",
+          "passed": true,
+          "execution": "reused_after_complete_byte_identity_binding",
+          "executed_archive_sha256": "b75467ee358ff2693a2591d2ed297243ac1216f161ecd5b4dcb66bd8fd803c22",
+          "bound_final_archive_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+          "prior_receipt_sha256": "f14d08d5fffb98be2767fcf4ac4f0b418768e535abb6d350652eb222285114db"
+        }
+      ],
+      "official_netlify_package_check": {
+        "node": "v24.14.0",
+        "tools": {
+          "bundler": "16.6.0",
+          "redirects": "16.1.1",
+          "headers": "10.1.1"
+        },
+        "project": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/git-regression/clone-false",
+        "functions": [
+          {
+            "name": "cal-booking-webhook",
+            "size": 360397,
+            "runtimeAPIVersion": 2,
+            "runtimeVersion": "nodejs24.x",
+            "bundler": "nft"
+          },
+          {
+            "name": "gemini-chat",
+            "size": 314309,
+            "runtimeAPIVersion": 1,
+            "runtimeVersion": "nodejs24.x",
+            "bundler": "nft"
+          },
+          {
+            "name": "leizu-form-events",
+            "size": 358451,
+            "runtimeAPIVersion": 2,
+            "runtimeVersion": "nodejs24.x",
+            "bundler": "nft",
+            "eventSubscriptions": [
+              "submission_created"
+            ]
+          },
+          {
+            "name": "leizu-retry-receipts",
+            "size": 357788,
+            "runtimeAPIVersion": 2,
+            "runtimeVersion": "nodejs24.x",
+            "bundler": "nft",
+            "schedule": "*/15 * * * *"
+          },
+          {
+            "name": "leizu-verify-payment",
+            "size": 358848,
+            "runtimeAPIVersion": 2,
+            "runtimeVersion": "nodejs24.x",
+            "bundler": "nft"
+          },
+          {
+            "name": "stripe-payment-webhook",
+            "size": 359504,
+            "runtimeAPIVersion": 2,
+            "runtimeVersion": "nodejs24.x",
+            "bundler": "nft"
+          }
+        ],
+        "redirectCount": 292,
+        "headerCount": 72,
+        "errors": [],
+        "hostedDeploymentVerified": false
+      },
+      "official_netlify_package_check_execution": "Prior candidate; exact function/config/runtime bytes bound to final archive",
+      "byte_sensitive_copy_audit": {
+        "passed": true,
+        "derivation": "Original committed/index Git blob OID differs from the exact v17 ZIP blob OID; protected .gitignore is excluded explicitly",
+        "byte_sensitive_paths": 1936,
+        "public_byte_sensitive_paths": 1922,
+        "every_byte_sensitive_path_selected_for_copy": true,
+        "protected_mismatches_excluded": [
+          ".gitignore"
+        ],
+        "timestamp_convention": "Naive ZIP DOS timestamps interpreted consistently as UTC for both local fixture archives",
+        "copy_profile": "Original FINAL9 Robocopy /E, default /COPY:DAT; no /XO /XN /XC /IS /IT /FFT",
+        "windows_execution_verified": false,
+        "path": "/workspace/scratch/a1dc874d6bf0/deploy_repair_20261118/package_evidence/final-git-byte-sensitive-copy-audit.json",
+        "sha256": "e8b542463e40f131ca864a2c1f002074b4cf919520d2d0510d158e7bb724c039"
+      },
+      "previous_commit": "f14d7f41b528a8717ef2cfa88f0d626f0b86dcac",
+      "candidate_commit": "3996582a42c85eda2c36bd82ad38735a4e2bcf7d",
+      "npm_install_lock_serialization": {
+        "scope": "Only package-lock.json after successful npm install in this disposable clone",
+        "before_sha256": "d705d82ace25fdcb5d653b128d827803c55ad89655d4591057adc62b7549460c",
+        "after_sha256": "f5c1dc0c856ba2557289f7dfceac06b4ea008ebba88a32dae5e546bcc53726de",
+        "before_bytes": 15567,
+        "after_bytes": 15567,
+        "byte_identical": false,
+        "semantic_identity": true,
+        "change": "JSON member ordering only",
+        "canonical_json_sha256": "cbdf60b874c4d342bbc6049537ae32fd2d3a69deb4f8251fd6e716df4d1dd7a9",
+        "restoration_alias_source_count": 0,
+        "package_json_and_all_other_physical_hashes_remain_strict": true,
+        "all_restored_and_public_hashes_remain_strict": true
+      },
+      "completed_at": "2026-11-19T04:19:24.072240+00:00",
+      "local_git_transport_and_netlify_lifecycle_verified": true,
+      "source_and_archives_modified": false,
+      "clone_fixtures_removed": true,
+      "full_release_certified": false
+    },
+    "scope": "deploy-repair-2026-11-18",
+    "source": "UPDATE_SOURCES/DEPLOY_REPAIR_2026-11-18/packaging",
+    "source_master_version": 141,
+    "result_master_version": 142,
+    "deployed": false
+  },
+  "ml_star_bloom_question_form_2026_11_17": {
+    "account_memory_changed": false,
+    "canonical_owner_count": 1277,
+    "changed_owners": 8,
+    "current_project_update_library_version": 7,
+    "deployment_performed": false,
+    "full_release_certified": false,
+    "generated_at": "2026-11-17T22:04:46.393871Z",
+    "id": "ml-bloom-question-form-2026-11-17",
+    "input_source_library_version": 128,
+    "other_canonical_owners_preserved": 1269,
+    "result_source_library_version": 129,
+    "scope": "Every invoked Bloom uses question headings and explanations in plain language in conversation and in ML* files.",
+    "source_record": "UPDATE_SOURCES/ML_STAR_BLOOM_QUESTION_FORM_2026-11-17.json",
+    "website_library_version": 14
+  },
+  "previous_latest_amendment": {
+    "account_memory_changed": false,
+    "canonical_owner_count": 1277,
+    "changed_owners": 8,
+    "current_project_update_library_version": 7,
+    "deployment_performed": false,
+    "full_release_certified": false,
+    "generated_at": "2026-11-17T22:04:46.393871Z",
+    "id": "ml-bloom-question-form-2026-11-17",
+    "input_source_library_version": 128,
+    "other_canonical_owners_preserved": 1269,
+    "result_source_library_version": 129,
+    "scope": "Every invoked Bloom uses question headings and explanations in plain language in conversation and in ML* files.",
+    "source_record": "UPDATE_SOURCES/ML_STAR_BLOOM_QUESTION_FORM_2026-11-17.json",
+    "website_library_version": 14
+  },
+  "previous_upload_package": {
+    "FINAL9_cmd_sha256": "69a3efe67a424958960321bcfbd43ea1f86744b3dc0a5811b69742976d5d3b3b",
+    "FINAL9_required_list_rechecked": true,
+    "FINAL9_static_package_check_passed": true,
+    "all_member_hashes_verified": true,
+    "archive_bytes": 508580197,
+    "deployed": false,
+    "full_release_certified": false,
+    "logical_files": 22966,
+    "original_public_paths_retained": true,
+    "physical_files": 11715,
+    "prior_logical_files_retained": 22964,
+    "prior_physical_files_retained": 11713,
+    "private_source_paths_excluded": 71,
+    "public_files": 10488,
+    "restorable_source_files": 11251,
+    "result_master_version": 137,
+    "scope": "projection-synthesis-2026-11-18",
+    "sha256": "bc94ffef1933dcdb580a80723eb46c50e2da13efaf4d62013f9e4604707fba0d",
+    "source": "UPDATE_SOURCES/PROJECTION_SYNTHESIS_2026-11-18/packaging",
+    "source_master_version": 136,
+    "source_restoration_idempotent": true,
+    "source_restoration_verified": true
+  },
+  "prior_status_preserved": "UPDATE_SOURCES/TECHNICAL_REPAIRS_2026-11-15/input-v121-replaced-files.zip:RELEASE_STATUS.json",
+  "project_coverage": "UPDATE_SOURCES/WEBSITE_COMPLETION_2026-11-14/project-coverage.json",
+  "public_bytes": 594688293,
+  "public_files": 10478,
+  "published": false,
+  "recovered_routes": 12,
+  "release_certified": false,
+  "release_id": "website-technical-repairs-2026-11-16",
+  "remaining_gates": [
+    "The exact failed and blocked commands remain in the current 209-command inventory. A passing canonical build does not replace full release certification.",
+    "Historical ML/BB release-chain and frozen-evidence checks still conflict with later accepted artifacts. The current owners and original evidence are preserved; these checks were not bypassed.",
+    "Three possible calendar duplicate pairs require source adjudication before any merge or removal. The prose checker flags retained authored content; no rewrite is authorized by a technical repair.",
+    "The full required browser/native-assistive-technology/physical-device matrix remains unexecuted. Focused managed-browser checks passed; calendar HTTP MIME verification remains separate.",
+    "Exact retained large assets remain size debt with original ceilings unchanged. China HTML no longer embeds the 11.9 MB dataset; that byte-identical dataset is still a route-specific download.",
+    "Complete original cross-conversation inventory is unavailable. The original 68-game bank, 230-node map, five incomplete game histories and eight historical byte witnesses remain unrecovered or unverified.",
+    "Unfinished projects show Coming soon while existing content stays accessible. No completion claim replaces missing project work."
+  ],
+  "scope": "Two separate CC records, Coming soon notices, technical source and standalone prebuilt-website repairs.",
+  "speech_entries": 348,
+  "status": "repaired candidate; full release certification incomplete",
+  "technical_revision": {
+    "browser_evidence": "UPDATE_SOURCES/TECHNICAL_REPAIRS_2026-11-15/browser-checks.json",
+    "build_idempotence_passed": true,
+    "build_passed": true,
+    "campaign_advanced": false,
+    "coming_soon_catalogue_items": 35,
+    "current_bb_materials_inventory_byte_identical": true,
+    "full_release_certified": false,
+    "island_play_and_character_fields_unchanged": true,
+    "nyc_checkpoint_byte_identical": true,
+    "standalone_public_export": "Included prebuilt verification command; full source builds remain in the complete source package.",
+    "two_separate_cc_records": true
+  },
+  "transport_verification": "The final transport receipt verifies file bytes and ordered predecessors independently of website release readiness.",
+  "current_deployment_repair": {
+    "baseline_source_version": 141,
+    "dm_edition": "0.3.33",
+    "result_versions": {
+      "master": 142,
+      "continuation": 7,
+      "website": 18
+    },
+    "source_checks": {
+      "baseline_source_version": 141,
+      "checks_executed_on_source_version": 140,
+      "applicability_verified_for_source_version": 141,
+      "passed": 19,
+      "failed": 0,
+      "deferred": 0,
+      "stable_source": true,
+      "watched_files": 30967
+    },
+    "git_npm_function_checks_passed": true,
+    "website_sha256": "9b0c08fef688fb1a680600bd91e572cd7bccca08618a7af6b804d5b4d525a627",
+    "production_deployment_verified": false,
     "full_release_certified": false
   },
-  "dm_crur_completion_2026_11_18": {
-    "id": "dm-crur-completion-2026-11-18",
-    "at": "2026-11-19T01:08:23.855569+00:00",
-    "rules_edition": "0.3.30",
-    "base_source_library_version": 135,
-    "result_source_library_version": 136,
-    "checkpoint_version": 16,
-    "source_record": "UPDATE_SOURCES/DM_CRUR_COMPLETION_2026-11-18/source-and-decisions.json",
-    "validation": "UPDATE_SOURCES/DM_CRUR_COMPLETION_2026-11-18/checks/completion.json",
-    "mode": "god_mode",
-    "campaign_adopted": false,
-    "restart": "unanswered origin",
-    "source_identity_preserved": true,
+  "bb_visual_continuity_2026_11_19": {
+    "scope": "Separate requested Rainbow and book-world depictions, bind character references by form and standing, review actual images, and preserve scoped identity and campaign state.",
+    "canonical_owners": [
+      "char-006",
+      "dm-115"
+    ],
+    "input_versions": {
+      "master": 142,
+      "continuation": 7,
+      "website": 18
+    },
+    "result_versions": {
+      "master": 143,
+      "continuation": 8,
+      "website": 19
+    },
+    "checks": "scripts/reports/bb-illustration-context-2026-11-19.json",
+    "private_review": "UPDATE_SOURCES/BB_VISUAL_CONTINUITY_2026-11-19/CONVERSATION_REVIEW.md",
+    "accepted_campaign_state_changed": false,
     "full_site_release_certified": false,
-    "deployment_performed": false
+    "deployed": false,
+    "external_host_automatic_invocation_verified": false
+  },
+  "bb_visual_reaudit_2026_11_19": {
+    "scope": "Reinforce BB illustration continuity with contextual correction retrieval, pinned request and character traits, registered source standing and actual reference/output byte checks.",
+    "canonical_owners": [
+      "char-006",
+      "dm-115"
+    ],
+    "input_versions": {
+      "master": 143,
+      "continuation": 8,
+      "website": 19
+    },
+    "result_versions": {
+      "master": 144,
+      "continuation": 9,
+      "website": 20
+    },
+    "checks": "scripts/reports/bb-illustration-context-2026-11-19.json",
+    "private_review": "UPDATE_SOURCES/BB_VISUAL_REAUDIT_2026-11-19/AUDIT.md",
+    "accepted_campaign_state_changed": false,
+    "full_site_release_certified": false,
+    "deployed": false,
+    "external_host_automatic_invocation_verified": false
   }
 }

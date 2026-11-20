@@ -18,7 +18,7 @@ const home = read('leizu/index.html');
 const intake = read('leizu/intake/index.html');
 const handoff = read('leizu/booking-button.js');
 const labels = read('leizu/course-labels.js');
-const common = read('netlify/functions/_leizu-payment-common.mjs');
+const common = read('netlify/functions/lib/_leizu-payment-common.mjs');
 const cal = read('netlify/functions/cal-booking-webhook.mjs');
 const setup = read('leizu/LEIZU-PIPELINE-SETUP.md');
 

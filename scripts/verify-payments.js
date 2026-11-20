@@ -92,7 +92,7 @@ for(const file of [
 assert(!exists('netlify/functions/submission-created.js'), 'Deprecated HTTP form handler still exists.');
 
 const verifyFunction = read('netlify/functions/leizu-verify-payment.mjs');
-const paymentCommon = read('netlify/functions/_leizu-payment-common.mjs');
+const paymentCommon = read('netlify/functions/lib/_leizu-payment-common.mjs');
 assert(verifyFunction.includes('STRIPE_SECRET_KEY'), 'Stripe verification function is missing server secret use.');
 assert(verifyFunction.includes('planForPaymentLink'), 'Stripe verification function does not map a session to a known plan.');
 assert(paymentCommon.includes('STRIPE_PAYMENT_LINK_ID_'), 'Shared payment helper does not map a session to a known plan.');
@@ -104,7 +104,7 @@ assert(paymentCommon.includes('{onlyIfNew:true}'), 'Shared payment helper does n
 const calWebhook = read('netlify/functions/cal-booking-webhook.mjs');
 assert(calWebhook.includes('x-cal-signature-256'), 'Cal.com webhook signature header is not verified.');
 assert(calWebhook.includes('BOOKING_CREATED'), 'Cal.com webhook does not filter for booked appointments.');
-assert(calWebhook.includes('queueReceipt(') && read('netlify/functions/_leizu-receipts.mjs').includes('RESEND_API_KEY'), 'Cal.com webhook does not send through the durable Resend queue.');
+assert(calWebhook.includes('queueReceipt(') && read('netlify/functions/lib/_leizu-receipts.mjs').includes('RESEND_API_KEY'), 'Cal.com webhook does not send through the durable Resend queue.');
 assert(calWebhook.includes('onlyIfNew'), 'Cal.com webhook does not deduplicate webhook retries.');
 
 const formEvents = read('netlify/functions/leizu-form-events.mjs');

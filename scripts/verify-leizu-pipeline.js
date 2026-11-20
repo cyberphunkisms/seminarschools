@@ -18,15 +18,15 @@ const intake = read('leizu/intake/index.html');
 const verifier = read('netlify/functions/leizu-verify-payment.mjs');
 const cal = read('netlify/functions/cal-booking-webhook.mjs');
 const stripe = read('netlify/functions/stripe-payment-webhook.mjs');
-const workClaims = read('netlify/functions/_leizu-work-claims.mjs');
-const common = read('netlify/functions/_leizu-payment-common.mjs');
+const workClaims = read('netlify/functions/lib/_leizu-work-claims.mjs');
+const common = read('netlify/functions/lib/_leizu-payment-common.mjs');
 const netlify = read('netlify.toml');
 const env = read('netlify.env.example');
 const setup = read('leizu/LEIZU-PIPELINE-SETUP.md');
 const packageDoc = JSON.parse(read('package.json'));
 
 assert(exists('netlify/functions/stripe-payment-webhook.mjs'), 'Stripe webhook function is missing.');
-assert(exists('netlify/functions/_leizu-payment-common.mjs'), 'Shared payment-record helper is missing.');
+assert(exists('netlify/functions/lib/_leizu-payment-common.mjs'), 'Shared payment-record helper is missing.');
 assert(intake.includes('name="source"'), 'Intake does not capture source intent.');
 assert(intake.includes("params.get('source')"), 'Intake does not map source query parameters.');
 assert(intake.includes('hasCourseSelection() && !getProduct(selectedTier.value)'), 'Course selection can still submit without a real payment plan.');

@@ -11,7 +11,7 @@ import {
   safeReference,
   writeReference,
   writeSession
-} from './_leizu-payment-common.mjs';
+} from './lib/_leizu-payment-common.mjs';
 
 function validSessionId(value){
   return /^cs_(?:test|live)_[A-Za-z0-9]+$/.test(value || '');

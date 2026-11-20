@@ -136,4 +136,8 @@ def main():
     return 0
 
 if __name__ == '__main__':
+    current=json.loads((ROOT/INPUTS['rules']).read_text()).get('version')
+    if current=='0.3.33':
+        from dm_current_opening_gate import main as current_main
+        sys.exit(current_main())
     sys.exit(main())

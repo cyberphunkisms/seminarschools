@@ -1,5 +1,5 @@
-import { getLeizuStore } from './_leizu-payment-common.mjs';
-import { deliverReceipt } from './_leizu-receipts.mjs';
+import { getLeizuStore } from './lib/_leizu-payment-common.mjs';
+import { deliverReceipt } from './lib/_leizu-receipts.mjs';
 
 export default async function(){
   const store = getLeizuStore();

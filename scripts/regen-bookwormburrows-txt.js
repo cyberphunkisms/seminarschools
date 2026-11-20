@@ -180,6 +180,7 @@ function hasAny(text, words){
 }
 
 function specialStudentTitle(entry){
+  if(entry.id === 'char-006') return "Keep your character's forms straight";
   if(entry.id === 'bw-012') return "Your group's story continues across books";
   if(entry.id === 'mlx-954') return 'The Marshmellowmonster and finding your own voice';
 
@@ -233,6 +234,7 @@ function specialStudentTitle(entry){
 }
 
 function specialStudentSummary(entry){
+  if(entry.id === 'char-006') return ["Your character has an original form and may look different inside a book.","Choose which form a picture should show, and use that form's own drawing or description.","Check every character, including their body, face or mask, clothes and equipment.","A picture does not change what happened in your adventure."];
   if(entry.id === "char-001") return ["Write enough to help your group understand the character.","A few words, a drawing or an answer you dictate can begin a card.","Your guide can help you add details when an action needs them."];
   if(entry.id === "char-002") return ["Start with seven questions about your character.","Name them, describe their skills, and choose a want, fear, important object, value and connection.","Short answers are enough to begin. You can leave an answer open and return later."];
   if(entry.id === "char-003") return ["Keep using the same card as you play.","Add or revise an answer when you want to show a change.","An answer can stay the same when it still fits your character."];

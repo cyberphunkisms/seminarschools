@@ -86,7 +86,7 @@ for(const required of [
 ]) if(!netlify.includes(required)) fail(`netlify.toml missing professional readiness rule ${required}`);
 
 // Payment entitlement must be a paid Checkout Session, never a no-charge session.
-const payments=read('netlify/functions/_leizu-payment-common.mjs');
+const payments=read('netlify/functions/lib/_leizu-payment-common.mjs');
 if(/no_payment_required/.test(payments)) fail('Leizu payment entitlement still permits no_payment_required sessions');
 if(!/session\.payment_status\s*===\s*'paid'/.test(payments)) fail('Leizu payment entitlement no longer checks Stripe paid state directly');
 

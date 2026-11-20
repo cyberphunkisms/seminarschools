@@ -121,7 +121,7 @@ exports.handler = async function(event, context) {
     return {statusCode:400,headers:headers,body:JSON.stringify({ok:false,fallback:true,reason:'bad-mode'})};
   }
   try {
-    var reserveAiRequest = (await import('./_ai-budget.mjs')).reserveAiRequest;
+    var reserveAiRequest = (await import('./lib/_ai-budget.mjs')).reserveAiRequest;
     if(!await reserveAiRequest(ip)) return {statusCode:429, headers:headers, body:JSON.stringify({ok:false, fallback:true, reason:'request-budget-exhausted'})};
   } catch(error) {
     console.error('AI request budget unavailable');

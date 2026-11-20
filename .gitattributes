@@ -1,1 +1,5 @@
+# Prebuilt deployment manifests verify exact bytes. Preserve line endings in
+# Git on every platform, including files used to restore editable source.
+* -text
+
 google20234ae70106ee9d.html text eol=lf

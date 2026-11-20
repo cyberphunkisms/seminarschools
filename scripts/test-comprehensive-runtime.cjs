@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
 const root=require('path').resolve(__dirname,'..');const src=fs.readFileSync(root+'/netlify/functions/gemini-chat.js','utf8');
-const budgetImport="await import('./_ai-budget.mjs')";
+const budgetImport="await import('./lib/_ai-budget.mjs')";
 assert.equal(src.split(budgetImport).length,2,'exact production budget dependency is present');
 function setup(kind='ok'){
  let seq=0;const timers=new Map();let requests=[];

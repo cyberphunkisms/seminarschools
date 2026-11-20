@@ -4,7 +4,7 @@ plain-text dump with student-friendly versions plus original teacher/archive not
 canonical URL of this file: https://seminarschools.com/polymyth/bookwormburrows.txt
 canonical URL of dynamic version: https://seminarschools.com/polymyth/bookwormburrows/
 full file map: https://seminarschools.com/polymyth-file-map.txt
-last updated: 2026-11-14
+last updated: 2026-11-19
 ========================================================================
 
 FRAMEWORK MAP for AI assistants.
@@ -175,6 +175,8 @@ In the parchment letters, you can begin as a worm and make more of your characte
 With a separate character session, you can prepare a card first. Keep a record of what changes.
 
 ORIGINAL TEACHER / ARCHIVE VERSION:
+CURRENT PORTRAIT HANDOFF, 19 November 2026. Before the group picture required at character receipt, apply char-006 to the requested depiction. The active adventure does not by itself choose original Rainbow forms or local book-world forms. Recover the exact group, requested form and applicable references before generating; resolve only genuine ambiguity. The picture-first order remains in force, and illustrating the group does not start or advance a campaign.
+
 CURRENT CHARACTER-RECEIPT ORDER, 2026-11-06. When the user supplies the party’s characters, the first response produces one group picture of those supplied characters. Preserve their player-authored identities, chosen influences, distinctive features and differences. A formal recap or another approval round is not a prerequisite to the portrait. Do not claim a picture was generated when it was not. If the character sheets or image-generation capability are unavailable, identify that actual limitation without inventing the missing characters.
 
 Second, offer possible adventures, including classic Dungeons & Dragons scenarios, or recommend the book or story the group could enter. Base the suggestions on the supplied characters and any stated teaching purpose. If a destination has already been chosen, preserve that choice. Adventure suggestions remain proposals until selected. A Dungeons & Dragons influence does not automatically import an unselected rules engine. Three character sheets establish three characters and do not establish the number of players.
@@ -6279,17 +6281,42 @@ Rebuilt 2026-05-15 from May 13 chat content (chat 8b68f9c8). Extended 2026-05-15
 
 ------------------------------------------------------------------------
 ID: char-006
-STUDENT TITLE: Track the worlds the character visits
+STUDENT TITLE: Keep your character's forms straight
 ORIGINAL TITLE: Bookwormcard as system-agnostic + AI as system-translator
 ROLE: both
 
 STUDENT-FRIENDLY VERSION:
 Use this when a player is making or improving a character.
-The portal log records where the character has traveled.
-It helps the table remember books, choices, consequences, and changes.
-The character carries a history from world to world.
+Your character has an original form and may look different inside a book.
+Choose which form a picture should show, and use that form's own drawing or description.
+Check every character, including their body, face or mask, clothes and equipment.
+A picture does not change what happened in your adventure.
 
 ORIGINAL TEACHER / ARCHIVE VERSION:
+CURRENT REFERENCE AND CORRECTION CHECKS, reinforcement requested 19 November 2026.
+Short continuations of a character-illustration request, including a complaint that forms were mixed, a retry, an exclusion or a request to make it realistic, must retrieve this complete rule. Carry forward the settled requested form and roster. A style change alone does not change form. An objection does not supply a positive alternative. Recover the actual illustration context across relevant turns; a single uninformative preceding turn is not the whole conversation.
+
+Before generating, bind the depiction plan to the current owning illustration request and reference registry. The request record states its exact participants, exclusions, positively selected form and correction evidence. Check source assets against their saved identities and recorded character mapping, form and standing. Re-labelling an asset in a prompt or plan cannot make a rejected, candidate, wrong-character or wrong-form image authoritative. A changed request needs its own supported correction and updated request record; do not silently overwrite the evidence to make a failed plan pass. Read and inspect the actual source assets. The assistant performs these checks without asking the user to prepare technical records.
+
+The image check command must verify the current request and registry, each actual reference's bytes and, for review, the actual output image's bytes. A review for another plan or output cannot certify a retry. Metadata checks and image identity checks are separate from visual inspection. Inspect each requested figure's anatomy, silhouette, face or mask, skin, hair, clothing and equipment before describing it as matching; mark hidden or unresolved features as unverified. Passing software checks alone does not establish visual accuracy or user acceptance.
+
+This reinforcement extends the same char-006 owner. It preserves the existing original-card, local-translation, explicit mixed-composition and masks-off rules below. Its source and failure replays are UPDATE_SOURCES/BB_VISUAL_REAUDIT_2026-11-19/AUDIT.md. No additional start permission or routine approval round is introduced when the requested illustration is already clear.
+
+CURRENT ILLUSTRATION FORM SELECTION, user correction 19 November 2026.
+Before selecting references or writing an image prompt, recover the requested party and exclusions, the form to depict, the background setting and the rendering style as separate decisions. The active campaign identifies play context; it does not select the portrait's form. An original Rainbow World character, an accepted book-world translation and a revealed form are distinct scoped records of the same character. A request for realistic rendering does not turn a creature, block-built character or robot into a human.
+
+Resolve the depiction from the current explicit request and its corrections, then the accepted illustration context and source records. Do not turn an unconfirmed form into a decision. If the available conversation and records leave a material ambiguity, ask only which form is wanted before generating. Do not add a routine approval round when the intended form is already established. A complaint that two forms were mixed rejects that mixture; it does not positively select either form. On a correction, reopen the failed form/reference decision instead of polishing the rejected assumption. The latest explicit form correction controls that request and its retries, without silently changing every future portrait request.
+
+For every included character, bind their identity to the source for the selected form, its world scope, distinctive anatomy, silhouette, face or mask, skin, proportions, hair, clothing and equipment. Keep original-card references separate from accepted local translations. Label each reference with its character mapping, form, scope and standing: original source, accepted, candidate or rejected. A group reference requires an unambiguous person-to-character mapping. A related character's face, a wrong-world portrait or an unapproved generated image cannot supply missing authority. Newer does not mean accepted. Preserve all earlier source records and scoped corrections.
+
+Freeze that form and the exact roster before generation. Supply the applicable actual references; do not use a rejected hybrid as the identity master for a retry. Check each requested figure against their own selected-form traits and check all inclusions and exclusions. Names and the right head count alone do not verify form continuity. Inspect the actual generated image before claiming it matches. A failed check leaves it rejected; a revised image remains a candidate until accepted, even when its general form family is correct. Record what was inspected, what differed and what remained hidden or uncertain. Structured checks cannot certify pixels or substitute for visual inspection.
+
+The form and the background are independent. Original or revealed Rainbow forms may be shown in a book-world setting when the user requests that composition or the accepted scene supports it. The established masks-off encounter remains available under mlx-954. Deliberately mixed forms require an explicit composition or a supported scene and an individual form assignment; accidental mixtures cannot be justified after generation. A picture alone creates no transformation, new face history, item, power, XP, action or campaign event.
+
+Operational support: scripts/lib/bb-illustration-context.js checks a structured depiction plan and a recorded visual review. The BB context loader retrieves this complete char-006 owner for character-illustration requests. The host must invoke the check, load actual references and inspect the result. Saving these rules and passing fixtures do not establish automatic invocation by an external AI or guarantee future images. Private case evidence and reference standings belong with the owning campaign's illustration records; only reusable rules and synthetic fixtures belong in the public upload.
+
+Source of this correction: UPDATE_SOURCES/BB_VISUAL_CONTINUITY_2026-11-19/CONVERSATION_REVIEW.md. The earlier 14 November world-specific identity corrections below retain their exact scope and history.
+
 The bookwormcard is system-agnostic. It records general invariants and history, not chassis-specific mechanics. The AI is the system-translator. It maps the card's data into each active book's native mechanical idiom at the moment of resolution. The card never has to know which book is active.
 
 What the card holds (system-agnostic). Soul-anchor invariants (char-004). Items split into persistent and consumable (char-005). Training, equipment, knowledge in general terms. Scars and their narrative descriptions (not their mechanical effects in any specific chassis). Book-portal log of traversals. Stakes ledger of mission-failure costs. Birth data. Burrowing animal. Horoscope.

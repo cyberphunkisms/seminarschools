@@ -7,6 +7,7 @@ const path = require('path');
 const crypto = require('crypto');
 const {requestDMIntent} = require('./dm-session-context');
 const {parseDeclaredArray} = require('./parse-seed-with-addenda');
+const {isBBIllustrationRequest} = require('./bb-illustration-context');
 
 const SCHEMA = 'bb-session-context.v2.2026-10-29';
 const MODULE_ID = 'mc-thank-you-maam';
@@ -67,18 +68,35 @@ function sourceReader(root) {
   requireValue(fs.existsSync(manifestPath), 'BB_SOURCE_MANIFEST_MISSING', 'The current package content manifest is required');
   const manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));
   const pins=new Map((manifest.files || []).map(item=>[item.path,item]));
+  // The uploader ZIP keeps byte-identical source copies in its verified
+  // restoration manifest. They remain authoritative pins after restoration.
+  if (manifest.schema === 'seminarschools-restorable-upload-package-v1') {
+    const relative='SOURCE_RESTORE_MANIFEST.json',pin=pins.get(relative);
+    const file=path.join(root,relative);
+    requireValue(pin && fs.existsSync(file),'BB_RESTORE_MANIFEST_MISSING','Missing pinned source-restoration manifest');
+    const bytes=fs.readFileSync(file);
+    requireValue(bytes.length===pin.bytes && sha(bytes)===pin.sha256,'BB_RESTORE_MANIFEST_INTEGRITY','Source-restoration manifest differs from package');
+    const restore=JSON.parse(bytes);
+    requireValue(restore.schema==='seminarschools-restorable-source-v1','BB_RESTORE_MANIFEST_SCHEMA','Unsupported source-restoration manifest');
+    for (const item of [...(restore.packed || []),...(restore.aliases || [])]) {
+      const prior=pins.get(item.path);
+      requireValue(!prior || prior.sha256===item.sha256 && prior.bytes===item.bytes,'BB_RESTORE_PIN_CONFLICT','Conflicting restored-source pin');
+      pins.set(item.path,item);
+    }
+  }
   const sources=[];
   return {
     sources,
-    read(relative) {
+    readBytes(relative) {
       const absolute=path.resolve(root,relative);
       requireValue(absolute.startsWith(path.resolve(root)+path.sep), 'BB_SOURCE_PATH', 'Source escapes package');
       requireValue(fs.existsSync(absolute), 'BB_SOURCE_MISSING', `Missing required source ${relative}`);
       const bytes=fs.readFileSync(absolute), digest=sha(bytes), pin=pins.get(relative);
       requireValue(pin && pin.sha256===digest && pin.bytes===bytes.length, 'BB_SOURCE_INTEGRITY', `Source differs from current package manifest: ${relative}`);
       if (!sources.some(item=>item.path===relative)) sources.push({path:relative,sha256:digest,bytes:bytes.length});
-      return bytes.toString('utf8');
+      return bytes;
     },
+    read(relative) { return this.readBytes(relative).toString('utf8'); },
     seed(relative) {
       const text=this.read(relative), key=relative+'\0'+sha(text);
       if (!parsed.has(key)) parsed.set(key,parseDeclaredArray(text,'const SEED'));
@@ -132,6 +150,11 @@ function readBBHandoff(value) {
 }
 
 function requestIntent(query, options={}, parseCounts=true) {
+  if (isBBIllustrationRequest(query, options)) return {
+    action:'lookup',module_id:null,bb_explicit:true,ownership_query:false,player_count:null,
+    demonstration:false,media_question:false,explicit_start:false,character_count:null,
+    direct_lookup:{kind:'character-illustration',owner_ids:['char-006']},
+  };
   const handoff = readBBHandoff(query);
   if (handoff) {
     const ownerIds = handoff.kind === 'handoff-play' ? ['dm-115'] : ['dm-115', 'char-014'];
@@ -570,5 +593,5 @@ function renderBBContext(context) {
   return lines.join('\n');
 }
 
-module.exports={SCHEMA,MODULE_ID,BB_SOURCE,MC_SOURCE,MODULE_SOURCE,BB_IDS,PREPARATION_IDS,
+module.exports={SCHEMA,MODULE_ID,BB_SOURCE,MC_SOURCE,MODULE_SOURCE,BB_IDS,PREPARATION_IDS,sourceReader,
   FILE_MAP,BBContextError,readBBHandoff,requestIntent,buildBBContext,assertBBContext,assertBBTurn,buildDirectBBAccess,controlledSearch,renderBBContext};

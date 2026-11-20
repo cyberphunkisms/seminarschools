@@ -1,12 +1,12 @@
 {
-  "release_id": "projection-synthesis-2026-11-18",
-  "scope": "Projection projection added to canonical ML with recovered author wording and provenance; accepted narrative-ontology note reconciled; incoming DM0.3.30, prior website paths and Polymythcal behavior preserved.",
-  "source_library_version": 136,
-  "result_master_library_version": 137,
-  "website_library_version": 17,
-  "source_manifest_sha256": "92bcc868963488d58bbd65a0faaf15bb1da32a58c0aada5b1bddc4d41bfeed33",
+  "release_id": "deploy-repair-2026-11-18",
+  "scope": "Repair Git byte preservation, Netlify deploy-trigger classification, and helper-module function discovery; preserve incoming DM0.3.33, all public paths and existing website content.",
+  "source_library_version": 143,
+  "result_master_library_version": 144,
+  "website_library_version": 20,
+  "source_manifest_sha256": "1d83be82ac4d73e573acb1931c6453ff4721f9f0bfe61b25cd9465ea24b8ee02",
   "public_files": 10488,
-  "public_bytes": 600287106,
+  "public_bytes": 600290410,
   "deployer": "SeminarSchools-Deploy-FINAL9.cmd",
   "netlify_build": "node scripts/restore-upload-source.cjs && node scripts/verify-prebuilt-site.cjs",
   "private_masters_in_public_upload": false,
@@ -17,7 +17,8 @@
   "source_build_status": "The unchanged Methodologylist HTML-size limit and broader historical release limitations remain recorded in the source archive. This is a verified prebuilt uploader package.",
   "FINAL9_check": {
     "required_files_verified": 24,
-    "all_previous_physical_support_paths_retained": true,
+    "all_other_previous_physical_support_paths_retained": true,
+    "approved_relocated_helpers": 4,
     "required_list_rechecked": true,
     "physical_before_source_restoration": true,
     "uploader_cmd_sha256": "69a3efe67a424958960321bcfbd43ea1f86744b3dc0a5811b69742976d5d3b3b",
@@ -30,39 +31,61 @@
     "current_public_files": 10488,
     "missing_public_paths": [],
     "changed_public_paths": [
-      "public/dominusmundi/dm-star.txt",
-      "public/polymyth/concordance/concordance-index.json",
-      "public/polymyth/concordance/index.html",
-      "public/polymyth/manifest.txt",
-      "public/polymyth/methodologylist-analysis.txt",
-      "public/polymyth/methodologylist-citation.txt",
-      "public/polymyth/methodologylist-corehistory.txt",
-      "public/polymyth/methodologylist-coreplus.txt",
-      "public/polymyth/methodologylist-degorgonification.txt",
-      "public/polymyth/methodologylist-gorgonification.txt",
-      "public/polymyth/methodologylist-idiomary.txt",
-      "public/polymyth/methodologylist-learnings.txt",
-      "public/polymyth/methodologylist-methodology.txt",
-      "public/polymyth/methodologylist-pending-user-authorship.txt",
-      "public/polymyth/methodologylist-pending.txt",
-      "public/polymyth/methodologylist-polycognate.txt",
-      "public/polymyth/methodologylist-rainbowsol.txt",
-      "public/polymyth/methodologylist-sabachtan.txt",
-      "public/polymyth/methodologylist-studylist.txt",
-      "public/polymyth/methodologylist.txt",
-      "public/polymyth/methodologylist/gorgonification/index.html",
-      "public/polymyth/methodologylist/index.html",
-      "public/polymyth/methodologylist/studylist/index.html"
+      "public/dominusmundi/dm-star.txt"
     ],
     "added_public_paths": [],
-    "prior_physical_support_paths_retained": true,
+    "prior_physical_support_paths_retained_except_approved_relocations": true,
+    "approved_helper_relocations": {
+      "netlify/functions/_ai-budget.mjs": {
+        "bytes": 1316,
+        "sha256": "80144f33a2558ff82a4fc62c4b919763851d488df303bae1e89dd99c7fe18c9e",
+        "preserved_as": "netlify/functions/lib/_ai-budget.mjs"
+      },
+      "netlify/functions/_leizu-payment-common.mjs": {
+        "bytes": 4234,
+        "sha256": "fe36f49d2380f8d4b559238023d630639464f9e8ee15b496a35ad9d80bfdb75f",
+        "preserved_as": "netlify/functions/lib/_leizu-payment-common.mjs"
+      },
+      "netlify/functions/_leizu-receipts.mjs": {
+        "bytes": 3006,
+        "sha256": "8cf12371e76fdf940830c37d1feb3655f156c3873378c391815a2d0738093dac",
+        "preserved_as": "netlify/functions/lib/_leizu-receipts.mjs"
+      },
+      "netlify/functions/_leizu-work-claims.mjs": {
+        "bytes": 1590,
+        "sha256": "1bb9289e077957d8667db0f9b0de0f2dfed5f90c2c0a2c6a1d4e3c46254cf70c",
+        "preserved_as": "netlify/functions/lib/_leizu-work-claims.mjs"
+      }
+    },
     "full_release_certified": false
   },
   "source_storage": {
-    "packed_files": 637,
-    "byte_identical_copies": 10614,
-    "payload_bytes": 48624625,
+    "packed_files": 642,
+    "byte_identical_copies": 10613,
+    "payload_bytes": 48669255,
     "automatic_restoration": "npm postinstall, npm build, Netlify build and workflows after setup-node",
     "existing_local_edits_overwritten": false
+  },
+  "bb_visual_continuity_2026_11_19": {
+    "scope": "Separate requested Rainbow and book-world depictions, bind character references by form and standing, review actual images, and preserve scoped identity and campaign state.",
+    "canonical_owners": [
+      "char-006",
+      "dm-115"
+    ],
+    "checks": "scripts/reports/bb-illustration-context-2026-11-19.json",
+    "case_assets_in_public_upload": false,
+    "deployed": false,
+    "full_release_certified": false
+  },
+  "bb_visual_reaudit_2026_11_19": {
+    "scope": "Reinforce BB illustration continuity with contextual correction retrieval, pinned request and character traits, registered source standing and actual reference/output byte checks.",
+    "canonical_owners": [
+      "char-006",
+      "dm-115"
+    ],
+    "checks": "scripts/reports/bb-illustration-context-2026-11-19.json",
+    "case_assets_in_public_upload": false,
+    "deployed": false,
+    "full_release_certified": false
   }
 }

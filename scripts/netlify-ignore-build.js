@@ -10,12 +10,12 @@ if(!from || !to){console.log('NETLIFY IGNORE — commit refs unavailable; build 
 let changed;
 try{changed=execFileSync('git',['diff','--name-only',from,to],{cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim().split(/\r?\n/).filter(Boolean);}
 catch(error){console.log('NETLIFY IGNORE — diff unavailable; build required.');process.exit(1);}
+// The publish tree is deploy-affecting, including public-only fixes in prebuilt packages.
 const nonDeploying=[
   /^\.github\//,
   /^data\/history\//,
   /^data\/scrape-log\.json$/,
-  /^scripts\/reports\//,
-  /^public\//
+  /^scripts\/reports\//
 ];
 const deployAffecting=changed.filter(file=>!nonDeploying.some(re=>re.test(file)));
 if(changed.length && deployAffecting.length===0){console.log(`NETLIFY IGNORE — skipping build; ${changed.length} changed path(s) are generated or operational only.`);process.exit(0);}

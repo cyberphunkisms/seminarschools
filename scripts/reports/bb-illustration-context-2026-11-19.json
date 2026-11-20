@@ -1,0 +1,252 @@
+{
+  "schema": "bb-illustration-verification.v1",
+  "passed": 61,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "positive Rainbow selection is valid",
+      "status": "pass"
+    },
+    {
+      "name": "active campaign cannot supply the missing illustration form",
+      "status": "pass"
+    },
+    {
+      "name": "a mixing complaint cannot positively select all-human forms",
+      "status": "pass"
+    },
+    {
+      "name": "missing form remains unresolved",
+      "status": "pass"
+    },
+    {
+      "name": "a wrong-form reference fails even with the correct name",
+      "status": "pass"
+    },
+    {
+      "name": "a mixed group cannot silently inherit its member forms",
+      "status": "pass"
+    },
+    {
+      "name": "rejected hybrid cannot become the retry master",
+      "status": "pass"
+    },
+    {
+      "name": "newest generated candidate is not an accepted reference",
+      "status": "pass"
+    },
+    {
+      "name": "another character cannot supply an ambiguous group reference",
+      "status": "pass"
+    },
+    {
+      "name": "missing participant cannot pass a head-count check",
+      "status": "pass"
+    },
+    {
+      "name": "duplicate participant fails",
+      "status": "pass"
+    },
+    {
+      "name": "excluded participant fails",
+      "status": "pass"
+    },
+    {
+      "name": "an illustration cannot advance the campaign",
+      "status": "pass"
+    },
+    {
+      "name": "accepted revelation requires its event evidence",
+      "status": "pass"
+    },
+    {
+      "name": "explicit Rainbow portrait in a book backdrop remains valid",
+      "status": "pass"
+    },
+    {
+      "name": "an accepted masks-off book-world scene remains valid",
+      "status": "pass"
+    },
+    {
+      "name": "explicit local forms use their own accepted translations",
+      "status": "pass"
+    },
+    {
+      "name": "explicit per-character mixed composition remains valid",
+      "status": "pass"
+    },
+    {
+      "name": "implicit mixed composition needs a positive current request",
+      "status": "pass"
+    },
+    {
+      "name": "a complete recorded inspection remains an unaccepted candidate",
+      "status": "pass"
+    },
+    {
+      "name": "a humanized creature fails actual trait review declarations",
+      "status": "pass"
+    },
+    {
+      "name": "hidden or unchecked traits cannot be declared verified",
+      "status": "pass"
+    },
+    {
+      "name": "uninspected output fails",
+      "status": "pass"
+    },
+    {
+      "name": "five labels cannot excuse an unexpected figure",
+      "status": "pass"
+    },
+    {
+      "name": "review is bound to the selected plan",
+      "status": "pass"
+    },
+    {
+      "name": "BB drawing requests retrieve the visual owner",
+      "status": "pass"
+    },
+    {
+      "name": "source image availability and unrelated drawings retain their own routes",
+      "status": "pass"
+    },
+    {
+      "name": "the actual mixing complaint retrieves the visual rule in context",
+      "status": "pass"
+    },
+    {
+      "name": "the exact original request and complaint retain the selected BB context",
+      "status": "pass"
+    },
+    {
+      "name": "a realistic rendering follow-up preserves visual-rule retrieval",
+      "status": "pass"
+    },
+    {
+      "name": "an everyone-except request retrieves the visual owner",
+      "status": "pass"
+    },
+    {
+      "name": "the selected BB module can supply illustration context",
+      "status": "pass"
+    },
+    {
+      "name": "unrelated standalone realism and mixing complaints remain outside BB routing",
+      "status": "pass"
+    },
+    {
+      "name": "restored website sources load the complete pinned visual owner",
+      "status": "pass"
+    },
+    {
+      "name": "altered restored HTML is still rejected",
+      "status": "pass"
+    },
+    {
+      "name": "altered restoration pins are rejected",
+      "status": "pass"
+    },
+    {
+      "name": "unpinned source still fails",
+      "status": "pass"
+    },
+    {
+      "name": "preflight reads the pinned registry and actual reference bytes",
+      "status": "pass"
+    },
+    {
+      "name": "a structural plan without a registry cannot pass preflight",
+      "status": "pass"
+    },
+    {
+      "name": "the plan cannot silently switch to another illustration request",
+      "status": "pass"
+    },
+    {
+      "name": "a self-consistent smaller roster cannot omit a requested member",
+      "status": "pass"
+    },
+    {
+      "name": "anatomy cannot be omitted from the frozen comparison traits",
+      "status": "pass"
+    },
+    {
+      "name": "human anatomy cannot silently replace the original creature traits",
+      "status": "pass"
+    },
+    {
+      "name": "changed correction evidence cannot masquerade as the same request",
+      "status": "pass"
+    },
+    {
+      "name": "the actual all-human retry fails the frozen Rainbow target",
+      "status": "pass"
+    },
+    {
+      "name": "relabelled Rainbow references still fail a legitimately selected book portrait",
+      "status": "pass"
+    },
+    {
+      "name": "caller relabelling cannot promote a reference standing",
+      "status": "pass"
+    },
+    {
+      "name": "a rejected registry asset cannot be laundered into an accepted plan",
+      "status": "pass"
+    },
+    {
+      "name": "a candidate registry asset cannot be laundered into an accepted plan",
+      "status": "pass"
+    },
+    {
+      "name": "another character mapping cannot supply the missing source",
+      "status": "pass"
+    },
+    {
+      "name": "an unregistered image cannot become the identity master",
+      "status": "pass"
+    },
+    {
+      "name": "invented reference checksums are rejected against the registry",
+      "status": "pass"
+    },
+    {
+      "name": "altered source bytes fail even with unchanged form labels",
+      "status": "pass"
+    },
+    {
+      "name": "altered registry bytes cannot overwrite the pinned correction",
+      "status": "pass"
+    },
+    {
+      "name": "another registry revision cannot be substituted silently",
+      "status": "pass"
+    },
+    {
+      "name": "accepted local translations remain usable with matching source records",
+      "status": "pass"
+    },
+    {
+      "name": "explicit Rainbow forms in a book backdrop remain usable after source binding",
+      "status": "pass"
+    },
+    {
+      "name": "an explicit mixed composition retains its individual requested forms",
+      "status": "pass"
+    },
+    {
+      "name": "a review without the actual output file cannot pass the command workflow",
+      "status": "pass"
+    },
+    {
+      "name": "a review for different output bytes is rejected",
+      "status": "pass"
+    },
+    {
+      "name": "matching bytes and a recorded review still do not grant user acceptance",
+      "status": "pass"
+    }
+  ],
+  "scope": "Structural failure replays, contextual correction routing, pinned request and actual asset-byte checks. Synthetic observations do not certify image pixels or external-host invocation."
+}

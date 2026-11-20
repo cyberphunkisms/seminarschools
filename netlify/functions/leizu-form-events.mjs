@@ -4,7 +4,7 @@
  * the final confirmation is sent only by cal-booking-webhook after Cal.com
  * creates the appointment. Unpaid enquiries continue to receive a receipt.
  */
-import { queueReceipt } from './_leizu-receipts.mjs';
+import { queueReceipt } from './lib/_leizu-receipts.mjs';
 
 function plain(value){ return String(value || '').trim(); }
 

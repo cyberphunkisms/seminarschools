@@ -56,7 +56,13 @@ def validate(ledger,expected):
     return options
 def main():
     s=read('data/dominusmundi/dm-star.json');t=read('data/dominusmundi/playtests/river-people-strategy-v1.json');l=read('data/dominusmundi/option-grounding.json')
-    e=read('data/dominusmundi/option-expansion.json');expected=inventory(s,t,e);options=validate(l,expected);groups=1
+    e=read('data/dominusmundi/option-expansion.json');expected=inventory(s,t,e)
+    # Current contracts override retained historical drafts with the same stable identifier.
+    for name in ['origin-presentation','food-work-presentation']:
+        sc=read('data/dominusmundi/'+name+'.json')['current_player_scene']
+        for c in sc['choices']+sc.get('residence_choices',sc.get('party_choices',[])):
+            expected[c['grounding_id']]='**'+c['title']+'** '+c['body']
+    options=validate(l,expected);groups=1
     # A source pointer alone, stale prose, or invented reference must not pass.
     for mutation in ['missing','unknown','stale','local_only','dropped']:
         bad=copy.deepcopy(l);row=bad['options'][0]

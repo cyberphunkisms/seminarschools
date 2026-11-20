@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer';
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { claimWork, finishWork } from './_leizu-work-claims.mjs';
+import { claimWork, finishWork } from './lib/_leizu-work-claims.mjs';
 import {
   calendarUrlFor,
   claimReference,
@@ -13,7 +13,7 @@ import {
   safeReference,
   writeReference,
   writeSession
-} from './_leizu-payment-common.mjs';
+} from './lib/_leizu-payment-common.mjs';
 
 function response(text, status = 200){
   return new Response(text, {status, headers:{'Cache-Control':'no-store'}});

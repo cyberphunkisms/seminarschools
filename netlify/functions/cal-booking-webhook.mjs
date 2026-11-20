@@ -1,5 +1,5 @@
 import { Buffer } from 'node:buffer';
-import { queueReceipt } from './_leizu-receipts.mjs';
+import { queueReceipt } from './lib/_leizu-receipts.mjs';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import {
   getLeizuStore,
@@ -7,7 +7,7 @@ import {
   parseRecord,
   writeReference,
   writeSession
-} from './_leizu-payment-common.mjs';
+} from './lib/_leizu-payment-common.mjs';
 
 function response(text, status = 200){
   return new Response(text, {status, headers:{'Cache-Control':'no-store'}});

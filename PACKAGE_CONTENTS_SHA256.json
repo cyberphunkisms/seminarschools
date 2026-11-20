@@ -1,10 +1,10 @@
 {
   "schema": "seminarschools-restorable-upload-package-v1",
-  "source_library_version": 136,
-  "result_master_library_version": 137,
-  "physical_files_excluding_this_manifest": 11714,
-  "restored_source_files": 11251,
-  "logical_file_count_including_this_manifest": 22966,
+  "source_library_version": 143,
+  "result_master_library_version": 144,
+  "physical_files_excluding_this_manifest": 11723,
+  "restored_source_files": 11255,
+  "logical_file_count_including_this_manifest": 22979,
   "files": [
     {
       "path": ".env.example",
@@ -13,8 +13,8 @@
     },
     {
       "path": ".gitattributes",
-      "bytes": 40,
-      "sha256": "243d0a8d759834ac9649004aa0bbe2ce0e6ed7a7532608120285c1fe3cbba80d"
+      "bytes": 200,
+      "sha256": "495c30134ec453b468eb895222dadb441713d1f9340191216cbb38cb74fd3901"
     },
     {
       "path": ".github/ISSUE_TEMPLATE/polymythcal-native-at-signoff.yml",
@@ -218,13 +218,13 @@
     },
     {
       "path": "CURRENT_README.txt",
-      "bytes": 811,
-      "sha256": "92c6d3b89d7a52b98422b688c73c10651e283d288c26f4465d3fc2f10d854e10"
+      "bytes": 1805,
+      "sha256": "61a2de27bd0e0240621db3827938da2fd1ca04acfd281785d2927dbb4ed699fd"
     },
     {
       "path": "CURRENT_RELEASE_STATUS.json",
-      "bytes": 3501,
-      "sha256": "38d14616c2d02e888bb63f2501623454ce349242699e281252b53906c3396355"
+      "bytes": 4253,
+      "sha256": "ee715300b6c81e8dfdd79a0208536196ebb1f616708897684ebe6f85a91bc698"
     },
     {
       "path": "CV_FRONTFACING_AUDIT_2026-07-09.md",
@@ -519,7 +519,7 @@
     {
       "path": "PUBLIC_FILES_SHA256.json",
       "bytes": 2209777,
-      "sha256": "9ad447f8112e34838dc9f613e42c4d7936ca4f03bcae04e09c75d8f14793a763"
+      "sha256": "4b1df663e700300714eecf5cd2cead8bd132dfd1e391aad5938dd923b05ab577"
     },
     {
       "path": "QUERY_AI_ACCESS_PACK.bat",
@@ -543,13 +543,13 @@
     },
     {
       "path": "RELEASE_MANIFEST.json",
-      "bytes": 14590473,
-      "sha256": "e6de5292d1f81a4410ced018f0ca668504eb37b028c6571f9f04a93e54f8d347"
+      "bytes": 14595039,
+      "sha256": "f167edc5775396bd70505d436d0673260651175caef154b71438984f08df2903"
     },
     {
       "path": "RELEASE_STATUS.json",
-      "bytes": 16855,
-      "sha256": "04967a87cb780d97c19737f32f5e7eaba207c2fffad086af8d3bf46a793b1a1b"
+      "bytes": 66570,
+      "sha256": "f588327b1046c55b44271a74cf88484a1fde1bf4f7a5dbc5c2f26b5c328bc4a4"
     },
     {
       "path": "REPAIR_PUBLIC_GIT_TRACKING_ONCE.bat",
@@ -603,13 +603,13 @@
     },
     {
       "path": "SOURCE_RESTORE_MANIFEST.json",
-      "bytes": 3275655,
-      "sha256": "515802303d7bd697ae318e9d2947f9e7d3615e8b0b648ae95346f8e4b539d774"
+      "bytes": 3276310,
+      "sha256": "1c84f3fb4207d834ab01d6e0e5db1e4846c4cc141dd4a10a8f6427bf47908fcc"
     },
     {
       "path": "SOURCE_SUPPORT.br",
-      "bytes": 48624625,
-      "sha256": "0901e521c16e9f5ec5d15577a6c5710aee65b953e7068e3afbfe5aa9f99ffe75"
+      "bytes": 48669255,
+      "sha256": "d0363b515a24fd4d5ce614c506ce1dd04d32e8383d8d67b5b0eb933d1ec52b7c"
     },
     {
       "path": "STANDALONE_PDF_ALIGNMENT_2026-10-27.json",
@@ -977,54 +977,54 @@
       "sha256": "b35d65b5a17bd6047496960f107b1cedf8307ab0fcb262f5920a6f84911de1b9"
     },
     {
-      "path": "netlify/functions/_ai-budget.mjs",
+      "path": "netlify/functions/cal-booking-webhook.mjs",
+      "bytes": 8309,
+      "sha256": "a85d08be34c39514170564c5b3c2891414b9ad60234671a418eaf8acc8b8d3b7"
+    },
+    {
+      "path": "netlify/functions/gemini-chat.js",
+      "bytes": 20854,
+      "sha256": "966ee04ea119e7e681b4abded96a44fa4521c0aa7d2967ddad91061261cfd1e0"
+    },
+    {
+      "path": "netlify/functions/leizu-form-events.mjs",
+      "bytes": 2510,
+      "sha256": "e9ed9e4ebc9425c0123b6b138cb7489f50fa25c917405cf55c1327c1e54357a3"
+    },
+    {
+      "path": "netlify/functions/leizu-retry-receipts.mjs",
+      "bytes": 856,
+      "sha256": "e72e7de615ead03feb60961b256f1d73939b3baaa7546c634b959fefd9b02623"
+    },
+    {
+      "path": "netlify/functions/leizu-verify-payment.mjs",
+      "bytes": 5506,
+      "sha256": "72d64cc25a162e0f073dce09a4e9dd9f0de81a898b74cea9f8ee9d06405d97b6"
+    },
+    {
+      "path": "netlify/functions/lib/_ai-budget.mjs",
       "bytes": 1316,
       "sha256": "80144f33a2558ff82a4fc62c4b919763851d488df303bae1e89dd99c7fe18c9e"
     },
     {
-      "path": "netlify/functions/_leizu-payment-common.mjs",
+      "path": "netlify/functions/lib/_leizu-payment-common.mjs",
       "bytes": 4234,
       "sha256": "fe36f49d2380f8d4b559238023d630639464f9e8ee15b496a35ad9d80bfdb75f"
     },
     {
-      "path": "netlify/functions/_leizu-receipts.mjs",
+      "path": "netlify/functions/lib/_leizu-receipts.mjs",
       "bytes": 3006,
       "sha256": "8cf12371e76fdf940830c37d1feb3655f156c3873378c391815a2d0738093dac"
     },
     {
-      "path": "netlify/functions/_leizu-work-claims.mjs",
+      "path": "netlify/functions/lib/_leizu-work-claims.mjs",
       "bytes": 1590,
       "sha256": "1bb9289e077957d8667db0f9b0de0f2dfed5f90c2c0a2c6a1d4e3c46254cf70c"
     },
     {
-      "path": "netlify/functions/cal-booking-webhook.mjs",
-      "bytes": 8301,
-      "sha256": "f3cb989ee3ceccaf81a433d6edaa424401ddca23294e445607720895c6c5e757"
-    },
-    {
-      "path": "netlify/functions/gemini-chat.js",
-      "bytes": 20850,
-      "sha256": "c3ba194498ba61acdeb946c7a443664b271afbb7d2d7607288c5598cea20d821"
-    },
-    {
-      "path": "netlify/functions/leizu-form-events.mjs",
-      "bytes": 2506,
-      "sha256": "90ddda8cbc671c2a7cb9c982f9c7af12f07d19f4e39534d884a1e82a227df54e"
-    },
-    {
-      "path": "netlify/functions/leizu-retry-receipts.mjs",
-      "bytes": 848,
-      "sha256": "905f081fbe313452a31074034be638488fb5291394ddf3419fa5cae57cebf337"
-    },
-    {
-      "path": "netlify/functions/leizu-verify-payment.mjs",
-      "bytes": 5502,
-      "sha256": "2ca8baec2dced47dc31967482a97314be1718a1b9602f1c4568e6473a71d8b5d"
-    },
-    {
       "path": "netlify/functions/stripe-payment-webhook.mjs",
-      "bytes": 5512,
-      "sha256": "bfbc24901685f00c0a8544e2506c43bf618f3b87c81e6ad649debd2ef7d4bc68"
+      "bytes": 5520,
+      "sha256": "85ab4ab221a4baabe93b8242e161c2f3d2b800758554fcffb794fa84caa411a9"
     },
     {
       "path": "netlify.env.example",
@@ -2693,8 +2693,8 @@
     },
     {
       "path": "public/dominusmundi/dm-star.txt",
-      "bytes": 146850,
-      "sha256": "586cb3ce51a4a3dfd49188e016f6a1aabcd31a6c3a8e97d9aa5f78c8e79baba9"
+      "bytes": 150154,
+      "sha256": "7ce60e151bbddae0b1c7c5962fb9c14ce7452290c42afdf1f19780204acd3089"
     },
     {
       "path": "public/dominusmundi/fonts/inter-OFL.txt",
@@ -3613,8 +3613,8 @@
     },
     {
       "path": "public/polymyth/bookwormburrows/index.html",
-      "bytes": 1408220,
-      "sha256": "014312691e9380ef6f47e9e9c96104c8dedb1a951ba1f552a8b09cc7a4c7cb7f"
+      "bytes": 1415511,
+      "sha256": "1fa7916b4cd4fe1252a2f59e3283242ccff6ff4956b2334cc0e7515b5442ecab"
     },
     {
       "path": "public/polymyth/bookwormburrows-bbt-therapy-bibliography-2026-07-09.md",
@@ -3623,8 +3623,8 @@
     },
     {
       "path": "public/polymyth/bookwormburrows.txt",
-      "bytes": 1191067,
-      "sha256": "982fccac3b281d4ab419e59a44940b4cc84d4d4781f1e0c81198663b429bb6b3"
+      "bytes": 1197918,
+      "sha256": "7c4cbd2b59b678c6af886bd05055ccd94bba38f1b6bca2623dc318f4757948e5"
     },
     {
       "path": "public/polymyth/campaigncodex/cmp-001-npc-schedule.md",
@@ -3693,8 +3693,8 @@
     },
     {
       "path": "public/polymyth/concordance/concordance-index.json",
-      "bytes": 12547849,
-      "sha256": "446009662e26521d262847f02d4eed1b6610b62a2b65fdb35fa4448dfd98ba22"
+      "bytes": 12549427,
+      "sha256": "e75dcc50fdfb881d6926b889e7bfacb03fad5f47ff8f5aef51f55080a392d370"
     },
     {
       "path": "public/polymyth/concordance/index.html",
@@ -54412,6 +54412,11 @@
       "sha256": "d0070b52cc00d1509b33f67a820a8ab51c708dc7728968721a7836da831038fd"
     },
     {
+      "path": "scripts/check-bb-illustration.js",
+      "bytes": 651,
+      "sha256": "432d85e830fb0c3e0d33fa816a56c5330a709a41d4c8a8cad5b74cfce1abd490"
+    },
+    {
       "path": "scripts/check-dm-play-readiness.js",
       "bytes": 530,
       "sha256": "fc9abd7a451b886f5c29096f6c4ef9d2c14e3d127277ff28871034b66ff35304"
@@ -54492,6 +54497,21 @@
       "sha256": "e4f967745f230c9886aa7b7f8bb0398748424442428c3a32a49fd7424e0a91df"
     },
     {
+      "path": "scripts/dm_choice_relations.py",
+      "bytes": 2398,
+      "sha256": "6c4c46dfda71a6b887c0a0610337bbfc3d1a9decd3439bbdea9bb5b9b638a4d3"
+    },
+    {
+      "path": "scripts/dm_current_opening_gate.py",
+      "bytes": 5564,
+      "sha256": "151f497b0d84f6bcbc3804d576f9bc12662911e64f5f67ce93e3022b6fce20bd"
+    },
+    {
+      "path": "scripts/dm_origin_interaction.py",
+      "bytes": 3547,
+      "sha256": "a1b0b23154a8485fe80a8c984f0f5d5dc385f0fca99d28ccee9a4bad929d6055"
+    },
+    {
       "path": "scripts/dm_palette.py",
       "bytes": 1743,
       "sha256": "2583d377357563b9ae7116b645e3a4e7fbc55e823d418c2a45389603886526aa"
@@ -54502,9 +54522,14 @@
       "sha256": "01c3b974020bdcd394e5d2b9964e1911f08774d784bfea889d31ff2b9524b5ce"
     },
     {
+      "path": "scripts/dm_scene_builder.py",
+      "bytes": 3630,
+      "sha256": "747fd4b112ec2f3bdb9c75d4e0f6b075819fdf6cb5c33ed72047eb6fa16314d4"
+    },
+    {
       "path": "scripts/dm_setup_interaction.py",
-      "bytes": 4837,
-      "sha256": "6a91b435b05e16620c034af25862b0c59d9ad874571a0f1a3c9ee5ac002fc1ce"
+      "bytes": 6173,
+      "sha256": "e8f6093d9a57838b22bae40d12c7a6601fb93dda25ac0d4885f93076e7fa3518"
     },
     {
       "path": "scripts/editable_masters_integrity.py",
@@ -55047,6 +55072,11 @@
       "sha256": "164d9750c5292c42261928ef9355f65783e40502842ba22e4fd4c4b609c7588d"
     },
     {
+      "path": "scripts/lib/bb-illustration-context.js",
+      "bytes": 8719,
+      "sha256": "c27a6d10d5770f310756296ba9ab929cb7cd9eefd7ce02388c7d9afbfc68c8d1"
+    },
+    {
       "path": "scripts/lib/bb-input-flow-release-binding.js",
       "bytes": 2869,
       "sha256": "1a634726867137f2fa5d3c35be768b9a004aee4ac146a684e4a0bae968e32140"
@@ -55068,8 +55098,8 @@
     },
     {
       "path": "scripts/lib/bb-session-context.js",
-      "bytes": 39952,
-      "sha256": "85451c0e58aae231f319d81fc454c7c1a1060d528c629bd8acb2ac293c6cc9e8"
+      "bytes": 41559,
+      "sha256": "f1f87ff257d41c410a6f79a72f9519b107759e73c35a23626f66ab080f6da053"
     },
     {
       "path": "scripts/lib/bb-session-release-binding.js",
@@ -55378,8 +55408,8 @@
     },
     {
       "path": "scripts/netlify-ignore-build.js",
-      "bytes": 1262,
-      "sha256": "9bde440f75b7eb3f35b200cb73c59ddf8b21c65bd22c78b9b2adb34c26f87ed3"
+      "bytes": 1338,
+      "sha256": "b205e73d52822493a864b7b4b7f5a0f70b8e02c48abda086fccfca550ff5dcce"
     },
     {
       "path": "scripts/normalize-polymythcal-evidence-model.py",
@@ -55573,8 +55603,8 @@
     },
     {
       "path": "scripts/prepare-dm-scene.py",
-      "bytes": 9686,
-      "sha256": "6995e6aeba7bd9e777d9cff9978a2ab1dfdd5764e677fba5a4944732041c556a"
+      "bytes": 9884,
+      "sha256": "a41e6155b5be1a793fbba4978d862d6c643bffc4fe7f5ffeea5a4022fc33b704"
     },
     {
       "path": "scripts/prepare-ml-charity-stone-release.js",
@@ -55633,8 +55663,8 @@
     },
     {
       "path": "scripts/regen-bookwormburrows-txt.js",
-      "bytes": 38262,
-      "sha256": "bb7b7d3b28e95d9b6d31b9abb5b480b3583e36d9b4c776eb2479b07bdf4e33df"
+      "bytes": 38691,
+      "sha256": "55cbdff256ca7b8be9295c1de08f17a0a5b0e07ef4b4c25bf3957aed83ff7b56"
     },
     {
       "path": "scripts/regen-campaigncodex-txt.js",
@@ -55987,6 +56017,11 @@
       "sha256": "b312e277e361966e09a639d0aafa36cb49e97d5f83f77e41711566c1e290a7e4"
     },
     {
+      "path": "scripts/reports/bb-illustration-context-2026-11-19.json",
+      "bytes": 6975,
+      "sha256": "33fc2d55c59f4b9e036ee4fb301080f875b12233f1f34180a43ab2811f356f79"
+    },
+    {
       "path": "scripts/reports/bb-input-flow-browser.json",
       "bytes": 7883,
       "sha256": "167460c6ca1a53d3dc2bd73c09d7bdfe4befb7efa65d3729b6762522d0b53e69"
@@ -56064,7 +56099,7 @@
     {
       "path": "scripts/reports/bb-session-context-2026-10-27.json",
       "bytes": 9473,
-      "sha256": "5724355726ab2de4e2845bf4bf91a6256599a8707d9250de37e7b491f7e99e93"
+      "sha256": "e85b55b5c762f60b6cd520bcc9d4e8042fd7b6a5ef48163ffaa70ebf5148a867"
     },
     {
       "path": "scripts/reports/bb-session-validation-2026-10-27.json",
@@ -56563,8 +56598,8 @@
     },
     {
       "path": "scripts/test-comprehensive-runtime.cjs",
-      "bytes": 3753,
-      "sha256": "11717180158d6db340aa10fd362fd6c6a6481d371da3fc351bd8fa8b839824a0"
+      "bytes": 3757,
+      "sha256": "fb60bbeee8cf6f114b59b20a627f667cb351a22769da9db508336768516d28b3"
     },
     {
       "path": "scripts/test-current-rule-context.js",
@@ -56593,8 +56628,8 @@
     },
     {
       "path": "scripts/test-leizu-recovery.mjs",
-      "bytes": 8587,
-      "sha256": "5e8b55988d1d29d87e0d9d247b37eec2020819e43c93c956f7716d16a7871185"
+      "bytes": 8628,
+      "sha256": "b8cecbad2df1fe5bb10cc72b1e6ebec9f29e1f8df9af90d471df37c19ae481bb"
     },
     {
       "path": "scripts/test-leizu-selection-handoff.js",
@@ -56712,9 +56747,14 @@
       "sha256": "ea5765ae0b433589a14a0017b5d1a3fd2405754703e9e7c53ed30f4ac2aaf6e4"
     },
     {
+      "path": "scripts/test_dm_question_relations.py",
+      "bytes": 3057,
+      "sha256": "215eef72ceb2b5d6daf307e5359cc9a14a153934ca7ac280e0df62bc1e83e669"
+    },
+    {
       "path": "scripts/test_dm_setup_interaction.py",
-      "bytes": 4715,
-      "sha256": "ac09e6a35f4b950e243ad247ac1e3a933e1840c8d336ce5f10a1f78c0479aeb0"
+      "bytes": 4448,
+      "sha256": "d3dbdcd476aafbc3bdd4258c0b87a5c42829a24efa51172c8725b8d980bc54fb"
     },
     {
       "path": "scripts/test_festival_pipeline.py",
@@ -57357,6 +57397,11 @@
       "sha256": "f602e618cabdbaf0bd2af38a2fe8d814d4ffa2ab9ee5ffc9920382592f3065bb"
     },
     {
+      "path": "scripts/verify-bb-illustration-context.js",
+      "bytes": 17690,
+      "sha256": "910d9dcae2cdd5043e6ddf35926325437a232aaa1984ba7f255cdd8c8b74fc81"
+    },
+    {
       "path": "scripts/verify-bb-input-flow.js",
       "bytes": 5539,
       "sha256": "db986aca42fb6cf96c5f90b90fdeacfd51acc2335791f62efd7ac45a74d49379"
@@ -57613,8 +57658,8 @@
     },
     {
       "path": "scripts/verify-dm-option-grounding.py",
-      "bytes": 6309,
-      "sha256": "185c007b251b1d36133c42d4b54fb3b3f6ac11e8ccfccca3065889878c396da2"
+      "bytes": 6706,
+      "sha256": "8b2ee40501369448094143f411ea8a94241e3fe7ac124ce2f1a3ecf3bb9bdaa3"
     },
     {
       "path": "scripts/verify-dm-play-agreement.js",
@@ -57728,8 +57773,8 @@
     },
     {
       "path": "scripts/verify-function-dependency-resolution.mjs",
-      "bytes": 609,
-      "sha256": "ce73a920f5add484c17b86c6fab6e53ab7517e7ddefb2cbd348249e4d20f6718"
+      "bytes": 613,
+      "sha256": "76efd23e89d4980fbd43452a16244e9b9c06e484ba3a7d5f7567cf6f2e778c4e"
     },
     {
       "path": "scripts/verify-futureproofing-base-preservation.py",
@@ -57813,8 +57858,8 @@
     },
     {
       "path": "scripts/verify-leizu-experience.js",
-      "bytes": 7328,
-      "sha256": "b6df2b69290ec4ec2671b5f61d3d0c7c30f655bb0c8c9726981e9f14bf1b4bb4"
+      "bytes": 7332,
+      "sha256": "60cd7d726e49055ff9ba69a212904a152aaeeab476370a1cefb8fb4adb2d28c9"
     },
     {
       "path": "scripts/verify-leizu-localization-funnel.js",
@@ -57828,8 +57873,8 @@
     },
     {
       "path": "scripts/verify-leizu-pipeline.js",
-      "bytes": 6040,
-      "sha256": "fe730a74ccf95a685ce94066397954b16d75e872f9aba599106a2cf278d6c4b3"
+      "bytes": 6052,
+      "sha256": "59ad996aa0b977d669720841f6db411e5355f9836cbc13238524c12ddf1d6fc4"
     },
     {
       "path": "scripts/verify-leizu-simplified-chinese.js",
@@ -58013,8 +58058,8 @@
     },
     {
       "path": "scripts/verify-netlify-ignore-build.js",
-      "bytes": 1088,
-      "sha256": "0270ef46c5cb2c3126a64450fac7c1f8ac962d6a79eb3524cd7eed7d672095bf"
+      "bytes": 3651,
+      "sha256": "b65a24c5934d4b9586d30ba96687bba0fa7859d6cddec73ec4ffa9f1fa8ec962"
     },
     {
       "path": "scripts/verify-npm-public-registry.js",
@@ -58043,8 +58088,8 @@
     },
     {
       "path": "scripts/verify-payments.js",
-      "bytes": 7156,
-      "sha256": "cd510562c793e994ce82441a04da48f6d68635a29083bf41d2e4b6931b9239d8"
+      "bytes": 7164,
+      "sha256": "6eda684a4a1efede6f9b9567729f067bd166240438ad01c2672ec240982534df"
     },
     {
       "path": "scripts/verify-polymyth-coherence-workbook.py",
@@ -58278,8 +58323,8 @@
     },
     {
       "path": "scripts/verify-professional-readiness.js",
-      "bytes": 6766,
-      "sha256": "f4c0442f32cf931a69a350edce0e039382b4c7043aed71e2382f503a07baecc8"
+      "bytes": 6770,
+      "sha256": "15a4900dbc6b87d039ecc36090592f7440274607e2759575851913defb3e1830"
     },
     {
       "path": "scripts/verify-project-failure-resilience.js",

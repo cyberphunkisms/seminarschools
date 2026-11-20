@@ -1,8 +1,8 @@
 {
   "schema": "seminarschools-restorable-source-v1",
   "payload": "SOURCE_SUPPORT.br",
-  "payload_bytes": 48624625,
-  "payload_sha256": "0901e521c16e9f5ec5d15577a6c5710aee65b953e7068e3afbfe5aa9f99ffe75",
+  "payload_bytes": 48669255,
+  "payload_sha256": "d0363b515a24fd4d5ce614c506ce1dd04d32e8383d8d67b5b0eb933d1ec52b7c",
   "packed": [
     {
       "path": "css/polymythcal-revamp.css",
@@ -1141,8 +1141,8 @@
     },
     {
       "path": "data/dominusmundi/dm-star.json",
-      "bytes": 185129,
-      "sha256": "e82812b808fdf1bc205e9ed5c1e5a96fc76cca4e664feac52cdff17ecc48d361"
+      "bytes": 190681,
+      "sha256": "f787288327f4c9d0cae84b40754043d36a15ac5d8c16567062de96923335d239"
     },
     {
       "path": "data/dominusmundi/extension-v03.json",
@@ -1153,6 +1153,11 @@
       "path": "data/dominusmundi/external-definitions.json",
       "bytes": 47575,
       "sha256": "329709817e4191700e2578a6c657a37a8f411e6f9e8385d8f91dc47961a95484"
+    },
+    {
+      "path": "data/dominusmundi/food-work-presentation.json",
+      "bytes": 57105,
+      "sha256": "0ab5e00091f8adfca2aa8ef16eb12e1d6ba5172711009f5e4fdf4e03c9402856"
     },
     {
       "path": "data/dominusmundi/games-directory-checks.json",
@@ -1181,13 +1186,23 @@
     },
     {
       "path": "data/dominusmundi/option-expansion.json",
-      "bytes": 10695,
-      "sha256": "65a028bced3e7a4fb8f75677a8e85b7fe6b53101aac2568001d0b3b07994b719"
+      "bytes": 10730,
+      "sha256": "82a313afdf15c9f8b720262d87ae0583e7b15abd0da1f74c3213735b261986d9"
     },
     {
       "path": "data/dominusmundi/option-grounding.json",
-      "bytes": 151418,
-      "sha256": "56980e6ff309985ca771e6f8f552f08908e51b6666f1c7b7ebfa2da5f054a149"
+      "bytes": 157233,
+      "sha256": "436ab4acdce5068662b4b37b41ba64ff4c012fceee4914634e5f7c503c306741"
+    },
+    {
+      "path": "data/dominusmundi/origin-interaction.json",
+      "bytes": 3278,
+      "sha256": "44342ead164ebaf1e77c61355ee8ea1f9e653175d283e1932c538e6afa6b5d49"
+    },
+    {
+      "path": "data/dominusmundi/origin-presentation.json",
+      "bytes": 53765,
+      "sha256": "14f3d5fe5b534402b12025cb6e9a32caa1cae6ea22a9b193d4ead3264da53118"
     },
     {
       "path": "data/dominusmundi/play-readiness.js",
@@ -1196,13 +1211,18 @@
     },
     {
       "path": "data/dominusmundi/playtests/river-people-strategy-v1.json",
-      "bytes": 115541,
-      "sha256": "cc10a23d962b1d44262a0f30f4a68fd4c6f09b07210386e58608740933ab0857"
+      "bytes": 115165,
+      "sha256": "2cc65ec4bc4653eb2345626ef2e2d8461cba14fb1f0ca740e614a0810eda1eee"
     },
     {
       "path": "data/dominusmundi/presentation.json",
       "bytes": 9123,
       "sha256": "cecea68f7e1f42e799272e795d60a0ade1ef0efe247e82b49a3ac6fe86895070"
+    },
+    {
+      "path": "data/dominusmundi/question-relations.json",
+      "bytes": 1385,
+      "sha256": "4dc64790bc38dd5d2cca1c779f9bb629c0eb93491ac2f535fa7b180969b50792"
     },
     {
       "path": "data/dominusmundi/rehearsal-2026-11-05.json",
@@ -1221,8 +1241,8 @@
     },
     {
       "path": "data/dominusmundi/setup-interaction.json",
-      "bytes": 5933,
-      "sha256": "fcf5dd294ba5427f082643bc50bad81040e286dadc812eccd38621b85efcfa38"
+      "bytes": 7364,
+      "sha256": "71533e181ce82e1370ff9f5ef62c06ec1888956d51077dfc26198b1157d0ad66"
     },
     {
       "path": "data/dominusmundi/source-edition-deltas.json",
@@ -2922,22 +2942,22 @@
     {
       "path": "hf_export/ai_access_pack/latest_access_pack.json",
       "bytes": 251072,
-      "sha256": "66f3002859913c0a2a5a7b902351630640c85de34a05c8cbabb6f84c3a0e417b"
+      "sha256": "1e5993ea9befac22b693d115d24dd0071d6e1b93d34f7607cc7901c5c1fff3ae"
     },
     {
       "path": "hf_export/ai_access_pack/latest_access_pack.md",
       "bytes": 176966,
-      "sha256": "f4bdd48ca472bc25502404493ca4b305d9c8db5cb9d90c07fc69e7d8401ecd16"
+      "sha256": "cfe4296dc14f151abe3b600b812c5107f56872a2150fcb6b87af04f9fe9c8991"
     },
     {
       "path": "hf_export/ai_access_pack/reports/ai_access_pack_verification_report.md",
       "bytes": 9633,
-      "sha256": "ef7d281f365f14124dd66f6b77c4b55672ca8adde6b6094dee34a3746d7b697e"
+      "sha256": "9c8d47c11a1241b61cc24888103fd0267293e5ae756fac2e432157598c2eaeae"
     },
     {
       "path": "hf_export/ai_access_pack/reports/latest_access_pack_report.md",
       "bytes": 354,
-      "sha256": "bf4f7c66180fa026ba8a0b65474dcfaea247b5b7061f563088c66cb858482920"
+      "sha256": "e0d27c78ab50710057dbdb47dd4d70a9c76f29219af2a1e2a4be483fbf880c8e"
     },
     {
       "path": "hf_export/data/aa/archetype_archive_route.jsonl",
@@ -2951,13 +2971,13 @@
     },
     {
       "path": "hf_export/data/all_meaninglib_rows.jsonl",
-      "bytes": 14849293,
-      "sha256": "add249f382d01bccd779f96afb7fe8eebeec28c295a754ea386193aad221dddc"
+      "bytes": 14863047,
+      "sha256": "c68cfd5a8609d8cb8c9624edb6e07a25a6f13a20fb0657e65e7ec848b7ae64b5"
     },
     {
       "path": "hf_export/data/bb/bookwormburrows.jsonl",
-      "bytes": 2537300,
-      "sha256": "ae7cb639b5606a37122d29192e3d911b41bb70a652e3b8f88f56c2c132eda195"
+      "bytes": 2551054,
+      "sha256": "c95c122b6f37f39ee5998baf4d4744ed08aea69b824d8166a03e24645bf3e3d7"
     },
     {
       "path": "hf_export/data/cc/campaigncodex.jsonl",
@@ -3112,17 +3132,17 @@
     {
       "path": "hf_export/reports/meaninglib_search_verify_report.md",
       "bytes": 13645,
-      "sha256": "7c14826ba26f3663fd04a2426a062bcc8f197c98db1dcd000841e4eb403dc874"
+      "sha256": "1c81ab231a9f8e5173c769e426a5d5a5527799c8892016d772c576f1b4d4bcc8"
     },
     {
       "path": "hf_export/reports/search_report.md",
       "bytes": 715,
-      "sha256": "9cf4e5b3b408719e21903a8f8a56d9068114efdcccd40047801451e719544f63"
+      "sha256": "777a7e035f5530bde8fc6aaa71196473f949239953fd4ac871901f50ba3184ce"
     },
     {
       "path": "hf_export/reports/verification_report.md",
-      "bytes": 2829,
-      "sha256": "555e459801055603ef5830855161f67d005ec4fb1317871e0840ce386c9ce3dd"
+      "bytes": 2741,
+      "sha256": "b40929e3c472b01a8bbdd611e155ad6ff3549a50cbdf99ed46d2fddd722bc51e"
     },
     {
       "path": "hf_export/schemas/meaninglib_entry.schema.json",
@@ -3131,8 +3151,8 @@
     },
     {
       "path": "hf_export/search/meaninglib_search_index.json",
-      "bytes": 12804746,
-      "sha256": "8dbcab30c811a8ffd56e88bd7e3961d910fc7980b513829de09b57cc931b7a28"
+      "bytes": 12810784,
+      "sha256": "38c85d4c5c1da559e237ce5dc55abab627d0137b43fe6acc1a85ea610e6df0a9"
     },
     {
       "path": "js/polymythcal-revamp.js",
@@ -3148,6 +3168,11 @@
       "path": "leizu/STRIPE-SETUP.md",
       "bytes": 228,
       "sha256": "ceedd97a4736f179ea4e5d191740f32cdb554c352512c81e97b48872861becde"
+    },
+    {
+      "path": "polymyth/concordance/index.html",
+      "bytes": 38572,
+      "sha256": "875c2686abac80087426cba68a70f3cd140d46b19283eb143e85bbc3c00fedc3"
     },
     {
       "path": "teacherresources/audit-batch-01.json",
@@ -6043,8 +6068,8 @@
     },
     {
       "path": "dominusmundi/dm-star.txt",
-      "bytes": 146850,
-      "sha256": "586cb3ce51a4a3dfd49188e016f6a1aabcd31a6c3a8e97d9aa5f78c8e79baba9",
+      "bytes": 150154,
+      "sha256": "7ce60e151bbddae0b1c7c5962fb9c14ce7452290c42afdf1f19780204acd3089",
       "from": "public/dominusmundi/dm-star.txt"
     },
     {
@@ -7087,14 +7112,14 @@
     },
     {
       "path": "polymyth/bookwormburrows.txt",
-      "bytes": 1191067,
-      "sha256": "982fccac3b281d4ab419e59a44940b4cc84d4d4781f1e0c81198663b429bb6b3",
+      "bytes": 1197918,
+      "sha256": "7c4cbd2b59b678c6af886bd05055ccd94bba38f1b6bca2623dc318f4757948e5",
       "from": "public/polymyth/bookwormburrows.txt"
     },
     {
       "path": "polymyth/bookwormburrows/index.html",
-      "bytes": 1408220,
-      "sha256": "014312691e9380ef6f47e9e9c96104c8dedb1a951ba1f552a8b09cc7a4c7cb7f",
+      "bytes": 1415511,
+      "sha256": "1fa7916b4cd4fe1252a2f59e3283242ccff6ff4956b2334cc0e7515b5442ecab",
       "from": "public/polymyth/bookwormburrows/index.html"
     },
     {
@@ -7153,15 +7178,9 @@
     },
     {
       "path": "polymyth/concordance/concordance-index.json",
-      "bytes": 12547849,
-      "sha256": "446009662e26521d262847f02d4eed1b6610b62a2b65fdb35fa4448dfd98ba22",
+      "bytes": 12549427,
+      "sha256": "e75dcc50fdfb881d6926b889e7bfacb03fad5f47ff8f5aef51f55080a392d370",
       "from": "public/polymyth/concordance/concordance-index.json"
-    },
-    {
-      "path": "polymyth/concordance/index.html",
-      "bytes": 38572,
-      "sha256": "9ffd77a37a94e1965ebae44ed9c0dc053e624784aec35865d54c9ad1836c538e",
-      "from": "public/polymyth/concordance/index.html"
     },
     {
       "path": "polymyth/concordance/vocabulary.json",
