@@ -36,7 +36,7 @@ for l in d['lessons']:l['reader_url']=leaf(l['sourceUrl'])
 for r in resources.values():
     if reader:=leaf(r['url']):r['reader_url']=reader
     if 'current_index_url' in r and r.get('targets'):r['current_index_url']='pages/'+r['targets'][0]+'/index.html'
-catalogue.write_text(json.dumps(d,ensure_ascii=False,separators=(',',':'))+'\n')
+catalogue.write_text(json.dumps(d,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
 for fn,header,rows in [
     ('activity-codes.csv',['activity','previous_code','issues','title','action','lessons','page'],[[a['id'],a.get('legacy',''),' | '.join(a['issues']),a['title'],a['action'],' | '.join(a.get('lessons',[])),a['reader_url']] for a in d['activities']]),
     ('catalog.csv',['code','type','title','targets','url','page'],[[r['code'],r['type'],r['title'],' | '.join(r.get('targets',[])),r['url'],r.get('reader_url','')] for r in d['resources']])]:
@@ -61,4 +61,4 @@ for n,stage in enumerate(d['progression'],1):
   cards.append('<details class="issue" id="'+key+'"><summary>'+e(r['title'])+'</summary><p>'+e(r['when_to_use'])+'</p><p><i>'+e(r['example'])+'</i></p><a href="'+r['reader_url']+'">Read page 1</a> · <a href="pages/'+key+'/index.html">All pages</a><ul>'+links+'</ul></details>')
  cards.append('</section>')
 cards.append('</noscript>');h=h[:a]+''.join(cards)+h[b:]
-homepage.write_text(h)
+homepage.write_text(h,encoding='utf-8',newline='\n')

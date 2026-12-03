@@ -178,7 +178,7 @@ def generate(public_grammar, output):
                 build_packet(issue, collections, context, full)
                 documents.append(split_issue(full, issue, activities, temp, stage, index))
         manifest = temp/'pages.json'
-        manifest.write_text(json.dumps({'documents': documents}, indent=2, ensure_ascii=False)+'\n')
+        manifest.write_text(json.dumps({'documents': documents}, indent=2, ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
         for file in sorted(temp.rglob('*.pdf')):
             destination = output/file.relative_to(temp)
             destination.parent.mkdir(parents=True, exist_ok=True)

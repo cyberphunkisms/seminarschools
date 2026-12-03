@@ -218,7 +218,7 @@ def main():
         if not ID.fullmatch(aid) or a['reader_url']!='practice/'+aid+'.html': raise ValueError(aid)
         if not a['items']: raise ValueError('No items: '+aid)
         html=render(a,ordered[i-1] if i else None,ordered[i+1] if i+1<len(ids) else None,issues,stages,lessons,sects.get(aid))
-        (destination/(aid+'.html')).write_text(html,encoding='utf-8')
+        (destination/(aid+'.html')).write_text(html,encoding='utf-8',newline='\n')
     if {f.stem for f in destination.glob('*.html')}!=set(ids): raise ValueError('Unexpected files in practice output')
     print(f'{len(ids)} linked worksheets, {sum(len(a["items"]) for a in ordered)} prompts, {len(issues)} catalogue issues.')
 

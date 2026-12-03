@@ -211,12 +211,12 @@ def main(public, issue, books):
             if isissue:bottom+=' · <a href="'+uniturl+'">Activities for this issue</a>'
             if isissue and nextdoc and i==0:bottom+=' · <a href="'+short_link(docid,nextdoc,1)+'">Next module</a>'
             bottom+='</p></div></main><script type="module" src="../../reader/reader.mjs"></script>'+tail()
-            (out/(p+'.html')).write_text(top+body+bottom)
+            (out/(p+'.html')).write_text(top+body+bottom,encoding='utf-8',newline='\n')
             opts.append('<li><a href="'+p+'.html">'+e(bare(page.get('title') or role))+'</a> <span class="instructor">'+e(role)+'</span></li>')
         contents=head(name+' · Contents','pages/'+docid+'/index.html')+'<main><p class="crumb"><a href="'+back[0]+'">'+e(back[1])+'</a></p><h1>'+rich(name)+'</h1><p>'+str(len(pages))+' pages · <a href="../../'+full+'">Complete PDF</a></p><ol class="page-index">'+''.join(opts)+'</ol></main>'+tail()
-        (out/'index.html').write_text(contents)
+        (out/'index.html').write_text(contents,encoding='utf-8',newline='\n')
         mini.append({'id':docid,'title':name,'count':len(pages),'pages':[{'number':p['number'],'title':bare(p.get('title','')),'role':p.get('role',''),'html':href(docid,p['number']),'pdf':href(docid,p['number']).replace('.html','.pdf')} for p in pages]});total+=len(pages)
-    (public/'pages'/'index.json').write_text(json.dumps({'documents':mini,'pages':total},ensure_ascii=False,separators=(',',':'))+'\n')
+    (public/'pages'/'index.json').write_text(json.dumps({'documents':mini,'pages':total},ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
     print(len(docs),'documents and',total,'single-page readers')
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('public',type=Path);parser.add_argument('issue',type=Path);parser.add_argument('books',type=Path);args=parser.parse_args();main(args.public,args.issue,args.books)

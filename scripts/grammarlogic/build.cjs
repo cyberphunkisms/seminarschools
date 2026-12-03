@@ -3,8 +3,9 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const {execFileSync} = require('node:child_process');
-const python = process.env.PYTHON_BIN || 'python3';
-const options = {stdio:'inherit'};
+const windows = process.platform === 'win32';
+const python = process.env.PYTHON_BIN || (windows ? 'python' : 'python3');
+const options = {stdio:'inherit',env:{...process.env,PYTHONUTF8:'1'}};
 const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'ss-grammarlogic-'));
 try {
   const lock=path.join(__dirname,'requirements.lock');
@@ -15,7 +16,7 @@ try {
   catch {
     const venv=path.join(directory,'venv');
     execFileSync(python,['-m','venv',venv],options);
-    executable=path.join(venv,'bin','python');
+    executable=windows ? path.join(venv,'Scripts','python.exe') : path.join(venv,'bin','python');
     execFileSync(executable,['-m','pip','install','--disable-pip-version-check','--require-hashes','--only-binary=:all:','-r',lock],options);
   }
   execFileSync(executable,[path.join(__dirname,'build.py'),path.resolve(__dirname,'../../public/grammarlogic'),directory],options);

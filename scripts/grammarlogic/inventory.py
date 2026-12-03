@@ -11,5 +11,5 @@ for p in sorted(COURSE.rglob('*')):
     if p.is_file():
         b=p.read_bytes()
         rows.append([p.relative_to(COURSE).as_posix(),len(b),hashlib.sha256(b).hexdigest()])
-(HERE/'expected-output.json').write_text(json.dumps({'files':rows},separators=(',',':'))+'\n')
+(HERE/'expected-output.json').write_text(json.dumps({'files':rows},separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
 print(len(rows),'reviewed public course files')
