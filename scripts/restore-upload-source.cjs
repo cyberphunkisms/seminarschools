@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib');
-const root=path.resolve(__dirname,'..'),m=JSON.parse(fs.readFileSync(path.join(root,'SOURCE_RESTORE_MANIFEST.json'),'utf8'));
+require('./grammarlogic/build.cjs');
+const root=path.resolve(__dirname,'..'),m=require('./grammarlogic/manifest.cjs').sources(JSON.parse(fs.readFileSync(path.join(root,'SOURCE_RESTORE_MANIFEST.json'),'utf8')));
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 function target(name){if(typeof name!=='string'||name.includes('\\')||name.includes(':')||name.startsWith('/')||name.split('/').some(p=>!p||p==='.'||p==='..'))throw Error('Unsafe source path');return path.join(root,name);}
 function install(row,b){if(b.length!==row.bytes||sha(b)!==row.sha256)throw Error('Source bytes differ '+row.path);const dest=target(row.path);if(fs.existsSync(dest))return;fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,b,{flag:'wx'});}

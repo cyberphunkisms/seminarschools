@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
-const m=JSON.parse(fs.readFileSync(path.join(root,'PUBLIC_FILES_SHA256.json'),'utf8'));
+const m=require('./grammarlogic/manifest.cjs').publicInventory(JSON.parse(fs.readFileSync(path.join(root,'PUBLIC_FILES_SHA256.json'),'utf8')));
 assert(Array.isArray(m.files)&&m.files.length===m.count,'Public inventory count differs');
 assert.deepEqual(require('./lib/preserved-public-downloads').verifyPreservedDownloads(root,path.join(root,'public')),[], 'Preserved downloads must remain available');
 const expected=new Set();let bytes=0;

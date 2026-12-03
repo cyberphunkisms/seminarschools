@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "toolchain": {
+    "PyMuPDF": "1.26.6",
+    "MuPDF": "1.26.11"
+  },
+  "projectQr": {
+    "url": "https://seminarschools.com/grammarlogic/",
+    "sha256": "fedab170bac0da5389cfb2e3a64fa21f278d9907282751dd47d5442510dded0d",
+    "pixelDigest": "acb37f128bed74efe6d856f8a5ecad32"
+  },
+  "publicLinkHosts": [
+    "seminarschools.com",
+    "dictionary.cambridge.org",
+    "dictionaryblog.cambridge.org",
+    "doi.org",
+    "iastate.pressbooks.pub",
+    "learnenglish.britishcouncil.org",
+    "owl.purdue.edu",
+    "www.brookes.ac.uk",
+    "www.btb.termiumplus.gc.ca",
+    "www.isca-archive.org",
+    "www.phrasebank.manchester.ac.uk"
+  ],
+  "egvOrigin": {
+    "sha256": "a204d52a73dfea240c1431901f4d0daecefcf17bf35c31f103a7f00e2b008c66",
+    "coverCaption": {
+      "text": "Open resource",
+      "size": 7,
+      "origin": [
+        435.227294921875,
+        654.4091186523438
+      ],
+      "rgb": [
+        31,
+        46,
+        41
+      ],
+      "linkRect": [
+        435.227294921875,
+        646.4091186523438,
+        489.227294921875,
+        656.4091186523438
+      ]
+    },
+    "qrPlacements": [
+      {
+        "first": 1,
+        "last": 1,
+        "rect": [
+          446.88,
+          602.88,
+          490.08,
+          646.08
+        ]
+      },
+      {
+        "first": 2,
+        "last": 84,
+        "rect": [
+          550.56,
+          702.72,
+          593.76,
+          745.92
+        ]
+      }
+    ]
+  },
+  "books": {
+    "gl1": {
+      "filename": "The_Grammar_Logic.pdf",
+      "sha256": "4d87f9514e680c3ddf602d9da5623a53730c85ae0e1d9a4910b0105c97f698a8",
+      "facts": {
+        "pages": 188,
+        "textSha256": "cf8001a4482079cbfb8e5d8cfd1bd8b0013306618e516ceecc77582204e0a683",
+        "links": 377,
+        "linksSha256": "707527f635bec1cf98f905276c9b900d2c4034af57905ec4ed8d3ef7c8df98ce",
+        "outlineEntries": 102,
+        "outlinesSha256": "7a1f9d19b64b20869909855099246a240c29ec30bb6be29a1d3d2b171e0d01cc"
+      }
+    },
+    "gl2": {
+      "filename": "The_Grammar_Logic_2.pdf",
+      "sha256": "7daaa09d5c931eb75a697466900184862ac6412a79f8c1d1cb752d4cf65dc1b9",
+      "facts": {
+        "pages": 155,
+        "textSha256": "27d4ec3c7fd54a299bb8f0eb8f6a520d20e6d68b0ecd0fc1c6f7b88abb25a3e5",
+        "links": 395,
+        "linksSha256": "ffacd49bd2a010ce53638152fcc442147a97c7813f236cc62d50b7ba456e1af1",
+        "outlineEntries": 148,
+        "outlinesSha256": "bd1cace8fa562a154c7e9073ec5d644c6abe34e233ae4cb48c762d58a384d969"
+      }
+    },
+    "egc": {
+      "filename": "English_Grammar_in_Context.pdf",
+      "sha256": "37eb820c7fb10c65381018ccdf207f628abfa13de88c725427804fd8e9226aab",
+      "facts": {
+        "pages": 117,
+        "textSha256": "74674c36fd30a06cd33bc98c735db01374544dc731f2193f34bbcbcb95ab2f74",
+        "links": 476,
+        "linksSha256": "faf88334fa072407390aa07ea1e834df5c8caf3d59c9d0af00bfac86e98db862",
+        "outlineEntries": 45,
+        "outlinesSha256": "239fb0f9fa33e1f36493e435a8efc244b2f05338eaefcfc988542d03f0b74866"
+      }
+    },
+    "egv": {
+      "filename": "English_Grammar_and_Vocabulary_Workbook.pdf",
+      "sha256": "4514a9889b16ad84b6919587649295500b24a93fe5135824c7fd007509aea47f",
+      "facts": {
+        "pages": 84,
+        "textSha256": "30ef8f7043d0c478ccd2a73325ce99d7f650839953c1f93b8d9cc873e3e3a6b1",
+        "links": 115,
+        "linksSha256": "4706e804db203168c6cfd6e83a0c9eee4ead1e4fdc3385f638bcf0317d54856a",
+        "outlineEntries": 54,
+        "outlinesSha256": "a6f18cd1ce292c7fc91ea3761ac79ea026d77a38970252f85464569b5a83a5cb"
+      }
+    },
+    "egv-key": {
+      "filename": "English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "sha256": "41b3d8bb6ac94130dbd772cec4ab6fad6be0d195275740ba222abdf937e8238a",
+      "facts": {
+        "pages": 44,
+        "textSha256": "a420526f2ff2e57b68cb3cf9fc362309ddecc440c69b96b44e776946da68ca97",
+        "links": 45,
+        "linksSha256": "b970b19667ad957dbdaad4ab7b4c8744a513aad22fc006d8d97367bdf90e371a",
+        "outlineEntries": 44,
+        "outlinesSha256": "ba4ec2a1c740f48cdbd9559e07d0b2a31969cc3990293901f71da10e12ead658"
+      }
+    }
+  }
+}
