@@ -23,3 +23,5 @@ main{padding:0 0 2rem}nav{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;padding:1
 @media print{#printout .printhead img{width:42.24pt;height:42.24pt;bottom:0;right:0}#printout .printactivity{max-width:100%}}
 
 @media print{@page{size:letter;margin:13mm 14mm 19mm}#printout .printhead img{position:fixed;top:auto;left:auto;bottom:-15mm;right:0;width:42.24pt;height:42.24pt}}
+
+.game-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.65rem}.game-index .game{margin:0}.game-index .game h3{margin:0 0 .35rem}.game-index .game .hint{margin:0}

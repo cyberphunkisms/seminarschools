@@ -35,6 +35,7 @@ for b in d['books']:b['reader_url']='pages/'+b['id'].lower()+'/001.html'
 for l in d['lessons']:l['reader_url']=leaf(l['sourceUrl'])
 for r in resources.values():
     if reader:=leaf(r['url']):r['reader_url']=reader
+    if r['type']=='game':r['reader_url']='games/'+r['code']+'.html'
     if 'current_index_url' in r and r.get('targets'):r['current_index_url']='pages/'+r['targets'][0]+'/index.html'
 catalogue.write_text(json.dumps(d,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
 for fn,header,rows in [
@@ -61,4 +62,9 @@ for n,stage in enumerate(d['progression'],1):
   cards.append('<details class="issue" id="'+key+'"><summary>'+e(r['title'])+'</summary><p>'+e(r['when_to_use'])+'</p><p><i>'+e(r['example'])+'</i></p><a href="'+r['reader_url']+'">Read page 1</a> · <a href="pages/'+key+'/index.html">All pages</a><ul>'+links+'</ul></details>')
  cards.append('</section>')
 cards.append('</noscript>');h=h[:a]+''.join(cards)+h[b:]
+games=[r for r in resources.values() if r['type']=='game']
+links=[]
+for game in games:
+    links.append('<article class="card game" id="'+e(game['code'],quote=True)+'"><h3><a href="'+e(game['reader_url'],quote=True)+'">'+e(game['title'])+'</a></h3><p class="hint">'+e(game['players']+' · '+game['duration'])+'</p></article>')
+replace(r'(<h2 id="games">Games</h2>).*?(?=<h2 id="assistant">)','<h2 id="games">Games</h2><div class="game-index">'+''.join(links)+'</div>\n')
 homepage.write_text(h,encoding='utf-8',newline='\n')
