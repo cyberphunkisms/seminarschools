@@ -31,7 +31,7 @@ else:
 from urllib.parse import urlparse
 
 try:
-    from jsonschema import Draft7Validator
+    from jsonschema import Draft7Validator, Draft202012Validator
 except ImportError:
     print("FATAL: jsonschema not installed. pip install jsonschema", file=sys.stderr)
     sys.exit(1)
@@ -41,6 +41,9 @@ HARVEST_PATH = Path("/tmp/festivals-output.json")
 MANUAL_PATH = ROOT / "data" / "manual-events.json"
 SOURCES_PATH = ROOT / "scripts" / "festivals-sources.json"
 SCHEMA_PATH = ROOT / "data" / "seminars-schema.json"
+CANONICAL_SCHEMA_PATH = ROOT / "data" / "polymythcal-event-schema-v2.json"
+CANONICAL_PATH = ROOT / "polymythseminars" / "events.json"
+QUARANTINE_PATH = ROOT / "data" / "harvest-runs" / "festivals-publication-quarantine.json"
 OUT_PATH = ROOT / "festivals" / "events.json"
 RSS_PATH = ROOT / "festivals" / "feed.xml"
 LOG_PATH = ROOT / "data" / "festivals-scrape-log.json"
@@ -138,6 +141,8 @@ def load_manual_festivals():
 
     records = []
     for entry in data.get("events", []):
+        if entry.get("superseded_by"):
+            continue
         is_festival = (
             entry.get("type") in festival_types
             or entry.get("source_id") in festival_source_ids
@@ -149,10 +154,11 @@ def load_manual_festivals():
         except Exception:
             continue
         iso = dt.isoformat(timespec="minutes")
-        record_id = make_id(entry.get("source_url", entry["title"]), iso, entry["title"])
+        record_id = entry.get("id") or make_id(entry.get("source_url", entry["title"]), iso, entry["title"])
         records.append({
+            **entry,
             "id": record_id,
-            "date": iso,
+            "date": entry["date"],
             "end_date": entry.get("end_date"),
             "title": entry["title"],
             "venue": entry.get("venue", "Toronto"),
@@ -280,6 +286,33 @@ def normalize_festival_parents(records):
     return records
 
 
+def partition_for_calendar(records, schema, existing_ids):
+    """Keep publication-invalid proposals out without deleting existing listings."""
+    # The calendar merger derives the identity key if the source has no stable one.
+    proposal_schema = {**schema, "required": [key for key in schema["required"] if key != "identity_key"]}
+    validator = Draft202012Validator(proposal_schema)
+    publishable, quarantined, retained = [], [], []
+    for record in records:
+        errors = list(validator.iter_errors(record))
+        if not errors:
+            publishable.append(record)
+            continue
+        if record.get("review_status") == "manual" and record.get("id") in existing_ids:
+            # Do not re-import a legacy seed over its already-normalized calendar record.
+            retained.append(record["id"])
+            continue
+        quarantined.append({
+            "id": record.get("id"),
+            "title": record.get("title"),
+            "source_url": record.get("source_url"),
+            "errors": [
+                {"field": ".".join(map(str, issue.absolute_path)), "reason": issue.message}
+                for issue in errors
+            ],
+        })
+    return publishable, quarantined, retained
+
+
 def validate(records, schema):
     validator = Draft7Validator(schema)
     errors = []
@@ -399,6 +432,16 @@ def main():
 
     merged = normalize_festival_parents(merge(clean_harvest, manual_records))
     print(f"merged:            {len(merged)} records after dedup")
+
+    canonical_schema = json.loads(CANONICAL_SCHEMA_PATH.read_text(encoding="utf-8"))
+    existing_ids = {entry["id"] for entry in json.loads(CANONICAL_PATH.read_text(encoding="utf-8"))["events"]}
+    merged, quarantined, retained = partition_for_calendar(merged, canonical_schema, existing_ids)
+    QUARANTINE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    write_text_atomic(QUARANTINE_PATH, json.dumps({
+        "quarantined": quarantined,
+        "kept_in_existing_calendar": retained,
+    }, indent=2))
+    print(f"calendar intake:   {len(merged)} ready, {len(quarantined)} quarantined, {len(retained)} retained in existing calendar")
 
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     errors = validate(merged, schema)

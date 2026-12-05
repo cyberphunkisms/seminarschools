@@ -77,6 +77,19 @@ def load_scheduled_sources(
     )
 
 
+def supported_exact_end(value: object, start: datetime) -> object | None:
+    """Keep a reported exact end only when the source gives a positive interval."""
+    if not value:
+        return None
+    try:
+        end = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    if end.tzinfo is None or end.utcoffset() is None or end <= start:
+        return None
+    return value
+
+
 def qualify_with_reason(
     record: dict,
     source: dict,
@@ -110,6 +123,8 @@ def qualify_with_reason(
         record = dict(record)
         record["attendance_confirmed"] = True
     result = dict(record)
+    if result.get("time_precision") == "exact" and result.get("end_date"):
+        result["end_date"] = supported_exact_end(result["end_date"], event_dt)
     result["identity_aliases"] = (
         result.get("identity_aliases") or event_identity_aliases(result)
     )
