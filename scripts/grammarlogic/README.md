@@ -1,7 +1,14 @@
 # The Grammar Logic
 
-The editable course lives in `public/grammarlogic/catalog.json`. A grammar issue has a permanent code and a place in one of the five stages. Activities have their own permanent codes and can belong to several issues. A new assignment selects existing activity codes. A new issue or activity becomes available for every future assignment. Keep learner evidence and individual selections outside the public website.
+Edit the shared course in `public/grammarlogic/catalog.json`. Each issue has a permanent code and a stage in the learning sequence. Each activity has a permanent ID and a list of the issues it supports. A student assignment selects activity IDs. Keep individual evidence and selections outside the website.
 
-Edit an existing record in place. To add an issue, give it a unique code and a stage. The build inserts new issues in that stage and generates their permanent addresses. To add a practice, give it an ID, issue codes, directions and items using the existing activity schema. The build regenerates the course index, numbered paper worksheets, individual activity and game pages, book page links and code exports from these records. The full reference books remain available at their existing addresses.
+Edit an existing record in place. Give each new issue a code, title, stage, diagnostic description (`when_to_use`) and example. Add its activities with the existing activity schema, listing their issue codes in `issues`. A resource lists the issues it supports in `targets`. The build derives the reverse links, course index, individual activity and game pages, numbered worksheets, book links and code exports. Existing issue and activity IDs remain valid for saved assignments.
 
-Run `node scripts/grammarlogic/build.cjs` from a checkout to render the public course. After reviewing a change, run `python3 scripts/grammarlogic/inventory.py` to record the new public file checksums. The standard production build checks these files alongside the rest of the site.
+Run these commands from the restored website root. The first uses the packaged book masters and pinned rendering dependencies. Review the revised worksheets before running the second.
+
+```sh
+node scripts/grammarlogic/build.cjs
+python3 scripts/grammarlogic/inventory.py
+```
+
+The review command verifies changed PDFs at every page against the site's Grammar Logic QR policy. Its Python dependencies are listed in `scripts/requirements-pdf-qr.txt`. A successful review updates the course checksums, the restored source copies, the public website inventory and the QR records for the revised PDFs. A failed QR check leaves the review records and source copies intact. The website's prebuilt verification checks the approved files again at deployment.

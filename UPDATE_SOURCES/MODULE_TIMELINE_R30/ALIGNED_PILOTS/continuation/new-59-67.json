@@ -1,0 +1,1348 @@
+{
+  "sources": {
+    "eng4u-media-1.2": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 1.2",
+      "locator": "Printed p. 105 · Interpreting Messages",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=106"
+    },
+    "eng4u-media-1.3": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 1.3",
+      "locator": "Printed p. 105 · Evaluating Texts",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=106"
+    },
+    "eng4u-media-2.2": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 2.2",
+      "locator": "Printed p. 106 · Conventions and Techniques",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=107"
+    },
+    "eng4u-writing-2.6": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Writing 2.6",
+      "locator": "Printed p. 102 · Revision",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=103"
+    },
+    "ontario-application": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario English achievement chart",
+      "code": "Application",
+      "locator": "Printed p. 25 · Transfer to new contexts",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=26"
+    },
+    "ib-dp-a": {
+      "title": "International Baccalaureate Examiner Instructions 2026",
+      "framework": "IB DP Language A: Language and Literature",
+      "code": "Paper 1 Criterion A",
+      "locator": "Paper 1 · Understanding and interpretation",
+      "url": "https://ibpublishing.ibo.org/exinst/apps/exinst/index.html?chapter=1&doc=EX_instructions_2026_e&part=8"
+    },
+    "ib-dp-b": {
+      "title": "International Baccalaureate Examiner Instructions 2026",
+      "framework": "IB DP Language A: Language and Literature",
+      "code": "Paper 1 Criterion B",
+      "locator": "Paper 1 · Analysis and evaluation",
+      "url": "https://ibpublishing.ibo.org/exinst/apps/exinst/index.html?chapter=1&doc=EX_instructions_2026_e&part=8"
+    },
+    "pz-claim-support-question": {
+      "title": "Claim, Support, Question",
+      "framework": "Harvard Project Zero",
+      "code": "Thinking routine",
+      "locator": "Purpose · Reasoning with evidence",
+      "url": "https://pz.harvard.edu/resources/claim-support-question"
+    }
+  },
+  "lessons": [
+    {
+      "id": 59,
+      "title": "What lets Parvana leave?",
+      "work": "The Breadwinner",
+      "description": "Explain why a choice can solve one problem while leaving its cause in place.",
+      "opening": "Read the two facts below. Form an interpretation before opening the next part. The written scene is enough to answer the questions.",
+      "beforeText": [
+        "The story takes place in Afghanistan in 2001 under Taliban rule. Parvana lives with her family. Her father is arrested, and the family needs a way to support itself.",
+        "The excerpt is titled The Decision. Before knowing what Parvana chooses, consider what the family needs to be able to do."
+      ],
+      "primarySource": {
+        "url": "https://www.youtube.com/watch?v=jwo2emzK22c",
+        "label": "GKIDS excerpt, The Decision"
+      },
+      "primarySourceAfterReveal": true,
+      "revealTitle": "Parvana’s decision",
+      "revealText": [
+        "Parvana cuts her hair and dresses like a boy so she can support her family.",
+        "Think about the conditions her choice responds to and what her family can now do. One household’s solution gives us limited evidence about what has changed for other households."
+      ],
+      "revealSources": [
+        {
+          "url": "https://gkids.com/films/the-breadwinner/",
+          "label": "GKIDS film record and synopsis"
+        }
+      ],
+      "teacherNote": "Keep the decision and full synopsis covered until learners have written a prediction. Ask them to distinguish a personal decision, a condition that shapes it, and any evidence that would show a wider change. This is a fictional case set under the Taliban in 2001. Keep claims specific to the story.",
+      "searchTags": [
+        "Afghanistan",
+        "agency",
+        "gender",
+        "access",
+        "adaptation",
+        "media"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "questions": [
+        {
+          "prompt": "Name two facts that the handout establishes. Which leads most directly to the family’s immediate problem?",
+          "hint": "Separate the date and setting from the event that changes this household.",
+          "successCriteria": [
+            "Use two specific facts.",
+            "Explain the link between an event and a need."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students interpret provided film context and identify causal evidence."
+            }
+          ],
+          "id": "q1"
+        },
+        {
+          "prompt": "What would you need to know to explain why leaving home might require a decision?",
+          "hint": "Think about permission, resources, movement, or safety.",
+          "successCriteria": [
+            "Ask one answerable question.",
+            "Show which part of a future explanation it would establish."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.3",
+              "fit": "Specific expectation",
+              "rationale": "Students identify missing evidence needed to evaluate an interpretation."
+            }
+          ],
+          "id": "q2"
+        },
+        {
+          "prompt": "Predict one decision the family could make. What would it solve, and what assumption does your prediction depend on?",
+          "hint": "A prediction can be wrong and still be reasonable on the available evidence.",
+          "successCriteria": [
+            "Give a plausible decision tied to the immediate problem.",
+            "Name an assumption and avoid presenting it as a fact."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students use limited evidence to make a qualified inference."
+            }
+          ],
+          "id": "q3"
+        },
+        {
+          "prompt": "Compare your prediction with Parvana’s choice. Describe what her decision makes possible and one condition the story still gives you reason to question.",
+          "hint": "Separate what changes for Parvana and what would require evidence about the wider setting.",
+          "successCriteria": [
+            "Compare the original and later accounts explicitly.",
+            "Explain one household-level consequence and one open question."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-writing-2.6",
+              "fit": "Specific expectation",
+              "rationale": "Students revise a causal reading after new source information."
+            }
+          ],
+          "id": "q4"
+        },
+        {
+          "prompt": "A school studio admits students who hold a badge. Several equally trained students cannot obtain one. Propose a workable response for one student and a policy change. Who could use the studio after each?",
+          "hint": "Hold the training constant so that you can see what the badge rule changes.",
+          "successCriteria": [
+            "Offer two different mechanisms.",
+            "Compare who benefits under each plan."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Assessment lens",
+              "rationale": "Students apply a distinction about access to a different institution."
+            }
+          ],
+          "id": "q5"
+        },
+        {
+          "prompt": "Write an evidence-based paragraph explaining the kind of agency Parvana exercises. Use one fact from before and one from after the reveal. Name a wider claim that would need more evidence.",
+          "hint": "Connect each detail to what it shows about the available choices.",
+          "successCriteria": [
+            "Integrate two accurate details into the argument.",
+            "Keep the scope of the larger claim explicit."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students interpret narrative action and its limits."
+            },
+            {
+              "source": "ib-dp-b",
+              "fit": "Assessment lens",
+              "rationale": "Identify how the selection and revelation of details affect an interpretation."
+            }
+          ],
+          "id": "response"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "title": "What does the dance promise?",
+      "work": "Pachinko",
+      "description": "Separate what a television title sequence suggests from what it establishes about a story.",
+      "opening": "Read the description of the season-one title sequence. Write a first interpretation before you open the production notes.",
+      "beforeText": [
+        "Different cast members dance separately among the lights and machines of an arcade. The arcade returns as the sequence cuts from performer to performer.",
+        "The same pop recording accompanies the dancers. The people, movements and shots change while the music continues."
+      ],
+      "primarySource": {
+        "url": "https://www.youtube.com/watch?v=1GgKXR_J-ww",
+        "label": "Apple TV, season-one opening sequence"
+      },
+      "primarySourceAfterReveal": true,
+      "revealTitle": "The credits and the story",
+      "revealText": [
+        "The music is “Let’s Live for Today” by the Grass Roots. The design credits name Elastic as the title-design studio and list separate cinematography and editing credits.",
+        "Apple describes the drama as a family saga that moves between Korea, Japan and America. The series description gives a narrative context for the titles. The production credits tell you who made the title sequence."
+      ],
+      "revealSources": [
+        {
+          "url": "https://www.apple.com/tv-pr/originals/pachinko/",
+          "label": "Apple TV press synopsis"
+        },
+        {
+          "url": "https://cdn.artofthetitle.com/title/pachinko/",
+          "label": "Art of the Title, production and music credits"
+        }
+      ],
+      "teacherNote": "Students can work from the description without knowing the series. Ask them to name separately one effect of music and one effect of the setting or editing. Have learners indicate which conclusions require the Apple synopsis. If showing the titles, use the complete sequence as published and hold back the episode itself.",
+      "searchTags": [
+        "Korea",
+        "Japan",
+        "Canada",
+        "title sequence",
+        "editing",
+        "music",
+        "generations"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "questions": [
+        {
+          "prompt": "List one changing element and two recurring elements. How do you know each belongs to the description?",
+          "hint": "Consider performers, location and sound separately.",
+          "successCriteria": [
+            "Distinguish what changes from what recurs.",
+            "Identify specific visual and audio details."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students interpret specific features of a described media text."
+            }
+          ],
+          "id": "q1"
+        },
+        {
+          "prompt": "What kind of connection could the shared song create among performers who have separate shots?",
+          "hint": "Take the song away mentally and ask what would link the shots.",
+          "successCriteria": [
+            "Explain one effect of shared sound.",
+            "Anchor the effect in the cutting or varied dancers."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-2.2",
+              "fit": "Specific expectation",
+              "rationale": "Students explain how editing and sound work together."
+            }
+          ],
+          "id": "q2"
+        },
+        {
+          "prompt": "What expectation does this opening give you about the series? State one part viewers would still have to learn from an episode.",
+          "hint": "A credit sequence can establish a mood before it provides plot information.",
+          "successCriteria": [
+            "Make one defensible prediction.",
+            "Mark a precise element of plot or chronology still unknown."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students separate supported audience inference from narrative information."
+            }
+          ],
+          "id": "q3"
+        },
+        {
+          "prompt": "After reading the synopsis and credits, revise one part of your answer. Which piece of new evidence changed or stabilized it?",
+          "hint": "Give the synopsis and the production credits different jobs.",
+          "successCriteria": [
+            "Compare the two readings directly.",
+            "Explain the role of a particular new source."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-writing-2.6",
+              "fit": "Specific expectation",
+              "rationale": "Students revise an interpretation in response to additional evidence."
+            }
+          ],
+          "id": "q4"
+        },
+        {
+          "prompt": "Imagine the footage set to ticking and no music. Predict one changed impression and one connection between shots that could still work.",
+          "hint": "Keep the picture sequence fixed so that the sound is the changed variable.",
+          "successCriteria": [
+            "Tie the changed impression to the new sound.",
+            "Support the remaining connection with a visual feature."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Assessment lens",
+              "rationale": "Students transfer a sound-image principle to a controlled revision."
+            }
+          ],
+          "id": "q5"
+        },
+        {
+          "prompt": "Write a paragraph that explains how repetition makes a promise to the audience. Use a sound detail and an image or editing detail, then limit one claim about story chronology.",
+          "hint": "Build a line from the technique to the expectation it creates.",
+          "successCriteria": [
+            "Connect two choices with an audience effect.",
+            "State the boundary between titles and plot evidence."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-2.2",
+              "fit": "Specific expectation",
+              "rationale": "Students analyze how two media conventions combine."
+            },
+            {
+              "source": "ib-dp-b",
+              "fit": "Assessment lens",
+              "rationale": "Explain an effect of creator choices rather than listing techniques."
+            }
+          ],
+          "id": "response"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "title": "When does the blanket become a story?",
+      "work": "The Mountain of SGaana",
+      "description": "Identify a story inside a story and test where the boundary lies.",
+      "opening": "Use the first two moments described below. The second part supplies what the knitting will come to show.",
+      "beforeText": [
+        "A young man attends to a phone in a boat. A mouse comes near his teacup and gets his attention with knitting needles.",
+        "The man now has a second object to watch. The mouse begins to knit quickly. Consider what would count as the start of a story within this scene."
+      ],
+      "primarySource": {
+        "url": "https://www.nfb.ca/film/mountain_of_sgaana/",
+        "label": "NFB film by Christopher Auchter"
+      },
+      "primarySourceAfterReveal": true,
+      "revealTitle": "The action inside the blanket",
+      "revealText": [
+        "The NFB places a recognizable action in the knitted story at about 1:40–1:55. An otter is in the water. A man tries to spear it and an orca comes into view. The actions belong to the story the mouse is knitting.",
+        "Christopher Auchter is a Haida filmmaker. The NFB describes the short as animation that incorporates elements of Haida art and draws inspiration from a Haida fable."
+      ],
+      "revealSources": [
+        {
+          "url": "https://www3.onf.ca/sg2/Quick%20Start%20Guide%20-%20The%20Mountain%20of%20SGaana.pdf#page=2",
+          "label": "NFB Quick Start Guide, page 2 and opening cues"
+        }
+      ],
+      "teacherNote": "Use 0:30–0:50 and 1:01–1:07 for the first account, then 1:40–1:55 for the reveal if playback is available. The handout supplies the same decision points. Keep the analysis specific to Auchter’s film. Learners can describe the framing without making claims about all Haida storytelling.",
+      "searchTags": [
+        "Haida",
+        "Canada",
+        "animation",
+        "framing",
+        "narrative levels",
+        "adaptation"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "questions": [
+        {
+          "prompt": "How does the mouse redirect the man’s attention? Name an object and an action.",
+          "hint": "Follow what the man attends to before and after the mouse appears.",
+          "successCriteria": [
+            "Use the phone or teacup in an accurate detail.",
+            "Describe an action that redirects attention."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students interpret a change supported by observable action."
+            }
+          ],
+          "id": "q1"
+        },
+        {
+          "prompt": "What distinction would you need to make between a person knitting and a story being told?",
+          "hint": "Ask what would change if the cloth remained a pattern with no depicted action.",
+          "successCriteria": [
+            "State a usable difference between the two.",
+            "Describe the evidence that would let a viewer tell."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.3",
+              "fit": "Specific expectation",
+              "rationale": "Students formulate an evidence criterion for competing readings."
+            }
+          ],
+          "id": "q2"
+        },
+        {
+          "prompt": "At the moment the mouse starts knitting, what is your best judgment about whether the inner story has already begun?",
+          "hint": "Rank the evidence for a beginning and for a preparation.",
+          "successCriteria": [
+            "Make a defensible provisional decision.",
+            "Name one future clue that could move the boundary."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students infer with incomplete narrative evidence."
+            }
+          ],
+          "id": "q3"
+        },
+        {
+          "prompt": "Where would you now place the boundary between the scene in the boat and the inner story? Which part of your first answer changes?",
+          "hint": "The teacup and the otter belong to different levels of action.",
+          "successCriteria": [
+            "Name supported details from both levels.",
+            "Explain what the reveal does to the earlier boundary."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-writing-2.6",
+              "fit": "Specific expectation",
+              "rationale": "Students revisit a reading after a withheld text detail is supplied."
+            }
+          ],
+          "id": "q4"
+        },
+        {
+          "prompt": "Draw or describe two panels in which a train ticket starts a story within a story. Mark the earliest point a reader can tell the second story has begun.",
+          "hint": "Use a distinctive location, speaker, or visual boundary.",
+          "successCriteria": [
+            "Keep two levels of action distinguishable.",
+            "Mark a deliberate cue and explain how it works."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Assessment lens",
+              "rationale": "Students move narrative framing into their own media design."
+            }
+          ],
+          "id": "q5"
+        },
+        {
+          "prompt": "Write an argument about why the filmmaker shows the man’s shift of attention before showing the inner action. Use one sign from the boat and one from the knitted story. Give a possible competing boundary.",
+          "hint": "Explain what a viewer can infer at each stage.",
+          "successCriteria": [
+            "Link two details to how the film guides a viewer.",
+            "Give a fair alternative and compare its evidence."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-2.2",
+              "fit": "Specific expectation",
+              "rationale": "Students analyze an arrangement of framing and transitions."
+            },
+            {
+              "source": "ib-dp-b",
+              "fit": "Assessment lens",
+              "rationale": "Interpret how an artistic choice directs the viewer’s transition between levels."
+            }
+          ],
+          "id": "response"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "title": "Who can a beach outing make look like family?",
+      "work": "Shoplifters",
+      "description": "Distinguish closeness in a scene from claims about a group’s relationships.",
+      "opening": "Study the first account as if you had encountered the scene by itself. You can use the description without viewing the clip.",
+      "beforeText": [
+        "An adult-and-child group spends time together on a beach. The outing puts them in the same shared space, away from routines inside the home.",
+        "The person introducing the excerpt calls it “Beach.” That one-word title gives the setting and leaves the group’s relationships unnamed."
+      ],
+      "primarySource": {
+        "url": "https://www.youtube.com/watch?v=05NRWLKITH4",
+        "label": "Magnolia excerpt, Beach"
+      },
+      "primarySourceAfterReveal": true,
+      "revealTitle": "Who makes up the household?",
+      "revealText": [
+        "The film follows a household in which a child the group meets comes to live with them. Members do not all enter the household by the same family relationship.",
+        "The filmmaker describes his interest in what ties people together and how a family gets defined. Keep that question beside the impression left by an outing."
+      ],
+      "revealSources": [
+        {
+          "url": "https://www.festival-cannes.com/en/f/manbiki-kazoku/",
+          "label": "Festival de Cannes film record and synopsis"
+        },
+        {
+          "url": "https://asiapacificarts.org/2018/10/28/a-family-of-shoplifters-interview-with-hirokazu-kore-eda/",
+          "label": "Interview with Hirokazu Kore-eda about kinship"
+        }
+      ],
+      "teacherNote": "Do not provide character labels before Questions 1 to 3. Students can propose different meanings of family if they identify each meaning. Treat a person’s place in the story as a question of evidence and avoid inferring a legal or biological relation from appearance.",
+      "searchTags": [
+        "Japan",
+        "family",
+        "framing",
+        "narrative evidence",
+        "representation"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "questions": [
+        {
+          "prompt": "What can you describe about the group and the setting without giving their relationship a name?",
+          "hint": "Imagine writing a caption no relative could reasonably contest.",
+          "successCriteria": [
+            "Use two details from the first account.",
+            "Leave legal or biological relationships unspecified."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students distinguish visible information from inferred social categories."
+            }
+          ],
+          "id": "q1"
+        },
+        {
+          "prompt": "What might a viewer reasonably infer from adults and children spending the outing together? Give another explanation for the same scene.",
+          "hint": "Think of relationships that can create the same arrangement.",
+          "successCriteria": [
+            "Offer two plausible interpretations.",
+            "Show how each fits the same observation."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.3",
+              "fit": "Specific expectation",
+              "rationale": "Students compare different interpretations of a media arrangement."
+            }
+          ],
+          "id": "q2"
+        },
+        {
+          "prompt": "Would you use “family” in a first description of the group? Explain what you mean by the word and how sure you are.",
+          "hint": "Name whether you mean a formal relationship, a household, or people who care for one another.",
+          "successCriteria": [
+            "Define the relationship you are claiming.",
+            "Signal a degree of confidence that fits the evidence."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students make a qualified interpretation of a representation."
+            }
+          ],
+          "id": "q3"
+        },
+        {
+          "prompt": "Read the later context and revise a caption for the scene. Explain exactly which part of the earlier claim becomes clearer and which stays uncertain.",
+          "hint": "Closeness and the kind of relationship are different claims.",
+          "successCriteria": [
+            "Provide two caption versions or a clear comparison.",
+            "Tie the change to a new detail about the household."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-writing-2.6",
+              "fit": "Specific expectation",
+              "rationale": "Students revise wording after finding evidence about household composition."
+            }
+          ],
+          "id": "q4"
+        },
+        {
+          "prompt": "A centre captions an event photo “Three generations of one family.” Rewrite it using only observable details. What evidence would justify restoring the original wording?",
+          "hint": "You can describe what people are doing together with ordinary words.",
+          "successCriteria": [
+            "Preserve observable details in the rewrite.",
+            "Name separate evidence that could justify the relationship claim."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Assessment lens",
+              "rationale": "Students transfer evidence-sensitive captioning to an unfamiliar example."
+            }
+          ],
+          "id": "q5"
+        },
+        {
+          "prompt": "Explain how a shared scene can create a convincing picture of belonging. Cite the description and the later context. Give a reasonable interpretation someone else could offer.",
+          "hint": "Use family terminology consistently within your claim.",
+          "successCriteria": [
+            "Use one detail from each stage.",
+            "Distinguish the inference and its evidence from its best alternative."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students interpret visual grouping, then calibrate the claim to later evidence."
+            },
+            {
+              "source": "ib-dp-b",
+              "fit": "Assessment lens",
+              "rationale": "Analyze effects of composition and context on interpretation."
+            }
+          ],
+          "id": "response"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "title": "Who is making the music video?",
+      "work": "Sing Street",
+      "description": "Separate the teenagers’ image-making decisions from the feature’s portrayal of them.",
+      "opening": "Read the short account of the performance first. You will learn about the musicians and the production after Question 3.",
+      "beforeText": [
+        "The excerpt shows a band performance presented as a music video. The group gives styling, hair and movement particular attention.",
+        "The material can be read as a performance and as a set of decisions about how to be seen. Think of a deliberate-looking choice and what it would communicate to a viewer."
+      ],
+      "primarySource": {
+        "url": "https://www.youtube.com/watch?v=BXvnx3JXMRw",
+        "label": "Lionsgate excerpt, Riddle of the Model"
+      },
+      "primarySourceAfterReveal": true,
+      "revealTitle": "The video inside the feature",
+      "revealText": [
+        "The feature is set in 1980s Dublin. It follows teenagers who form a band. The group makes its own music video within the story.",
+        "John Carney’s feature presents the teenagers as makers. Their characters’ styling choices perform one task inside the story, while the feature’s presentation of those choices performs another."
+      ],
+      "revealSources": [
+        {
+          "url": "https://www.rte.ie/entertainment/2016/0312/774375-sing-street/",
+          "label": "RTÉ’s identification of the music-video scene"
+        }
+      ],
+      "teacherNote": "Keep at least one plausible reading besides professional polish, such as imitation, experiment or ambition. Students can complete the task from the short account. Ask exactly whose choices a claim is about: the fictional band or the filmmakers showing that band.",
+      "searchTags": [
+        "Ireland",
+        "Dublin",
+        "music video",
+        "styling",
+        "self-presentation",
+        "nested media"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "questions": [
+        {
+          "prompt": "Choose one element of styling and one element of performance. How are they different ways of making an impression?",
+          "hint": "One belongs to how the band looks; another to what the musicians do.",
+          "successCriteria": [
+            "Give two distinct elements.",
+            "Explain how each contributes to an impression."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-2.2",
+              "fit": "Specific expectation",
+              "rationale": "Students interpret styling and performance as purposeful media choices."
+            }
+          ],
+          "id": "q1"
+        },
+        {
+          "prompt": "Which clue could suggest the band wants to appear experienced? What detail about performance quality remains unestablished?",
+          "hint": "The appearance of a polished video does not settle how someone could play outside it.",
+          "successCriteria": [
+            "Give one specific clue.",
+            "Name a distinct claim that needs more evidence."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.3",
+              "fit": "Specific expectation",
+              "rationale": "Students evaluate the evidentiary reach of an impression."
+            }
+          ],
+          "id": "q2"
+        },
+        {
+          "prompt": "Before learning who made the video, infer one likely purpose. What could someone else infer from the same details?",
+          "hint": "An image can be meant to impress, imitate, persuade or play.",
+          "successCriteria": [
+            "Make a claim supported by a detail.",
+            "Offer a plausible competing purpose."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students infer audience purpose from media evidence."
+            }
+          ],
+          "id": "q3"
+        },
+        {
+          "prompt": "How does learning that teenagers in the story make the video affect your interpretation? Keep one previous idea and revise one claim about who is making the choice.",
+          "hint": "Different creators operate inside the story and in the feature production.",
+          "successCriteria": [
+            "Compare the earlier and later accounts.",
+            "Distinguish a fictional participant from the feature’s creators."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-writing-2.6",
+              "fit": "Specific expectation",
+              "rationale": "Students revise authorship and purpose claims using context."
+            }
+          ],
+          "id": "q4"
+        },
+        {
+          "prompt": "Plan a two-shot rehearsal-room video that looks like a glamorous release. Identify the deliberate choices and a claim about audience popularity you could not derive from the two shots.",
+          "hint": "You can control lighting and position, but audience response needs its own evidence.",
+          "successCriteria": [
+            "Set two realizable production choices.",
+            "Propose appropriate evidence for the popularity claim."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Assessment lens",
+              "rationale": "Students apply the distinction between self-presentation and audience response."
+            }
+          ],
+          "id": "q5"
+        },
+        {
+          "prompt": "Explain how a film can show characters trying to make a persuasive image of themselves. Cite a production choice in the excerpt, connect it to context, and explain how two different audiences could read it.",
+          "hint": "Name the audience for the imagined video and an audience for the feature.",
+          "successCriteria": [
+            "Give a specific choice and its intended effect.",
+            "Compare how one detail could be read from two positions."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-2.2",
+              "fit": "Specific expectation",
+              "rationale": "Students analyze nested authorship and the effects of media conventions."
+            },
+            {
+              "source": "ib-dp-b",
+              "fit": "Assessment lens",
+              "rationale": "Connect choices to viewers’ interpretations in different contexts."
+            }
+          ],
+          "id": "response"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "title": "What could the receipt prove?",
+      "work": "El Ministerio del Tiempo",
+      "description": "Distinguish evidence that matters to a fictional plot from evidence that can establish a historical claim.",
+      "opening": "Read the office briefing as a short screenplay scene. Use English summaries on this page or the Spanish screenplay after Question 3.",
+      "beforeText": [
+        "In a fictional office, Salvador briefs a team. One person has already searched unsuccessfully for an object. Salvador sends the rest of the team to locate a receipt connected to Guernica.",
+        "Irene identifies Guernica as a painting by Pablo Picasso. Before she explains the stakes, consider what a receipt might tell a person and what it might leave unexplained."
+      ],
+      "primarySource": {
+        "url": "https://img.rtve.es/contenidos/ministeriotiempo/guion-capitulo-5.pdf#page=5",
+        "label": "RTVE screenplay, chapter 5, PDF page 5"
+      },
+      "primarySourceAfterReveal": true,
+      "revealTitle": "The plot and the archive",
+      "revealText": [
+        "In the screenplay, Irene treats the missing receipt as evidence of who owns the painting. Salvador connects it to the painting’s 1981 return. These are statements characters make in a time-travel drama.",
+        "The Reina Sofía’s archive lists a MoMA departure statement dated September 9, 1981 and a detailed record of the dismantling. Their descriptions address an announced transfer and work performed for it. To decide a title or ownership question, you would need to check what each document actually says and who had authority."
+      ],
+      "revealSources": [
+        {
+          "url": "https://guernica.museoreinasofia.es/documentos/archivo-origen/archivo-historico-del-partido-comunista-de-espana-5648/archivo-origen/museum-modern-art-archives-nueva-york-5682/ano/1981?items_per_page=48&key=",
+          "label": "Museo Reina Sofía, 1981 archive entries"
+        }
+      ],
+      "teacherNote": "The full episode is optional. Use the office briefing from the point where Salvador assigns the search. The discussion works entirely from the supplied account. Distinguish an archive catalogue entry from the complete document and a factual claim about a work’s journey from a legal conclusion.",
+      "searchTags": [
+        "Spain",
+        "Guernica",
+        "archives",
+        "screenplay",
+        "source evaluation",
+        "ownership"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "questions": [
+        {
+          "prompt": "State what the team is asked to find, and explain what you know about the object it relates to.",
+          "hint": "Separate the missing document from the painting.",
+          "successCriteria": [
+            "Identify the document and object accurately.",
+            "Avoid deciding what the receipt contains from its title alone."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students use precise details from a screenplay summary."
+            }
+          ],
+          "id": "q1"
+        },
+        {
+          "prompt": "Name two different claims a receipt could support. Name a claim it could leave open.",
+          "hint": "A record of money or a handover can leave authority in dispute.",
+          "successCriteria": [
+            "Give two distinct claims a record could support.",
+            "State what would still need evidence."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.3",
+              "fit": "Specific expectation",
+              "rationale": "Students evaluate the limits of evidence for a claim."
+            }
+          ],
+          "id": "q2"
+        },
+        {
+          "prompt": "What do you predict the receipt is supposed to change in the story, and which part of your prediction is uncertain?",
+          "hint": "A search becomes a plot when finding something has consequences.",
+          "successCriteria": [
+            "Give a plausible consequence of finding the receipt.",
+            "Distinguish a prediction from what the scene confirms."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students make a warranted plot inference from incomplete information."
+            }
+          ],
+          "id": "q3"
+        },
+        {
+          "prompt": "What is the strongest claim the archive entries can support on this handout? Compare it with what Irene expects the receipt to establish.",
+          "hint": "Ask what a departure statement and a dismantling record are each for.",
+          "successCriteria": [
+            "Compare the claims made for both source types.",
+            "Identify what would require reading a full document or finding additional authority."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-writing-2.6",
+              "fit": "Specific expectation",
+              "rationale": "Students refine a claim after comparing source purposes."
+            }
+          ],
+          "id": "q4"
+        },
+        {
+          "prompt": "A museum has a packing receipt and a departure notice for a different painting. Draft a request for one additional document that could clarify ownership.",
+          "hint": "Choose an authority, a precise record and a time period.",
+          "successCriteria": [
+            "Ask for a useful document from a plausible keeper.",
+            "State what information would answer your question."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Assessment lens",
+              "rationale": "Students transfer source evaluation to a new archive case."
+            }
+          ],
+          "id": "q5"
+        },
+        {
+          "prompt": "Explain how the screenplay creates urgency through a document and how a researcher would check a related historical claim. Cite one detail from each side.",
+          "hint": "Use the word “ownership” only after stating what evidence you are relying on.",
+          "successCriteria": [
+            "Use a screenplay detail and an archive entry in different roles.",
+            "Propose a justified next evidence check."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.3",
+              "fit": "Specific expectation",
+              "rationale": "Students evaluate fictional dramatic evidence alongside historical documentary evidence."
+            },
+            {
+              "source": "ib-dp-b",
+              "fit": "Assessment lens",
+              "rationale": "Explain how the writer’s choice of missing evidence shapes audience understanding."
+            }
+          ],
+          "id": "response"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "title": "Who makes the ride possible?",
+      "work": "Wadjda",
+      "description": "Trace how the mother’s and daughter’s actions shape different parts of the ending.",
+      "opening": "Start with Wadjda’s goal and make a prediction. The next part describes a short ending sequence supported by WJEC’s scene analysis.",
+      "beforeText": [
+        "Wadjda wants a bicycle. She enters a school competition hoping the prize money will bring it within reach.",
+        "The bicycle matters to her because it offers something she wants to do. Before you read the ending, think about who could make that activity possible."
+      ],
+      "primarySource": {
+        "url": "https://resource.download.wjec.co.uk/vtc/2025-26/mfw/mfw25-26_26-14/pdf/en/wadjda.pdf#page=5",
+        "label": "WJEC ending analysis, 1:26:00–1:30:17 in its edition"
+      },
+      "primarySourceAfterReveal": true,
+      "revealTitle": "The light changes",
+      "revealText": [
+        "On the roof, Wadjda’s mother switches on a light and reveals the bicycle she bought. The film cuts to Wadjda’s surprised face.",
+        "Later Wadjda rides the bicycle. Wider views of the road and a closer view of Wadjda bring the focus from the object she receives to what she does with it."
+      ],
+      "revealSources": [
+        {
+          "url": "https://www.sonyclassics.com/wadjda/",
+          "label": "Sony Pictures Classics film page"
+        }
+      ],
+      "teacherNote": "Run from the written account if feature access or the match to the WJEC edition is unverified. Discuss who makes an outcome possible and who decides how to use it. Avoid turning a fictional household or school into a single statement about Saudi Arabia.",
+      "searchTags": [
+        "Saudi Arabia",
+        "gender",
+        "agency",
+        "framing",
+        "ending",
+        "media"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "questions": [
+        {
+          "prompt": "What does Wadjda want, and what action does she take to get closer to it?",
+          "hint": "Name both the goal and a concrete attempt.",
+          "successCriteria": [
+            "Identify the bicycle as the goal.",
+            "Connect a stated action to achieving it."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students use a specific narrative detail to make a causal connection."
+            }
+          ],
+          "id": "q1"
+        },
+        {
+          "prompt": "What could keep someone from reaching this goal even after making a strong effort?",
+          "hint": "Consider whether determination supplies every part of a plan.",
+          "successCriteria": [
+            "Give one relevant constraint or missing resource.",
+            "Explain its effect on the goal without inventing a scene fact."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.3",
+              "fit": "Specific expectation",
+              "rationale": "Students evaluate whether the available evidence supports a causal claim."
+            }
+          ],
+          "id": "q2"
+        },
+        {
+          "prompt": "Predict one believable way the story could end. Identify who would make the outcome possible and who would act next.",
+          "hint": "Those two roles could lie with one person or two.",
+          "successCriteria": [
+            "Give a plausible continuation of the supplied setup.",
+            "Distinguish enabling the outcome from taking the next action."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students reason about character agency and roles from the setup."
+            }
+          ],
+          "id": "q3"
+        },
+        {
+          "prompt": "How do the light switch, the reaction shot and the ride change who seems to shape the ending? Compare with your prediction.",
+          "hint": "Follow who takes each action in the order you read it.",
+          "successCriteria": [
+            "Attribute actions to the correct characters.",
+            "Explain the effect of one film choice on what the viewer notices."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-writing-2.6",
+              "fit": "Specific expectation",
+              "rationale": "Students revise a causal interpretation by applying visual evidence."
+            }
+          ],
+          "id": "q4"
+        },
+        {
+          "prompt": "A parent gives a child a music-room key. In one ending the parent sets all conditions. In a second ending the child chooses what to do with it. Write both endings and explain the change in agency.",
+          "hint": "Keep the same adult help but change who controls what happens next.",
+          "successCriteria": [
+            "Give two brief credible outcomes.",
+            "Explain who controls a specific later choice in each."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Assessment lens",
+              "rationale": "Students transfer the distinction between enabling and directing an action."
+            }
+          ],
+          "id": "q5"
+        },
+        {
+          "prompt": "Argue how two people can shape this film’s outcome. Use one detail from the rooftop and one from the ride. Explain what a different camera choice could emphasize.",
+          "hint": "Separate the mother’s contribution and Wadjda’s later action.",
+          "successCriteria": [
+            "Use evidence of both characters’ contributions.",
+            "Link a shot or cut to the impression of agency."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-2.2",
+              "fit": "Specific expectation",
+              "rationale": "Students analyze how editing and framing distribute attention."
+            },
+            {
+              "source": "ib-dp-b",
+              "fit": "Assessment lens",
+              "rationale": "Analyze how audiovisual choices create meaning about agency."
+            }
+          ],
+          "id": "response"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "title": "Whose action makes the hero?",
+      "work": "Supa Modo",
+      "description": "Distinguish the hero a viewer sees from the people who make the hero’s scene possible.",
+      "opening": "Read the first account and plan a brief scene. The filmmaker’s production context and the story’s outcome appear later.",
+      "beforeText": [
+        "Jo is a nine-year-old girl in a Kenyan film. She enjoys screen heroes and wants to play a superhero in a film herself.",
+        "The other people in her life know about the wish. Before you see what they do, think about what a camera could show to make a person seem heroic."
+      ],
+      "primarySource": {
+        "url": "https://trigon-film.org/fr/films/supa-modo/",
+        "label": "Distributor’s film page and interviews"
+      },
+      "primarySourceAfterReveal": true,
+      "revealTitle": "The people off camera",
+      "revealText": [
+        "Jo’s sister encourages her, and people in the village help make a film in which Jo becomes the star.",
+        "Jo’s role in the film made by the villagers differs from the villagers’ work behind that film. The feature Supa Modo, directed by Likarion Wainaina, presents both kinds of action."
+      ],
+      "revealSources": [
+        {
+          "url": "https://www.dohafilm.com/en/contents/84a8c5ed-f5f6-4a5d-8a38-401d81c8b9e9",
+          "label": "Doha Film Institute production record"
+        }
+      ],
+      "teacherNote": "Use the distributor’s story account as written evidence. The specific feature’s opening shot boundary remains unverified. Avoid using illness as a shortcut for dignity or depicting an imagined physical feat as evidence of a real ability. Have students credit a concrete action someone behind their two-shot design needs to take.",
+      "searchTags": [
+        "Kenya",
+        "authorship",
+        "community",
+        "casting",
+        "representation",
+        "film production"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "questions": [
+        {
+          "prompt": "What does Jo want other people to see her do? Name one deliberate screen choice that could show that goal.",
+          "hint": "Think about an action the camera could record or suggest.",
+          "successCriteria": [
+            "Name Jo’s aim from the account.",
+            "Propose an observable choice a filmmaker could make."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-2.2",
+              "fit": "Specific expectation",
+              "rationale": "Students connect a media technique with a represented action."
+            }
+          ],
+          "id": "q1"
+        },
+        {
+          "prompt": "What different evidence would establish a person acts heroically in a scene and another person helped make that scene?",
+          "hint": "Separate evidence inside a shot from credits or records of work.",
+          "successCriteria": [
+            "Give evidence appropriate to each claim.",
+            "Explain why one kind of evidence cannot settle both claims."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.3",
+              "fit": "Specific expectation",
+              "rationale": "Students choose evidence appropriate to distinct media claims."
+            }
+          ],
+          "id": "q2"
+        },
+        {
+          "prompt": "Predict how people around Jo might help make the film. Give a reason your prediction is plausible and an uncertainty it leaves.",
+          "hint": "List one task a performer needs someone else to do.",
+          "successCriteria": [
+            "Use information from the setup rather than a general assumption.",
+            "Mark what is still a prediction."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students form a qualified interpretation of the roles implied by the setup."
+            }
+          ],
+          "id": "q3"
+        },
+        {
+          "prompt": "How does the villagers’ involvement affect your answer? Distinguish the action Jo performs from the action of at least one person who helps produce the result.",
+          "hint": "Name one task each person can actually do.",
+          "successCriteria": [
+            "Differentiate contributions in and behind the represented scene.",
+            "Explain the effect of the new information on the original answer."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-writing-2.6",
+              "fit": "Specific expectation",
+              "rationale": "Students revise a reading based on a revealed production relation."
+            }
+          ],
+          "id": "q4"
+        },
+        {
+          "prompt": "Design a two-shot scene for an ordinary child who helps someone. Give the young actor an action and credit one contributor whose work could otherwise be invisible.",
+          "hint": "Lighting, rehearsal, framing and coordination are all potential contributions.",
+          "successCriteria": [
+            "Sketch two feasible shots and an observable action.",
+            "Name a specific behind-the-camera contribution."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Assessment lens",
+              "rationale": "Students transfer the distinction to their own short production and attribution."
+            }
+          ],
+          "id": "q5"
+        },
+        {
+          "prompt": "Explain how a story can feature one visible hero while giving a community genuine agency. Support your answer from the supplied account and your two-shot design.",
+          "hint": "Point to what each role adds and what would change without it.",
+          "successCriteria": [
+            "Support the relationship with two different concrete examples.",
+            "Distinguish depicted action from production work."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students interpret the representation of individual and communal agency."
+            },
+            {
+              "source": "ib-dp-b",
+              "fit": "Assessment lens",
+              "rationale": "Explain how choices about visibility can inform an audience’s understanding of collaboration."
+            }
+          ],
+          "id": "response"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "title": "When two images have different sources",
+      "work": "Three Thousand",
+      "description": "Write captions that keep historical footage and a filmmaker’s animation traceable.",
+      "opening": "Read this account of the short’s materials. The sample shot in Question 2 is a hypothetical comparison so you can test what would count as evidence.",
+      "beforeText": [
+        "Inuk artist Asinnajaq combines archival moving images with original animation. The two kinds of images can appear within one film.",
+        "A viewer might see both in close succession. Before reading the source note, decide what extra information you need to make a claim about the date, purpose or people in an archival image."
+      ],
+      "primarySource": {
+        "url": "https://www.nfb.ca/film/three_thousand_inuktitut_version/",
+        "label": "NFB, Inuktitut version"
+      },
+      "primarySourceAfterReveal": true,
+      "revealTitle": "How the material was gathered",
+      "revealText": [
+        "The National Film Board describes archival materials from newsreels, propaganda, ethnographic films and work by Indigenous filmmakers. Asinnajaq selects historical footage and inserts it into original animation.",
+        "Two images can sit next to each other in the final work and carry different dates, makers and purposes. The film’s combination creates a new relation between them."
+      ],
+      "revealSources": [
+        {
+          "url": "https://www.nfb.ca/distribution/film/three-thousand",
+          "label": "NFB archival sources and production account"
+        }
+      ],
+      "teacherNote": "The reading exercise makes no claim about any particular moment in the short. If showing the film, choose a passage whose archival source you can identify from credits or a separately verified record. Students can complete all prompts through the NFB production evidence and the explicitly hypothetical comparison.",
+      "searchTags": [
+        "Canada",
+        "Inuit",
+        "animation",
+        "archive",
+        "provenance",
+        "captioning"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "questions": [
+        {
+          "prompt": "Name the two kinds of images used in the short. What evidence could let a viewer identify the origin of each one?",
+          "hint": "Look for details like a stated source, creator or date.",
+          "successCriteria": [
+            "Identify two kinds of footage accurately.",
+            "Offer one usable way of checking the material’s origin."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students interpret information about the composite media text."
+            }
+          ],
+          "id": "q1"
+        },
+        {
+          "prompt": "Consider a hypothetical family photograph followed by a new illustration of the same people. What could the photograph establish? What could the illustration add?",
+          "hint": "Give the two sources evidence jobs matched to how they were made.",
+          "successCriteria": [
+            "Make a limited observation about possible documentary evidence.",
+            "Explain one expressive contribution of the illustration."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.3",
+              "fit": "Specific expectation",
+              "rationale": "Students evaluate what distinct media kinds can support."
+            }
+          ],
+          "id": "q2"
+        },
+        {
+          "prompt": "If you wrote one caption for both images, what part of your description could mislead? Draft a provisional two-part label.",
+          "hint": "Name which part has a document date and which part represents a later interpretation.",
+          "successCriteria": [
+            "Make a specific prediction about a reader’s inference.",
+            "Supply visibly separate labels or clauses."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Specific expectation",
+              "rationale": "Students use purpose and evidence to interpret and describe a composite."
+            }
+          ],
+          "id": "q3"
+        },
+        {
+          "prompt": "After the NFB source note, which assumption about archival material would you revise? Explain why one original maker’s purpose might matter.",
+          "hint": "A news report, promotional film and artwork need different contextual questions.",
+          "successCriteria": [
+            "Identify a specific assumption and revision.",
+            "Tie the revision to a named source type."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-writing-2.6",
+              "fit": "Specific expectation",
+              "rationale": "Students revise a source claim based on evidence about distinct origins."
+            }
+          ],
+          "id": "q4"
+        },
+        {
+          "prompt": "A school exhibition pairs a dated photo with a student’s painting of the same event. Write one label for each and one sentence explaining why they are displayed together.",
+          "hint": "Make the third sentence explain the curator’s present purpose.",
+          "successCriteria": [
+            "Give the two works separate attribution and evidentiary meaning.",
+            "Explain the new relation created by placing them together."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Assessment lens",
+              "rationale": "Students apply an archival attribution principle to a new exhibition."
+            }
+          ],
+          "id": "q5"
+        },
+        {
+          "prompt": "Explain how a filmmaker can give archival material new meaning while preserving evidence of its provenance. Use the NFB account and your exhibition label as examples.",
+          "hint": "Separate the original image, its later use and the claim your viewer might make.",
+          "successCriteria": [
+            "Use an accurate detail from the source description.",
+            "Explain concrete wording that preserves provenance and allows interpretation."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-2.2",
+              "fit": "Specific expectation",
+              "rationale": "Students analyze media conventions for setting historical sources in a new frame."
+            },
+            {
+              "source": "ib-dp-b",
+              "fit": "Assessment lens",
+              "rationale": "Explain how source arrangement can create meaning alongside attribution."
+            }
+          ],
+          "id": "response"
+        }
+      ]
+    }
+  ]
+}

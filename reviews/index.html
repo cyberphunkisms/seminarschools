@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/js/theme-init.js?v=20260723-steady"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Student reviews and a professional recommendation for Saul Karim Nassau.">
+<title>Reviews and Recommendations | Saul Karim Nassau</title>
+<link rel="canonical" href="https://seminarschools.com/reviews/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seminarschools.com/reviews/">
+<meta property="og:title" content="Reviews and Recommendations | Saul Karim Nassau">
+<meta property="og:description" content="Student reviews and a professional recommendation for Saul Karim Nassau.">
+<meta property="og:image" content="https://seminarschools.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17110e;--panel:#201713;--ink:#eee1c6;--muted:#b9aa98;--line:rgba(238,225,198,.2);--accent:#d47c59;--serif:'Cormorant Garamond',Georgia,serif;--body:'Libre Baskerville',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 78% 12%,rgba(212,124,89,.09),transparent 30rem),var(--bg);font-family:var(--body)}
+a{color:inherit}
+.back{position:relative;display:inline-flex;align-items:center;min-height:44px;margin:1rem 1rem 0;padding:.65rem .8rem;z-index:auto;font:600 .68rem/1.2 var(--sans);letter-spacing:.13em;text-transform:uppercase;text-decoration:none;opacity:.82;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.back:hover,.back:focus-visible{opacity:1}
+.shell{width:min(100% - 2rem,980px);margin:0 auto;padding:clamp(2.5rem,6vw,5rem) 0 5rem}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.6fr);gap:clamp(2rem,7vw,6rem);align-items:end;padding-bottom:clamp(2.5rem,6vw,4.5rem);border-bottom:1px solid var(--line)}
+.eyebrow{font:600 .7rem/1.3 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}
+h1{margin:.8rem 0 1rem;font-family:var(--serif);font-size:clamp(3rem,8vw,6.2rem);font-weight:500;line-height:.88;letter-spacing:-.025em}
+.lede{max-width:52ch;margin:0;font-size:clamp(1rem,1.4vw,1.14rem);line-height:1.8;color:var(--muted)}
+.hero-note{border-left:1px solid var(--accent);padding-left:1.25rem;font:400 .82rem/1.7 var(--sans);color:var(--muted)}
+.list{padding-top:clamp(2.5rem,6vw,4.5rem)}
+.list-head{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:1.3rem}
+h2{margin:0;font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.7rem);font-weight:500}
+.count{font:500 .7rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.reference{display:grid;grid-template-columns:4rem minmax(0,1fr) auto;gap:clamp(1rem,3vw,2rem);align-items:center;padding:clamp(1.4rem,3vw,2rem);border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.01));text-decoration:none;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.reference:hover,.reference:focus-visible{transform:translateY(-2px);border-color:var(--accent);background:rgba(212,124,89,.07)}
+.number{font:500 .72rem/1 var(--sans);letter-spacing:.12em;color:var(--accent)}
+.reference h3{margin:0 0 .35rem;font-family:var(--serif);font-size:clamp(1.45rem,3vw,2.05rem);font-weight:500}
+.reference p{margin:0;font:400 .84rem/1.65 var(--sans);color:var(--muted)}
+.arrow{font:500 1.5rem/1 var(--serif);color:var(--accent)}
+.future{margin:1rem 0 0;padding:1.2rem 0 0;border-top:1px solid var(--line);font:400 .78rem/1.7 var(--sans);color:var(--muted)}
+.student-reviews .list-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+}
+.google-reviews-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 600 .95rem/1.4 var(--sans);
+  text-underline-offset: .22em;
+}
+.google-reviews-link:hover { color: var(--accent); }
+.google-reviews-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.review-list { margin: 0; padding: 0; list-style: none; }
+.review-entry {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: .45rem clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.1rem, 3vw, 1.65rem) 0;
+  border-top: 1px solid var(--line);
+}
+.review-entry:last-child { border-bottom: 1px solid var(--line); }
+.review-stars {
+  color: var(--accent);
+  font: 500 1.15rem/1.4 var(--sans);
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+.review-entry blockquote {
+  margin: 0;
+  max-width: 64ch;
+  font: 400 1rem/1.75 var(--body);
+}
+.review-entry p { margin: 0; }
+@media (max-width: 600px) {
+  .review-entry { grid-template-columns: minmax(0, 1fr); }
+}
+@media(max-width:760px){.hero{grid-template-columns:1fr;align-items:start}.hero-note{max-width:42ch}.reference{grid-template-columns:2.5rem minmax(0,1fr)}.arrow{display:none}.list-head{display:block}.count{display:block;margin-top:.5rem}}
+@media(max-width:400px){
+  h1{font-size:clamp(1.25rem,9.5vw,2.5rem);line-height:.98;letter-spacing:-.015em}
+  h2{font-size:clamp(1.15rem,9vw,1.8rem)}
+  .reference{grid-template-columns:1fr;gap:.55rem;padding:.75rem}
+  .reference h3{font-size:clamp(1.05rem,8vw,1.5rem);overflow-wrap:normal;word-break:normal}
+}
+</style>
+<link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Reviews and Recommendations","url":"https://seminarschools.com/reviews/","mainEntity":{"@type":"Person","name":"Saul Karim Nassau","url":"https://seminarschools.com/saul/"}}</script>
+<link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=20260814-reader-word-integrity" data-site-wide-type-zoom="20260814-reader-word-integrity">
+<link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43">
+<link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
+</head>
+<body data-route-type="cv-reviews" data-geometry="indra-web" data-indra-intensity="0.160" data-indra-fade-source="page" data-geometry-role="relation" data-geometry-key="/reviews/" data-geometry-seed="7d0975f42b7d0df1" data-geometry-register="quiet" data-geometry-profile="dual-field" data-geometry-motion-preset="reading" data-front-facing="general-audience">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<a class="back" href="/saul/">← Saul Karim Nassau</a>
+<main id="main-content" class="shell">
+<section class="hero">
+<div><span class="eyebrow">Professional record</span><h1>Reviews.</h1><p class="lede">Student reviews and a professional recommendation for Saul Karim Nassau.</p></div>
+<p class="hero-note">Read the student reviews below or open the original professional recommendation.</p>
+</section>
+<section class="list student-reviews" aria-labelledby="studentReviewsTitle">
+<div class="list-head">
+  <h2 id="studentReviewsTitle">Student reviews</h2>
+  <a class="google-reviews-link" href="https://share.google/91m5iwOKNFBknQ20i">Read reviews on Google</a>
+</div>
+<ul class="review-list" role="list">
+  <li class="review-entry" aria-label="Review by Karen Solomon">
+    <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote cite="https://share.google/91m5iwOKNFBknQ20i"><p>Sal is one of the best tutors I have ever had the pleasure of learning from.</p></blockquote>
+  </li>
+  <li class="review-entry" aria-label="Review by Eric Wang">
+    <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote cite="https://share.google/91m5iwOKNFBknQ20i"><p>W Saul for giving me really eye opening classes.</p></blockquote>
+  </li>
+  <li class="review-entry" aria-label="Review by Alex Liu">
+    <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote cite="https://share.google/91m5iwOKNFBknQ20i"><p>Saul is a great teacher and shows great enthusiasm while teaching. He not only teaches but also loves to give practical tips and tricks on how to be a more effective student.</p></blockquote>
+  </li>
+  <li class="review-entry" aria-label="Review by YanTong Huo">
+    <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote cite="https://share.google/91m5iwOKNFBknQ20i"><p>Saul is one of the most inspiring teachers I have ever met. His passion, encouragement, and especially his guidance on how to create effective presentations have truly inspired me and changed the way I approach my work. Miss you! 💗 ...</p></blockquote>
+  </li>
+  <li class="review-entry" aria-label="Review by Andrew">
+    <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote cite="https://share.google/91m5iwOKNFBknQ20i"><p>Great learning experience with Mr. Saul!</p></blockquote>
+  </li>
+</ul>
+</section>
+<section class="list" aria-labelledby="referencesTitle">
+<div class="list-head"><h2 id="referencesTitle">Professional recommendation</h2></div>
+<a class="reference" href="https://www.linkedin.com/in/seminarschools/overlay/Position/1409449435/treasury/?profileId=ACoAAAoVpaQBwFL59ASEITFxwp8D-hzMxzfApMM" target="_blank" rel="noopener noreferrer">
+<span class="number">01</span><span><h3>LinkedIn recommendation</h3><p>Open the original professional recommendation on LinkedIn.</p></span><span class="arrow" aria-hidden="true">↗</span>
+</a>
+</section>
+</main>
+<script src="/js/theme.js?v=20260710-reviews-zoom-font-a" defer></script>
+<script src="/js/mandala.js?v=sha256-89805d143332" defer></script>
+<script src="/js/indra.js?v=sha256-89805d143332" defer></script>
+<script src="/js/footer.js?v=20260805-predeploy-audit" defer></script>
+<script defer src="/js/site-keyboard-enhancements.js?v=20260725-audit45"></script>
+</body>
+</html>

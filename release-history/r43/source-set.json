@@ -1,0 +1,169 @@
+{
+  "release": "seminar-schools-r44-2026-12-03",
+  "verified_R42_unpacked_archive": {
+    "bytes": 983318072,
+    "sha256": "bf4db515135de78ec22da941c316dcdf50695beb63e0579b39059c27efc13b3a"
+  },
+  "public_path_retention": {
+    "R28_public_paths": 10531,
+    "R38_public_paths": 13844,
+    "R42_public_paths": 14188,
+    "earlier_public_paths_missing_in_R44": 0
+  },
+  "files_inspected": [
+    {
+      "filename": "SeminarSchools_Learning_Modules_Revamp.zip",
+      "library_file_id": "libfile_fde3_f-de9d29ffa28481919ab84e2db10bf618_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 17547830,
+      "sha256": "26d489ead37a60b1b4961e847ae69cb9d416b8395934857e78dd1c470036744a"
+    },
+    {
+      "filename": "SeminarSchools_Learning_Modules_Handoff.zip",
+      "library_file_id": "libfile_fde3_f-4d90e8b71c288191bd3e178dfce6d1cb_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 463393026,
+      "sha256": "c705bf72d2da9945086f0dc0ab2e6d46048021929d0601e382ad511488aac4b4"
+    },
+    {
+      "filename": "SeminarSchools_Mephistodata_2026-12-03_R42_Rebuild_Kit.zip",
+      "library_file_id": "libfile_fde3_f-a1d5d5c61c088191bd99b084242f46e0_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 49851515,
+      "sha256": "28d442a6361aff1b92347ff63c6a6953a46fa2e4d7643f3f555b29b85e4b5446"
+    },
+    {
+      "filename": "SeminarSchools_R41_Polymythcal_2027_Update.zip",
+      "library_file_id": "libfile_fde3_f-c7ea979bbb60819196afa5de86e55be1_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 41046408,
+      "sha256": "c61780b15d215373e887f93be25a72dc87a90b495a396a776420310034c982cc"
+    },
+    {
+      "filename": "SeminarSchools_Mephistodata_2026-12-03_R40_Rebuild_Kit.zip",
+      "library_file_id": "libfile_fde3_f-eeedd09be55881919573f2634fcfaac9_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 15323836,
+      "sha256": "b14fa94b9a5afbfe90fda1c11f5f62f7ab6848c924741113ad4d5c68d2f46ffc"
+    },
+    {
+      "filename": "SeminarSchools_R39_Verified_Rebuild_Kit.zip",
+      "library_file_id": "libfile_fde3_f-5f64592ee2748191aaaa754444f4ac07_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 9598614,
+      "sha256": "2e114380521464d80b2c3f14070125d3fc0e08335d5179a305c1554c2a390a3e"
+    },
+    {
+      "filename": "SeminarSchools_R38_Complete.zip",
+      "library_file_id": "libfile_fde3_f-a601744e1eec8191aa0588799d1e3622_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 508841080,
+      "sha256": "9bdf6604440eba0fc5d2fe65ee3dc411b751dbc4d05693e8eb35642d0f3d367f"
+    },
+    {
+      "filename": "Polymythpersonalitytest_Full_Export_site5_2.zip",
+      "library_file_id": "libfile_fde3_f-c528ad478a688191a6c7eff8cad2ce4a_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 34077790,
+      "sha256": "de18095fbb4244de2daf8cd172d497dbd876473967405ddb79012df7ddf6b111"
+    },
+    {
+      "filename": "SeminarSchools_R37_Verified_Rebuild_Kit.zip",
+      "library_file_id": "libfile_fde3_f-19594963aa008191a80a726e4365432a_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 2663984,
+      "sha256": "00cafda3cf09fea2b8ac2cc812b1a7b1cf585342b280baf70a0a5dc633aa0ff1"
+    },
+    {
+      "filename": "SeminarSchools_R36_Illustrated_Personality_Rebuild_Kit.zip",
+      "library_file_id": "libfile_fde3_f-c50f3dfa0430819181704882df72719a_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 5332139,
+      "sha256": "8d1b04ca147a2e531e3e1a1a5df064110cc54dd8af5a24c68b37aed6525dcb7f"
+    },
+    {
+      "filename": "Grammar_Logic_Complete revised.zip",
+      "library_file_id": "libfile_fde3_f-bbba310f30108191bf6138953c578a73_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 82726616,
+      "sha256": "d3c001c1577b48e4d42202c570434f80be6107fb35f0e0a9903e3d97505dc15f"
+    },
+    {
+      "filename": "SeminarSchools_R34_Grammar_Logic_Rebuild_Kit.zip",
+      "library_file_id": "libfile_fde3_f-caed0f66a9708191b836272a007cfae8_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 2699452,
+      "sha256": "50a40efb19866e002a6ff342e9019d53245bdc7ef197a5989e5c0b90db674b39"
+    },
+    {
+      "filename": "SeminarSchools_R32_Gleaners_Rebuild_Kit.zip",
+      "library_file_id": "libfile_fde3_f-8dec48026140819195b4e71034698dbe_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 3013633,
+      "sha256": "36aaec2607fa4bbb1be71b8946cfad45c617a0abf4ff53bb801cae3b8a0cfd8a"
+    },
+    {
+      "filename": "SeminarSchools_R31_Rebuild_Kit.zip",
+      "library_file_id": "libfile_fde3_f-488946d75f548191a393bd35d9fe67cf_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 38658972,
+      "sha256": "3950819fd12d232a98ba21580753e32679cdcd8cde459e72150d7f5eb28569e1"
+    },
+    {
+      "filename": "SeminarSchools_Mephistodata_2026-12-01_R28.zip",
+      "library_file_id": "libfile_fde3_f-5a48ff17e54081918e27688e971b8100_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 536277294,
+      "sha256": "cd55322d1f1210c5bbd333e12a13a76348f2cfb078713b2c6408f257a7256fc5"
+    },
+    {
+      "filename": "SeminarSchools_Free_Class_Homepage_Update.zip",
+      "library_file_id": "libfile_fde3_f-3e8bcd5ebf308191bebf0482186a35fc_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 35047,
+      "sha256": "6881f31adece3b21e64228e90c7b0c5681c642b1990bd0be220d324843e25e12"
+    },
+    {
+      "filename": "SeminarSchools_Module_Timeline_and_Link_Map.zip",
+      "library_file_id": "libfile_fde3_f-98a084d6424481918034978c45bc447d_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 19016970,
+      "sha256": "7133308eddb63cc47e02e62dcf7c0b74e7598a3fa5b5d79163160fc950b891c8"
+    },
+    {
+      "filename": "SeminarSchools_54_Modules_2026-12-01.zip",
+      "library_file_id": "libfile_fde3_f-01134f30f25c81918c6cc21fc89822d4_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 18636051,
+      "sha256": "6d387c5e29be36588232062f8b5ccf2fc42c5ce698e84faecf8f18a5b42f8c67"
+    },
+    {
+      "filename": "SeminarSchools_All_Work_2026-11-14_Part_1_of_6.zip",
+      "library_file_id": "libfile_fde3_f-08b0551ef0b0819190a92a05888c2118_5304b56f0d00819184fb40e21a34907d",
+      "version": "167",
+      "bytes": 536366012,
+      "sha256": "5e356c413d66c3e18fd849dba86ff7c64c6291e9232b7a4d308435d6c5526e06"
+    },
+    {
+      "filename": "SeminarSchools_Current_Project_Update_3.zip",
+      "library_file_id": "libfile_fde3_f-8f3c4f8ecb788191a017fe05a4f23d9e_5304b56f0d00819184fb40e21a34907d",
+      "version": "4",
+      "bytes": 481368001,
+      "sha256": "2c18f39413191567c802322f98956f22470b148b04d044360b65f9ac9b9dd646"
+    },
+    {
+      "filename": "SeminarSchools_QR_Verification_Kit.zip",
+      "library_file_id": "libfile_fde3_f-0183e7642be081918a8373d2c3975841_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 1395926,
+      "sha256": "835ab6ecb5fb1dd453c724427b45fa3177da63d164bd5af22025359bfc6856b9"
+    },
+    {
+      "filename": "Grammar_Logic_Geometry_Integration_Patch.zip",
+      "library_file_id": "libfile_fde3_f-5a3eb4c57a2c8191adbdb1b29cdf587a_5304b56f0d00819184fb40e21a34907d",
+      "version": "0",
+      "bytes": 9773,
+      "sha256": "12e9caa1ef67d20e6b2e6c974551c0dfaefa4b10bab0cf4db195554666348af5"
+    }
+  ]
+}

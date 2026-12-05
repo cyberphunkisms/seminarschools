@@ -1,0 +1,2216 @@
+{
+  "test_kind": "full-page digital print simulation, final two-page pilots",
+  "physical_paper_test": false,
+  "updated_pdf_count": 9,
+  "qr_page_appearances": 18,
+  "raster_checks": 216,
+  "failures": 0,
+  "all_files_passed": true,
+  "files": [
+    {
+      "file": "private-modules/2/lesson.pdf",
+      "sha256": "0a7727cf06888de6ded0e85ee943ea079f50838c4f48aee3a12ebb5515febd25",
+      "expected": "https://seminarschools.com/modules/2/",
+      "pages": [
+        {
+          "page": 1,
+          "questions": [
+            "1",
+            "2",
+            "3"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "questions": [
+            "4",
+            "5"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "private-modules/2/teacher.pdf",
+      "sha256": "337cb4c542e2081a89ee5c631dfe7cef69a552d87d82cccf96672981fb8eab0f",
+      "expected": "https://seminarschools.com/modules/2/",
+      "pages": [
+        {
+          "page": 1,
+          "questions": [
+            "1",
+            "2",
+            "3"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "questions": [
+            "4",
+            "5"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "private-modules/2/worksheet.pdf",
+      "sha256": "ca4561c26a027f0fe832f4e88db3ae9de2fcf525a1d098841193f9c54921bf4d",
+      "expected": "https://seminarschools.com/modules/2/",
+      "pages": [
+        {
+          "page": 1,
+          "questions": [
+            "1",
+            "2",
+            "3"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "questions": [
+            "4",
+            "5"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/2/"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "private-modules/3/lesson.pdf",
+      "sha256": "b028f65019d95638ade0c810cfaabf6cb8bc6314af9dcb5e443fd409c86692ae",
+      "expected": "https://seminarschools.com/modules/3/",
+      "pages": [
+        {
+          "page": 1,
+          "questions": [
+            "1",
+            "2",
+            "3"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "questions": [
+            "4",
+            "5"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "private-modules/3/teacher.pdf",
+      "sha256": "f911fd58dd906088408787a74eb9c6d6d00c3ce9815d70273ae0ad7897d62d43",
+      "expected": "https://seminarschools.com/modules/3/",
+      "pages": [
+        {
+          "page": 1,
+          "questions": [
+            "1",
+            "2",
+            "3"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "questions": [
+            "4",
+            "5"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "private-modules/3/worksheet.pdf",
+      "sha256": "142e7eaa4ddf24ae687a0cb10332ccaa2070dffd19f9aca3a7f4cce9f40395d2",
+      "expected": "https://seminarschools.com/modules/3/",
+      "pages": [
+        {
+          "page": 1,
+          "questions": [
+            "1",
+            "2",
+            "3"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "questions": [
+            "4",
+            "5"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/3/"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "private-modules/4/lesson.pdf",
+      "sha256": "077fc3e4f1a80c7b72d1240219b483e9ac638a88cd72592c77993df2e57ce52e",
+      "expected": "https://seminarschools.com/modules/4/",
+      "pages": [
+        {
+          "page": 1,
+          "questions": [
+            "1",
+            "2",
+            "3"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "questions": [
+            "4",
+            "5"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "private-modules/4/teacher.pdf",
+      "sha256": "2f01ffea3f96fddd5401bdba9ff79658ee318a7cb2ba3b4d9d8d9494cf3617db",
+      "expected": "https://seminarschools.com/modules/4/",
+      "pages": [
+        {
+          "page": 1,
+          "questions": [
+            "1",
+            "2",
+            "3"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "questions": [
+            "4",
+            "5"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "private-modules/4/worksheet.pdf",
+      "sha256": "6edce43beabd06df7000d1b567824fb52af4559454120e68cf4129dd94c77d7a",
+      "expected": "https://seminarschools.com/modules/4/",
+      "pages": [
+        {
+          "page": 1,
+          "questions": [
+            "1",
+            "2",
+            "3"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "questions": [
+            "4",
+            "5"
+          ],
+          "words_inside_quarter_inch_margins": [],
+          "checks": [
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "100%",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "Letter; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 150,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "MuPDF",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            },
+            {
+              "renderer": "Poppler",
+              "profile": "A4; quarter-inch margins",
+              "dpi": 300,
+              "codes": [
+                "https://seminarschools.com/modules/4/"
+              ],
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

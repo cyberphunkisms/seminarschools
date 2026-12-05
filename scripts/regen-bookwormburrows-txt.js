@@ -261,6 +261,9 @@ function specialStudentSummary(entry){
   ];
 
   if(entry.id === 'mlx-954') return [
+    "The Mindflayer planted an earworm in each hero and takes different forms across stories.",
+    "The choices of heroes and other people can feed the Mindflayer. If you feed it, your own earworm grows stronger too.",
+    "It tempts people to take a reward before doing the work or to win by defeating a weaker argument they invented.",
     "The Marshmellowmonster shows people losing their own judgment and enforcing one approved answer.",
     "Someone may repeat that answer, recruit others to repeat it, or push away people who question it.",
     "The same pattern can take over a person, a group, or the way a place is run.",

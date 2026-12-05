@@ -1,15 +1,15 @@
 {
   "schema": "seminar-schools-audit45-translation-static-v1",
   "release": "audit45",
-  "assertions": 41213,
-  "passed": 41213,
+  "assertions": 42747,
+  "passed": 42747,
   "failed": 0,
   "metrics": {
-    "events": 2086,
+    "events": 2169,
     "event_types": 64,
-    "sources": 779,
-    "french_event_routes": 2086,
-    "french_event_legacy_alias_routes": 32,
+    "sources": 834,
+    "french_event_routes": 2169,
+    "french_event_legacy_alias_routes": 38,
     "leizu_localized_routes": 40,
     "saul_localized_routes": 4,
     "teacher_resources": 648,
@@ -18,13 +18,13 @@
       "fr-CA": 23,
       "mul": 3
     },
-    "methodology_entries": 1277,
+    "methodology_entries": 1288,
     "governed_route_records": 61,
     "event_source_language_counts": {
-      "en-CA": 1421,
-      "und": 577,
       "fr-CA": 62,
-      "mul": 24,
+      "und": 575,
+      "en-CA": 1505,
+      "mul": 25,
       "en-US": 2
     },
     "scrape_cadence": "exactly once weekly"

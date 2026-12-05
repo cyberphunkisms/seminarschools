@@ -83,7 +83,7 @@ for(const lang of requiredLanguages){
   finalDictionaries[lang] = Object.assign({}, dictionaries[lang] || {}, overrides[lang] || {});
 }
 const referenceKeys = Object.keys(finalDictionaries.en).sort();
-assert(referenceKeys.length === 262, `Expected 262 current Leizu keys; found ${referenceKeys.length}.`);
+assert(referenceKeys.length === 263, `Expected 263 current Leizu keys; found ${referenceKeys.length}.`);
 for(const lang of requiredLanguages){
   const keys = Object.keys(finalDictionaries[lang]).sort();
   assert(keys.length === referenceKeys.length, `${lang} dictionary has ${keys.length} keys; English has ${referenceKeys.length}.`);

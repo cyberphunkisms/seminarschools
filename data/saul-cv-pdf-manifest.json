@@ -1,0 +1,346 @@
+{
+  "release": "2026-08-08-front-facing-reader-audit",
+  "status": "active",
+  "source_of_truth": "data/saul-ultimate-school-cv-2026.json",
+  "template": "templates/saul-ultimate-school-cv-template.docx",
+  "application_experience_rows": 37,
+  "application_sections": [
+    16,
+    13,
+    8
+  ],
+  "application_row_leading_points": 12.5,
+  "policy": {
+    "one_edit_rebuilds_every_output": true,
+    "gmail_and_protonmail_differ_only_by_email": true,
+    "role_focused_pdfs_are_distinct_outputs": true,
+    "everything_pdf_contains_application_and_historical_records": true
+  },
+  "application_outputs": [
+    {
+      "edition": "protonmail",
+      "format": "docx",
+      "email": "saulnassau@protonmail.com",
+      "path": "saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-protonmail.docx",
+      "pages": 1,
+      "bytes": 262059,
+      "sha256": "b57578d841226f99bb20fa5f4841ec149343cdec5e5ce66fa3ba78f16e25cfa2"
+    },
+    {
+      "edition": "protonmail",
+      "format": "pdf",
+      "email": "saulnassau@protonmail.com",
+      "path": "saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-protonmail.pdf",
+      "pages": 1,
+      "bytes": 157885,
+      "sha256": "87ef9757e85ec555a220bf45e26db4a06c26f2e98ca02bdf5f7501594d7da3dc"
+    },
+    {
+      "edition": "gmail",
+      "format": "docx",
+      "email": "salarnas@gmail.com",
+      "path": "saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-gmail.docx",
+      "pages": 1,
+      "bytes": 262042,
+      "sha256": "20b5d82e0c84cdaf01c7d8cc7bb5b1be3a4951e0daef7fb63e2a16e48545fd97"
+    },
+    {
+      "edition": "gmail",
+      "format": "pdf",
+      "email": "salarnas@gmail.com",
+      "path": "saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf",
+      "pages": 1,
+      "bytes": 157905,
+      "sha256": "a6b834e935804dddee6431368d4cb15bd700220b18176c1499e22df7e1cb61c9"
+    }
+  ],
+  "modular_outputs": [
+    {
+      "focus": "general",
+      "type": "designed",
+      "path": "saul/downloads/saul-karim-nassau-general-cv.pdf",
+      "pages": 1,
+      "bytes": 49484,
+      "sha256": "a35113535f702c8e7b241ff13bf34e57924b2ac17a5f8e81cef8a9ef080fec4b"
+    },
+    {
+      "focus": "general",
+      "type": "ats",
+      "path": "saul/downloads/saul-karim-nassau-general-cv-ats.pdf",
+      "pages": 1,
+      "bytes": 49468,
+      "sha256": "095aea4f949c2a0ae6dc3aaacb7283f092da8871360a60942a39338fbcc3a927"
+    },
+    {
+      "focus": "general",
+      "type": "text",
+      "path": "saul/downloads/saul-karim-nassau-general-cv.txt",
+      "bytes": 6183,
+      "sha256": "aa1b2b2a901532efcd9458fda1cc8ba23c84bee637c43a0a137f4669ba8514d2"
+    },
+    {
+      "focus": "teaching",
+      "type": "designed",
+      "path": "saul/downloads/saul-karim-nassau-teaching-cv.pdf",
+      "pages": 1,
+      "bytes": 47320,
+      "sha256": "1c260832a7dcf7535f67d533dd04fe3b4592e338a74c2c61d5fb56216ae2823f"
+    },
+    {
+      "focus": "teaching",
+      "type": "ats",
+      "path": "saul/downloads/saul-karim-nassau-teaching-cv-ats.pdf",
+      "pages": 1,
+      "bytes": 47328,
+      "sha256": "0d7e242c640fd177e60c1bd60ba7ee7963c6cc17e7d0b9aa0e1312883334677c"
+    },
+    {
+      "focus": "teaching",
+      "type": "text",
+      "path": "saul/downloads/saul-karim-nassau-teaching-cv.txt",
+      "bytes": 3395,
+      "sha256": "99eb8750438cd690f8d435c033ba6e2b273a8bfbec829245da1591b385737867"
+    },
+    {
+      "focus": "research",
+      "type": "designed",
+      "path": "saul/downloads/saul-karim-nassau-research-cv.pdf",
+      "pages": 1,
+      "bytes": 46850,
+      "sha256": "2564bc74d86c657979725412b815a2fbe4539a1b90243e6ce9efc0f733febc6c"
+    },
+    {
+      "focus": "research",
+      "type": "ats",
+      "path": "saul/downloads/saul-karim-nassau-research-cv-ats.pdf",
+      "pages": 1,
+      "bytes": 46859,
+      "sha256": "fcad1ddfe4bafe1f81aa9d65867f37f0acd3e2f67b8674ffa19a2f1139f8b7d8"
+    },
+    {
+      "focus": "research",
+      "type": "text",
+      "path": "saul/downloads/saul-karim-nassau-research-cv.txt",
+      "bytes": 2507,
+      "sha256": "b5167eb8492beb104bd4c3a00e00bfc450d39fcaceab634f9781140903858243"
+    },
+    {
+      "focus": "programs",
+      "type": "designed",
+      "path": "saul/downloads/saul-karim-nassau-programs-cv.pdf",
+      "pages": 1,
+      "bytes": 47777,
+      "sha256": "e50c29893351b9a6b8d0cd2efcbbe7f1c80acd743805abc84adcd2df49309d48"
+    },
+    {
+      "focus": "programs",
+      "type": "ats",
+      "path": "saul/downloads/saul-karim-nassau-programs-cv-ats.pdf",
+      "pages": 1,
+      "bytes": 47784,
+      "sha256": "ca58dcfae6f2a2bf5df0986251c94ad9a806d25afe76fd0960713896b0b62c4b"
+    },
+    {
+      "focus": "programs",
+      "type": "text",
+      "path": "saul/downloads/saul-karim-nassau-programs-cv.txt",
+      "bytes": 3752,
+      "sha256": "64afa8928f0183813be7bd228ea604ffbe1d13a4c0376b397fe58c5e983eb601"
+    },
+    {
+      "focus": "customer-education",
+      "type": "designed",
+      "path": "saul/downloads/saul-karim-nassau-customer-education-cv.pdf",
+      "pages": 1,
+      "bytes": 47409,
+      "sha256": "e4e96aef062194b3bf7e37ba6bf50fb866b8de5a4401fda6d0b169fece7e3322"
+    },
+    {
+      "focus": "customer-education",
+      "type": "ats",
+      "path": "saul/downloads/saul-karim-nassau-customer-education-cv-ats.pdf",
+      "pages": 1,
+      "bytes": 47405,
+      "sha256": "f49e07abde5adf2558c9e1bcea0f2a5b7f68808a0baac270c45b6466ed7c9460"
+    },
+    {
+      "focus": "customer-education",
+      "type": "text",
+      "path": "saul/downloads/saul-karim-nassau-customer-education-cv.txt",
+      "bytes": 3341,
+      "sha256": "6b35478ed7b0ae502d60116a82d1d09dd64439ac0c335beacc6935a8e8d02f04"
+    },
+    {
+      "focus": "community",
+      "type": "designed",
+      "path": "saul/downloads/saul-karim-nassau-community-cv.pdf",
+      "pages": 1,
+      "bytes": 47815,
+      "sha256": "fe655d0889ada95b963e67c84d1ac89cd37264f0b030d675eb9a969e70c66fdb"
+    },
+    {
+      "focus": "community",
+      "type": "ats",
+      "path": "saul/downloads/saul-karim-nassau-community-cv-ats.pdf",
+      "pages": 1,
+      "bytes": 47813,
+      "sha256": "13c9983935ef1b8d94b67dc88eabd8fd9520b3aa7b3792ca9a1fb206632f3a37"
+    },
+    {
+      "focus": "community",
+      "type": "text",
+      "path": "saul/downloads/saul-karim-nassau-community-cv.txt",
+      "bytes": 3806,
+      "sha256": "6d026d5d3a70ddb4bbf818bec60753bd1d18cb565beffd14b684e291b50fb82a"
+    },
+    {
+      "focus": "volunteer-events",
+      "type": "designed",
+      "path": "saul/downloads/saul-karim-nassau-volunteer-events-cv.pdf",
+      "pages": 1,
+      "bytes": 48121,
+      "sha256": "07e5f77ae59c2c807caf3b844276c30a2c12d0e2f03359b1c60b458b26f80585"
+    },
+    {
+      "focus": "volunteer-events",
+      "type": "ats",
+      "path": "saul/downloads/saul-karim-nassau-volunteer-events-cv-ats.pdf",
+      "pages": 1,
+      "bytes": 48118,
+      "sha256": "9e4e8246ca6cfd34424cb472525ab5b44daf960aac7291e01bcd7f64ed78bba3"
+    },
+    {
+      "focus": "volunteer-events",
+      "type": "text",
+      "path": "saul/downloads/saul-karim-nassau-volunteer-events-cv.txt",
+      "bytes": 4181,
+      "sha256": "01f832f6c6f713f0020cf3f2ffca5a7246601c24277f692c5dbe558938ab5ea7"
+    },
+    {
+      "focus": "hospitality",
+      "type": "designed",
+      "path": "saul/downloads/saul-karim-nassau-hospitality-cv.pdf",
+      "pages": 1,
+      "bytes": 46629,
+      "sha256": "157e906b6b6acc5b76d8ad6aca60fdcbcc4c33e219d294ea1a5613b4094648a5"
+    },
+    {
+      "focus": "hospitality",
+      "type": "ats",
+      "path": "saul/downloads/saul-karim-nassau-hospitality-cv-ats.pdf",
+      "pages": 1,
+      "bytes": 46635,
+      "sha256": "ca5de305d6059fc314091a9cf5fafa60a700bc7b89c38b64c22910309f0ac343"
+    },
+    {
+      "focus": "hospitality",
+      "type": "text",
+      "path": "saul/downloads/saul-karim-nassau-hospitality-cv.txt",
+      "bytes": 2248,
+      "sha256": "857c588959424e7fc4758bad52ee4ccc127290f03f8d52976fb9b2fa146e6509"
+    },
+    {
+      "focus": "arts-culture",
+      "type": "designed",
+      "path": "saul/downloads/saul-karim-nassau-arts-culture-cv.pdf",
+      "pages": 1,
+      "bytes": 47170,
+      "sha256": "16a963e8fc1bedc0eabca39f225abeeb7759c9f3205bdfd13ae201bb41ad54f7"
+    },
+    {
+      "focus": "arts-culture",
+      "type": "ats",
+      "path": "saul/downloads/saul-karim-nassau-arts-culture-cv-ats.pdf",
+      "pages": 1,
+      "bytes": 47167,
+      "sha256": "d3805e8e69a391b101e404d5e565b9b0473250d293daf3436028d577b8d8943e"
+    },
+    {
+      "focus": "arts-culture",
+      "type": "text",
+      "path": "saul/downloads/saul-karim-nassau-arts-culture-cv.txt",
+      "bytes": 2626,
+      "sha256": "286ee558e68161d87650f691e2c585fac4bff9054751ded080821c3eba000a59"
+    },
+    {
+      "focus": "performance",
+      "type": "designed",
+      "path": "saul/downloads/saul-karim-nassau-performance-cv.pdf",
+      "pages": 1,
+      "bytes": 46378,
+      "sha256": "b3e3d32603e8d7a9ce688041a8cc4ba8b79767f373bbf1b690283f40e0ed09d0"
+    },
+    {
+      "focus": "performance",
+      "type": "ats",
+      "path": "saul/downloads/saul-karim-nassau-performance-cv-ats.pdf",
+      "pages": 1,
+      "bytes": 46376,
+      "sha256": "e43c273191c932f7ab66d351e39ab6dae3d94b26c4b319ce68f80ed0364d41f7"
+    },
+    {
+      "focus": "performance",
+      "type": "text",
+      "path": "saul/downloads/saul-karim-nassau-performance-cv.txt",
+      "bytes": 1675,
+      "sha256": "554e135bcdda405ef9a4028e4072d54dad7c7f90c86b78b525165389fed0b2cf"
+    },
+    {
+      "focus": "education",
+      "type": "designed",
+      "path": "saul/downloads/saul-karim-nassau-education-cv.pdf",
+      "pages": 1,
+      "bytes": 46743,
+      "sha256": "2f6ee898362fd7bd4219d654f10bc214e676570291c239eaff8f07fe7426a278"
+    },
+    {
+      "focus": "education",
+      "type": "ats",
+      "path": "saul/downloads/saul-karim-nassau-education-cv-ats.pdf",
+      "pages": 1,
+      "bytes": 46741,
+      "sha256": "c78f3c37e0f0b7b505e24498c3f358374bbbbc2469cf714bf1fd06adae548bb7"
+    },
+    {
+      "focus": "education",
+      "type": "text",
+      "path": "saul/downloads/saul-karim-nassau-education-cv.txt",
+      "bytes": 2227,
+      "sha256": "9675e746e23881480cc222360cf2580803848a1e355a0023c9ce16cfdce881a3"
+    },
+    {
+      "focus": "portfolio",
+      "type": "designed",
+      "path": "saul/downloads/saul-karim-nassau-portfolio-cv.pdf",
+      "pages": 1,
+      "bytes": 49469,
+      "sha256": "c31ab2de37aa65ae851e35df2c64b176866713f80b0ac19843497646d167cc65"
+    },
+    {
+      "focus": "portfolio",
+      "type": "ats",
+      "path": "saul/downloads/saul-karim-nassau-portfolio-cv-ats.pdf",
+      "pages": 1,
+      "bytes": 49454,
+      "sha256": "8ad5d56bc29b71ff0adc4b42a302ae30e492c7692a516321e533303502e8350f"
+    },
+    {
+      "focus": "portfolio",
+      "type": "text",
+      "path": "saul/downloads/saul-karim-nassau-portfolio-cv.txt",
+      "bytes": 5961,
+      "sha256": "5014ed6ddf70e03513d380e94d01a146936b19f7614df0c8cedc1e1211cf5a0a"
+    }
+  ],
+  "everything_output": {
+    "path": "saul/downloads/saul-karim-nassau-complete-career-archive-cv.pdf",
+    "pages": 5,
+    "bytes": 63785,
+    "sha256": "555440b5bd805269575ceaf1d6f8634275d60616404fde3999eef28461e65aef"
+  },
+  "bundle": {
+    "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip",
+    "bytes": 1749136,
+    "sha256": "b5ed773875831f0777d850ff1871b0934653d36c215b8d65ae2bce53a9849c4b"
+  }
+}

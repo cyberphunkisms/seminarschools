@@ -1560,5 +1560,306 @@
     "full_site_release_certified": false,
     "deployed": false,
     "external_host_automatic_invocation_verified": false
+  },
+  "bbinvite_questions_2026_11_19": {
+    "scope": "Clarify the twenty First Letters and nested hero prompts while preserving the invitation design, saved answers and state; restore structured-handoff routing precedence.",
+    "source_paths": [
+      "bbinvite/letters.json",
+      "bbinvite/index.html",
+      "bbinvite/letters/index.html",
+      "bbinvite/experience.js"
+    ],
+    "handoff_fix": "scripts/lib/bb-session-context.js",
+    "input_versions": {
+      "master": 144,
+      "continuation": 9,
+      "website": 20
+    },
+    "result_versions": {
+      "master": 145,
+      "continuation": 10,
+      "website": 21
+    },
+    "checks": "scripts/reports/bb-illustration-context-2026-11-19.json",
+    "private_review": "UPDATE_SOURCES/BBINVITE_QUESTIONS_2026-11-19/REVISION.md",
+    "accepted_campaign_state_changed": false,
+    "full_site_release_certified": false,
+    "deployed": false,
+    "external_host_automatic_invocation_verified": false
+  },
+  "teacher_resources_organization_2026_11_20": {
+    "scope": "Place AI Teacher Resources within Teacher Resources; preserve project descriptions and all prior content.",
+    "source_paths": [
+      "index.html",
+      "teacherresources/index.html",
+      "aitr/index.html",
+      "js/footer.js",
+      "data/project-catalogue/teaching.json",
+      "scripts/build-project-catalogue.js",
+      "css/project-catalogue.css",
+      "projects/index.html",
+      "projects/teaching/index.html",
+      "scripts/verify-home-map.js",
+      "scripts/verify-home-map-browser.js"
+    ],
+    "input_versions": {
+      "master": 145,
+      "continuation": 10,
+      "website": 21
+    },
+    "result_versions": {
+      "master": 146,
+      "continuation": 11,
+      "website": 22
+    },
+    "project_descriptions_rewritten": false,
+    "campaign_state_changed": false,
+    "deployed": false,
+    "full_site_release_certified": false
+  },
+  "homepage_web_hierarchy_2026_11_20": {
+    "scope": "Add nested categories and project families to the first-page web, generated from the current catalogue; preserve all project destinations and prior content.",
+    "source_paths": [
+      "index.html",
+      "css/seminar-schools-home.css",
+      "js/homepage-web.js",
+      "scripts/lib/homepage-web-data.js",
+      "scripts/build-project-catalogue.js",
+      "scripts/verify-home-map.js",
+      "scripts/verify-home-map-browser.js"
+    ],
+    "input_versions": {
+      "master": 146,
+      "continuation": 11,
+      "website": 22
+    },
+    "result_versions": {
+      "master": 147,
+      "continuation": 12,
+      "website": 23
+    },
+    "catalogue_summaries_rewritten": false,
+    "campaign_state_changed": false,
+    "deployed": false,
+    "full_site_release_certified": false
+  },
+  "ml_star_cl_completion_2026_11_21": {
+    "scope": "Define completion and continuation of numbered Componentlist assignments in Methodologylist PM6 and synchronize its current mirrors and indexes.",
+    "authority": "UPDATE_SOURCES/ML_STAR_CL_COMPLETION_2026-11-21.md",
+    "canonical_owner": "polymyth/methodologylist/index.html#methodology-pm6-componentlists-t1-t5-tier-ranking-the-non-cl-vs-cl-half-of-the-build-cyc-ef2907bf",
+    "input_versions": {
+      "canonical_source": 147,
+      "continuation_2": 12
+    },
+    "result_versions": {
+      "canonical_source": 148,
+      "continuation_2": 13
+    },
+    "input_package_manifest_sha256": "914eca4896b7ffc52d6d0e1b8998ba5e72e1c10d4f87b904557c550be0a2f7bd",
+    "source_paths": [
+      "UPDATE_SOURCES/ML_STAR_CL_COMPLETION_2026-11-21.md",
+      "hf_export/data/all_meaninglib_rows.jsonl",
+      "hf_export/data/manifest/manifest.jsonl",
+      "hf_export/data/ml/methodologylist.jsonl",
+      "hf_export/data/ml/sections/methodology.jsonl",
+      "hf_export/reports/meaninglib_search_verify_report.md",
+      "hf_export/reports/search_report.md",
+      "hf_export/reports/verification_report.md",
+      "hf_export/search/meaninglib_search_index.json",
+      "polymyth/concordance/concordance-index.json",
+      "polymyth/manifest.txt",
+      "polymyth/methodologylist-methodology.txt",
+      "polymyth/methodologylist.txt",
+      "polymyth/methodologylist/index.html",
+      "polymyth/methodologylist/methodology/index.html",
+      "public/polymyth/concordance/concordance-index.json",
+      "public/polymyth/manifest.txt",
+      "public/polymyth/methodologylist-methodology.txt",
+      "public/polymyth/methodologylist.txt",
+      "public/polymyth/methodologylist/index.html",
+      "public/polymyth/methodologylist/methodology/index.html"
+    ],
+    "deployed": false,
+    "full_release_certified": false,
+    "account_memory_changed": false
+  },
+  "dm_time_and_world_2026_11_21": {
+    "id": "dm-time-and-world-2026-11-21",
+    "base_source_library_version": 148,
+    "result_source_library_version": 149,
+    "continuation_version": 14,
+    "checkpoint_version": 21,
+    "rules_edition": "0.3.34",
+    "mode": "god_mode",
+    "restart": "first origin and residence setup, no accepted choices",
+    "source_record": "UPDATE_SOURCES/DM_TIME_AND_WORLD_2026-11-21/source-and-decisions.json",
+    "validation": "UPDATE_SOURCES/DM_TIME_AND_WORLD_2026-11-21/checks/acceptance.json",
+    "operating_amendments": 26,
+    "research_lessons_covered": 72,
+    "short_lessons_covered": 8,
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped canonical DM update; unrelated project bytes and archive layers preserved. Full project restoration and balance are not recertified."
+  },
+  "generated_at": "2026-11-23T23:31:06.277824+00:00",
+  "dm_resume_metadata_correction_2026_11_21": {
+    "id": "dm-resume-metadata-correction-2026-11-21",
+    "base_source_library_version": 149,
+    "result_source_library_version": 150,
+    "continuation_version": 15,
+    "checkpoint_version": 22,
+    "rules_edition": "0.3.34",
+    "record": "UPDATE_SOURCES/DM_TIME_AND_WORLD_2026-11-21/resume-metadata-correction/record.json",
+    "scope": "Resume metadata and exact opening hash binding only; rule and scene bytes unchanged."
+  },
+  "dm_founding_decisions_2026_11_21": {
+    "id": "dm-founding-decisions-2026-11-21",
+    "base_source_library_version": 150,
+    "result_source_library_version": 151,
+    "continuation_version": 16,
+    "checkpoint_version": 23,
+    "rules_edition": "0.3.35",
+    "mode": "god_mode",
+    "restart": "Unanswered first founding episode, solo; no accepted choices",
+    "source_record": "UPDATE_SOURCES/DM_FOUNDING_DECISIONS_2026-11-21/critique-and-revision.json",
+    "validation": "UPDATE_SOURCES/DM_FOUNDING_DECISIONS_2026-11-21/checks/acceptance.json",
+    "operating_amendments_added": 7,
+    "prior_research_rules_preserved": 26,
+    "scene_recipe_paragraphs_reconciled": 10,
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped canonical DM rule, current scene, bounded resolver and checkpoint update; unrelated work and earlier source paths preserved. Full project restoration and campaign balance are not recertified."
+  },
+  "dm_causal_review_2026_11_21": {
+    "id": "dm-causal-review-2026-11-21",
+    "base_source_library_version": 151,
+    "result_source_library_version": 152,
+    "continuation_version": 17,
+    "checkpoint_version": 24,
+    "rules_edition": "0.3.36",
+    "mode": "god_mode",
+    "restart": "Unanswered first founding episode, solo; no accepted choices",
+    "source_record": "UPDATE_SOURCES/DM_CAUSAL_REVIEW_2026-11-21/critique-and-revision.json",
+    "validation": "UPDATE_SOURCES/DM_CAUSAL_REVIEW_2026-11-21/checks/acceptance.json",
+    "operating_amendments_added": 5,
+    "prior_research_rules_preserved": 26,
+    "scene_recipe_paragraphs_reconciled": 1,
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped canonical DM rule, current scene, bounded resolver and checkpoint update; unrelated work and earlier source paths preserved. Full project restoration and campaign balance are not recertified."
+  },
+  "dm_clear_opening_2026_11_21": {
+    "id": "dm-clear-opening-2026-11-21",
+    "base_source_library_version": 152,
+    "result_source_library_version": 153,
+    "continuation_version": 18,
+    "checkpoint_version": 25,
+    "rules_edition": "0.3.37",
+    "mode": "god_mode",
+    "restart": "Unanswered first founding episode, solo; no accepted choices",
+    "source_record": "UPDATE_SOURCES/DM_CLEAR_OPENING_2026-11-21/critique-and-revision.json",
+    "validation": "UPDATE_SOURCES/DM_CLEAR_OPENING_2026-11-21/checks/acceptance.json",
+    "operating_amendments_added": 1,
+    "prior_research_rules_preserved": 26,
+    "owner_paragraphs_reconciled": 6,
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped canonical DM rule, English scene, source-binding checks and checkpoint update; resolver mechanics unchanged; unrelated work and earlier source paths preserved. Full project restoration and campaign balance are not recertified."
+  },
+  "dm_sprite_plus_2026_11_23": {
+    "id": "dm-sprite-plus-2026-11-23",
+    "base_source_library_version": 153,
+    "result_source_library_version": 154,
+    "continuation_version": 19,
+    "checkpoint_version": 26,
+    "rules_edition": "0.3.38",
+    "mode": "god_mode",
+    "restart": "Unanswered solo founding episode, restart 19",
+    "source_record": "UPDATE_SOURCES/DM_SPRITE_PLUS_2026-11-23/critique-and-revision.json",
+    "validation": "UPDATE_SOURCES/DM_SPRITE_PLUS_2026-11-23/checks/acceptance.json",
+    "opening_sha256": "71cbba55e301ccf96f3367d7333588ac6f6e654b2d5e374845157c98ffb2d926",
+    "operating_amendments_added": 3,
+    "active_languages": [
+      "en"
+    ],
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped DM rules, setting, staffing, provisions and English GOD MODE opening. The cases exercise the prepared opening and do not constitute a full campaign trial, website release or deployment."
+  },
+  "dm_landscape_2026_11_23": {
+    "id": "dm-landscape-2026-11-23",
+    "base_source_library_version": 154,
+    "result_source_library_version": 155,
+    "continuation_version": 20,
+    "checkpoint_version": 27,
+    "rules_edition": "0.3.39",
+    "mode": "god_mode",
+    "restart": "Unanswered solo founding episode, restart 20",
+    "source_record": "UPDATE_SOURCES/DM_LANDSCAPE_2026-11-23/critique-and-revision.json",
+    "validation": "UPDATE_SOURCES/DM_LANDSCAPE_2026-11-23/checks/acceptance.json",
+    "opening_sha256": "6dd980f501c6181b9928918a0bf45504c0397614c424ccd3c896e3b6f0f3a232",
+    "operating_amendments_added": 3,
+    "active_languages": [
+      "en"
+    ],
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped DM rules and English GOD MODE opening. Terrain is conveyed orally, work proceeds before the provisional dawn plan, and what people actually learn is reviewed before departure. Verification covers the prepared opening and its bounded decisions."
+  },
+  "dm_opening_voice_2026_11_23": {
+    "id": "dm-opening-voice-2026-11-23",
+    "base_source_library_version": 155,
+    "result_source_library_version": 156,
+    "continuation_version": 21,
+    "checkpoint_version": 28,
+    "rules_edition": "0.3.40",
+    "mode": "god_mode",
+    "restart": "Unanswered solo founding episode, restart 21",
+    "source_record": "UPDATE_SOURCES/DM_OPENING_VOICE_2026-11-23/critique-and-revision.json",
+    "validation": "UPDATE_SOURCES/DM_OPENING_VOICE_2026-11-23/checks/acceptance.json",
+    "opening_sha256": "46d06e8edb7790c39cb9f3dbaf910934cfbf8cf2bd29b73669880e14fed9c157",
+    "operating_amendments_added": 1,
+    "active_languages": [
+      "en"
+    ],
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped DM rules and English GOD MODE opening. Players enter through the spoken scene before any technical preview. The dusk report and review before departure carry forward. Verification covers the prepared opening and its bounded decisions."
+  },
+  "bb_rainbow_ship_first_journey_2026_11_26": {
+    "date": "2026-11-26",
+    "scope": "Reusable Bookworm Burrows first-journey sequence, choice-based Mindflayer feeding, visual continuity, and campaign handoff.",
+    "rules": [
+      "dm-115",
+      "mlx-954",
+      "dim-034",
+      "dm-011",
+      "char-006",
+      "dm-119"
+    ],
+    "authority_record": "UPDATE_SOURCES/BB_RAINBOW_SHIP_FIRST_JOURNEY_2026-11-26/source-and-decisions.json",
+    "source_predecessor_version": 162,
+    "source_successor_version": 163,
+    "website_predecessor_version": 26,
+    "target_website_version": 27,
+    "source_archive_verified": true,
+    "accepted_campaign_changes": 0,
+    "deployment_performed": false,
+    "full_release_certified": false,
+    "complete_account_wide_conversation_inventory_verified": false
   }
 }

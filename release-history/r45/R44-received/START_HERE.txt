@@ -1,0 +1,14 @@
+SEMINAR SCHOOLS R44 | 80-MINUTE TUTORING
+December 3, 2026 Toronto
+
+Read SITE_AUDIT.md for the included projects, checks and publication status.
+
+1. Extract this download into a new private folder.
+2. On Windows, run Extract-Windows.cmd. On macOS, run Extract-macOS.command.
+   You can also run node Restore_Website.cjs in that folder. It uses Node.js 24.
+3. Unzip SeminarSchools_R44_Website.zip and open CURRENT_README.txt.
+   The public website is in public/. The editable sources and protected lessons
+   are included in the project folder. Keep the project folder private.
+
+A Zstandard-capable archive utility can also unpack the .zip.zst source directly.
+The verified inner ZIP digest is in PACKAGE_INFO.json.

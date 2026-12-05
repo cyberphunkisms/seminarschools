@@ -1,0 +1,3879 @@
+{
+  "subjects": {
+    "english": {
+      "label": "English",
+      "color": "#84afff"
+    },
+    "esl": {
+      "label": "ESL",
+      "color": "#5ee6c7"
+    },
+    "history": {
+      "label": "History",
+      "color": "#f5b96c"
+    },
+    "philosophy": {
+      "label": "Philosophy",
+      "color": "#c0a6ff"
+    },
+    "politics": {
+      "label": "Politics and Civics",
+      "color": "#ff8c9b"
+    },
+    "law": {
+      "label": "Law",
+      "color": "#f1a3d8"
+    },
+    "economics": {
+      "label": "Economics",
+      "color": "#a2dc75"
+    },
+    "sociology": {
+      "label": "Sociology",
+      "color": "#78d0f3"
+    },
+    "anthropology": {
+      "label": "Anthropology",
+      "color": "#e8d48a"
+    },
+    "psychology": {
+      "label": "Psychology",
+      "color": "#c9d385"
+    },
+    "media": {
+      "label": "Media Studies",
+      "color": "#ffa589"
+    },
+    "art": {
+      "label": "Visual Art",
+      "color": "#d6a0f8"
+    },
+    "science": {
+      "label": "Science",
+      "color": "#91bda4"
+    }
+  },
+  "periods": [
+    {
+      "id": "ancient",
+      "label": "Ancient world",
+      "caption": "Before 500 CE",
+      "from": -100000,
+      "to": 499
+    },
+    {
+      "id": "medieval",
+      "label": "500 to 1499",
+      "caption": "",
+      "from": 500,
+      "to": 1499
+    },
+    {
+      "id": "early-modern",
+      "label": "1500 to 1799",
+      "caption": "",
+      "from": 1500,
+      "to": 1799
+    },
+    {
+      "id": "nineteenth-century",
+      "label": "1800 to 1899",
+      "caption": "Nineteenth century",
+      "from": 1800,
+      "to": 1899
+    },
+    {
+      "id": "early-twentieth",
+      "label": "1900 to 1949",
+      "caption": "First half of the twentieth century",
+      "from": 1900,
+      "to": 1949
+    },
+    {
+      "id": "late-twentieth",
+      "label": "1950 to 1999",
+      "caption": "Second half of the twentieth century",
+      "from": 1950,
+      "to": 1999
+    },
+    {
+      "id": "present",
+      "label": "2000 onward",
+      "caption": "Twenty-first century",
+      "from": 2000,
+      "to": 2200
+    }
+  ],
+  "entries": [
+    {
+      "id": "1",
+      "subject": "english",
+      "slug": "ran",
+      "title": "Ran",
+      "subjects": [
+        "english",
+        "media"
+      ],
+      "anchors": [
+        {
+          "start": 1501,
+          "label": "Feudal Japan as depicted in Ran",
+          "kind": "setting",
+          "source": {
+            "title": "Criterion film notes",
+            "url": "https://www.criterion.com/films/754-ran"
+          },
+          "end": 1600,
+          "precision": "century",
+          "display": "16th century",
+          "primary": true
+        },
+        {
+          "start": 1985,
+          "label": "Release of Ran",
+          "kind": "publication",
+          "source": {
+            "title": "Criterion film notes",
+            "url": "https://www.criterion.com/films/754-ran"
+          }
+        }
+      ],
+      "description": "Follow the arrow through the scene and explain how movement changes its meaning.",
+      "work": [
+        "Ran",
+        "Composing Movement"
+      ],
+      "skills": [
+        "Symbolism",
+        "Foreshadowing",
+        "Film analysis"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/1/",
+      "target": "1",
+      "route": "/modules/english/ran",
+      "search": "ran follow the arrow through the scene and explain how movement changes its meaning. /modules/english/ran english media studies ran composing movement symbolism foreshadowing film analysis eng4u ib english a feudal japan as depicted in ran release of ran"
+    },
+    {
+      "id": "2",
+      "subject": "english",
+      "slug": "mad-men-its-toasted",
+      "title": "Mad Men · It’s Toasted",
+      "subjects": [
+        "english",
+        "media"
+      ],
+      "anchors": [
+        {
+          "start": 1917,
+          "label": "Lucky Strike newspaper advertisement uses “It’s Toasted”",
+          "kind": "artifact",
+          "source": {
+            "title": "Red Bank Register, June 6, 1917",
+            "url": "https://www.njhistorical.org/uploads/Red_Bank/Newspapers/Red_Bank_Register/1910s/1917/1917-06-06.pdf#page=6"
+          },
+          "display": "6 June 1917",
+          "primary": true,
+          "month": 6,
+          "day": 6
+        },
+        {
+          "start": 1960,
+          "label": "Madison Avenue setting of the fictional pitch",
+          "kind": "setting",
+          "source": {
+            "title": "AMC production announcement",
+            "url": "https://www.amcglobalmedia.com/2006/04/20/amc-starts-production-of-original-pilot-mad-men-in-new-york-city-and-announces-casting/"
+          },
+          "precision": "approximate",
+          "display": "c. 1960"
+        }
+      ],
+      "description": "Work out what the slogan invites an audience to believe. Compare the pitch with an ad from 1917.",
+      "work": [
+        "Mad Men"
+      ],
+      "skills": [
+        "Persuasion",
+        "Implied claims",
+        "Media literacy"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/2/",
+      "target": "2",
+      "route": "/modules/english/mad-men-its-toasted",
+      "search": "mad men · it’s toasted work out what the slogan invites an audience to believe. compare the pitch with an ad from 1917. /modules/english/mad-men-its-toasted english media studies mad men persuasion implied claims media literacy eng4u ib english a lucky strike newspaper advertisement uses “it’s toasted” madison avenue setting of the fictional pitch"
+    },
+    {
+      "id": "3",
+      "subject": "english",
+      "slug": "children-of-heaven-finish-line",
+      "title": "Children of Heaven · The finish line",
+      "subjects": [
+        "english",
+        "media"
+      ],
+      "anchors": [
+        {
+          "start": 1997,
+          "label": "Release of Children of Heaven",
+          "kind": "publication",
+          "source": {
+            "title": "Miramax film record",
+            "url": "https://www.miramax.com/movie/children-of-heaven/"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Read a school race through the crowd’s point of view and the runner’s. The scene does not specify a year.",
+      "work": [
+        "Children of Heaven"
+      ],
+      "skills": [
+        "Inference",
+        "Point of view",
+        "Film analysis"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/3/",
+      "target": "3",
+      "route": "/modules/english/children-of-heaven-finish-line",
+      "search": "children of heaven · the finish line read a school race through the crowd’s point of view and the runner’s. the scene does not specify a year. /modules/english/children-of-heaven-finish-line english media studies children of heaven inference point of view film analysis eng4u ib english a release of children of heaven"
+    },
+    {
+      "id": "4",
+      "subject": "english",
+      "slug": "derry-girls-blackboard",
+      "title": "Derry Girls · What gets written on the board",
+      "subjects": [
+        "english",
+        "politics",
+        "sociology"
+      ],
+      "anchors": [
+        {
+          "start": 1989,
+          "label": "Northern Ireland’s integrated education framework",
+          "kind": "event",
+          "source": {
+            "title": "Department of Education, Vision 2030, p. 5",
+            "url": "https://www.education-ni.gov.uk/sites/default/files/2025-06/Vision%202030%20A%20Strategy%20for%20Integrated%20Education%202025%20to%202030.PDF#page=5"
+          }
+        },
+        {
+          "start": 1990,
+          "label": "Northern Ireland setting of the fictional school workshop",
+          "kind": "setting",
+          "source": {
+            "title": "Sky programme listing, Channel 4",
+            "url": "https://www.sky.com/watch/series/d90f9e4d-586b-4ab0-bb34-5637949bcb41/season-2"
+          },
+          "end": 1999,
+          "precision": "decade",
+          "display": "1990s",
+          "primary": true
+        }
+      ],
+      "description": "Sort what the class puts on the board into observations, rumours and generalizations. Redesign the question the teacher asks.",
+      "work": [
+        "Derry Girls"
+      ],
+      "skills": [
+        "Evidence",
+        "Generalization",
+        "Media literacy"
+      ],
+      "courses": [
+        "ENG4U",
+        "CHV2O",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/4/",
+      "target": "4",
+      "route": "/modules/english/derry-girls-blackboard",
+      "search": "derry girls · what gets written on the board sort what the class puts on the board into observations, rumours and generalizations. redesign the question the teacher asks. /modules/english/derry-girls-blackboard english politics and civics sociology derry girls evidence generalization media literacy eng4u chv2o ib english a northern ireland’s integrated education framework northern ireland setting of the fictional school workshop"
+    },
+    {
+      "id": "5",
+      "subject": "english",
+      "slug": "spider-man-2-train",
+      "title": "Spider-Man 2 · Who saves whom?",
+      "subjects": [
+        "english",
+        "art",
+        "media"
+      ],
+      "anchors": [
+        {
+          "start": 1475,
+          "label": "A late fifteenth-century painting supplies the visual comparison",
+          "kind": "artifact",
+          "source": {
+            "title": "National Gallery collection record",
+            "url": "https://www.nationalgallery.org.uk/paintings/antonello-da-messina-christ-crucified"
+          },
+          "precision": "approximate",
+          "display": "c. 1475",
+          "primary": true
+        },
+        {
+          "start": 2004,
+          "label": "Release of Spider-Man 2",
+          "kind": "publication",
+          "source": {
+            "title": "Sony Pictures film record",
+            "url": "https://www.sonypictures.com/movies/spiderman2"
+          }
+        }
+      ],
+      "description": "Compare the train scene with a painting, then decide what makes a visual echo an allusion.",
+      "work": [
+        "Spider-Man 2"
+      ],
+      "skills": [
+        "Allusion",
+        "Composition",
+        "Film analysis"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/5/",
+      "target": "5",
+      "route": "/modules/english/spider-man-2-train",
+      "search": "spider-man 2 · who saves whom? compare the train scene with a painting, then decide what makes a visual echo an allusion. /modules/english/spider-man-2-train english visual art media studies spider-man 2 allusion composition film analysis eng4u ib english a a late fifteenth-century painting supplies the visual comparison release of spider-man 2"
+    },
+    {
+      "id": "6",
+      "subject": "history",
+      "slug": "vikings-encounter-on-the-shore",
+      "title": "Vikings · An encounter on the shore",
+      "subjects": [
+        "history",
+        "english",
+        "media"
+      ],
+      "anchors": [
+        {
+          "start": 789,
+          "label": "Early Northmen encounter recorded in Wessex",
+          "kind": "event",
+          "source": {
+            "title": "English Heritage, the Viking raid",
+            "url": "https://www.english-heritage.org.uk/visit/places/lindisfarne-priory/History/viking-raid/"
+          },
+          "precision": "approximate",
+          "display": "c. 789",
+          "primary": true
+        },
+        {
+          "start": 793,
+          "label": "Lindisfarne raid, a separate historical comparison",
+          "kind": "event",
+          "source": {
+            "title": "English Heritage, the Viking raid",
+            "url": "https://www.english-heritage.org.uk/visit/places/lindisfarne-priory/History/viking-raid/"
+          }
+        }
+      ],
+      "description": "Compare what each side hears in a dramatized Northumbrian encounter with surviving accounts. Neither historical marker dates the episode’s fictional conversation.",
+      "work": [
+        "Vikings"
+      ],
+      "skills": [
+        "Inference",
+        "Historical evidence",
+        "Point of view"
+      ],
+      "courses": [
+        "ENG4U",
+        "CHW3M",
+        "IB History",
+        "IB TOK"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/6/",
+      "target": "6",
+      "route": "/modules/history/vikings-encounter-on-the-shore",
+      "search": "vikings · an encounter on the shore compare what each side hears in a dramatized northumbrian encounter with surviving accounts. neither historical marker dates the episode’s fictional conversation. /modules/history/vikings-encounter-on-the-shore history english media studies vikings inference historical evidence point of view eng4u chw3m ib history ib tok early northmen encounter recorded in wessex lindisfarne raid, a separate historical comparison"
+    },
+    {
+      "id": "7",
+      "subject": "philosophy",
+      "slug": "moses-and-the-tablets",
+      "title": "Moses and the tablets",
+      "subjects": [
+        "philosophy",
+        "english",
+        "law"
+      ],
+      "anchors": [
+        {
+          "start": -400,
+          "label": "Plato’s Laws, the philosophical text used in the module",
+          "kind": "artifact",
+          "source": {
+            "title": "Stanford Encyclopedia of Philosophy, Plato’s late dialogues",
+            "url": "https://plato.stanford.edu/archives/spr2026/entries/plato/index.html"
+          },
+          "end": -301,
+          "precision": "century",
+          "display": "4th century BCE",
+          "primary": true
+        },
+        {
+          "start": 1956,
+          "label": "Film adaptation The Ten Commandments",
+          "kind": "publication",
+          "source": {
+            "title": "AFI Catalog film record",
+            "url": "https://catalog.afi.com/Catalog/moviedetails/52028"
+          }
+        },
+        {
+          "start": 1981,
+          "label": "Film parody in History of the World, Part I",
+          "kind": "publication",
+          "source": {
+            "title": "American Film Institute film record",
+            "url": "https://watch.afi.com/movie/history-of-the-world-part-i"
+          }
+        }
+      ],
+      "description": "Compare how a text and two films handle rules and authority. The Exodus narrative is shown without a claimed historical year.",
+      "work": [
+        "The Ten Commandments",
+        "History of the World, Part I",
+        "Plato’s Laws"
+      ],
+      "skills": [
+        "Parody",
+        "Authority",
+        "Applying rules"
+      ],
+      "courses": [
+        "ENG4U",
+        "HZT4U",
+        "IB Philosophy",
+        "IB TOK"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/7/",
+      "target": "7",
+      "route": "/modules/philosophy/moses-and-the-tablets",
+      "search": "moses and the tablets compare how a text and two films handle rules and authority. the exodus narrative is shown without a claimed historical year. /modules/philosophy/moses-and-the-tablets philosophy english law the ten commandments history of the world, part i plato’s laws parody authority applying rules eng4u hzt4u ib philosophy ib tok plato’s laws, the philosophical text used in the module film adaptation the ten commandments film parody in history of the world, part i"
+    },
+    {
+      "id": "8",
+      "subject": "history",
+      "slug": "black-panther-museum",
+      "title": "Black Panther · What the label can’t tell you",
+      "subjects": [
+        "history",
+        "politics",
+        "art"
+      ],
+      "anchors": [
+        {
+          "start": 1897,
+          "label": "British forces take the objects identified in the museum’s account",
+          "kind": "event",
+          "source": {
+            "title": "Horniman Museum return statement",
+            "url": "https://www.horniman.ac.uk/story/six-objects-to-return-to-nigeria-as-horniman-formally-transfers-ownership-of-benin-bronzes/"
+          },
+          "primary": true
+        },
+        {
+          "start": 2022,
+          "label": "Horniman Museum transfers ownership of 72 objects to Nigeria",
+          "kind": "event",
+          "source": {
+            "title": "Horniman Museum return statement",
+            "url": "https://www.horniman.ac.uk/story/six-objects-to-return-to-nigeria-as-horniman-formally-transfers-ownership-of-benin-bronzes/"
+          }
+        }
+      ],
+      "description": "Use a fictional museum exchange to examine the provenance of actual objects.",
+      "work": [
+        "Black Panther"
+      ],
+      "skills": [
+        "Provenance",
+        "Ownership",
+        "Historical evidence"
+      ],
+      "courses": [
+        "ENG4U",
+        "HSC4M",
+        "CHY4U",
+        "IB Global Politics"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/8/",
+      "target": "8",
+      "route": "/modules/history/black-panther-museum",
+      "search": "black panther · what the label can’t tell you use a fictional museum exchange to examine the provenance of actual objects. /modules/history/black-panther-museum history politics and civics visual art black panther provenance ownership historical evidence eng4u hsc4m chy4u ib global politics british forces take the objects identified in the museum’s account horniman museum transfers ownership of 72 objects to nigeria"
+    },
+    {
+      "id": "9",
+      "subject": "law",
+      "slug": "the-castle-courtroom",
+      "title": "The Castle · From a feeling to an argument",
+      "subjects": [
+        "law",
+        "philosophy",
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 1901,
+          "label": "Australian Constitution comes into force",
+          "kind": "event",
+          "source": {
+            "title": "Australian Federal Register of Legislation",
+            "url": "https://www.legislation.gov.au/constitution"
+          },
+          "display": "1 January 1901",
+          "primary": true,
+          "month": 1,
+          "day": 1
+        },
+        {
+          "start": 1992,
+          "label": "Mabo (No 2), a decision invoked by the fictional lawyer",
+          "kind": "event",
+          "source": {
+            "title": "High Court of Australia, Chief Justice French’s account of native title",
+            "url": "https://www.hcourt.gov.au/sites/default/files/assets/publications/speeches/former-justices/frenchcj/frenchcj100ct08.pdf#page=12"
+          }
+        },
+        {
+          "start": 1997,
+          "label": "Release of The Castle",
+          "kind": "publication",
+          "source": {
+            "title": "Australian Centre for the Moving Image collection",
+            "url": "https://www.acmi.net.au/works/86581--the-castle/"
+          }
+        }
+      ],
+      "description": "Turn the fictional lawyer’s sense of fairness into an argument a judge can assess.",
+      "work": [
+        "The Castle"
+      ],
+      "skills": [
+        "Register",
+        "Applying rules",
+        "Argument"
+      ],
+      "courses": [
+        "CLN4U",
+        "ENG4U",
+        "IB Philosophy"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/9/",
+      "target": "9",
+      "route": "/modules/law/the-castle-courtroom",
+      "search": "the castle · from a feeling to an argument turn the fictional lawyer’s sense of fairness into an argument a judge can assess. /modules/law/the-castle-courtroom law philosophy english the castle register applying rules argument cln4u eng4u ib philosophy australian constitution comes into force mabo (no 2), a decision invoked by the fictional lawyer release of the castle"
+    },
+    {
+      "id": "10",
+      "subject": "history",
+      "slug": "battle-of-the-milvian-bridge",
+      "title": "The Battle of the Milvian Bridge",
+      "subjects": [
+        "history",
+        "english",
+        "philosophy"
+      ],
+      "anchors": [
+        {
+          "start": 312,
+          "label": "Battle between Constantine and Maxentius",
+          "kind": "event",
+          "source": {
+            "title": "Getty historical event record",
+            "url": "https://www.getty.edu/cona/CONAIconographyRecord.aspx?iconid=901000914"
+          },
+          "display": "28 October 312",
+          "primary": true,
+          "month": 10,
+          "day": 28
+        }
+      ],
+      "description": "Compare two readings of a prophecy, then check the animation against two ancient accounts.",
+      "work": [
+        "Extra History",
+        "Battle of the Milvian Bridge"
+      ],
+      "skills": [
+        "Ambiguity",
+        "Corroboration",
+        "Historical evidence"
+      ],
+      "courses": [
+        "CHW3M",
+        "IB History"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/10/",
+      "target": "10",
+      "route": "/modules/history/battle-of-the-milvian-bridge",
+      "search": "the battle of the milvian bridge compare two readings of a prophecy, then check the animation against two ancient accounts. /modules/history/battle-of-the-milvian-bridge history english philosophy extra history battle of the milvian bridge ambiguity corroboration historical evidence chw3m ib history battle between constantine and maxentius"
+    },
+    {
+      "id": "11",
+      "subject": "history",
+      "slug": "history-of-writing",
+      "title": "The history of writing",
+      "subjects": [
+        "history",
+        "english",
+        "anthropology"
+      ],
+      "anchors": [
+        {
+          "start": -3100,
+          "label": "Mesopotamian tablet recording grain",
+          "kind": "artifact",
+          "source": {
+            "title": "Metropolitan Museum of Art, administrative tablet",
+            "url": "https://www.metmuseum.org/art/collection/search/327385"
+          },
+          "end": -2900,
+          "precision": "approximate range",
+          "display": "c. 3100 to 2900 BCE",
+          "primary": true
+        }
+      ],
+      "description": "Compare animated signs with marks on a clay tablet, then make a record someone else has to read.",
+      "work": [
+        "Extra History",
+        "The History of Writing"
+      ],
+      "skills": [
+        "Inference",
+        "Reading objects",
+        "Historical evidence"
+      ],
+      "courses": [
+        "CHW3M",
+        "IB TOK"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/11/",
+      "target": "11",
+      "route": "/modules/history/history-of-writing",
+      "search": "the history of writing compare animated signs with marks on a clay tablet, then make a record someone else has to read. /modules/history/history-of-writing history english anthropology extra history the history of writing inference reading objects historical evidence chw3m ib tok mesopotamian tablet recording grain"
+    },
+    {
+      "id": "12",
+      "subject": "history",
+      "slug": "atlantic-slave-trade",
+      "title": "The Atlantic slave trade",
+      "subjects": [
+        "history",
+        "sociology",
+        "economics",
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 1501,
+          "label": "Voyage estimates for the transatlantic slave trade",
+          "kind": "event",
+          "source": {
+            "title": "SlaveVoyages estimates, 1501 to 1866",
+            "url": "https://www.slavevoyages.org/assessment/estimates"
+          },
+          "end": 1866,
+          "precision": "record span",
+          "primary": true
+        },
+        {
+          "start": 1789,
+          "label": "Publication of Equiano’s Interesting Narrative, the source read in the lesson",
+          "kind": "publication",
+          "source": {
+            "title": "Equiano’s World, first edition from University of London",
+            "url": "https://www.equianosworld.org/Narrative.php?ID=2"
+          }
+        }
+      ],
+      "description": "Use an animation, voyage estimates and a first-person account to test what each source can tell you.",
+      "work": [
+        "TED-Ed",
+        "The Atlantic slave trade"
+      ],
+      "skills": [
+        "Historical evidence",
+        "Source perspective",
+        "Historical interpretation"
+      ],
+      "courses": [
+        "CHY4U",
+        "IB History"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/12/",
+      "target": "12",
+      "route": "/modules/history/atlantic-slave-trade",
+      "search": "the atlantic slave trade use an animation, voyage estimates and a first-person account to test what each source can tell you. /modules/history/atlantic-slave-trade history sociology economics english ted-ed the atlantic slave trade historical evidence source perspective historical interpretation chy4u ib history voyage estimates for the transatlantic slave trade publication of equiano’s interesting narrative, the source read in the lesson"
+    },
+    {
+      "id": "13",
+      "subject": "english",
+      "slug": "12-angry-men-one-knife-two-explanations",
+      "title": "12 Angry Men · One knife, two explanations",
+      "subjects": [
+        "english",
+        "law",
+        "media"
+      ],
+      "anchors": [
+        {
+          "start": 1957,
+          "label": "Release of the selected film version of 12 Angry Men",
+          "kind": "publication",
+          "source": {
+            "title": "Criterion film record",
+            "url": "https://www.criterion.com/films/27871-12-angry-men"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Compare two explanations for the same prop. The assigned jury scene gives no calendar date.",
+      "work": [
+        "12 Angry Men"
+      ],
+      "skills": [
+        "Juxtaposition",
+        "Inference",
+        "Counterexample"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/13/",
+      "target": "13",
+      "route": "/modules/english/12-angry-men-one-knife-two-explanations",
+      "search": "12 angry men · one knife, two explanations compare two explanations for the same prop. the assigned jury scene gives no calendar date. /modules/english/12-angry-men-one-knife-two-explanations english law media studies 12 angry men juxtaposition inference counterexample eng4u ib english a release of the selected film version of 12 angry men"
+    },
+    {
+      "id": "14",
+      "subject": "english",
+      "slug": "fences-father-and-son",
+      "title": "Fences · What does a father owe?",
+      "subjects": [
+        "english",
+        "sociology",
+        "media"
+      ],
+      "anchors": [
+        {
+          "start": 1957,
+          "label": "Setting of Troy and Cory’s exchange in the play’s first act",
+          "kind": "setting",
+          "source": {
+            "title": "Smithsonian National Museum of African American History and Culture, original playbill",
+            "url": "https://transcription.si.edu/projects/nmaahc/8528/NMAAHC-2011_45_27_015/view"
+          },
+          "precision": "year",
+          "primary": true
+        }
+      ],
+      "description": "Compare what a son asks for with what his father calls his duty, then add the person watching from the doorway.",
+      "work": [
+        "Fences"
+      ],
+      "skills": [
+        "Repetition",
+        "Subtext",
+        "Adaptation"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/14/",
+      "target": "14",
+      "route": "/modules/english/fences-father-and-son",
+      "search": "fences · what does a father owe? compare what a son asks for with what his father calls his duty, then add the person watching from the doorway. /modules/english/fences-father-and-son english sociology media studies fences repetition subtext adaptation eng4u ib english a setting of troy and cory’s exchange in the play’s first act"
+    },
+    {
+      "id": "15",
+      "subject": "history",
+      "slug": "bones-of-crows-family-choice",
+      "title": "Bones of Crows · What choice did the family have?",
+      "subjects": [
+        "history",
+        "sociology",
+        "law",
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 1920,
+          "label": "Indian Act amendment expands the power to compel attendance",
+          "kind": "event",
+          "source": {
+            "title": "Truth and Reconciliation Commission, What We Have Learned, p. 32",
+            "url": "https://nctr.ca/wp-content/uploads/2021/01/Principles_English_Web.pdf#page=37"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Compare what happens to one fictional family with the documented legal power behind the residential school system.",
+      "work": [
+        "Bones of Crows"
+      ],
+      "skills": [
+        "Corroboration",
+        "Coercion",
+        "Historical evidence"
+      ],
+      "courses": [
+        "NBE3U",
+        "IB History"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/15/",
+      "target": "15",
+      "route": "/modules/history/bones-of-crows-family-choice",
+      "search": "bones of crows · what choice did the family have? compare what happens to one fictional family with the documented legal power behind the residential school system. /modules/history/bones-of-crows-family-choice history sociology law english bones of crows corroboration coercion historical evidence nbe3u ib history indian act amendment expands the power to compel attendance"
+    },
+    {
+      "id": "16",
+      "subject": "sociology",
+      "slug": "pride-who-is-on-your-side",
+      "title": "Pride · Who is on your side?",
+      "subjects": [
+        "sociology",
+        "history",
+        "politics"
+      ],
+      "anchors": [
+        {
+          "start": 1984,
+          "label": "LGSM forms in London and builds an alliance with South Wales mining communities",
+          "kind": "event",
+          "source": {
+            "title": "Mike Jackson, organizer’s account",
+            "url": "https://lgsm.org/our-history/228-lesbians-and-gays-support-the-miners"
+          },
+          "end": 1985,
+          "display": "1984 to 1985",
+          "primary": true
+        }
+      ],
+      "description": "Watch a meeting built around an unexpected donation, then use the organizers’ account to trace what made the alliance possible.",
+      "work": [
+        "Pride"
+      ],
+      "skills": [
+        "Solidarity",
+        "Historical significance",
+        "Coalition building"
+      ],
+      "courses": [
+        "HSE4M",
+        "IB History"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/16/",
+      "target": "16",
+      "route": "/modules/sociology/pride-who-is-on-your-side",
+      "search": "pride · who is on your side? watch a meeting built around an unexpected donation, then use the organizers’ account to trace what made the alliance possible. /modules/sociology/pride-who-is-on-your-side sociology history politics and civics pride solidarity historical significance coalition building hse4m ib history lgsm forms in london and builds an alliance with south wales mining communities"
+    },
+    {
+      "id": "17",
+      "subject": "english",
+      "slug": "kims-convenience-costume",
+      "title": "Kim’s Convenience · Who gets to wear the costume?",
+      "subjects": [
+        "english",
+        "sociology",
+        "anthropology"
+      ],
+      "anchors": [],
+      "description": "Compare the characters’ analogies with the National Folk Museum of Korea’s explanation of hanbok. The costume issue and the museum’s overview do not require a single historical year.",
+      "work": [
+        "Kim’s Convenience"
+      ],
+      "skills": [
+        "Analogy",
+        "Stereotyping",
+        "Representation"
+      ],
+      "courses": [
+        "ENG4U",
+        "HSE4M",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/17/",
+      "target": "17",
+      "route": "/modules/english/kims-convenience-costume",
+      "search": "kim’s convenience · who gets to wear the costume? compare the characters’ analogies with the national folk museum of korea’s explanation of hanbok. the costume issue and the museum’s overview do not require a single historical year. /modules/english/kims-convenience-costume english sociology anthropology kim’s convenience analogy stereotyping representation eng4u hse4m ib english a"
+    },
+    {
+      "id": "18",
+      "subject": "english",
+      "slug": "mad-men-kodak-carousel",
+      "title": "Mad Men · The Kodak Carousel",
+      "subjects": [
+        "english",
+        "media",
+        "art"
+      ],
+      "anchors": [
+        {
+          "start": 1961,
+          "label": "Kodak Carousel projector in the museum collection",
+          "kind": "artifact",
+          "source": {
+            "title": "Science Museum Group, Kodak Carousel 550R",
+            "url": "https://collection.sciencemuseumgroup.org.uk/objects/co205500/kodak-carousel-projector-model-550r"
+          },
+          "primary": false
+        },
+        {
+          "start": 1960,
+          "display": "November 1960",
+          "label": "Story setting of the fictional Kodak pitch",
+          "kind": "setting",
+          "primary": true,
+          "source": {
+            "title": "Giancarlo Casellato Gozzi, USP doctoral thesis, Anexo II, p. 197",
+            "url": "https://teses.usp.br/teses/disponiveis/27/27161/tde-19032024-134746/pt-br.html"
+          },
+          "month": 11
+        }
+      ],
+      "description": "Compare what a projector can demonstrate with what the photos make the buyer imagine.",
+      "work": [
+        "Mad Men"
+      ],
+      "skills": [
+        "Metaphor",
+        "Visual evidence",
+        "Persuasion"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/18/",
+      "target": "18",
+      "route": "/modules/english/mad-men-kodak-carousel",
+      "search": "mad men · the kodak carousel compare what a projector can demonstrate with what the photos make the buyer imagine. /modules/english/mad-men-kodak-carousel english media studies visual art mad men metaphor visual evidence persuasion eng4u ib english a kodak carousel projector in the museum collection story setting of the fictional kodak pitch"
+    },
+    {
+      "id": "19",
+      "subject": "english",
+      "slug": "mad-men-burger-chef",
+      "title": "Mad Men · Family Supper at Burger Chef",
+      "subjects": [
+        "english",
+        "media",
+        "history",
+        "science"
+      ],
+      "anchors": [
+        {
+          "start": 1969,
+          "label": "Apollo 11 moonwalk broadcast",
+          "kind": "event",
+          "source": {
+            "title": "NASA, Apollo 11 Telemetry Data Recordings, p. 2",
+            "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/Apollo_11_TV_Tapes_Report.pdf#page=2"
+          },
+          "display": "July 1969",
+          "primary": true,
+          "month": 7
+        }
+      ],
+      "description": "Test how a shared television event becomes a fictional pitch about eating together.",
+      "work": [
+        "Mad Men"
+      ],
+      "skills": [
+        "Audience",
+        "Inference",
+        "Persuasion"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/19/",
+      "target": "19",
+      "route": "/modules/english/mad-men-burger-chef",
+      "search": "mad men · family supper at burger chef test how a shared television event becomes a fictional pitch about eating together. /modules/english/mad-men-burger-chef english media studies history science mad men audience inference persuasion eng4u ib english a apollo 11 moonwalk broadcast"
+    },
+    {
+      "id": "20",
+      "subject": "english",
+      "slug": "mad-men-life-cereal",
+      "title": "Mad Men · The Life Cereal pitch",
+      "subjects": [
+        "english",
+        "media"
+      ],
+      "anchors": [
+        {
+          "start": 2010,
+          "label": "Broadcast of “Waldorf Stories,” the episode that contains the fictional pitch",
+          "kind": "publication",
+          "source": {
+            "title": "Fresh Air interview accompanying a scene from the episode",
+            "url": "https://freshairarchive.org/segments/jon-hamm-mad-mens-don-draper-redefines-himself"
+          },
+          "primary": false
+        },
+        {
+          "start": 1965,
+          "display": "April to May 1965",
+          "label": "Story setting of the fictional Life Cereal pitch",
+          "kind": "setting",
+          "primary": true,
+          "source": {
+            "title": "Giancarlo Casellato Gozzi, USP doctoral thesis, Anexo II, p. 201",
+            "url": "https://teses.usp.br/teses/disponiveis/27/27161/tde-19032024-134746/pt-br.html"
+          },
+          "month": 4
+        }
+      ],
+      "description": "Compare slogans and trace who develops each line in the fictional pitch.",
+      "work": [
+        "Mad Men"
+      ],
+      "skills": [
+        "Wordplay",
+        "Authorship",
+        "Persuasion"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/20/",
+      "target": "20",
+      "route": "/modules/english/mad-men-life-cereal",
+      "search": "mad men · the life cereal pitch compare slogans and trace who develops each line in the fictional pitch. /modules/english/mad-men-life-cereal english media studies mad men wordplay authorship persuasion eng4u ib english a broadcast of “waldorf stories,” the episode that contains the fictional pitch story setting of the fictional life cereal pitch"
+    },
+    {
+      "id": "21",
+      "subject": "english",
+      "slug": "mad-men-money-is-for",
+      "title": "Mad Men · That’s What the Money Is For",
+      "subjects": [
+        "english",
+        "media",
+        "sociology"
+      ],
+      "anchors": [
+        {
+          "start": 1965,
+          "label": "New York agency setting, against the backdrop of the Clay–Liston rematch",
+          "kind": "setting",
+          "source": {
+            "title": "Time, History as Seen on Mad Men",
+            "url": "https://time.com/3858844/mad-men-historical-events/"
+          },
+          "display": "May 1965",
+          "primary": true,
+          "month": 5
+        }
+      ],
+      "description": "Work out what two people believe they owe each other when one develops the other’s idea.",
+      "work": [
+        "Mad Men"
+      ],
+      "skills": [
+        "Subtext",
+        "Dialogue",
+        "Authorship"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/21/",
+      "target": "21",
+      "route": "/modules/english/mad-men-money-is-for",
+      "search": "mad men · that’s what the money is for work out what two people believe they owe each other when one develops the other’s idea. /modules/english/mad-men-money-is-for english media studies sociology mad men subtext dialogue authorship eng4u ib english a new york agency setting, against the backdrop of the clay–liston rematch"
+    },
+    {
+      "id": "22",
+      "subject": "history",
+      "slug": "beans-kanehsatake",
+      "title": "Beans · Who stands between the crowd and the children?",
+      "subjects": [
+        "history",
+        "politics",
+        "english",
+        "sociology"
+      ],
+      "anchors": [
+        {
+          "start": 1990,
+          "label": "Kanien’kehá:ka resistance at Kanehsatà:ke",
+          "kind": "event",
+          "source": {
+            "title": "National Film Board, Kanehsatake: 270 Years of Resistance",
+            "url": "https://www.nfb.ca/film/kanehsatake_270_years_of_resistance/"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Read where people stand in a confrontation, then check what a film scene can tell you about the event behind it.",
+      "work": [
+        "Beans"
+      ],
+      "skills": [
+        "Point of view",
+        "Historical evidence",
+        "Staging"
+      ],
+      "courses": [
+        "NBE3U",
+        "CHV2O",
+        "IB History"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/22/",
+      "target": "22",
+      "route": "/modules/history/beans-kanehsatake",
+      "search": "beans · who stands between the crowd and the children? read where people stand in a confrontation, then check what a film scene can tell you about the event behind it. /modules/history/beans-kanehsatake history politics and civics english sociology beans point of view historical evidence staging nbe3u chv2o ib history kanien’keha:ka resistance at kanehsata:ke"
+    },
+    {
+      "id": "23",
+      "subject": "politics",
+      "slug": "pride-when-the-donors-walk-in",
+      "title": "Pride · When the donors walk in",
+      "subjects": [
+        "politics",
+        "history",
+        "sociology"
+      ],
+      "anchors": [
+        {
+          "start": 1984,
+          "label": "Coalition building during the British miners’ strike",
+          "kind": "event",
+          "source": {
+            "title": "Mike Jackson, organizer’s account",
+            "url": "https://lgsm.org/our-history/228-lesbians-and-gays-support-the-miners"
+          },
+          "end": 1985,
+          "display": "1984 to 1985",
+          "primary": true
+        }
+      ],
+      "description": "Work out what happens when people accept help and meet the people offering it.",
+      "work": [
+        "Pride"
+      ],
+      "skills": [
+        "Solidarity",
+        "Source perspective",
+        "Coalition building"
+      ],
+      "courses": [
+        "CHV2O",
+        "IB History"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/23/",
+      "target": "23",
+      "route": "/modules/politics/pride-when-the-donors-walk-in",
+      "search": "pride · when the donors walk in work out what happens when people accept help and meet the people offering it. /modules/politics/pride-when-the-donors-walk-in politics and civics history sociology pride solidarity source perspective coalition building chv2o ib history coalition building during the british miners’ strike"
+    },
+    {
+      "id": "24",
+      "subject": "english",
+      "slug": "playtime-the-door-is-gone",
+      "title": "PlayTime · The door is gone",
+      "subjects": [
+        "english",
+        "media",
+        "art"
+      ],
+      "anchors": [
+        {
+          "start": 1967,
+          "label": "Release of PlayTime",
+          "kind": "publication",
+          "source": {
+            "title": "Criterion film record",
+            "url": "https://www.criterion.com/films/651-playtime"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Read the graphic action that turns a door handle into a joke. The location is a stylized Paris without a dated incident.",
+      "work": [
+        "PlayTime"
+      ],
+      "skills": [
+        "Framing",
+        "Visual inference",
+        "Film analysis"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/24/",
+      "target": "24",
+      "route": "/modules/english/playtime-the-door-is-gone",
+      "search": "playtime · the door is gone read the graphic action that turns a door handle into a joke. the location is a stylized paris without a dated incident. /modules/english/playtime-the-door-is-gone english media studies visual art playtime framing visual inference film analysis eng4u ib english a release of playtime"
+    },
+    {
+      "id": "25",
+      "subject": "philosophy",
+      "slug": "official-secrets-betrayal",
+      "title": "Official Secrets · Who calls it betrayal?",
+      "subjects": [
+        "philosophy",
+        "politics",
+        "law",
+        "history"
+      ],
+      "anchors": [
+        {
+          "start": 2003,
+          "label": "Katharine Gun discloses the memo during the run-up to the Iraq War",
+          "kind": "event",
+          "source": {
+            "title": "Katharine Gun’s first-person account",
+            "url": "https://www.theguardian.com/commentisfree/2016/jul/08/chilcot-iraq-war-gchq-inquiry"
+          },
+          "primary": true
+        },
+        {
+          "start": 2004,
+          "label": "UK Solicitor-General explains why the prosecution did not proceed",
+          "kind": "event",
+          "source": {
+            "title": "UK Parliament, Hansard written answer",
+            "url": "https://api.parliament.uk/historic-hansard/written-answers/2004/mar/18/katharine-gun"
+          },
+          "display": "18 March 2004",
+          "month": 3,
+          "day": 18
+        }
+      ],
+      "description": "Test the assumption behind calling a disclosure a betrayal and decide what would justify breaking secrecy.",
+      "work": [
+        "Official Secrets"
+      ],
+      "skills": [
+        "Public interest",
+        "Duties",
+        "Applying rules"
+      ],
+      "courses": [
+        "HZT4U",
+        "IB Global Politics"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/25/",
+      "target": "25",
+      "route": "/modules/philosophy/official-secrets-betrayal",
+      "search": "official secrets · who calls it betrayal? test the assumption behind calling a disclosure a betrayal and decide what would justify breaking secrecy. /modules/philosophy/official-secrets-betrayal philosophy politics and civics law history official secrets public interest duties applying rules hzt4u ib global politics katharine gun discloses the memo during the run-up to the iraq war uk solicitor-general explains why the prosecution did not proceed"
+    },
+    {
+      "id": "26",
+      "subject": "english",
+      "slug": "schitts-creek-wine-label",
+      "title": "Schitt’s Creek · What the wine label stands for",
+      "subjects": [
+        "english",
+        "media",
+        "sociology"
+      ],
+      "anchors": [
+        {
+          "start": 2015,
+          "label": "Broadcast of “Honeymoon,” the episode containing the wine-label conversation",
+          "kind": "publication",
+          "source": {
+            "title": "Apple TV episode record",
+            "url": "https://tv.apple.com/ca/episode/honeymoon/umc.cmc.3yvlclfayj48b8xidtc55p6ax?showId=umc.cmc.4wmdnooozmx5359lhao15ns16"
+          },
+          "display": "10 March 2015",
+          "primary": true,
+          "month": 3,
+          "day": 10
+        }
+      ],
+      "description": "Spot when a conversation about wine becomes a conversation about who gets to describe whom.",
+      "work": [
+        "Schitt’s Creek"
+      ],
+      "skills": [
+        "Subtext",
+        "Metaphor",
+        "Audience"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/26/",
+      "target": "26",
+      "route": "/modules/english/schitts-creek-wine-label",
+      "search": "schitt’s creek · what the wine label stands for spot when a conversation about wine becomes a conversation about who gets to describe whom. /modules/english/schitts-creek-wine-label english media studies sociology schitt’s creek subtext metaphor audience eng4u ib english a broadcast of “honeymoon,” the episode containing the wine-label conversation"
+    },
+    {
+      "id": "27",
+      "subject": "philosophy",
+      "slug": "october-sky-what-distance-rules-out",
+      "title": "October Sky · What the distance rules out",
+      "subjects": [
+        "philosophy",
+        "science",
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 1957,
+          "label": "Hickam’s student rocketry begins in the Sputnik era",
+          "kind": "event",
+          "source": {
+            "title": "West Virginia Encyclopedia, Rocket Boys",
+            "url": "https://wvencyclopedia.org/entries/101"
+          },
+          "end": 1960,
+          "display": "1957 to 1960",
+          "primary": true
+        }
+      ],
+      "description": "Study the film’s classroom argument against the documented background of Hickam’s rocketry. The historical span does not date the dramatized classroom exchange.",
+      "work": [
+        "October Sky"
+      ],
+      "skills": [
+        "Inference",
+        "Evidence",
+        "Counterexample"
+      ],
+      "courses": [
+        "HZT4U",
+        "IB TOK"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/27/",
+      "target": "27",
+      "route": "/modules/philosophy/october-sky-what-distance-rules-out",
+      "search": "october sky · what the distance rules out study the film’s classroom argument against the documented background of hickam’s rocketry. the historical span does not date the dramatized classroom exchange. /modules/philosophy/october-sky-what-distance-rules-out philosophy science english october sky inference evidence counterexample hzt4u ib tok hickam’s student rocketry begins in the sputnik era"
+    },
+    {
+      "id": "28",
+      "subject": "philosophy",
+      "slug": "minari",
+      "title": "How long should you keep digging?",
+      "subjects": [
+        "philosophy",
+        "science",
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 1980,
+          "label": "An Arkansas farm in the film’s fictional setting",
+          "kind": "setting",
+          "source": {
+            "title": "Sundance Institute, Minari and its setting",
+            "url": "https://www.sundance.org/blogs/17-coming-of-age-films-to-watch-during-asian-american-and-pacific-islander-heritage-month-3/"
+          },
+          "end": 1989,
+          "display": "1980s",
+          "primary": true
+        }
+      ],
+      "description": "Follow a father’s lesson about persistence, then test where the same reasoning would break down.",
+      "work": [
+        "Minari"
+      ],
+      "skills": [
+        "Warrants",
+        "Causal evidence",
+        "Fair tests"
+      ],
+      "courses": [
+        "HZT4U",
+        "IB TOK"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/28/",
+      "target": "28",
+      "route": "/modules/philosophy/minari",
+      "search": "how long should you keep digging? follow a father’s lesson about persistence, then test where the same reasoning would break down. /modules/philosophy/minari philosophy science english minari warrants causal evidence fair tests hzt4u ib tok an arkansas farm in the film’s fictional setting"
+    },
+    {
+      "id": "29",
+      "subject": "sociology",
+      "slug": "superstore-training-video",
+      "title": "Who is this training video for?",
+      "subjects": [
+        "sociology",
+        "media",
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 2016,
+          "label": "Superstore workplace training parody is published",
+          "kind": "publication",
+          "source": {
+            "title": "Superstore digital exclusive, original channel upload",
+            "url": "https://www.youtube.com/watch?v=Xc97yDozHdU"
+          },
+          "display": "December 19, 2016",
+          "primary": true,
+          "month": 12,
+          "day": 19
+        }
+      ],
+      "description": "Watch Mateo train store workers, then turn one part of the video into a usable service instruction.",
+      "work": [
+        "Superstore"
+      ],
+      "skills": [
+        "Satire",
+        "Institutional language",
+        "Media literacy"
+      ],
+      "courses": [
+        "ENG4U",
+        "HSB4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/29/",
+      "target": "29",
+      "route": "/modules/sociology/superstore-training-video",
+      "search": "who is this training video for? watch mateo train store workers, then turn one part of the video into a usable service instruction. /modules/sociology/superstore-training-video sociology media studies english superstore satire institutional language media literacy eng4u hsb4u ib english a superstore workplace training parody is published"
+    },
+    {
+      "id": "30",
+      "subject": "law",
+      "slug": "the-fugitive",
+      "title": "What does the marshal hear?",
+      "subjects": [
+        "law",
+        "english",
+        "philosophy"
+      ],
+      "anchors": [
+        {
+          "start": 1982,
+          "label": "Canadian Charter used to compare arrest and proof in court",
+          "kind": "publication",
+          "source": {
+            "title": "Justice Canada, Constitution Act, 1982 and Charter section 11",
+            "url": "https://laws-lois.justice.gc.ca/eng/Const/page-12.html"
+          }
+        },
+        {
+          "start": 1993,
+          "label": "The Fugitive uses a fictional encounter to distinguish the roles",
+          "kind": "artifact",
+          "source": {
+            "title": "American Film Institute, The Fugitive production record",
+            "url": "https://catalog.afi.com/Catalog/MovieDetails/67728?cxt=filmography"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Hear the same claim as a person trying to escape, a marshal trying to make an arrest, and a judge deciding guilt.",
+      "work": [
+        "The Fugitive"
+      ],
+      "skills": [
+        "Dialogue",
+        "Relevance",
+        "Evidence"
+      ],
+      "courses": [
+        "ENG4U",
+        "CLN4U",
+        "IB TOK"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/30/",
+      "target": "30",
+      "route": "/modules/law/the-fugitive",
+      "search": "what does the marshal hear? hear the same claim as a person trying to escape, a marshal trying to make an arrest, and a judge deciding guilt. /modules/law/the-fugitive law english philosophy the fugitive dialogue relevance evidence eng4u cln4u ib tok canadian charter used to compare arrest and proof in court the fugitive uses a fictional encounter to distinguish the roles"
+    },
+    {
+      "id": "31",
+      "subject": "economics",
+      "slug": "the-big-short",
+      "title": "How many bets depend on one hand?",
+      "subjects": [
+        "economics",
+        "media",
+        "philosophy",
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 2006,
+          "label": "Mortgage-linked bets multiply in the U.S. before and during the crisis",
+          "kind": "event",
+          "source": {
+            "title": "Financial Crisis Inquiry Commission, The CDO Machine",
+            "url": "https://fraser.stlouisfed.org/files/docs/historical/fct/fcic_report_final_20110127.pdf#page=172"
+          },
+          "end": 2008,
+          "primary": true
+        },
+        {
+          "start": 2011,
+          "label": "The inquiry publishes its reconstruction of the mortgage bets",
+          "kind": "publication",
+          "source": {
+            "title": "Financial Crisis Inquiry Commission, final report",
+            "url": "https://fraser.stlouisfed.org/files/docs/historical/fct/fcic_report_final_20110127.pdf#page=3"
+          }
+        }
+      ],
+      "description": "Draw the casino example, then test how much it explains about several contracts linked to the same mortgages.",
+      "work": [
+        "The Big Short"
+      ],
+      "skills": [
+        "Analogy",
+        "Modelling",
+        "Media literacy"
+      ],
+      "courses": [
+        "ENG4U",
+        "HZT4U",
+        "IB TOK"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/31/",
+      "target": "31",
+      "route": "/modules/economics/the-big-short",
+      "search": "how many bets depend on one hand? draw the casino example, then test how much it explains about several contracts linked to the same mortgages. /modules/economics/the-big-short economics media studies philosophy english the big short analogy modelling media literacy eng4u hzt4u ib tok mortgage-linked bets multiply in the u.s. before and during the crisis the inquiry publishes its reconstruction of the mortgage bets"
+    },
+    {
+      "id": "32",
+      "subject": "media",
+      "slug": "network",
+      "title": "One voice becomes a crowd",
+      "subjects": [
+        "media",
+        "politics",
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 1976,
+          "label": "Network uses a fictional television news broadcast",
+          "kind": "artifact",
+          "source": {
+            "title": "AFI Silver Theatre, release and synopsis",
+            "url": "https://silver.afi.com/movies/detail/0100000978/"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Follow a television presenter’s words into other people’s mouths and ask what the echo proves.",
+      "work": [
+        "Network"
+      ],
+      "skills": [
+        "Repetition",
+        "Performance",
+        "Audience"
+      ],
+      "courses": [
+        "ENG4U",
+        "CHV2O",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/32/",
+      "target": "32",
+      "route": "/modules/media/network",
+      "search": "one voice becomes a crowd follow a television presenter’s words into other people’s mouths and ask what the echo proves. /modules/media/network media studies politics and civics english network repetition performance audience eng4u chv2o ib english a network uses a fictional television news broadcast"
+    },
+    {
+      "id": "33",
+      "subject": "english",
+      "slug": "akeelah-and-the-bee",
+      "title": "Who gets to say the words?",
+      "subjects": [
+        "english",
+        "media"
+      ],
+      "anchors": [
+        {
+          "start": 1992,
+          "label": "Marianne Williamson publishes the passage read in the scene",
+          "kind": "publication",
+          "source": {
+            "title": "Marianne Williamson, publication background for A Return to Love",
+            "url": "https://dev.marianne.com/a-return-to-love-old/"
+          }
+        },
+        {
+          "start": 2006,
+          "label": "Akeelah and the Bee reuses the passage in a coaching scene",
+          "kind": "artifact",
+          "source": {
+            "title": "Library of Congress Roger Blunck Collection, via WorldCat",
+            "url": "https://search.worldcat.org/title/Akeelah-and-the-bee/oclc/69953754"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Listen to Akeelah read a passage aloud, then test how its effect changes when its words become advice.",
+      "work": [
+        "Akeelah and the Bee"
+      ],
+      "skills": [
+        "Allusion",
+        "Attribution",
+        "Performance"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/33/",
+      "target": "33",
+      "route": "/modules/english/akeelah-and-the-bee",
+      "search": "who gets to say the words? listen to akeelah read a passage aloud, then test how its effect changes when its words become advice. /modules/english/akeelah-and-the-bee english media studies akeelah and the bee allusion attribution performance eng4u ib english a marianne williamson publishes the passage read in the scene akeelah and the bee reuses the passage in a coaching scene"
+    },
+    {
+      "id": "34",
+      "subject": "english",
+      "slug": "bend-it-like-beckham",
+      "title": "What did she think she saw?",
+      "subjects": [
+        "english",
+        "media",
+        "sociology"
+      ],
+      "anchors": [
+        {
+          "start": 2002,
+          "label": "Bend It Like Beckham uses a fictional wedding exchange",
+          "kind": "artifact",
+          "source": {
+            "title": "British Film Institute, film record",
+            "url": "https://player.bfi.org.uk/rentals/film/watch-bend-it-like-beckham-2002-online"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Track what one wedding guest thinks she knows and work out when a viewer can see her mistake.",
+      "work": [
+        "Bend It Like Beckham"
+      ],
+      "skills": [
+        "Editing",
+        "Juxtaposition",
+        "Point of view"
+      ],
+      "courses": [
+        "ENG4U",
+        "HSC4M",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/34/",
+      "target": "34",
+      "route": "/modules/english/bend-it-like-beckham",
+      "search": "what did she think she saw? track what one wedding guest thinks she knows and work out when a viewer can see her mistake. /modules/english/bend-it-like-beckham english media studies sociology bend it like beckham editing juxtaposition point of view eng4u hsc4m ib english a bend it like beckham uses a fictional wedding exchange"
+    },
+    {
+      "id": "35",
+      "subject": "philosophy",
+      "slug": "the-good-place-trolley-problem",
+      "title": "What changed on the second track?",
+      "subjects": [
+        "philosophy",
+        "psychology",
+        "media"
+      ],
+      "anchors": [
+        {
+          "start": 1967,
+          "label": "Philippa Foot writes about redirecting a runaway tram",
+          "kind": "publication",
+          "source": {
+            "title": "Philippa Foot, original Oxford Review paper reproduced in PhilPapers",
+            "url": "https://philpapers.org/archive/FOOTPO-2.pdf#page=1"
+          },
+          "primary": true
+        },
+        {
+          "start": 2017,
+          "label": "The Good Place stages a version of the thought experiment",
+          "kind": "artifact",
+          "source": {
+            "title": "Apple TV Canada, episode and release year",
+            "url": "https://tv.apple.com/ca/episode/the-trolley-problem/umc.cmc.602v0v7rfhea6m2jvgsuzbmze?showId=umc.cmc.361pp6dpt0jsmj9sxywuiw665"
+          },
+          "display": "2017"
+        }
+      ],
+      "description": "Compare two versions of the same decision and work out whether urgency or new information changes your reason.",
+      "work": [
+        "The Good Place"
+      ],
+      "skills": [
+        "Consequences",
+        "Intention",
+        "Applying rules"
+      ],
+      "courses": [
+        "HZT4U",
+        "IB Philosophy",
+        "IB TOK"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/35/",
+      "target": "35",
+      "route": "/modules/philosophy/the-good-place-trolley-problem",
+      "search": "what changed on the second track? compare two versions of the same decision and work out whether urgency or new information changes your reason. /modules/philosophy/the-good-place-trolley-problem philosophy psychology media studies the good place consequences intention applying rules hzt4u ib philosophy ib tok philippa foot writes about redirecting a runaway tram the good place stages a version of the thought experiment"
+    },
+    {
+      "id": "36",
+      "subject": "english",
+      "slug": "whale-rider",
+      "title": "The person she’s speaking to",
+      "subjects": [
+        "english",
+        "anthropology",
+        "media"
+      ],
+      "anchors": [
+        {
+          "start": 2002,
+          "label": "Whale Rider relates a contemporary fictional speech to a Māori ancestral story",
+          "kind": "artifact",
+          "source": {
+            "title": "Te Ara, contemporary Paikea and the film’s ancestral source story",
+            "url": "https://teara.govt.nz/en/video/33508/whale-rider"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Work out what a speech can say to a room and to the person missing from it.",
+      "work": [
+        "Whale Rider"
+      ],
+      "skills": [
+        "Audience",
+        "Performance",
+        "Inference"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/36/",
+      "target": "36",
+      "route": "/modules/english/whale-rider",
+      "search": "the person she’s speaking to work out what a speech can say to a room and to the person missing from it. /modules/english/whale-rider english anthropology media studies whale rider audience performance inference eng4u ib english a whale rider relates a contemporary fictional speech to a maori ancestral story"
+    },
+    {
+      "id": "37",
+      "subject": "media",
+      "slug": "mad-men-leaving-an-image-out",
+      "title": "How much can an ad leave out?",
+      "subjects": [
+        "media",
+        "english",
+        "economics"
+      ],
+      "anchors": [
+        {
+          "start": 1968,
+          "label": "A fictional advertising pitch is set in 1968",
+          "kind": "setting",
+          "source": {
+            "title": "The Guardian, date and production context of the fictional pitch",
+            "url": "https://www.theguardian.com/tv-and-radio/shortcuts/2017/mar/14/sauce-material-how-mad-men-wrote-the-new-heinz-ads"
+          },
+          "primary": true
+        },
+        {
+          "start": 2017,
+          "label": "A commercial campaign adapts the proposal from the drama",
+          "kind": "event",
+          "source": {
+            "title": "Kraft Heinz, campaign announcement and artwork",
+            "url": "https://news.kraftheinzcompany.com/press-releases-details/2017/Heinz-Taps-Sterling-Cooper-Draper-Pryce-and-DAVID-to-Launch-New-Campaign/default.aspx"
+          }
+        }
+      ],
+      "description": "Use a print campaign to test how pictures and wording guide a first impression.",
+      "work": [
+        "Mad Men"
+      ],
+      "skills": [
+        "Ellipsis",
+        "Visual inference",
+        "Persuasion"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/37/",
+      "target": "37",
+      "route": "/modules/media/mad-men-leaving-an-image-out",
+      "search": "how much can an ad leave out? use a print campaign to test how pictures and wording guide a first impression. /modules/media/mad-men-leaving-an-image-out media studies english economics mad men ellipsis visual inference persuasion eng4u ib english a a fictional advertising pitch is set in 1968 a commercial campaign adapts the proposal from the drama"
+    },
+    {
+      "id": "38",
+      "subject": "media",
+      "slug": "mad-men-hershey",
+      "title": "Two stories about one chocolate bar",
+      "subjects": [
+        "media",
+        "english",
+        "economics"
+      ],
+      "anchors": [
+        {
+          "start": 1968,
+          "label": "The fictional Hershey pitch takes place in the 1968 season setting",
+          "kind": "setting",
+          "source": {
+            "title": "Matthew Weiner interview and episode context, Los Angeles Times",
+            "url": "https://www.latimes.com/entertainment/tv/showtracker/la-et-st-mad-men-season-6-finale-a-chat-with-matt-weiner-20130621-story.html"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Compare what a story can sell with what it can tell you about its speaker.",
+      "work": [
+        "Mad Men"
+      ],
+      "skills": [
+        "Narrative",
+        "Ethos",
+        "Persuasion"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/38/",
+      "target": "38",
+      "route": "/modules/media/mad-men-hershey",
+      "search": "two stories about one chocolate bar compare what a story can sell with what it can tell you about its speaker. /modules/media/mad-men-hershey media studies english economics mad men narrative ethos persuasion eng4u ib english a the fictional hershey pitch takes place in the 1968 season setting"
+    },
+    {
+      "id": "39",
+      "subject": "english",
+      "slug": "the-devil-wears-prada",
+      "title": "Who picked the blue sweater?",
+      "subjects": [
+        "english",
+        "media",
+        "economics"
+      ],
+      "anchors": [
+        {
+          "start": 2006,
+          "label": "The Devil Wears Prada presents a fictional fashion argument",
+          "kind": "artifact",
+          "source": {
+            "title": "20th Century Studios, release and film details",
+            "url": "https://www.20thcenturystudios.com/movies/the-devil-wears-prada"
+          },
+          "primary": true
+        },
+        {
+          "start": 2018,
+          "label": "The writer recalls how the monologue was invented and revised",
+          "kind": "publication",
+          "source": {
+            "title": "Aline Brosh McKenna interview, Glamour",
+            "url": "https://www.glamour.com/story/this-the-devil-wears-prada-scene-was-almost-different"
+          },
+          "display": "November 20, 2018",
+          "month": 11,
+          "day": 20
+        }
+      ],
+      "description": "Trace Miranda’s argument about choice and test what makes it sound true.",
+      "work": [
+        "The Devil Wears Prada"
+      ],
+      "skills": [
+        "Diction",
+        "Causation",
+        "Media literacy"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/39/",
+      "target": "39",
+      "route": "/modules/english/the-devil-wears-prada",
+      "search": "who picked the blue sweater? trace miranda’s argument about choice and test what makes it sound true. /modules/english/the-devil-wears-prada english media studies economics the devil wears prada diction causation media literacy eng4u ib english a the devil wears prada presents a fictional fashion argument the writer recalls how the monologue was invented and revised"
+    },
+    {
+      "id": "40",
+      "subject": "media",
+      "slug": "the-truman-show-cocoa",
+      "title": "A cup of cocoa",
+      "subjects": [
+        "media",
+        "english",
+        "law"
+      ],
+      "anchors": [
+        {
+          "start": 1998,
+          "label": "The Truman Show stages a fictional commercial inside an exchange",
+          "kind": "artifact",
+          "source": {
+            "title": "Paramount, film details and year",
+            "url": "https://www.paramount.com/movies/the-truman-show"
+          },
+          "primary": true
+        },
+        {
+          "start": 2015,
+          "label": "The Federal Trade Commission publishes native-advertising guidance",
+          "kind": "publication",
+          "source": {
+            "title": "Federal Trade Commission, Native Advertising: A Guide for Businesses",
+            "url": "https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses"
+          }
+        }
+      ],
+      "description": "Decide when a conversation starts to feel out of place.",
+      "work": [
+        "The Truman Show"
+      ],
+      "skills": [
+        "Subtext",
+        "Dramatic irony",
+        "Product placement"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/40/",
+      "target": "40",
+      "route": "/modules/media/the-truman-show-cocoa",
+      "search": "a cup of cocoa decide when a conversation starts to feel out of place. /modules/media/the-truman-show-cocoa media studies english law the truman show subtext dramatic irony product placement eng4u ib english a the truman show stages a fictional commercial inside an exchange the federal trade commission publishes native-advertising guidance"
+    },
+    {
+      "id": "41",
+      "subject": "philosophy",
+      "slug": "moneyball",
+      "title": "What counts as a good player?",
+      "subjects": [
+        "philosophy",
+        "economics",
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 2002,
+          "label": "Oakland’s player selection and season provide the film’s historical setting",
+          "kind": "event",
+          "source": {
+            "title": "Major League Baseball, Oakland Athletics franchise timeline",
+            "url": "https://www.mlb.com/athletics/history/timeline-2000s"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Decide what a measurement lets you see and what it leaves outside the decision.",
+      "work": [
+        "Moneyball"
+      ],
+      "skills": [
+        "Evidence",
+        "Metrics",
+        "Argument"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB TOK"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/41/",
+      "target": "41",
+      "route": "/modules/philosophy/moneyball",
+      "search": "what counts as a good player? decide what a measurement lets you see and what it leaves outside the decision. /modules/philosophy/moneyball philosophy economics english moneyball evidence metrics argument eng4u ib tok oakland’s player selection and season provide the film’s historical setting"
+    },
+    {
+      "id": "42",
+      "subject": "history",
+      "slug": "hidden-figures",
+      "title": "A question about time",
+      "subjects": [
+        "history",
+        "sociology",
+        "science",
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 1940,
+          "label": "Segregated computing work develops at Langley",
+          "kind": "context",
+          "source": {
+            "title": "NASA, Langley’s computers and segregated facilities",
+            "url": "https://www.nasa.gov/history/langleys-computers-1935-1970/"
+          },
+          "end": 1958,
+          "display": "1940s to 1958",
+          "primary": true
+        },
+        {
+          "start": 1958,
+          "label": "An official memo dissolves the West Area Computing Unit",
+          "kind": "publication",
+          "source": {
+            "title": "U.S. National Archives, memorandum and interpretation",
+            "url": "https://www.archives.gov/philadelphia/highlights/west-area-computers-unit"
+          },
+          "display": "May 5, 1958",
+          "month": 5,
+          "day": 5
+        }
+      ],
+      "description": "Follow how Katherine and her supervisor explain what happened.",
+      "work": [
+        "Hidden Figures"
+      ],
+      "skills": [
+        "Dramatization",
+        "Historical evidence",
+        "Opposition"
+      ],
+      "courses": [
+        "CHY4U",
+        "IB History"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/42/",
+      "target": "42",
+      "route": "/modules/history/hidden-figures",
+      "search": "a question about time follow how katherine and her supervisor explain what happened. /modules/history/hidden-figures history sociology science english hidden figures dramatization historical evidence opposition chy4u ib history segregated computing work develops at langley an official memo dissolves the west area computing unit"
+    },
+    {
+      "id": "43",
+      "subject": "art",
+      "slug": "look-at-a-painting",
+      "title": "Look at a painting",
+      "subjects": [
+        "art",
+        "english",
+        "history"
+      ],
+      "anchors": [
+        {
+          "start": 1857,
+          "label": "A painting becomes the evidence for an initial interpretation",
+          "kind": "artifact",
+          "source": {
+            "title": "Musée d’Orsay, collection record",
+            "url": "https://www.musee-orsay.fr/en/artworks/des-glaneuses-342"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Look closely, make a judgment, and see what changes when you learn its context.",
+      "work": [
+        "Painting"
+      ],
+      "skills": [
+        "Close observation",
+        "Context",
+        "Interpretation"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/43/",
+      "target": "43",
+      "route": "/modules/art/look-at-a-painting",
+      "search": "look at a painting look closely, make a judgment, and see what changes when you learn its context. /modules/art/look-at-a-painting visual art english history painting close observation context interpretation eng4u ib english a a painting becomes the evidence for an initial interpretation"
+    },
+    {
+      "id": "44",
+      "subject": "english",
+      "slug": "the-story-of-an-hour",
+      "title": "What can the people downstairs know?",
+      "subjects": [
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 1894,
+          "label": "Kate Chopin’s short story first appears in Vogue",
+          "kind": "publication",
+          "source": {
+            "title": "Kate Chopin International Society, first publication and 1895 variant",
+            "url": "https://www.katechopin.org/story-hour/"
+          },
+          "display": "December 6, 1894",
+          "primary": true,
+          "month": 12,
+          "day": 6
+        },
+        {
+          "start": 1895,
+          "label": "The St. Louis Life text used in the lesson appears",
+          "kind": "publication",
+          "source": {
+            "title": "Kate Chopin International Society, 1895 version with changes",
+            "url": "https://www.katechopin.org/story-hour/"
+          },
+          "display": "January 5, 1895",
+          "month": 1,
+          "day": 5
+        }
+      ],
+      "description": "Follow whose thoughts are available to the reader and whose conclusions have to rest on what others can see.",
+      "work": [
+        "The Story of an Hour"
+      ],
+      "skills": [
+        "close reading",
+        "narrative perspective",
+        "irony",
+        "literary evidence",
+        "Kate Chopin"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/44/",
+      "target": "44",
+      "route": "/modules/english/the-story-of-an-hour",
+      "search": "what can the people downstairs know? follow whose thoughts are available to the reader and whose conclusions have to rest on what others can see. /modules/english/the-story-of-an-hour english the story of an hour close reading narrative perspective irony literary evidence kate chopin eng4u kate chopin’s short story first appears in vogue the st. louis life text used in the lesson appears"
+    },
+    {
+      "id": "45",
+      "subject": "science",
+      "slug": "challenger-hearing",
+      "title": "What does one demonstration establish?",
+      "subjects": [
+        "science",
+        "english",
+        "history",
+        "politics"
+      ],
+      "anchors": [
+        {
+          "start": 1986,
+          "label": "Challenger accident prompts the inquiry",
+          "kind": "event",
+          "source": {
+            "title": "Rogers Commission, chapter on the accident",
+            "url": "https://www.nasa.gov/history/rogersrep/v1ch3.htm"
+          },
+          "display": "January 28, 1986",
+          "month": 1,
+          "day": 28
+        },
+        {
+          "start": 1986,
+          "label": "Feynman reports a demonstration to the presidential commission",
+          "kind": "event",
+          "source": {
+            "title": "NASA archive, February 11 hearing transcript",
+            "url": "https://www.nasa.gov/history/rogersrep/v4part4.htm"
+          },
+          "display": "February 11, 1986",
+          "primary": true,
+          "month": 2,
+          "day": 11
+        }
+      ],
+      "description": "Use two turns in a public hearing to separate an observation, a qualitative judgment and a proven causal claim.",
+      "work": [
+        "Challenger hearing evidence"
+      ],
+      "skills": [
+        "evidence",
+        "scientific reasoning",
+        "causal claims",
+        "media literacy",
+        "public testimony"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/45/",
+      "target": "45",
+      "route": "/modules/science/challenger-hearing",
+      "search": "what does one demonstration establish? use two turns in a public hearing to separate an observation, a qualitative judgment and a proven causal claim. /modules/science/challenger-hearing science english history politics and civics challenger hearing evidence evidence scientific reasoning causal claims media literacy public testimony eng4u challenger accident prompts the inquiry feynman reports a demonstration to the presidential commission"
+    },
+    {
+      "id": "46",
+      "subject": "art",
+      "slug": "a-portrait-at-work",
+      "title": "A portrait at work",
+      "subjects": [
+        "art",
+        "history",
+        "english",
+        "sociology"
+      ],
+      "anchors": [
+        {
+          "start": 1930,
+          "label": "An earlier painting supplies a comparison after the first reading",
+          "kind": "artifact",
+          "source": {
+            "title": "National Gallery of Art, photograph and comparison painting",
+            "url": "https://www.nga.gov/educational-resources/uncovering-america/great-depression"
+          }
+        },
+        {
+          "start": 1942,
+          "label": "A Washington portrait anchors the initial visual reading",
+          "kind": "artifact",
+          "source": {
+            "title": "Library of Congress, portrait context and archival series",
+            "url": "https://www.loc.gov/collections/fsa-owi-black-and-white-negatives/articles-and-essays/documenting-america/ella-watson-united-states-government-charwoman/"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Draft a caption, then test what the pose, title and wider photo series can each tell you about one person.",
+      "work": [
+        "A Gordon Parks photograph"
+      ],
+      "skills": [
+        "Gordon Parks",
+        "visual literacy",
+        "documentary photography",
+        "intertextuality",
+        "Ella Watson",
+        "American Gothic"
+      ],
+      "courses": [
+        "ENG4U",
+        "AVI4M",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/46/",
+      "target": "46",
+      "route": "/modules/art/a-portrait-at-work",
+      "search": "a portrait at work draft a caption, then test what the pose, title and wider photo series can each tell you about one person. /modules/art/a-portrait-at-work visual art history english sociology a gordon parks photograph gordon parks visual literacy documentary photography intertextuality ella watson american gothic eng4u avi4m ib english a an earlier painting supplies a comparison after the first reading a washington portrait anchors the initial visual reading"
+    },
+    {
+      "id": "47",
+      "subject": "english",
+      "slug": "metaphor-and-evidence",
+      "title": "Which comparison fits the evidence?",
+      "subjects": [
+        "english",
+        "philosophy",
+        "science"
+      ],
+      "anchors": [],
+      "description": "Test a metaphor against an observation log, find its limit and revise it.",
+      "work": [
+        "A school clock"
+      ],
+      "skills": [
+        "Metaphor",
+        "Evidence",
+        "Revision"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/47/",
+      "target": "47",
+      "route": "/modules/english/metaphor-and-evidence",
+      "search": "which comparison fits the evidence? test a metaphor against an observation log, find its limit and revise it. /modules/english/metaphor-and-evidence english philosophy science a school clock metaphor evidence revision eng4u ib english a"
+    },
+    {
+      "id": "48",
+      "subject": "history",
+      "slug": "barbarians-roman-tribute",
+      "title": "Does public compliance show agreement?",
+      "subjects": [
+        "history",
+        "politics",
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 9,
+          "label": "Rome and Germanic peoples near the time of the Battle of the Teutoburg Forest",
+          "kind": "context",
+          "source": {
+            "title": "Museum and Park Kalkriese, historical battle chronology",
+            "url": "https://www.kalkriese-varusschlacht.de/en/the-varus-battle.html"
+          },
+          "display": "Around 9 CE",
+          "primary": true
+        }
+      ],
+      "description": "Compare two dramatized encounters and ask what publicly visible behaviour can show.",
+      "work": [
+        "Barbarians"
+      ],
+      "skills": [
+        "Power",
+        "Historical drama",
+        "Interpretation"
+      ],
+      "courses": [
+        "ENG4U",
+        "CHW3M",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/48/",
+      "target": "48",
+      "route": "/modules/history/barbarians-roman-tribute",
+      "search": "does public compliance show agreement? compare two dramatized encounters and ask what publicly visible behaviour can show. /modules/history/barbarians-roman-tribute history politics and civics english barbarians power historical drama interpretation eng4u chw3m ib english a rome and germanic peoples near the time of the battle of the teutoburg forest"
+    },
+    {
+      "id": "49",
+      "subject": "english",
+      "slug": "the-black-hole",
+      "title": "What changes when the circle stays the same?",
+      "subjects": [
+        "english",
+        "media"
+      ],
+      "anchors": [
+        {
+          "start": 2008,
+          "label": "The Black Hole circulates by 2008, when it earns a film award",
+          "kind": "artifact",
+          "source": {
+            "title": "Co-director Phil Sansom, film and 2008 award record",
+            "url": "https://vimeo.com/70751621"
+          },
+          "primary": true,
+          "display": "By 2008"
+        }
+      ],
+      "description": "Infer the rule of an unusual object, then test how its meaning changes across a silent short.",
+      "work": [
+        "The Black Hole"
+      ],
+      "skills": [
+        "Film",
+        "Symbolism",
+        "Inference"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/49/",
+      "target": "49",
+      "route": "/modules/english/the-black-hole",
+      "search": "what changes when the circle stays the same? infer the rule of an unusual object, then test how its meaning changes across a silent short. /modules/english/the-black-hole english media studies the black hole film symbolism inference eng4u ib english a the black hole circulates by 2008, when it earns a film award"
+    },
+    {
+      "id": "50",
+      "subject": "history",
+      "slug": "rabbit-proof-fence",
+      "title": "One fence, two plans",
+      "subjects": [
+        "history",
+        "politics",
+        "sociology",
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 1905,
+          "label": "Western Australia’s Aborigines Act helps establish the policy context",
+          "kind": "event",
+          "source": {
+            "title": "Australian Human Rights Commission, Bringing Them Home timeline",
+            "url": "https://humanrights.gov.au/bringing-them-home/significance/historical-context-the-stolen-generations.html"
+          }
+        },
+        {
+          "start": 1931,
+          "label": "Three Aboriginal girls escape from Moore River and follow the fence",
+          "kind": "event",
+          "source": {
+            "title": "National Film and Sound Archive of Australia, scene and historical setting",
+            "url": "https://www.nfsa.gov.au/collection/item/rabbit-proof-fence-wrong-fence"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Compare what a line on a map means to people trying to get home and to the officials looking for them.",
+      "work": [
+        "Rabbit-Proof Fence"
+      ],
+      "skills": [
+        "Australia",
+        "Western Australia",
+        "Aboriginal history",
+        "Stolen Generations",
+        "crosscutting",
+        "map reading",
+        "dramatic irony",
+        "historical sources",
+        "film"
+      ],
+      "courses": [
+        "ENG4U",
+        "CHY4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/50/",
+      "target": "50",
+      "route": "/modules/history/rabbit-proof-fence",
+      "search": "one fence, two plans compare what a line on a map means to people trying to get home and to the officials looking for them. /modules/history/rabbit-proof-fence history politics and civics sociology english rabbit-proof fence australia western australia aboriginal history stolen generations crosscutting map reading dramatic irony historical sources film eng4u chy4u western australia’s aborigines act helps establish the policy context three aboriginal girls escape from moore river and follow the fence"
+    },
+    {
+      "id": "51",
+      "subject": "english",
+      "slug": "the-tell-tale-heart",
+      "title": "When can you trust the narrator?",
+      "subjects": [
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 1843,
+          "label": "Edgar Allan Poe’s story first appears in The Pioneer",
+          "kind": "publication",
+          "source": {
+            "title": "Edgar Allan Poe Society, comparison of the 1843, 1845 and 1850 texts",
+            "url": "https://eapoe.org/works/cmprs/pt043c00.htm"
+          },
+          "display": "January 1843",
+          "primary": true,
+          "month": 1
+        }
+      ],
+      "description": "Test a first-person account against its own details. Make a prediction at the quietest moment in a police visit, then decide what the ending establishes.",
+      "work": [
+        "The Tell-Tale Heart"
+      ],
+      "skills": [
+        "Edgar Allan Poe",
+        "unreliable narrator",
+        "prediction",
+        "credibility",
+        "close reading",
+        "Holt"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": false,
+      "legacy": "/modules/51/",
+      "target": "51",
+      "route": "/modules/english/the-tell-tale-heart",
+      "search": "when can you trust the narrator? test a first-person account against its own details. make a prediction at the quietest moment in a police visit, then decide what the ending establishes. /modules/english/the-tell-tale-heart english the tell-tale heart edgar allan poe unreliable narrator prediction credibility close reading holt eng4u edgar allan poe’s story first appears in the pioneer"
+    },
+    {
+      "id": "52",
+      "subject": "english",
+      "slug": "snack-attack",
+      "title": "Whose cookie is it?",
+      "subjects": [
+        "english",
+        "esl",
+        "media"
+      ],
+      "anchors": [
+        {
+          "start": 2012,
+          "label": "Andrew Cadelago’s short film uses an undated fictional encounter",
+          "kind": "artifact",
+          "source": {
+            "title": "New York International Children’s Film Festival, film record",
+            "url": "https://nyicff.org/films/snack-attack/"
+          },
+          "primary": true
+        }
+      ],
+      "description": "Read a train station encounter and test how one word can turn what you see into an accusation.",
+      "work": [
+        "Snack Attack"
+      ],
+      "skills": [
+        "film",
+        "inference",
+        "perspective",
+        "ownership",
+        "editing",
+        "evidence",
+        "past perfect",
+        "short film"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/52/",
+      "target": "52",
+      "route": "/modules/english/snack-attack",
+      "search": "whose cookie is it? read a train station encounter and test how one word can turn what you see into an accusation. /modules/english/snack-attack english esl media studies snack attack film inference perspective ownership editing evidence past perfect short film eng4u andrew cadelago’s short film uses an undated fictional encounter"
+    },
+    {
+      "id": "53",
+      "subject": "media",
+      "slug": "points-of-view",
+      "title": "Points of View",
+      "subjects": [
+        "media",
+        "english"
+      ],
+      "anchors": [
+        {
+          "start": 1986,
+          "label": "The Guardian’s Points of View advert is made",
+          "kind": "artifact",
+          "source": {
+            "title": "Guardian News & Media Archive, GUA/9/1/1/6",
+            "url": "https://gnm-archive.theguardian.com/index.php/gua-9-1-1-6"
+          },
+          "display": "Circa 1986",
+          "primary": true
+        }
+      ],
+      "description": "Describe what a camera shows, test the judgment it encourages, and decide what evidence would justify a published claim.",
+      "work": [
+        "Points of View (The Guardian)"
+      ],
+      "skills": [
+        "Camera angle",
+        "Framing",
+        "Inference",
+        "Caption writing",
+        "Advertising",
+        "Media literacy",
+        "Verification"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/53/",
+      "target": "53",
+      "route": "/modules/media/points-of-view",
+      "search": "points of view describe what a camera shows, test the judgment it encourages, and decide what evidence would justify a published claim. /modules/media/points-of-view media studies english points of view (the guardian) camera angle framing inference caption writing advertising media literacy verification eng4u ib english a the guardian’s points of view advert is made"
+    },
+    {
+      "id": "54",
+      "subject": "english",
+      "slug": "wavin-flag",
+      "title": "Who gets to wave the flag?",
+      "subjects": [
+        "english",
+        "media",
+        "politics"
+      ],
+      "anchors": [
+        {
+          "start": 2009,
+          "label": "The original recording appears on Troubadour",
+          "kind": "publication",
+          "source": {
+            "title": "Coca-Cola press release, chronology of the original and remix",
+            "url": "https://investors.coca-colacompany.com/news-events/press-releases/detail/23/coca-cola-scores-global-hit-with-campaign-anthem-by-knaan-for-fifa-world-cup-sponsorship"
+          },
+          "primary": true
+        },
+        {
+          "start": 2010,
+          "label": "A remixed version circulates in a World Cup campaign",
+          "kind": "publication",
+          "source": {
+            "title": "Coca-Cola press release, recording and 2010 campaign",
+            "url": "https://investors.coca-colacompany.com/news-events/press-releases/detail/23/coca-cola-scores-global-hit-with-campaign-anthem-by-knaan-for-fifa-world-cup-sponsorship"
+          }
+        }
+      ],
+      "description": "Compare two versions of K’naan’s song before learning where each was released. Test what a new audience changes about a shared image.",
+      "work": [
+        "Wavin’ Flag"
+      ],
+      "skills": [
+        "K’naan",
+        "song framing",
+        "Wavin’ Flag",
+        "media literacy",
+        "audience",
+        "sponsorship"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/54/",
+      "target": "54",
+      "route": "/modules/english/wavin-flag",
+      "search": "who gets to wave the flag? compare two versions of k’naan’s song before learning where each was released. test what a new audience changes about a shared image. /modules/english/wavin-flag english media studies politics and civics wavin’ flag k’naan song framing wavin’ flag media literacy audience sponsorship eng4u the original recording appears on troubadour a remixed version circulates in a world cup campaign"
+    },
+    {
+      "id": "55",
+      "subject": "english",
+      "subjects": [
+        "english",
+        "media"
+      ],
+      "slug": "accents",
+      "anchors": [
+        {
+          "start": 2018,
+          "display": "December 2018",
+          "label": "Frohman announces the animation of Accents",
+          "kind": "publication",
+          "primary": true,
+          "source": {
+            "title": "Denice Frohman’s announcement, 21 December 2018",
+            "url": "https://www.denicefrohman.com/news/2018/12/21/accents-is-now-animated-on-ted-ed"
+          },
+          "month": 12
+        }
+      ],
+      "title": "What changes when you see the speaker?",
+      "description": "Make a judgment from a voice, then test what the same words seem to mean under a different camera frame.",
+      "work": [
+        "Voice, framing and Denice Frohman’s Accents"
+      ],
+      "skills": [
+        "spoken-word poetry",
+        "framing",
+        "performance",
+        "Denice Frohman",
+        "accents",
+        "camera and sound"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/55/",
+      "target": "55",
+      "route": "/modules/english/accents",
+      "search": "what changes when you see the speaker? make a judgment from a voice, then test what the same words seem to mean under a different camera frame. /modules/english/accents english media studies voice, framing and denice frohman’s accents spoken-word poetry framing performance denice frohman accents camera and sound eng4u ib english a frohman announces the animation of accents"
+    },
+    {
+      "id": "56",
+      "subject": "english",
+      "subjects": [
+        "english",
+        "media"
+      ],
+      "slug": "the-road-not-taken",
+      "anchors": [
+        {
+          "start": 1916,
+          "display": "1916",
+          "label": "The poem appears in Mountain Interval",
+          "kind": "publication",
+          "primary": true,
+          "source": {
+            "title": "University of Toronto Libraries, Representative Poetry Online",
+            "url": "https://rpo.library.utoronto.ca/content/road-not-taken"
+          }
+        }
+      ],
+      "title": "What did the traveller know at the fork?",
+      "description": "Compare the evidence available at a choice with the story a person predicts telling about it later.",
+      "work": [
+        "The Road Not Taken"
+      ],
+      "skills": [
+        "Robert Frost",
+        "poetry",
+        "memory",
+        "voice-over",
+        "framing",
+        "evidence"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/56/",
+      "target": "56",
+      "route": "/modules/english/the-road-not-taken",
+      "search": "what did the traveller know at the fork? compare the evidence available at a choice with the story a person predicts telling about it later. /modules/english/the-road-not-taken english media studies the road not taken robert frost poetry memory voice-over framing evidence eng4u ib english a the poem appears in mountain interval"
+    },
+    {
+      "id": "57",
+      "subject": "philosophy",
+      "subjects": [
+        "philosophy",
+        "english"
+      ],
+      "slug": "admissions-reasoning",
+      "anchors": [
+        {
+          "start": 2022,
+          "display": "June 2022",
+          "label": "TED-Ed publishes the admissions fallacy lesson",
+          "kind": "publication",
+          "primary": true,
+          "source": {
+            "title": "TED, Elizabeth Cox’s admissions fallacy lesson",
+            "url": "https://www.ted.com/talks/elizabeth_cox_can_you_outsmart_the_college_admissions_fallacy"
+          },
+          "month": 6
+        }
+      ],
+      "title": "Is the argument circular or missing evidence?",
+      "description": "Map two selection arguments, then repair a claim using a measure that could count against it.",
+      "work": [
+        "Admissions reasoning"
+      ],
+      "skills": [
+        "circular reasoning",
+        "independent evidence",
+        "admissions",
+        "causation",
+        "argument",
+        "revision"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/57/",
+      "target": "57",
+      "route": "/modules/philosophy/admissions-reasoning",
+      "search": "is the argument circular or missing evidence? map two selection arguments, then repair a claim using a measure that could count against it. /modules/philosophy/admissions-reasoning philosophy english admissions reasoning circular reasoning independent evidence admissions causation argument revision eng4u ib english a ted-ed publishes the admissions fallacy lesson"
+    },
+    {
+      "id": "58",
+      "subject": "media",
+      "subjects": [
+        "media",
+        "english",
+        "anthropology"
+      ],
+      "slug": "kettle-viewpoint",
+      "anchors": [
+        {
+          "start": 1880,
+          "display": "1880",
+          "label": "Griffis publishes The Wonderful Tea-Kettle in Japanese Fairy World",
+          "kind": "publication",
+          "primary": true,
+          "source": {
+            "title": "International Research Center for Japanese Studies, 1880 title page and contents",
+            "url": "https://shinku.nichibun.ac.jp/gpub/book/g0479.html"
+          }
+        }
+      ],
+      "title": "Who got to see the kettle change?",
+      "description": "Track what a viewer and a character each know, then change the attention of a scene by delaying one clue.",
+      "work": [
+        "The Wonderful Tea-Kettle"
+      ],
+      "skills": [
+        "Japanese folktale",
+        "tanuki",
+        "point of view",
+        "editing",
+        "dramatic irony",
+        "inference"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/58/",
+      "target": "58",
+      "route": "/modules/media/kettle-viewpoint",
+      "search": "who got to see the kettle change? track what a viewer and a character each know, then change the attention of a scene by delaying one clue. /modules/media/kettle-viewpoint media studies english anthropology the wonderful tea-kettle japanese folktale tanuki point of view editing dramatic irony inference eng4u ib english a griffis publishes the wonderful tea-kettle in japanese fairy world"
+    },
+    {
+      "id": "59",
+      "slug": "the-breadwinner",
+      "title": "What lets Parvana leave?",
+      "description": "Explain why a choice can solve one problem while leaving its cause in place.",
+      "subject": "media",
+      "subjects": [
+        "media",
+        "politics",
+        "sociology"
+      ],
+      "anchors": [
+        {
+          "start": 2001,
+          "kind": "setting",
+          "label": "Parvana’s story is set in Afghanistan in 2001",
+          "primary": true,
+          "source": {
+            "title": "GKIDS film record",
+            "url": "https://gkids.com/films/the-breadwinner/"
+          }
+        }
+      ],
+      "work": [
+        "The Breadwinner"
+      ],
+      "skills": [
+        "Afghanistan",
+        "agency",
+        "gender",
+        "access",
+        "adaptation",
+        "media"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/59/",
+      "target": "59",
+      "route": "/modules/media/the-breadwinner",
+      "search": "what lets parvana leave? explain why a choice can solve one problem while leaving its cause in place. /modules/media/the-breadwinner media studies politics and civics sociology the breadwinner afghanistan agency gender access adaptation media eng4u parvana’s story is set in afghanistan in 2001"
+    },
+    {
+      "id": "60",
+      "slug": "pachinko",
+      "title": "What does the dance promise?",
+      "description": "Separate what a television title sequence suggests from what it establishes about a story.",
+      "subject": "media",
+      "subjects": [
+        "media",
+        "history"
+      ],
+      "anchors": [
+        {
+          "start": 2022,
+          "kind": "publication",
+          "label": "Release of the season-one opening titles",
+          "primary": true,
+          "source": {
+            "title": "Art of the Title design credits and original release date",
+            "url": "https://cdn.artofthetitle.com/title/pachinko/"
+          }
+        }
+      ],
+      "work": [
+        "Pachinko"
+      ],
+      "skills": [
+        "Korea",
+        "Japan",
+        "Canada",
+        "title sequence",
+        "editing",
+        "music",
+        "generations"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/60/",
+      "target": "60",
+      "route": "/modules/media/pachinko",
+      "search": "what does the dance promise? separate what a television title sequence suggests from what it establishes about a story. /modules/media/pachinko media studies history pachinko korea japan canada title sequence editing music generations eng4u release of the season-one opening titles"
+    },
+    {
+      "id": "61",
+      "slug": "the-mountain-of-sgaana",
+      "title": "When does the blanket become a story?",
+      "description": "Identify a story inside a story and test where the boundary lies.",
+      "subject": "media",
+      "subjects": [
+        "media",
+        "art"
+      ],
+      "anchors": [
+        {
+          "start": 2017,
+          "kind": "publication",
+          "label": "Release of Christopher Auchter’s short",
+          "primary": true,
+          "source": {
+            "title": "National Film Board production record",
+            "url": "https://www.nfb.ca/distribution/film/mountain_of_sgaana"
+          }
+        }
+      ],
+      "work": [
+        "The Mountain of SGaana"
+      ],
+      "skills": [
+        "Haida",
+        "Canada",
+        "animation",
+        "framing",
+        "narrative levels",
+        "adaptation"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/61/",
+      "target": "61",
+      "route": "/modules/media/the-mountain-of-sgaana",
+      "search": "when does the blanket become a story? identify a story inside a story and test where the boundary lies. /modules/media/the-mountain-of-sgaana media studies visual art the mountain of sgaana haida canada animation framing narrative levels adaptation eng4u release of christopher auchter’s short"
+    },
+    {
+      "id": "62",
+      "slug": "shoplifters",
+      "title": "Who can a beach outing make look like family?",
+      "description": "Distinguish closeness in a scene from claims about a group’s relationships.",
+      "subject": "media",
+      "subjects": [
+        "media",
+        "sociology"
+      ],
+      "anchors": [
+        {
+          "start": 2018,
+          "kind": "publication",
+          "label": "Release of Hirokazu Kore-eda’s feature",
+          "primary": true,
+          "source": {
+            "title": "Festival de Cannes 2018 film record",
+            "url": "https://www.festival-cannes.com/en/f/manbiki-kazoku/"
+          }
+        }
+      ],
+      "work": [
+        "Shoplifters"
+      ],
+      "skills": [
+        "Japan",
+        "family",
+        "framing",
+        "narrative evidence",
+        "representation"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/62/",
+      "target": "62",
+      "route": "/modules/media/shoplifters",
+      "search": "who can a beach outing make look like family? distinguish closeness in a scene from claims about a group’s relationships. /modules/media/shoplifters media studies sociology shoplifters japan family framing narrative evidence representation eng4u release of hirokazu kore-eda’s feature"
+    },
+    {
+      "id": "63",
+      "slug": "sing-street",
+      "title": "Who is making the music video?",
+      "description": "Separate the teenagers’ image-making decisions from the feature’s portrayal of them.",
+      "subject": "media",
+      "subjects": [
+        "media",
+        "art"
+      ],
+      "anchors": [
+        {
+          "start": 2016,
+          "kind": "publication",
+          "label": "Irish release of John Carney’s feature",
+          "primary": true,
+          "source": {
+            "title": "RTÉ’s dated release and same-excerpt record",
+            "url": "https://www.rte.ie/entertainment/2016/0312/774375-sing-street/"
+          }
+        }
+      ],
+      "work": [
+        "Sing Street"
+      ],
+      "skills": [
+        "Ireland",
+        "Dublin",
+        "music video",
+        "styling",
+        "self-presentation",
+        "nested media"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/63/",
+      "target": "63",
+      "route": "/modules/media/sing-street",
+      "search": "who is making the music video? separate the teenagers’ image-making decisions from the feature’s portrayal of them. /modules/media/sing-street media studies visual art sing street ireland dublin music video styling self-presentation nested media eng4u irish release of john carney’s feature"
+    },
+    {
+      "id": "64",
+      "slug": "el-ministerio-del-tiempo",
+      "title": "What could the receipt prove?",
+      "description": "Distinguish evidence that matters to a fictional plot from evidence that can establish a historical claim.",
+      "subject": "history",
+      "subjects": [
+        "history",
+        "media",
+        "art"
+      ],
+      "anchors": [
+        {
+          "start": 1981,
+          "kind": "event",
+          "label": "Archive records of the transfer of Guernica",
+          "primary": true,
+          "source": {
+            "title": "Museo Reina Sofía, 1981 archival records",
+            "url": "https://guernica.museoreinasofia.es/documentos/archivo-origen/archivo-historico-del-partido-comunista-de-espana-5648/archivo-origen/museum-modern-art-archives-nueva-york-5682/ano/1981?items_per_page=48&key="
+          }
+        }
+      ],
+      "work": [
+        "El Ministerio del Tiempo"
+      ],
+      "skills": [
+        "Spain",
+        "Guernica",
+        "archives",
+        "screenplay",
+        "source evaluation",
+        "ownership"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/64/",
+      "target": "64",
+      "route": "/modules/history/el-ministerio-del-tiempo",
+      "search": "what could the receipt prove? distinguish evidence that matters to a fictional plot from evidence that can establish a historical claim. /modules/history/el-ministerio-del-tiempo history media studies visual art el ministerio del tiempo spain guernica archives screenplay source evaluation ownership eng4u archive records of the transfer of guernica"
+    },
+    {
+      "id": "65",
+      "slug": "wadjda",
+      "title": "Who makes the ride possible?",
+      "description": "Trace how the mother’s and daughter’s actions shape different parts of the ending.",
+      "subject": "media",
+      "subjects": [
+        "media",
+        "sociology"
+      ],
+      "anchors": [
+        {
+          "start": 2012,
+          "kind": "publication",
+          "label": "First release of Haifaa al-Mansour’s feature",
+          "primary": true,
+          "source": {
+            "title": "WJEC focus-film factsheet, production information",
+            "url": "https://resource.download.wjec.co.uk/vtc/2025-26/mfw/mfw25-26_26-14/pdf/en/wadjda.pdf"
+          }
+        }
+      ],
+      "work": [
+        "Wadjda"
+      ],
+      "skills": [
+        "Saudi Arabia",
+        "gender",
+        "agency",
+        "framing",
+        "ending",
+        "media"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/65/",
+      "target": "65",
+      "route": "/modules/media/wadjda",
+      "search": "who makes the ride possible? trace how the mother’s and daughter’s actions shape different parts of the ending. /modules/media/wadjda media studies sociology wadjda saudi arabia gender agency framing ending media eng4u first release of haifaa al-mansour’s feature"
+    },
+    {
+      "id": "66",
+      "slug": "supa-modo",
+      "title": "Whose action makes the hero?",
+      "description": "Distinguish the hero a viewer sees from the people who make the hero’s scene possible.",
+      "subject": "media",
+      "subjects": [
+        "media",
+        "sociology"
+      ],
+      "anchors": [
+        {
+          "start": 2018,
+          "kind": "publication",
+          "label": "Release of Likarion Wainaina’s feature",
+          "primary": true,
+          "source": {
+            "title": "trigon-film production record",
+            "url": "https://trigon-film.org/fr/films/supa-modo/"
+          }
+        }
+      ],
+      "work": [
+        "Supa Modo"
+      ],
+      "skills": [
+        "Kenya",
+        "authorship",
+        "community",
+        "casting",
+        "representation",
+        "film production"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/66/",
+      "target": "66",
+      "route": "/modules/media/supa-modo",
+      "search": "whose action makes the hero? distinguish the hero a viewer sees from the people who make the hero’s scene possible. /modules/media/supa-modo media studies sociology supa modo kenya authorship community casting representation film production eng4u release of likarion wainaina’s feature"
+    },
+    {
+      "id": "67",
+      "slug": "three-thousand",
+      "title": "When two images have different sources",
+      "description": "Write captions that keep historical footage and a filmmaker’s animation traceable.",
+      "subject": "media",
+      "subjects": [
+        "media",
+        "history",
+        "art"
+      ],
+      "anchors": [
+        {
+          "start": 2017,
+          "kind": "publication",
+          "label": "Release of Asinnajaq’s short",
+          "primary": true,
+          "source": {
+            "title": "National Film Board distribution and production record",
+            "url": "https://www.nfb.ca/distribution/film/three-thousand"
+          }
+        }
+      ],
+      "work": [
+        "Three Thousand"
+      ],
+      "skills": [
+        "Canada",
+        "Inuit",
+        "animation",
+        "archive",
+        "provenance",
+        "captioning"
+      ],
+      "courses": [
+        "ENG4U"
+      ],
+      "type": "lesson",
+      "readiness": "ready",
+      "stagedSources": true,
+      "legacy": "/modules/67/",
+      "target": "67",
+      "route": "/modules/media/three-thousand",
+      "search": "when two images have different sources write captions that keep historical footage and a filmmaker’s animation traceable. /modules/media/three-thousand media studies history visual art three thousand canada inuit animation archive provenance captioning eng4u release of asinnajaq’s short"
+    },
+    {
+      "id": "denote",
+      "subject": "esl",
+      "subjects": [
+        "esl",
+        "english",
+        "philosophy"
+      ],
+      "slug": "denote",
+      "title": "Denote",
+      "description": "Two teams race down chains of definitions. Practise circumlocution, challenge a circular definition, and ask where defining can stop.",
+      "existing": "/aitr/#denote",
+      "readiness": "ready",
+      "anchors": [],
+      "source": {
+        "title": "Denote original classroom game in AI Teacher Resources",
+        "url": "/aitr/#denote"
+      },
+      "instructions": [
+        "Form two teams. The AI referee gives each team its own starting concept, tuned to the learners’ level.",
+        "On go, define your starting concept in other words. Leave out the word itself and any form that reuses its root.",
+        "Choose a word from your definition and define that word by the same rule. Repeat to build your chain.",
+        "Your chain can finish at the floor, where the word cannot be defined more simply, or at a full circle, where the chain returns to a word it already used.",
+        "Either team can challenge a move that smuggles in the word, reuses its root or loops too early. A valid challenge stops the other team. A failed challenge costs the challenger the round.",
+        "The AI judges both chains as they happen, calls valid floors and loops, and awards the round to the first clean finish.",
+        "After the round, compare the two chains. Ask whether giving a word a definition is the same act as saying what it denotes."
+      ],
+      "type": "project",
+      "target": "projects/denote",
+      "route": "/modules/esl/denote",
+      "search": "denote two teams race down chains of definitions. practise circumlocution, challenge a circular definition, and ask where defining can stop. /modules/esl/denote esl english philosophy"
+    },
+    {
+      "id": "monster-battle",
+      "subject": "esl",
+      "subjects": [
+        "esl",
+        "english"
+      ],
+      "slug": "monster-battle",
+      "title": "Monster Battle",
+      "description": "Invent a monster and describe its actions in an oral duel. Reactions and sensory details decide the outcome. The original activity is for ages 6 to 10.",
+      "existing": "/aitr/#monster-battle",
+      "readiness": "ready",
+      "anchors": [],
+      "source": {
+        "title": "Monster Battle original classroom game in AI Teacher Resources",
+        "url": "/aitr/#monster-battle"
+      },
+      "type": "project",
+      "target": "projects/monster-battle",
+      "route": "/modules/esl/monster-battle",
+      "search": "monster battle invent a monster and describe its actions in an oral duel. reactions and sensory details decide the outcome. the original activity is for ages 6 to 10. /modules/esl/monster-battle esl english"
+    },
+    {
+      "id": "grammar-logic",
+      "subject": "esl",
+      "subjects": [
+        "esl",
+        "english"
+      ],
+      "slug": "grammar-logic",
+      "title": "The Grammar Logic",
+      "description": "Find a difficulty in a learner’s sentence, then match it to an exercise using the pattern, example or permanent resource code.",
+      "existing": "/grammarlogic/",
+      "readiness": "reference",
+      "anchors": [],
+      "source": {
+        "title": "The Grammar Logic lookup and resource catalogue",
+        "url": "/grammarlogic/"
+      },
+      "type": "project",
+      "target": "projects/grammar-logic",
+      "route": "/modules/esl/grammar-logic",
+      "search": "the grammar logic find a difficulty in a learner’s sentence, then match it to an exercise using the pattern, example or permanent resource code. /modules/esl/grammar-logic esl english"
+    },
+    {
+      "id": "english-grammar-in-context",
+      "subject": "esl",
+      "subjects": [
+        "esl",
+        "english"
+      ],
+      "slug": "english-grammar-in-context",
+      "title": "English Grammar in Context",
+      "description": "A learner book for intermediate and advanced Chinese speakers of English. Its 38 units and 548 numbered tasks let teachers assign practice by issue and level.",
+      "existing": "/projects/teaching/english-grammar-in-context/",
+      "readiness": "ready",
+      "anchors": [],
+      "source": {
+        "title": "English Grammar in Context project and learner book",
+        "url": "/projects/teaching/english-grammar-in-context/"
+      },
+      "type": "project",
+      "target": "projects/english-grammar-in-context",
+      "route": "/modules/esl/english-grammar-in-context",
+      "search": "english grammar in context a learner book for intermediate and advanced chinese speakers of english. its 38 units and 548 numbered tasks let teachers assign practice by issue and level. /modules/esl/english-grammar-in-context esl english"
+    },
+    {
+      "id": "english-grammar-vocabulary",
+      "subject": "esl",
+      "subjects": [
+        "esl",
+        "english"
+      ],
+      "slug": "grammar-and-vocabulary",
+      "title": "English Grammar and Vocabulary",
+      "description": "Practise grammar alongside word families in a student workbook, with a separate answer key for educators.",
+      "existing": "/teacherresources/english-grammar-vocabulary/",
+      "readiness": "ready",
+      "anchors": [],
+      "source": {
+        "title": "English Grammar and Vocabulary workbook collection",
+        "url": "/teacherresources/english-grammar-vocabulary/"
+      },
+      "type": "project",
+      "target": "projects/english-grammar-vocabulary",
+      "route": "/modules/esl/grammar-and-vocabulary",
+      "search": "english grammar and vocabulary practise grammar alongside word families in a student workbook, with a separate answer key for educators. /modules/esl/grammar-and-vocabulary esl english"
+    },
+    {
+      "id": "student-grammar-practice",
+      "subject": "esl",
+      "subjects": [
+        "esl",
+        "english"
+      ],
+      "slug": "student-grammar-practice",
+      "title": "Student Grammar Practice",
+      "description": "Edit sentences and explain why each grammatical change is needed.",
+      "existing": "/projects/teaching/student-grammar-practice/",
+      "readiness": "ready",
+      "anchors": [],
+      "source": {
+        "title": "Student Grammar Practice project and PDF",
+        "url": "/projects/teaching/student-grammar-practice/"
+      },
+      "type": "project",
+      "target": "projects/student-grammar-practice",
+      "route": "/modules/esl/student-grammar-practice",
+      "search": "student grammar practice edit sentences and explain why each grammatical change is needed. /modules/esl/student-grammar-practice esl english"
+    },
+    {
+      "id": "grammar-worksheet-progression",
+      "subject": "esl",
+      "subjects": [
+        "esl",
+        "english"
+      ],
+      "slug": "grammar-worksheet-progression",
+      "title": "Grammar Pack and Beginner to C2 Worksheet Progression",
+      "description": "Select practice from beginner foundations through advanced exam tasks. Use the progression to match practice to what the learner is ready to do.",
+      "existing": "/projects/teaching/esl-grammar-worksheet-progression/",
+      "readiness": "reference",
+      "anchors": [],
+      "source": {
+        "title": "Grammar Pack and worksheet progression project",
+        "url": "/projects/teaching/esl-grammar-worksheet-progression/"
+      },
+      "type": "project",
+      "target": "projects/grammar-worksheet-progression",
+      "route": "/modules/esl/grammar-worksheet-progression",
+      "search": "grammar pack and beginner to c2 worksheet progression select practice from beginner foundations through advanced exam tasks. use the progression to match practice to what the learner is ready to do. /modules/esl/grammar-worksheet-progression esl english"
+    },
+    {
+      "id": "ielts-evidence",
+      "subject": "esl",
+      "slug": "ielts",
+      "title": "IELTS Evidence Guide and Assessment Rubric",
+      "description": "Use the four IELTS skills, preparation targets and sources to identify evidence of a learner’s current performance.",
+      "existing": "/teacherresources/ieltsrubric/",
+      "readiness": "reference",
+      "anchors": [],
+      "source": {
+        "title": "IELTS Evidence Guide and Assessment Rubric",
+        "url": "/teacherresources/ieltsrubric/"
+      },
+      "type": "project",
+      "target": "projects/ielts-evidence",
+      "route": "/modules/esl/ielts",
+      "subjects": [
+        "esl"
+      ],
+      "search": "ielts evidence guide and assessment rubric use the four ielts skills, preparation targets and sources to identify evidence of a learner’s current performance. /modules/esl/ielts esl"
+    },
+    {
+      "id": "mindset-ielts-2",
+      "subject": "esl",
+      "slug": "mindset-ielts-2",
+      "title": "Mindset IELTS Level 2 Study Sequence",
+      "description": "Plan a sequence from easier to harder tasks in the named IELTS preparation materials.",
+      "existing": "/projects/teaching/mindset-ielts-2/",
+      "readiness": "reference",
+      "anchors": [],
+      "source": {
+        "title": "Mindset IELTS Level 2 Study Sequence project",
+        "url": "/projects/teaching/mindset-ielts-2/"
+      },
+      "type": "project",
+      "target": "projects/mindset-ielts-2",
+      "route": "/modules/esl/mindset-ielts-2",
+      "subjects": [
+        "esl"
+      ],
+      "search": "mindset ielts level 2 study sequence plan a sequence from easier to harder tasks in the named ielts preparation materials. /modules/esl/mindset-ielts-2 esl"
+    },
+    {
+      "id": "rikki-tikki-tavi",
+      "subject": "english",
+      "slug": "rikki-tikki-tavi",
+      "title": "Rikki-Tikki-Tavi",
+      "description": "Read Kipling’s story with a graphic workbook or the separate independent study. Use the activity codes to pick questions and return to the text for evidence.",
+      "existing": "/projects/teaching/rikki-tikki-tavi/",
+      "readiness": "ready",
+      "anchors": [
+        {
+          "start": 1893,
+          "display": "November 1893",
+          "label": "First publication in St Nicholas Magazine",
+          "kind": "publication",
+          "primary": true,
+          "source": {
+            "title": "The Kipling Society publication history",
+            "url": "https://www.kiplingsociety.co.uk/readers-guide/rg_rikkitikki1.htm"
+          },
+          "month": 11
+        },
+        {
+          "start": 1894,
+          "label": "Collected in The Jungle Book",
+          "kind": "publication",
+          "source": {
+            "title": "Library of Congress first-edition record",
+            "url": "https://www.loc.gov/item/50042653/"
+          }
+        }
+      ],
+      "source": {
+        "title": "Rikki-Tikki-Tavi graphic workbook and independent study",
+        "url": "/projects/teaching/rikki-tikki-tavi/"
+      },
+      "type": "project",
+      "target": "projects/rikki-tikki-tavi",
+      "route": "/modules/english/rikki-tikki-tavi",
+      "subjects": [
+        "english"
+      ],
+      "search": "rikki-tikki-tavi read kipling’s story with a graphic workbook or the separate independent study. use the activity codes to pick questions and return to the text for evidence. /modules/english/rikki-tikki-tavi english first publication in st nicholas magazine collected in the jungle book"
+    },
+    {
+      "id": "thank-you-maam",
+      "subject": "english",
+      "subjects": [
+        "english",
+        "history",
+        "sociology"
+      ],
+      "slug": "thank-you-maam",
+      "title": "Thank You, Ma’am",
+      "description": "Read Hughes’s short story and use the Bookworm Burrows module to follow the consequences of choices in a researched Harlem setting.",
+      "existing": "/campaigns/thank-you-mam/",
+      "readiness": "ready",
+      "anchors": [
+        {
+          "start": 1958,
+          "display": "September 1958",
+          "label": "Harlem setting of the Bookworm Burrows adaptation",
+          "kind": "setting",
+          "primary": true,
+          "source": {
+            "title": "ModuleCanon campaign setting and four-day window",
+            "url": "/polymyth/modulecanon/thank-you-maam/#cc-cmp001-canon"
+          },
+          "month": 9
+        },
+        {
+          "start": 1958,
+          "label": "Publication of the short story",
+          "kind": "publication",
+          "source": {
+            "title": "ModuleCanon source and textual witnesses",
+            "url": "/polymyth/modulecanon/thank-you-maam/#cc-cmp001-canon"
+          }
+        }
+      ],
+      "source": {
+        "title": "ModuleCanon teacher preparation and source dossier",
+        "url": "/polymyth/modulecanon/thank-you-maam/"
+      },
+      "type": "project",
+      "target": "projects/thank-you-maam",
+      "route": "/modules/english/thank-you-maam",
+      "search": "thank you, ma’am read hughes’s short story and use the bookworm burrows module to follow the consequences of choices in a researched harlem setting. /modules/english/thank-you-maam english history sociology harlem setting of the bookworm burrows adaptation publication of the short story"
+    },
+    {
+      "id": "rhetorical-devices-modern-speeches",
+      "subject": "english",
+      "subjects": [
+        "english",
+        "history",
+        "politics"
+      ],
+      "slug": "rhetorical-devices",
+      "title": "Rhetorical Devices for Modern Speeches",
+      "description": "Hear a rhetorical pattern, explain its effect on a particular audience, and use it while developing and rehearsing an original speech.",
+      "existing": "/projects/teaching/rhetorical-devices-modern-speeches/",
+      "readiness": "ready",
+      "anchors": [
+        {
+          "start": 1852,
+          "display": "5 July 1852",
+          "label": "Frederick Douglass gives a Fourth of July oration in Rochester",
+          "kind": "event",
+          "source": {
+            "title": "Digital Library of Georgia, 1852 printing of the oration",
+            "url": "https://dlg.usg.edu/record/geusc_afamlit_b689t"
+          },
+          "month": 7,
+          "day": 5
+        },
+        {
+          "start": 1940,
+          "display": "4 June 1940",
+          "label": "Churchill reports on Dunkirk and addresses Parliament",
+          "kind": "event",
+          "source": {
+            "title": "International Churchill Society transcript",
+            "url": "https://winstonchurchill.org/resources/speeches/1940-the-finest-hour/we-shall-fight-on-the-beaches/"
+          },
+          "month": 6,
+          "day": 4
+        },
+        {
+          "start": 1995,
+          "display": "5 September 1995",
+          "label": "Clinton’s Beijing conference address opens the guide",
+          "kind": "event",
+          "primary": true,
+          "source": {
+            "title": "White House archive transcript",
+            "url": "https://clintonwhitehouse3.archives.gov/WH/EOP/First_Lady/html/9-5-95.html"
+          },
+          "month": 9,
+          "day": 5
+        }
+      ],
+      "source": {
+        "title": "Rhetorical Devices for Modern Speeches project and guide",
+        "url": "/projects/teaching/rhetorical-devices-modern-speeches/"
+      },
+      "type": "project",
+      "target": "projects/rhetorical-devices-modern-speeches",
+      "route": "/modules/english/rhetorical-devices",
+      "search": "rhetorical devices for modern speeches hear a rhetorical pattern, explain its effect on a particular audience, and use it while developing and rehearsing an original speech. /modules/english/rhetorical-devices english history politics and civics frederick douglass gives a fourth of july oration in rochester churchill reports on dunkirk and addresses parliament clinton’s beijing conference address opens the guide"
+    },
+    {
+      "id": "public-speaking-ted-style",
+      "subject": "english",
+      "subjects": [
+        "english",
+        "media"
+      ],
+      "slug": "public-speaking",
+      "title": "Public Speaking and TED-Style Course",
+      "description": "Build and rehearse a speech through a modular course and an exercise guide organized around 80 public-speaking practices.",
+      "existing": "/projects/teaching/public-speaking-ted-style/",
+      "readiness": "ready",
+      "anchors": [],
+      "source": {
+        "title": "Public Speaking and TED-Style Course project",
+        "url": "/projects/teaching/public-speaking-ted-style/"
+      },
+      "type": "project",
+      "target": "projects/public-speaking-ted-style",
+      "route": "/modules/english/public-speaking",
+      "search": "public speaking and ted-style course build and rehearse a speech through a modular course and an exercise guide organized around 80 public-speaking practices. /modules/english/public-speaking english media studies"
+    },
+    {
+      "id": "archipelagos",
+      "subject": "politics",
+      "subjects": [
+        "politics",
+        "law",
+        "economics",
+        "sociology"
+      ],
+      "slug": "archipelagos",
+      "title": "Archipelagos",
+      "description": "Found an island country, write its charter, and negotiate responses to pressures facing the new society.",
+      "existing": "/Archipelagos/",
+      "readiness": "ready",
+      "anchors": [],
+      "source": {
+        "title": "Archipelagos published rules and classroom materials",
+        "url": "/Archipelagos/"
+      },
+      "type": "project",
+      "target": "projects/archipelagos",
+      "route": "/modules/politics/archipelagos",
+      "search": "archipelagos found an island country, write its charter, and negotiate responses to pressures facing the new society. /modules/politics/archipelagos politics and civics law economics sociology"
+    },
+    {
+      "id": "scramble-for-africa",
+      "subject": "history",
+      "subjects": [
+        "history",
+        "politics",
+        "law",
+        "economics"
+      ],
+      "slug": "scramble-for-africa",
+      "title": "Scramble for Africa",
+      "description": "Investigate a recovered classroom simulation about the Berlin Conference and negotiation over colonial territorial claims. Its Dominium Mundi campaign setup remains in development.",
+      "existing": "/games/scramble-for-africa/",
+      "readiness": "in-development",
+      "anchors": [
+        {
+          "start": 1884,
+          "end": 1885,
+          "display": "15 November 1884 to 26 February 1885",
+          "label": "Berlin West Africa Conference",
+          "kind": "event",
+          "primary": true,
+          "source": {
+            "title": "German Federal Foreign Office archive, General Act of the Berlin Conference",
+            "url": "https://archiv.diplo.de/arc-en/the-political-archive/general-act-2684414"
+          },
+          "month": 11,
+          "day": 15
+        }
+      ],
+      "source": {
+        "title": "Scramble for Africa existing scenario and classroom simulation inventory",
+        "url": "/games/scramble-for-africa/"
+      },
+      "type": "project",
+      "target": "projects/scramble-for-africa",
+      "route": "/modules/history/scramble-for-africa",
+      "search": "scramble for africa investigate a recovered classroom simulation about the berlin conference and negotiation over colonial territorial claims. its dominium mundi campaign setup remains in development. /modules/history/scramble-for-africa history politics and civics law economics berlin west africa conference"
+    },
+    {
+      "id": "dominium-mundi",
+      "subject": "history",
+      "subjects": [
+        "history",
+        "politics",
+        "economics",
+        "sociology"
+      ],
+      "slug": "dominium-mundi",
+      "title": "Dominium Mundi",
+      "description": "Explore an open civilization game through decisions about government, resources and relationships. The existing atlas documents proposed rules and test scenarios.",
+      "existing": "/dominusmundi/",
+      "readiness": "in-development",
+      "anchors": [],
+      "source": {
+        "title": "Dominium Mundi project and civilization game atlas",
+        "url": "/dominusmundi/"
+      },
+      "type": "project",
+      "target": "projects/dominium-mundi",
+      "route": "/modules/history/dominium-mundi",
+      "search": "dominium mundi explore an open civilization game through decisions about government, resources and relationships. the existing atlas documents proposed rules and test scenarios. /modules/history/dominium-mundi history politics and civics economics sociology"
+    },
+    {
+      "id": "studio-qibla",
+      "subject": "media",
+      "subjects": [
+        "media",
+        "history",
+        "english",
+        "anthropology"
+      ],
+      "slug": "studio-qibla",
+      "title": "Studio Qibla",
+      "description": "Choose a Studio Ghibli film, place and year for a teacher-led campaign. The entry is ready for table play and its homework materials are in development.",
+      "existing": "/campaigns/studio-qibla/",
+      "readiness": "ready",
+      "anchors": [],
+      "source": {
+        "title": "Studio Qibla campaign entry and teaching preparation",
+        "url": "/campaigns/studio-qibla/"
+      },
+      "type": "project",
+      "target": "projects/studio-qibla",
+      "route": "/modules/media/studio-qibla",
+      "search": "studio qibla choose a studio ghibli film, place and year for a teacher-led campaign. the entry is ready for table play and its homework materials are in development. /modules/media/studio-qibla media studies history english anthropology"
+    },
+    {
+      "id": "jamie-oliver-media-literacy",
+      "subject": "media",
+      "subjects": [
+        "media",
+        "sociology",
+        "economics"
+      ],
+      "slug": "jamie-oliver",
+      "title": "Jamie Oliver Media Literacy Sequence",
+      "description": "A classroom sequence in development which compares possible explanations of what a demonstration shows and follows roles in the food supply chain.",
+      "existing": "/projects/teaching/jamie-oliver-media-literacy/",
+      "readiness": "in-development",
+      "anchors": [],
+      "source": {
+        "title": "Jamie Oliver Media Literacy Sequence project",
+        "url": "/projects/teaching/jamie-oliver-media-literacy/"
+      },
+      "type": "project",
+      "target": "projects/jamie-oliver-media-literacy",
+      "route": "/modules/media/jamie-oliver",
+      "search": "jamie oliver media literacy sequence a classroom sequence in development which compares possible explanations of what a demonstration shows and follows roles in the food supply chain. /modules/media/jamie-oliver media studies sociology economics"
+    }
+  ]
+}

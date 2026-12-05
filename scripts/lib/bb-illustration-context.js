@@ -6,8 +6,26 @@ const fs=require('node:fs');
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const text=x=>typeof x==='string' && x.trim().length>0;
 function need(ok,code){if(!ok){const e=new Error(code);e.code=code;throw e;}}
+// Scope refusals to the redraw, not to a retained detail or a different request.
+function declinesContextualRedraw(query){
+  const redo=String.raw`(?:do\s+(?:it|that)\s+again|(?:redo|redraw)\s+(?:it|that|this|them|(?:the\s+)?(?:picture|image)))`;
+  const target=new RegExp(String.raw`\b${redo}\b`);
+  const negative=new RegExp(String.raw`\b(?:(?:do\s+not|don’t|don't|dont|never|should\s+not|shouldn’t|shouldn't|shouldnt|must\s+not|mustn’t|mustn't)\s+(?:please\s+)?|(?:do\s+not|don’t|don't|dont)\s+(?:think|want)\b[^.!?;,:]*?\s+|disagree\s+(?:with\s+(?:the\s+)?(?:claim|idea|suggestion)\s+)?(?:that\s+)?[^.!?;,:]*?\s+|(?:rather|better)\s+not\s+|not\s+(?:to\s+)?)${redo}\b`);
+  const contrast=query.split(/\b(?:but|however|instead)\b/);
+  let declined=false;
+  for(const segment of contrast){
+    const clauses=segment.split(/[.!?;\n]+/);
+    if(clauses.some(clause=>negative.test(clause))){declined=true;continue;}
+    // An explicit instruction after a contrast can reverse an earlier refusal.
+    // Mere mention, speculation or a question cannot.
+    const explicit=new RegExp(String.raw`(?:^|[,:])\s*(?:(?:ok(?:ay)?|yes|please|now|actually)\s*[,]?\s*)*${redo}\s*[.!]*\s*$`);
+    if(declined&&target.test(segment)&&explicit.test(segment)) declined=false;
+  }
+  return declined;
+}
 function isBBIllustrationRequest(query,options={}){
-  const q=String(query||'').toLowerCase(),prior=String(options.prior_query||'').toLowerCase();
+  const q=String(query||'').trim().toLowerCase(),prior=String(options.prior_query||'').toLowerCase();
+  if (/^[\x22\x27\x60“‘>]/.test(q)) return false;
   const bb=/\b(?:bb\*?|bookworm\s?burrows|rainbow\s+(?:world\s+)?forms?|wormcards?|char[ -]006)\b/;
   const character=/\b(?:party|group|characters?|heroes?|forms?|wormcards?|everyone|everybody|them|their)\b/;
   const drawing=value=>/\b(?:draw|drawing|redraw|illustrat\w*|portrait|depict\w*|render\w*)\b/.test(value)
@@ -15,9 +33,13 @@ function isBBIllustrationRequest(query,options={}){
     || /\b(?:rainbow|book.world|in.game)\s+forms?\b/.test(value);
   const known=bb.test(q+' '+prior)||['mc-thank-you-maam','bb-first-letters'].includes(options.module_id);
   const priorPortrait=known&&character.test(prior)&&drawing(prior);
+  // A contextual redo retrieves character-illustration references. Generation still
+  // requires the current user's authorization and the verified depiction plan.
+  if(priorPortrait&&declinesContextualRedraw(q)) return false;
+  const retry=priorPortrait && /\bdo (?:it|that) again[.!]*\s*$/.test(q);
   const correction=priorPortrait&&(/\b(?:mixed|mixing|wrong|mistake|realistic|photorealistic|humanized|humanised|original|mask|masks)\b/.test(q)
     || /\b(?:fix|correct|redo|redraw|change)\s+(?:it|that|this|them|the picture|the image)\b/.test(q));
-  return known&&(character.test(q)&&drawing(q)||correction);
+  return known&&(character.test(q)&&drawing(q)||correction||retry);
 }
 function validForm(f){return f && (f.kind==='rainbow' && !f.world_id || f.kind==='book' && text(f.world_id));}
 function sameForm(a,b){return a.kind===b.kind && (a.world_id||null)===(b.world_id||null);}

@@ -1,0 +1,34 @@
+{
+  "scope": "Bookworm Burrows Matrix+ and the original ouroboros QR",
+  "user_decisions": [
+    {
+      "source": "Current Matrix+ request in the Seminar Schools logo conversation",
+      "decision": "Keep the old creator and the original QR working. The QR address becomes Matrix+ and leads to the agreed Bookworm Burrows editions and public materials. Add the QR to the agreed distribution documents."
+    },
+    {
+      "source": "Compare BB PDFs, 26 November, final printable formats decision",
+      "decision": "Give the user the best two or three printable formats on the front page, with an online interactive version that prints."
+    }
+  ],
+  "implementation": {
+    "destination": "https://seminarschools.com/bookwormcard/",
+    "prior_matrix": "/bookwormcard/workshop/",
+    "featured_editions": {
+      "Quick Character Sheet": 2,
+      "Character & Class Workbook": 6,
+      "The First Letters Writing Edition": 20
+    },
+    "same_character_in": [
+      "Quick",
+      "Workbook"
+    ],
+    "online_letters": "/bbinvite/",
+    "public_scope": "Existing BB editions, notebook, tablet, game and teaching materials. Standalone student and party copies carry the same code within their existing access."
+  },
+  "source_owner": "polymyth/bookwormburrows/index.html, MATRIX-CHAT-ARCHITECTURE-/bookwormcard/ and char-014",
+  "verified_site_predecessor": {
+    "name": "SeminarSchools_Mephistodata_2026-11-29_R15.zip",
+    "sha256": "aeb63d5465637f1a4a8574b26be7594b06544c9e0a8de545a3099e2b2087854f"
+  },
+  "current_canonical_predecessor_version": 163
+}

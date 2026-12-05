@@ -541,32 +541,30 @@ def update_archive_consistency(source: str) -> str:
             "participation, cultural programming, and community work."
         ): (
             "Supported transport, information, security, and crowd flow during festival "
-            "operations and participated in 2025 and 2026 planning."
+            "operations."
         ),
         (
             "支援多倫多地區一個由共同參與、文化節目與社區工作維繫的節慶。"
         ): (
-            "在節慶營運中支援交通、資訊、安全與人流管理，並參與 2025 與 2026 年的規劃。"
+            "在節慶營運中支援交通、資訊、安全與人流管理。"
         ),
         (
             "支持多伦多地区一个由共同参与、文化节目与社区工作维系的节庆。"
         ): (
-            "在节庆运营中支持交通、信息、安全与人流管理，并参与 2025 与 2026 年的规划。"
+            "在节庆运营中支持交通、信息、安全与人流管理。"
         ),
         (
             "پشتیبانی داوطلبانه از جشنواره‌ای در منطقهٔ تورنتو که با مشارکت مشترک، برنامه‌های "
             "فرهنگی و کار اجتماعی شکل می‌گیرد."
         ): (
-            "در عملیات جشنواره از حمل‌ونقل، اطلاع‌رسانی، امنیت و هدایت جمعیت پشتیبانی کردم و "
-            "در برنامه‌ریزی سال‌های ۲۰۲۵ و ۲۰۲۶ مشارکت داشتم."
+            "در عملیات جشنواره از حمل‌ونقل، اطلاع‌رسانی، امنیت و هدایت جمعیت پشتیبانی کردم."
         ),
         (
             "Soutien bénévole à un festival de la région de Toronto fondé sur la participation, "
             "la programmation culturelle et le travail communautaire."
         ): (
             "Soutien au transport, à l’information, à la sécurité et à la circulation des "
-            "foules pendant les opérations du festival, avec participation à la planification "
-            "de 2025 et 2026."
+            "foules pendant les opérations du festival."
         ),
         '"Jun 2025–Feb 2026"': '"Jun 2025–May 2026"',
         '<a href="#careerArchive">Timeline</a>': (
@@ -605,7 +603,7 @@ def update_archive_consistency(source: str) -> str:
             'projects, early education, short courses & other historical records."'
         ),
         '"2026–Present",\n    [\n      "volunteer",\n      "community",\n      "performance"\n    ],\n    {\n      "en": "Volunteer, BUMI Festival"': (
-            '"2025–Present",\n    [\n      "volunteer",\n      "community",\n'
+            '"2024–2025",\n    [\n      "volunteer",\n      "community",\n'
             '      "performance"\n    ],\n    {\n      "en": "Volunteer, BUMI Festival"'
         ),
         '"en": "Bronze Cross Swimming Certificate"': (
@@ -645,6 +643,8 @@ def update_archive_consistency(source: str) -> str:
     }
     for old, new in replacements.items():
         source = source.replace(old, new)
+    # A completed BUMI role belongs to its chronological era, not Current Projects.
+    source = source.replace('  [\n    9,\n    "2024–2025",\n    [\n      "volunteer",\n      "community",\n      "performance"\n    ],\n    {\n      "en": "Volunteer, BUMI Festival"', '  [\n    8,\n    "2024–2025",\n    [\n      "volunteer",\n      "community",\n      "performance"\n    ],\n    {\n      "en": "Volunteer, BUMI Festival"')
     if '"Fundraiser & Volunteer Coordinator, Greenpeace"' not in source:
         greenpeace = next(
             record
@@ -769,6 +769,52 @@ def update_page(path: Path) -> None:
         1,
     )
     path.write_text(source, encoding="utf-8")
+
+
+def sync_localized_bumi_date(source: str, date: str) -> str:
+    """Keep the preserved localized C01 fallback's visible and spoken dates aligned."""
+    row_pattern = r'(<article\b[^>]*\bdata-experience-id="C01"[^>]*>)([\s\S]*?)(</article>)'
+    time_pattern = r'(<time aria-hidden="true">)([^<]+)(</time>)'
+
+    def sync_row(match: re.Match[str]) -> str:
+        body = match[2]
+        dates = list(re.finditer(time_pattern, body))
+        if len(dates) != 1:
+            raise RuntimeError("Expected exactly one visible date on the localized BUMI row")
+        old_date = dates[0][2]
+        readable = re.compile(
+            r'(<span class="cv-ultimate__sr-only">[^<]*; BUMI Festival \(Toronto area\); )'
+            + re.escape(old_date)
+            + r'(\.[^<]*</span>)'
+        )
+        body, num_accessible = readable.subn(lambda m: m[1] + esc(date) + m[2], body)
+        if num_accessible != 1:
+            raise RuntimeError("Localized BUMI spoken date does not match its visible date")
+        body = re.sub(time_pattern, lambda m: m[1] + esc(date) + m[3], body)
+        return match[1] + body + match[3]
+
+    source, count = re.subn(row_pattern, sync_row, source)
+    if count != 1:
+        raise RuntimeError("Expected exactly one localized BUMI experience row")
+    return source
+
+
+def sync_localized_bumi_pages() -> None:
+    record = next(
+        record
+        for section in DATA["experience_sections"]
+        for record in section["records"]
+        if record["id"] == "C01" and record["organization"] == "BUMI Festival (Toronto area)"
+    )
+    for locale in ("fr", "fa", "zh-hans", "zh-hant"):
+        path = ROOT / "saul" / locale / "index.html"
+        if not path.is_file():
+            # The localization build can generate missing mirrors from corrected English.
+            continue
+        source = path.read_text(encoding="utf-8")
+        updated = sync_localized_bumi_date(source, record["dates"])
+        if source != updated:
+            path.write_text(updated, encoding="utf-8")
 
 
 def clean_legacy_canonical() -> None:
@@ -1054,6 +1100,7 @@ def main() -> None:
     retire_focused_routes()
     update_redirects()
     update_page(ROOT / "saul" / "index.html")
+    sync_localized_bumi_pages()
     subprocess.run(
         ["node", str(ROOT / "scripts" / "export-saul-cv-records.js")],
         check=True,

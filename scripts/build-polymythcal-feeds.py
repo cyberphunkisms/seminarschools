@@ -485,6 +485,31 @@ def build_individual_watches():
     return updated
 
 
+def build_moved_watch_feeds(events):
+    """Keep subscribed watch URLs and issue a one-time pointer to the dated record."""
+    folder = ROOT / 'polymythseminars/watches'
+    folder.mkdir(parents=True, exist_ok=True)
+    chronology = {event_id(event): event for event in events}
+    updated = 0
+    for ledger_path in sorted((ROOT / 'data').glob('polymythcal-reviewed-corrections-????-??-??.json')):
+        ledger = json.loads(ledger_path.read_text())
+        for old, new in ledger.get('moved_watch_feeds', {}).items():
+            if new not in chronology:
+                continue
+            if not re.fullmatch(r'[A-Za-z0-9._~-]+', old):
+                raise ValueError('Invalid former watch id')
+            title = html.escape(str(chronology[new]['title']))
+            link = html.escape(BASE+'events/'+new+'/')
+            notice = 'The organizer has announced a date. Open the current listing for the schedule and source. La date est annoncée. Consultez la fiche actuelle pour les détails et la source.'
+            guid = f'polymythcal-watch:{old}:moved-{ledger["reviewed_on"]}'
+            value = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+                + f'<title>{title} — Polymythcal watch</title><link>{link}</link><description>{notice}</description>'
+                + f'<item><title>{title}</title><link>{link}</link><guid isPermaLink="false">{guid}</guid>'
+                + f'<description>{notice}</description></item></channel></rss>\n')
+            updated += int(write_text_if_changed(folder / (old+'.xml'), value))
+    return updated
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--featured-only', action='store_true')
@@ -507,6 +532,7 @@ def main():
         return
 
     updated += build_individual_watches()
+    updated += build_moved_watch_feeds(events)
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = []
 

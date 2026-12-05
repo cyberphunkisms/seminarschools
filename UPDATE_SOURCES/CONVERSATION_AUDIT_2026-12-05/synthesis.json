@@ -1,0 +1,72 @@
+{
+  "release_id": "seminar-schools-complete-2026-12-05",
+  "date": "2026-12-05",
+  "baseline": {
+    "release": "seminar-schools-r48-2026-12-04",
+    "run": "Verified offline from R45 and R47 with the R48 kit.",
+    "manifest_sha256": "de4a701f37d8c20bfb716b680d15cffa4bdfee46515e6798f0a4b960202f0f1b",
+    "shared_source_library_version": 167
+  },
+  "coverage": {
+    "conversation_inventory": "Available archived conversations, targeted retrieval and current saved project material.",
+    "account_wide_inventory_verified": false,
+    "r49_artifact_retrieved": false,
+    "earlier_quote_table_retrieved": false,
+    "earlier_quote_table_recovery": "Reconstructed the rule-compliant page assignments with independently checked passages."
+  },
+  "source_updates": {
+    "bookworm_layer_4_sha256": "b115c57e6af6d7953d9deac73f89bfcf86fa785ecacd52852d9e84f4788e9ddf",
+    "bookworm_layer_5_sha256": "4d7bf1d65198630b3e074b5c5a37c68edcc1f0273c084ae1b88b795a6d96c20a",
+    "bookworm_canonical_owners": {
+      "polymyth/bookwormburrows/index.html": [
+        "dm-119",
+        "dm-115",
+        "dm-109",
+        "ses-005",
+        "char-006"
+      ],
+      "polymyth/campaigncodex/index.html": [
+        "cc-bb-card-return"
+      ],
+      "polymyth/modulecanon/index.html": [
+        "mc-thank-you-maam",
+        "mc-concept-primary-architecture"
+      ],
+      "polymyth/methodologylist/index.html": [
+        "coreplus-handler-current-turn-scope-semantic-fidelity-2026-08-23"
+      ],
+      "polymyth/modulecanon/thank-you-maam.json": {
+        "cc-cmp001-amsterdam-news": 1,
+        "cc-cmp001-ss-0": 1,
+        "cc-cmp001-sp-anchor-text": 1,
+        "cc-cmp001-landing-after": 1
+      }
+    },
+    "package_reconciliation": "Current R47 integrity checks and published Hughes edition citations were preserved.",
+    "current_bookworm_checkpoint_sha256": "5996669fd384f1f86d05b8f41d3e6193ccdd6819bc3a2fae62e98080ce3f6cd2",
+    "already_recorded_bookworm_rule": "A supported all-masks-off revelation starts the established fight.",
+    "bookworm_animation_source_sha256": "c8b5dc330640b662af8bcd8b80efb53ad7e87b49117a8974a30816dcaf37d1c3",
+    "bookworm_session_kit_checkpoint_verified": "https://chatgpt.com/library?file_id=libfile_fde3_f-9521f92519cc819197327f22dfcf11ed_5304b56f0d00819184fb40e21a34907d&account_id=personal",
+    "grammar_logic_rule_owner": "EDITABLE_MASTERS/GRAMMAR_LOGIC/Grammar_Logic_Star.md",
+    "grammar_logic_rule_source": "Grammar_Logic_Student_Packs_Final_v7.zip, Editable/Grammar_Logic_Star.md",
+    "grammar_logic_public_sample_answers_removed": 52,
+    "grammar_logic_public_games_retained": 12,
+    "dominium_mundi_rule_version": "0.3.41",
+    "dominium_mundi_online_multiplayer_implemented": false
+  },
+  "page_epigraphs": {
+    "page": 8015,
+    "star": 29,
+    "redirect": 2304,
+    "verification": 1,
+    "fragment": 0,
+    "distinctStaticPassages": 37,
+    "catalogue_passages": 41,
+    "citation_source_format": "Author, primary work, precise locator, translator where applicable, linked edition.",
+    "protected_modules": "The authenticated handler adds the footer to HTML. The configured build was tested sealing all 135 lessons and 405 PDFs while keeping the current handler. The archive retains its packaged preview bundle.",
+    "galaxy_404_source_version": 5,
+    "galaxy_404_source_sha256": "4fc14d03580f8aaea93ee51a90f4f66889524e638c719b20b776681c53c32a7f",
+    "galaxy_404_public_sha256": "62db5f4dc2de1ee2cc3de73d8ec179f26ebde3b7355f9714c8c5433db6e1ed1d"
+  },
+  "publication": "Prepared private release with a public/ website."
+}

@@ -4,8 +4,8 @@ import copy,json
 ROOT=Path(__file__).resolve().parents[1]
 def build_food(origin_answer,origin=None,food=None):
     if origin_answer.get('status')!='setup_complete':raise ValueError('Do not skip an unresolved origin response.')
-    if origin_answer.get('edition')!='0.3.33':raise ValueError('Use the current residential contract, not retired intention handles.')
-    origin=origin or json.loads((ROOT/'data/dominusmundi/origin-presentation.json').read_text())
+    if origin_answer.get('edition')!='0.3.34':raise ValueError('Use the current residential contract, not retired intention handles.')
+    origin=origin or json.loads((ROOT/'data/dominusmundi/templates/origin-presentation-0.3.34.json').read_text())
     result=copy.deepcopy(food or json.loads((ROOT/'data/dominusmundi/food-work-presentation.json').read_text()))
     ids=origin_answer.get('selected_ids',[])
     if len(ids)!=len(set(ids)):raise ValueError('Duplicate authored account.')
@@ -30,6 +30,11 @@ def build_food(origin_answer,origin=None,food=None):
     result['current_player_scene']=copy.deepcopy(result['current_player_scene_translations']['en'])
     result['current_question']['scene']=result['current_player_scene']['scene']
     result['accepted_origin_binding']={'selected_ids':ids,'residence_letter':origin_answer.get('residence_letter'),'history_unknown':origin_answer.get('history_unknown',False),'belief_only':origin_answer.get('belief_only',False),'clock_change':0,'resource_grants':{}}
+    if origin_answer.get('residence_letter') in ('A','B'):
+        prepared=copy.deepcopy(origin['prepared_world'])
+        prepared['selected_variant']=origin_answer['residence_letter']
+        prepared['residence']=copy.deepcopy(prepared['residence_variants'][origin_answer['residence_letter']])
+        result['prepared_local_world']=prepared
     result['residence_logistics']={'A':'Existing families share a residential camp; work parties may still divide.','B':'Existing families live across camps; account for travel to assemble people or transfer food/tools.','unknown':'Do not assume available co-resident labor.'}.get(origin_answer.get('residence_letter'),'Do not assume available co-resident labor.')
     result['history_leads']=[copy.deepcopy(x['implication']) for x in origin['current_question']['possibilities'] if x['id'] in ids and 'implication' in x]
     return result

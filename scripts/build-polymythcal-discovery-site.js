@@ -165,24 +165,66 @@ function sourceTitleLanguage(event) {
   const lang = /^[a-z]{2,3}(?:-[A-Za-z0-9]+)*$/.test(value) ? value : 'und';
   return ` lang="${esc(lang)}" data-source-language="${esc(lang)}"`;
 }
+function calendarDay(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}(?:$|T)/.test(value)) return '';
+  const day = value.slice(0, 10);
+  const instant = new Date(day + 'T00:00:00Z');
+  return Number.isFinite(instant.getTime()) && instant.toISOString().slice(0, 10) === day ? day : '';
+}
+
+function staticSnapshotDay(data) {
+  const override = process.env.SITE_BUILD_DATE;
+  if (override) {
+    const day = calendarDay(override);
+    if (!day) throw new Error('SITE_BUILD_DATE must start with a valid YYYY-MM-DD');
+    return day;
+  }
+  const raw = [data.freshness?.built_at, data._generated_at, release.polymythcal_discovery_built_at,
+    release.polymythcal_repair_as_of, release.generated_at].find(calendarDay);
+  if (!raw) throw new Error('Polymythcal static snapshot has no valid source date');
+  if (/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(raw) && Number.isFinite(Date.parse(raw))) {
+    return new Intl.DateTimeFormat('en-CA', {timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(raw));
+  }
+  return calendarDay(raw);
+}
+
 function fallbackListings(surface, locale) {
-  const filename = surface === 'monitoring' ? 'watchlist.json' : 'browse.json';
+  const monitoring = surface === 'monitoring';
+  const filename = monitoring ? 'watchlist.json' : 'browse.json';
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'polymythseminars', filename), 'utf8'));
-  const today = String(process.env.SITE_BUILD_DATE || release.polymythcal_repair_as_of || release.polymythcal_discovery_built_at || release.generated_at).slice(0, 10);
-  const records = (data.events || data.items || []).filter(event => {
-    if (surface === 'monitoring') return true;
-    const upcoming = String(event.end_date || event.date || '') >= today;
-    return upcoming && (surface !== 'main' || event.facets?.kind?.includes('attend'));
-  }).slice(0, 24);
-  const label = locale === 'fr' ? 'Liens vers les fiches' : 'Listing links';
-  const note = locale === 'fr' ? 'Sélection statique de 24 fiches au maximum. Les filtres et toutes les fiches se chargent avec JavaScript.' : `Static snapshot as of ${today}, up to 24 listings. Source checks may be older. Filters and the full collection load with JavaScript.`;
-  return `<section id="pmdFallback" class="pmd-fallback"><h2>${label}</h2><p>${note}</p><ul>${records.map(event => {
+  const today = staticSnapshotDay(data);
+  const fr = locale === 'fr';
+  const label = fr ? 'Liens vers les fiches' : 'Listing links';
+  const note = fr
+    ? `Sélection statique au ${today}, jusqu’à 24 fiches. Les sources peuvent avoir été vérifiées plus tôt. Les filtres et la liste complète se chargent avec JavaScript.`
+    : `Static snapshot as of ${today}, up to 24 listings. Source checks may be older. Filters and the full collection load with JavaScript.`;
+  const all = data.events || data.items || [];
+  const list = records => `<ul>${records.map(event => {
     const href = `/polymythseminars/${locale === 'fr' ? 'fr/' : ''}events/${encodeURIComponent(event.id)}/`;
     const action = (event.actions || []).find(item => item.kind !== 'details' && /^https:\/\//.test(item.url));
     const newTab = locale === 'fr' ? 'Nouvel onglet' : 'New tab';
     const title = action ? `<a href="${esc(action.url)}" target="_blank" rel="noopener noreferrer"${sourceTitleLanguage(event)}>${esc(event.title)} <span class="pmd-external-mark" aria-hidden="true">↗</span><span class="sr-only"> (${newTab})</span></a>` : `<span${sourceTitleLanguage(event)}>${esc(event.title)}</span>`;
-    return `<li>${title}${event.date ? ` · ${esc(event.date.slice(0, 10))}` : ''} · <a href="${href}">${locale === 'fr' ? 'Fiche du calendrier' : 'Calendar record'}</a></li>`;
-  }).join('')}</ul></section>`;
+    const first = calendarDay(event.date);
+    const last = calendarDay(event.end_date);
+    const dateLabel = first ? ` · <time datetime="${first}">${first}</time>${last && last > first ? ` – <time datetime="${last}">${last}</time>` : ''}` : '';
+    return `<li>${title}${dateLabel} · <a href="${href}">${locale === 'fr' ? 'Fiche du calendrier' : 'Calendar record'}</a></li>`;
+  }).join('')}</ul>`;
+  if (monitoring) return `<section id="pmdFallback" class="pmd-fallback"><h2>${label}</h2><p>${note}</p>${list(all.slice(0,24))}</section>`;
+
+  const byDate = (a,b) => a.first.localeCompare(b.first) || String(a.event.date).localeCompare(String(b.event.date)) || String(a.event.id).localeCompare(String(b.event.id));
+  const dated = all.filter(event => (!event.lifecycle_status || event.lifecycle_status === 'active')
+    && (surface !== 'main' || event.facets?.kind?.includes('attend')))
+    .map(event => ({event, first: calendarDay(event.date), last: calendarDay(event.end_date)}))
+    .filter(row => row.first && (!row.last || row.last >= row.first));
+  const next = dated.filter(row => row.first >= today).sort(byDate);
+  const current = dated.filter(row => row.first < today && row.last && row.last >= today)
+    .sort((a,b) => a.last.localeCompare(b.last) || byDate(a,b)).slice(0,4);
+  const upcomingLabel = fr ? 'À venir' : 'Upcoming';
+  const currentLabel = fr ? 'Déjà en cours' : 'Already underway';
+  const empty = fr ? 'La sélection ne contient aucune fiche à venir.' : 'No upcoming listings in this snapshot.';
+  const upcoming = next.length ? list(next.slice(0,24-current.length).map(row => row.event)) : `<p>${empty}</p>`;
+  const ongoing = current.length ? `<h3>${currentLabel}</h3>${list(current.map(row => row.event))}` : '';
+  return `<section id="pmdFallback" class="pmd-fallback"><h2>${label}</h2><p>${note}</p><h3>${upcomingLabel}</h3>${upcoming}${ongoing}</section>`;
 }
 
 function results(surface, locale) {

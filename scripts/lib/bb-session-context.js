@@ -12,21 +12,27 @@ const {isBBIllustrationRequest} = require('./bb-illustration-context');
 const SCHEMA = 'bb-session-context.v2.2026-10-29';
 const MODULE_ID = 'mc-thank-you-maam';
 const FIRST_LETTERS = 'bb-first-letters';
-const FIRST_SOURCE = 'UPDATE_SOURCES/BB_FIRST_LETTERS_2026-11-03/source.json';
-const FIRST_OWNERS = ['dm-115', 'dm-119', 'dm-047'];
+const FIRST_LETTERS_SOURCES = Object.freeze({
+  invitation: 'public/bbinvite/index.html',
+  guide: 'public/bbinvite/guide/index.html',
+  print_writing_edition: 'public/bookwormcard/pdf/books/first-letters-writing-edition.pdf',
+});
+const FIRST_OWNERS = ['dm-115', 'dm-119', 'dm-047', 'mlx-954', 'char-006', 'dim-034'];
+const CARD_RETURN_OWNERS = ['dm-115', 'char-031', 'char-033', 'char-034'];
 const BB_SOURCE = 'polymyth/bookwormburrows/index.html';
 const MC_SOURCE = 'polymyth/modulecanon/index.html';
 const MODULE_SOURCE = 'polymyth/modulecanon/thank-you-maam.json';
 const FILE_MAP = 'polymyth-file-map.txt';
 const IDENTITIES = Object.freeze({bb:'bookwormburrows',mc:'modulecanon',cc:'campaigncodex'});
-const BB_IDS = ['dm-047', 'dm-115', 'dm-117', 'dm-119', 'can-004', 'dm-116', 'dm-096', 'dm-011', 'char-006', 'mlx-954'];
+const BB_IDS = ['dm-047', 'dm-115', 'dm-117', 'dm-119', 'can-004', 'dm-116', 'dm-096', 'dm-011', 'char-006', 'mlx-954', 'dim-034'];
+const PICKUP_OWNERS = ['ses-005', 'dm-109'];
 const PREPARATION_IDS = [
   'cc-cmp001-landing-after', 'cc-cmp001-canon', 'cc-cmp001-engine-brief',
   'cc-cmp001-sp-anchor-text', 'cc-cmp001-sp-age-adjustment',
   'cc-cmp001-sp-magic-paradigm', 'cc-cmp001-sp-rule-shift',
   'cc-cmp001-sp-expected-skills', 'cc-cmp001-sp-character-types',
   'cc-cmp001-sp-content-warnings',
-  'cc-cmp001-emergence-point',
+  'cc-cmp001-emergence-point', 'cc-cmp001-ss-0',
 ];
 const NUMBERS = Object.freeze({one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12});
 const CHARACTER_COUNT = new RegExp(`\\b(\\d+|${Object.keys(NUMBERS).join('|')})\\s+(?:bb\\*? )?(?:characters?|heroes?|wormcards?)\\b`, 'g');
@@ -78,8 +84,17 @@ function sourceReader(root) {
     requireValue(bytes.length===pin.bytes && sha(bytes)===pin.sha256,'BB_RESTORE_MANIFEST_INTEGRITY','Source-restoration manifest differs from package');
     const restore=JSON.parse(bytes);
     requireValue(restore.schema==='seminarschools-restorable-source-v1','BB_RESTORE_MANIFEST_SCHEMA','Unsupported source-restoration manifest');
-    for (const item of [...(restore.packed || []),...(restore.aliases || [])]) {
+    const overrides=new Map();
+    for (const override of restore.physical_overrides ?? []) {
+      const physical=pins.get(override.path);
+      requireValue(physical && physical.sha256===override.sha256 && physical.bytes===override.bytes && !overrides.has(override.path),
+        'BB_RESTORE_PIN_CONFLICT','Physical override differs from the pinned package file');
+      overrides.set(override.path,override);
+    }
+    const packed=[...(restore.packed || []),...(restore.additional_payloads || []).flatMap(source=>source.packed || [])];
+    for (const item of [...packed,...(restore.aliases || [])]) {
       const prior=pins.get(item.path);
+      if (overrides.has(item.path)) continue;
       requireValue(!prior || prior.sha256===item.sha256 && prior.bytes===item.bytes,'BB_RESTORE_PIN_CONFLICT','Conflicting restored-source pin');
       pins.set(item.path,item);
     }
@@ -127,7 +142,7 @@ function directLookupFor(query, intent) {
   const receipt = /\b(?:after|once|giv(?:e|en)|gave|hand(?:ed)?|send|sent|suppl(?:y|ied)|submit(?:ted)?|built|made|created|receiv(?:e|ed))\b/;
   const nextStep = /\b(?:(?:next|first) step|what(?: is| s)? (?:next|first)|what (?:comes|happens) (?:next|first)|what (?:do|would|should|will) (?:you|we) do (?:next|first|after))\b/;
   if (characters.test(query) && receipt.test(query) && nextStep.test(query)) {
-    return { kind: 'character-receipt', owner_ids: ['dm-115'] };
+    return { kind: 'character-receipt', owner_ids: [...CARD_RETURN_OWNERS] };
   }
   return null;
 }
@@ -150,14 +165,9 @@ function readBBHandoff(value) {
 }
 
 function requestIntent(query, options={}, parseCounts=true) {
-  if (isBBIllustrationRequest(query, options)) return {
-    action:'lookup',module_id:null,bb_explicit:true,ownership_query:false,player_count:null,
-    demonstration:false,media_question:false,explicit_start:false,character_count:null,
-    direct_lookup:{kind:'character-illustration',owner_ids:['char-006']},
-  };
   const handoff = readBBHandoff(query);
   if (handoff) {
-    const ownerIds = handoff.kind === 'handoff-play' ? ['dm-115'] : ['dm-115', 'char-014'];
+    const ownerIds = handoff.kind === 'handoff-play' ? [...CARD_RETURN_OWNERS] : ['dm-115', 'char-014'];
     return {
       action: 'lookup',
       module_id: null,
@@ -171,6 +181,11 @@ function requestIntent(query, options={}, parseCounts=true) {
       character_count: null,
     };
   }
+  if (isBBIllustrationRequest(query, options)) return {
+    action:'lookup',module_id:null,bb_explicit:true,ownership_query:false,player_count:null,
+    demonstration:false,media_question:false,explicit_start:false,character_count:null,
+    direct_lookup:{kind:'character-illustration',owner_ids:['char-006']},
+  };
   if (requestDMIntent(query)) return null;
   const raw=String(query || '').trim(), q=normal(raw), prior=String(options.prior_query || '');
   const quoted=/^(?:["“'`]|>|~~~)/.test(raw);
@@ -178,17 +193,25 @@ function requestIntent(query, options={}, parseCounts=true) {
   const known=first || hasModule(raw) || /\b(?:bb\*?|mc\*?|cc\*?|bookworm ?burrows|polymythdnd|wormcards?|modulecanon|campaigncodex)\b/.test(q)
     || /\b(?:(?:dm|char|mlx) \d+|mc thank you maam|three substrate boundary)\b/.test(q);
   const contextual=Boolean(options.module_id || (prior && (hasModule(prior) || /\b(?:bb|bookworm ?burrows)\b/.test(normal(prior)))));
+  const conversationalLead=/^(?:(?:ok(?:ay)?|alright|all right|so|please|lets|let s)\s+)*/;
+  const resumeLead=/^(?:resume|continue|re enter|(?:restart|pick up) where we (?:are(?: at)?|left off|stopped))\b/;
+  const command=q.replace(conversationalLead,'');
   let action=quoted ? 'lookup'
     : /^(?:please )?(?:stop|pause|hold)\b/.test(q) ? 'hold'
-    : /^(?:please )?(?:resume|continue|re enter)\b/.test(q) ? 'resume'
+    : resumeLead.test(command) ? 'resume'
     : /^(?:please )?(?:start|begin|new game|play|lets (?:start|begin|play))\b/.test(q) ? 'new'
     : 'lookup';
-  const focus=q.split(/\b(?:with|where|in|for|entering|using)\b/,1)[0];
+  const conversationalResume=/^(?:restart|pick up) where we (?:are(?: at)?|left off|stopped)\b/.test(command);
+  // Check the whole colloquial request for review or packaging language.
+  const focus=conversationalResume ? q : q.split(/\b(?:with|where|in|for|entering|using)\b/,1)[0];
   if(['new','resume'].includes(action) && /\b(?:build|building|repair|repairing|fix|fixing|audit|auditing|review|reviewing|implementation|implementing|debug|debugging|configuration|deploy|deployment|publish|packaging|code|coding|website|webpage|validator|regression|access pack)\b/.test(focus)) action='lookup';
   if (!known && !contextual && action==='lookup') return null;
   if (!known && !contextual && !/\b(?:bb|bookworm|game)\b/.test(q)) return null;
   const anotherNamedEntry=/\b(?:enter|entering|into)\s+/.test(q) && !hasModule(raw);
-  const moduleId=hasModule(raw) ? MODULE_ID : first ? FIRST_LETTERS : anotherNamedEntry ? null : options.module_id || (hasModule(prior) ? MODULE_ID : null);
+  const savedModule=action==='resume' && options.party_id && options.session?.party_id===options.party_id
+    && [MODULE_ID,FIRST_LETTERS].includes(options.session.module_id) ? options.session.module_id : null;
+  const moduleId=hasModule(raw) ? MODULE_ID : first ? FIRST_LETTERS : anotherNamedEntry ? null
+    : options.module_id || (hasModule(prior) ? MODULE_ID : null) || savedModule;
   const intent = {
     action, module_id:moduleId, bb_explicit:known,
     ownership_query:Boolean(identityStar(raw)) || /\b(?:mc\*?|cc\*?|modulecanon|campaigncodex|three substrate|architecture|routing|ownership)\b/.test(q)
@@ -244,20 +267,31 @@ function inspectMedia(reader) {
 function firstLettersSources(root) {
   const reader=sourceReader(root);
   const bb=reader.seed(BB_SOURCE);
-  const record=JSON.parse(reader.read(FIRST_SOURCE));
-  const draft=record.sources.find(source=>source.file==='Bookworm_Burrows_First_Letters.docx');
-  requireValue(draft && record.opening_trial,'BB_FIRST_LETTERS_SOURCE','The draft opening and its provenance are required.');
-  const draftPath=path.posix.join(path.posix.dirname(FIRST_SOURCE),draft.file);
-  reader.read(draftPath);
-  requireValue(reader.sources.find(source=>source.path===draftPath)?.sha256===draft.sha256,
-    'BB_FIRST_LETTERS_SOURCE','The draft does not match its recorded version.');
-  return {reader,owners:FIRST_OWNERS.map(id=>row(one(bb,id),'bb',BB_SOURCE)),record,draftPath};
+  // Bind the current student invitation, guide and its linked writing edition.
+  // These are character-work sources, never a substitute for the dm-115 play opening.
+  const invitation=reader.read(FIRST_LETTERS_SOURCES.invitation);
+  const guide=reader.read(FIRST_LETTERS_SOURCES.guide);
+  const editionLink='href="/'+FIRST_LETTERS_SOURCES.print_writing_edition.slice('public/'.length)+'"';
+  requireValue(invitation.includes(editionLink) && guide.includes(editionLink),
+    'BB_FIRST_LETTERS_SOURCE','The current invitation and guide must both point to the bound writing edition.');
+  reader.readBytes(FIRST_LETTERS_SOURCES.print_writing_edition);
+  return {reader,owners:FIRST_OWNERS.map(id=>row(one(bb,id),'bb',BB_SOURCE))};
+}
+
+function journeyStart(intent, options) {
+  if (intent.action !== 'new') return null;
+  const partyName = typeof options.party_name === 'string' ? options.party_name.trim() : '';
+  return { owner: 'dm-115', player_chosen_party_name: partyName || null };
 }
 
 function firstLettersContext(query,intent,options,root) {
-  const {reader,owners,record,draftPath}=firstLettersSources(root);
+  const {reader,owners}=firstLettersSources(root);
   const blockers=[];
-  const saved=intent.action==='resume'?options.session:null;
+  const submitted=options.session;
+  // Never return the contents of another party or module in a blocked packet.
+  const saved=intent.action==='resume' && options.party_id &&
+    submitted?.party_id===options.party_id && submitted.module_id===FIRST_LETTERS
+    ? structuredClone(submitted) : null;
   if (intent.action==='new' && !intent.player_count) blockers.push('Supply the player count or actual wormcards.');
   if (intent.action==='resume') {
     if (!saved || !options.party_id || saved.party_id!==options.party_id || saved.module_id!==FIRST_LETTERS ||
@@ -271,13 +305,17 @@ function firstLettersContext(query,intent,options,root) {
     schema:SCHEMA,request:String(query),request_sha256:sha(String(query)),prior_query:options.prior_query||null,
     intent,selected_party_id:options.party_id||null,context_status:blockers.length?'blocked':'loaded',blockers,
     authority:{bb:'Game mechanics and play instructions',cc:'This party’s accepted playthrough state and history',
-      current_module:FIRST_LETTERS,supersession:'First Letters is an explicitly selected draft trial in the Burrows. Later book modules remain separate.'},
+      current_module:FIRST_LETTERS,supersession:'First Letters supplies the explicitly selected parchment entry route. BB* dm-115 governs fresh play; accepted CC* state governs re-entry. Other book modules remain separate.'},
     startup:{start_command_already_given:intent.explicit_start,create_fictional_players:intent.action==='new'&&intent.demonstration,
       requested_player_count:intent.player_count,reuse_saved_party:intent.action==='resume',saved_state:saved||null,
       new_game_state:intent.action==='new'?{owner:'cc*',kind:intent.demonstration?'fresh-demonstration':'fresh-playthrough',accepted_events:[]}:null,
-      opening_owner:'dm-119',opening_scope:'Begin in the Burrows as a worm. The opening question leaves the action open.',
-      draft_path:draftPath,opening_trial:record.opening_trial},
-    source_status:{draft:true,source_version:record.sources.find(source=>source.file==='Bookworm_Burrows_First_Letters.docx').source_version,
+       journey:journeyStart(intent,options),
+       opening_owner:'dm-115',handoff_owner:'dm-119',
+      opening_scope:intent.action==='new'
+        ? 'Open aboard the Rainbow ship at the cryochambers. The beam shows each hero’s established formation before the Rainbow Spirit’s purpose is revealed. Stop at the naming question until the players choose a party name. Then cross into the Burrows with the forms established so far. Leave the first action open.'
+        : null},
+    source_status:{scope:'Current packaged First Letters character-work materials',
+      references:FIRST_LETTERS_SOURCES,
       host_boundary:'The facilitator accepts a contribution and its consequence before it becomes party history.'},
     identity:null,owners,preparation:[],on_demand_records:[],media:null,image_references:null,sources:reader.sources,
   };
@@ -295,6 +333,7 @@ function directLookupSources(root, lookup) {
 function directLookupContext(query, intent, options, root) {
   const { reader, owners } = directLookupSources(root, intent.direct_lookup);
   const handoff = intent.direct_lookup.kind.startsWith('handoff-');
+  const cardReturn = ['handoff-play', 'character-receipt'].includes(intent.direct_lookup.kind);
   const packet = {
     schema: SCHEMA,
     request: String(query),
@@ -319,9 +358,11 @@ function directLookupContext(query, intent, options, root) {
     },
     source_status: {
       scope: handoff ? 'Current BB rules for this character handoff' : 'Current BB rules for this question',
-      host_boundary: handoff
-        ? 'Preserve the player’s supplied answers as character material. Help with preparation and wait for the guide before opening a scene. Preserve an existing campaign’s accepted state.'
-        : 'Answer the question without opening a scene or creating party state.',
+      host_boundary: cardReturn
+        ? 'When the actual character work is supplied, return a two-sided character card per character as the main result. Preserve the supplied words and an existing campaign’s accepted state. Open https://seminarschools.com/bookwormcard/return/ for guide intake and printing. Apply the current scope and review rules before publishing numerical ratings. Wait for the guide before opening a scene.'
+        : handoff
+          ? 'Preserve the player’s supplied answers as character material. Help with the next relevant letter and wait for the guide before opening a scene. Preserve an existing campaign’s accepted state.'
+          : 'Answer the question without opening a scene or creating party state.',
     },
     identity: null,
     owners,
@@ -350,7 +391,8 @@ function buildBBContext(query, options={}) {
   if (['new','resume'].includes(intent.action) && !intent.module_id) blockers.push('Recover the selected module from the actual conversation before play');
   if (intent.media_question && !intent.module_id) blockers.push('Recover the selected module before making a module-specific image finding');
   if (intent.action==='new' && !intent.player_count) blockers.push('Recover the requested player count or actual wormcards before preparing the party');
-  const owners=[row(moduleOwner,'mc',MC_SOURCE),row(boundary,'mc',MC_SOURCE),...BB_IDS.map(id=>row(one(bb,id),'bb',BB_SOURCE))];
+  const bbOwners=intent.action==='resume' ? [...BB_IDS,...PICKUP_OWNERS] : BB_IDS;
+  const owners=[row(moduleOwner,'mc',MC_SOURCE),row(boundary,'mc',MC_SOURCE),...bbOwners.map(id=>row(one(bb,id),'bb',BB_SOURCE))];
   const preparation=PREPARATION_IDS.map(id=>row(one(dossier.records,id),'mc',MODULE_SOURCE));
   const landing=preparation.find(entry=>entry.id==='cc-cmp001-landing-after');
   const landingDays=[...new Set([...landing.body.matchAll(/party lands\s+(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/gi)]
@@ -359,17 +401,18 @@ function buildBBContext(query, options={}) {
   let saved=null;
   if (intent.action==='resume') {
     const state=options.session;
-    if (!state || typeof state!=='object' || Array.isArray(state)) blockers.push('An identified saved CC playthrough is required to resume');
-    else {
-      if(!options.party_id) blockers.push('Recover the selected party identity from the actual conversation before re-entry');
-      else if(options.party_id!==state.party_id) blockers.push('The supplied saved state is not the selected party');
-      if(state.module_id!==intent.module_id) blockers.push('Saved party belongs to a different module');
-      for(const key of ['party_id','location','time']) if(typeof state[key]!=='string' || !state[key].trim()) blockers.push(`Saved playthrough lacks ${key}`);
-      if(!Array.isArray(state.players) || !state.players.length) blockers.push('Saved playthrough lacks its actual players');
-      if(!Array.isArray(state.accepted_events)) blockers.push('Saved playthrough lacks its accepted event record');
-      if(intent.player_count && state.players?.length!==intent.player_count) blockers.push('Requested and saved player counts differ');
-      saved=structuredClone(state);
-      if(!intent.player_count && Array.isArray(state.players)) intent.player_count=state.players.length;
+    if (!state || typeof state!=='object' || Array.isArray(state) || !options.party_id ||
+        options.party_id!==state.party_id || state.module_id!==intent.module_id) {
+      blockers.push('Supply the selected Harlem party and its accepted CC playthrough.');
+    } else {
+      const complete = ['party_id','location','time'].every(key=>typeof state[key]==='string' && state[key].trim()) &&
+        Array.isArray(state.players) && state.players.length && Array.isArray(state.accepted_events);
+      const countMatches = !intent.player_count || intent.player_count===state.players?.length;
+      if (!complete || !countMatches) blockers.push('Supply the selected Harlem party and its accepted CC playthrough.');
+      else {
+        saved = structuredClone(state);
+        if (!intent.player_count) intent.player_count=state.players.length;
+      }
     }
   }
   const packet={
@@ -390,13 +433,18 @@ function buildBBContext(query, options={}) {
       reuse_saved_party:intent.action==='resume',
       saved_state:saved,
       new_game_state:intent.action==='new' ? {owner:'cc*',kind:intent.demonstration?'fresh-demonstration':'fresh-playthrough',accepted_events:[]} : null,
+       journey:journeyStart(intent,options),
       opening_owner:'cc-cmp001-landing-after',
-      crossing_owner:'dm-011',
+      crossing_owner:'dm-115',
+      ritual_owner:'dm-011',
+      current_startup_card:'cc-cmp001-ss-0',
       threshold_source_record:'cc-cmp001-emergence-point',
       crossing_layers:['page-as-threshold','character-claim'],
-      ritual_precedence:'The emergence-point owner supplies the study object and two-layer ritual. The later landing-after ruling controls the actual arrival time and place; conflicting older kitchenette placement and session-zero wording do not override it.',
+       ritual_precedence:'The ship sequence in dm-115 places naming before the room crossing. The emergence-point owner supplies the world-side study object and two-layer ritual. The later landing-after ruling controls arrival time and place.',
       default_day:landingDays[0],
-      opening_scope:`The module default is ${landingDays[0]} morning after the story. A resumed run uses its accepted saved time and location. Source-story claims and the module’s historical setting remain distinct.`,
+      opening_scope:intent.action==='resume'
+        ? 'Use the selected party’s accepted CC checkpoint for location, time and the pending interaction.'
+        : `After player naming aboard the Rainbow Ship, the first Harlem landing is around 9 AM on ${landingDays[0]}, September 21, 1958, on the East 128th Street boarding-house stoop and hallway. Earlier scenes use ghost replay. A resumed run uses its accepted saved time and location. Source-story claims and the module’s historical setting remain distinct.`,
       source_characters_are_npcs:['Roger','Mrs. Luella Bates Washington Jones'],
       player_choices:'Describe the living world and leave the first action open. Do not substitute a compulsory answer menu.',
     },
@@ -431,11 +479,12 @@ function assertBBContext(context,root=process.cwd()) {
   const lookup = context.intent.direct_lookup;
   const complete = lookup
     ? context.sources.length === 1 && context.owners.length === lookup.owner_ids.length && context.preparation.length === 0
-    : context.sources.length >= 3 && context.owners.length === (first ? FIRST_OWNERS.length : BB_IDS.length + 2)
+    : context.sources.length >= 3 && context.owners.length === (first ? FIRST_OWNERS.length : BB_IDS.length + 2 + (context.intent.action==='resume' ? PICKUP_OWNERS.length : 0))
       && context.preparation.length === (first ? 0 : PREPARATION_IDS.length);
   requireValue(complete, 'BB_INCOMPLETE_CONTEXT', 'Missing required BB sources');
   const fresh=buildBBContext(context.request,{root,module_id:context.intent.module_id,
-    prior_query:context.prior_query,party_id:context.selected_party_id,session:context.startup.saved_state});
+     prior_query:context.prior_query,party_id:context.selected_party_id,session:context.startup.saved_state,
+     party_name:context.startup.journey?.player_chosen_party_name});
   requireValue(fresh && fresh.integrity_sha256===context.integrity_sha256,'BB_CONTEXT_SOURCE_BINDING','BB context differs from the current source-derived packet');
   return true;
 }
@@ -481,24 +530,40 @@ function assertBBTurn(context,turn,root=process.cwd()) {
   }
   if(context.intent.action==='hold') requireValue(turn.advances_state===false,'BB_HOLD','A held game cannot advance');
   if(['new','resume'].includes(context.intent.action)) {
+    const journey = context.startup.journey;
+    const naming = journey && !journey.player_chosen_party_name;
     requireValue(Array.isArray(turn.players) && turn.players.length===context.intent.player_count,'BB_TURN_PLAYER_COUNT','Play trace has the wrong player count');
     const ids=turn.players.map(player=>player.id);
     requireValue(ids.every(id=>typeof id==='string' && id) && new Set(ids).size===ids.length,'BB_PLAYER_IDENTITIES','Each player needs a distinct identity');
     for(const player of turn.players) {
       requireValue(player.source_kind!=='source-npc' && !['cc-cmp001-npc-roger','cc-cmp001-npc-mrs-jones'].includes(player.source_npc_id || player.id),'BB_NPC_AS_PLAYER','Source NPC was assigned as a player');
-      if(context.intent.module_id!==FIRST_LETTERS) requireValue(typeof player.wormcard_ref==='string' && player.wormcard_ref.trim() && typeof player.translation==='string' && player.translation.trim(),'BB_CHARACTER_PREPARATION','A player lacks their wormcard source or in-world translation');
+      if(context.intent.module_id!==FIRST_LETTERS) {
+        requireValue(typeof player.wormcard_ref==='string' && player.wormcard_ref.trim(),
+          'BB_CHARACTER_PREPARATION','A player lacks their original character source');
+        if(!naming) requireValue(typeof player.translation==='string' && player.translation.trim(),
+          'BB_CHARACTER_PREPARATION','A player lacks their in-world translation');
+      }
       if(context.startup.create_fictional_players) requireValue(player.source_kind==='fictional-demo','BB_STUDENT_REUSE','A fictional demonstration cannot reuse an actual student record');
     }
     if(context.intent.action==='new') {
       requireValue(turn.state_kind===context.startup.new_game_state.kind && turn.resumed_party_id===null,'BB_WRONG_PARTY','New game resumed an existing party');
-      if(context.intent.module_id===FIRST_LETTERS) {
-        requireValue(turn.opening_owner===context.startup.opening_owner && turn.story_relation==='in-burrows',
-          'BB_OLD_OPENING','Begin the selected draft trial in the Burrows.');
+      requireValue(turn.origin_owner===journey.owner,'BB_SHIP_OPENING','A fresh journey requires the Rainbow ship opening');
+      if(naming) {
+        requireValue(turn.crossing==='awaiting-party-name' && turn.story_relation==='on-rainbow-ship'
+          && turn.party_name == null && turn.module_day == null,
+          'BB_PARTY_NAME_REQUIRED','Stop aboard the ship until the players name their party');
       } else {
-      requireValue(turn.opening_owner===context.startup.opening_owner && turn.story_relation==='after' && turn.module_day===context.startup.default_day,'BB_OLD_OPENING','New game follows a superseded opening');
-      requireValue(turn.crossing==='first-entry-rainbow-magic','BB_FIRST_CROSSING','First entry must use the existing Rainbow Magic crossing');
-      requireValue(turn.threshold_source_record===context.startup.threshold_source_record && turn.page_engagement==='page-as-threshold','BB_THRESHOLD_MISSING','First entry lacks its source-bound page-as-threshold');
-      requireValue(Array.isArray(turn.character_claims) && turn.character_claims.length===ids.length && new Set(turn.character_claims).size===ids.length && ids.every(id=>turn.character_claims.includes(id)),'BB_CHARACTER_CLAIM','Each player must claim their translated character');
+        requireValue(turn.party_name===journey.player_chosen_party_name,
+          'BB_PARTY_NAME_REQUIRED','Use the name supplied by the players');
+        requireValue(turn.crossing==='first-entry-rainbow-magic','BB_FIRST_CROSSING','First entry crosses from the Rainbow ship');
+        if(context.intent.module_id===FIRST_LETTERS) {
+          requireValue(turn.opening_owner===context.startup.opening_owner && turn.story_relation==='in-burrows',
+            'BB_OLD_OPENING','Use the current First Letters entry into the Burrows.');
+        } else {
+          requireValue(turn.opening_owner===context.startup.opening_owner && turn.story_relation==='after' && turn.module_day===context.startup.default_day,'BB_OLD_OPENING','New game follows a superseded opening');
+          requireValue(turn.threshold_source_record===context.startup.threshold_source_record && turn.page_engagement==='page-as-threshold','BB_THRESHOLD_MISSING','First entry lacks its source-bound page-as-threshold');
+          requireValue(Array.isArray(turn.character_claims) && turn.character_claims.length===ids.length && new Set(turn.character_claims).size===ids.length && ids.every(id=>turn.character_claims.includes(id)),'BB_CHARACTER_CLAIM','Each player must claim their translated character');
+        }
       }
       requireValue(turn.choice_format==='open' && (!turn.forced_choices || turn.forced_choices.length===0),'BB_FORCED_MENU','First player action was forced into an answer menu');
     } else {

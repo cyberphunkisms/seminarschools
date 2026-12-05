@@ -1,0 +1,359 @@
+{
+  "schema": "ml-writing-public-change-receipt-v1",
+  "input_version": 34,
+  "predecessor_sha256": "926c3f22a77113304684ef6e23dfd5c916c526072d496c021a7c49799c37a6ee",
+  "canonical_owner_changes": 3,
+  "unknown_public_changes": 0,
+  "original_asset_ceilings_changed": false,
+  "unchanged_budgets": {
+    "scripts/reports/asset-weight-budget.json": "9e1fd31b6f66ac20d3a0bc19cbb1ed7f06d9829ab38b2d4bb84149a830b11f96",
+    "scripts/reports/page-size-budget.json": "8b64cc45ec6fdfb629392feb623564901fc2cbb609ee7ce023dbcd397eed8560"
+  },
+  "changes": [
+    {
+      "path": "llms.txt",
+      "before": {
+        "bytes": 4343,
+        "path": "public/llms.txt",
+        "sha256": "9d5b4fc615edbeffbda5755e4c2a2fee21b3efbef2c93b5812663f766021341f"
+      },
+      "after": {
+        "bytes": 4855,
+        "sha256": "df16d25da4632928737861949b6f40f62f671f3d0acedffb2ec454412cb9f89c"
+      }
+    },
+    {
+      "path": "polymyth-file-map.txt",
+      "before": {
+        "bytes": 10331,
+        "path": "public/polymyth-file-map.txt",
+        "sha256": "cb6ca333cfaf4b36285f42855dbde11b5a7dd234c91e21ee68b696221366f38c"
+      },
+      "after": {
+        "bytes": 11680,
+        "sha256": "b07ab6d592e3bdd4387290a31a819d875e718e2efe542245a24d065c1aaafc5a"
+      }
+    },
+    {
+      "path": "polymyth/campaigncodex.txt",
+      "before": {
+        "bytes": 1019224,
+        "path": "public/polymyth/campaigncodex.txt",
+        "sha256": "f1259867165259601a521958c8d1e3185396773a94e01a13d21969b643fc83e7"
+      },
+      "after": {
+        "bytes": 1019559,
+        "sha256": "34b0b7e0256ec5a34c2b0f315d2bb64a72ea9167347d01bff7ac12225a80b840"
+      }
+    },
+    {
+      "path": "polymyth/coherence/index.html",
+      "before": {
+        "bytes": 22781,
+        "path": "public/polymyth/coherence/index.html",
+        "sha256": "b507eafc513a37095e3c28e0a1ee3c6f8e68745888315599f02f6c6b4d1abc67"
+      },
+      "after": {
+        "bytes": 24086,
+        "sha256": "a7ac03f0afea654e64fc76867030d42587434715ce485ac241154004bbf837d2"
+      }
+    },
+    {
+      "path": "polymyth/coherence/version-history.json",
+      "before": {
+        "bytes": 2809,
+        "path": "public/polymyth/coherence/version-history.json",
+        "sha256": "64ace64cf9732a1c4f920f77ac190077aaad84b66f4b14e1d41edaa52472f19d"
+      },
+      "after": {
+        "bytes": 8303,
+        "sha256": "015d74f47f7c990eb928e8d2cab6b6a96ae925b038d0c75105037ccb8fd177d8"
+      }
+    },
+    {
+      "path": "polymyth/manifest.txt",
+      "before": {
+        "bytes": 4267,
+        "path": "public/polymyth/manifest.txt",
+        "sha256": "3c0bac6fced2cad66cc137f592a3e7291f9c5f2d5209dc7c1e36c236176314ef"
+      },
+      "after": {
+        "bytes": 4267,
+        "sha256": "decf28df94608a166eb56814d2cf734d5bc146c570312679783da88e52240240"
+      }
+    },
+    {
+      "path": "polymyth/mephistodata-activation.md",
+      "before": {
+        "bytes": 21503,
+        "path": "public/polymyth/mephistodata-activation.md",
+        "sha256": "bbc0ac46f492d20d488bb23e655457afad3c5979159a58589e4ac1877c8a5cc9"
+      },
+      "after": {
+        "bytes": 138987,
+        "sha256": "4d1b916a9db87b286b0404b144d97d8eb0363e504f36aa0dbb127fb83c34983f"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-analysis.txt",
+      "before": {
+        "bytes": 109084,
+        "path": "public/polymyth/methodologylist-analysis.txt",
+        "sha256": "aa1f08d045169aea9423604692f2dd72064cd558af5ad35af513556ad01698fb"
+      },
+      "after": {
+        "bytes": 109084,
+        "sha256": "629c6b52a8e8f46865c9593b1b1fbedff46788bf695de002bcee92441daab504"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-citation.txt",
+      "before": {
+        "bytes": 523091,
+        "path": "public/polymyth/methodologylist-citation.txt",
+        "sha256": "a0b1cd4702a48da4ae909d59336c47c8265195e1e3e2b0148a91be5ea49cfb65"
+      },
+      "after": {
+        "bytes": 523091,
+        "sha256": "3904037b436dc7cf0fd83fee81f848fe286b7e576d9a7d682127514315d18262"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-corehistory.txt",
+      "before": {
+        "bytes": 123864,
+        "path": "public/polymyth/methodologylist-corehistory.txt",
+        "sha256": "a6ee537e75d68d496f9da4c7f4a3a97b9220889dd4b19b394247ada65005332d"
+      },
+      "after": {
+        "bytes": 123864,
+        "sha256": "8fdde20731b12a5b7864550c3c55a08fd2459b5cf4441786e97a950faafdfba2"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-coreplus.txt",
+      "before": {
+        "bytes": 425960,
+        "path": "public/polymyth/methodologylist-coreplus.txt",
+        "sha256": "a3a57a5db40bbe0b9be629d7273e819540f551085a4b3c68a6483a0a03795fa0"
+      },
+      "after": {
+        "bytes": 428360,
+        "sha256": "a735c8c6015af8cfc5fed21b9941b8a0edafc1641c585f12dd391c02807c6c36"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-degorgonification.txt",
+      "before": {
+        "bytes": 194788,
+        "path": "public/polymyth/methodologylist-degorgonification.txt",
+        "sha256": "220a4a38ebeaafc4a41fde09e465ccb792e7fadadec0030380628fe01224a2fd"
+      },
+      "after": {
+        "bytes": 194788,
+        "sha256": "bf395f1f774ca64d329c5e5021f3f66e68718c2a941b6f6f296fef574e528904"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-gorgonification.txt",
+      "before": {
+        "bytes": 430617,
+        "path": "public/polymyth/methodologylist-gorgonification.txt",
+        "sha256": "979051b8be093b559c3ed851be53e510d57f2d5471eb0da1f341475af24d3be1"
+      },
+      "after": {
+        "bytes": 430617,
+        "sha256": "e559f69ee5c68af2c7190f49da41b35a017e0295d575235020a40f1689143381"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-idiomary.txt",
+      "before": {
+        "bytes": 141676,
+        "path": "public/polymyth/methodologylist-idiomary.txt",
+        "sha256": "31c65ac4baa0faa7a8e37591be7359a0943915ea44f943e55857b1425231b1e1"
+      },
+      "after": {
+        "bytes": 141676,
+        "sha256": "0c2cea324aa8373eb8e061e4ad63f6693afc43ec209cce416a29de5b176f3a42"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-learnings.txt",
+      "before": {
+        "bytes": 75564,
+        "path": "public/polymyth/methodologylist-learnings.txt",
+        "sha256": "0c1c5cc41f302a7545d14a48576dc13f2729fffc7eaea0be2ffedc567e07df74"
+      },
+      "after": {
+        "bytes": 75564,
+        "sha256": "3537d61b0b0fcf84378ee61b38dff9fe6e2066908aec8d4b5522e8c537a2bdee"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-methodology.txt",
+      "before": {
+        "bytes": 1929139,
+        "path": "public/polymyth/methodologylist-methodology.txt",
+        "sha256": "77e07e2b1627f1520f28bacc11ba9866e4f067db24a29fa7ba934edd7e901699"
+      },
+      "after": {
+        "bytes": 1929139,
+        "sha256": "223ba62924bcc7a123d081207e9e0dae30aa692c6ffd8c3a1c031a57cdb6d32a"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-pending-user-authorship.txt",
+      "before": {
+        "bytes": 26351,
+        "path": "public/polymyth/methodologylist-pending-user-authorship.txt",
+        "sha256": "fa7a4335df680aec46e9679c30166479367bbeba4aee6b3fb55821705c97bd77"
+      },
+      "after": {
+        "bytes": 26351,
+        "sha256": "7eaa294ec3b4f84b18d2f22c23420da1ee1b257da46402b82fe150485cc11aeb"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-pending.txt",
+      "before": {
+        "bytes": 106273,
+        "path": "public/polymyth/methodologylist-pending.txt",
+        "sha256": "e1d8a7d6bad68d93bab2e3dbe350661095ebd4cf07cffb98b92848aa7e279427"
+      },
+      "after": {
+        "bytes": 106273,
+        "sha256": "2b85b902f51c7479f9cedc3a8432abfaf0e0cb177a08e227aa3124d89f945aa9"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-polycognate.txt",
+      "before": {
+        "bytes": 120772,
+        "path": "public/polymyth/methodologylist-polycognate.txt",
+        "sha256": "71f27a0d43ccbdd596d8cc12c927bd66b1cd9cfe5199efeecaa4e990811f1f94"
+      },
+      "after": {
+        "bytes": 120772,
+        "sha256": "674505de57ffa068eb17682c55f8d6f31b5e54cc679ebc3ae5d40ba504bd1a75"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-rainbowsol.txt",
+      "before": {
+        "bytes": 22524,
+        "path": "public/polymyth/methodologylist-rainbowsol.txt",
+        "sha256": "5080646d21437e307f4eac07ac941d9ed8437eee45917be48d9ed5922d00a1df"
+      },
+      "after": {
+        "bytes": 22524,
+        "sha256": "7f7e2073bc1007ab2101b375ac6dd498a8fffd61bae22d431aa7b45037e959fe"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-sabachtan.txt",
+      "before": {
+        "bytes": 72289,
+        "path": "public/polymyth/methodologylist-sabachtan.txt",
+        "sha256": "72c5d72ddb72493e223a80cc6db8540bc240246008012df6c933f22e85fcda81"
+      },
+      "after": {
+        "bytes": 72289,
+        "sha256": "21ba09ebf962bd1d2a5c8823b2b6b90f1e332c8d07b142a79c5599d21c90d3bf"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-studylist.txt",
+      "before": {
+        "bytes": 210873,
+        "path": "public/polymyth/methodologylist-studylist.txt",
+        "sha256": "4f79545b97790d19ba2d23ecaf4072829df19631bb273adbbdc3abfc8146bbd3"
+      },
+      "after": {
+        "bytes": 212906,
+        "sha256": "ad37f63e1c615df4a6e875039a8b6a3521ec487a228b71987a492d40e5f8368d"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-writing.json",
+      "before": null,
+      "after": {
+        "bytes": 129574,
+        "sha256": "be037acdc20268ee864dd93a9e1d7902a3432cdbd6b658ab76344f5a23c25817"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist-writing.txt",
+      "before": null,
+      "after": {
+        "bytes": 117667,
+        "sha256": "f9b2bcd91e330a941ac3bc2b4c23eb53347f0a78133d9c90b502e59d2de89684"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist.txt",
+      "before": {
+        "bytes": 4494506,
+        "path": "public/polymyth/methodologylist.txt",
+        "sha256": "dcbda3844b15615813cabfaa48bb706cc2138e357ce74c858c7480c087e4fa1f"
+      },
+      "after": {
+        "bytes": 4498939,
+        "sha256": "c5b67d93d0baa2a0df8d049854afbce772c2cc16c74fd63c220a4622f1919b8f"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist/coreplus/index.html",
+      "before": {
+        "bytes": 445378,
+        "path": "public/polymyth/methodologylist/coreplus/index.html",
+        "sha256": "23694be0fe7b07add8cdae7c5a26cbdb03a687c60f4c9ce129901f529390bf40"
+      },
+      "after": {
+        "bytes": 447786,
+        "sha256": "cb7d9f025b960e2d194d1aaa40b019f0582249521be354eae9613c6c07f4a0a2"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist/index.html",
+      "before": {
+        "bytes": 4413587,
+        "path": "public/polymyth/methodologylist/index.html",
+        "sha256": "616bb63f227ad3d43eae2844ac01b38420304354bd94c0c4636898c5beabfc9c"
+      },
+      "after": {
+        "bytes": 4415890,
+        "sha256": "a3f831a00aa9023fd74b93a19a1bea67670b92b6e1c8da87191fae2792631264"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist/mephistodata-rule-hardening-addendum.js",
+      "before": {
+        "bytes": 256543,
+        "path": "public/polymyth/methodologylist/mephistodata-rule-hardening-addendum.js",
+        "sha256": "2999df8b1860a5675f2a7adc7329ff97ece732c36334d36fa279b244bd8ca2d1"
+      },
+      "after": {
+        "bytes": 270952,
+        "sha256": "7bea47fa42379d11d206279d63f727fa36ad3ba49cc2c08116fe1c7b1afc15b2"
+      }
+    },
+    {
+      "path": "polymyth/methodologylist/studylist/index.html",
+      "before": {
+        "bytes": 237523,
+        "path": "public/polymyth/methodologylist/studylist/index.html",
+        "sha256": "c78e3496e9f0ee34712c07ed24d4981c52c981af81e1a5517f530b2fbd404f67"
+      },
+      "after": {
+        "bytes": 239560,
+        "sha256": "141b85e0aada74066a091a7d4cdaf464f3dccc7ee6fce943f13a349ba79ce006"
+      }
+    }
+  ],
+  "after": {
+    "bytes": 181859883,
+    "tree_sha256": "2f6379c0928e06c86996afe3f1107ff68f797f01d38e39ff751301472ec8c7d6"
+  },
+  "limits": "Original size ceilings and inherited performance debt remain visible. Only these exact authorized source and generated-reading changes are accounted for."
+}

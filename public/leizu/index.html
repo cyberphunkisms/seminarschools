@@ -1007,6 +1007,9 @@ footer.colophon a{border-bottom-color:var(--rule);}
 .fee .pay-pick[aria-pressed="true"]{background:var(--mulberry-deep);border-color:var(--mulberry-deep);color:var(--paper);}
 .fee .buy{display:inline-block;background:var(--mulberry-deep);color:var(--paper);text-decoration:none;font-family:var(--display);font-size:1.12rem;padding:0.7rem 1.8rem;border-radius:3px;border:none;cursor:pointer;margin-top:1.1rem;}
 .fee .buy:hover{background:var(--mulberry-fruit-ripe);transform:translateY(-1.5px);}
+.fee .starter-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1.1rem;}
+.fee #free-trial{display:inline-flex;align-items:center;min-height:44px;scroll-margin-block-start:8rem;text-decoration:underline;text-underline-offset:.2em;}
+
 .fee .go{display:inline-block;margin-top:1.1rem;font-family:var(--display);font-size:1.08rem;color:var(--mulberry-deep);text-decoration:none;}
 .fee .go:hover{color:var(--mulberry-fruit);}
 .fee .fee-fine{margin-top:1.4rem;border-top:1px solid var(--rule);padding-top:1rem;font-style:italic;color:var(--ink-soft);font-size:1rem;line-height:1.7;}
@@ -1060,18 +1063,16 @@ footer.colophon a{border-bottom-color:var(--rule);}
           {
             "@type": "Offer",
             "name": "Starter Block",
+            "description": "$480 CAD covers nine paid 80-minute classes, a starting assessment and a written student report. One additional trial class is free before enrolment.",
             "url": "https://seminarschools.com/leizu/#pricing",
             "availability": "https://schema.org/InStock",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "120",
-              "priceCurrency": "CAD",
-              "unitText": "session"
-            }
+            "price": "480",
+            "priceCurrency": "CAD"
           },
           {
             "@type": "Offer",
-            "name": "Term tutoring plan",
+            "name": "Term tutoring plan, first three months",
+            "description": "$200 at enrolment, then $100 each month until cancelled. Includes weekly classes in one subject.",
             "url": "https://seminarschools.com/leizu/#pricing",
             "availability": "https://schema.org/InStock",
             "price": "400",
@@ -1080,6 +1081,7 @@ footer.colophon a{border-bottom-color:var(--rule);}
           {
             "@type": "Offer",
             "name": "Forest Year tutoring plan",
+            "description": "Billed once a year until cancelled. Paying monthly for twelve months totals $10,800.",
             "url": "https://seminarschools.com/leizu/#pricing",
             "availability": "https://schema.org/LimitedAvailability",
             "price": "8400",
@@ -1108,7 +1110,7 @@ footer.colophon a{border-bottom-color:var(--rule);}
 <link rel="stylesheet" href="/css/mobile-overlay.css?v=cl91">
 
 <link rel="stylesheet" href="/mobile-slim.css?v=cl91" media="screen and (max-width:640px)">
-<link rel="stylesheet" href="/css/alive.css?v=sha256-b2b5c4a61b06">
+<link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
   <link rel="stylesheet" href="/leizu/revamp.css?v=20260821-free-classes">
 <link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=20260814-reader-word-integrity" data-site-wide-type-zoom="20260814-reader-word-integrity">
 <style id="audit35-leizu-ui">
@@ -1154,6 +1156,7 @@ footer.colophon a{border-bottom-color:var(--rule);}
 <style>.course-select{appearance:none;border:0;background:transparent;color:inherit;text-align:start;padding:0;cursor:pointer}.course-select:focus-visible{outline:2px solid currentColor;outline-offset:4px}.course-select:disabled{cursor:default}@media print{button.course-select{display:block!important}}</style>
 <link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43">
 <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
+<link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>
 </head>
 <body data-route-type="service" data-geometry="indra-web" data-indra-intensity="0.115" data-indra-fade-source="route-register" data-geometry-role="relation movement" data-geometry-key="/leizu/" data-geometry-seed="d8418b999e4661a8" data-geometry-register="quiet" data-geometry-profile="dual-field" data-geometry-motion-preset="flow" data-front-facing="general-audience" class="leizu-revamp leizu-home" data-page-weight="heavy">
 
@@ -1251,7 +1254,7 @@ footer.colophon a{border-bottom-color:var(--rule);}
   </div>
   <div class="hero-facts" role="list" aria-label="Leizu Academy overview" data-i18n-aria="home.overview">
     <div class="hero-fact" role="listitem"><strong data-i18n="hero.fact.subjects.title">Five subjects</strong><span data-i18n="hero.fact.subjects.copy">History, English, Philosophy, Media Literacy, and Social Studies</span></div>
-    <div class="hero-fact" role="listitem"><strong data-i18n="hero.fact.time.title">Ninety minutes</strong><span data-i18n="hero.fact.time.copy">Reading, discussion, practice, and feedback</span></div>
+    <div class="hero-fact" role="listitem"><strong data-i18n="hero.fact.time.title">80 minutes</strong><span data-i18n="hero.fact.time.copy">Reading, discussion, practice, and feedback</span></div>
     <div class="hero-fact" role="listitem"><strong data-i18n="hero.fact.routes.title">Flexible paths</strong><span data-i18n="hero.fact.routes.copy">OSSD, IB, AP, independent study, and applications</span></div>
   </div>
   <div class="masthead-meta">
@@ -1418,7 +1421,7 @@ footer.colophon a{border-bottom-color:var(--rule);}
   <span class="chapter-num" data-i18n="sessions.num">iv. Session rhythm</span>
   <h2 class="chapter-title" data-i18n="sessions.title">Work with enough time to think</h2>
   <div class="chapter-prose">
-    <p data-i18n="sessions.p1">Most sessions run online through Google Meet. Ninety minutes gives the work enough room for reading, discussion, practice, and a clear next step.</p>
+    <p data-i18n="sessions.p1">Most sessions run online through Google Meet. An 80-minute class gives the work enough room for reading, discussion, practice, and a clear next step.</p>
   </div>
   <div class="format-grid">
     <div class="format-card">
@@ -1427,7 +1430,7 @@ footer.colophon a{border-bottom-color:var(--rule);}
     </div>
     <div class="format-card">
       <div class="format-name" data-i18n="fmt.seminar.name">Seminar sessions</div>
-      <div class="format-desc" data-i18n="fmt.seminar.desc">A small group works through the same text with one teacher. The rate is less than half the private rate. Entry follows 20 to 40 private sessions, based on readiness.</div>
+      <div class="format-desc" data-i18n="fmt.seminar.desc">A small group works through the same text with one teacher. The rate is half the private rate. Entry follows 20 to 40 private sessions, based on readiness.</div>
     </div>
   </div>
 </section>
@@ -1443,20 +1446,23 @@ footer.colophon a{border-bottom-color:var(--rule);}
     <div class="tier-grid">
       <div class="card">
         <h3 class="tier-name" data-i18n="tier.starter.name">Starter block</h3>
-        <div class="price"><span class="n">$120</span> <span class="u" data-i18n="tier.starter.unit">/ session</span></div>
-        <p class="desc" data-i18n="tier.starter.desc">Four 90-minute sessions in one subject, used within a month. The first session is refundable.</p>
+        <div class="price"><span class="n">$480</span> <span class="u" data-i18n="tier.starter.unit">CAD for the block</span></div>
+        <p class="desc" data-i18n="tier.starter.desc">Nine paid 80-minute classes in one subject within a month. Take one additional free trial before enrolling.</p>
         <ul class="holds">
           <li data-i18n="tier.starter.b1">One subject, your pick</li>
-          <li data-i18n="tier.starter.b2">90-minute sessions on Google Meet</li>
-          <li data-i18n="tier.starter.b3">A starting assessment</li>
-          <li data-i18n="tier.starter.b4">First session refundable</li>
+          <li data-i18n="tier.starter.b2">80-minute sessions on Google Meet</li>
+          <li data-i18n="tier.starter.b3">Starting assessment and written student report</li>
+          <li data-i18n="tier.starter.b4">First paid lesson is refundable</li>
         </ul>
-        <a class="buy" data-payment-key="starter_block" href="/leizu/intake?tier=starter_block" data-i18n="tier.starter.cta">Begin the block</a>
+        <div class="starter-actions">
+          <a class="go" id="free-trial" href="/leizu/intake/?source=trial" data-intake-source="trial" data-i18n="tier.starter.trial">Request a free trial class</a>
+          <a class="buy" data-payment-key="starter_block" href="/leizu/intake?tier=starter_block" data-i18n="tier.starter.cta">Begin the block</a>
+        </div>
       </div>
       <div class="card">
         <h3 class="tier-name" data-i18n="tier.term.name">Term</h3>
-        <div class="price"><span class="n">$400</span> <span class="u" data-i18n="tier.term.unit">/ three months</span></div>
-        <p class="desc" data-i18n="tier.term.desc">$200 in the first month, then $100 in each of the next two months. Weekly sessions in one subject.</p>
+        <div class="price"><span class="n">$400</span> <span class="u" data-i18n="tier.term.unit">for the first three months</span></div>
+        <p class="desc" data-i18n="tier.term.desc">$200 at enrolment, then $100 each month until cancelled. Includes weekly classes in one subject.</p>
         <ul class="holds">
           <li data-i18n="tier.term.b1">Any of the five subjects</li>
           <li data-i18n="tier.forest.b3">Exam prep, OSSD, IB and AP</li>
@@ -1471,13 +1477,13 @@ footer.colophon a{border-bottom-color:var(--rule);}
       <h3 class="tier-name"><span data-i18n="tier.forest.name">Forest Year</span> <span class="tag best" data-i18n="tier.forest.best">Best value</span> <span class="tag found" data-i18n="tier.forest.found">Founding rate</span></h3>
       <div class="fy-head" data-i18n="tier.forest.pay">How you pay</div>
       <div class="pay-row" id="fy-shapes">
-        <button type="button" class="pay-pick" data-shape="upfront" aria-pressed="true" onclick="fySelect('upfront')" data-i18n="tier.forest.pay.upfront">Up front</button>
-        <button type="button" class="pay-pick" data-shape="two" aria-pressed="false" onclick="fySelect('two')" data-i18n="tier.forest.pay.two">Two payments</button>
-        <button type="button" class="pay-pick" data-shape="term" aria-pressed="false" onclick="fySelect('term')" data-i18n="tier.forest.pay.term">By term</button>
+        <button type="button" class="pay-pick" data-shape="upfront" aria-pressed="true" onclick="fySelect('upfront')" data-i18n="tier.forest.pay.upfront">Annually</button>
+        <button type="button" class="pay-pick" data-shape="two" aria-pressed="false" onclick="fySelect('two')" data-i18n="tier.forest.pay.two">Every six months</button>
+        <button type="button" class="pay-pick" data-shape="term" aria-pressed="false" onclick="fySelect('term')" data-i18n="tier.forest.pay.term">Every three months</button>
         <button type="button" class="pay-pick" data-shape="monthly" aria-pressed="false" onclick="fySelect('monthly')" data-i18n="tier.forest.pay.monthly">Monthly</button>
       </div>
-      <div class="price" aria-live="polite"><span class="n" id="fy-price">$8,400</span> <span class="u" id="fy-unit" data-i18n="tier.forest.unit.upfront">up front</span><span class="save" id="fy-save" data-i18n="tier.forest.save.upfront">save $2,400</span></div>
-      <p class="desc" id="fy-sub" data-i18n="tier.forest.sub.upfront">One payment for the full year. Monthly payments total $10,800.</p>
+      <div class="price" aria-live="polite"><span class="n" id="fy-price">$8,400</span> <span class="u" id="fy-unit" data-i18n="tier.forest.unit.upfront">per year</span><span class="save" id="fy-save" data-i18n="tier.forest.save.upfront">save $2,400</span></div>
+      <p class="desc" id="fy-sub" data-i18n="tier.forest.sub.upfront">Billed once a year until cancelled. Paying monthly for twelve months totals $10,800.</p>
       <ul class="holds two">
         <li data-i18n="tier.forest.b1">About 80 to 100 sessions across the year</li>
         <li data-i18n="tier.forest.b2">All five subjects</li>
@@ -1548,7 +1554,7 @@ footer.colophon a{border-bottom-color:var(--rule);}
 
       <details class="faq-item">
         <summary class="faq-q" data-i18n="faq.q1">How do sessions work?</summary>
-        <div class="faq-a" data-i18n="faq.a1">Sessions run about 90 minutes with two focused periods and a short break. Google Meet and the calendar invitation arrive after booking.</div>
+        <div class="faq-a" data-i18n="faq.a1">Sessions run about 80 minutes with two focused periods and a short break. Google Meet and the calendar invitation arrive after booking.</div>
       </details>
 
       <details class="faq-item">
@@ -1583,7 +1589,7 @@ footer.colophon a{border-bottom-color:var(--rule);}
 
       <details class="faq-item">
         <summary class="faq-q" data-i18n="faq.q8">What payment methods do you take?</summary>
-        <div class="faq-a" data-i18n="faq.a8">Major credit and debit cards are accepted through Stripe. Receipts arrive by email.</div>
+        <div class="faq-a" data-i18n="faq.a8">Pay by credit or debit card through Stripe before the first paid lesson. Receipts arrive by email. The trial class is free.</div>
       </details>
 
       <details class="faq-item">
@@ -1633,7 +1639,7 @@ footer.colophon a{border-bottom-color:var(--rule);}
   <span class="chapter-num" data-i18n="start.num">ix. Start here</span>
   <h2 class="chapter-title" data-i18n="start.title">Start with one clear message</h2>
   <div class="chapter-prose">
-    <p data-i18n="start.p1">Choose a plan, select the courses that matter, or send a question. The Agora offers a free class for anyone who wants to see the work before enrolling.</p>
+    <p data-i18n="start.p1">Request a free tutoring trial, choose a plan, or send a question. You can also join a free public seminar at The Agora.</p>
   </div>
 
   <!-- N38 - Free Consultation as a bookable item -->
@@ -1641,7 +1647,7 @@ footer.colophon a{border-bottom-color:var(--rule);}
     <div class="consultation-card-inner">
       <div class="consultation-meta" data-i18n="consultation.meta">FREE · OPEN SEMINAR · NO REGISTRATION</div>
       <div class="consultation-name" data-i18n="consultation.name">Free class</div>
-      <div class="consultation-desc" data-i18n="consultation.desc">The Agora is the open seminar. Read the text, join the session, and see how the work feels.</div>
+      <div class="consultation-desc" data-i18n="consultation.desc">The Agora is a free public seminar. Read the text and join the discussion.</div>
       <div class="consultation-cta" data-i18n="consultation.cta">Join the next session →</div>
     </div>
   </a>
@@ -1687,11 +1693,11 @@ footer.colophon a{border-bottom-color:var(--rule);}
 
 <script>
 const I18N = {
-  en:{'panel.count':'courses','panel.empty':'Make your selection','panel.clear':'Clear','panel.book':'Continue to intake','footer.umbrella':'A practice within','footer.teach':'Teach at Leizu','fmt.private.name':'Private sessions','fmt.private.desc':"One student and one teacher. The full session follows that student’s work. New students begin here.",'fmt.seminar.name':'Seminar sessions','fmt.seminar.desc':"A small group works through the same text with one teacher. The rate is less than half the private rate. Entry follows 20 to 40 private sessions, based on readiness.",'modal.title':'One note before booking','modal.body':"Read the policies on cancellations, no shows, payment, and seminar eligibility. Tick the box to prepare your booking request.",'modal.link':'Read the policies →','modal.checkbox':'I have read and accept the policies.','modal.cancel':'Cancel','modal.accept':'Open email and book','modal.fallback':"Send your selected courses to saulnassau@protonmail.com or copy the request below.",'modal.fallbackCopy':'Copy booking request','consultation.meta':'FREE · OPEN SEMINAR · NO REGISTRATION','consultation.name':'Free class','consultation.desc':"The Agora is the free open seminar where you can experience the work. Read the text and join the session.",'consultation.cta':'Join the next session →','route.all':'All courses','route.forest':'Forest year','route.ib':'IB Diploma prep','route.ossd':'OSSD prep','route.forest.head':'The Forest year','route.forest.intro':"A full year within the practice. All five subjects follow your school calendar. The highlighted courses form a balanced Forest Year. Choose at least one course from each pillar.",'route.forest.meta':"About 80 to 100 sessions across the year, shaped by your schedule and exam periods. A year end account of the student’s development is prepared for university applications. Forest Year inquiries receive a reply within twenty four hours.",'masthead.toronto':'Toronto','masthead.online':'Online','masthead.title':'Leizu Academy','masthead.sub':"嫘祖 is credited with teaching silk cultivation. The school takes its name from that patient work.",'masthead.meta3':'A practice within Seminar Schools','ch1.num':'The program','ch1.title':"One lesson, several kinds of work 一箭雙鵰",'ch1.p1':"Leizu Academy teaches five subjects as one curriculum. 歷史 History. 英文 English. 哲學 Philosophy. 媒體 Media Literacy. 社會研究 Social Studies. Together they ask how people understand the world and act within it.",'ch1.p2':"一箭雙鵰. Each session develops several forms of work at once. A History session can build source analysis and writing through the same text. The work meets the student where it is needed.",'ch1.p3':"Students arrive having read. The session moves through claims, counterclaims, and implications. The teacher hosts the inquiry and does not deliver the conclusion. The group develops an argument that neither side brought into the room intact.",'ch2.num':'The five elements','ch2.title':'Five subjects 五科','ch2.p1':"Each subject takes one of the five elements as its anchor. Wood feeds fire, fire makes earth, earth bears metal, metal carries water, and water grows wood. The cycle links the curriculum.",'ch3.num':'Subjects in detail','ch3.title':'What is taught','ch3.hint':"Choose the courses that matter, then use a route to focus the catalogue on Forest Year, IB Diploma, or OSSD preparation.",'route.label':"Path",'route.ib.head':'IB Diploma capstone work','route.ib.intro':"The IB diploma rests on six subject scores and three core requirements. The courses above prepare the subject work. These four capstones often determine the final result.",'route.ib.cap1.name':'TOK Essay','route.ib.cap1.desc':"A 1,600 word essay on one of six prescribed titles. Worth two thirds of the TOK grade. Five sessions cover framing, claim and counterclaim structure, drafting, revision, and final polish.",'route.ib.cap2.name':'Extended Essay','route.ib.cap2.desc':"A 4,000 word independent research essay. Eight sessions cover the topic, research question, methodology, sources, drafting, revision, supervisor reflection, and final submission.",'route.ib.cap3.name':'Internal Assessment support','route.ib.cap3.desc':'Most IB subjects have an Internal Assessment worth 20 to 30% of the final grade. Targeted coaching for whichever IAs the student is writing. Methodology, structure, analysis, conclusion.','route.ib.cap4.name':'University admissions writing','route.ib.cap4.desc':'Personal statements, supplementary essays, scholarship applications. The IB diploma is your transcript. The application essays introduce you to universities. Coached on Common App, OUAC, UCAS, and direct US/UK applications.','route.ib.meta':'Completing the IB path qualifies students for the Seminar year. The path is roughly 30 subject courses plus these four capstones.','route.ossd.head':'OSSD curriculum coaching','route.ossd.intro':'The Ontario Secondary School Diploma awards credits across grades 9-12 plus the Ontario Secondary School Literacy Test plus 40 community involvement hours. Course coaching above aligns with the Ontario curriculum codes shown beside each course.','route.ossd.meta':'A student doing the OSSD curriculum at their home school typically books one to two sessions per week per subject during the school year, focusing on assessments and the culminating tasks. Completing 20 sessions of one-on-one work qualifies for the Seminar year.','ch5.num':'Format','ch5.title':'How sessions run','ch5.p1':"Sessions run online through Google Meet. Each session has two focused periods of 40 to 45 minutes, with a 5 to 10 minute break between them. The total is about 90 minutes. The break gives the first period time to settle before the second begins. Most students meet weekly, with added sessions before exams or deadlines.",'ch6.num':'Pricing','ch6.title':'How pricing works','ch6.p1':'Each course runs as a three-session arc: diagnosis, joint reading, then written or oral output. Payment blocks come in four-session units so the extra session carries forward to the next course or covers revision. The per-session rate drops as you take more courses, because sustained work in the same hands compounds. After 20 to 40 one-on-one sessions, students unlock the seminar tier at less than half the per-session rate, taken as a yearly practice. The seminar needs students who can hold their own in collective inquiry; the earlier sessions build that.','tier1.name':'Single sessions','tier1.unit':'3 sessions · $75 each','tier1.detail':'The minimum to begin.','tier2.name':'Five sessions','tier2.unit':'$76 each · 11% off','tier2.detail':"Three months and $400 total. $200 in the first month, then $100 in each of the next two months. Weekly sessions in one subject.",'tier3.name':'Seven-class bundle','tier3.unit':'7 sessions · 24% off','tier.cta':'Book this bundle ->','tier4.ctaUp':'Book upfront ->','tier4.ctaMo':'Book monthly ->','tier3.detail':'The standard term-long bundle.','tier4.name':'The Forest year','tier4.unit':'144 contact hours · one-on-one','tier4.detail':"A full year within the practice. All five subjects follow your school calendar. A year end account of the student’s development supports university applications.",'tier5.name':'The Seminar year','tier5.unit':'144 contact hours · small seminar','tier5.detail':'For students who have completed at least 20 sessions of one-on-one work. Same yearly practice in seminar format with a small group of prepared peers. Less than half the per-session rate of the Forest year, because seminar work makes one teaching session reach several students at once.','tier5.gate':'Unlocks at 20-40 one-on-one sessions','tier5.apply':'Apply ->','policy.head':'Cancellation and rescheduling','policy.p1':'Cancel or reschedule for free up to 24 hours before a session. Inside 24 hours the session is not refundable, because the teacher held that time. Forest Year students may cancel anytime.','policy.p2':'Each family may cancel late once per term with no penalty. If a teacher cancels for any reason, you receive a full refund.','ch7.num':'Teachers','ch7.title':'Who teaches','ch7.p1':'<a href=\"/saul/\" class=\"teacher-link\">Saul Nassau</a> teaches all five subjects directly. The other teachers are a small network he trained in the seminar method, each taking a small number of students per term.','ch7.p2':"Every Leizu teacher continues to study, read, and write. A teacher who has stopped reading cannot host a living inquiry.",'ch.faq.num':'Common questions','ch.faq.title':'FAQ 問','faq.q1':'How do sessions work?','faq.a1':"Each session runs about 90 minutes. You work for 40 to 45 minutes, take a 5 to 10 minute break, then return for a second period. The break helps the work settle. Google Meet is added automatically when you book. Your calendar invitation includes the link.",'faq.q2':'In-person or only online?','faq.a2':"Online is the default. Ongoing students in Toronto can arrange in person sessions after the first few meetings when the format suits both sides.",'faq.q3':'What ages do you teach?','faq.a3':"Most students are in high school or university. Adults with independent projects also study here. Students have ranged from 12 to their seventies. The work changes shape while the standard holds.",'faq.q4':'Do parents book for their kids, or do students book themselves?','faq.a4':"Parents usually book for younger students. Older students often book themselves while parents pay separately. Stripe sends confirmation to the email used for booking.",'faq.q5':'What if I\'m not sure which course is right for me?','faq.a5':"Email saulnassau@protonmail.com to arrange a free 20 minute intake call. We will identify the work that fits before you enrol.",'faq.q6':'Can I switch courses partway through?','faq.a6':'Yes. The curriculum is treated as one body of work. If we\'re three sessions into a Philosophy course and you\'d rather pivot to History, we pivot. The hours you\'ve paid for don\'t expire.','faq.q7':'What if I have to miss a session?','faq.a7':'<a href="/leizu/policies/">Read the current cancellation and rescheduling policy before payment.</a>','faq.q8':'What payment methods do you take?','faq.a8':'All major credit and debit cards, via Stripe. Payment happens before the first session. Receipts arrive by email automatically.','faq.q9':'Are these courses for credit?','faq.a9':'Some are aligned with the Ontario OSSD curriculum and IB Diploma syllabi. The OSSD-aligned courses can support school-credit work but do not grant credits independently. Your school of record does that. The seminar-format and standalone courses are for the work itself, not credit.','faq.q10':'Do you teach ESL students?','faq.a10':'Yes. ESL is one of the registers I work in. Teaching is in English at all levels, including IELTS and TOEFL prep. Communication with families is also available in Mandarin, French, or Farsi if needed.','faq.q11':'What\'s the difference between one-on-one and seminar courses?','faq.a11':"Private sessions are fully shaped around one student. Seminar sessions bring a small group through the same material. Seminar work follows 20 to 40 private sessions, depending on readiness, so participants arrive with a shared foundation.",'faq.q12':'What if I can\'t afford the tuition?','faq.a12':'Apply to <a href=\"/leizu/scholarship\">Leizu Scholars</a>. The program waives tuition for students who can\'t currently afford it. Same standard, same work, no payment until you\'re financially able later in life.','faq.q13':'How do I reach you with a question?','faq.a13':'Text or call <a href=\"tel:+14167710382\">416-771-0382</a>, or email through the form below. Texting is the fastest path.','ch.scholar.num':'Need-based','ch.scholar.title':'Leizu Scholars 嫘祖學者','ch.scholar.p1':"Tuition places this work beyond reach for some students. Leizu Scholars offers need based tuition waivers. The standard and work remain the same. Payment waits until the student is financially able.",'ch.scholar.p2':'If you\'d like to apply, write a letter explaining your situation and what you want to study. If you\'d like to support a scholar, the Mulberry Fund accepts donations directly.','ch.scholar.apply':'Apply for a scholar seat →','ch.scholar.donate':'Support the Mulberry Fund →','ch8.num':'Contact','ch8.title':'Contact','ch8.p1':"Book courses through the catalogue above. Email or text with questions. The Agora offers a free class for anyone who wants to experience the work before enrolling.",'contact.email':'Email','contact.emailMeta':'Inquiries in English, 中文, Français, or فارسی.','contact.phone':'Text or call','contact.phoneMeta':'Texting is the fastest path.'},
-  zh:{'panel.count':'門課','panel.empty':'請選擇課程','panel.clear':'清除','panel.book':'立即預約','footer.umbrella':'隸屬於','footer.teach':'應徵教師','fmt.private.name':'私人課程','fmt.private.desc':'一位學生、一位老師。整堂課專屬於該學生的學習。新生由此開始。','fmt.seminar.name':'講座課程','fmt.seminar.desc':'一位老師帶領一小組學生，共同研讀同一文本。每節學費不到私人課程的一半。完成 20 至 40 堂一對一課程後開放，視學生程度而定。','modal.title':'預約前請先確認','modal.body':'章程涵蓋取消、缺席、付款與講座課程的解鎖條件。勾選方框後，系統將開啟您的電子郵件並預先填入預約請求。','modal.link':'閱讀章程 →','modal.checkbox':'我已閱讀並接受章程。','modal.cancel':'取消','modal.accept':'開啟郵件並預約','modal.fallback':'如果郵件視窗沒有開啟，請將所選課程寄至 saulnassau@protonmail.com，或複製下方預填的預約內容。','modal.fallbackCopy':'複製預約內容','consultation.meta':'免費 · 公開研討會 · 無需註冊','consultation.name':'免費試課','consultation.desc':'不設付費試課。Agora 為免費公開研討會，親見此功課如何進行。讀文本，請出席。','consultation.cta':'參加下一場 →','route.all':'全部課程','route.forest':'森林年','route.ib':'IB 文憑準備','route.ossd':'OSSD 準備','route.forest.head':'森林年','route.forest.intro':'在私塾中度過完整一年。涵蓋全部五門學科，依您的學期日曆排課。上方標示的課程為構成平衡森林年的基礎課程。每個主軸至少選一門課。','route.forest.meta':'全年約 80 至 100 堂課，視排程與考試時段而定。年終撰寫一份學生成長記錄，可供大學申請參考。森林年查詢將於二十四小時內回覆。','masthead.toronto':'多倫多','masthead.online':'線上','masthead.title':'嫘祖學院','masthead.sub':'嫘祖為黃帝之妻，相傳她教導世人養蠶取絲。本學院以她為名，並以同樣的耐心為其方法。','masthead.meta3':'Seminar Schools 之內的一項實踐','ch1.num':'課程','ch1.title':'一箭雙鵰','ch1.p1':'嫘祖學院將五門學科視為一套課程。歷史。英文。哲學。媒體素養。社會研究。它們同被教授，因為它們在問同一問題的不同版本。','ch1.p2':'一箭雙鵰。每一堂課同時做兩件事。歷史課讀一份原始文獻的同時，亦在同一頁訓練學生的寫作。學生需要這份功課做什麼，這份功課便做什麼。','ch1.p3':'學生上課前已經讀過。一堂課依次走過主張、反主張與其後果。老師主持探問，不將結論交付學生。最後浮現的論證，雙方原都未曾完整帶進這個房間。','ch2.num':'五行','ch2.title':'五科','ch2.p1':'每一門學科承繼一個五行為其象徵之錨。木生火，火生土，土生金，金生水，水生木。此循環即是課程。','ch3.num':'學科細目','ch3.title':'教什麼','ch3.hint':'點擊任一課程加入選課，總額隨之更新。目錄完整，請依需求自行決定。下方可選擇路線篩選目標：森林年、IB 文憑或 OSSD 準備。','route.label':'路線：','route.ib.head':'IB 文憑頂石作業','route.ib.intro':'IB 文憑以六科成績加三項核心要求為授予基礎。上方課程為六科成績作準備。下列四項頂石作業，正是文憑成敗所在。','route.ib.cap1.name':'TOK 論文','route.ib.cap1.desc':'一篇 1,600 字的論文，由六個指定題目中擇一。佔 TOK 成績的三分之二。共五堂課完成：構框、主張與反主張之結構、初稿、修訂、最終打磨。','route.ib.cap2.name':'延伸論文','route.ib.cap2.desc':'一篇 4,000 字的獨立研究論文。共八堂課完成：題目、研究問題、方法、文獻來源、初稿、修訂、與指導反思課、最終繳交。','route.ib.cap3.name':'內部評估支援','route.ib.cap3.desc':'多數 IB 學科設有內部評估，佔最終成績 20 至 30%。針對學生正在寫的內部評估提供專項輔導：方法、結構、分析、結論。','route.ib.cap4.name':'大學入學申請寫作','route.ib.cap4.desc':'個人陳述、補充短文、獎學金申請。IB 文憑是你的成績單；申請短文是大學認識你的方式。可輔導 Common App、OUAC、UCAS 以及美/英直接申請。','route.ib.meta':'完成 IB 路線可使學生具備申請 Seminar 年的資格。此路線約為三十門學科課程加上以上四項頂石作業。','route.ossd.head':'OSSD 課綱輔導','route.ossd.intro':'安大略中學文憑（OSSD）由九至十二年級的學分、安大略中學讀寫測驗以及四十小時社區參與構成。上方課程輔導對應每門課旁所列之安大略課綱代碼。','route.ossd.meta':'在原校就讀 OSSD 課綱的學生，學期間通常每科每週預約一至兩堂，重點放在評估與總結任務上。完成二十堂一對一課程後，即具備 Seminar 年資格。','ch5.num':'形式','ch5.title':'課堂運作方式','ch5.p1':'課堂以 Google Meet 線上進行。每堂分為兩段專注工作，各 40 至 45 分鐘，中間休息 5 至 10 分鐘，全長約 90 分鐘。休息是用來鞏固剛剛發生的內容，然後再繼續。學期間每週一次，臨近考試或截止日時加密。下列兩種形式。','ch6.num':'收費','ch6.title':'收費如何運作','ch6.p1':'每門課程為三堂組成的弧線，完整完成一個主題：診斷、共讀，最後產出一份書面或口頭作品。學生承諾愈多門課，每堂的單價愈低。同一雙手累積的工作會複利。完成 20 至 40 堂一對一課程後，學生解鎖 Seminar 等級。每堂單價降至不到一半，以一年為單位進行。Seminar 要求學生能在集體探問中持守立場，先前的一對一課程正是用來培養此能力。','tier1.name':'單堂課程','tier1.unit':'3 堂 · 每堂 $75','tier1.detail':'開始的最低門檻。','tier2.name':'五堂課程','tier2.unit':'每堂 $76 · 折扣 11%','tier2.detail':'延長學程，無需綁定完整套裝。','tier3.name':'七堂套裝','tier3.unit':'7 堂 · 折扣 24%','tier.cta':'預訂此方案 ->','tier4.ctaUp':'一次付清預訂 ->','tier4.ctaMo':'按月付款預訂 ->','tier3.detail':'標準學期套裝。','tier4.name':'森林年','tier4.unit':'144 接觸小時 · 一對一','tier4.detail':'在這套實踐中度過完整一年。涵蓋全部五門學科，依您的學期日曆排課。年終提供一份學生發展之書面紀錄，可供大學申請參考。','tier5.name':'Seminar 年','tier5.unit':'144 接觸小時 · 小型 Seminar','tier5.detail':'適用於已完成至少 20 堂一對一課程的學生。以 Seminar 形式進行同一年度實踐，與一小群已備好功課的同儕同行。每堂單價不到森林年的一半，因 Seminar 一堂課可同時觸及多位學生。','tier5.gate':'於 20 至 40 堂一對一課程後解鎖','tier5.apply':'申請 ->','policy.head':'取消與改期','policy.p1':'課堂前 24 小時以上可免費取消或改期。24 小時以內取消，課程概不退費，因老師已為此時段保留時間，無法另行預約。森林年方案的學生可隨時取消。','policy.p2':'每學期每一家庭可享有一次免責逾時取消，無需理由。若老師因任何原因取消，課程全額退費。','ch7.num':'教師','ch7.title':'誰來教','ch7.p1':'<a href=\"/saul/\" class=\"teacher-link\">Saul Nassau</a> 親自教授全部五門學科。其他教師為他親自訓練 Seminar 教法的小型網絡，每位每學期只收少量學生。','ch7.p2':'每位教師持續學習：博覽群書，認真寫作。停止閱讀的教師，無法主持探問。','ch.faq.num':'常見問題','ch.faq.title':'FAQ 問','faq.q1':'課堂如何進行？','faq.a1':'每堂約 90 分鐘。結構為一段專注 40 至 45 分鐘工作，5 至 10 分鐘休息，再一段 40 至 45 分鐘工作。休息為結構性而非偶然性安排：對艱難文本的持續專注，需要鞏固區間方能發揮作用。以 Google Meet 進行，預約時自動生成連結。將以電子郵件附行事曆邀請寄出。無須安裝任何軟體，課堂時間到點擊連結即可。','faq.q2':'線下或僅線上？','faq.a2':'預設為線上。多倫多地區的長期學生可商議線下進行；先以幾堂線上課程互相熟悉，再視雙方狀況決定。','faq.q3':'教授哪些年齡層？','faq.a3':'多以高中與大學為主。亦有從事自身專案的成年學生。曾正式教導過最年幼的學生為 12 歲，最年長者七十多歲。功課的形式會變，標準不變。','faq.q4':'家長替孩子預約，還是學生自己預約？','faq.a4':'兩者皆可。較年幼的學生通常由家長預約；年長學生自行預約，家長另行付款。兩種方式皆透過 Stripe 付款，確認郵件寄至預約所用之電子郵件。','faq.q5':'若不確定哪門課適合我？','faq.a5':'來信 saulnassau@protonmail.com 預約免費 20 分鐘入學通話：一起確認哪種課程真正適合您，無須承諾報名。','faq.q6':'中途可否更換課程？','faq.a6':'可以。整套課程視為一個工作整體。若哲學課已上三堂而你想轉至歷史，我們便轉。已付費之時數不會逾期作廢。','faq.q7':'若必須缺席一堂？','faq.a7':'<a href="/leizu/policies/">付款前請閱讀現行取消與改期政策。</a>','faq.q8':'接受哪些付款方式？','faq.a8':'所有主要信用卡及金融卡，透過 Stripe 處理。第一堂課前完成付款，收據自動以電郵寄出。','faq.q9':'這些課程可換取學分嗎？','faq.a9':'部分課程對應安大略 OSSD 課綱與 IB 文憑課程。OSSD 對應課程可輔助校內學分作業，但本身不單獨授與學分，需由你登記學籍之學校完成。Seminar 與獨立形式之課程，是為功課本身，而非學分。','faq.q10':'你教 ESL 學生嗎？','faq.a10':'教。ESL 是我使用的一種語域。所有等級皆以英語授課，包括 IELTS 與 TOEFL 準備。如有需要，與家長溝通可使用普通話、法語或波斯語。','faq.q11':'一對一與 Seminar 課程有何差別？','faq.a11':'一對一只有你與我，完全個人化。Seminar 為一小群學生一同研讀同一材料。Seminar 課程需先有一段一對一基礎，通常為 20 至 40 堂，視程度而定。這並非門檻，而是因為 Seminar 在參與者具備共同基礎時運作較佳。','faq.q12':'若我無力負擔學費？','faq.a12':'請申請 <a href=\"/leizu/scholarship\">Leizu Scholars</a>。本計劃為目前無力負擔之學生免除學費。標準相同、功課相同，待你未來有經濟能力時再付。','faq.q13':'有問題如何聯絡你？','faq.a13':'可發簡訊或撥打 <a href=\"tel:+14167710382\">416-771-0382</a>，或透過下方表格寄信。簡訊回覆最快。','ch.scholar.num':'需助方案','ch.scholar.title':'嫘祖學者','ch.scholar.p1':'學費對部分學生是真實的障礙。Leizu Scholars 為需助計劃，為目前無力負擔之學生免除學費。標準相同，功課相同，唯一差別是現在不付。','ch.scholar.p2':'若欲申請，請寫一封信說明你的情況以及想學習的內容。若欲支持學者，桑樹基金接受直接捐款。','ch.scholar.apply':'申請學者席位 →','ch.scholar.donate':'支持桑樹基金 →','ch8.num':'聯絡','ch8.title':'聯絡','ch8.p1':'課程可直接於上方目錄預約。預約前後若有疑問，請電郵或簡訊聯絡。下方提供透過 Agora 的免費試課，供想先看看此功課如何進行再決定者使用。','contact.email':'電子郵件','contact.emailMeta':'歡迎以 English、中文、Français 或 فارسی 詢問。','contact.phone':'簡訊或電話','contact.phoneMeta':'簡訊回覆最快。'},
-  zhs:{'panel.count':'门课','panel.empty':'请选择课程','panel.clear':'清除','panel.book':'立即预约','footer.umbrella':'隶属于','footer.teach':'应聘教师','fmt.private.name':'私人课程','fmt.private.desc':'一位学生、一位老师。整堂课专属于该学生的学习。新生由此开始。','fmt.seminar.name':'讲座课程','fmt.seminar.desc':'一位老师带领一小组学生，共同研读同一文本。每节学费不到私人课程的一半。完成 20 至 40 堂一对一课程后开放，视学生程度而定。','modal.title':'预约前请先确认','modal.body':'章程涵盖取消、缺席、付款与讲座课程的解锁条件。勾选方框后，系统将开启您的电子邮件并预先填入预约请求。','modal.link':'阅读章程 →','modal.checkbox':'我已阅读并接受章程。','modal.cancel':'取消','modal.accept':'开启邮件并预约','modal.fallback':'如果邮件窗口没有打开，请将所选课程发送至 saulnassau@protonmail.com，或复制下方预填的预约内容。','modal.fallbackCopy':'复制预约内容','consultation.meta':'免费 · 公开研讨会 · 无需注册','consultation.name':'免费试课','consultation.desc':'不设付费试课。Agora 为免费公开研讨会，亲见此功课如何进行。读文本，请出席。','consultation.cta':'参加下一场 →','route.all':'全部课程','route.forest':'森林年','route.ib':'IB 文凭准备','route.ossd':'OSSD 准备','route.forest.head':'森林年','route.forest.intro':'在私塾中度过完整一年。涵盖全部五门学科，依您的学期日历排课。上方标示的课程为构成平衡森林年的基础课程。每个主轴至少选一门课。','route.forest.meta':'全年约 80 至 100 堂课，视排程与考试时段而定。年终撰写一份学生成长记录，可供大学申请参考。森林年查询将于二十四小时内回复。','masthead.toronto':'多伦多','masthead.online':'线上','masthead.title':'嫘祖学院','masthead.sub':'嫘祖为黄帝之妻，相传她教导世人养蚕取丝。本学院以她为名，并以同样的耐心为其方法。','masthead.meta3':'Seminar Schools 之内的一项实践','ch1.num':'课程','ch1.title':'一箭双雕','ch1.p1':'嫘祖学院将五门学科视为一套课程。历史。英文。哲学。媒体素养。社会研究。它们同被教授，因为它们在问同一问题的不同版本。','ch1.p2':'一箭双雕。每一堂课同时做两件事。历史课读一份原始文献的同时，亦在同一页训练学生的写作。学生需要这份功课做什么，这份功课便做什么。','ch1.p3':'学生上课前已经读过。一堂课依次走过主张、反主张与其后果。老师主持探问，不将结论交付学生。最后浮现的论证，双方原都未曾完整带进这个房间。','ch2.num':'五行','ch2.title':'五科','ch2.p1':'每一门学科承继一个五行为其象征之锚。木生火，火生土，土生金，金生水，水生木。此循环即是课程。','ch3.num':'学科细目','ch3.title':'教什么','ch3.hint':'点击任一课程加入选课，总额随之更新。目录完整，请依需求自行决定。下方可选择路线筛选目标：森林年、IB 文凭或 OSSD 准备。','route.label':'路线：','route.ib.head':'IB 文凭顶石作业','route.ib.intro':'IB 文凭以六科成绩加三项核心要求为授予基础。上方课程为六科成绩作准备。下列四项顶石作业，正是文凭成败所在。','route.ib.cap1.name':'TOK 论文','route.ib.cap1.desc':'一篇 1,600 字的论文，由六个指定题目中择一。占 TOK 成绩的三分之二。共五堂课完成：构框、主张与反主张之结构、初稿、修订、最终打磨。','route.ib.cap2.name':'延伸论文','route.ib.cap2.desc':'一篇 4,000 字的独立研究论文。共八堂课完成：题目、研究问题、方法、文献来源、初稿、修订、与指导反思课、最终缴交。','route.ib.cap3.name':'内部评估支持','route.ib.cap3.desc':'多数 IB 学科设有内部评估，占最终成绩 20 至 30%。针对学生正在写的内部评估提供专项辅导：方法、结构、分析、结论。','route.ib.cap4.name':'大学入学申请写作','route.ib.cap4.desc':'个人陈述、补充短文、奖学金申请。IB 文凭是你的成绩单；申请短文是大学认识你的方式。可辅导 Common App、OUAC、UCAS 以及美/英直接申请。','route.ib.meta':'完成 IB 路线可使学生具备申请 Seminar 年的资格。此路线约为三十门学科课程加上以上四项顶石作业。','route.ossd.head':'OSSD 课纲辅导','route.ossd.intro':'安大略中学文凭（OSSD）由九至十二年级的学分、安大略中学读写测验以及四十小时社区参与构成。上方课程辅导对应每门课旁所列之安大略课纲代码。','route.ossd.meta':'在原校就读 OSSD 课纲的学生，学期间通常每科每周预约一至两堂，重点放在评估与总结任务上。完成二十堂一对一课程后，即具备 Seminar 年资格。','ch5.num':'形式','ch5.title':'课堂运作方式','ch5.p1':'课堂以 Google Meet 在线进行。每堂分为两段专注工作，各 40 至 45 分钟，中间休息 5 至 10 分钟，全长约 90 分钟。休息是用来巩固刚刚发生的内容，然后再继续。学期间每周一次，临近考试或截止日时加密。下列两种形式。','ch6.num':'收费','ch6.title':'收费如何运作','ch6.p1':'每门课程为三堂组成的弧线，完整完成一个主题：诊断、共读，最后产出一份书面或口头作品。学生承诺愈多门课，每堂的单价愈低。同一双手累积的工作会复利。完成 20 至 40 堂一对一课程后，学生解锁 Seminar 等级。每堂单价降至不到一半，以一年为单位进行。Seminar 要求学生能在集体探问中持守立场，先前的一对一课程正是用来培养此能力。','tier1.name':'单堂课程','tier1.unit':'3 堂 · 每堂 $75','tier1.detail':'开始的最低门槛。','tier2.name':'五堂课程','tier2.unit':'每堂 $76 · 折扣 11%','tier2.detail':'延长学程，无需绑定完整套装。','tier3.name':'七堂套装','tier3.unit':'7 堂 · 折扣 24%','tier.cta':'预订此方案 ->','tier4.ctaUp':'一次付清预订 ->','tier4.ctaMo':'按月付款预订 ->','tier3.detail':'标准学期套装。','tier4.name':'森林年','tier4.unit':'144 接触小时 · 一对一','tier4.detail':'在这套实践中度过完整一年。涵盖全部五门学科，依您的学期日历排课。年终提供一份学生发展之书面记录，可供大学申请参考。','tier5.name':'Seminar 年','tier5.unit':'144 接触小时 · 小型 Seminar','tier5.detail':'适用于已完成至少 20 堂一对一课程的学生。以 Seminar 形式进行同一年度实践，与一小群已备好功课的同侪同行。每堂单价不到森林年的一半，因 Seminar 一堂课可同时触及多位学生。','tier5.gate':'于 20 至 40 堂一对一课程后解锁','tier5.apply':'申请 ->','policy.head':'取消与改期','policy.p1':'课堂前 24 小时以上可免费取消或改期。24 小时以内取消，课程概不退费，因老师已为此时段保留时间，无法另行预约。森林年方案的学生可随时取消。','policy.p2':'每学期每一家庭可享有一次免责逾时取消，无需理由。若老师因任何原因取消，课程全额退费。','ch7.num':'教师','ch7.title':'谁来教','ch7.p1':'<a href=\"/saul/\" class=\"teacher-link\">Saul Nassau</a> 亲自教授全部五门学科。其他教师为他亲自训练 Seminar 教法的小型网络，每位每学期只收少量学生。','ch7.p2':'每位教师持续学习：博览群书，认真写作。停止阅读的教师，无法主持探问。','ch.faq.num':'常见问题','ch.faq.title':'FAQ 问','faq.q1':'课堂如何进行？','faq.a1':'每堂约 90 分钟。结构为一段专注 40 至 45 分钟工作，5 至 10 分钟休息，再一段 40 至 45 分钟工作。休息为结构性而非偶然性安排：对艰难文本的持续专注，需要巩固区间方能发挥作用。以 Google Meet 进行，预约时自动生成链接。将以电子邮件附行事历邀请寄出。无须安装任何软件，课堂时间到点击链接即可。','faq.q2':'线下或仅线上？','faq.a2':'预设为线上。多伦多地区的长期学生可商议线下进行；先以几堂线上课程互相熟悉，再视双方状况决定。','faq.q3':'教授哪些年龄层？','faq.a3':'多以高中与大学为主。亦有从事自身专案的成年学生。曾正式教导过最年幼的学生为 12 岁，最年长者七十多岁。功课的形式会变，标准不变。','faq.q4':'家长替孩子预约，还是学生自己预约？','faq.a4':'两者皆可。较年幼的学生通常由家长预约；年长学生自行预约，家长另行付款。两种方式皆透过 Stripe 付款，确认邮件寄至预约所用之电子邮件。','faq.q5':'若不确定哪门课适合我？','faq.a5':'来信 saulnassau@protonmail.com 预约免费 20 分钟入学通话：一起确认哪种课程真正适合您，无须承诺报名。','faq.q6':'中途可否更换课程？','faq.a6':'可以。整套课程视为一个工作整体。若哲学课已上三堂而你想转至历史，我们便转。已付费之时数不会逾期作废。','faq.q7':'若必须缺席一堂？','faq.a7':'<a href="/leizu/policies/">付款前请阅读现行取消与改期政策。</a>','faq.q8':'接受哪些付款方式？','faq.a8':'所有主要信用卡及金融卡，透过 Stripe 处理。第一堂课前完成付款，收据自动以电邮寄出。','faq.q9':'这些课程可换取学分吗？','faq.a9':'部分课程对应安大略 OSSD 课纲与 IB 文凭课程。OSSD 对应课程可辅助校内学分作业，但本身不单独授与学分，需由你登记学籍之学校完成。Seminar 与独立形式之课程，是为功课本身，而非学分。','faq.q10':'你教 ESL 学生吗？','faq.a10':'教。ESL 是我使用的一种语域。所有等级皆以英语授课，包括 IELTS 与 TOEFL 准备。如有需要，与家长沟通可使用普通话、法语或波斯语。','faq.q11':'一对一与 Seminar 课程有何差别？','faq.a11':'一对一只有你与我，完全个人化。Seminar 为一小群学生一同研读同一材料。Seminar 课程需先有一段一对一基础，通常为 20 至 40 堂，视程度而定。这并非门槛，而是因为 Seminar 在参与者具备共同基础时运作较佳。','faq.q12':'若我无力负担学费？','faq.a12':'请申请 <a href=\"/leizu/scholarship\">Leizu Scholars</a>。本计划为目前无力负担之学生免除学费。标准相同、功课相同，待你未来有经济能力时再付。','faq.q13':'有问题如何联络你？','faq.a13':'可发短信或拨打 <a href=\"tel:+14167710382\">416-771-0382</a>，或透过下方表格寄信。短信回覆最快。','ch.scholar.num':'需助方案','ch.scholar.title':'嫘祖学者','ch.scholar.p1':'学费对部分学生是真实的障碍。Leizu Scholars 为需助计划，为目前无力负担之学生免除学费。标准相同，功课相同，唯一差别是现在不付。','ch.scholar.p2':'若欲申请，请写一封信说明你的情况以及想学习的内容。若欲支持学者，桑树基金接受直接捐款。','ch.scholar.apply':'申请学者席位 →','ch.scholar.donate':'支持桑树基金 →','ch8.num':'联络','ch8.title':'联络','ch8.p1':'课程可直接于上方目录预约。预约前后若有疑问，请电邮或短信联络。下方提供透过 Agora 的免费试课，供想先看看此功课如何进行再决定者使用。','contact.email':'电子邮件','contact.emailMeta':'欢迎以 English、中文、Français 或 فارسی 询问。','contact.phone':'短信或电话','contact.phoneMeta':'短信回覆最快。'},
-  fa:{'panel.count':'درس','panel.empty':'انتخاب کنید','panel.clear':'پاک کردن','panel.book':'رزرو کنید','footer.umbrella':'بخشی از','footer.teach':'تدریس در لیزو','fmt.private.name':'جلسات خصوصی','fmt.private.desc':'یک دانش‌آموز و یک معلم. کل جلسه به کار آن دانش‌آموز اختصاص دارد. دانش‌آموزان جدید از اینجا شروع می‌کنند.','fmt.seminar.name':'جلسات سمیناری','fmt.seminar.desc':'یک گروه کوچک از دانش‌آموزان با یک معلم، که با هم متن یکسانی را می‌خوانند. نرخ هر جلسه کمتر از نصف می‌شود. پس از ۲۰ تا ۴۰ جلسهٔ خصوصی، بسته به آمادگی، در دسترس است.','modal.title':'پیش از رزرو، یک نکته','modal.body':'قوانین شامل لغو، عدم حضور، پرداخت و شرایط باز شدن سطح سمینار است. کادر را علامت بزنید؛ سپس ایمیل شما با درخواست رزرو از پیش پر شده باز می‌شود.','modal.link':'خواندن قوانین ←','modal.checkbox':'قوانین را خوانده و می‌پذیرم.','modal.cancel':'انصراف','modal.accept':'باز کردن ایمیل و رزرو','modal.fallback':'اگر پنجره ایمیل باز نشد، درس‌های انتخابی را به saulnassau@protonmail.com بفرستید یا متن آماده زیر را کپی کنید.','modal.fallbackCopy':'کپی درخواست رزرو','consultation.meta':'رایگان · سمینار باز · بدون ثبت‌نام','consultation.name':'کلاس رایگان','consultation.desc':'کلاس آزمایشی پولی نداریم. آگورا سمینار باز و رایگان است؛ جایی که می‌بینید کار چگونه انجام می‌شود. متن را بخوانید و حاضر شوید.','consultation.cta':'به جلسهٔ بعدی بپیوندید ←','route.all':'همه دوره‌ها','route.forest':'سال جنگل','route.ib':'آماده‌سازی IB','route.ossd':'آماده‌سازی OSSD','route.forest.head':'سال جنگل','route.forest.intro':'یک سال کامل درون این مکتب. حدود ۸۰ تا ۱۰۰ جلسه در طول سال در پنج رشته. دروس مشخص‌شده در بالا مجموعهٔ بنیادی هستند که یک سال جنگلِ متعادل را تشکیل می‌دهند. حداقل یک درس از هر ستون انتخاب کنید.','route.forest.meta':'۱۴۴ ساعت آموزش در سال. گزارش کتبی پیشرفت دانش‌آموز در پایان سال، مناسب برای ارائه به دانشگاه‌ها. پاسخ به سؤالات سال جنگل ظرف بیست و چهار ساعت.','masthead.toronto':'تورنتو','masthead.online':'آنلاین','masthead.title':'آکادمی لیزو','masthead.sub':'嫘祖 (لیزو) همسر امپراتور زرد بود، که آموزش پرورش ابریشم به جهان را به او نسبت می‌دهند. این مدرسه نام خود را از او گرفته، و روش خود را از همان صبر.','masthead.meta3':'یک مَمارَست درون Seminar Schools','ch1.num':'برنامه','ch1.title':'یک تیر، دو پرنده 一箭雙鵰','ch1.p1':'آکادمی لیزو پنج رشته را به‌عنوان یک برنامه واحد آموزش می‌دهد. تاریخ. انگلیسی. فلسفه. هوش مصنوعی. مطالعات اجتماعی. این رشته‌ها با هم آموزش داده می‌شوند چون نسخه‌های مختلفی از یک پرسش‌اند.','ch1.p2':'一箭雙鵰. یک تیر، دو پرنده. هر جلسه دو کار را همزمان انجام می‌دهد. یک جلسه تاریخ یک منبع اصلی را می‌خواند و در همان صفحه نوشتنِ دانش‌آموز را تمرین می‌دهد. هر آنچه دانش‌آموز از کار می‌خواهد، کار همان را انجام می‌دهد.','ch1.p3':'دانش‌آموزان با مطالعهٔ قبلی وارد می‌شوند. جلسه از ادعاها، ادعاهای مقابل، و پیامدها عبور می‌کند. معلم میزبانِ پرسش‌گری است. معلم نتیجه را تحویل نمی‌دهد. استدلالی که سربر می‌آورد، استدلالی است که هیچ‌یک از دو طرف به‌صورت کامل وارد اتاق نکرده بود.','ch2.num':'پنج عنصر','ch2.title':'پنج رشته 五科','ch2.p1':'هر رشته یکی از پنج عنصر را به‌عنوان لنگرگاه نمادینِ خود به ارث می‌برد. چوب آتش را تغذیه می‌کند، آتش خاک می‌سازد، خاک فلز می‌زاید، فلز آب را حمل می‌کند، آب چوب را می‌رویاند. این چرخه همان برنامهٔ آموزشی است.','ch3.num':'رشته‌ها به‌تفصیل','ch3.title':'چه آموزش داده می‌شود','ch3.hint':'روی هر دوره کلیک کنید تا اضافه شود. مبلغ کل به‌روز می‌شود. فهرست کامل است. شما تصمیم می‌گیرید چه چیزی مهم است. در زیر مسیری را برای فیلتر بر اساس هدف انتخاب کنید: سال جنگل، آماده‌سازی IB، یا آماده‌سازی OSSD.','route.label':'مسیر:','route.ib.head':'کارهای پایانیِ دیپلم IB','route.ib.intro':'IB دیپلم را بر اساس نمرهٔ شش رشته به‌علاوهٔ سه الزام مرکزی اعطا می‌کند. دوره‌های بالا برای نمرات رشته‌ای آماده‌سازی می‌کنند. این چهار قطعه کار پایانی همان جایی‌اند که دیپلم در آن برده یا باخته می‌شود.','route.ib.cap1.name':'رسالهٔ TOK','route.ib.cap1.desc':'یک رساله ۱۶۰۰ کلمه‌ای دربارهٔ یکی از شش عنوان تعیین‌شده. دو سوم نمرهٔ TOK را تشکیل می‌دهد. در پنج جلسه: قاب‌بندی، معماریِ ادعا و ادعای متقابل، نوشتنِ پیش‌نویس، بازبینی، صیقلِ نهایی.','route.ib.cap2.name':'رسالهٔ گسترده','route.ib.cap2.desc':'یک رساله پژوهشیِ مستقل ۴۰۰۰ کلمه‌ای. در هشت جلسه: موضوع، پرسش پژوهش، روش‌شناسی، منابع، نوشتنِ پیش‌نویس، بازبینی، جلسات بازاندیشی با ناظر، تسلیم نهایی.','route.ib.cap3.name':'پشتیبانی از ارزیابی داخلی','route.ib.cap3.desc':'بیشتر رشته‌های IB ارزیابی داخلی دارند که ۲۰ تا ۳۰٪ نمرهٔ نهایی را تشکیل می‌دهد. مربی‌گریِ هدف‌مند برای هر IA که دانش‌آموز در حال نوشتن آن است. روش‌شناسی، ساختار، تحلیل، نتیجه‌گیری.','route.ib.cap4.name':'نوشتارِ پذیرش دانشگاه','route.ib.cap4.desc':'بیانیه‌های شخصی، رساله‌های تکمیلی، درخواست‌های بورس. دیپلم IB کارنامهٔ شماست؛ رساله‌های پذیرش راهی است که دانشگاه‌ها شما را ملاقات می‌کنند. مربی‌گری در Common App، OUAC، UCAS، و درخواست‌های مستقیم آمریکا/بریتانیا.','route.ib.meta':'تکمیل مسیر IB دانش‌آموزان را برای سال سمینار واجد شرایط می‌کند. این مسیر تقریباً ۳۰ دورهٔ رشته‌ای به‌علاوهٔ این چهار کار پایانی است.','route.ossd.head':'مربی‌گریِ برنامهٔ OSSD','route.ossd.intro':'دیپلم دبیرستان انتاریو (OSSD) با اعطای واحد در پایه‌های ۹ تا ۱۲ به‌علاوهٔ آزمون سوادآموزیِ دبیرستان انتاریو و ۴۰ ساعت مشارکت اجتماعی صادر می‌شود. مربی‌گریِ دوره‌های بالا با کدهای برنامهٔ انتاریو که در کنار هر دوره نشان داده شده، همخوان است.','route.ossd.meta':'دانش‌آموزی که برنامهٔ OSSD را در مدرسهٔ خود می‌گذراند معمولاً در طول سال تحصیلی یک تا دو جلسه در هفته به‌ازای هر رشته رزرو می‌کند، با تمرکز بر ارزیابی‌ها و کارهای نهایی. تکمیل ۲۰ جلسهٔ کار یک‌به‌یک، شرایط ورود به سال سمینار را ایجاد می‌کند.','ch5.num':'قالب','ch5.title':'شیوهٔ برگزاری جلسات','ch5.p1':'جلسات به‌صورت آنلاین از طریق Google Meet برگزار می‌شود. هر جلسه شامل دو دورهٔ کار متمرکز است، هر یک ۴۰ تا ۴۵ دقیقه، با وقفه‌ای ۵ تا ۱۰ دقیقه‌ای میانه. مجموع حدود ۹۰ دقیقه. وقفه آنچه را که هم‌اکنون رخ داده تثبیت می‌کند پیش از آنکه چیز بیشتری وارد شود. آهنگِ جلسات در طول سال تحصیلی هفتگی است و در آستانهٔ امتحانات یا مهلت‌ها فشرده می‌شود. دو قالب در پایین.','ch6.num':'قیمت‌گذاری','ch6.title':'قیمت‌گذاری چگونه کار می‌کند','ch6.p1':'هر دوره قوسی سه‌جلسه‌ای است که یک موضوع را کامل می‌کند: تشخیص، خواندن مشترک، سپس خروجی نوشتاری یا شفاهی. نرخ هر جلسه با تعهد به دوره‌های بیشتر کاهش می‌یابد و کار تجمعی در یک دست مرکب می‌شود. پس از ۲۰ تا ۴۰ جلسهٔ یک‌به‌یک، سطح سمینار باز می‌شود: کمتر از نیم نرخ هر جلسه، به‌صورت تمرینی سالانه. سمینار دانش‌آموزانی می‌خواهد که در پرسش‌گری جمعی جای خود را نگه دارند؛ جلسات اولیه همین را می‌سازند.','tier1.name':'جلسات تکی','tier1.unit':'۳ جلسه · هر جلسه ۷۵ دلار','tier1.detail':'حداقل برای شروع.','tier2.name':'پنج جلسه','tier2.unit':'هر جلسه ۷۶ دلار · ۱۱٪ تخفیف','tier2.detail':'تمدید بدون تعهد به بستهٔ کامل.','tier3.name':'بستهٔ هفت‌جلسه‌ای','tier3.unit':'۷ جلسه · ۲۴٪ تخفیف','tier.cta':'رزرو این بسته <-','tier4.ctaUp':'پرداخت یکجا <-','tier4.ctaMo':'پرداخت ماهانه <-','tier3.detail':'بستهٔ استاندارد یک‌ترمه.','tier4.name':'سال جنگل','tier4.unit':'۱۴۴ ساعت تماس · یک‌به‌یک','tier4.detail':'یک سال کامل درون این مَمارَست. حدود ۸۰ تا ۱۰۰ جلسه در طول سال در پنج رشته. گزارش کتبیِ پیشرفت دانش‌آموز در پایان سال، مناسب ارائه به دانشگاه‌ها.','tier5.name':'سال سمینار','tier5.unit':'۱۴۴ ساعت تماس · سمینار کوچک','tier5.detail':'برای دانش‌آموزانی که حداقل ۲۰ جلسه کار یک‌به‌یک را به پایان رسانده‌اند. همان تمرین سالانه در قالب سمینار، با گروهی کوچک از همسالانِ آماده. کمتر از نصفِ نرخِ هر جلسه نسبت به سال جنگل، زیرا کار سمیناری یک جلسهٔ تدریس را همزمان به چند دانش‌آموز می‌رساند.','tier5.gate':'پس از ۲۰ تا ۴۰ جلسهٔ یک‌به‌یک باز می‌شود','tier5.apply':'درخواست <-','policy.head':'لغو و تغییر زمان','policy.p1':'تا ۲۴ ساعت پیش از جلسه می‌توانید بدون هزینه لغو یا تغییر زمان دهید. در درون ۲۴ ساعت، جلسه قابل بازپرداخت نیست، زیرا معلم آن ساعت را حفظ کرده و قادر به رزرو دوبارهٔ آن نیست. دانش‌آموزان برنامهٔ سال جنگل می‌توانند هر زمان لغو کنند.','policy.p2':'در هر ترم، هر خانواده یک لغو دیرهنگامِ بدون پرسش دارد. اگر معلم به هر دلیلی جلسه را لغو کند، هزینه به‌طور کامل بازپرداخت می‌شود.','ch7.num':'معلمان','ch7.title':'چه‌کسی تدریس می‌کند','ch7.p1':'<a href=\"/saul/\" class=\"teacher-link\">Saul Nassau</a> هر پنج رشته را مستقیماً تدریس می‌کند. دیگر معلمان شبکه‌ای کوچک‌اند که او در روش سمینار آموزش داده است و هر یک در هر ترم تعداد کمی دانش‌آموز می‌پذیرد.','ch7.p2':'هر معلم پیوسته می‌آموزد: گسترده می‌خواند و جدی می‌نویسد. معلمی که خواندن را متوقف کرده، نمی‌تواند میزبان پرسش‌گری باشد.','ch.faq.num':'پرسش‌های متداول','ch.faq.title':'FAQ 問','faq.q1':'جلسات چگونه برگزار می‌شوند؟','faq.a1':'هر جلسه حدود ۹۰ دقیقه است: ۴۰ تا ۴۵ دقیقه کار، ۵ تا ۱۰ دقیقه وقفه، سپس ۴۰ تا ۴۵ دقیقهٔ دوم. وقفه ساختاری است؛ توجه پایدار به متن دشوار به فاصلهٔ تثبیت نیاز دارد. جلسه در Google Meet برگزار می‌شود که هنگام رزرو خودکار ساخته می‌شود؛ لینک با ایمیل و دعوت‌نامهٔ تقویم می‌رسد. نصب لازم نیست. در زمان جلسه روی لینک کلیک کنید.','faq.q2':'حضوری یا فقط آنلاین؟','faq.a2':'پیش‌فرض آنلاین است. در منطقهٔ تورنتو برای دانش‌آموزانِ مستمر، حضوری ممکن است؛ پس از چند جلسهٔ آنلاینِ نخست، اگر برای هر دو طرف منطقی بود، آن را تنظیم می‌کنیم.','faq.q3':'چه گروه سنی‌ای را تدریس می‌کنید؟','faq.a3':'بیشتر در سطح دبیرستان و دانشگاه. برخی بزرگسالان روی پروژه‌های خود. جوان‌ترین دانش‌آموزی که جدی تدریس کردم ۱۲ ساله بود؛ بزرگ‌سال‌ترین در دههٔ هفتم زندگی است. شکلِ کار تغییر می‌کند، استاندارد نه.','faq.q4':'والدین برای فرزندان رزرو می‌کنند یا دانش‌آموزان خودشان؟','faq.a4':'هر دو کار می‌کنند. معمولاً والدین برای دانش‌آموزان جوان‌تر رزرو می‌کنند؛ دانش‌آموزان بزرگ‌تر خودشان رزرو می‌کنند و والدین جداگانه پرداخت می‌کنند. در هر حال، پرداخت از طریق Stripe انجام می‌شود و تاییدیه به ایمیلی که برای رزرو استفاده شده فرستاده می‌شود.','faq.q5':'اگر مطمئن نباشم کدام دوره برایم مناسب است؟','faq.a5':'برای یک تماس آغازین رایگان ۲۰ دقیقه‌ای به saulnassau@protonmail.com ایمیل بزنید: با هم تشخیص می‌دهیم چه نوع کاری واقعاً به شما خدمت می‌کند؛ هیچ تعهدی برای ثبت‌نام نیست.','faq.q6':'می‌توانم در میانهٔ راه دوره‌ام را عوض کنم؟','faq.a6':'بله. برنامهٔ آموزشی به‌مثابهٔ یک پیکرهٔ واحد در نظر گرفته می‌شود. اگر سه جلسه از یک دورهٔ فلسفه گذشته‌ایم و ترجیح می‌دهید به تاریخ بچرخیم، می‌چرخیم. ساعت‌هایی که پرداخت کرده‌اید منقضی نمی‌شوند.','faq.q7':'اگر مجبور شوم یک جلسه را از دست بدهم چه؟','faq.a7':'<a href="/leizu/policies/">پیش از پرداخت، سیاست جاری لغو و تغییر زمان را بخوانید.</a>','faq.q8':'چه روش‌های پرداختی می‌پذیرید؟','faq.a8':'همهٔ کارت‌های اعتباری و بدهیِ اصلی، از طریق Stripe. پرداخت پیش از جلسهٔ اول انجام می‌شود. رسیدها به‌طور خودکار با ایمیل می‌رسند.','faq.q9':'این دوره‌ها برای کسب واحد هستند؟','faq.a9':'برخی با برنامهٔ OSSD انتاریو و سرفصل‌های دیپلم IB همراستا هستند. دوره‌های همراستا با OSSD می‌توانند کارِ کسب واحدِ مدرسه‌ای را پشتیبانی کنند اما به‌طور مستقل واحد نمی‌دهند. مدرسهٔ ثبت شدهٔ شما این کار را می‌کند. دوره‌های قالب سمیناری و دوره‌های مستقل برای خودِ کار هستند، نه برای واحد.','faq.q10':'آیا دانش‌آموزان ESL را تدریس می‌کنید؟','faq.a10':'بله. ESL یکی از رجیسترهایی است که در آن کار می‌کنم. تدریس در تمام سطوح به انگلیسی است، شامل آماده‌سازی IELTS و TOEFL. در صورت نیاز، ارتباط با خانواده‌ها به ماندارین، فرانسه یا فارسی نیز میسر است.','faq.q11':'تفاوت دوره‌های یک‌به‌یک و سمیناری در چیست؟','faq.a11':'یک‌به‌یک فقط من و شماست، کاملاً سفارشی. سمینار یک گروه کوچک از دانش‌آموزان است که با هم روی همان مواد کار می‌کنند. دوره‌های سمیناری نیاز به مقداری پیشینهٔ کار یک‌به‌یک دارند. معمولاً ۲۰ تا ۴۰ جلسه، بسته به آمادگی. این یک دروازه نیست. چنین است که کار سمیناری وقتی شرکت‌کنندگان یک سطحِ پایه را به اشتراک می‌گذارند بهتر پیش می‌رود.','faq.q12':'اگر توان پرداخت شهریه را نداشته باشم؟','faq.a12':'برای <a href=\"/leizu/scholarship\">Leizu Scholars</a> درخواست دهید. این برنامه برای دانش‌آموزانی که در حال حاضر توان پرداخت ندارند، شهریه را معاف می‌کند. همان استاندارد، همان کار، بدون پرداخت تا زمانی که در زندگی توان مالی پیدا کنید.','faq.q13':'چگونه با شما برای پرسش تماس بگیرم؟','faq.a13':'پیامک یا تماس با <a href=\"tel:+14167710382\">416-771-0382</a>، یا ایمیل از طریق فرم پایین. پیامک سریع‌ترین مسیر است.','ch.scholar.num':'نیازمحور','ch.scholar.title':'Leizu Scholars 嫘祖學者','ch.scholar.p1':'شهریه برای برخی دانش‌آموزان یک مانع واقعی است. Leizu Scholars یک برنامهٔ نیازمحور است که شهریه را برای دانش‌آموزانی که در حال حاضر توان پرداخت ندارند معاف می‌کند. استاندارد یکی است. کار یکی است. تنها چیزی که فرق می‌کند این است که اکنون پرداخت نمی‌کنید.','ch.scholar.p2':'اگر می‌خواهید درخواست دهید، نامه‌ای بنویسید که وضعیت خود و آنچه را که می‌خواهید بخوانید توضیح دهد. اگر می‌خواهید از یک پژوهنده حمایت کنید، Mulberry Fund مستقیماً اهدا می‌پذیرد.','ch.scholar.apply':'درخواست برای یک صندلی پژوهنده ←','ch.scholar.donate':'از Mulberry Fund حمایت کنید ←','ch8.num':'تماس','ch8.title':'تماس','ch8.p1':'دوره‌ها مستقیماً از طریق فهرست بالا قابل رزرو هستند. برای هر پرسش پیش یا پس از رزرو، ایمیل یا پیامک بزنید. کلاس رایگان از طریق آگورا در پایین در دسترس است برای هر کسی که می‌خواهد پیش از تعهد ببیند کار چگونه انجام می‌شود.','contact.email':'ایمیل','contact.emailMeta':'پرسش‌ها به English، 中文، Français یا فارسی.','contact.phone':'پیامک یا تماس','contact.phoneMeta':'پیامک سریع‌ترین مسیر است.'},
-  fr:{'panel.count':'cours','panel.empty':'Faites votre sélection','panel.clear':'Effacer','panel.book':'Réserver','footer.umbrella':'Une pratique au sein de','footer.teach':'Enseigner à Leizu','fmt.private.name':'Séances privées','fmt.private.desc':"Un élève, un enseignant. La séance entière est consacrée au travail de cet élève. Les nouveaux élèves commencent ici.",'fmt.seminar.name':'Séances de séminaire','fmt.seminar.desc':"Un petit groupe d'élèves avec un enseignant, travaillant ensemble sur le même texte. Moins de la moitié du tarif par séance. Disponible après 20 à 40 séances individuelles, selon la préparation.",'modal.title':'Une chose avant de réserver','modal.body':'Les conditions couvrent les annulations, les absences, le paiement et le déblocage du niveau séminaire. Cochez la case, puis votre messagerie s\'ouvre avec la demande de réservation pré-remplie.','modal.link':'Lire les conditions →','modal.checkbox':"J'ai lu et j'accepte les conditions.",'modal.cancel':'Annuler','modal.accept':'Ouvrir l\'email et réserver','modal.fallback':'Si aucune fenêtre de courriel ne s\'est ouverte, envoyez vos cours sélectionnés à saulnassau@protonmail.com, ou copiez la demande préremplie ci-dessous.','modal.fallbackCopy':'Copier la demande','consultation.meta':'GRATUIT · SÉMINAIRE OUVERT · SANS INSCRIPTION','consultation.name':'Cours gratuit','consultation.desc':"Pas de cours d'essai payants. L'Agora est le séminaire ouvert et gratuit où l'on voit comment le travail se fait. Lisez le texte, venez.",'consultation.cta':'Rejoindre la prochaine séance →','route.all':'Tous les cours','route.forest':'Année Forêt','route.ib':'Préparation IB','route.ossd':'Préparation OSSD','route.forest.head':"L'année Forêt",'route.forest.intro':'Une année complète dans la pratique. Environ 80 à 100 séances sur l\'année dans les cinq matières. Les cours mis en évidence ci-dessus constituent l\'ensemble fondamental d\'une année Forêt équilibrée. Choisissez au moins un cours par pilier.','route.forest.meta':"144 heures de contact sur l\'année. Un compte rendu écrit du développement de l'élève en fin d\'année, à partager avec les universités. Réponse aux questions sur l\'année Forêt sous vingt-quatre heures.",'masthead.toronto':'Toronto','masthead.online':'En ligne','masthead.title':'Académie Leizu','masthead.sub':'嫘祖 fut l\'épouse de l\'Empereur Jaune, à qui l\'on attribue d\'avoir enseigné au monde la culture de la soie. L\'école tient son nom d\'elle, et sa méthode de la même patience.','masthead.meta3':'Une pratique au sein de Seminar Schools','ch1.num':'Le programme','ch1.title':'Une flèche, deux oiseaux 一箭雙鵰','ch1.p1':'L\'Académie Leizu enseigne cinq matières comme un seul programme. 歷史 Histoire. 英文 Anglais. 哲學 Philosophie. IA. 社會研究 Sciences sociales. Elles sont enseignées ensemble parce qu\'elles posent des versions de la même question.','ch1.p2':'一箭雙鵰. Une flèche prend deux oiseaux. Chaque séance fait double travail. Une séance d\'Histoire lit une source primaire et exerce l\'écriture de l\'élève sur la même page. Quoi que l\'élève ait besoin que le travail fasse, le travail le fait.','ch1.p3':'Les élèves arrivent ayant lu. La séance traverse affirmations, contre-affirmations et implications. L\'enseignant accueille l\'enquête. Il n\'en livre pas la conclusion. L\'argument qui émerge est un argument qu\'aucun des deux côtés n\'avait apporté intact dans la pièce.','ch2.num':'Les cinq éléments','ch2.title':'Cinq matières 五科','ch2.p1':'Chaque matière hérite de l\'un des cinq éléments comme ancrage symbolique. Le bois nourrit le feu, le feu fait la terre, la terre porte le métal, le métal porte l\'eau, l\'eau fait pousser le bois. Le cycle est le programme.','ch3.num':'Les matières en détail','ch3.title':'Ce qui est enseigné','ch3.hint':'Cliquez sur n\'importe quel cours pour l\'ajouter. Le total se met à jour. Le catalogue est exhaustif. Vous décidez de ce qui compte. Choisissez un parcours ci-dessous pour filtrer par objectif : Année Forêt, Diplôme IB, ou préparation OSSD.','route.label':'Parcours :','route.ib.head':'Travaux d\'achèvement du Diplôme IB','route.ib.intro':'L\'IB décerne le diplôme sur la base de six notes de matières plus trois exigences fondamentales. Les cours ci-dessus préparent les notes de matières. Ces quatre travaux d\'achèvement sont là où le diplôme se gagne ou se perd.','route.ib.cap1.name':'Essai TOK','route.ib.cap1.desc':'Un essai de 1 600 mots sur l\'un des six sujets prescrits. Vaut les deux tiers de la note TOK. Coaché sur cinq séances : cadrage, architecture affirmation/contre-affirmation, rédaction, révision, polissage final.','route.ib.cap2.name':'Mémoire (Extended Essay)','route.ib.cap2.desc':'Un mémoire de recherche indépendant de 4 000 mots. Coaché sur huit séances : sujet, question de recherche, méthodologie, sources, rédaction, révision, séances de réflexion avec le superviseur, soumission finale.','route.ib.cap3.name':'Soutien à l\'évaluation interne','route.ib.cap3.desc':'La plupart des matières IB comportent une évaluation interne valant 20 à 30 % de la note finale. Coaching ciblé pour les IA que l\'élève rédige. Méthodologie, structure, analyse, conclusion.','route.ib.cap4.name':'Rédaction des candidatures universitaires','route.ib.cap4.desc':'Lettres de motivation, essais supplémentaires, demandes de bourses. Le diplôme IB est votre relevé ; les essais de candidature sont la manière dont les universités vous rencontrent. Coaching pour Common App, OUAC, UCAS, et candidatures directes US/UK.','route.ib.meta':'Compléter le parcours IB qualifie les élèves pour l\'année Séminaire. Ce parcours représente environ 30 cours de matières plus ces quatre travaux d\'achèvement.','route.ossd.head':'Coaching du programme OSSD','route.ossd.intro':'Le Diplôme d\'études secondaires de l\'Ontario (OSSD) attribue des crédits sur les niveaux 9 à 12 plus le Test provincial de compétences linguistiques plus 40 heures de bénévolat communautaire. Le coaching des cours ci-dessus correspond aux codes du programme de l\'Ontario indiqués à côté de chaque cours.','route.ossd.meta':'Un élève suivant le programme OSSD dans son école d\'origine réserve généralement une à deux séances par semaine et par matière pendant l\'année scolaire, en se concentrant sur les évaluations et les tâches culminantes. Compléter 20 séances individuelles qualifie pour l\'année Séminaire.','ch5.num':'Format','ch5.title':'Comment se déroulent les séances','ch5.p1':'Les séances ont lieu en ligne via Google Meet. Chaque séance comprend deux périodes de travail concentré, de 40 à 45 minutes chacune, séparées par une pause de 5 à 10 minutes. Le total avoisine 90 minutes. La pause consolide ce qui vient de se passer avant que d\'autres choses entrent. Cadence hebdomadaire pendant l\'année scolaire, concentrée avant les examens ou les échéances. Deux formats ci-dessous.','ch6.num':'Tarification','ch6.title':'Comment fonctionne la tarification','ch6.p1':'Chaque cours est un arc de trois séances qui accomplit un sujet : diagnostic, lecture conjointe, puis une production écrite ou orale. Le tarif par séance diminue avec l\'engagement sur davantage de cours, et le travail cumulatif dans les mêmes mains se compose. Après 20 à 40 séances individuelles, les élèves débloquent le niveau séminaire à moins de la moitié du tarif par séance, pris comme une pratique annuelle. Le séminaire requiert des élèves capables de tenir leur position dans l\'enquête collective ; les séances antérieures bâtissent cette capacité.','tier1.name':'Séances uniques','tier1.unit':'3 séances · 75 $ chacune','tier1.detail':'Le minimum pour commencer.','tier2.name':'Cinq séances','tier2.unit':'76 $ chacune · 11 % de remise','tier2.detail':'Prolonger sans s\'engager sur un forfait complet.','tier3.name':'Forfait de sept séances','tier3.unit':'7 séances · 24 % de remise','tier.cta':'Réserver ce forfait ->','tier4.ctaUp':'Réserver en un paiement ->','tier4.ctaMo':'Réserver mensuel ->','tier3.detail':'Le forfait standard sur un trimestre.','tier4.name':'L\'année Forêt','tier4.unit':'144 heures de contact · individuel','tier4.detail':'Une année complète dans la pratique. Environ 80 à 100 séances sur l\'année dans les cinq matières. Un compte rendu écrit du développement de l\'élève en fin d\'année, à partager avec les universités.','tier5.name':'L\'année Séminaire','tier5.unit':'144 heures de contact · petit séminaire','tier5.detail':'Pour les élèves ayant complété au moins 20 séances individuelles. Même pratique annuelle en format séminaire avec un petit groupe de pairs préparés. Moins de la moitié du tarif par séance de l\'année Forêt, car le travail en séminaire permet à une séance d\'enseignement d\'atteindre plusieurs élèves à la fois.','tier5.gate':'Se débloque entre 20 et 40 séances individuelles','tier5.apply':'Postuler ->','policy.head':'Annulation et report','policy.p1':'Annulation ou report gratuit jusqu\'à vingt-quatre heures avant une séance. À moins de vingt-quatre heures, la séance n\'est pas remboursable, car l\'enseignant a réservé cette heure et ne peut pas la replanifier. Les élèves en Année Forêt peuvent annuler à tout moment.','policy.p2':'Une fois par trimestre, chaque famille bénéficie d\'une seule annulation tardive sans justification. Si un enseignant annule pour quelque raison que ce soit, la séance est remboursée intégralement.','ch7.num':'Enseignants','ch7.title':'Qui enseigne','ch7.p1':'<a href=\"/saul/\" class=\"teacher-link\">Saul Nassau</a> enseigne directement les cinq matières. Les autres enseignants forment un petit réseau formé par lui à la méthode du séminaire, chacun prenant peu d\'élèves par trimestre.','ch7.p2':'Chaque enseignant poursuit sa propre étude : lire largement, écrire sérieusement. Un enseignant qui a cessé de lire ne peut pas accueillir une enquête.','ch.faq.num':'Questions fréquentes','ch.faq.title':'FAQ 問','faq.q1':'Comment se déroulent les séances ?','faq.a1':'Les séances durent environ 90 minutes : 40 à 45 minutes de travail, une pause de 5 à 10 minutes, puis un second bloc de 40 à 45 minutes. La pause est structurelle ; l\'attention soutenue à un texte difficile a besoin de l\'intervalle de consolidation. Nous nous retrouvons sur Google Meet, généré automatiquement à la réservation ; le lien arrive par e-mail avec une invitation au calendrier. Rien à installer. Cliquez sur le lien à l\'heure de la séance.','faq.q2':'En personne ou uniquement en ligne ?','faq.a2':'Par défaut en ligne. En personne possible dans la région de Toronto pour les élèves réguliers ; nous le déterminons après les premières séances en ligne si cela a du sens pour nous deux.','faq.q3':'Quels âges enseignez-vous ?','faq.a3':'Surtout au niveau lycée et université. Quelques adultes travaillant sur leurs propres projets. L\'élève le plus jeune que j\'aie sérieusement enseigné avait 12 ans ; le plus âgé est dans la soixante-dizaine. Le travail change de forme, le standard ne change pas.','faq.q4':'Les parents réservent-ils pour leurs enfants, ou les élèves se réservent-ils eux-mêmes ?','faq.a4':'Les deux marchent. Les parents réservent typiquement pour les élèves plus jeunes ; les élèves plus âgés se réservent eux-mêmes et les parents paient séparément. Dans les deux cas, le paiement passe par Stripe et la confirmation arrive sur l\'e-mail utilisé pour la réservation.','faq.q5':'Et si je ne sais pas quel cours me convient ?','faq.a5':'Écrivez à saulnassau@protonmail.com pour un appel d\'accueil gratuit de 20 minutes : nous déterminons ensemble quel travail vous servirait, sans engagement.','faq.q6':'Puis-je changer de cours en cours de route ?','faq.a6':'Oui. Le programme est traité comme un seul corpus de travail. Si nous sommes trois séances dans un cours de Philosophie et que vous préférez basculer vers l\'Histoire, nous basculons. Les heures que vous avez payées n\'expirent pas.','faq.q7':'Et si je dois manquer une séance ?','faq.a7':'<a href="/leizu/policies/">Lisez la politique actuelle d’annulation et de report avant le paiement.</a>','faq.q8':'Quels modes de paiement acceptez-vous ?','faq.a8':'Toutes les cartes de crédit et de débit principales, via Stripe. Le paiement a lieu avant la première séance. Les reçus arrivent automatiquement par e-mail.','faq.q9':'Ces cours donnent-ils des crédits ?','faq.a9':'Certains sont alignés sur le programme OSSD de l\'Ontario et les syllabus du Diplôme IB. Les cours alignés OSSD peuvent soutenir le travail de crédit scolaire mais n\'accordent pas de crédits de façon autonome. Votre école d\'inscription le fait. Les cours en format séminaire et les cours autonomes sont pour le travail lui-même, pas pour le crédit.','faq.q10':'Enseignez-vous aux élèves ESL ?','faq.a10':'Oui. L\'ESL est l\'un des registres dans lesquels je travaille. L\'enseignement se fait en anglais à tous les niveaux, y compris la préparation à IELTS et TOEFL. La communication avec les familles est également possible en mandarin, français ou farsi si nécessaire.','faq.q11':'Quelle est la différence entre les cours individuels et les séminaires ?','faq.a11':'L\'individuel, c\'est juste vous et moi, entièrement personnalisé. Le séminaire est un petit groupe d\'élèves travaillant ensemble sur la même matière. Les cours en séminaire requièrent d\'abord une base de travail individuel. Typiquement 20 à 40 séances, selon la préparation. Ce n\'est pas une porte. C\'est parce que le travail en séminaire fonctionne mieux quand les participants partagent une base.','faq.q12':'Et si je ne peux pas me permettre les frais de scolarité ?','faq.a12':'Postulez à <a href=\"/leizu/scholarship\">Leizu Scholars</a>. Le programme dispense les frais de scolarité aux élèves qui ne peuvent actuellement pas les payer. Même standard, même travail, aucun paiement avant que vous ne soyez financièrement capable plus tard dans la vie.','faq.q13':'Comment vous contacter avec une question ?','faq.a13':'Envoyez un SMS ou appelez le <a href=\"tel:+14167710382\">416-771-0382</a>, ou écrivez via le formulaire ci-dessous. Le SMS est la voie la plus rapide.','ch.scholar.num':'Selon le besoin','ch.scholar.title':'Leizu Scholars 嫘祖學者','ch.scholar.p1':'Les frais de scolarité sont un véritable obstacle pour certains élèves. Leizu Scholars est un programme selon le besoin qui dispense des frais les élèves qui ne peuvent actuellement pas les payer. Le standard est le même. Le travail est le même. La seule chose qui change, c\'est que vous ne payez pas maintenant.','ch.scholar.p2':'Si vous souhaitez postuler, écrivez une lettre expliquant votre situation et ce que vous voulez étudier. Si vous souhaitez soutenir un boursier, le Mulberry Fund accepte directement les dons.','ch.scholar.apply':'Postuler pour un siège de boursier →','ch.scholar.donate':'Soutenir le Mulberry Fund →','ch8.num':'Contact','ch8.title':'Contact','ch8.p1':'Les cours sont réservables directement via le catalogue ci-dessus. E-mail ou SMS pour toute question avant ou après la réservation. Le cours gratuit via L\'Agora est disponible ci-dessous pour quiconque souhaite voir comment le travail se fait avant de s\'engager.','contact.email':'E-mail','contact.emailMeta':'Demandes en English, 中文, Français, ou فارسی.','contact.phone':'SMS ou appel','contact.phoneMeta':'Le SMS est le plus rapide.'}
+  en:{'panel.count':'courses','panel.empty':'Make your selection','panel.clear':'Clear','panel.book':'Continue to intake','footer.umbrella':'A practice within','footer.teach':'Teach at Leizu','fmt.private.name':'Private sessions','fmt.private.desc':"One student and one teacher. The full session follows that student’s work. New students begin here.",'fmt.seminar.name':'Seminar sessions','fmt.seminar.desc':"A small group works through the same text with one teacher. The rate is half the private rate. Entry follows 20 to 40 private sessions, based on readiness.",'modal.title':'One note before booking','modal.body':"Read the policies on cancellations, no shows, payment, and seminar eligibility. Tick the box to prepare your booking request.",'modal.link':'Read the policies →','modal.checkbox':'I have read and accept the policies.','modal.cancel':'Cancel','modal.accept':'Open email and book','modal.fallback':"Send your selected courses to saulnassau@protonmail.com or copy the request below.",'modal.fallbackCopy':'Copy booking request','consultation.meta':'FREE · OPEN SEMINAR · NO REGISTRATION','consultation.name':'Free class','consultation.desc':"The Agora is a free public seminar. Read the text and join the discussion.",'consultation.cta':'Join the next session →','route.all':'All courses','route.forest':'Forest year','route.ib':'IB Diploma prep','route.ossd':'OSSD prep','route.forest.head':'The Forest year','route.forest.intro':"A full year within the practice. All five subjects follow your school calendar. The highlighted courses form a balanced Forest Year. Choose at least one course from each pillar.",'route.forest.meta':"About 80 to 100 sessions across the year, shaped by your schedule and exam periods. A year end account of the student’s development is prepared for university applications. Forest Year inquiries receive a reply within twenty four hours.",'masthead.toronto':'Toronto','masthead.online':'Online','masthead.title':'Leizu Academy','masthead.sub':"嫘祖 is credited with teaching silk cultivation. The school takes its name from that patient work.",'masthead.meta3':'A practice within Seminar Schools','ch1.num':'The program','ch1.title':"One lesson, several kinds of work 一箭雙鵰",'ch1.p1':"Leizu Academy teaches five subjects as one curriculum. 歷史 History. 英文 English. 哲學 Philosophy. 媒體 Media Literacy. 社會研究 Social Studies. Together they ask how people understand the world and act within it.",'ch1.p2':"一箭雙鵰. Each session develops several forms of work at once. A History session can build source analysis and writing through the same text. The work meets the student where it is needed.",'ch1.p3':"Students arrive having read. The session moves through claims, counterclaims, and implications. The teacher hosts the inquiry and does not deliver the conclusion. The group develops an argument that neither side brought into the room intact.",'ch2.num':'The five elements','ch2.title':'Five subjects 五科','ch2.p1':"Each subject takes one of the five elements as its anchor. Wood feeds fire, fire makes earth, earth bears metal, metal carries water, and water grows wood. The cycle links the curriculum.",'ch3.num':'Subjects in detail','ch3.title':'What is taught','ch3.hint':"Choose the courses that matter, then use a route to focus the catalogue on Forest Year, IB Diploma, or OSSD preparation.",'route.label':"Path",'route.ib.head':'IB Diploma capstone work','route.ib.intro':"The IB diploma rests on six subject scores and three core requirements. The courses above prepare the subject work. These four capstones often determine the final result.",'route.ib.cap1.name':'TOK Essay','route.ib.cap1.desc':"A 1,600 word essay on one of six prescribed titles. Worth two thirds of the TOK grade. Five sessions cover framing, claim and counterclaim structure, drafting, revision, and final polish.",'route.ib.cap2.name':'Extended Essay','route.ib.cap2.desc':"A 4,000 word independent research essay. Eight sessions cover the topic, research question, methodology, sources, drafting, revision, supervisor reflection, and final submission.",'route.ib.cap3.name':'Internal Assessment support','route.ib.cap3.desc':'Most IB subjects have an Internal Assessment worth 20 to 30% of the final grade. Targeted coaching for whichever IAs the student is writing. Methodology, structure, analysis, conclusion.','route.ib.cap4.name':'University admissions writing','route.ib.cap4.desc':'Personal statements, supplementary essays, scholarship applications. The IB diploma is your transcript. The application essays introduce you to universities. Coached on Common App, OUAC, UCAS, and direct US/UK applications.','route.ib.meta':'Completing the IB path qualifies students for the Seminar year. The path is roughly 30 subject courses plus these four capstones.','route.ossd.head':'OSSD curriculum coaching','route.ossd.intro':'The Ontario Secondary School Diploma awards credits across grades 9-12 plus the Ontario Secondary School Literacy Test plus 40 community involvement hours. Course coaching above aligns with the Ontario curriculum codes shown beside each course.','route.ossd.meta':'A student doing the OSSD curriculum at their home school typically books one to two sessions per week per subject during the school year, focusing on assessments and the culminating tasks. Completing 20 sessions of one-on-one work qualifies for the Seminar year.','ch5.num':'Format','ch5.title':'How sessions run','ch5.p1':"Sessions run online through Google Meet. Each session has two focused periods of 35 minutes, with a 10-minute break between them. The total is 80 minutes. The break gives the first period time to settle before the second begins. Most students meet weekly, with added sessions before exams or deadlines.",'ch6.num':'Pricing','ch6.title':'How pricing works','ch6.p1':'Each course runs as a three-session arc: diagnosis, joint reading, then written or oral output. The per-session rate drops as you take more courses, because sustained work in the same hands compounds. After 20 to 40 one-on-one sessions, students unlock the seminar tier at half the per-session rate, taken as a yearly practice. The seminar needs students who can hold their own in collective inquiry; the earlier sessions build that.','tier1.name':'Single sessions','tier1.unit':'3 sessions · $75 each','tier1.detail':'The minimum to begin.','tier2.name':'Five sessions','tier2.unit':'$76 each · 11% off','tier2.detail':"Three months and $400 total. $200 in the first month, then $100 in each of the next two months. Weekly sessions in one subject.",'tier3.name':'Seven-class bundle','tier3.unit':'7 sessions · 24% off','tier.cta':'Book this bundle ->','tier4.ctaUp':'Book upfront ->','tier4.ctaMo':'Book monthly ->','tier3.detail':'The standard term-long bundle.','tier4.name':'The Forest year','tier4.unit':'144 contact hours · one-on-one','tier4.detail':"A full year within the practice. All five subjects follow your school calendar. A year end account of the student’s development supports university applications.",'tier5.name':'The Seminar year','tier5.unit':'144 contact hours · small seminar','tier5.detail':'For students who have completed at least 20 sessions of one-on-one work. Same yearly practice in seminar format with a small group of prepared peers. Less than half the per-session rate of the Forest year, because seminar work makes one teaching session reach several students at once.','tier5.gate':'Unlocks at 20-40 one-on-one sessions','tier5.apply':'Apply ->','policy.head':'Cancellation and rescheduling','policy.p1':'Cancel or reschedule for free up to 24 hours before a session. Inside 24 hours the session is not refundable, because the teacher held that time. Forest Year students may cancel anytime.','policy.p2':'Each family may cancel late once per term with no penalty. If a teacher cancels for any reason, you receive a full refund.','ch7.num':'Teachers','ch7.title':'Who teaches','ch7.p1':'<a href=\"/saul/\" class=\"teacher-link\">Saul Nassau</a> teaches all five subjects directly. The other teachers are a small network he trained in the seminar method, each taking a small number of students per term.','ch7.p2':"Every Leizu teacher continues to study, read, and write. A teacher who has stopped reading cannot host a living inquiry.",'ch.faq.num':'Common questions','ch.faq.title':'FAQ 問','faq.q1':'How do sessions work?','faq.a1':"Each class, including the free trial, runs for 80 minutes. You work for 35 minutes, take a 10-minute break, then return for a second 35-minute period. The break helps the work settle. Google Meet is added automatically when you book. Your calendar invitation includes the link.",'faq.q2':'In-person or only online?','faq.a2':"Online is the default. Ongoing students in Toronto can arrange in person sessions after the first few meetings when the format suits both sides.",'faq.q3':'What ages do you teach?','faq.a3':"Most students are in high school or university. Adults with independent projects also study here. Students have ranged from 12 to their seventies. The work changes shape while the standard holds.",'faq.q4':'Do parents book for their kids, or do students book themselves?','faq.a4':"Parents usually book for younger students. Older students often book themselves while parents pay separately. Stripe sends confirmation to the email used for booking.",'faq.q5':'What if I\'m not sure which course is right for me?','faq.a5':"Email saulnassau@protonmail.com to arrange a free 20 minute intake call. We will identify the work that fits before you enrol.",'faq.q6':'Can I switch courses partway through?','faq.a6':'Yes. The curriculum is treated as one body of work. If we\'re three sessions into a Philosophy course and you\'d rather pivot to History, we pivot. The hours you\'ve paid for don\'t expire.','faq.q7':'What if I have to miss a session?','faq.a7':'<a href="/leizu/policies/">Read the current cancellation and rescheduling policy before payment.</a>','faq.q8':'What payment methods do you take?','faq.a8':"Pay by credit or debit card through Stripe before the first paid lesson. Receipts arrive by email. The trial class is free.",'faq.q9':'Are these courses for credit?','faq.a9':'Some are aligned with the Ontario OSSD curriculum and IB Diploma syllabi. The OSSD-aligned courses can support school-credit work but do not grant credits independently. Your school of record does that. The seminar-format and standalone courses are for the work itself, not credit.','faq.q10':'Do you teach ESL students?','faq.a10':'Yes. ESL is one of the registers I work in. Teaching is in English at all levels, including IELTS and TOEFL prep. Communication with families is also available in Mandarin, French, or Farsi if needed.','faq.q11':'What\'s the difference between one-on-one and seminar courses?','faq.a11':"Private sessions are fully shaped around one student. Seminar sessions bring a small group through the same material. Seminar work follows 20 to 40 private sessions, depending on readiness, so participants arrive with a shared foundation.",'faq.q12':'What if I can\'t afford the tuition?','faq.a12':'Apply to <a href=\"/leizu/scholarship\">Leizu Scholars</a>. The program waives tuition for students who can\'t currently afford it. Same standard, same work, no payment until you\'re financially able later in life.','faq.q13':'How do I reach you with a question?','faq.a13':'Text or call <a href=\"tel:+14167710382\">416-771-0382</a>, or email through the form below. Texting is the fastest path.','ch.scholar.num':'Need-based','ch.scholar.title':'Leizu Scholars 嫘祖學者','ch.scholar.p1':"Tuition places this work beyond reach for some students. Leizu Scholars offers need based tuition waivers. The standard and work remain the same. Payment waits until the student is financially able.",'ch.scholar.p2':'If you\'d like to apply, write a letter explaining your situation and what you want to study. If you\'d like to support a scholar, the Mulberry Fund accepts donations directly.','ch.scholar.apply':'Apply for a scholar seat →','ch.scholar.donate':'Support the Mulberry Fund →','ch8.num':'Contact','ch8.title':'Contact','ch8.p1':"Book courses through the catalogue above. Email or text with questions. The Agora offers a free class for anyone who wants to experience the work before enrolling.",'contact.email':'Email','contact.emailMeta':'Inquiries in English, 中文, Français, or فارسی.','contact.phone':'Text or call','contact.phoneMeta':'Texting is the fastest path.'},
+  zh:{'panel.count':'門課','panel.empty':'請選擇課程','panel.clear':'清除','panel.book':'立即預約','footer.umbrella':'隸屬於','footer.teach':'應徵教師','fmt.private.name':'私人課程','fmt.private.desc':'一位學生、一位老師。整堂課專屬於該學生的學習。新生由此開始。','fmt.seminar.name':'講座課程','fmt.seminar.desc':'一位老師帶領一小組學生，共同研讀同一文本。每節學費為私人課程的一半。完成 20 至 40 堂一對一課程後開放，視學生程度而定。','modal.title':'預約前請先確認','modal.body':'章程涵蓋取消、缺席、付款與講座課程的解鎖條件。勾選方框後，系統將開啟您的電子郵件並預先填入預約請求。','modal.link':'閱讀章程 →','modal.checkbox':'我已閱讀並接受章程。','modal.cancel':'取消','modal.accept':'開啟郵件並預約','modal.fallback':'如果郵件視窗沒有開啟，請將所選課程寄至 saulnassau@protonmail.com，或複製下方預填的預約內容。','modal.fallbackCopy':'複製預約內容','consultation.meta':'免費 · 公開研討會 · 無需註冊','consultation.name':'免費試課','consultation.desc':"Agora 是免費的公開研討會。歡迎閱讀指定文本並參與討論。",'consultation.cta':'參加下一場 →','route.all':'全部課程','route.forest':'森林年','route.ib':'IB 文憑準備','route.ossd':'OSSD 準備','route.forest.head':'森林年','route.forest.intro':'在私塾中度過完整一年。涵蓋全部五門學科，依您的學期日曆排課。上方標示的課程為構成平衡森林年的基礎課程。每個主軸至少選一門課。','route.forest.meta':'全年約 80 至 100 堂課，視排程與考試時段而定。年終撰寫一份學生成長記錄，可供大學申請參考。森林年查詢將於二十四小時內回覆。','masthead.toronto':'多倫多','masthead.online':'線上','masthead.title':'嫘祖學院','masthead.sub':'嫘祖為黃帝之妻，相傳她教導世人養蠶取絲。本學院以她為名，並以同樣的耐心為其方法。','masthead.meta3':'Seminar Schools 之內的一項實踐','ch1.num':'課程','ch1.title':'一箭雙鵰','ch1.p1':'嫘祖學院將五門學科視為一套課程。歷史。英文。哲學。媒體素養。社會研究。它們同被教授，因為它們在問同一問題的不同版本。','ch1.p2':'一箭雙鵰。每一堂課同時做兩件事。歷史課讀一份原始文獻的同時，亦在同一頁訓練學生的寫作。學生需要這份功課做什麼，這份功課便做什麼。','ch1.p3':'學生上課前已經讀過。一堂課依次走過主張、反主張與其後果。老師主持探問，不將結論交付學生。最後浮現的論證，雙方原都未曾完整帶進這個房間。','ch2.num':'五行','ch2.title':'五科','ch2.p1':'每一門學科承繼一個五行為其象徵之錨。木生火，火生土，土生金，金生水，水生木。此循環即是課程。','ch3.num':'學科細目','ch3.title':'教什麼','ch3.hint':'點擊任一課程加入選課，總額隨之更新。目錄完整，請依需求自行決定。下方可選擇路線篩選目標：森林年、IB 文憑或 OSSD 準備。','route.label':'路線：','route.ib.head':'IB 文憑頂石作業','route.ib.intro':'IB 文憑以六科成績加三項核心要求為授予基礎。上方課程為六科成績作準備。下列四項頂石作業，正是文憑成敗所在。','route.ib.cap1.name':'TOK 論文','route.ib.cap1.desc':'一篇 1,600 字的論文，由六個指定題目中擇一。佔 TOK 成績的三分之二。共五堂課完成：構框、主張與反主張之結構、初稿、修訂、最終打磨。','route.ib.cap2.name':'延伸論文','route.ib.cap2.desc':'一篇 4,000 字的獨立研究論文。共八堂課完成：題目、研究問題、方法、文獻來源、初稿、修訂、與指導反思課、最終繳交。','route.ib.cap3.name':'內部評估支援','route.ib.cap3.desc':'多數 IB 學科設有內部評估，佔最終成績 20 至 30%。針對學生正在寫的內部評估提供專項輔導：方法、結構、分析、結論。','route.ib.cap4.name':'大學入學申請寫作','route.ib.cap4.desc':'個人陳述、補充短文、獎學金申請。IB 文憑是你的成績單；申請短文是大學認識你的方式。可輔導 Common App、OUAC、UCAS 以及美/英直接申請。','route.ib.meta':'完成 IB 路線可使學生具備申請 Seminar 年的資格。此路線約為三十門學科課程加上以上四項頂石作業。','route.ossd.head':'OSSD 課綱輔導','route.ossd.intro':'安大略中學文憑（OSSD）由九至十二年級的學分、安大略中學讀寫測驗以及四十小時社區參與構成。上方課程輔導對應每門課旁所列之安大略課綱代碼。','route.ossd.meta':'在原校就讀 OSSD 課綱的學生，學期間通常每科每週預約一至兩堂，重點放在評估與總結任務上。完成二十堂一對一課程後，即具備 Seminar 年資格。','ch5.num':'形式','ch5.title':'課堂運作方式','ch5.p1':'課堂以 Google Meet 線上進行。每堂分為兩段專注工作，各 35 分鐘，中間休息 10 分鐘，共 80 分鐘。休息是用來鞏固剛剛發生的內容，然後再繼續。學期間每週一次，臨近考試或截止日時加密。下列兩種形式。','ch6.num':'收費','ch6.title':'收費如何運作','ch6.p1':'每門課程為三堂組成的弧線，完整完成一個主題：診斷、共讀，最後產出一份書面或口頭作品。學生承諾愈多門課，每堂的單價愈低。同一雙手累積的工作會複利。完成 20 至 40 堂一對一課程後，學生解鎖 Seminar 等級。每堂單價降至一半，以一年為單位進行。Seminar 要求學生能在集體探問中持守立場，先前的一對一課程正是用來培養此能力。','tier1.name':'單堂課程','tier1.unit':'3 堂 · 每堂 $75','tier1.detail':'開始的最低門檻。','tier2.name':'五堂課程','tier2.unit':'每堂 $76 · 折扣 11%','tier2.detail':'延長學程，無需綁定完整套裝。','tier3.name':'七堂套裝','tier3.unit':'7 堂 · 折扣 24%','tier.cta':'預訂此方案 ->','tier4.ctaUp':'一次付清預訂 ->','tier4.ctaMo':'按月付款預訂 ->','tier3.detail':'標準學期套裝。','tier4.name':'森林年','tier4.unit':'144 接觸小時 · 一對一','tier4.detail':'在這套實踐中度過完整一年。涵蓋全部五門學科，依您的學期日曆排課。年終提供一份學生發展之書面紀錄，可供大學申請參考。','tier5.name':'Seminar 年','tier5.unit':'144 接觸小時 · 小型 Seminar','tier5.detail':'適用於已完成至少 20 堂一對一課程的學生。以 Seminar 形式進行同一年度實踐，與一小群已備好功課的同儕同行。每堂單價不到森林年的一半，因 Seminar 一堂課可同時觸及多位學生。','tier5.gate':'於 20 至 40 堂一對一課程後解鎖','tier5.apply':'申請 ->','policy.head':'取消與改期','policy.p1':'課堂前 24 小時以上可免費取消或改期。24 小時以內取消，課程概不退費，因老師已為此時段保留時間，無法另行預約。森林年方案的學生可隨時取消。','policy.p2':'每學期每一家庭可享有一次免責逾時取消，無需理由。若老師因任何原因取消，課程全額退費。','ch7.num':'教師','ch7.title':'誰來教','ch7.p1':'<a href=\"/saul/\" class=\"teacher-link\">Saul Nassau</a> 親自教授全部五門學科。其他教師為他親自訓練 Seminar 教法的小型網絡，每位每學期只收少量學生。','ch7.p2':'每位教師持續學習：博覽群書，認真寫作。停止閱讀的教師，無法主持探問。','ch.faq.num':'常見問題','ch.faq.title':'FAQ 問','faq.q1':'課堂如何進行？','faq.a1':'每堂課（包括免費試課）為 80 分鐘。結構為一段專注 35 分鐘工作，10 分鐘休息，再一段 35 分鐘工作。休息為結構性而非偶然性安排：對艱難文本的持續專注，需要鞏固區間方能發揮作用。以 Google Meet 進行，預約時自動生成連結。將以電子郵件附行事曆邀請寄出。無須安裝任何軟體，課堂時間到點擊連結即可。','faq.q2':'線下或僅線上？','faq.a2':'預設為線上。多倫多地區的長期學生可商議線下進行；先以幾堂線上課程互相熟悉，再視雙方狀況決定。','faq.q3':'教授哪些年齡層？','faq.a3':'多以高中與大學為主。亦有從事自身專案的成年學生。曾正式教導過最年幼的學生為 12 歲，最年長者七十多歲。功課的形式會變，標準不變。','faq.q4':'家長替孩子預約，還是學生自己預約？','faq.a4':'兩者皆可。較年幼的學生通常由家長預約；年長學生自行預約，家長另行付款。兩種方式皆透過 Stripe 付款，確認郵件寄至預約所用之電子郵件。','faq.q5':'若不確定哪門課適合我？','faq.a5':'來信 saulnassau@protonmail.com 預約免費 20 分鐘入學通話：一起確認哪種課程真正適合您，無須承諾報名。','faq.q6':'中途可否更換課程？','faq.a6':'可以。整套課程視為一個工作整體。若哲學課已上三堂而你想轉至歷史，我們便轉。已付費之時數不會逾期作廢。','faq.q7':'若必須缺席一堂？','faq.a7':'<a href="/leizu/policies/">付款前請閱讀現行取消與改期政策。</a>','faq.q8':'接受哪些付款方式？','faq.a8':"請在第一堂付費課開始前透過 Stripe 使用信用卡或金融卡付款。收據會以電郵寄出。試課免費。",'faq.q9':'這些課程可換取學分嗎？','faq.a9':'部分課程對應安大略 OSSD 課綱與 IB 文憑課程。OSSD 對應課程可輔助校內學分作業，但本身不單獨授與學分，需由你登記學籍之學校完成。Seminar 與獨立形式之課程，是為功課本身，而非學分。','faq.q10':'你教 ESL 學生嗎？','faq.a10':'教。ESL 是我使用的一種語域。所有等級皆以英語授課，包括 IELTS 與 TOEFL 準備。如有需要，與家長溝通可使用普通話、法語或波斯語。','faq.q11':'一對一與 Seminar 課程有何差別？','faq.a11':'一對一只有你與我，完全個人化。Seminar 為一小群學生一同研讀同一材料。Seminar 課程需先有一段一對一基礎，通常為 20 至 40 堂，視程度而定。這並非門檻，而是因為 Seminar 在參與者具備共同基礎時運作較佳。','faq.q12':'若我無力負擔學費？','faq.a12':'請申請 <a href=\"/leizu/scholarship\">Leizu Scholars</a>。本計劃為目前無力負擔之學生免除學費。標準相同、功課相同，待你未來有經濟能力時再付。','faq.q13':'有問題如何聯絡你？','faq.a13':'可發簡訊或撥打 <a href=\"tel:+14167710382\">416-771-0382</a>，或透過下方表格寄信。簡訊回覆最快。','ch.scholar.num':'需助方案','ch.scholar.title':'嫘祖學者','ch.scholar.p1':'學費對部分學生是真實的障礙。Leizu Scholars 為需助計劃，為目前無力負擔之學生免除學費。標準相同，功課相同，唯一差別是現在不付。','ch.scholar.p2':'若欲申請，請寫一封信說明你的情況以及想學習的內容。若欲支持學者，桑樹基金接受直接捐款。','ch.scholar.apply':'申請學者席位 →','ch.scholar.donate':'支持桑樹基金 →','ch8.num':'聯絡','ch8.title':'聯絡','ch8.p1':'課程可直接於上方目錄預約。預約前後若有疑問，請電郵或簡訊聯絡。下方提供透過 Agora 的免費試課，供想先看看此功課如何進行再決定者使用。','contact.email':'電子郵件','contact.emailMeta':'歡迎以 English、中文、Français 或 فارسی 詢問。','contact.phone':'簡訊或電話','contact.phoneMeta':'簡訊回覆最快。'},
+  zhs:{'panel.count':'门课','panel.empty':'请选择课程','panel.clear':'清除','panel.book':'立即预约','footer.umbrella':'隶属于','footer.teach':'应聘教师','fmt.private.name':'私人课程','fmt.private.desc':'一位学生、一位老师。整堂课专属于该学生的学习。新生由此开始。','fmt.seminar.name':'讲座课程','fmt.seminar.desc':'一位老师带领一小组学生，共同研读同一文本。每节学费为私人课程的一半。完成 20 至 40 堂一对一课程后开放，视学生程度而定。','modal.title':'预约前请先确认','modal.body':'章程涵盖取消、缺席、付款与讲座课程的解锁条件。勾选方框后，系统将开启您的电子邮件并预先填入预约请求。','modal.link':'阅读章程 →','modal.checkbox':'我已阅读并接受章程。','modal.cancel':'取消','modal.accept':'开启邮件并预约','modal.fallback':'如果邮件窗口没有打开，请将所选课程发送至 saulnassau@protonmail.com，或复制下方预填的预约内容。','modal.fallbackCopy':'复制预约内容','consultation.meta':'免费 · 公开研讨会 · 无需注册','consultation.name':'免费试课','consultation.desc':"Agora 是免费的公开研讨会。欢迎阅读指定文本并参与讨论。",'consultation.cta':'参加下一场 →','route.all':'全部课程','route.forest':'森林年','route.ib':'IB 文凭准备','route.ossd':'OSSD 准备','route.forest.head':'森林年','route.forest.intro':'在私塾中度过完整一年。涵盖全部五门学科，依您的学期日历排课。上方标示的课程为构成平衡森林年的基础课程。每个主轴至少选一门课。','route.forest.meta':'全年约 80 至 100 堂课，视排程与考试时段而定。年终撰写一份学生成长记录，可供大学申请参考。森林年查询将于二十四小时内回复。','masthead.toronto':'多伦多','masthead.online':'线上','masthead.title':'嫘祖学院','masthead.sub':'嫘祖为黄帝之妻，相传她教导世人养蚕取丝。本学院以她为名，并以同样的耐心为其方法。','masthead.meta3':'Seminar Schools 之内的一项实践','ch1.num':'课程','ch1.title':'一箭双雕','ch1.p1':'嫘祖学院将五门学科视为一套课程。历史。英文。哲学。媒体素养。社会研究。它们同被教授，因为它们在问同一问题的不同版本。','ch1.p2':'一箭双雕。每一堂课同时做两件事。历史课读一份原始文献的同时，亦在同一页训练学生的写作。学生需要这份功课做什么，这份功课便做什么。','ch1.p3':'学生上课前已经读过。一堂课依次走过主张、反主张与其后果。老师主持探问，不将结论交付学生。最后浮现的论证，双方原都未曾完整带进这个房间。','ch2.num':'五行','ch2.title':'五科','ch2.p1':'每一门学科承继一个五行为其象征之锚。木生火，火生土，土生金，金生水，水生木。此循环即是课程。','ch3.num':'学科细目','ch3.title':'教什么','ch3.hint':'点击任一课程加入选课，总额随之更新。目录完整，请依需求自行决定。下方可选择路线筛选目标：森林年、IB 文凭或 OSSD 准备。','route.label':'路线：','route.ib.head':'IB 文凭顶石作业','route.ib.intro':'IB 文凭以六科成绩加三项核心要求为授予基础。上方课程为六科成绩作准备。下列四项顶石作业，正是文凭成败所在。','route.ib.cap1.name':'TOK 论文','route.ib.cap1.desc':'一篇 1,600 字的论文，由六个指定题目中择一。占 TOK 成绩的三分之二。共五堂课完成：构框、主张与反主张之结构、初稿、修订、最终打磨。','route.ib.cap2.name':'延伸论文','route.ib.cap2.desc':'一篇 4,000 字的独立研究论文。共八堂课完成：题目、研究问题、方法、文献来源、初稿、修订、与指导反思课、最终缴交。','route.ib.cap3.name':'内部评估支持','route.ib.cap3.desc':'多数 IB 学科设有内部评估，占最终成绩 20 至 30%。针对学生正在写的内部评估提供专项辅导：方法、结构、分析、结论。','route.ib.cap4.name':'大学入学申请写作','route.ib.cap4.desc':'个人陈述、补充短文、奖学金申请。IB 文凭是你的成绩单；申请短文是大学认识你的方式。可辅导 Common App、OUAC、UCAS 以及美/英直接申请。','route.ib.meta':'完成 IB 路线可使学生具备申请 Seminar 年的资格。此路线约为三十门学科课程加上以上四项顶石作业。','route.ossd.head':'OSSD 课纲辅导','route.ossd.intro':'安大略中学文凭（OSSD）由九至十二年级的学分、安大略中学读写测验以及四十小时社区参与构成。上方课程辅导对应每门课旁所列之安大略课纲代码。','route.ossd.meta':'在原校就读 OSSD 课纲的学生，学期间通常每科每周预约一至两堂，重点放在评估与总结任务上。完成二十堂一对一课程后，即具备 Seminar 年资格。','ch5.num':'形式','ch5.title':'课堂运作方式','ch5.p1':'课堂以 Google Meet 在线进行。每堂分为两段专注工作，各 35 分钟，中间休息 10 分钟，共 80 分钟。休息是用来巩固刚刚发生的内容，然后再继续。学期间每周一次，临近考试或截止日时加密。下列两种形式。','ch6.num':'收费','ch6.title':'收费如何运作','ch6.p1':'每门课程为三堂组成的弧线，完整完成一个主题：诊断、共读，最后产出一份书面或口头作品。学生承诺愈多门课，每堂的单价愈低。同一双手累积的工作会复利。完成 20 至 40 堂一对一课程后，学生解锁 Seminar 等级。每堂单价降至一半，以一年为单位进行。Seminar 要求学生能在集体探问中持守立场，先前的一对一课程正是用来培养此能力。','tier1.name':'单堂课程','tier1.unit':'3 堂 · 每堂 $75','tier1.detail':'开始的最低门槛。','tier2.name':'五堂课程','tier2.unit':'每堂 $76 · 折扣 11%','tier2.detail':'延长学程，无需绑定完整套装。','tier3.name':'七堂套装','tier3.unit':'7 堂 · 折扣 24%','tier.cta':'预订此方案 ->','tier4.ctaUp':'一次付清预订 ->','tier4.ctaMo':'按月付款预订 ->','tier3.detail':'标准学期套装。','tier4.name':'森林年','tier4.unit':'144 接触小时 · 一对一','tier4.detail':'在这套实践中度过完整一年。涵盖全部五门学科，依您的学期日历排课。年终提供一份学生发展之书面记录，可供大学申请参考。','tier5.name':'Seminar 年','tier5.unit':'144 接触小时 · 小型 Seminar','tier5.detail':'适用于已完成至少 20 堂一对一课程的学生。以 Seminar 形式进行同一年度实践，与一小群已备好功课的同侪同行。每堂单价不到森林年的一半，因 Seminar 一堂课可同时触及多位学生。','tier5.gate':'于 20 至 40 堂一对一课程后解锁','tier5.apply':'申请 ->','policy.head':'取消与改期','policy.p1':'课堂前 24 小时以上可免费取消或改期。24 小时以内取消，课程概不退费，因老师已为此时段保留时间，无法另行预约。森林年方案的学生可随时取消。','policy.p2':'每学期每一家庭可享有一次免责逾时取消，无需理由。若老师因任何原因取消，课程全额退费。','ch7.num':'教师','ch7.title':'谁来教','ch7.p1':'<a href=\"/saul/\" class=\"teacher-link\">Saul Nassau</a> 亲自教授全部五门学科。其他教师为他亲自训练 Seminar 教法的小型网络，每位每学期只收少量学生。','ch7.p2':'每位教师持续学习：博览群书，认真写作。停止阅读的教师，无法主持探问。','ch.faq.num':'常见问题','ch.faq.title':'FAQ 问','faq.q1':'课堂如何进行？','faq.a1':'每堂课（包括免费试课）为 80 分钟。结构为一段专注 35 分钟工作，10 分钟休息，再一段 35 分钟工作。休息为结构性而非偶然性安排：对艰难文本的持续专注，需要巩固区间方能发挥作用。以 Google Meet 进行，预约时自动生成链接。将以电子邮件附行事历邀请寄出。无须安装任何软件，课堂时间到点击链接即可。','faq.q2':'线下或仅线上？','faq.a2':'预设为线上。多伦多地区的长期学生可商议线下进行；先以几堂线上课程互相熟悉，再视双方状况决定。','faq.q3':'教授哪些年龄层？','faq.a3':'多以高中与大学为主。亦有从事自身专案的成年学生。曾正式教导过最年幼的学生为 12 岁，最年长者七十多岁。功课的形式会变，标准不变。','faq.q4':'家长替孩子预约，还是学生自己预约？','faq.a4':'两者皆可。较年幼的学生通常由家长预约；年长学生自行预约，家长另行付款。两种方式皆透过 Stripe 付款，确认邮件寄至预约所用之电子邮件。','faq.q5':'若不确定哪门课适合我？','faq.a5':'来信 saulnassau@protonmail.com 预约免费 20 分钟入学通话：一起确认哪种课程真正适合您，无须承诺报名。','faq.q6':'中途可否更换课程？','faq.a6':'可以。整套课程视为一个工作整体。若哲学课已上三堂而你想转至历史，我们便转。已付费之时数不会逾期作废。','faq.q7':'若必须缺席一堂？','faq.a7':'<a href="/leizu/policies/">付款前请阅读现行取消与改期政策。</a>','faq.q8':'接受哪些付款方式？','faq.a8':"请在第一堂付费课开始前通过 Stripe 使用信用卡或借记卡付款。收据会通过电子邮件发送。试课免费。",'faq.q9':'这些课程可换取学分吗？','faq.a9':'部分课程对应安大略 OSSD 课纲与 IB 文凭课程。OSSD 对应课程可辅助校内学分作业，但本身不单独授与学分，需由你登记学籍之学校完成。Seminar 与独立形式之课程，是为功课本身，而非学分。','faq.q10':'你教 ESL 学生吗？','faq.a10':'教。ESL 是我使用的一种语域。所有等级皆以英语授课，包括 IELTS 与 TOEFL 准备。如有需要，与家长沟通可使用普通话、法语或波斯语。','faq.q11':'一对一与 Seminar 课程有何差别？','faq.a11':'一对一只有你与我，完全个人化。Seminar 为一小群学生一同研读同一材料。Seminar 课程需先有一段一对一基础，通常为 20 至 40 堂，视程度而定。这并非门槛，而是因为 Seminar 在参与者具备共同基础时运作较佳。','faq.q12':'若我无力负担学费？','faq.a12':'请申请 <a href=\"/leizu/scholarship\">Leizu Scholars</a>。本计划为目前无力负担之学生免除学费。标准相同、功课相同，待你未来有经济能力时再付。','faq.q13':'有问题如何联络你？','faq.a13':'可发短信或拨打 <a href=\"tel:+14167710382\">416-771-0382</a>，或透过下方表格寄信。短信回覆最快。','ch.scholar.num':'需助方案','ch.scholar.title':'嫘祖学者','ch.scholar.p1':'学费对部分学生是真实的障碍。Leizu Scholars 为需助计划，为目前无力负担之学生免除学费。标准相同，功课相同，唯一差别是现在不付。','ch.scholar.p2':'若欲申请，请写一封信说明你的情况以及想学习的内容。若欲支持学者，桑树基金接受直接捐款。','ch.scholar.apply':'申请学者席位 →','ch.scholar.donate':'支持桑树基金 →','ch8.num':'联络','ch8.title':'联络','ch8.p1':'课程可直接于上方目录预约。预约前后若有疑问，请电邮或短信联络。下方提供透过 Agora 的免费试课，供想先看看此功课如何进行再决定者使用。','contact.email':'电子邮件','contact.emailMeta':'欢迎以 English、中文、Français 或 فارسی 询问。','contact.phone':'短信或电话','contact.phoneMeta':'短信回覆最快。'},
+  fa:{'panel.count':'درس','panel.empty':'انتخاب کنید','panel.clear':'پاک کردن','panel.book':'رزرو کنید','footer.umbrella':'بخشی از','footer.teach':'تدریس در لیزو','fmt.private.name':'جلسات خصوصی','fmt.private.desc':'یک دانش‌آموز و یک معلم. کل جلسه به کار آن دانش‌آموز اختصاص دارد. دانش‌آموزان جدید از اینجا شروع می‌کنند.','fmt.seminar.name':'جلسات سمیناری','fmt.seminar.desc':'یک گروه کوچک از دانش‌آموزان با یک معلم، که با هم متن یکسانی را می‌خوانند. نرخ هر جلسه نصف نرخ خصوصی است. پس از ۲۰ تا ۴۰ جلسهٔ خصوصی، بسته به آمادگی، در دسترس است.','modal.title':'پیش از رزرو، یک نکته','modal.body':'قوانین شامل لغو، عدم حضور، پرداخت و شرایط باز شدن سطح سمینار است. کادر را علامت بزنید؛ سپس ایمیل شما با درخواست رزرو از پیش پر شده باز می‌شود.','modal.link':'خواندن قوانین ←','modal.checkbox':'قوانین را خوانده و می‌پذیرم.','modal.cancel':'انصراف','modal.accept':'باز کردن ایمیل و رزرو','modal.fallback':'اگر پنجره ایمیل باز نشد، درس‌های انتخابی را به saulnassau@protonmail.com بفرستید یا متن آماده زیر را کپی کنید.','modal.fallbackCopy':'کپی درخواست رزرو','consultation.meta':'رایگان · سمینار باز · بدون ثبت‌نام','consultation.name':'کلاس رایگان','consultation.desc':"آگورا سمیناری عمومی و رایگان است. متن را بخوانید و در گفت‌وگو شرکت کنید.",'consultation.cta':'به جلسهٔ بعدی بپیوندید ←','route.all':'همه دوره‌ها','route.forest':'سال جنگل','route.ib':'آماده‌سازی IB','route.ossd':'آماده‌سازی OSSD','route.forest.head':'سال جنگل','route.forest.intro':'یک سال کامل درون این مکتب. حدود ۸۰ تا ۱۰۰ جلسه در طول سال در پنج رشته. دروس مشخص‌شده در بالا مجموعهٔ بنیادی هستند که یک سال جنگلِ متعادل را تشکیل می‌دهند. حداقل یک درس از هر ستون انتخاب کنید.','route.forest.meta':'۱۴۴ ساعت آموزش در سال. گزارش کتبی پیشرفت دانش‌آموز در پایان سال، مناسب برای ارائه به دانشگاه‌ها. پاسخ به سؤالات سال جنگل ظرف بیست و چهار ساعت.','masthead.toronto':'تورنتو','masthead.online':'آنلاین','masthead.title':'آکادمی لیزو','masthead.sub':'嫘祖 (لیزو) همسر امپراتور زرد بود، که آموزش پرورش ابریشم به جهان را به او نسبت می‌دهند. این مدرسه نام خود را از او گرفته، و روش خود را از همان صبر.','masthead.meta3':'یک مَمارَست درون Seminar Schools','ch1.num':'برنامه','ch1.title':'یک تیر، دو پرنده 一箭雙鵰','ch1.p1':'آکادمی لیزو پنج رشته را به‌عنوان یک برنامه واحد آموزش می‌دهد. تاریخ. انگلیسی. فلسفه. هوش مصنوعی. مطالعات اجتماعی. این رشته‌ها با هم آموزش داده می‌شوند چون نسخه‌های مختلفی از یک پرسش‌اند.','ch1.p2':'一箭雙鵰. یک تیر، دو پرنده. هر جلسه دو کار را همزمان انجام می‌دهد. یک جلسه تاریخ یک منبع اصلی را می‌خواند و در همان صفحه نوشتنِ دانش‌آموز را تمرین می‌دهد. هر آنچه دانش‌آموز از کار می‌خواهد، کار همان را انجام می‌دهد.','ch1.p3':'دانش‌آموزان با مطالعهٔ قبلی وارد می‌شوند. جلسه از ادعاها، ادعاهای مقابل، و پیامدها عبور می‌کند. معلم میزبانِ پرسش‌گری است. معلم نتیجه را تحویل نمی‌دهد. استدلالی که سربر می‌آورد، استدلالی است که هیچ‌یک از دو طرف به‌صورت کامل وارد اتاق نکرده بود.','ch2.num':'پنج عنصر','ch2.title':'پنج رشته 五科','ch2.p1':'هر رشته یکی از پنج عنصر را به‌عنوان لنگرگاه نمادینِ خود به ارث می‌برد. چوب آتش را تغذیه می‌کند، آتش خاک می‌سازد، خاک فلز می‌زاید، فلز آب را حمل می‌کند، آب چوب را می‌رویاند. این چرخه همان برنامهٔ آموزشی است.','ch3.num':'رشته‌ها به‌تفصیل','ch3.title':'چه آموزش داده می‌شود','ch3.hint':'روی هر دوره کلیک کنید تا اضافه شود. مبلغ کل به‌روز می‌شود. فهرست کامل است. شما تصمیم می‌گیرید چه چیزی مهم است. در زیر مسیری را برای فیلتر بر اساس هدف انتخاب کنید: سال جنگل، آماده‌سازی IB، یا آماده‌سازی OSSD.','route.label':'مسیر:','route.ib.head':'کارهای پایانیِ دیپلم IB','route.ib.intro':'IB دیپلم را بر اساس نمرهٔ شش رشته به‌علاوهٔ سه الزام مرکزی اعطا می‌کند. دوره‌های بالا برای نمرات رشته‌ای آماده‌سازی می‌کنند. این چهار قطعه کار پایانی همان جایی‌اند که دیپلم در آن برده یا باخته می‌شود.','route.ib.cap1.name':'رسالهٔ TOK','route.ib.cap1.desc':'یک رساله ۱۶۰۰ کلمه‌ای دربارهٔ یکی از شش عنوان تعیین‌شده. دو سوم نمرهٔ TOK را تشکیل می‌دهد. در پنج جلسه: قاب‌بندی، معماریِ ادعا و ادعای متقابل، نوشتنِ پیش‌نویس، بازبینی، صیقلِ نهایی.','route.ib.cap2.name':'رسالهٔ گسترده','route.ib.cap2.desc':'یک رساله پژوهشیِ مستقل ۴۰۰۰ کلمه‌ای. در هشت جلسه: موضوع، پرسش پژوهش، روش‌شناسی، منابع، نوشتنِ پیش‌نویس، بازبینی، جلسات بازاندیشی با ناظر، تسلیم نهایی.','route.ib.cap3.name':'پشتیبانی از ارزیابی داخلی','route.ib.cap3.desc':'بیشتر رشته‌های IB ارزیابی داخلی دارند که ۲۰ تا ۳۰٪ نمرهٔ نهایی را تشکیل می‌دهد. مربی‌گریِ هدف‌مند برای هر IA که دانش‌آموز در حال نوشتن آن است. روش‌شناسی، ساختار، تحلیل، نتیجه‌گیری.','route.ib.cap4.name':'نوشتارِ پذیرش دانشگاه','route.ib.cap4.desc':'بیانیه‌های شخصی، رساله‌های تکمیلی، درخواست‌های بورس. دیپلم IB کارنامهٔ شماست؛ رساله‌های پذیرش راهی است که دانشگاه‌ها شما را ملاقات می‌کنند. مربی‌گری در Common App، OUAC، UCAS، و درخواست‌های مستقیم آمریکا/بریتانیا.','route.ib.meta':'تکمیل مسیر IB دانش‌آموزان را برای سال سمینار واجد شرایط می‌کند. این مسیر تقریباً ۳۰ دورهٔ رشته‌ای به‌علاوهٔ این چهار کار پایانی است.','route.ossd.head':'مربی‌گریِ برنامهٔ OSSD','route.ossd.intro':'دیپلم دبیرستان انتاریو (OSSD) با اعطای واحد در پایه‌های ۹ تا ۱۲ به‌علاوهٔ آزمون سوادآموزیِ دبیرستان انتاریو و ۴۰ ساعت مشارکت اجتماعی صادر می‌شود. مربی‌گریِ دوره‌های بالا با کدهای برنامهٔ انتاریو که در کنار هر دوره نشان داده شده، همخوان است.','route.ossd.meta':'دانش‌آموزی که برنامهٔ OSSD را در مدرسهٔ خود می‌گذراند معمولاً در طول سال تحصیلی یک تا دو جلسه در هفته به‌ازای هر رشته رزرو می‌کند، با تمرکز بر ارزیابی‌ها و کارهای نهایی. تکمیل ۲۰ جلسهٔ کار یک‌به‌یک، شرایط ورود به سال سمینار را ایجاد می‌کند.','ch5.num':'قالب','ch5.title':'شیوهٔ برگزاری جلسات','ch5.p1':'جلسات به‌صورت آنلاین از طریق Google Meet برگزار می‌شود. هر جلسه شامل دو دورهٔ کار متمرکز است، هر یک ۳۵ دقیقه، با وقفه‌ای ۱۰ دقیقه‌ای میانه. مجموع ۸۰ دقیقه است. وقفه آنچه را که هم‌اکنون رخ داده تثبیت می‌کند پیش از آنکه چیز بیشتری وارد شود. آهنگِ جلسات در طول سال تحصیلی هفتگی است و در آستانهٔ امتحانات یا مهلت‌ها فشرده می‌شود. دو قالب در پایین.','ch6.num':'قیمت‌گذاری','ch6.title':'قیمت‌گذاری چگونه کار می‌کند','ch6.p1':'هر دوره قوسی سه‌جلسه‌ای است که یک موضوع را کامل می‌کند: تشخیص، خواندن مشترک، سپس خروجی نوشتاری یا شفاهی. نرخ هر جلسه با تعهد به دوره‌های بیشتر کاهش می‌یابد و کار تجمعی در یک دست مرکب می‌شود. پس از ۲۰ تا ۴۰ جلسهٔ یک‌به‌یک، سطح سمینار باز می‌شود: کمتر از نیم نرخ هر جلسه، به‌صورت تمرینی سالانه. سمینار دانش‌آموزانی می‌خواهد که در پرسش‌گری جمعی جای خود را نگه دارند؛ جلسات اولیه همین را می‌سازند.','tier1.name':'جلسات تکی','tier1.unit':'۳ جلسه · هر جلسه ۷۵ دلار','tier1.detail':'حداقل برای شروع.','tier2.name':'پنج جلسه','tier2.unit':'هر جلسه ۷۶ دلار · ۱۱٪ تخفیف','tier2.detail':'تمدید بدون تعهد به بستهٔ کامل.','tier3.name':'بستهٔ هفت‌جلسه‌ای','tier3.unit':'۷ جلسه · ۲۴٪ تخفیف','tier.cta':'رزرو این بسته <-','tier4.ctaUp':'پرداخت یکجا <-','tier4.ctaMo':'پرداخت ماهانه <-','tier3.detail':'بستهٔ استاندارد یک‌ترمه.','tier4.name':'سال جنگل','tier4.unit':'۱۴۴ ساعت تماس · یک‌به‌یک','tier4.detail':'یک سال کامل درون این مَمارَست. حدود ۸۰ تا ۱۰۰ جلسه در طول سال در پنج رشته. گزارش کتبیِ پیشرفت دانش‌آموز در پایان سال، مناسب ارائه به دانشگاه‌ها.','tier5.name':'سال سمینار','tier5.unit':'۱۴۴ ساعت تماس · سمینار کوچک','tier5.detail':'برای دانش‌آموزانی که حداقل ۲۰ جلسه کار یک‌به‌یک را به پایان رسانده‌اند. همان تمرین سالانه در قالب سمینار، با گروهی کوچک از همسالانِ آماده. کمتر از نصفِ نرخِ هر جلسه نسبت به سال جنگل، زیرا کار سمیناری یک جلسهٔ تدریس را همزمان به چند دانش‌آموز می‌رساند.','tier5.gate':'پس از ۲۰ تا ۴۰ جلسهٔ یک‌به‌یک باز می‌شود','tier5.apply':'درخواست <-','policy.head':'لغو و تغییر زمان','policy.p1':'تا ۲۴ ساعت پیش از جلسه می‌توانید بدون هزینه لغو یا تغییر زمان دهید. در درون ۲۴ ساعت، جلسه قابل بازپرداخت نیست، زیرا معلم آن ساعت را حفظ کرده و قادر به رزرو دوبارهٔ آن نیست. دانش‌آموزان برنامهٔ سال جنگل می‌توانند هر زمان لغو کنند.','policy.p2':'در هر ترم، هر خانواده یک لغو دیرهنگامِ بدون پرسش دارد. اگر معلم به هر دلیلی جلسه را لغو کند، هزینه به‌طور کامل بازپرداخت می‌شود.','ch7.num':'معلمان','ch7.title':'چه‌کسی تدریس می‌کند','ch7.p1':'<a href=\"/saul/\" class=\"teacher-link\">Saul Nassau</a> هر پنج رشته را مستقیماً تدریس می‌کند. دیگر معلمان شبکه‌ای کوچک‌اند که او در روش سمینار آموزش داده است و هر یک در هر ترم تعداد کمی دانش‌آموز می‌پذیرد.','ch7.p2':'هر معلم پیوسته می‌آموزد: گسترده می‌خواند و جدی می‌نویسد. معلمی که خواندن را متوقف کرده، نمی‌تواند میزبان پرسش‌گری باشد.','ch.faq.num':'پرسش‌های متداول','ch.faq.title':'FAQ 問','faq.q1':'جلسات چگونه برگزار می‌شوند؟','faq.a1':'همهٔ جلسه‌ها، از جمله جلسهٔ آزمایشی رایگان، ۸۰ دقیقه‌اند: ۳۵ دقیقه کار، ۱۰ دقیقه وقفه، سپس ۳۵ دقیقهٔ دوم. وقفه ساختاری است؛ توجه پایدار به متن دشوار به فاصلهٔ تثبیت نیاز دارد. جلسه در Google Meet برگزار می‌شود که هنگام رزرو خودکار ساخته می‌شود؛ لینک با ایمیل و دعوت‌نامهٔ تقویم می‌رسد. نصب لازم نیست. در زمان جلسه روی لینک کلیک کنید.','faq.q2':'حضوری یا فقط آنلاین؟','faq.a2':'پیش‌فرض آنلاین است. در منطقهٔ تورنتو برای دانش‌آموزانِ مستمر، حضوری ممکن است؛ پس از چند جلسهٔ آنلاینِ نخست، اگر برای هر دو طرف منطقی بود، آن را تنظیم می‌کنیم.','faq.q3':'چه گروه سنی‌ای را تدریس می‌کنید؟','faq.a3':'بیشتر در سطح دبیرستان و دانشگاه. برخی بزرگسالان روی پروژه‌های خود. جوان‌ترین دانش‌آموزی که جدی تدریس کردم ۱۲ ساله بود؛ بزرگ‌سال‌ترین در دههٔ هفتم زندگی است. شکلِ کار تغییر می‌کند، استاندارد نه.','faq.q4':'والدین برای فرزندان رزرو می‌کنند یا دانش‌آموزان خودشان؟','faq.a4':'هر دو کار می‌کنند. معمولاً والدین برای دانش‌آموزان جوان‌تر رزرو می‌کنند؛ دانش‌آموزان بزرگ‌تر خودشان رزرو می‌کنند و والدین جداگانه پرداخت می‌کنند. در هر حال، پرداخت از طریق Stripe انجام می‌شود و تاییدیه به ایمیلی که برای رزرو استفاده شده فرستاده می‌شود.','faq.q5':'اگر مطمئن نباشم کدام دوره برایم مناسب است؟','faq.a5':'برای یک تماس آغازین رایگان ۲۰ دقیقه‌ای به saulnassau@protonmail.com ایمیل بزنید: با هم تشخیص می‌دهیم چه نوع کاری واقعاً به شما خدمت می‌کند؛ هیچ تعهدی برای ثبت‌نام نیست.','faq.q6':'می‌توانم در میانهٔ راه دوره‌ام را عوض کنم؟','faq.a6':'بله. برنامهٔ آموزشی به‌مثابهٔ یک پیکرهٔ واحد در نظر گرفته می‌شود. اگر سه جلسه از یک دورهٔ فلسفه گذشته‌ایم و ترجیح می‌دهید به تاریخ بچرخیم، می‌چرخیم. ساعت‌هایی که پرداخت کرده‌اید منقضی نمی‌شوند.','faq.q7':'اگر مجبور شوم یک جلسه را از دست بدهم چه؟','faq.a7':'<a href="/leizu/policies/">پیش از پرداخت، سیاست جاری لغو و تغییر زمان را بخوانید.</a>','faq.q8':'چه روش‌های پرداختی می‌پذیرید؟','faq.a8':"هزینهٔ بسته را پیش از نخستین جلسهٔ پولی از راه Stripe با کارت اعتباری یا نقدی بپردازید. رسید با ایمیل می‌رسد. کلاس آزمایشی رایگان است.",'faq.q9':'این دوره‌ها برای کسب واحد هستند؟','faq.a9':'برخی با برنامهٔ OSSD انتاریو و سرفصل‌های دیپلم IB همراستا هستند. دوره‌های همراستا با OSSD می‌توانند کارِ کسب واحدِ مدرسه‌ای را پشتیبانی کنند اما به‌طور مستقل واحد نمی‌دهند. مدرسهٔ ثبت شدهٔ شما این کار را می‌کند. دوره‌های قالب سمیناری و دوره‌های مستقل برای خودِ کار هستند، نه برای واحد.','faq.q10':'آیا دانش‌آموزان ESL را تدریس می‌کنید؟','faq.a10':'بله. ESL یکی از رجیسترهایی است که در آن کار می‌کنم. تدریس در تمام سطوح به انگلیسی است، شامل آماده‌سازی IELTS و TOEFL. در صورت نیاز، ارتباط با خانواده‌ها به ماندارین، فرانسه یا فارسی نیز میسر است.','faq.q11':'تفاوت دوره‌های یک‌به‌یک و سمیناری در چیست؟','faq.a11':'یک‌به‌یک فقط من و شماست، کاملاً سفارشی. سمینار یک گروه کوچک از دانش‌آموزان است که با هم روی همان مواد کار می‌کنند. دوره‌های سمیناری نیاز به مقداری پیشینهٔ کار یک‌به‌یک دارند. معمولاً ۲۰ تا ۴۰ جلسه، بسته به آمادگی. این یک دروازه نیست. چنین است که کار سمیناری وقتی شرکت‌کنندگان یک سطحِ پایه را به اشتراک می‌گذارند بهتر پیش می‌رود.','faq.q12':'اگر توان پرداخت شهریه را نداشته باشم؟','faq.a12':'برای <a href=\"/leizu/scholarship\">Leizu Scholars</a> درخواست دهید. این برنامه برای دانش‌آموزانی که در حال حاضر توان پرداخت ندارند، شهریه را معاف می‌کند. همان استاندارد، همان کار، بدون پرداخت تا زمانی که در زندگی توان مالی پیدا کنید.','faq.q13':'چگونه با شما برای پرسش تماس بگیرم؟','faq.a13':'پیامک یا تماس با <a href=\"tel:+14167710382\">416-771-0382</a>، یا ایمیل از طریق فرم پایین. پیامک سریع‌ترین مسیر است.','ch.scholar.num':'نیازمحور','ch.scholar.title':'Leizu Scholars 嫘祖學者','ch.scholar.p1':'شهریه برای برخی دانش‌آموزان یک مانع واقعی است. Leizu Scholars یک برنامهٔ نیازمحور است که شهریه را برای دانش‌آموزانی که در حال حاضر توان پرداخت ندارند معاف می‌کند. استاندارد یکی است. کار یکی است. تنها چیزی که فرق می‌کند این است که اکنون پرداخت نمی‌کنید.','ch.scholar.p2':'اگر می‌خواهید درخواست دهید، نامه‌ای بنویسید که وضعیت خود و آنچه را که می‌خواهید بخوانید توضیح دهد. اگر می‌خواهید از یک پژوهنده حمایت کنید، Mulberry Fund مستقیماً اهدا می‌پذیرد.','ch.scholar.apply':'درخواست برای یک صندلی پژوهنده ←','ch.scholar.donate':'از Mulberry Fund حمایت کنید ←','ch8.num':'تماس','ch8.title':'تماس','ch8.p1':'دوره‌ها مستقیماً از طریق فهرست بالا قابل رزرو هستند. برای هر پرسش پیش یا پس از رزرو، ایمیل یا پیامک بزنید. کلاس رایگان از طریق آگورا در پایین در دسترس است برای هر کسی که می‌خواهد پیش از تعهد ببیند کار چگونه انجام می‌شود.','contact.email':'ایمیل','contact.emailMeta':'پرسش‌ها به English، 中文، Français یا فارسی.','contact.phone':'پیامک یا تماس','contact.phoneMeta':'پیامک سریع‌ترین مسیر است.'},
+  fr:{'panel.count':'cours','panel.empty':'Faites votre sélection','panel.clear':'Effacer','panel.book':'Réserver','footer.umbrella':'Une pratique au sein de','footer.teach':'Enseigner à Leizu','fmt.private.name':'Séances privées','fmt.private.desc':"Un élève, un enseignant. La séance entière est consacrée au travail de cet élève. Les nouveaux élèves commencent ici.",'fmt.seminar.name':'Séances de séminaire','fmt.seminar.desc':"Un petit groupe d'élèves avec un enseignant, travaillant ensemble sur le même texte. Moins de la moitié du tarif par séance. Disponible après 20 à 40 séances individuelles, selon la préparation.",'modal.title':'Une chose avant de réserver','modal.body':'Les conditions couvrent les annulations, les absences, le paiement et le déblocage du niveau séminaire. Cochez la case, puis votre messagerie s\'ouvre avec la demande de réservation pré-remplie.','modal.link':'Lire les conditions →','modal.checkbox':"J'ai lu et j'accepte les conditions.",'modal.cancel':'Annuler','modal.accept':'Ouvrir l\'email et réserver','modal.fallback':'Si aucune fenêtre de courriel ne s\'est ouverte, envoyez vos cours sélectionnés à saulnassau@protonmail.com, ou copiez la demande préremplie ci-dessous.','modal.fallbackCopy':'Copier la demande','consultation.meta':'GRATUIT · SÉMINAIRE OUVERT · SANS INSCRIPTION','consultation.name':'Cours gratuit','consultation.desc':"L’Agora est un séminaire public et gratuit. Lisez le texte et participez à la discussion.",'consultation.cta':'Rejoindre la prochaine séance →','route.all':'Tous les cours','route.forest':'Année Forêt','route.ib':'Préparation IB','route.ossd':'Préparation OSSD','route.forest.head':"L'année Forêt",'route.forest.intro':'Une année complète dans la pratique. Environ 80 à 100 séances sur l\'année dans les cinq matières. Les cours mis en évidence ci-dessus constituent l\'ensemble fondamental d\'une année Forêt équilibrée. Choisissez au moins un cours par pilier.','route.forest.meta':"144 heures de contact sur l\'année. Un compte rendu écrit du développement de l'élève en fin d\'année, à partager avec les universités. Réponse aux questions sur l\'année Forêt sous vingt-quatre heures.",'masthead.toronto':'Toronto','masthead.online':'En ligne','masthead.title':'Académie Leizu','masthead.sub':'嫘祖 fut l\'épouse de l\'Empereur Jaune, à qui l\'on attribue d\'avoir enseigné au monde la culture de la soie. L\'école tient son nom d\'elle, et sa méthode de la même patience.','masthead.meta3':'Une pratique au sein de Seminar Schools','ch1.num':'Le programme','ch1.title':'Une flèche, deux oiseaux 一箭雙鵰','ch1.p1':'L\'Académie Leizu enseigne cinq matières comme un seul programme. 歷史 Histoire. 英文 Anglais. 哲學 Philosophie. IA. 社會研究 Sciences sociales. Elles sont enseignées ensemble parce qu\'elles posent des versions de la même question.','ch1.p2':'一箭雙鵰. Une flèche prend deux oiseaux. Chaque séance fait double travail. Une séance d\'Histoire lit une source primaire et exerce l\'écriture de l\'élève sur la même page. Quoi que l\'élève ait besoin que le travail fasse, le travail le fait.','ch1.p3':'Les élèves arrivent ayant lu. La séance traverse affirmations, contre-affirmations et implications. L\'enseignant accueille l\'enquête. Il n\'en livre pas la conclusion. L\'argument qui émerge est un argument qu\'aucun des deux côtés n\'avait apporté intact dans la pièce.','ch2.num':'Les cinq éléments','ch2.title':'Cinq matières 五科','ch2.p1':'Chaque matière hérite de l\'un des cinq éléments comme ancrage symbolique. Le bois nourrit le feu, le feu fait la terre, la terre porte le métal, le métal porte l\'eau, l\'eau fait pousser le bois. Le cycle est le programme.','ch3.num':'Les matières en détail','ch3.title':'Ce qui est enseigné','ch3.hint':'Cliquez sur n\'importe quel cours pour l\'ajouter. Le total se met à jour. Le catalogue est exhaustif. Vous décidez de ce qui compte. Choisissez un parcours ci-dessous pour filtrer par objectif : Année Forêt, Diplôme IB, ou préparation OSSD.','route.label':'Parcours :','route.ib.head':'Travaux d\'achèvement du Diplôme IB','route.ib.intro':'L\'IB décerne le diplôme sur la base de six notes de matières plus trois exigences fondamentales. Les cours ci-dessus préparent les notes de matières. Ces quatre travaux d\'achèvement sont là où le diplôme se gagne ou se perd.','route.ib.cap1.name':'Essai TOK','route.ib.cap1.desc':'Un essai de 1 600 mots sur l\'un des six sujets prescrits. Vaut les deux tiers de la note TOK. Coaché sur cinq séances : cadrage, architecture affirmation/contre-affirmation, rédaction, révision, polissage final.','route.ib.cap2.name':'Mémoire (Extended Essay)','route.ib.cap2.desc':'Un mémoire de recherche indépendant de 4 000 mots. Coaché sur huit séances : sujet, question de recherche, méthodologie, sources, rédaction, révision, séances de réflexion avec le superviseur, soumission finale.','route.ib.cap3.name':'Soutien à l\'évaluation interne','route.ib.cap3.desc':'La plupart des matières IB comportent une évaluation interne valant 20 à 30 % de la note finale. Coaching ciblé pour les IA que l\'élève rédige. Méthodologie, structure, analyse, conclusion.','route.ib.cap4.name':'Rédaction des candidatures universitaires','route.ib.cap4.desc':'Lettres de motivation, essais supplémentaires, demandes de bourses. Le diplôme IB est votre relevé ; les essais de candidature sont la manière dont les universités vous rencontrent. Coaching pour Common App, OUAC, UCAS, et candidatures directes US/UK.','route.ib.meta':'Compléter le parcours IB qualifie les élèves pour l\'année Séminaire. Ce parcours représente environ 30 cours de matières plus ces quatre travaux d\'achèvement.','route.ossd.head':'Coaching du programme OSSD','route.ossd.intro':'Le Diplôme d\'études secondaires de l\'Ontario (OSSD) attribue des crédits sur les niveaux 9 à 12 plus le Test provincial de compétences linguistiques plus 40 heures de bénévolat communautaire. Le coaching des cours ci-dessus correspond aux codes du programme de l\'Ontario indiqués à côté de chaque cours.','route.ossd.meta':'Un élève suivant le programme OSSD dans son école d\'origine réserve généralement une à deux séances par semaine et par matière pendant l\'année scolaire, en se concentrant sur les évaluations et les tâches culminantes. Compléter 20 séances individuelles qualifie pour l\'année Séminaire.','ch5.num':'Format','ch5.title':'Comment se déroulent les séances','ch5.p1':'Les séances ont lieu en ligne via Google Meet. Chaque séance comprend deux périodes de travail concentré, de 35 minutes chacune, séparées par une pause de 10 minutes. La séance dure 80 minutes au total. La pause consolide ce qui vient de se passer avant que d\'autres choses entrent. Cadence hebdomadaire pendant l\'année scolaire, concentrée avant les examens ou les échéances. Deux formats ci-dessous.','ch6.num':'Tarification','ch6.title':'Comment fonctionne la tarification','ch6.p1':'Chaque cours est un arc de trois séances qui accomplit un sujet : diagnostic, lecture conjointe, puis une production écrite ou orale. Le tarif par séance diminue avec l\'engagement sur davantage de cours, et le travail cumulatif dans les mêmes mains se compose. Après 20 à 40 séances individuelles, les élèves débloquent le niveau séminaire à la moitié du tarif par séance, pris comme une pratique annuelle. Le séminaire requiert des élèves capables de tenir leur position dans l\'enquête collective ; les séances antérieures bâtissent cette capacité.','tier1.name':'Séances uniques','tier1.unit':'3 séances · 75 $ chacune','tier1.detail':'Le minimum pour commencer.','tier2.name':'Cinq séances','tier2.unit':'76 $ chacune · 11 % de remise','tier2.detail':'Prolonger sans s\'engager sur un forfait complet.','tier3.name':'Forfait de sept séances','tier3.unit':'7 séances · 24 % de remise','tier.cta':'Réserver ce forfait ->','tier4.ctaUp':'Réserver en un paiement ->','tier4.ctaMo':'Réserver mensuel ->','tier3.detail':'Le forfait standard sur un trimestre.','tier4.name':'L\'année Forêt','tier4.unit':'144 heures de contact · individuel','tier4.detail':'Une année complète dans la pratique. Environ 80 à 100 séances sur l\'année dans les cinq matières. Un compte rendu écrit du développement de l\'élève en fin d\'année, à partager avec les universités.','tier5.name':'L\'année Séminaire','tier5.unit':'144 heures de contact · petit séminaire','tier5.detail':'Pour les élèves ayant complété au moins 20 séances individuelles. Même pratique annuelle en format séminaire avec un petit groupe de pairs préparés. Moins de la moitié du tarif par séance de l\'année Forêt, car le travail en séminaire permet à une séance d\'enseignement d\'atteindre plusieurs élèves à la fois.','tier5.gate':'Se débloque entre 20 et 40 séances individuelles','tier5.apply':'Postuler ->','policy.head':'Annulation et report','policy.p1':'Annulation ou report gratuit jusqu\'à vingt-quatre heures avant une séance. À moins de vingt-quatre heures, la séance n\'est pas remboursable, car l\'enseignant a réservé cette heure et ne peut pas la replanifier. Les élèves en Année Forêt peuvent annuler à tout moment.','policy.p2':'Une fois par trimestre, chaque famille bénéficie d\'une seule annulation tardive sans justification. Si un enseignant annule pour quelque raison que ce soit, la séance est remboursée intégralement.','ch7.num':'Enseignants','ch7.title':'Qui enseigne','ch7.p1':'<a href=\"/saul/\" class=\"teacher-link\">Saul Nassau</a> enseigne directement les cinq matières. Les autres enseignants forment un petit réseau formé par lui à la méthode du séminaire, chacun prenant peu d\'élèves par trimestre.','ch7.p2':'Chaque enseignant poursuit sa propre étude : lire largement, écrire sérieusement. Un enseignant qui a cessé de lire ne peut pas accueillir une enquête.','ch.faq.num':'Questions fréquentes','ch.faq.title':'FAQ 問','faq.q1':'Comment se déroulent les séances ?','faq.a1':'Les séances durent environ 80 minutes : 35 minutes de travail, une pause de 10 minutes, puis un second bloc de 35 minutes. La pause est structurelle ; l\'attention soutenue à un texte difficile a besoin de l\'intervalle de consolidation. Nous nous retrouvons sur Google Meet, généré automatiquement à la réservation ; le lien arrive par e-mail avec une invitation au calendrier. Rien à installer. Cliquez sur le lien à l\'heure de la séance.','faq.q2':'En personne ou uniquement en ligne ?','faq.a2':'Par défaut en ligne. En personne possible dans la région de Toronto pour les élèves réguliers ; nous le déterminons après les premières séances en ligne si cela a du sens pour nous deux.','faq.q3':'Quels âges enseignez-vous ?','faq.a3':'Surtout au niveau lycée et université. Quelques adultes travaillant sur leurs propres projets. L\'élève le plus jeune que j\'aie sérieusement enseigné avait 12 ans ; le plus âgé est dans la soixante-dizaine. Le travail change de forme, le standard ne change pas.','faq.q4':'Les parents réservent-ils pour leurs enfants, ou les élèves se réservent-ils eux-mêmes ?','faq.a4':'Les deux marchent. Les parents réservent typiquement pour les élèves plus jeunes ; les élèves plus âgés se réservent eux-mêmes et les parents paient séparément. Dans les deux cas, le paiement passe par Stripe et la confirmation arrive sur l\'e-mail utilisé pour la réservation.','faq.q5':'Et si je ne sais pas quel cours me convient ?','faq.a5':'Écrivez à saulnassau@protonmail.com pour un appel d\'accueil gratuit de 20 minutes : nous déterminons ensemble quel travail vous servirait, sans engagement.','faq.q6':'Puis-je changer de cours en cours de route ?','faq.a6':'Oui. Le programme est traité comme un seul corpus de travail. Si nous sommes trois séances dans un cours de Philosophie et que vous préférez basculer vers l\'Histoire, nous basculons. Les heures que vous avez payées n\'expirent pas.','faq.q7':'Et si je dois manquer une séance ?','faq.a7':'<a href="/leizu/policies/">Lisez la politique actuelle d’annulation et de report avant le paiement.</a>','faq.q8':'Quels modes de paiement acceptez-vous ?','faq.a8':"Réglez votre forfait par carte de crédit ou de débit avec Stripe avant la première séance payante. Le reçu vous est envoyé par courriel. Le cours d’essai est gratuit.",'faq.q9':'Ces cours donnent-ils des crédits ?','faq.a9':'Certains sont alignés sur le programme OSSD de l\'Ontario et les syllabus du Diplôme IB. Les cours alignés OSSD peuvent soutenir le travail de crédit scolaire mais n\'accordent pas de crédits de façon autonome. Votre école d\'inscription le fait. Les cours en format séminaire et les cours autonomes sont pour le travail lui-même, pas pour le crédit.','faq.q10':'Enseignez-vous aux élèves ESL ?','faq.a10':'Oui. L\'ESL est l\'un des registres dans lesquels je travaille. L\'enseignement se fait en anglais à tous les niveaux, y compris la préparation à IELTS et TOEFL. La communication avec les familles est également possible en mandarin, français ou farsi si nécessaire.','faq.q11':'Quelle est la différence entre les cours individuels et les séminaires ?','faq.a11':'L\'individuel, c\'est juste vous et moi, entièrement personnalisé. Le séminaire est un petit groupe d\'élèves travaillant ensemble sur la même matière. Les cours en séminaire requièrent d\'abord une base de travail individuel. Typiquement 20 à 40 séances, selon la préparation. Ce n\'est pas une porte. C\'est parce que le travail en séminaire fonctionne mieux quand les participants partagent une base.','faq.q12':'Et si je ne peux pas me permettre les frais de scolarité ?','faq.a12':'Postulez à <a href=\"/leizu/scholarship\">Leizu Scholars</a>. Le programme dispense les frais de scolarité aux élèves qui ne peuvent actuellement pas les payer. Même standard, même travail, aucun paiement avant que vous ne soyez financièrement capable plus tard dans la vie.','faq.q13':'Comment vous contacter avec une question ?','faq.a13':'Envoyez un SMS ou appelez le <a href=\"tel:+14167710382\">416-771-0382</a>, ou écrivez via le formulaire ci-dessous. Le SMS est la voie la plus rapide.','ch.scholar.num':'Selon le besoin','ch.scholar.title':'Leizu Scholars 嫘祖學者','ch.scholar.p1':'Les frais de scolarité sont un véritable obstacle pour certains élèves. Leizu Scholars est un programme selon le besoin qui dispense des frais les élèves qui ne peuvent actuellement pas les payer. Le standard est le même. Le travail est le même. La seule chose qui change, c\'est que vous ne payez pas maintenant.','ch.scholar.p2':'Si vous souhaitez postuler, écrivez une lettre expliquant votre situation et ce que vous voulez étudier. Si vous souhaitez soutenir un boursier, le Mulberry Fund accepte directement les dons.','ch.scholar.apply':'Postuler pour un siège de boursier →','ch.scholar.donate':'Soutenir le Mulberry Fund →','ch8.num':'Contact','ch8.title':'Contact','ch8.p1':'Les cours sont réservables directement via le catalogue ci-dessus. E-mail ou SMS pour toute question avant ou après la réservation. Le cours gratuit via L\'Agora est disponible ci-dessous pour quiconque souhaite voir comment le travail se fait avant de s\'engager.','contact.email':'E-mail','contact.emailMeta':'Demandes en English, 中文, Français, ou فارسی.','contact.phone':'SMS ou appel','contact.phoneMeta':'Le SMS est le plus rapide.'}
 };
 
 const LEIZU_EN_REVAMP_COPY = {
@@ -1728,7 +1734,7 @@ const LEIZU_EN_REVAMP_COPY = {
   "hero.aside.copy": "Start with the work in front of you. Leave better prepared for the next.",
   "hero.fact.subjects.title": "Five subjects",
   "hero.fact.subjects.copy": "History, English, Philosophy, Media Literacy, and Social Studies",
-  "hero.fact.time.title": "Ninety minutes",
+  "hero.fact.time.title": "80 minutes",
   "hero.fact.time.copy": "Reading, discussion, practice, and feedback",
   "hero.fact.routes.title": "Flexible paths",
   "hero.fact.routes.copy": "OSSD, IB, AP, independent study, and applications",
@@ -1747,21 +1753,22 @@ const LEIZU_EN_REVAMP_COPY = {
   "catalogue.note": "Filter the catalogue for Forest Year, IB Diploma, or OSSD work.",
   "sessions.num": "iv. Session rhythm",
   "sessions.title": "Work with enough time to think",
-  "sessions.p1": "Most sessions run online through Google Meet. Ninety minutes gives the work enough room for reading, discussion, practice, and a clear next step.",
+  "sessions.p1": "Most sessions run online through Google Meet. An 80-minute class gives the work enough room for reading, discussion, practice, and a clear next step.",
   "plans.num": "v. Begin with a plan",
   "plans.title": "Choose a way to begin",
   "plans.p1": "Start with a focused block, build a term of regular work, or choose Forest Year. Every path begins with the same intake so the plan fits the student in front of us.",
   "tier.starter.name": "Starter block",
-  "tier.starter.unit": "/ session",
-  "tier.starter.desc": "Four 90-minute sessions in one subject, used within a month. The first session is refundable.",
+  "tier.starter.unit": "CAD for the block",
+  "tier.starter.desc": "Nine paid 80-minute classes in one subject within a month. Take one additional free trial before enrolling.",
   "tier.starter.b1": "One subject, your pick",
-  "tier.starter.b2": "90-minute sessions on Google Meet",
-  "tier.starter.b3": "A starting assessment",
-  "tier.starter.b4": "First session refundable",
+  "tier.starter.b2": "80-minute sessions on Google Meet",
+  "tier.starter.b3": "Starting assessment and written student report",
+  "tier.starter.b4": "First paid lesson is refundable",
   "tier.starter.cta": "Begin the block",
+  "tier.starter.trial": "Request a free trial class",
   "tier.term.name": "Term",
-  "tier.term.unit": "/ three months",
-  "tier.term.desc": "$200 in the first month, then $100 in each of the next two months. Weekly sessions in one subject.",
+  "tier.term.unit": "for the first three months",
+  "tier.term.desc": "$200 at enrolment, then $100 each month until cancelled. Includes weekly classes in one subject.",
   "tier.term.b1": "Any of the five subjects",
   "tier.term.b2": "Exam prep, OSSD, IB and AP",
   "tier.term.b3": "Notes after each session",
@@ -1771,13 +1778,13 @@ const LEIZU_EN_REVAMP_COPY = {
   "tier.forest.best": "Best value",
   "tier.forest.found": "Founding rate",
   "tier.forest.pay": "How you pay",
-  "tier.forest.pay.upfront": "Up front",
-  "tier.forest.pay.two": "Two payments",
-  "tier.forest.pay.term": "By term",
+  "tier.forest.pay.upfront": "Annually",
+  "tier.forest.pay.two": "Every six months",
+  "tier.forest.pay.term": "Every three months",
   "tier.forest.pay.monthly": "Monthly",
-  "tier.forest.unit.upfront": "up front",
+  "tier.forest.unit.upfront": "per year",
   "tier.forest.save.upfront": "save $2,400",
-  "tier.forest.sub.upfront": "One payment for the full year. Monthly payments total $10,800.",
+  "tier.forest.sub.upfront": "Billed once a year until cancelled. Paying monthly for twelve months totals $10,800.",
   "tier.forest.b1": "About 80 to 100 sessions across the year",
   "tier.forest.b2": "All five subjects",
   "tier.forest.b3": "Exam prep, OSSD, IB and AP",
@@ -1816,7 +1823,7 @@ const LEIZU_EN_REVAMP_COPY = {
   "access.title": "Serious study should remain within reach",
   "start.num": "ix. Start here",
   "start.title": "Start with one clear message",
-  "start.p1": "Choose a plan, select the courses that matter, or send a question. The Agora offers a free class for anyone who wants to see the work before enrolling.",
+  "start.p1": "Request a free tutoring trial, choose a plan, or send a question. You can also join a free public seminar at The Agora.",
   "consultation.aria": "Join the free class via The Agora",
   "contact.chinese.title": "Chinese consultation service",
   "contact.chinese.cta": "Book a Chinese consultation",
@@ -1858,7 +1865,7 @@ const LEIZU_FR_REVAMP_COPY = {
   "hero.aside.copy": "Commencez par le travail qui compte maintenant. Repartez mieux préparé pour la suite.",
   "hero.fact.subjects.title": "Cinq matières",
   "hero.fact.subjects.copy": "Histoire, anglais, philosophie, littératie médiatique et études sociales",
-  "hero.fact.time.title": "Quatre-vingt-dix minutes",
+  "hero.fact.time.title": "Quatre-vingts minutes",
   "hero.fact.time.copy": "Lecture, discussion, pratique et retour",
   "hero.fact.routes.title": "Parcours souples",
   "hero.fact.routes.copy": "OSSD, IB, AP, étude autonome et candidatures",
@@ -1877,21 +1884,22 @@ const LEIZU_FR_REVAMP_COPY = {
   "catalogue.note": "Filtrez le catalogue pour l’Année Forêt, le Diplôme IB ou le travail OSSD.",
   "sessions.num": "iv. Le rythme des séances",
   "sessions.title": "Assez de temps pour penser",
-  "sessions.p1": "La plupart des séances se déroulent en ligne sur Google Meet. Quatre-vingt-dix minutes donnent au travail l’espace nécessaire pour lire, discuter, pratiquer et définir une prochaine étape claire.",
+  "sessions.p1": "La plupart des séances se déroulent en ligne sur Google Meet. Quatre-vingts minutes donnent au travail l’espace nécessaire pour lire, discuter, pratiquer et définir une prochaine étape claire.",
   "plans.num": "v. Commencer avec une formule",
   "plans.title": "Choisissez votre point de départ",
   "plans.p1": "Commencez par un bloc ciblé, construisez un trimestre de travail régulier ou choisissez l’Année Forêt. Chaque parcours commence par le même formulaire afin que la formule corresponde à l’élève devant nous.",
   "tier.starter.name": "Bloc de départ",
-  "tier.starter.unit": "/ séance",
-  "tier.starter.desc": "Quatre séances de 90 minutes dans une matière, à utiliser dans le mois. La première séance est remboursable.",
+  "tier.starter.unit": "CA pour le bloc",
+  "tier.starter.desc": "Neuf cours payants de 80 minutes dans une matière, à suivre en un mois. Un cours d’essai supplémentaire est offert avant l’inscription.",
   "tier.starter.b1": "Une matière, à votre choix",
-  "tier.starter.b2": "Séances de 90 minutes sur Google Meet",
-  "tier.starter.b3": "Une évaluation de départ",
-  "tier.starter.b4": "Première séance remboursable",
+  "tier.starter.b2": "Séances de 80 minutes sur Google Meet",
+  "tier.starter.b3": "Évaluation initiale et bilan écrit de l’élève",
+  "tier.starter.b4": "Première séance payante remboursable",
   "tier.starter.cta": "Commencer le bloc",
+  "tier.starter.trial": "Demander un cours d’essai gratuit",
   "tier.term.name": "Trimestre",
-  "tier.term.unit": "/ trois mois",
-  "tier.term.desc": "200 $ le premier mois, puis 100 $ chacun des deux mois suivants. Séances hebdomadaires dans une matière.",
+  "tier.term.unit": "pour les trois premiers mois",
+  "tier.term.desc": "200 $ à l’inscription, puis 100 $ par mois jusqu’à la résiliation. Le forfait comprend des cours hebdomadaires dans une matière.",
   "tier.term.b1": "N’importe laquelle des cinq matières",
   "tier.term.b2": "Préparation aux examens, OSSD, IB et AP",
   "tier.term.b3": "Notes après chaque séance",
@@ -1901,13 +1909,13 @@ const LEIZU_FR_REVAMP_COPY = {
   "tier.forest.best": "Meilleur rapport qualité prix",
   "tier.forest.found": "Tarif fondateur",
   "tier.forest.pay": "Mode de paiement",
-  "tier.forest.pay.upfront": "En un versement",
-  "tier.forest.pay.two": "Deux versements",
-  "tier.forest.pay.term": "Par trimestre",
+  "tier.forest.pay.upfront": "Chaque année",
+  "tier.forest.pay.two": "Tous les six mois",
+  "tier.forest.pay.term": "Tous les trois mois",
   "tier.forest.pay.monthly": "Mensuel",
-  "tier.forest.unit.upfront": "en un versement",
+  "tier.forest.unit.upfront": "par an",
   "tier.forest.save.upfront": "économie de 2 400 $",
-  "tier.forest.sub.upfront": "Un paiement pour toute l’année. Les paiements mensuels totalisent 10 800 $.",
+  "tier.forest.sub.upfront": "Facturation annuelle jusqu’à la résiliation. Douze paiements mensuels totalisent 10 800 $.",
   "tier.forest.b1": "Environ 80 à 100 séances sur l’année",
   "tier.forest.b2": "Les cinq matières",
   "tier.forest.b3": "Préparation aux examens, OSSD, IB et AP",
@@ -1946,7 +1954,7 @@ const LEIZU_FR_REVAMP_COPY = {
   "access.title": "Une étude exigeante doit rester accessible",
   "start.num": "ix. Commencez ici",
   "start.title": "Commencez par un message clair",
-  "start.p1": "Choisissez une formule, sélectionnez les cours qui comptent ou envoyez une question. L’Agora propose un cours gratuit pour celles et ceux qui veulent voir le travail avant de s’inscrire.",
+  "start.p1": "Demandez un cours d’essai gratuit, choisissez une formule ou posez une question. Vous pouvez aussi participer à un séminaire public gratuit à l’Agora.",
   "consultation.aria": "Rejoindre le cours gratuit par l’Agora",
   "contact.chinese.title": "Service de consultation en chinois",
   "contact.chinese.cta": "Réserver une consultation en chinois",
@@ -1982,7 +1990,7 @@ const LEIZU_FR_REVAMP_COPY = {
   "fmt.private.name": "Séances individuelles",
   "fmt.private.desc": "Un élève et un enseignant. La séance suit entièrement le travail de cet élève. Les nouveaux élèves commencent ici.",
   "fmt.seminar.name": "Séances de séminaire",
-  "fmt.seminar.desc": "Un petit groupe travaille le même texte avec un enseignant. Le tarif est inférieur à la moitié du tarif individuel. L’entrée suit 20 à 40 séances individuelles selon la préparation.",
+  "fmt.seminar.desc": "Un petit groupe travaille le même texte avec un enseignant. Le tarif correspond à la moitié du tarif individuel. L’entrée suit 20 à 40 séances individuelles selon la préparation.",
   "panel.count": "cours",
   "panel.empty": "Faites votre sélection",
   "panel.clear": "Effacer",
@@ -1997,7 +2005,7 @@ const LEIZU_FR_REVAMP_COPY = {
   "modal.fallbackCopy": "Copier la demande de réservation",
   "consultation.meta": "GRATUIT · SÉMINAIRE OUVERT · SANS INSCRIPTION",
   "consultation.name": "Cours gratuit",
-  "consultation.desc": "L’Agora est le séminaire ouvert. Lisez le texte, rejoignez la séance et découvrez le travail.",
+  "consultation.desc": "L’Agora est un séminaire public et gratuit. Lisez le texte et participez à la discussion.",
   "consultation.cta": "Rejoindre la prochaine séance →",
   "contact.email": "E mail",
   "contact.emailMeta": "Demandes en anglais, 中文, français ou فارسی.",
@@ -2006,7 +2014,7 @@ const LEIZU_FR_REVAMP_COPY = {
   "footer.umbrella": "Une pratique au sein de",
   "footer.teach": "Enseigner à Leizu",
   "faq.q1": "Comment se déroulent les séances ?",
-  "faq.a1": "Les séances durent environ 90 minutes avec deux périodes de travail concentré et une courte pause. Google Meet et l’invitation au calendrier arrivent après la réservation.",
+  "faq.a1": "Chaque cours dure 80 minutes, y compris le cours d’essai gratuit. Deux périodes de travail de 35 minutes sont séparées par une pause de 10 minutes. Google Meet et l’invitation au calendrier arrivent après la réservation.",
   "faq.q2": "En personne ou seulement en ligne ?",
   "faq.a2": "Le travail en ligne est la formule habituelle. Les élèves réguliers à Toronto peuvent organiser des séances en personne après les premières rencontres lorsque cette formule convient aux deux côtés.",
   "faq.q3": "Quels âges enseignez vous ?",
@@ -2020,7 +2028,7 @@ const LEIZU_FR_REVAMP_COPY = {
   "faq.q7": "Que faire si je dois manquer une séance ?",
   "faq.a7": "<a href=\"/leizu/policies/\">Lisez la politique actuelle d’annulation et de report</a> avant le paiement.",
   "faq.q8": "Quels modes de paiement acceptez vous ?",
-  "faq.a8": "Les principales cartes de crédit et de débit sont acceptées par Stripe. Les reçus arrivent par e mail.",
+  "faq.a8": "Réglez votre forfait par carte de crédit ou de débit avec Stripe avant la première séance payante. Le reçu vous est envoyé par courriel. Le cours d’essai est gratuit.",
   "faq.q9": "Ces cours donnent ils des crédits ?",
   "faq.a9": "Certains cours s’alignent sur le programme OSSD de l’Ontario et les programmes du Diplôme IB. Les cours alignés sur l’OSSD peuvent soutenir le travail lié aux crédits scolaires, mais ils n’accordent pas de crédits de manière autonome. L’école de l’élève le fait. Les cours de séminaire et les cours autonomes sont destinés au travail lui même, pas au crédit.",
   "faq.q10": "Enseignez vous aux élèves ESL ?",
@@ -2073,7 +2081,7 @@ const LEIZU_TRADITIONAL_CHINESE_REVAMP_COPY = {
   "hero.aside.copy": "從眼前最重要的功課開始，為下一份文本、作業或考試做好準備。",
   "hero.fact.subjects.title": "五門學科",
   "hero.fact.subjects.copy": "歷史、英文、哲學、媒體素養與社會研究",
-  "hero.fact.time.title": "九十分鐘",
+  "hero.fact.time.title": "80 分鐘",
   "hero.fact.time.copy": "閱讀、討論、練習與回饋",
   "hero.fact.routes.title": "彈性路線",
   "hero.fact.routes.copy": "OSSD、IB、AP、自主研究與大學申請",
@@ -2092,21 +2100,22 @@ const LEIZU_TRADITIONAL_CHINESE_REVAMP_COPY = {
   "catalogue.note": "可篩選森林年、IB 文憑或 OSSD 的課程。",
   "sessions.num": "iv. 課堂節奏",
   "sessions.title": "留出足夠時間思考",
-  "sessions.p1": "多數課堂透過 Google Meet 線上進行。九十分鐘足以完成閱讀、討論、練習，並留下清楚的下一步。",
+  "sessions.p1": "多數課堂透過 Google Meet 線上進行。80 分鐘足以完成閱讀、討論、練習，並留下清楚的下一步。",
   "plans.num": "v. 選擇開始方式",
   "plans.title": "選擇適合你的起點",
   "plans.p1": "可以從一個短期方案開始，建立一學期的固定節奏，或選擇森林年。每條路線都由同一份諮詢表格開始，讓方案適合眼前這位學生。",
   "tier.starter.name": "起步方案",
-  "tier.starter.unit": "/ 每堂",
-  "tier.starter.desc": "一門學科四堂九十分鐘課，於一個月內使用。第一堂可退款。",
+  "tier.starter.unit": "加元／整套",
+  "tier.starter.desc": "選一門科目，一個月內上九堂付費課，每堂 80 分鐘。報名前另有一堂免費試課。",
   "tier.starter.b1": "一門學科，由你選擇",
-  "tier.starter.b2": "Google Meet 九十分鐘課堂",
-  "tier.starter.b3": "起始評估",
-  "tier.starter.b4": "第一堂可退款",
+  "tier.starter.b2": "Google Meet 80 分鐘課堂",
+  "tier.starter.b3": "入學評估與學生書面報告",
+  "tier.starter.b4": "第一堂付費課可退款",
   "tier.starter.cta": "開始起步方案",
+  "tier.starter.trial": "申請免費試課",
   "tier.term.name": "學期方案",
-  "tier.term.unit": "/ 三個月",
-  "tier.term.desc": "第一個月 $200，接下來兩個月各 $100。每週一堂，專注一門學科。",
+  "tier.term.unit": "首三個月合計",
+  "tier.term.desc": "報名時收取 200 加元，之後每月收取 100 加元，直到取消為止。每週上一堂課，專注一門科目。",
   "tier.term.b1": "五門學科任選",
   "tier.term.b2": "考試準備、OSSD、IB 與 AP",
   "tier.term.b3": "每堂後提供筆記",
@@ -2116,13 +2125,13 @@ const LEIZU_TRADITIONAL_CHINESE_REVAMP_COPY = {
   "tier.forest.best": "最佳價值",
   "tier.forest.found": "創始價格",
   "tier.forest.pay": "付款方式",
-  "tier.forest.pay.upfront": "一次付清",
-  "tier.forest.pay.two": "分兩期付款",
-  "tier.forest.pay.term": "按學期付款",
+  "tier.forest.pay.upfront": "按年付款",
+  "tier.forest.pay.two": "每六個月付款",
+  "tier.forest.pay.term": "每三個月付款",
   "tier.forest.pay.monthly": "按月付款",
-  "tier.forest.unit.upfront": "一次付清",
+  "tier.forest.unit.upfront": "每年",
   "tier.forest.save.upfront": "省下 $2,400",
-  "tier.forest.sub.upfront": "全年度一次付清。按月付款總額為 $10,800。",
+  "tier.forest.sub.upfront": "每年扣款一次，直至取消。若選月付，十二個月合計 10,800 加元。",
   "tier.forest.b1": "全年約 80 至 100 堂課",
   "tier.forest.b2": "涵蓋五門學科",
   "tier.forest.b3": "考試準備、OSSD、IB 與 AP",
@@ -2161,7 +2170,7 @@ const LEIZU_TRADITIONAL_CHINESE_REVAMP_COPY = {
   "access.title": "每位學生都應有進入的路",
   "start.num": "ix. 開始",
   "start.title": "從一份表格開始",
-  "start.p1": "選擇方案、勾選需要的課程，或直接提出問題。Agora 提供免費課堂，讓學生在報名前先感受這裡的學習方式。",
+  "start.p1": "您可以申請免費試課、選擇方案或提出問題，也可以參加 Agora 的免費公開研討會。",
   "consultation.aria": "透過 Agora 參加免費課堂",
   "contact.chinese.title": "中文諮詢服務",
   "contact.chinese.cta": "預約中文諮詢",
@@ -2207,7 +2216,7 @@ const LEIZU_SIMPLIFIED_CHINESE_REVAMP_COPY = {
   "hero.aside.copy": "从眼前最重要的功课开始，为下一份文本、作业或考试做好准备。",
   "hero.fact.subjects.title": "五门学科",
   "hero.fact.subjects.copy": "历史、英文、哲学、媒体素养与社会研究",
-  "hero.fact.time.title": "九十分钟",
+  "hero.fact.time.title": "80 分钟",
   "hero.fact.time.copy": "阅读、讨论、练习与回馈",
   "hero.fact.routes.title": "弹性路线",
   "hero.fact.routes.copy": "OSSD、IB、AP、自主研究与大学申请",
@@ -2226,21 +2235,22 @@ const LEIZU_SIMPLIFIED_CHINESE_REVAMP_COPY = {
   "catalogue.note": "可筛选森林年、IB 文凭或 OSSD 的课程。",
   "sessions.num": "iv. 课堂节奏",
   "sessions.title": "留出足够时间思考",
-  "sessions.p1": "多数课堂通过 Google Meet 在线进行。九十分钟足以完成阅读、讨论、练习，并留下清楚的下一步。",
+  "sessions.p1": "多数课堂通过 Google Meet 在线进行。80 分钟足以完成阅读、讨论、练习，并留下清楚的下一步。",
   "plans.num": "v. 选择开始方式",
   "plans.title": "选择适合你的起点",
   "plans.p1": "可以从一个短期方案开始，创建一学期的固定节奏，或选择森林年。每条路线都由同一份咨询表格开始，让方案适合眼前这位学生。",
   "tier.starter.name": "起步方案",
-  "tier.starter.unit": "/ 每堂",
-  "tier.starter.desc": "一门学科四堂九十分钟课，于一个月内使用。第一堂可退款。",
+  "tier.starter.unit": "加元／整套",
+  "tier.starter.desc": "选一门科目，一个月内上九堂付费课，每堂 80 分钟。报名前另有一堂免费试课。",
   "tier.starter.b1": "一门学科，由你选择",
-  "tier.starter.b2": "Google Meet 九十分钟课堂",
-  "tier.starter.b3": "起始评估",
-  "tier.starter.b4": "第一堂可退款",
+  "tier.starter.b2": "Google Meet 80 分钟课堂",
+  "tier.starter.b3": "入学评估与学生书面报告",
+  "tier.starter.b4": "第一堂付费课可退款",
   "tier.starter.cta": "开始起步方案",
+  "tier.starter.trial": "申请免费试课",
   "tier.term.name": "学期方案",
-  "tier.term.unit": "/ 三个月",
-  "tier.term.desc": "第一个月 $200，接下来两个月各 $100。每周一堂，专注一门学科。",
+  "tier.term.unit": "首三个月合计",
+  "tier.term.desc": "报名时收取 200 加元，之后每月收取 100 加元，直到取消为止。每周上一堂课，专注一门科目。",
   "tier.term.b1": "五门学科任选",
   "tier.term.b2": "考试准备、OSSD、IB 与 AP",
   "tier.term.b3": "每堂后提供笔记",
@@ -2250,13 +2260,13 @@ const LEIZU_SIMPLIFIED_CHINESE_REVAMP_COPY = {
   "tier.forest.best": "最佳价值",
   "tier.forest.found": "创始价格",
   "tier.forest.pay": "付款方式",
-  "tier.forest.pay.upfront": "一次付清",
-  "tier.forest.pay.two": "分两期付款",
-  "tier.forest.pay.term": "按学期付款",
+  "tier.forest.pay.upfront": "按年付款",
+  "tier.forest.pay.two": "每六个月付款",
+  "tier.forest.pay.term": "每三个月付款",
   "tier.forest.pay.monthly": "按月付款",
-  "tier.forest.unit.upfront": "一次付清",
+  "tier.forest.unit.upfront": "每年",
   "tier.forest.save.upfront": "省下 $2,400",
-  "tier.forest.sub.upfront": "全年度一次付清。按月付款总额为 $10,800。",
+  "tier.forest.sub.upfront": "每年扣款一次，直至取消。若选月付，十二个月合计 10,800 加元。",
   "tier.forest.b1": "全年约 80 至 100 堂课",
   "tier.forest.b2": "涵盖五门学科",
   "tier.forest.b3": "考试准备、OSSD、IB 与 AP",
@@ -2295,7 +2305,7 @@ const LEIZU_SIMPLIFIED_CHINESE_REVAMP_COPY = {
   "access.title": "每位学生都应有进入的路",
   "start.num": "ix. 开始",
   "start.title": "从一份表格开始",
-  "start.p1": "选择方案、勾选需要的课程，或直接提出问题。Agora 提供免费课堂，让学生在报名前先感受这里的学习方式。",
+  "start.p1": "您可以申请免费试课、选择方案或提出问题，也可以参加 Agora 的免费公开研讨会。",
   "consultation.aria": "通过 Agora 参加免费课堂",
   "contact.chinese.title": "中文咨询服务",
   "contact.chinese.cta": "预约中文咨询",
@@ -2389,7 +2399,7 @@ const LEIZU_PERSIAN_REVAMP_COPY = {
   "hero.aside.copy": "از کاری که اکنون پیش روی شماست شروع کنید و برای گام بعدی آماده‌تر بروید.",
   "hero.fact.subjects.title": "پنج درس",
   "hero.fact.subjects.copy": "تاریخ، انگلیسی، فلسفه، سواد رسانه‌ای و مطالعات اجتماعی",
-  "hero.fact.time.title": "نود دقیقه",
+  "hero.fact.time.title": "۸۰ دقیقه",
   "hero.fact.time.copy": "خواندن، گفت‌وگو، تمرین و بازخورد",
   "hero.fact.routes.title": "مسیرهای منعطف",
   "hero.fact.routes.copy": "OSSD، IB، AP، مطالعهٔ مستقل و درخواست دانشگاه",
@@ -2408,21 +2418,22 @@ const LEIZU_PERSIAN_REVAMP_COPY = {
   "catalogue.note": "فهرست را برای سال جنگل، دیپلم IB یا کار OSSD فیلتر کنید.",
   "sessions.num": "iv. ریتم جلسات",
   "sessions.title": "زمان کافی برای فکر کردن",
-  "sessions.p1": "بیشتر جلسات از راه Google Meet برگزار می‌شوند. نود دقیقه به خواندن، گفت‌وگو، تمرین و یک گام بعدی روشن فرصت کافی می‌دهد.",
+  "sessions.p1": "بیشتر جلسات از راه Google Meet برگزار می‌شوند. ۸۰ دقیقه به خواندن، گفت‌وگو، تمرین و یک گام بعدی روشن فرصت کافی می‌دهد.",
   "plans.num": "v. آغاز با یک طرح",
   "plans.title": "راه شروع خود را انتخاب کنید",
   "plans.p1": "با یک بستهٔ متمرکز شروع کنید، یک ترم کار منظم بسازید یا سال جنگل را انتخاب کنید. هر مسیر با یک فرم آغاز می‌شود تا طرح با دانش‌آموز روبه‌رو هماهنگ باشد.",
   "tier.starter.name": "بستهٔ آغاز",
-  "tier.starter.unit": "/ هر جلسه",
-  "tier.starter.desc": "چهار جلسهٔ نوددقیقه‌ای در یک درس که باید در یک ماه استفاده شوند. جلسهٔ اول قابل بازپرداخت است.",
+  "tier.starter.unit": "دلار کانادا برای کل بسته",
+  "tier.starter.desc": "نه جلسهٔ ۸۰ دقیقه‌ای با شهریه در یک درس، طی یک ماه. پیش از ثبت‌نام می‌توانید یک جلسهٔ آزمایشی رایگان هم داشته باشید.",
   "tier.starter.b1": "یک درس، انتخاب شما",
-  "tier.starter.b2": "جلسه‌های نوددقیقه‌ای در Google Meet",
-  "tier.starter.b3": "ارزیابی آغازین",
-  "tier.starter.b4": "بازپرداخت جلسهٔ اول",
+  "tier.starter.b2": "جلسه‌های ۸۰ دقیقه‌ای در Google Meet",
+  "tier.starter.b3": "ارزیابی اولیه و گزارش کتبی پیشرفت دانش‌آموز",
+  "tier.starter.b4": "هزینهٔ نخستین جلسهٔ پولی قابل بازپرداخت است",
   "tier.starter.cta": "بسته را آغاز کنید",
+  "tier.starter.trial": "درخواست کلاس آزمایشی رایگان",
   "tier.term.name": "ترم",
-  "tier.term.unit": "/ سه ماه",
-  "tier.term.desc": "۲۰۰ دلار در ماه اول و سپس ۱۰۰ دلار در هر یک از دو ماه بعد. جلسه‌های هفتگی در یک درس.",
+  "tier.term.unit": "برای سه ماه نخست",
+  "tier.term.desc": "هنگام ثبت‌نام ۲۰۰ دلار و پس از آن هر ماه ۱۰۰ دلار تا زمان لغو اشتراک. این طرح شامل کلاس هفتگی در یک درس است.",
   "tier.term.b1": "هر یک از پنج درس",
   "tier.term.b2": "آمادگی آزمون، OSSD، IB و AP",
   "tier.term.b3": "یادداشت پس از هر جلسه",
@@ -2432,13 +2443,13 @@ const LEIZU_PERSIAN_REVAMP_COPY = {
   "tier.forest.best": "بهترین ارزش",
   "tier.forest.found": "نرخ آغازین",
   "tier.forest.pay": "روش پرداخت",
-  "tier.forest.pay.upfront": "یکجا",
-  "tier.forest.pay.two": "دو پرداخت",
-  "tier.forest.pay.term": "هر ترم",
+  "tier.forest.pay.upfront": "سالانه",
+  "tier.forest.pay.two": "هر شش ماه",
+  "tier.forest.pay.term": "هر سه ماه",
   "tier.forest.pay.monthly": "ماهانه",
-  "tier.forest.unit.upfront": "یکجا",
+  "tier.forest.unit.upfront": "در سال",
   "tier.forest.save.upfront": "۲۴۰۰ دلار صرفه‌جویی",
-  "tier.forest.sub.upfront": "یک پرداخت برای کل سال. مجموع پرداخت ماهانه ۱۰٬۸۰۰ دلار است.",
+  "tier.forest.sub.upfront": "تا زمان لغو اشتراک، سالی یک بار پرداخت می‌شود. مجموع دوازده پرداخت ماهانه ۱۰٬۸۰۰ دلار است.",
   "tier.forest.b1": "حدود ۸۰ تا ۱۰۰ جلسه در طول سال",
   "tier.forest.b2": "هر پنج درس",
   "tier.forest.b3": "آمادگی آزمون، OSSD، IB و AP",
@@ -2477,7 +2488,7 @@ const LEIZU_PERSIAN_REVAMP_COPY = {
   "access.title": "مطالعهٔ جدی باید در دسترس بماند",
   "start.num": "ix. از اینجا شروع کنید",
   "start.title": "با یک پیام روشن آغاز کنید",
-  "start.p1": "یک طرح انتخاب کنید، درس‌های مهم را برگزینید یا پرسش خود را بفرستید. آگورا برای کسانی که می‌خواهند پیش از ثبت‌نام کار را ببینند، یک کلاس رایگان دارد.",
+  "start.p1": "درخواست کلاس آزمایشی رایگان بدهید، بسته‌ای انتخاب کنید یا پرسش خود را بفرستید. می‌توانید در سمینار عمومی و رایگان آگورا هم شرکت کنید.",
   "consultation.aria": "پیوستن به کلاس رایگان از راه آگورا",
   "contact.chinese.title": "خدمات مشاورهٔ چینی",
   "contact.chinese.cta": "رزرو مشاورهٔ چینی",
@@ -2711,9 +2722,6 @@ const eslAutoSelected = new Set();
 //   Online + Paper:                 IMPOSSIBLE, auto-uncheck enforced
 const inPersonFlagged = new Set();
 const paperFlagged = new Set();
-const ONLINE_DISCOUNT_PCT = 5;     // applied per session when course is online (default)
-const IN_PERSON_FEE_PER_SESSION = 5;  // dollars added per session for in-person courses
-const PAPER_FEE_PER_SESSION = 5;   // dollars added per session for paper-flagged courses (in-person only)
 
 // N17 - ESL Intensive state. The eslIntensive course (e6) is unique: it has goals
 // the user selects. Each goal is a target the intensive prepares for.
@@ -2754,71 +2762,12 @@ function saveCartState(){
 })();
 const ESL_DEEP_MASTERY_SESSIONS = 14;
 
-const TOTAL_COURSES = Object.values(COURSES).reduce((s,p)=>s+p.courses.length,0);
-const SESSIONS_PER_COURSE = 3;
 function getLang(){return document.documentElement.getAttribute('data-lang')||'en';}
 function L(o){const l=getLang();return o[l]||o.en;}
-
-function getDiscountPct(n){if(n<=1)return 0;if(n===2)return 15;if(n===3)return 17;if(n===4)return 19;if(n===5)return 21;if(n===6)return 22;if(n===7)return 23;if(n<=10)return 25;if(n<=13)return 27;if(n<=16)return 29;return 30;}
-
-function calculatePricing(n){
-  const sess = n * SESSIONS_PER_COURSE;
-  const lang = getLang();
-  const tierWord = {en:'courses',zh:'門課',zhs:'门课',fa:'درس',fr:'cours'}[lang];
-  const sessWord = {en:'sessions',zh:'節',zhs:'节',fa:'جلسه',fr:'séances'}[lang];
-  if(n===0) return {sessions:0,total:0,tier:I18N[lang]['panel.empty'],strike:null,savedPct:0,savedAmt:0,flagship:false,paperFee:0,inPersonFee:0,onlineDiscount:0,onlineCount:0,inPersonCount:0,paperCount:0};
-  
-  // Count flag distribution across selected courses
-  const selectedIds = Array.from(selected);
-  const inPersonCount = selectedIds.filter(id => inPersonFlagged.has(id)).length;
-  const onlineCount = n - inPersonCount;
-  const paperCount = selectedIds.filter(id => paperFlagged.has(id)).length;
-  
-  // Per-session add-ons aggregated across courses
-  const inPersonFee = inPersonCount * SESSIONS_PER_COURSE * IN_PERSON_FEE_PER_SESSION;
-  const paperFee = paperCount * SESSIONS_PER_COURSE * PAPER_FEE_PER_SESSION;
-  
-  // Forest Year flagship branch
-  if(n>=TOTAL_COURSES-2){
-    const flagshipBase = 8400;
-    // Online discount applies only to the proportion of sessions that are online
-    const onlineSessionPct = sess > 0 ? onlineCount / n : 0;
-    const flagshipOnlineDiscount = Math.round(flagshipBase * onlineSessionPct * (ONLINE_DISCOUNT_PCT/100) / 5) * 5;
-    const flagshipTotal = flagshipBase - flagshipOnlineDiscount + inPersonFee + paperFee;
-    const flagshipStrike = 10800;
-    const flagshipSaved = flagshipStrike - flagshipTotal;
-    return {sessions:sess,total:flagshipTotal,tier:'森林・私塾',strike:flagshipStrike,savedPct:Math.round(flagshipSaved/flagshipStrike*100),savedAmt:flagshipSaved,flagship:true,paperFee,inPersonFee,onlineDiscount:flagshipOnlineDiscount,onlineCount,inPersonCount,paperCount};
-  }
-  
-  const baseRate = 86.25;
-  const fullPrice = sess * baseRate;
-  const dPct = getDiscountPct(n);
-  let total, strike, savedAmt, savedPct;
-  if(n===1){total=225;strike=null;savedAmt=0;savedPct=0;}
-  else{total=Math.round(fullPrice*(1-dPct/100)/5)*5;strike=total<fullPrice?fullPrice:null;savedAmt=strike?strike-total:0;savedPct=strike?Math.round((savedAmt/strike)*100):0;}
-  
-  // Per-course online discount: 5% off the proportion of sessions that are online
-  const baseAfterBundleDiscount = total;
-  const onlineSessions = onlineCount * SESSIONS_PER_COURSE;
-  const perSessionAfterBundle = sess > 0 ? baseAfterBundleDiscount / sess : 0;
-  const onlineDiscount = Math.round(onlineSessions * perSessionAfterBundle * (ONLINE_DISCOUNT_PCT/100) / 5) * 5;
-  
-  total = baseAfterBundleDiscount - onlineDiscount + inPersonFee + paperFee;
-  
-  // Recompute strike/savings to reflect the online discount
-  if(onlineDiscount > 0){
-    if(!strike) strike = baseAfterBundleDiscount + inPersonFee + paperFee;
-    savedAmt = strike - total;
-    savedPct = Math.round((savedAmt/strike)*100);
-  }
-  
-  return {sessions:sess,total,tier:n+' '+tierWord+' · '+sess+' '+sessWord,strike,savedPct,savedAmt,flagship:false,paperFee,inPersonFee,onlineDiscount,onlineCount,inPersonCount,paperCount};
-}
 
 function buildBookingMailto(){
   const lang = getLang();
   const n = selected.size;
-  const pricing = calculatePricing(n);
   if(n === 0){
     return 'mailto:saulnassau@protonmail.com?subject=' + encodeURIComponent('Leizu Academy inquiry');
   }
@@ -2826,8 +2775,6 @@ function buildBookingMailto(){
   // Build body listing each selected course; mark ESL, paper, and in-person flags
   const courseLines = [];
   const eslFlaggedNames = [];
-  const paperFlaggedNames = [];
-  const inPersonFlaggedNames = [];
   Object.entries(COURSES).forEach(([key,pillar])=>{
     pillar.courses.forEach(c=>{
       if(selected.has(c.id)){
@@ -2837,8 +2784,6 @@ function buildBookingMailto(){
         const paperMark = paperFlagged.has(c.id) ? ' [Paper]' : '';
         courseLines.push('· ' + L(c.name) + codes + venueMark + eslMark + paperMark);
         if(eslSelected.has(c.id)) eslFlaggedNames.push(L(c.name));
-        if(paperFlagged.has(c.id)) paperFlaggedNames.push(L(c.name));
-        if(inPersonFlagged.has(c.id)) inPersonFlaggedNames.push(L(c.name));
       }
     });
   });
@@ -2848,13 +2793,6 @@ function buildBookingMailto(){
     zh: ["您好 Saul，","","我想預約初次諮詢。我感興趣的課程如下："],
     zhs: ["您好 Saul，","","我想预约初次咨询。我感兴趣的课程如下："],
     fa: ["سلام ساول،","","می‌خواهم یک مشاوره اولیه برنامه‌ریزی کنم. موارد مورد علاقه من:"]
-  };
-  const totalLineByLang = {
-    en: 'Indicative total: ' + (pricing.strike ? '$' + pricing.strike.toLocaleString() + ' → ' : '') + '$' + pricing.total.toLocaleString() + (pricing.savedAmt ? ' (save $' + pricing.savedAmt.toLocaleString() + ', ' + pricing.savedPct + '%)' : ''),
-    fr: 'Total indicatif: ' + (pricing.strike ? pricing.strike.toLocaleString() + ' $ → ' : '') + pricing.total.toLocaleString() + ' $' + (pricing.savedAmt ? ' (économie de ' + pricing.savedAmt.toLocaleString() + ' $, ' + pricing.savedPct + '%)' : ''),
-    zh: '預估總額：' + (pricing.strike ? '$' + pricing.strike.toLocaleString() + ' → ' : '') + '$' + pricing.total.toLocaleString() + (pricing.savedAmt ? '（省 $' + pricing.savedAmt.toLocaleString() + '，' + pricing.savedPct + '%）' : ''),
-    zhs: '预估总额：' + (pricing.strike ? '$' + pricing.strike.toLocaleString() + ' → ' : '') + '$' + pricing.total.toLocaleString() + (pricing.savedAmt ? '（省 $' + pricing.savedAmt.toLocaleString() + '，' + pricing.savedPct + '%）' : ''),
-    fa: 'مجموع تقریبی: ' + (pricing.strike ? '$' + pricing.strike.toLocaleString() + ' ← ' : '') + '$' + pricing.total.toLocaleString()
   };
   const proposeLineByLang = {
     en: 'I would like to propose: [your time here]',
@@ -2867,7 +2805,6 @@ function buildBookingMailto(){
     en: 'Thank you,', fr: 'Merci,', zh: '謝謝。', zhs: '谢谢。', fa: 'با تشکر،'
   };
   const intro = introByLang[lang] || introByLang.en;
-  const totalLine = totalLineByLang[lang] || totalLineByLang.en;
   const proposeLine = proposeLineByLang[lang] || proposeLineByLang.en;
   const close = closeByLang[lang] || closeByLang.en;
   // Build ESL line if any courses have the ESL register flagged
@@ -2879,31 +2816,6 @@ function buildBookingMailto(){
     fa: 'حالت ESL برای این درس‌ها: ' + eslFlaggedNames.join('، ')
   };
   const eslLine = eslFlaggedNames.length > 0 ? (eslSummaryByLang[lang] || eslSummaryByLang.en) : null;
-  // Paper, in-person, and online-discount summary lines
-  const paperSummaryByLang = {
-    en: 'Paper materials requested for: ' + paperFlaggedNames.join(', ') + ' (+$' + pricing.paperFee + ' total). Note: paper materials require in-person sessions in Toronto.',
-    fr: 'Supports papier demandés pour: ' + paperFlaggedNames.join(', ') + ' (+' + pricing.paperFee + ' $ au total). Remarque: les supports papier nécessitent des séances en personne à Toronto.',
-    zh: '以下課程使用紙本材料：' + paperFlaggedNames.join('、') + '（+$' + pricing.paperFee + '）。注意：紙本僅限多倫多面授。',
-    zhs: '以下课程使用纸本材料：' + paperFlaggedNames.join('、') + '（+$' + pricing.paperFee + '）。注意：纸本仅限多伦多面授。',
-    fa: 'مواد کاغذی برای این دروس: ' + paperFlaggedNames.join('، ') + ' (+$' + pricing.paperFee + ').'
-  };
-  const inPersonSummaryByLang = {
-    en: 'In-person Toronto sessions for: ' + inPersonFlaggedNames.join(', ') + ' (+$' + pricing.inPersonFee + ' total).',
-    fr: 'Séances en personne à Toronto pour: ' + inPersonFlaggedNames.join(', ') + ' (+' + pricing.inPersonFee + ' $ au total).',
-    zh: '以下課程於多倫多面授：' + inPersonFlaggedNames.join('、') + '（+$' + pricing.inPersonFee + '）。',
-    zhs: '以下课程于多伦多面授：' + inPersonFlaggedNames.join('、') + '（+$' + pricing.inPersonFee + '）。',
-    fa: 'جلسات حضوری تورنتو برای: ' + inPersonFlaggedNames.join('، ') + ' (+$' + pricing.inPersonFee + ').'
-  };
-  const onlineDiscountByLang = {
-    en: 'Online discount applied: -$' + pricing.onlineDiscount + ' (5% off ' + pricing.onlineCount + ' online ' + (pricing.onlineCount === 1 ? 'course' : 'courses') + ').',
-    fr: 'Remise en ligne appliquée: -' + pricing.onlineDiscount + ' $ (5% sur ' + pricing.onlineCount + ' cours en ligne).',
-    zh: '線上折扣已套用：-$' + pricing.onlineDiscount + '（' + pricing.onlineCount + ' 門線上課程享 5% 折扣）。',
-    zhs: '线上折扣已套用：-$' + pricing.onlineDiscount + '（' + pricing.onlineCount + ' 门线上课程享 5% 折扣）。',
-    fa: 'تخفیف آنلاین: -$' + pricing.onlineDiscount + ' (۵٪ روی ' + pricing.onlineCount + ' درس آنلاین).'
-  };
-  const paperLine = paperFlaggedNames.length > 0 ? (paperSummaryByLang[lang] || paperSummaryByLang.en) : null;
-  const inPersonLine = inPersonFlaggedNames.length > 0 ? (inPersonSummaryByLang[lang] || inPersonSummaryByLang.en) : null;
-  const onlineLine = pricing.onlineDiscount > 0 ? (onlineDiscountByLang[lang] || onlineDiscountByLang.en) : null;
   // N17 - ESL Intensive line: included only if e6 ESL Intensive is in the cart
   let eslIntensiveLine = null;
   const eslIntensiveSelected = Object.values(COURSES).some(p => p.courses.some(c => c.eslIntensive && selected.has(c.id)));
@@ -2952,10 +2864,6 @@ function buildBookingMailto(){
     '',
     ...courseLines,
     '',
-    totalLine,
-    ...(onlineLine ? ['', onlineLine] : []),
-    ...(inPersonLine ? ['', inPersonLine] : []),
-    ...(paperLine ? ['', paperLine] : []),
     ...(eslLine ? ['', eslLine] : []),
     ...(eslIntensiveLine ? ['', eslIntensiveLine] : []),
     '',
@@ -3194,11 +3102,11 @@ function renderBuilding(){
   const onlineLabel = {en:'ONLINE',zh:'線上',zhs:'线上',fa:'آنلاین',fr:'EN LIGNE'}[lang];
   const inPersonLabel = {en:'IN PERSON',zh:'面授',zhs:'面授',fa:'حضوری',fr:'EN PERSONNE'}[lang];
   const onlineTooltip = {
-    en:'Online over Google Meet. 5% off this course. Click to switch to in-person Toronto.',
-    zh:'線上 Google Meet 上課。此課程享 5% 折扣。點擊改為多倫多面授。',
-    zhs:'线上 Google Meet 上课。此课程享 5% 折扣。点击改为多伦多面授。',
-    fa:'آنلاین روی Google Meet. ۵٪ تخفیف. کلیک برای حضوری در تورنتو.',
-    fr:'En ligne sur Google Meet. 5% de remise sur ce cours. Cliquez pour passer en personne à Toronto.'
+    en:'Online over Google Meet. Published plan prices include the online rate. Click to switch to in-person Toronto.',
+    zh:'線上 Google Meet 上課。方案價格已包含線上優惠。點擊改為多倫多面授。',
+    zhs:'线上 Google Meet 上课。方案价格已包含线上优惠。点击改为多伦多面授。',
+    fa:'آنلاین روی Google Meet. نرخ آنلاین در مبلغ طرح لحاظ شده است. کلیک برای حضوری در تورنتو.',
+    fr:'En ligne sur Google Meet. Les tarifs affichés comprennent déjà le tarif en ligne. Cliquez pour passer en personne à Toronto.'
   }[lang];
   const inPersonTooltip = {
     en:'In-person in Toronto. +$5 per session. Click to switch back to online.',
@@ -3745,16 +3653,16 @@ document.addEventListener('click', (event) => {
 const ESL_TEXT = {
   // gap-fill: prose blocks that were missing a simplified-English version
   'masthead.sub': '嫘祖 (Leizu) was the wife of the Yellow Emperor. People say she taught the world how to make silk. The school is named after her. Its method comes from the same patience.',
-  'consultation.desc': 'Leizu has no paid trial class. Instead, come to the Agora. The Agora is a free seminar. Anyone can come. It shows you how we work. Read the text first. Then come.',
+  'consultation.desc': "The Agora is a free public seminar. Read the text and join the discussion.",
   'fmt.private.desc': 'One student and one teacher. The whole session is for that one student. New students begin here.',
-  'fmt.seminar.desc': 'A small group of students with one teacher. They read the same text together. It costs less than half the price of a private session. You can join after 20 to 40 private sessions, when you are ready.',
+  'fmt.seminar.desc': 'A small group of students with one teacher. They read the same text together. It costs half the price of a private session. You can join after 20 to 40 private sessions, when you are ready.',
   'policy.p1': 'You can cancel or change a session for free up to 24 hours before it starts. Less than 24 hours before, you cannot get your money back. This is because the teacher kept that hour for you and cannot fill it again. If you are on the Forest Year plan, you can cancel anytime.',
   'policy.p2': 'One time each term, every family may cancel late with no problem. If a teacher cancels for any reason, you get all your money back.',
   // Threshold + main intro
   'ch1.title': 'The program',
   'ch1.p1': 'Leizu Academy teaches five subjects as one curriculum. Philosophy. History. English. Social studies. media literacy. We teach them together because they all ask the same kinds of questions.',
   'ch1.p2': '一箭雙鵰. "One lesson, several kinds of work." Each session does two jobs at once. A history session reads a primary source AND improves English. The arrow is the seminar method. The birds are what the student needs: school work, university applications, or clearer thinking.',
-  'ch1.p3': `Each session is about 90 minutes long. There are two parts. The first part is 40 to 45 minutes of work. Then there is a break for 5 to 10 minutes. Then there is a second part, 40 to 45 minutes more of work. The break is important. It gives your mind time to rest. We meet online over Google Meet. Most students meet once a week during the school year. Some students take more sessions before exams or before a school project is due.`,
+  'ch1.p3': `Each session is about 80 minutes long. There are two parts. The first part is 35 minutes of work. Then there is a break for 5 to 10 minutes. Then there is a second part, 35 minutes more of work. The break is important. It gives your mind time to rest. We meet online over Google Meet. Most students meet once a week during the school year. Some students take more sessions before exams or before a school project is due.`,
 
   // Five elements
   'ch2.title': 'The five elements',
@@ -3767,11 +3675,11 @@ const ESL_TEXT = {
   // ESL Intensive (chapter iv), kept simple but acknowledges its own subject
   // Format (chapter v)
   'ch5.title': 'How sessions run',
-  'ch5.p1': `Sessions run online over Google Meet. Each session has two parts. Part one: 40 to 45 minutes of work. Then a break for 5 to 10 minutes. Then part two: another 40 to 45 minutes of work. The whole session is about 90 minutes. The break helps your brain rest before the second half. Most students meet once a week during the school year. Before a big exam or school deadline, students take more sessions in a short time. There are two formats: one-on-one (just you and the teacher) and seminar (a small group). New students start with one-on-one sessions.`,
+  'ch5.p1': `Sessions run online over Google Meet. Each session has two parts. Part one: 35 minutes of work. Then a break for 5 to 10 minutes. Then part two: another 35 minutes of work. The whole session is about 80 minutes. The break helps your brain rest before the second half. Most students meet once a week during the school year. Before a big exam or school deadline, students take more sessions in a short time. There are two formats: one-on-one (just you and the teacher) and seminar (a small group). New students start with one-on-one sessions.`,
 
   // Pricing (chapter vi)
   'ch6.title': 'Pricing',
-  'ch6.p1': 'Each course is 3 sessions of work. You pay in blocks of 4 sessions so the extra session carries over. The more courses you choose, the lower the price for each session. After 20 to 40 sessions of one-on-one work, students unlock the seminar tier. The seminar tier is a small group. The price for each session is lower in the seminar tier. The full year of study is called the Forest Year (one-on-one) or the Seminar Year (small group).',
+  'ch6.p1': 'Each course is 3 sessions of work. The more courses you choose, the lower the price for each session. After 20 to 40 sessions of one-on-one work, students unlock the seminar tier. The seminar tier is a small group. The price for each session is lower in the seminar tier. The full year of study is called the Forest Year (one-on-one) or the Seminar Year (small group).',
 
   // Teachers (chapter vii)
   'ch7.title': 'Teachers',
@@ -3782,7 +3690,7 @@ const ESL_TEXT = {
   // FAQ
   'ch.faq.title': 'Common questions',
   'faq.q1': 'How do sessions work?',
-  'faq.a1': 'Each session is about 90 minutes long. It has two parts. Part one: 40 to 45 minutes. Then a break: 5 to 10 minutes. Then part two: 40 to 45 minutes more. We meet on Google Meet. The link is sent to your email when you book. You do not need to install anything. Click the link at the start time.',
+  'faq.a1': 'Each session is about 80 minutes long. It has two parts. Part one: 35 minutes. Then a break: 5 to 10 minutes. Then part two: 35 minutes more. We meet on Google Meet. The link is sent to your email when you book. You do not need to install anything. Click the link at the start time.',
   'faq.q2': 'Online or in person?',
   'faq.a2': 'Online by default. In-person is possible in Toronto for ongoing students. We talk about it after the first few online sessions.',
   'faq.q3': 'What ages do you teach?',
@@ -3796,7 +3704,7 @@ const ESL_TEXT = {
   'faq.q7': 'What if I have to miss a session?',
   'faq.a7': '<a href="/leizu/policies/">Read the current cancellation and rescheduling policy before payment.</a>',
   'faq.q8': 'How do I pay?',
-  'faq.a8': 'All major credit and debit cards, through Stripe. You pay before the first session. Receipts come by email automatically.',
+  'faq.a8': "Pay by credit or debit card through Stripe before the first paid lesson. Receipts arrive by email. The trial class is free.",
   'faq.q9': 'Are the courses for school credit?',
   'faq.a9': 'Some courses match the Ontario OSSD curriculum and the IB Diploma. The OSSD-matched courses help with school credit work. They do not give credit themselves. Your school does that. The seminar and other courses are for the work, not for credit.',
   'faq.q10': 'Do you teach ESL students?',
@@ -3824,7 +3732,7 @@ const ESL_TEXT = {
   'tier2.detail': 'For students who want more sessions but not a full set.',
   'tier3.detail': 'A full term of work with one teacher.',
   'tier4.detail': 'A full year of one-on-one work. Twice a week, all five subjects. At the end of the year, the student gets a written report of their progress.',
-  'tier5.detail': 'For students who finished at least 20 one-on-one sessions. Same yearly work, but in a small group. The price for each session is less than half because the teacher reaches more students at once.',
+  'tier5.detail': 'For students who finished at least 20 one-on-one sessions. Same yearly work, but in a small group. The price for each session is half because the teacher reaches more students at once.',
   'tier5.gate': 'Unlocks after 20 to 40 one-on-one sessions',
 
   // Route selector
@@ -4472,15 +4380,39 @@ try {
 const observer = new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting) e.target.classList.add('in');});},{threshold:0.1,rootMargin:'0px 0px -80px 0px'});
 document.querySelectorAll('.chapter-prose,.elements-grid,.tiers,.format-grid,.policy-block,.teacher-cta-small,.contact-block,.chapter-title,.chapter-num').forEach(el=>{el.classList.add('reveal');observer.observe(el);});
 </script>
-<script src="/leizu/payment-config.js?v=cl95"></script>
-<script src="/leizu/booking-button.js?v=sha256-255a2246fd97"></script>
+<script src="/leizu/payment-config.js?v=20261203-offers"></script>
+<script src="/leizu/booking-button.js?v=sha256-d2caf174d528"></script>
 <script>
 (function(){
   var shapes={
-    upfront:{price:"$8,400",save:2400,key:"forest_year_upfront",copy:{en:{unit:"up front",sub:"One payment for the whole year, against $10,800 paid monthly.",save:"save $2,400"},fr:{unit:"en un versement",sub:"Un paiement pour toute l’année, contre 10 800 $ au total par paiements mensuels.",save:"économie de 2 400 $"},zh:{unit:"一次付清",sub:"全年一次付款，相較每月付款總額 $10,800。",save:"省 $2,400"},zhs:{unit:"一次付清",sub:"全年一次付款，相较每月付款总额 $10,800。",save:"省 $2,400"},fa:{unit:"پرداخت یکجا",sub:"یک پرداخت برای کل سال، در مقایسه با ۱۰٬۸۰۰ دلار در پرداخت‌های ماهانه.",save:"۲٬۴۰۰ دلار صرفه‌جویی"}}},
-    two:{price:"$4,700",save:1400,key:"forest_year_two",copy:{en:{unit:"× 2 payments",sub:"Half now, half mid-year. $9,400 in total, against $10,800 monthly.",save:"save $1,400"},fr:{unit:"× 2 versements",sub:"Une moitié maintenant et l’autre au milieu de l’année. 9 400 $ au total, contre 10 800 $ par paiements mensuels.",save:"économie de 1 400 $"},zh:{unit:"分兩期付款",sub:"現在付一半，年中再付一半。總計 $9,400，相較每月付款總額 $10,800。",save:"省 $1,400"},zhs:{unit:"分两期付款",sub:"现在付一半，年中再付一半。总计 $9,400，相较每月付款总额 $10,800。",save:"省 $1,400"},fa:{unit:"۲ پرداخت",sub:"نیمی اکنون و نیمی در میانهٔ سال. مجموع ۹٬۴۰۰ دلار، در مقایسه با ۱۰٬۸۰۰ دلار ماهانه.",save:"۱٬۴۰۰ دلار صرفه‌جویی"}}},
-    term:{price:"$3,300",save:900,key:"forest_year_term",copy:{en:{unit:"× 3 terms",sub:"One payment a term. $9,900 in total, against $10,800 monthly.",save:"save $900"},fr:{unit:"× 3 trimestres",sub:"Un paiement par trimestre. 9 900 $ au total, contre 10 800 $ par paiements mensuels.",save:"économie de 900 $"},zh:{unit:"分三學期付款",sub:"每學期付款一次。總計 $9,900，相較每月付款總額 $10,800。",save:"省 $900"},zhs:{unit:"分三学期付款",sub:"每学期付款一次。总计 $9,900，相较每月付款总额 $10,800。",save:"省 $900"},fa:{unit:"۳ پرداخت ترمی",sub:"هر ترم یک پرداخت. مجموع ۹٬۹۰۰ دلار، در مقایسه با ۱۰٬۸۰۰ دلار ماهانه.",save:"۹۰۰ دلار صرفه‌جویی"}}},
-    monthly:{price:"$900",save:0,key:"forest_year_monthly",copy:{en:{unit:"/ month",sub:"Twelve monthly payments, $10,800 across the year.",save:""},fr:{unit:"/ mois",sub:"Douze paiements mensuels, soit 10 800 $ sur l’année.",save:""},zh:{unit:"／月",sub:"十二期月付款，全年總計 $10,800。",save:""},zhs:{unit:"／月",sub:"十二期月付款，全年总计 $10,800。",save:""},fa:{unit:"/ ماه",sub:"دوازده پرداخت ماهانه، مجموعاً ۱۰٬۸۰۰ دلار در سال.",save:""}}}
+    upfront: {price: "$8,400", save: 2400, key: "forest_year_upfront", copy: {
+        en: {unit: "per year", sub: "Billed once a year until cancelled. Paying monthly for twelve months totals $10,800.", save: "save $2,400"},
+        fr: {unit: "par an", sub: "Facturation annuelle jusqu’à la résiliation. Douze paiements mensuels totalisent 10 800 $.", save: "économie de 2 400 $"},
+        zh: {unit: "每年", sub: "每年扣款一次，直至取消。若選月付，十二個月合計 10,800 加元。", save: "省 $2,400"},
+        zhs: {unit: "每年", sub: "每年扣款一次，直至取消。若选月付，十二个月合计 10,800 加元。", save: "省 $2,400"},
+        fa: {unit: "در سال", sub: "تا زمان لغو اشتراک، سالی یک بار پرداخت می‌شود. مجموع دوازده پرداخت ماهانه ۱۰٬۸۰۰ دلار است.", save: "۲٬۴۰۰ دلار صرفه‌جویی"}
+    }},
+    two: {price: "$4,700", save: 1400, key: "forest_year_two", copy: {
+        en: {unit: "every six months", sub: "Billed every six months until cancelled. Two payments cover twelve months and total $9,400.", save: "save $1,400"},
+        fr: {unit: "tous les six mois", sub: "Un paiement tous les six mois jusqu’à la résiliation. Deux paiements couvrent douze mois, pour un total de 9 400 $.", save: "économie de 1 400 $"},
+        zh: {unit: "每六個月", sub: "每六個月扣款一次，直至取消。十二個月收取兩次，共 9,400 加元。", save: "省 $1,400"},
+        zhs: {unit: "每六个月", sub: "每六个月扣款一次，直至取消。十二个月收取两次，共 9,400 加元。", save: "省 $1,400"},
+        fa: {unit: "هر شش ماه", sub: "تا زمان لغو اشتراک، هر شش ماه یک بار پرداخت می‌شود. مجموع دو پرداخت برای دوازده ماه ۹٬۴۰۰ دلار است.", save: "۱٬۴۰۰ دلار صرفه‌جویی"}
+    }},
+    term: {price: "$3,300", save: 0, key: "forest_year_term", copy: {
+        en: {unit: "every three months", sub: "Billed every three months until cancelled. Three payments total $9,900. Four payments across twelve months total $13,200.", save: ""},
+        fr: {unit: "tous les trois mois", sub: "Un paiement tous les trois mois jusqu’à la résiliation. Trois paiements totalisent 9 900 $. Sur douze mois, quatre paiements totalisent 13 200 $.", save: ""},
+        zh: {unit: "每三個月", sub: "每三個月扣款一次，直至取消。三次付款合計 9,900 加元，十二個月的四次付款合計 13,200 加元。", save: ""},
+        zhs: {unit: "每三个月", sub: "每三个月扣款一次，直至取消。三次付款合计 9,900 加元，十二个月的四次付款合计 13,200 加元。", save: ""},
+        fa: {unit: "هر سه ماه", sub: "تا زمان لغو اشتراک، هر سه ماه یک بار پرداخت می‌شود. سه پرداخت روی هم ۹٬۹۰۰ دلار و چهار پرداخت در دوازده ماه روی هم ۱۳٬۲۰۰ دلار است.", save: ""}
+    }},
+    monthly: {price: "$900", save: 0, key: "forest_year_monthly", copy: {
+        en: {unit: "per month", sub: "Billed monthly until cancelled. Twelve payments total $10,800.", save: ""},
+        fr: {unit: "par mois", sub: "Facturation mensuelle jusqu’à la résiliation. Douze paiements totalisent 10 800 $.", save: ""},
+        zh: {unit: "每月", sub: "每月扣款一次，直至取消。十二次付款合計 10,800 加元。", save: ""},
+        zhs: {unit: "每月", sub: "每月扣款一次，直至取消。十二次付款合计 10,800 加元。", save: ""},
+        fa: {unit: "در ماه", sub: "تا زمان لغو اشتراک، هر ماه پرداخت می‌شود. مجموع دوازده پرداخت ۱۰٬۸۰۰ دلار است.", save: ""}
+    }}
   };
   window.fySelect=function(k){
     var s=shapes[k]; if(!s){return;}
@@ -4503,9 +4435,15 @@ document.querySelectorAll('.chapter-prose,.elements-grid,.tiers,.format-grid,.po
 </script>
 <script src="/leizu/chrome-controls.js?v=20260628a" defer></script>
 <script src="/js/theme.js?v=cl91" defer></script>
-<script src="/js/mandala.js?v=sha256-b2b5c4a61b06" defer></script>
-<script src="/js/indra.js?v=sha256-b2b5c4a61b06" defer></script>
+<script src="/js/mandala.js?v=sha256-89805d143332" defer></script>
+<script src="/js/indra.js?v=sha256-89805d143332" defer></script>
 <script src="/js/footer.js?v=20260805-predeploy-audit" defer></script>
 <script defer src="/js/site-keyboard-enhancements.js?v=20260725-audit45"></script>
+<!-- page-epigraph:start -->
+<figure class="page-epigraph" lang="en" data-page-epigraph="teach">
+  <blockquote cite="https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_7">“The process is mutual; for men learn while they teach.”</blockquote>
+  <figcaption>Seneca · <a href="https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_7"><cite>Moral Letters to Lucilius</cite>, 7.8, trans. Richard M. Gummere</a></figcaption>
+</figure>
+<!-- page-epigraph:end -->
 </body>
 </html>

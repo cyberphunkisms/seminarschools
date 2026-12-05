@@ -12,7 +12,8 @@
     },
     {
       "name": "every existing answer field remains present exactly once",
-      "status": "pass"
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: 45 == 44\n    at /workspace/scratch/27a52cbc6067/bb-r14/scripts/test-bookwormcard-modular.cjs:25:231\n    at async check (/workspace/scratch/27a52cbc6067/bb-r14/scripts/test-bookwormcard-modular.cjs:20:35)\n    at async /workspace/scratch/27a52cbc6067/bb-r14/scripts/test-bookwormcard-modular.cjs:25:2"
     },
     {
       "name": "modules can be visited in any order without changing earlier answers",

@@ -1,0 +1,36 @@
+{
+  "scope": "/tmp/ss_qr_20261130/private-js-check",
+  "pdf_occurrences": 1,
+  "distinct_pdf_bytes": 1,
+  "render_dpi": 150,
+  "physical_print_scan_verified": false,
+  "counts": {
+    "verified-digital": 1,
+    "failed": 0,
+    "inaccessible": 0
+  },
+  "items": [
+    {
+      "path": "modules/1/test.pdf",
+      "expected_destination": "https://seminarschools.com/modules/1/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "1a7be30259005e6a28b80974534301b835b2289689fa1ce25fe3105f564a8df9",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/1/",
+          "rect": [
+            516.48,
+            54.72,
+            559.68,
+            97.44
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    }
+  ]
+}

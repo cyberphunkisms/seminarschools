@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "glob": "public/bookwormcard/qr-ouroboros-indra.png",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/assets/seminar-schools-print-qr.png",
+      "required": [
+        "https://seminarschools.com/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/*.pdf",
+      "required": [
+        "https://seminarschools.com/",
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "placement_required": [
+        "https://seminarschools.com/"
+      ],
+      "pages": [
+        1
+      ]
+    },
+    {
+      "glob": "public/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf",
+      "required": [
+        "https://seminarschools.com/",
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "placement_required": [
+        "https://seminarschools.com/"
+      ],
+      "pages": [
+        1
+      ]
+    },
+    {
+      "glob": "public/polymyth/notebook/*.pdf",
+      "required": [
+        "https://seminarschools.com/",
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "placement_required": [
+        "https://seminarschools.com/"
+      ],
+      "pages": [
+        1
+      ]
+    },
+    {
+      "glob": "public/*.pdf",
+      "required": [
+        "https://seminarschools.com/"
+      ]
+    }
+  ],
+  "expect": [
+    "public/assets/seminar-schools-print-qr.png",
+    "public/bookwormcard/qr-ouroboros-indra.png"
+  ],
+  "manifest_coverage": [
+    "public/*.pdf"
+  ],
+  "advisory_dpi_by_path": {
+    "public/bookwormcard/pdf/archive/bookwormcard-v21.pdf": [
+      150
+    ],
+    "public/bookwormcard/pdf/books/first-letters-v10.pdf": [
+      150
+    ],
+    "public/bookwormcard/pdf/books/first-letters-writing-edition.pdf": [
+      150
+    ],
+    "public/bookwormcard/pdf/books/illustrated-character-book-v26.pdf": [
+      150
+    ],
+    "public/bookwormcard/pdf/books/modular-adventure-book.pdf": [
+      150
+    ],
+    "public/bookwormcard/pdf/books/opening-preview.pdf": [
+      150
+    ],
+    "public/bookwormcard/return/card-back.pdf": [
+      150
+    ],
+    "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf": [
+      150
+    ],
+    "public/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf": [
+      150
+    ],
+    "public/saul/cv.pdf": [
+      150
+    ],
+    "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf": [
+      150
+    ],
+    "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-protonmail.pdf": [
+      150
+    ]
+  }
+}

@@ -25,24 +25,9 @@ const coherence = {
   title: 'Polymyth Coherence',
   desc: 'Blank Internal–Mezo–External assessment instrument with a model-neutral application protocol; case results remain separate.',
   category: 'framework',
-  in: 2,
-  out: 2,
 };
 if (existing) Object.assign(existing, coherence);
 else graph.nodes.push(coherence);
-
-const countUpdates = new Map([
-  ['/', {in: 23}],
-  ['/florilegium/', {in: 10}],
-  ['/marginalia/', {in: 8}],
-  ['/polymyth/methodologylist/', {in: 11, out: 8}],
-  ['/polymyth/sitemap/', {in: 14, out: 40}],
-  ['/polymyth/sitemap/graph/', {out: 39}],
-]);
-for (const node of graph.nodes) {
-  const update = countUpdates.get(node.id);
-  if (update) Object.assign(node, update);
-}
 
 const additions = [
   ['/polymyth/methodologylist/', coherenceId],
@@ -59,6 +44,13 @@ for (const [source, target] of additions) {
     seen.add(key);
   }
 }
+
+const counts = new Map(graph.nodes.map(node => [node.id, { in: 0, out: 0 }]));
+for (const edge of graph.edges) {
+  counts.get(edge.source).out++;
+  counts.get(edge.target).in++;
+}
+for (const node of graph.nodes) Object.assign(node, counts.get(node.id));
 
 graph.nodes.sort((left, right) => left.id.localeCompare(right.id));
 graph.edges.sort((left, right) => {

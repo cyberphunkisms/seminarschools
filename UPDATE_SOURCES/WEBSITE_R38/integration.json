@@ -1,0 +1,110 @@
+{
+  "release": "seminar-schools-r38-2026-12-03",
+  "predecessor": {
+    "release": "R37",
+    "bytes": 577694187,
+    "sha256": "a0268ad3414158e9d880258026739b418a7553bba5f45209f1271ca662638fb6"
+  },
+  "learning_modules": {
+    "lessons": 67,
+    "protected_pdfs": 201,
+    "named_routes": 85,
+    "subjects": 13,
+    "current_source": "UPDATE_SOURCES/MODULE_TIMELINE_R30",
+    "protected_http_rehearsal": true,
+    "class_denied_teacher_pdfs": 67,
+    "digital_scans": {
+      "numbered_pdfs": 201,
+      "pages": 1045,
+      "rendered_QR_checks": 2090,
+      "dpi": [
+        150,
+        300
+      ],
+      "unreadable_or_wrong_links": 0,
+      "sample_failures": [],
+      "physical_scan": false
+    },
+    "hosting": "The production build seals the current source with the existing host settings."
+  },
+  "grammar_logic": {
+    "stages": 5,
+    "issues": 85,
+    "activities": 1473,
+    "worksheet_and_reference_page_pdfs": 798,
+    "games": 12,
+    "public_course_files": 3293,
+    "separate_private_packs": 3,
+    "selection_errors": 0,
+    "student_identifying_records": "Removed from current site packaging. The private packs are separate."
+  },
+  "leizu": {
+    "currency": "CAD",
+    "starter_total": 480,
+    "paid_classes": 9,
+    "minutes_per_paid_class": 90,
+    "free_trials": 1,
+    "starting_assessment": true,
+    "student_report": true,
+    "existing_stripe_buttons": 6,
+    "hosted_starter_checkout_description": "Previously verified as four classes. External edit remains outstanding."
+  },
+  "polymythpersonalitytest": {
+    "website_version": "5.2",
+    "research_kit_version": "5.6",
+    "source_export": "UPDATE_SOURCES/POLYMYTH_PERSONALITY_SITE_5_2/Polymythpersonalitytest_Full_Export_site5_2.zip",
+    "source_export_sha256": "de18095fbb4244de2daf8cd172d497dbd876473967405ddb79012df7ddf6b111",
+    "supplied_runtime_files": 24,
+    "host_specific_runtime_changes": [
+      "public/polymythpersonalitytest/pilot/index.html",
+      "public/polymythpersonalitytest/pilot/archetypes.js"
+    ],
+    "installed_public_resources": 28,
+    "previous_editable_site_files_preserved": 206,
+    "previous_parent_site_files_preserved": 22,
+    "rollback_content": "UPDATE_SOURCES/POLYMYTH_PERSONALITY_SITE_5_2/Previous_personality_editions.zip",
+    "public_film_evidence": {
+      "scenario_rows": 240,
+      "statement_rows": 240,
+      "scene_examples": 42
+    },
+    "research_source_sha_files_verified": 211,
+    "previous_browser_storage": "Retains the prior storage key and supports the earlier test plans.",
+    "response_collection": "Disabled in the supplied configuration",
+    "release_status": "Packaged, not deployed"
+  },
+  "catalogue": {
+    "teaching": [
+      "/modules/",
+      "/moduletimeline/",
+      "/grammarlogic/"
+    ],
+    "research": [
+      "/polymythpersonalitytest/"
+    ]
+  },
+  "public_paths_removed_from_predecessor": [],
+  "public_files": 13844,
+  "physical_paper_scan": false,
+  "deployed": false,
+  "predecessor_teaching_summary": {
+    "tutoring_modules": {
+      "private_source_package": "SeminarSchools_Private_Modules_2026-11-30.zip",
+      "private_version": 9,
+      "modules": 42,
+      "owner_preview_version": 17,
+      "production_ciphertext_retained": true,
+      "protected_custom_domain_deployed": false,
+      "private_package_sha256": "e9712666d418a3ffef0d6b642eb1a2a7344bf2115a1c61dd7b9184e94d86f51b"
+    },
+    "protected_module_update": "54-module and 162-PDF source included. Production function and its matching ciphertext remain at R27 pending the production settings.",
+    "deployer": "SeminarSchools-Deploy-FINAL9.cmd"
+  },
+  "priced_site_pages_in_review": 31,
+  "course_authoring_verified": {
+    "unchanged_rebuild_files": 3293,
+    "unchanged_hash_differences": 0,
+    "added_issue_and_activity_rehearsed": true,
+    "changed_pdf_approval_requires_correct_QR": true
+  }
+}

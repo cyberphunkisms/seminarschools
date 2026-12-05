@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the starter and optional worksheets from the shared creation prompts."""
+from argparse import ArgumentParser
 from pathlib import Path
-import json, re, shutil
+import json, os, re, shutil
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ByteStringObject, NameObject
 from card_pdf_accessibility import TaggedCardCanvas, finish_accessibility
@@ -13,7 +14,8 @@ registerFont(TTFont("CardSans-Bold", str(Path(__file__).resolve().parents[1]/"bo
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/'bookwormcard/creation-content.json').read_text())
-OUT=ROOT/'bookwormcard/pdf'
+OUT=Path(os.environ.get('BB_PDF_OUTPUT', str(ROOT/'bookwormcard/pdf')))
+PRIORITY_PREFERENCES='priorityPreferences'
 INK=HexColor('#20352e');GREEN=HexColor('#265e49');MUTED=HexColor('#40594b');LINE=HexColor('#a8bdb0');WASH=HexColor('#f3f7f1')
 RAINBOW=['#8a4a32','#c47a2e','#a09030','#3d8a5a','#4070a8','#6850a0','#9050a0','#a84858']
 M=44;WIDTH=524;H=792
@@ -103,9 +105,9 @@ def smallfield(c,key,label,x,y,w):
 def question(c,n,f,x,top,w,field_bottom,field_height=42):
     c.setFillColor(GREEN);c.circle(x+8,top-1,8,fill=1,stroke=0)
     text(c,str(n),x+4.8,top-4.5,10,width=15,font='CardSans-Bold',color=white)
-    y=text(c,f['label'],x+22,top-4,12.1,width=w-22,font='CardSans-Bold')-5
-    y=text(c,f['help'],x,y,11,width=w,color=MUTED)
-    assert y+11*1.3-3>=field_bottom+field_height+2,(f['id'],y,field_bottom)
+    y=text(c,f['label'],x+22,top-4,11,width=w-12,font='CardSans-Bold',leading=13)-5
+    y=text(c,f['help'],x,y,11,width=w,color=MUTED,leading=12)
+    assert y+12-3>=field_bottom+field_height+2,(f['id'],y,field_bottom)
     box(c,f['id'],x,field_bottom,w,field_height,f['label'])
 
 def build_starter(c,total):
@@ -120,8 +122,8 @@ def build_starter(c,total):
     question(c,4,q4,318,450,250,334,65)
     q5=dict(DATA['core'][4])
     q6=dict(DATA['core'][5])
-    question(c,5,q5,M,317,250,176,96)
-    question(c,6,q6,318,317,250,176,96)
+    question(c,5,q5,M,326,250,176,96)
+    question(c,6,q6,318,326,250,176,96)
     text(c,'Show this page to the person leading the game. The remaining pages are optional.',M,141,11.5)
     text(c,'Write, type, draw or ask someone to record your answers.',M,116,11.5)
     footer(c,1,total,'')
@@ -143,9 +145,9 @@ def build_starter(c,total):
     c.showPage()
 
 
-def build_more(c,total):
+def build_more(c,total,groups):
     pages=[]
-    for g in DATA['groups']:
+    for g in groups:
         fs=g['fields']
         if len(fs)>5:
             cut=(len(fs)+1)//2
@@ -165,6 +167,8 @@ def build_more(c,total):
         for key,label,help in fs:
             top=y
             yy=text(c,label,M,y,12,font='CardSans-Bold')-3
+            if key==PRIORITY_PREFERENCES:
+                yy=text(c,help,M,yy,10.5,color=MUTED)-3
             yy-=7
             bottom=top-height+24
             bh=yy-bottom
@@ -187,14 +191,39 @@ def build_more(c,total):
         footer(c,len(pages)+j+3,total,'')
         c.showPage()
 
-OUT.mkdir(parents=True,exist_ok=True)
-p=OUT/'bookwormcard.pdf'
-extra_pages=sum(2 if len(g['fields'])>5 else 1 for g in DATA['groups'])
-total=2+extra_pages+len(DATA.get('questionTopics',[]))
-c=TaggedCardCanvas(str(p),pagesize=(612,H),pageCompression=1,invariant=1)
-c.setTitle('Bookwormcard');c.setAuthor('Seminar Schools');c.setSubject('Character questions with optional detail and a question library.')
-build_starter(c,total);build_more(c,total);c.save()
-preserve_writing_lines(p,c.reading_order)
-# Earlier download paths remain compatibility aliases of this one document.
-shutil.copyfile(p,OUT/'bookwormcard-more.pdf')
-print(json.dumps({'document':'bookwormcard/pdf/bookwormcard.pdf','pages':total,'fields':len(PdfReader(p).get_fields()),'legacy_path_is_identical_alias':True}))
+def main():
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument('--with-priorities', action='store_true',
+        help='Write bookwormcard-with-priorities.pdf as a separate 57-field edition.')
+    args=parser.parse_args()
+
+    # The public download contract excludes this one optional widget. The
+    # online creator still stores its answer and includes it in saved PDFs.
+    groups=DATA['groups'] if args.with_priorities else [
+        {**group, 'fields':[field for field in group['fields'] if field[0]!=PRIORITY_PREFERENCES]}
+        for group in DATA['groups']
+    ]
+    filename='bookwormcard-with-priorities.pdf' if args.with_priorities else 'bookwormcard.pdf'
+    OUT.mkdir(parents=True,exist_ok=True)
+    p=OUT/filename
+    extra_pages=sum(2 if len(g['fields'])>5 else 1 for g in groups)
+    total=2+extra_pages+len(DATA.get('questionTopics',[]))
+    c=TaggedCardCanvas(str(p),pagesize=(612,H),pageCompression=1,invariant=1)
+    c.setTitle('Bookwormcard with priorities' if args.with_priorities else 'Bookwormcard')
+    c.setAuthor('Seminar Schools');c.setSubject('Character questions with optional detail and a question library.')
+    build_starter(c,total);build_more(c,total,groups);c.save()
+    preserve_writing_lines(p,c.reading_order)
+    from pdf_qr import BB,repair_pdf,verify_preservation
+    qr_output=p.with_suffix('.qr.pdf')
+    change=repair_pdf(p,qr_output,BB)
+    assert not verify_preservation(p,qr_output,change)
+    qr_output.replace(p)
+    if not args.with_priorities:
+        # Earlier download paths remain exact aliases of the standard edition.
+        shutil.copyfile(p,OUT/'bookwormcard-more.pdf')
+    print(json.dumps({'document':f'bookwormcard/pdf/{filename}','pages':total,'fields':len(PdfReader(p).get_fields()),
+        'legacy_path_is_identical_alias':not args.with_priorities}))
+
+
+if __name__=='__main__':
+    main()

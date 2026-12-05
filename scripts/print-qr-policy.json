@@ -1,0 +1,747 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "glob": "public/grammarlogic/*.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/bookwormcard/qr-ouroboros-indra.png",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/assets/seminar-schools-print-qr.png",
+      "required": [
+        "https://seminarschools.com/"
+      ]
+    },
+    {
+      "glob": "public/Archipelagos/Archipelagos_Complete_Game.pdf",
+      "required": [
+        "https://seminarschools.com/Archipelagos/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/Archipelagos/"
+      ]
+    },
+    {
+      "glob": "public/Archipelagos/editions/2026-11-05-archipelagos-14/Archipelagos_Complete_Game.pdf",
+      "required": [
+        "https://seminarschools.com/Archipelagos/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/Archipelagos/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/archive/bookwormcard-more-v24.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/archive/bookwormcard-more-v25.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/archive/bookwormcard-v21.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/archive/bookwormcard-v24.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/archive/bookwormcard-v25.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/books/character-class-workbook.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/books/collage-map.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/books/diceless-character-kit.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/books/first-letters-v10.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/books/first-letters-writing-edition.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/books/illustrated-character-book-v26.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/books/kids-character-booklet.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/books/modular-adventure-book.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/books/opening-preview.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/books/quick-character-sheet.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/bookwormcard-more.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/pdf/bookwormcard.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/return/card-back.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/grammarlogic/books/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/grammarlogic/"
+      ]
+    },
+    {
+      "glob": "public/grammarlogic/books/English_Grammar_and_Vocabulary_Workbook.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/grammarlogic/"
+      ]
+    },
+    {
+      "glob": "public/grammarlogic/books/English_Grammar_in_Context.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/grammarlogic/"
+      ]
+    },
+    {
+      "glob": "public/grammarlogic/books/The_Grammar_Logic.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/grammarlogic/"
+      ]
+    },
+    {
+      "glob": "public/grammarlogic/books/The_Grammar_Logic_2.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/grammarlogic/"
+      ]
+    },
+    {
+      "glob": "public/polymyth/archive/pre-meaninglib/contentinternet-idiomary-source.pdf",
+      "required": [
+        "https://seminarschools.com/polymyth/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/polymyth/"
+      ]
+    },
+    {
+      "glob": "public/polymyth/archive/pre-meaninglib/year-of-the-snakes-source.pdf",
+      "required": [
+        "https://seminarschools.com/polymyth/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/polymyth/"
+      ]
+    },
+    {
+      "glob": "public/polymyth/notebook/the-burrow-notebook-supplement_v0-1.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/polymyth/notebook/the-burrow-notebook_v2-0.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/polymyth/notebook/the-burrow-notebook_v2-1.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/polymyth/notebook/your-teammate-page_v0-1.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/bookwormcard/"
+      ]
+    },
+    {
+      "glob": "public/projects/assets/assessment/seminar-schools-comprehensive-rubric.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/teacherresources/"
+      ]
+    },
+    {
+      "glob": "public/projects/assets/teaching/drama-improv-ages-6-8.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/teacherresources/"
+      ]
+    },
+    {
+      "glob": "public/projects/assets/teaching/english-grammar-in-context.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/grammarlogic/"
+      ]
+    },
+    {
+      "glob": "public/projects/assets/teaching/public-speaking-classroom-practice.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/teacherresources/"
+      ]
+    },
+    {
+      "glob": "public/projects/assets/teaching/rhetorical-devices-for-modern-speeches.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/teacherresources/"
+      ]
+    },
+    {
+      "glob": "public/projects/assets/teaching/rikki-tikki-tavi-graphic-reading.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/teacherresources/"
+      ]
+    },
+    {
+      "glob": "public/projects/assets/teaching/student-grammar-practice.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/grammarlogic/"
+      ]
+    },
+    {
+      "glob": "public/projects/assets/teaching/the-grammar-logic-2.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/grammarlogic/"
+      ]
+    },
+    {
+      "glob": "public/projects/assets/teaching/writing-contest-prompt-directory-2026-27.pdf",
+      "required": [
+        "https://seminarschools.com/projects/teaching/writing-contest-prompt-directory/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/projects/teaching/writing-contest-prompt-directory/"
+      ]
+    },
+    {
+      "glob": "public/saul/cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-arts-culture-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-arts-culture-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-community-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-community-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-complete-career-archive-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-customer-education-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-customer-education-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-education-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-education-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-general-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-general-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-hospitality-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-hospitality-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-performance-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-performance-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-portfolio-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-portfolio-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-programs-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-programs-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-research-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-research-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-teaching-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-teaching-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-protonmail.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/saul/"
+      ]
+    },
+    {
+      "glob": "public/teacherresources/ENG3U_ENG2D_ENG4U_General_Course_Outline.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/teacherresources/"
+      ]
+    },
+    {
+      "glob": "public/teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/grammarlogic/"
+      ]
+    },
+    {
+      "glob": "public/teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Workbook.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/grammarlogic/"
+      ]
+    },
+    {
+      "glob": "public/teacherresources/files/Pigeon_Monologues_Modular_Color_and_BW.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/teacherresources/"
+      ]
+    },
+    {
+      "glob": "public/teacherresources/ieltsrubric/ielts-band-guide-and-assessment-rubric.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/ieltsrubric/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/teacherresources/ieltsrubric/"
+      ]
+    }
+  ],
+  "expect": [
+    "public/assets/seminar-schools-print-qr.png",
+    "public/bookwormcard/qr-ouroboros-indra.png"
+  ],
+  "manifest_coverage": [
+    "public/*.pdf"
+  ],
+  "advisory_dpi_by_path": {
+    "public/bookwormcard/pdf/archive/bookwormcard-v21.pdf": [
+      150
+    ],
+    "public/bookwormcard/pdf/books/first-letters-v10.pdf": [
+      150
+    ],
+    "public/bookwormcard/pdf/books/first-letters-writing-edition.pdf": [
+      150
+    ],
+    "public/bookwormcard/pdf/books/illustrated-character-book-v26.pdf": [
+      150
+    ],
+    "public/bookwormcard/pdf/books/modular-adventure-book.pdf": [
+      150
+    ],
+    "public/bookwormcard/pdf/books/opening-preview.pdf": [
+      150
+    ],
+    "public/bookwormcard/return/card-back.pdf": [
+      150
+    ],
+    "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf": [
+      150
+    ],
+    "public/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf": [
+      150
+    ],
+    "public/saul/cv.pdf": [
+      150
+    ],
+    "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf": [
+      150
+    ],
+    "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-protonmail.pdf": [
+      150
+    ]
+  }
+}

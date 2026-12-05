@@ -1,0 +1,33 @@
+.page-epigraph {
+  box-sizing: border-box;
+  inline-size: min(100% - 2rem, 58rem);
+  margin: clamp(2rem, 5vw, 4rem) auto 0;
+  padding: 1.4rem clamp(.5rem, 3vw, 2rem) clamp(2rem, 5vw, 3.5rem);
+  border-block-start: 1px solid currentColor;
+  border-block-start-color: color-mix(in srgb, currentColor 24%, transparent);
+  color: inherit;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.page-epigraph blockquote {
+  margin: 0 auto .62rem;
+  padding: 0;
+  max-inline-size: 40em;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: italic 1.13em/1.55 Georgia, serif;
+}
+.page-epigraph figcaption {
+  margin: 0;
+  color: inherit;
+  font-size: .83em;
+  line-height: 1.55;
+}
+.page-epigraph a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.page-epigraph a:focus-visible { outline: 2px solid currentColor; outline-offset: .2em; }
+@media print { .page-epigraph { display: none !important; } }

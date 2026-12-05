@@ -1,0 +1,687 @@
+{
+  "sources": {
+    "reading-1.4": {
+      "framework": "Ontario ENG4U",
+      "code": "Reading and Literature Studies 1.4",
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "locator": "Printed p. 96, Making Inferences",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=97"
+    },
+    "reading-1.6": {
+      "framework": "Ontario ENG4U",
+      "code": "Reading and Literature Studies 1.6",
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "locator": "Printed p. 97, Analysing Texts",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=98"
+    },
+    "reading-1.7": {
+      "framework": "Ontario ENG4U",
+      "code": "Reading and Literature Studies 1.7",
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "locator": "Printed p. 97, Evaluating Texts",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=98"
+    },
+    "reading-2.3": {
+      "framework": "Ontario ENG4U",
+      "code": "Reading and Literature Studies 2.3",
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "locator": "Printed p. 98, Elements of Style",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=99"
+    },
+    "writing-2.6": {
+      "framework": "Ontario ENG4U",
+      "code": "Writing 2.6",
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "locator": "Printed p. 102, Revision",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=103"
+    },
+    "media-1.2": {
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 1.2",
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "locator": "Printed p. 105, Interpreting Messages",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=106"
+    },
+    "media-1.5": {
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 1.5",
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "locator": "Printed p. 106, Critical Literacy",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=107"
+    },
+    "media-2.2": {
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 2.2",
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "locator": "Printed p. 106, Conventions and Techniques",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=107"
+    },
+    "media-3.4": {
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 3.4",
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "locator": "Printed p. 107, Producing Media Texts",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=108"
+    },
+    "ontario-application": {
+      "framework": "Ontario English achievement chart",
+      "code": "Application",
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "locator": "Printed p. 25, Transfer to new contexts",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=26"
+    }
+  },
+  "lessons": [
+    {
+      "id": 55,
+      "title": "What changes when you see the speaker?",
+      "work": "Voice, framing and Denice Frohman’s Accents",
+      "description": "Make a judgment from a voice, then test what the same words seem to mean under a different camera frame.",
+      "opening": "Read the original performance card. Make your first judgment from it before opening the storyboard. If working with a partner, have them read the line using the indicated timing.",
+      "beforeText": [
+        "Performance card. At a town meeting, a resident says, “I can say it again. Everyone deserves to hear it.” The first sentence comes quickly at speaking volume. There is a two-beat pause. The resident slows down and stresses “everyone” in the second sentence. The words and timing belong to this classroom scene."
+      ],
+      "revealTitle": "Two ways to frame the second sentence",
+      "revealText": [
+        "Storyboard A. During the pause, the camera moves closer to the resident’s face. It holds as they finish. The audience stays outside the frame.",
+        "Storyboard B. During the same pause, the camera cuts to a wide shot that shows a listener turning their chair toward the resident. The rest of the audience remains still. The words and delivery are identical in the two versions.",
+        "For a separate comparison, Denice Frohman described writing Accents to restore the power her mother already possessed and to challenge the ranking of languages. This is the poet’s account of what she wanted to do. The exercise above uses a fictional scene and two original camera plans."
+      ],
+      "revealSources": [
+        {
+          "label": "Denice Frohman on writing Accents",
+          "url": "https://www.denicefrohman.com/news/2018/12/21/accents-is-now-animated-on-ted-ed"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Identify a delivery change in the performance card. Where does it occur?",
+          "hint": "Compare the first sentence with the pause and second sentence.",
+          "successCriteria": [
+            "Name a specific change in pace, pause or stress.",
+            "Locate it precisely in relation to the words."
+          ],
+          "citations": [
+            {
+              "source": "media-2.2",
+              "fit": "Practice",
+              "rationale": "The timed performance description lets the learner locate a production choice for analysis."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": "What might the stressed word suggest about whom the resident is addressing? Explain how the pause contributes.",
+          "hint": "Consider whether the sentence is aimed at one objector or takes in more listeners.",
+          "successCriteria": [
+            "Make a plausible inference about the implied audience.",
+            "Explain what the pause and stressed word each contribute."
+          ],
+          "citations": [
+            {
+              "source": "media-1.2",
+              "fit": "Practice",
+              "rationale": "The learner infers an audience from two identifiable features of the performance."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": "Before you see the film frames, interpret the resident as insisting on a right or trying to invite participation. Defend one reading and name a clue you would need to choose with more confidence.",
+          "hint": "Your first reading can remain provisional. Ask what the voice cannot show about the room.",
+          "successCriteria": [
+            "Make and support a qualified first judgment with a detail.",
+            "Specify one observable clue that could change it."
+          ],
+          "citations": [
+            {
+              "source": "media-1.2",
+              "fit": "Practice",
+              "rationale": "The response distinguishes an inference from the observable evidence available to support it."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "prompt": "Return to Question 3. Compare the two shots at the pause. Keep or revise your first judgment and explain which shot supports that decision and why.",
+          "hint": "First identify what each shot allows you to see during the same words.",
+          "successCriteria": [
+            "Compare a specific framing choice in each storyboard.",
+            "Explain how the visible reaction or its omission affects the first judgment.",
+            "Keep the first response alongside the revision."
+          ],
+          "citations": [
+            {
+              "source": "media-2.2",
+              "fit": "Practice",
+              "rationale": "The learner explains how different framing choices alter interpretation while the delivery stays constant."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "prompt": "A student says, “Please leave a place for me.” Write a camera direction and a sound direction that could make the same line sound like a request for inclusion. Explain why each direction helps.",
+          "hint": "Try changing a pause or stress and what the frame presents to the audience.",
+          "successCriteria": [
+            "Write usable directions for both sound and image without changing the line.",
+            "Explain how the directions work together for the stated purpose."
+          ],
+          "citations": [
+            {
+              "source": "media-3.4",
+              "fit": "Practice",
+              "rationale": "The learner produces a short media plan fitted to an explicit audience effect."
+            }
+          ]
+        },
+        {
+          "id": "response",
+          "prompt": "In at least six complete sentences, explain what changes in your judgment once a camera shows how someone listens. Use one sound detail, one framing detail and an alternative interpretation. Then explain what Frohman’s statement can tell you about her own poem and where an audience would still need evidence from the performance or animation.",
+          "hint": "Give your interpretation, the visible or audible evidence, and the poet’s account their own jobs.",
+          "successCriteria": [
+            "Use specific evidence from both sound and image.",
+            "Explain what remains open by giving a reasonable alternative reading.",
+            "Distinguish a statement of purpose from an effect a viewer can establish from the work."
+          ],
+          "citations": [
+            {
+              "source": "media-2.2",
+              "fit": "Practice",
+              "rationale": "The response analyses the joint and independent contributions of sound and image."
+            },
+            {
+              "source": "media-1.5",
+              "fit": "Practice",
+              "rationale": "The response evaluates how choices can foreground a participant’s authority and leaves room for another reading."
+            }
+          ]
+        }
+      ],
+      "teacherNote": [
+        "Keep the storyboards closed until students commit to a provisional audible reading. Let a learner use the written performance card as equivalent access. Look for the moment when seeing a listener respond changes a claim about the speaker. The wide shot can invite a reading of participation; a different reasoned claim may also fit.",
+        "TED-Ed accompanies Frohman’s animated performance with discussion. This original companion supplies a controlled comparison: identical delivery, two frames and a documented artist’s statement, followed by a new camera and sound decision. If showing the official animation in an appropriate setting, students can run the same audio-first comparison on a brief teacher-selected moment. Check the actual audio and captions in advance. The worksheet is complete from the supplied cards."
+      ],
+      "teacherSources": [
+        {
+          "label": "TED-Ed’s public Accents lesson",
+          "url": "https://ed.ted.com/lessons/accents-by-denice-frohman"
+        },
+        {
+          "label": "TED-Ed lesson use guidance",
+          "url": "https://help.ted.com/hc/en-us/articles/360005308974-General-TED-Ed-lessons-FAQ"
+        }
+      ],
+      "searchTags": [
+        "spoken-word poetry",
+        "framing",
+        "performance",
+        "Denice Frohman",
+        "accents",
+        "camera and sound"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ]
+    },
+    {
+      "id": 56,
+      "title": "What did the traveller know at the fork?",
+      "work": "The Road Not Taken",
+      "description": "Compare the evidence available at a choice with the story a person predicts telling about it later.",
+      "opening": "Make two columns headed At the fork and In the later retelling. Read the first evidence card. Leave the second column blank until the reveal.",
+      "beforeText": [
+        "At the fork. In Frost’s poem, a traveller cannot follow both paths. One looks grassy and perhaps has a stronger claim at first. The traveller then allows that previous walkers have used both to much the same extent. Fallen leaves look undisturbed on both that morning. The traveller chooses one and doubts they can return. This card paraphrases the first fifteen lines."
+      ],
+      "primarySource": {
+        "label": "Robert Frost’s complete poem, University of Toronto Libraries",
+        "url": "https://rpo.library.utoronto.ca/content/road-not-taken"
+      },
+      "primarySourceAfterReveal": true,
+      "revealTitle": "The story the traveller expects to tell",
+      "revealText": [
+        "In the final stanza the traveller imagines recounting the decision many years later. The predicted story singles out one path as less used and treats the decision as decisive. The poem leaves the tone of the anticipated sigh uncertain.",
+        "Two original storyboard choices. In A, a camera at the fork shows equal footprints on both paths. It cuts years forward to a speaker highlighting only the chosen path on a map. In B, the opening image shows no footprints; while the older speaker talks, two views of the path remain equally visible. Compare what each version makes easy to believe."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "List one detail that makes the chosen path look distinctive and one detail that weakens that impression. Put both in the first column.",
+          "hint": "Look for where the traveller qualifies an initial impression.",
+          "successCriteria": [
+            "Record two distinct observations from the first card.",
+            "Explain which detail weakens the first impression and how."
+          ],
+          "citations": [
+            {
+              "source": "reading-1.6",
+              "fit": "Practice",
+              "rationale": "The learner examines how a qualification reshapes an initial description."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": "Write a two-sentence voice-over for the moment at the fork, using only what could be observed or responsibly inferred there.",
+          "hint": "Separate what the path looks like from what a traveller can know about others who took it.",
+          "successCriteria": [
+            "Write two first-person sentences grounded in the first card.",
+            "Keep guesses conditional and distinguish them from observations."
+          ],
+          "citations": [
+            {
+              "source": "reading-1.4",
+              "fit": "Practice",
+              "rationale": "The learner limits claims to supportable observations or qualified textual inferences."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": "How confident are you that the paths differ in an important way at the moment of choice? Give your best reason and name a detail that could count against it.",
+          "hint": "Choose a degree of confidence. The first card gives reasons in both directions.",
+          "successCriteria": [
+            "Make a provisional judgment supported by one detail.",
+            "Name concrete evidence in tension with the judgment."
+          ],
+          "citations": [
+            {
+              "source": "reading-1.7",
+              "fit": "Practice",
+              "rationale": "The learner evaluates how much weight contrasting evidence can bear."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "prompt": "Write a second two-sentence voice-over for the predicted future account. Underline a claim that changes from your first script. Explain how tense and one detail in the final stanza distinguish the two accounts.",
+          "hint": "Ask whether the older voice is remembering, predicting or describing the moment it originally saw.",
+          "successCriteria": [
+            "Write a second voice-over from the later position.",
+            "Identify one change and explain the shift in time using the poem.",
+            "Keep the first account available for comparison."
+          ],
+          "citations": [
+            {
+              "source": "reading-2.3",
+              "fit": "Practice",
+              "rationale": "The learner explains how future-oriented phrasing changes the status of the claim."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "prompt": "Choose storyboard A or B. Explain what its framing suggests about trusting the later account. Revise one shot direction so a viewer could reasonably reach the opposite judgment.",
+          "hint": "Change what the viewer can compare, or change when the evidence appears.",
+          "successCriteria": [
+            "Explain how a named visual decision guides judgment.",
+            "Write an alternate shot direction that preserves the underlying events."
+          ],
+          "citations": [
+            {
+              "source": "media-2.2",
+              "fit": "Practice",
+              "rationale": "The learner explains how sequencing and framing guide the viewer’s judgments."
+            },
+            {
+              "source": "media-3.4",
+              "fit": "Practice",
+              "rationale": "The learner authors a media direction for an identifiable interpretive effect."
+            }
+          ]
+        },
+        {
+          "id": "response",
+          "prompt": "In at least six complete sentences, argue how the poem separates choosing from explaining a choice later. Use details from both columns and discuss one different reading of the final sigh. End by naming another decision where this distinction could matter.",
+          "hint": "Test your first judgment against the later account. Avoid assuming there is a single possible mood.",
+          "successCriteria": [
+            "Ground the comparison in a detail from each part of the poem.",
+            "Discuss a plausible alternative for the sigh.",
+            "Explain how the distinction matters for another concrete decision."
+          ],
+          "citations": [
+            {
+              "source": "reading-1.6",
+              "fit": "Practice",
+              "rationale": "The response examines differences between the first description and retrospective account."
+            },
+            {
+              "source": "ontario-application",
+              "fit": "Practice",
+              "rationale": "The learner applies the distinction between evidence and later narration in a new case."
+            }
+          ]
+        }
+      ],
+      "teacherNote": [
+        "Ask students to keep the fork script intact while writing the later one. Strong answers recognize the competing pull of the grassy appearance and the first card’s qualifications. A reading of the sigh as regret, fondness or self-dramatization needs a reason; the printed mark does not decide it.",
+        "TED-Ed offers Ellen Su’s animation and links a suggested poem analysis. This companion adds two evidence columns, two actual voice-over drafts and a controlled revision of an original storyboard. For fee-free independent follow-up, students can compare the animation’s treatment of the protagonist with their own sequence. Their worksheet uses the provided cards and can be completed without the animation."
+      ],
+      "teacherSources": [
+        {
+          "label": "TED-Ed’s recommended contextual analysis",
+          "url": "https://ed.ted.com/lessons/the-road-not-taken-by-robert-frost/digdeeper"
+        },
+        {
+          "label": "The production studio describes Ellen Su’s adaptation",
+          "url": "https://nathanlove.com/project/ted-road-not-taken"
+        }
+      ],
+      "searchTags": [
+        "Robert Frost",
+        "poetry",
+        "memory",
+        "voice-over",
+        "framing",
+        "evidence"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ]
+    },
+    {
+      "id": 57,
+      "title": "Is the argument circular or missing evidence?",
+      "work": "Admissions reasoning",
+      "description": "Map two selection arguments, then repair a claim using a measure that could count against it.",
+      "opening": "Draw an arrow from each reason to the claim it is meant to support. Use that rule consistently for each of the two fictional club notices.",
+      "beforeText": [
+        "Notice A. “Our robotics club’s selection rule is fair because it admits the applicants who deserve a place. We know those applicants deserve a place because the fair selection rule admitted them.”",
+        "Notice B. “Our proposed rule will increase access by giving each member a chance at bench time. We predict that more distinct members will use a bench next month.” The notice gives no comparison data."
+      ],
+      "revealTitle": "A test with a result",
+      "revealText": [
+        "The club runs a short pilot. Before the change, 11 of 18 members used a bench in a four-week period. During the pilot, 13 of 18 used a bench. The pilot period had four additional staffed hours. The club did not record how many members had a physical or scheduling barrier to attending.",
+        "A circular argument relies on the claim at issue to support itself. A testable argument names an observation that could count against its conclusion. A measurable result can still leave open whether a rule caused a change or whether the resulting access was fair."
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Diagram Notice A. Use arrows to show which sentence supports which claim. Which claim would a reader have to accept before the offered reason works?",
+          "hint": "Look for the point where one reason sends you back to what it was supposed to establish.",
+          "successCriteria": [
+            "Label at least two distinct claims in the diagram.",
+            "Explain the dependence rather than only calling the notice circular."
+          ],
+          "citations": [
+            {
+              "source": "reading-1.6",
+              "fit": "Practice",
+              "rationale": "The learner makes the structure of an argument visible and explains its effect."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": "Diagram Notice B. Name a result next month that would count against its prediction. Explain why B can face that test.",
+          "hint": "Can you count unique bench users while leaving the prediction undecided?",
+          "successCriteria": [
+            "Trace the connection between the rule and its predicted effect.",
+            "Name an observation that could count against the claim."
+          ],
+          "citations": [
+            {
+              "source": "reading-1.7",
+              "fit": "Practice",
+              "rationale": "The learner evaluates a prediction by identifying an independent check."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": "Which notice presently has better evidence for a fair selection rule? State precisely what each can claim before seeing any data.",
+          "hint": "B can be tested. Think about what follows from that before a test has been run.",
+          "successCriteria": [
+            "Distinguish the circular justification from an untested prediction.",
+            "Avoid treating either future access or fairness as established."
+          ],
+          "citations": [
+            {
+              "source": "reading-1.7",
+              "fit": "Practice",
+              "rationale": "The learner evaluates the strength of the support in two similar-looking arguments."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "prompt": "Revisit your answer to Question 3. Write a two-sentence replacement for Notice B that reports the result and keeps its conclusion within the evidence. Identify a limit that matters.",
+          "hint": "Work out exactly what increased. Circle the condition that changed at the same time.",
+          "successCriteria": [
+            "Report the comparison accurately.",
+            "Name either the extra hours or a missing measure and explain its relevance.",
+            "Avoid a causal or fairness claim the pilot does not support."
+          ],
+          "citations": [
+            {
+              "source": "writing-2.6",
+              "fit": "Practice",
+              "rationale": "The learner revises a claim and improves the fit between the wording and the evidence."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "prompt": "A school theatre says its new audition method chooses the best performers because only the best are invited to audition again. Rewrite its reason using one independent test and a result that could count against the method.",
+          "hint": "Design a test you can make before you know who received the invitations.",
+          "successCriteria": [
+            "Name evidence independent of the selection outcome.",
+            "Explain which possible result would weaken the claim."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Practice",
+              "rationale": "The learner transfers the independence test to a new selection system."
+            }
+          ]
+        },
+        {
+          "id": "response",
+          "prompt": "In at least six complete sentences, explain the difference between circular support and a testable claim that lacks data. Compare A and B, and show which conclusion is warranted by the pilot. Propose one follow-up check that would help test the role of the rule more fairly.",
+          "hint": "Check that your proposed evidence could go either way. Explain what it would actually measure.",
+          "successCriteria": [
+            "Compare the reasoning structures without equating missing data with circularity.",
+            "Separate the recorded change from unestablished causation or fairness.",
+            "Offer an independent and feasible follow-up test."
+          ],
+          "citations": [
+            {
+              "source": "reading-1.7",
+              "fit": "Practice",
+              "rationale": "The learner judges what a set of evidence does and does not warrant."
+            },
+            {
+              "source": "reading-1.6",
+              "fit": "Practice",
+              "rationale": "The response describes how different relations between claims affect the strength of an argument."
+            }
+          ]
+        }
+      ],
+      "teacherNote": [
+        "Ask for the arrows before introducing the label. If a student says Notice B proves fairness because its outcome is measurable, ask them to identify whom the number leaves out. The pilot’s extra hours weaken attribution to the rule; they do not erase the observed difference. Accept an independent measure that might count against the argument and can be collected without biasing the outcome.",
+        "Elizabeth Cox’s TED-Ed lesson introduces circular reasoning with an admissions example. This companion uses locally authored notices and a measurable pilot result. It adds discrimination between two flawed structures, a disconfirmation test, and a revision at the strength of the evidence. Students can complete it without viewing the video."
+      ],
+      "teacherSources": [
+        {
+          "label": "TED-Ed’s original admissions fallacy lesson",
+          "url": "https://ed.ted.com/lessons/can-you-outsmart-the-college-admissions-fallacy-elizabeth-cox"
+        },
+        {
+          "label": "TED-Ed’s Dig Deeper introduction to the fallacy",
+          "url": "https://ed.ted.com/lessons/can-you-outsmart-the-college-admissions-fallacy-elizabeth-cox/digdeeper"
+        }
+      ],
+      "searchTags": [
+        "circular reasoning",
+        "independent evidence",
+        "admissions",
+        "causation",
+        "argument",
+        "revision"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ]
+    },
+    {
+      "id": 58,
+      "title": "Who got to see the kettle change?",
+      "work": "The Wonderful Tea-Kettle",
+      "description": "Track what a viewer and a character each know, then change the attention of a scene by delaying one clue.",
+      "opening": "Treat the two cards as two proposed edits of the same story version. Record a first interpretation before opening the explanation of what happened off screen.",
+      "beforeText": [
+        "Card A, from the priest’s room. At a temple, a priest hangs a kettle above a fire. The lid flaps and the kettle swings. The priest stares as it begins to change. Soon it has an animal’s nose, legs and tail as well as parts of a kettle.",
+        "Card B, from outside the room. A visitor sees the priest hang a kettle. They have gone to the corridor when they hear the lid knock. They return and see a creature with a kettle’s body crossing the room. These are original viewpoint cards based on William Elliot Griffis’s English retelling. The visitor is an invented viewpoint for this exercise."
+      ],
+      "revealTitle": "What happens when you shift the order?",
+      "revealText": [
+        "The two cards describe one transformation. The priest sees the change; the visitor sees a kettle before it and a creature afterwards. A film could give a viewer either position or show the change only after the visitor returns. None of those edits has to change what happens in the room.",
+        "The character who observes the change can offer testimony. The person in the corridor can offer a sound and a before-and-after observation. A later fuller account would make a new source available to both the visitor and the audience."
+      ],
+      "primarySource": {
+        "label": "William Elliot Griffis, The Wonderful Tea-Kettle, in Japanese Fairy World",
+        "url": "https://www.gutenberg.org/files/29337/29337-h/29337-h.htm"
+      },
+      "primarySourceAfterReveal": true,
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Name one clue the priest sees and one clue the visitor gets. Describe each clue without adding an explanation.",
+          "hint": "Look for the difference between what is heard in the corridor and what is seen in the room.",
+          "successCriteria": [
+            "Identify one observation available to each character.",
+            "Distinguish an observation from an account of what caused it."
+          ],
+          "citations": [
+            {
+              "source": "reading-1.4",
+              "fit": "Practice",
+              "rationale": "The learner identifies which source details can support later inferences."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": "Write one explanation the visitor could reasonably suggest. Name a detail they would need from the priest or another source before treating it as established.",
+          "hint": "A before-and-after observation can suggest a connection without showing what went between.",
+          "successCriteria": [
+            "Offer an explanation consistent with Card B.",
+            "Name a specific missing observation that would strengthen it."
+          ],
+          "citations": [
+            {
+              "source": "reading-1.4",
+              "fit": "Practice",
+              "rationale": "The learner draws a provisional inference and identifies its limits."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": "Which card would you choose if you wanted the audience to be surprised? Which would you choose for suspense? Explain both choices from the information each card supplies.",
+          "hint": "Separate what the viewer already knows from what they still wait to see.",
+          "successCriteria": [
+            "Give a reasoned choice for both effects.",
+            "Connect each choice to the order of an identifiable clue."
+          ],
+          "citations": [
+            {
+              "source": "media-2.2",
+              "fit": "Practice",
+              "rationale": "The learner uses the timing of information to explain two different audience effects."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "prompt": "Return to Question 3. Write two sentences of visitor narration for an edit that saves the transformation for later. Name where you would insert the missing shot, and explain what the audience would now infer.",
+          "hint": "The visitor’s narration can admit uncertainty until the editor introduces the missing evidence.",
+          "successCriteria": [
+            "Write narration confined to the visitor’s knowledge at that point.",
+            "Place a specific shot later and explain the interpretive result."
+          ],
+          "citations": [
+            {
+              "source": "media-3.4",
+              "fit": "Practice",
+              "rationale": "The learner creates a brief script and shot sequence for a stated effect."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "prompt": "In a school film, a lab alarm sounds after a student leaves the room. Give two ways to order shots of a tipped beaker, the doorway and the alarm. Explain how one order could make an uninvolved student look responsible.",
+          "hint": "The timing of shots can imply who acted even when the action itself is missing.",
+          "successCriteria": [
+            "Create two sequences using the same three images.",
+            "Explain how one ordering can imply responsibility unsupported by what is shown."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Practice",
+              "rationale": "The learner applies the distinction between sequence and evidence in an unfamiliar context."
+            }
+          ]
+        },
+        {
+          "id": "response",
+          "prompt": "In at least six complete sentences, explain how an editor could change the audience’s judgment of the kettle scene without changing the events. Use one clue from each card, describe where you would place the transformation, and distinguish what an audience can infer from what the visitor can report.",
+          "hint": "Name one moment when the audience would know more, or less, than the visitor.",
+          "successCriteria": [
+            "Use an observable clue from each viewpoint.",
+            "Explain the effect of a specific change in the timing of the reveal.",
+            "Keep the viewer’s inference separate from the visitor’s first-hand account."
+          ],
+          "citations": [
+            {
+              "source": "reading-1.6",
+              "fit": "Practice",
+              "rationale": "The learner relates a change in narrative access to the interpretation of events."
+            },
+            {
+              "source": "media-2.2",
+              "fit": "Practice",
+              "rationale": "The learner explains how the timing of a shot shapes an audience’s understanding."
+            }
+          ]
+        }
+      ],
+      "teacherNote": [
+        "Use the supplied cards as a close-reading and editing exercise. The visitor is invented, and the kettle episode in the cards draws on Griffis rather than treating the lesson’s TED-Ed telling as the same text. Ask what each witness could report, then what evidence the editor gives a viewer.",
+        "TED-Ed’s broader lesson recounts the travelling salesman’s encounter with the tanuki and checks story events and motives. The companion adds a witness ledger, a production decision and transfer to an unfamiliar editing problem. Another version can be compared after the required work, using only claims supported by that version."
+      ],
+      "teacherSources": [
+        {
+          "label": "TED-Ed’s tanuki lesson by Iseult Gillespie",
+          "url": "https://ed.ted.com/lessons/the-japanese-myth-of-the-trickster-raccoon-iseult-gillespie"
+        },
+        {
+          "label": "National Diet Library record for The Lucky Tea Kettle",
+          "url": "https://ndlsearch.ndl.go.jp/en/books/R100000002-I000008383384"
+        },
+        {
+          "label": "International Research Center for Japanese Studies, original 1880 edition and pages 55 to 61",
+          "url": "https://shinku.nichibun.ac.jp/gpub/book/g0479.html"
+        }
+      ],
+      "searchTags": [
+        "Japanese folktale",
+        "tanuki",
+        "point of view",
+        "editing",
+        "dramatic irony",
+        "inference"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Search the Seminar Schools index of TED-Ed animations and watch a selected collection in order.">
+  <title>TED-Ed Playlist | Seminar Schools</title>
+  <link rel="stylesheet" href="ted.css">
+  <script defer src="inventory.js"></script>
+  <script defer src="ted.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#playlist">Skip to the playlist</a>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="site-name" href="../"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i></span>Seminar Schools</a>
+      <nav aria-label="Module views">
+        <a href="../">Timeline</a>
+        <a href="../?view=links">Link map</a>
+        <span class="current-page" aria-current="page">TED-Ed playlist</span>
+      </nav>
+    </div>
+  </header>
+  <main id="playlist">
+    <section class="intro" aria-labelledby="page-title">
+      <span class="collection-label">Video sources</span>
+      <h1 id="page-title">TED-Ed playlist</h1>
+      <p>Browse <strong id="video-total">the indexed</strong> animations by title or collection. Each video opens on YouTube.</p>
+    </section>
+
+    <noscript>
+      <p>JavaScript is needed for the searchable playlist. You can also browse <a href="https://ed.ted.com/lessons?content_type%5B%5D=animations">TED-Ed’s animation catalogue</a>.</p>
+    </noscript>
+
+    <div class="workspace" id="playlist-workspace" hidden>
+      <section class="library" aria-labelledby="library-title">
+        <h2 id="library-title">Find videos</h2>
+        <form class="filters" id="video-filters" role="search" aria-label="Filter videos">
+          <div class="filter">
+            <label for="video-search">Search titles</label>
+            <input type="search" id="video-search" name="q" placeholder="Try Hamlet or ancient Rome" autocomplete="off">
+          </div>
+          <div class="filter">
+            <label for="video-collection">Collection</label>
+            <select id="video-collection" name="collection">
+              <option value="">All animations</option>
+            </select>
+          </div>
+        </form>
+        <div class="list-header">
+          <h3 id="search-results" tabindex="-1">Playlist entries</h3>
+          <p id="match-count" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <ol class="video-list" id="video-list" aria-labelledby="search-results"></ol>
+        <p id="empty-results" class="empty" hidden>No videos match. Try another title or collection.</p>
+        <nav class="pagination" id="page-controls" aria-label="Playlist pages">
+          <button type="button" id="previous-page">Previous page</button>
+          <span id="current-page"></span>
+          <button type="button" id="next-page">Next page</button>
+        </nav>
+      </section>
+
+      <aside class="viewer" id="video-viewer" aria-labelledby="viewer-label">
+        <div class="viewer-header">
+          <h2 id="viewer-label">Selected video</h2>
+          <p id="queue-position"></p>
+        </div>
+        <div id="video-detail" hidden>
+          <h3 id="video-title" tabindex="-1" aria-live="polite" aria-atomic="true"></h3>
+          <p class="video-metadata" id="video-metadata"></p>
+          <div class="actions">
+            <a class="watch" id="video-watch" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span><span class="sr-only"> (new tab)</span></a>
+            <a class="external-source" id="video-source" target="_blank" rel="noopener">TED-Ed lesson <span aria-hidden="true">↗</span><span class="sr-only"> (new tab)</span></a>
+          </div>
+        </div>
+        <p class="selection-empty" id="selection-empty">Select a video from the playlist.</p>
+        <nav class="player-navigation" aria-label="Watch in playlist order">
+          <button type="button" id="previous-video"><span aria-hidden="true">← </span>Previous video</button>
+          <button type="button" id="next-video">Next video<span aria-hidden="true"> →</span></button>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="source-note">
+      <p>Find Seminar Schools lessons on <a href="../">the module timeline</a>.</p>
+      <a href="https://ed.ted.com/ted_ed_collections">Browse the official TED-Ed collections <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>

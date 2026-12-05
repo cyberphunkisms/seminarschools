@@ -1,0 +1,7261 @@
+{
+  "files": [
+    {
+      "path": "public/Archipelagos/Archipelagos_Complete_Game.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/Archipelagos/Archipelagos_Complete_Game.pdf",
+      "required": [
+        "https://seminarschools.com/Archipelagos/"
+      ],
+      "sha256": "a56f31f05c2798e285f90b49ff59fc79b70d0dd6febced80c7e999e3dcc1d7c2",
+      "pages": 208,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/Archipelagos/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f417263686970656c61676f732f",
+              "corners_px": [
+                [
+                  936,
+                  1262
+                ],
+                [
+                  1025,
+                  1262
+                ],
+                [
+                  1024,
+                  1350
+                ],
+                [
+                  936,
+                  1351
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              447.28,
+              603.76,
+              494.0,
+              650.48
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/Archipelagos/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f417263686970656c61676f732f",
+              "corners_px": [
+                [
+                  1873,
+                  2525
+                ],
+                [
+                  2049,
+                  2524
+                ],
+                [
+                  2050,
+                  2701
+                ],
+                [
+                  1873,
+                  2701
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              447.28,
+              603.76,
+              494.0,
+              650.48
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/Archipelagos/editions/2026-11-05-archipelagos-14/Archipelagos_Complete_Game.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/Archipelagos/editions/2026-11-05-archipelagos-14/Archipelagos_Complete_Game.pdf",
+      "required": [
+        "https://seminarschools.com/Archipelagos/"
+      ],
+      "sha256": "254695f718f674252c064882e047b144c2106d60302be63e735ae0c3633392ac",
+      "pages": 73,
+      "renders": [
+        {
+          "page": 73,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/Archipelagos/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f417263686970656c61676f732f",
+              "corners_px": [
+                [
+                  80,
+                  1292
+                ],
+                [
+                  170,
+                  1292
+                ],
+                [
+                  169,
+                  1381
+                ],
+                [
+                  80,
+                  1381
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              36.4,
+              618.16,
+              83.6,
+              664.88
+            ]
+          ]
+        },
+        {
+          "page": 73,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/Archipelagos/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f417263686970656c61676f732f",
+              "corners_px": [
+                [
+                  162,
+                  2586
+                ],
+                [
+                  338,
+                  2586
+                ],
+                [
+                  339,
+                  2763
+                ],
+                [
+                  162,
+                  2762
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              36.4,
+              618.16,
+              83.6,
+              664.88
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/assets/seminar-schools-print-qr.png",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/assets/seminar-schools-print-qr.png",
+      "required": [
+        "https://seminarschools.com/"
+      ],
+      "sha256": "817fa27d9204893411fa438b15467d24d4d33e69445246a82d00dc206befb94f",
+      "marks": [
+        {
+          "payload": "https://seminarschools.com/",
+          "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f",
+          "corners_px": [
+            [
+              183,
+              183
+            ],
+            [
+              605,
+              183
+            ],
+            [
+              604,
+              604
+            ],
+            [
+              183,
+              605
+            ]
+          ],
+          "module_count": 33,
+          "quiet_zone_light_fraction": 0.951
+        }
+      ],
+      "pixels": [
+        788,
+        788
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/archive/bookwormcard-more-v24.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/archive/bookwormcard-more-v24.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "1f26fef97f6a900234211ae40b64fea90bcd07e2755365d16a85d651f3600027",
+      "pages": 8,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1095,
+                  76
+                ],
+                [
+                  1225,
+                  76
+                ],
+                [
+                  1225,
+                  206
+                ],
+                [
+                  1095,
+                  206
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              34.48,
+              590.0,
+              100.88
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2190,
+                  152
+                ],
+                [
+                  2452,
+                  152
+                ],
+                [
+                  2451,
+                  413
+                ],
+                [
+                  2190,
+                  414
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              34.48,
+              590.0,
+              100.88
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/archive/bookwormcard-more-v25.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/archive/bookwormcard-more-v25.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "4c6c79effa87089b6f66686ee0f072416ba60e83006ef9b96fd98a7caa2a1e09",
+      "pages": 8,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1095,
+                  76
+                ],
+                [
+                  1225,
+                  76
+                ],
+                [
+                  1225,
+                  206
+                ],
+                [
+                  1095,
+                  206
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              34.48,
+              590.0,
+              100.88
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2190,
+                  152
+                ],
+                [
+                  2452,
+                  152
+                ],
+                [
+                  2451,
+                  413
+                ],
+                [
+                  2190,
+                  414
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              34.48,
+              590.0,
+              100.88
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/archive/bookwormcard-v21.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/archive/bookwormcard-v21.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "5991bc198a9066283733b5f7f13641295a61cc42ca5c42793ad8db5401dc530b",
+      "pages": 12,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  80,
+                  1349
+                ],
+                [
+                  170,
+                  1349
+                ],
+                [
+                  169,
+                  1438
+                ],
+                [
+                  81,
+                  1438
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 0.986
+            }
+          ],
+          "regions_points": [
+            [
+              36.4,
+              645.52,
+              83.6,
+              692.24
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2098,
+                  145
+                ],
+                [
+                  2251,
+                  145
+                ],
+                [
+                  2251,
+                  297
+                ],
+                [
+                  2099,
+                  297
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.507,
+              "quiet_zone_light_fraction": 0.995
+            },
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  162,
+                  2700
+                ],
+                [
+                  338,
+                  2700
+                ],
+                [
+                  339,
+                  2877
+                ],
+                [
+                  162,
+                  2876
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            },
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2129,
+                  2937
+                ],
+                [
+                  2363,
+                  2937
+                ],
+                [
+                  2363,
+                  3171
+                ],
+                [
+                  2128,
+                  3171
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.78,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              36.4,
+              645.52,
+              83.6,
+              692.24
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/archive/bookwormcard-v24.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/archive/bookwormcard-v24.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "98f67b80e6be010e00b680d27fcac36356a6564f2e5cda0dc1dae2cab5e285c5",
+      "pages": 2,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1095,
+                  76
+                ],
+                [
+                  1225,
+                  76
+                ],
+                [
+                  1225,
+                  206
+                ],
+                [
+                  1095,
+                  206
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              34.48,
+              590.0,
+              100.88
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2190,
+                  152
+                ],
+                [
+                  2452,
+                  152
+                ],
+                [
+                  2451,
+                  413
+                ],
+                [
+                  2190,
+                  414
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              34.48,
+              590.0,
+              100.88
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/archive/bookwormcard-v25.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/archive/bookwormcard-v25.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "d623497fa16cf1d33f07eb271568d992a23f58b42815ef583711dc184b8481c1",
+      "pages": 2,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1095,
+                  76
+                ],
+                [
+                  1225,
+                  76
+                ],
+                [
+                  1225,
+                  206
+                ],
+                [
+                  1095,
+                  206
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              34.48,
+              590.0,
+              100.88
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2190,
+                  152
+                ],
+                [
+                  2452,
+                  152
+                ],
+                [
+                  2451,
+                  413
+                ],
+                [
+                  2190,
+                  414
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              34.48,
+              590.0,
+              100.88
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/character-class-workbook.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/books/character-class-workbook.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "6f3aa19a950d5ced6b40c20f0292269385b2863d234028da32175dbee90a5bab",
+      "pages": 6,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1095,
+                  945
+                ],
+                [
+                  1225,
+                  945
+                ],
+                [
+                  1225,
+                  1075
+                ],
+                [
+                  1095,
+                  1076
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              451.6,
+              590.0,
+              518.48
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2190,
+                  1890
+                ],
+                [
+                  2452,
+                  1890
+                ],
+                [
+                  2451,
+                  2151
+                ],
+                [
+                  2190,
+                  2152
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              451.6,
+              590.0,
+              518.48
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/collage-map.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/books/collage-map.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "e560b66324a9cb62d690ea30d097c2619e04ed77945a34243b19bb7db51b8c96",
+      "pages": 31,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2007,
+                  45
+                ],
+                [
+                  2138,
+                  45
+                ],
+                [
+                  2138,
+                  175
+                ],
+                [
+                  2007,
+                  176
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              961.36,
+              19.6,
+              1028.24,
+              86.48
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  4015,
+                  90
+                ],
+                [
+                  4277,
+                  90
+                ],
+                [
+                  4276,
+                  351
+                ],
+                [
+                  4015,
+                  352
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              961.36,
+              19.6,
+              1028.24,
+              86.48
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/diceless-character-kit.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/books/diceless-character-kit.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "a53d372b84cb53a7cdb2952871eb20e9c8e8bd1a4c4168b01a254fe823635282",
+      "pages": 8,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  814,
+                  301
+                ],
+                [
+                  945,
+                  301
+                ],
+                [
+                  944,
+                  431
+                ],
+                [
+                  814,
+                  431
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              388.72,
+              142.48,
+              455.6,
+              208.88
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1628,
+                  603
+                ],
+                [
+                  1889,
+                  603
+                ],
+                [
+                  1889,
+                  864
+                ],
+                [
+                  1628,
+                  864
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              388.72,
+              142.48,
+              455.6,
+              208.88
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/first-letters-v10.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/books/first-letters-v10.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "646ed55ec32eedbbe09f85c210def2ce1feab0886da90df65132a53555b55d46",
+      "pages": 77,
+      "renders": [
+        {
+          "page": 77,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1068,
+                  1321
+                ],
+                [
+                  1157,
+                  1321
+                ],
+                [
+                  1156,
+                  1409
+                ],
+                [
+                  1068,
+                  1410
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              510.64,
+              632.08,
+              557.36,
+              678.8
+            ]
+          ]
+        },
+        {
+          "page": 77,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2137,
+                  2643
+                ],
+                [
+                  2313,
+                  2643
+                ],
+                [
+                  2314,
+                  2820
+                ],
+                [
+                  2137,
+                  2819
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              510.64,
+              632.08,
+              557.36,
+              678.8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/first-letters-writing-edition.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/books/first-letters-writing-edition.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "111f37d396c9e845583713076789df70f2ff6b40d21368419e09e6ccbfed3c34",
+      "pages": 20,
+      "renders": [
+        {
+          "page": 6,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  842,
+                  1396
+                ],
+                [
+                  932,
+                  1396
+                ],
+                [
+                  931,
+                  1485
+                ],
+                [
+                  842,
+                  1486
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              402.16,
+              668.08,
+              449.36,
+              715.28
+            ]
+          ]
+        },
+        {
+          "page": 6,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1686,
+                  2794
+                ],
+                [
+                  1862,
+                  2794
+                ],
+                [
+                  1863,
+                  2971
+                ],
+                [
+                  1686,
+                  2970
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              402.16,
+              668.08,
+              449.36,
+              715.28
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/illustrated-character-book-v26.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/books/illustrated-character-book-v26.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "295ddb864aa8c8270b13f6156f4b44207b0c3ad5ff74b4ed92e4896b8189eb17",
+      "pages": 124,
+      "renders": [
+        {
+          "page": 124,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  268,
+                  1396
+                ],
+                [
+                  357,
+                  1396
+                ],
+                [
+                  356,
+                  1485
+                ],
+                [
+                  268,
+                  1486
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              126.63999999999999,
+              668.08,
+              173.36,
+              715.28
+            ]
+          ]
+        },
+        {
+          "page": 124,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  537,
+                  2794
+                ],
+                [
+                  713,
+                  2794
+                ],
+                [
+                  714,
+                  2971
+                ],
+                [
+                  537,
+                  2970
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              126.63999999999999,
+              668.08,
+              173.36,
+              715.28
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/kids-character-booklet.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/books/kids-character-booklet.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "a21f8ea3077170ebddd668b61c1ff2960100748a8148a125cfb181db0554e63a",
+      "pages": 8,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  814,
+                  301
+                ],
+                [
+                  945,
+                  301
+                ],
+                [
+                  944,
+                  431
+                ],
+                [
+                  814,
+                  431
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              388.72,
+              142.48,
+              455.6,
+              208.88
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1628,
+                  603
+                ],
+                [
+                  1889,
+                  603
+                ],
+                [
+                  1889,
+                  864
+                ],
+                [
+                  1628,
+                  864
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              388.72,
+              142.48,
+              455.6,
+              208.88
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/modular-adventure-book.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/books/modular-adventure-book.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "02feec8c54d2c6971a04f5c2e1ac3ec90a6ba785632cbb521ffa8f923a2fc121",
+      "pages": 69,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  62,
+                  1571
+                ],
+                [
+                  132,
+                  1571
+                ],
+                [
+                  131,
+                  1640
+                ],
+                [
+                  62,
+                  1641
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.46,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              27.76,
+              752.08,
+              65.36,
+              789.68
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  125,
+                  3144
+                ],
+                [
+                  263,
+                  3144
+                ],
+                [
+                  263,
+                  3281
+                ],
+                [
+                  125,
+                  3281
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.457,
+              "quiet_zone_light_fraction": 1.0
+            },
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2072,
+                  3145
+                ],
+                [
+                  2306,
+                  3145
+                ],
+                [
+                  2306,
+                  3379
+                ],
+                [
+                  2072,
+                  3379
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.78,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              27.76,
+              752.08,
+              65.36,
+              789.68
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/opening-preview.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/books/opening-preview.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "2ddd4b58e33dcc58ce11151ff9cba04410fa3829395e6535cee109e34c758cf5",
+      "pages": 2,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  918,
+                  1589
+                ],
+                [
+                  1007,
+                  1589
+                ],
+                [
+                  1006,
+                  1677
+                ],
+                [
+                  918,
+                  1678
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              760.72,
+              485.36,
+              807.44
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2072,
+                  3145
+                ],
+                [
+                  2306,
+                  3145
+                ],
+                [
+                  2306,
+                  3379
+                ],
+                [
+                  2072,
+                  3379
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.78,
+              "quiet_zone_light_fraction": 1.0
+            },
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1837,
+                  3179
+                ],
+                [
+                  2013,
+                  3179
+                ],
+                [
+                  2014,
+                  3356
+                ],
+                [
+                  1837,
+                  3355
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              760.72,
+              485.36,
+              807.44
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/quick-character-sheet.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/books/quick-character-sheet.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "b4f0cbecda6c2aa20e06cb74a289b5193886639e9286c7e542885c83873417f4",
+      "pages": 2,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1095,
+                  945
+                ],
+                [
+                  1225,
+                  945
+                ],
+                [
+                  1225,
+                  1075
+                ],
+                [
+                  1095,
+                  1076
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              451.6,
+              590.0,
+              518.48
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2190,
+                  1890
+                ],
+                [
+                  2452,
+                  1890
+                ],
+                [
+                  2451,
+                  2151
+                ],
+                [
+                  2190,
+                  2152
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              451.6,
+              590.0,
+              518.48
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/bookwormcard-more.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/bookwormcard-more.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "cd678a8617aefbb1346bbc0f580a1cc770b8fa6a77be1cc80924c95dbb25934e",
+      "pages": 22,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1095,
+                  76
+                ],
+                [
+                  1225,
+                  76
+                ],
+                [
+                  1225,
+                  206
+                ],
+                [
+                  1095,
+                  206
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              34.48,
+              590.0,
+              100.88
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2190,
+                  152
+                ],
+                [
+                  2452,
+                  152
+                ],
+                [
+                  2451,
+                  413
+                ],
+                [
+                  2190,
+                  414
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              34.48,
+              590.0,
+              100.88
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/bookwormcard.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/pdf/bookwormcard.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "1a7bbd69daf23d1c47ef6f0ef86b833939206a6124e1d17fbd58f1ac8aef1c3d",
+      "pages": 22,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1095,
+                  76
+                ],
+                [
+                  1225,
+                  76
+                ],
+                [
+                  1225,
+                  206
+                ],
+                [
+                  1095,
+                  206
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              34.48,
+              590.0,
+              100.88
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2190,
+                  152
+                ],
+                [
+                  2452,
+                  152
+                ],
+                [
+                  2451,
+                  413
+                ],
+                [
+                  2190,
+                  414
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              34.48,
+              590.0,
+              100.88
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/qr-ouroboros-indra.png",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/qr-ouroboros-indra.png",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "5f35754e4cb1f5e862dc894fb2d4e92be882458673e1e6f5af880fa69c68554b",
+      "marks": [
+        {
+          "payload": "https://seminarschools.com/bookwormcard/",
+          "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+          "corners_px": [
+            [
+              36,
+              36
+            ],
+            [
+              369,
+              36
+            ],
+            [
+              369,
+              369
+            ],
+            [
+              36,
+              369
+            ]
+          ],
+          "module_count": 37,
+          "quiet_zone_light_fraction": 1.0
+        }
+      ],
+      "pixels": [
+        405,
+        405
+      ]
+    },
+    {
+      "path": "public/bookwormcard/return/card-back.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/bookwormcard/return/card-back.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "4ca215a24ad3068c482d5e565920241b63e0824498335dd15a46c25fdf3b39a3",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  918,
+                  1559
+                ],
+                [
+                  1007,
+                  1559
+                ],
+                [
+                  1006,
+                  1648
+                ],
+                [
+                  918,
+                  1649
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              746.32,
+              485.36,
+              793.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1837,
+                  3120
+                ],
+                [
+                  2013,
+                  3120
+                ],
+                [
+                  2014,
+                  3297
+                ],
+                [
+                  1837,
+                  3296
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            },
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2072,
+                  3145
+                ],
+                [
+                  2306,
+                  3145
+                ],
+                [
+                  2306,
+                  3379
+                ],
+                [
+                  2072,
+                  3379
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.78,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              746.32,
+              485.36,
+              793.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf",
+      "failures": [],
+      "advisories": [
+        "page 1 at 150 dpi in rectangle [741.76, 1101.52, 802.16, 1161.68]: missing exact QR payload(s) ['https://seminarschools.com/bookwormcard/']",
+        "page 2 at 150 dpi in rectangle [741.76, 1101.52, 802.16, 1161.68]: missing exact QR payload(s) ['https://seminarschools.com/bookwormcard/']",
+        "document at 150 dpi: missing exact QR payload(s) ['https://seminarschools.com/bookwormcard/']"
+      ],
+      "rule": "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "9ccfe513435c679fae2e47342c345d1f0f05ffb7a1b0e169a3df94c76170b816",
+      "pages": 2,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [],
+          "regions_points": [
+            [
+              741.76,
+              1101.52,
+              802.16,
+              1161.68
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  3099,
+                  4598
+                ],
+                [
+                  3334,
+                  4598
+                ],
+                [
+                  3334,
+                  4832
+                ],
+                [
+                  3099,
+                  4832
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.78,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              741.76,
+              1101.52,
+              802.16,
+              1161.68
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "dpi": 150,
+          "marks": [],
+          "regions_points": [
+            [
+              741.76,
+              1101.52,
+              802.16,
+              1161.68
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  3099,
+                  4598
+                ],
+                [
+                  3334,
+                  4598
+                ],
+                [
+                  3334,
+                  4832
+                ],
+                [
+                  3099,
+                  4832
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.78,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              741.76,
+              1101.52,
+              802.16,
+              1161.68
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/grammarlogic/books/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/grammarlogic/books/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "sha256": "59ddd46e8d62382d2037df9e8693e9dcf73f4f69748ee74f01c61b68aff73f22",
+      "pages": 44,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  1106,
+                  1269
+                ],
+                [
+                  1195,
+                  1269
+                ],
+                [
+                  1194,
+                  1357
+                ],
+                [
+                  1106,
+                  1358
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              607.12,
+              575.6,
+              653.84
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  2213,
+                  2539
+                ],
+                [
+                  2389,
+                  2539
+                ],
+                [
+                  2390,
+                  2716
+                ],
+                [
+                  2213,
+                  2715
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              607.12,
+              575.6,
+              653.84
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/grammarlogic/books/English_Grammar_and_Vocabulary_Workbook.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/grammarlogic/books/English_Grammar_and_Vocabulary_Workbook.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "sha256": "0718738f27f8232caf7af465cec402f782f8013730e1d26367003fe66ab75550",
+      "pages": 84,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  941,
+                  1266
+                ],
+                [
+                  1010,
+                  1266
+                ],
+                [
+                  1010,
+                  1335
+                ],
+                [
+                  941,
+                  1336
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.46,
+              "quiet_zone_light_fraction": 0.979
+            }
+          ],
+          "regions_points": [
+            [
+              449.68,
+              605.68,
+              486.8,
+              643.28
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  1882,
+                  2533
+                ],
+                [
+                  2020,
+                  2534
+                ],
+                [
+                  2020,
+                  2671
+                ],
+                [
+                  1882,
+                  2671
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.457,
+              "quiet_zone_light_fraction": 0.992
+            }
+          ],
+          "regions_points": [
+            [
+              449.68,
+              605.68,
+              486.8,
+              643.28
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/grammarlogic/books/English_Grammar_in_Context.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/grammarlogic/books/English_Grammar_in_Context.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "sha256": "53f6de4181e353c9af330404825651ceab4bc540fc1a684915fc9aa8f7205313",
+      "pages": 117,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  1106,
+                  113
+                ],
+                [
+                  1195,
+                  113
+                ],
+                [
+                  1194,
+                  202
+                ],
+                [
+                  1106,
+                  203
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              52.24,
+              575.6,
+              99.44
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  2213,
+                  228
+                ],
+                [
+                  2389,
+                  228
+                ],
+                [
+                  2390,
+                  405
+                ],
+                [
+                  2213,
+                  404
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              52.24,
+              575.6,
+              99.44
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/grammarlogic/books/The_Grammar_Logic.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/grammarlogic/books/The_Grammar_Logic.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "sha256": "8b8e79a809d857649cd07fcdb64a6fa86305281f311a97c3690a1c76dd1ac398",
+      "pages": 100,
+      "renders": [
+        {
+          "page": 6,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  1106,
+                  554
+                ],
+                [
+                  1195,
+                  554
+                ],
+                [
+                  1194,
+                  642
+                ],
+                [
+                  1106,
+                  643
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              263.92,
+              575.6,
+              310.64
+            ]
+          ]
+        },
+        {
+          "page": 6,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  2213,
+                  1109
+                ],
+                [
+                  2389,
+                  1109
+                ],
+                [
+                  2390,
+                  1286
+                ],
+                [
+                  2213,
+                  1285
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              263.92,
+              575.6,
+              310.64
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/grammarlogic/books/The_Grammar_Logic_2.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/grammarlogic/books/The_Grammar_Logic_2.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "sha256": "f453a49d5cbb95a49de61a7a24f6f7d2abdc386cab1ed91e88da02f3aa6e9128",
+      "pages": 108,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  1106,
+                  1269
+                ],
+                [
+                  1195,
+                  1269
+                ],
+                [
+                  1194,
+                  1357
+                ],
+                [
+                  1106,
+                  1358
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              607.12,
+              575.6,
+              653.84
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  2213,
+                  2539
+                ],
+                [
+                  2389,
+                  2539
+                ],
+                [
+                  2390,
+                  2716
+                ],
+                [
+                  2213,
+                  2715
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              607.12,
+              575.6,
+              653.84
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/polymyth/archive/pre-meaninglib/contentinternet-idiomary-source.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/polymyth/archive/pre-meaninglib/contentinternet-idiomary-source.pdf",
+      "required": [
+        "https://seminarschools.com/polymyth/"
+      ],
+      "sha256": "fcb2586eb0c19bcf16798916b0b490e086744641c6f7ad00e6f8d5c3847253a6",
+      "pages": 61,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/polymyth/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f706f6c796d7974682f",
+              "corners_px": [
+                [
+                  941,
+                  1290
+                ],
+                [
+                  1010,
+                  1290
+                ],
+                [
+                  1010,
+                  1359
+                ],
+                [
+                  941,
+                  1359
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.46,
+              "quiet_zone_light_fraction": 0.963
+            }
+          ],
+          "regions_points": [
+            [
+              449.68,
+              617.2,
+              486.8,
+              654.32
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/polymyth/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f706f6c796d7974682f",
+              "corners_px": [
+                [
+                  1883,
+                  2581
+                ],
+                [
+                  2020,
+                  2580
+                ],
+                [
+                  2020,
+                  2718
+                ],
+                [
+                  1882,
+                  2718
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.457,
+              "quiet_zone_light_fraction": 0.983
+            }
+          ],
+          "regions_points": [
+            [
+              449.68,
+              617.2,
+              486.8,
+              654.32
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/polymyth/archive/pre-meaninglib/year-of-the-snakes-source.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/polymyth/archive/pre-meaninglib/year-of-the-snakes-source.pdf",
+      "required": [
+        "https://seminarschools.com/polymyth/"
+      ],
+      "sha256": "76e24141c226f06f79c44f19fdc97ee22467ed0649b95c3761b3f670d80eea7c",
+      "pages": 28,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/polymyth/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f706f6c796d7974682f",
+              "corners_px": [
+                [
+                  941,
+                  1290
+                ],
+                [
+                  1010,
+                  1290
+                ],
+                [
+                  1010,
+                  1359
+                ],
+                [
+                  941,
+                  1359
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.46,
+              "quiet_zone_light_fraction": 0.963
+            }
+          ],
+          "regions_points": [
+            [
+              449.68,
+              617.2,
+              486.8,
+              654.32
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/polymyth/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f706f6c796d7974682f",
+              "corners_px": [
+                [
+                  1883,
+                  2581
+                ],
+                [
+                  2020,
+                  2580
+                ],
+                [
+                  2020,
+                  2718
+                ],
+                [
+                  1882,
+                  2718
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.457,
+              "quiet_zone_light_fraction": 0.983
+            }
+          ],
+          "regions_points": [
+            [
+              449.68,
+              617.2,
+              486.8,
+              654.32
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/polymyth/notebook/the-burrow-notebook-supplement_v0-1.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/polymyth/notebook/the-burrow-notebook-supplement_v0-1.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "c6c13d7062b44a1d48dc6b705809d2a987defb08b8358efa10d97fcda47d8f73",
+      "pages": 6,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1095,
+                  45
+                ],
+                [
+                  1225,
+                  45
+                ],
+                [
+                  1225,
+                  175
+                ],
+                [
+                  1095,
+                  176
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              19.6,
+              590.0,
+              86.48
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2190,
+                  90
+                ],
+                [
+                  2452,
+                  90
+                ],
+                [
+                  2451,
+                  351
+                ],
+                [
+                  2190,
+                  352
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              19.6,
+              590.0,
+              86.48
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/polymyth/notebook/the-burrow-notebook_v2-0.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/polymyth/notebook/the-burrow-notebook_v2-0.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "b9b5f3b5f08f918b66a0d8b1a304a0f176a7ca16e112ea4aab10ce414e1c4d78",
+      "pages": 32,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  645,
+                  45
+                ],
+                [
+                  775,
+                  45
+                ],
+                [
+                  775,
+                  175
+                ],
+                [
+                  645,
+                  175
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              307.6,
+              19.6,
+              374.0,
+              86.0
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1290,
+                  90
+                ],
+                [
+                  1552,
+                  90
+                ],
+                [
+                  1551,
+                  351
+                ],
+                [
+                  1290,
+                  352
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              307.6,
+              19.6,
+              374.0,
+              86.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/polymyth/notebook/the-burrow-notebook_v2-1.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/polymyth/notebook/the-burrow-notebook_v2-1.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "911646f19f1781b270e1d37656cd4a5e4cd87804a89b84418158741d4f9704a5",
+      "pages": 32,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  645,
+                  45
+                ],
+                [
+                  775,
+                  45
+                ],
+                [
+                  775,
+                  175
+                ],
+                [
+                  645,
+                  175
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              307.6,
+              19.6,
+              374.0,
+              86.0
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1290,
+                  90
+                ],
+                [
+                  1552,
+                  90
+                ],
+                [
+                  1551,
+                  351
+                ],
+                [
+                  1290,
+                  352
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              307.6,
+              19.6,
+              374.0,
+              86.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/polymyth/notebook/your-teammate-page_v0-1.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/polymyth/notebook/your-teammate-page_v0-1.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "731ea1a2da56f4653a3d691d6f5ee40a377a2af29e5848cb3c82d596718438ef",
+      "pages": 3,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  1095,
+                  45
+                ],
+                [
+                  1225,
+                  45
+                ],
+                [
+                  1225,
+                  175
+                ],
+                [
+                  1095,
+                  176
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.867,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              19.6,
+              590.0,
+              86.48
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  2190,
+                  90
+                ],
+                [
+                  2452,
+                  90
+                ],
+                [
+                  2451,
+                  351
+                ],
+                [
+                  2190,
+                  352
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.87,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              523.6,
+              19.6,
+              590.0,
+              86.48
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf",
+      "failures": [],
+      "advisories": [
+        "page 1 at 150 dpi in rectangle [741.76, 1101.52, 802.16, 1161.68]: missing exact QR payload(s) ['https://seminarschools.com/bookwormcard/']",
+        "page 2 at 150 dpi in rectangle [741.76, 1101.52, 802.16, 1161.68]: missing exact QR payload(s) ['https://seminarschools.com/bookwormcard/']",
+        "document at 150 dpi: missing exact QR payload(s) ['https://seminarschools.com/bookwormcard/']"
+      ],
+      "rule": "public/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf",
+      "required": [
+        "https://seminarschools.com/bookwormcard/"
+      ],
+      "sha256": "b90660ade69586e7565322136dbed514230a641f4cd69577c51e1b2a66630db7",
+      "pages": 2,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [],
+          "regions_points": [
+            [
+              741.76,
+              1101.52,
+              802.16,
+              1161.68
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  3099,
+                  4598
+                ],
+                [
+                  3334,
+                  4598
+                ],
+                [
+                  3334,
+                  4832
+                ],
+                [
+                  3099,
+                  4832
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.78,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              741.76,
+              1101.52,
+              802.16,
+              1161.68
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "dpi": 150,
+          "marks": [],
+          "regions_points": [
+            [
+              741.76,
+              1101.52,
+              802.16,
+              1161.68
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/bookwormcard/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f626f6f6b776f726d636172642f",
+              "corners_px": [
+                [
+                  3099,
+                  4598
+                ],
+                [
+                  3334,
+                  4598
+                ],
+                [
+                  3334,
+                  4832
+                ],
+                [
+                  3099,
+                  4832
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.78,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              741.76,
+              1101.52,
+              802.16,
+              1161.68
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/projects/assets/assessment/seminar-schools-comprehensive-rubric.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/projects/assets/assessment/seminar-schools-comprehensive-rubric.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "sha256": "2937ba81f8d7455a030a4827b891e381259b2fb27153e8c0a2f719371b364f74",
+      "pages": 2,
+      "renders": [
+        {
+          "page": 2,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  1581,
+                  63
+                ],
+                [
+                  1673,
+                  63
+                ],
+                [
+                  1673,
+                  154
+                ],
+                [
+                  1581,
+                  154
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.607,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              756.88,
+              28.24,
+              805.04,
+              75.92
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  3163,
+                  126
+                ],
+                [
+                  3345,
+                  126
+                ],
+                [
+                  3345,
+                  308
+                ],
+                [
+                  3163,
+                  308
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.607,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              756.88,
+              28.24,
+              805.04,
+              75.92
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/projects/assets/teaching/drama-improv-ages-6-8.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/projects/assets/teaching/drama-improv-ages-6-8.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "sha256": "17eaf9b7f1125e1fe7d8a949258cfcbfba571d0ef67514fa08a45aee01ac1aa0",
+      "pages": 51,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  940,
+                  1289
+                ],
+                [
+                  1011,
+                  1289
+                ],
+                [
+                  1011,
+                  1360
+                ],
+                [
+                  940,
+                  1360
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.473,
+              "quiet_zone_light_fraction": 0.963
+            }
+          ],
+          "regions_points": [
+            [
+              449.2,
+              616.72,
+              487.28,
+              654.8
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  1880,
+                  2578
+                ],
+                [
+                  2022,
+                  2578
+                ],
+                [
+                  2021,
+                  2720
+                ],
+                [
+                  1880,
+                  2720
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.47,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              449.2,
+              616.72,
+              487.28,
+              654.8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/projects/assets/teaching/english-grammar-in-context.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/projects/assets/teaching/english-grammar-in-context.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "sha256": "805a363e07a8abb7a453b773894498d11f3ba0932566c8cb3696cec8f34dc427",
+      "pages": 117,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  1106,
+                  113
+                ],
+                [
+                  1195,
+                  113
+                ],
+                [
+                  1194,
+                  202
+                ],
+                [
+                  1106,
+                  203
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              52.24,
+              575.6,
+              99.44
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  2213,
+                  228
+                ],
+                [
+                  2389,
+                  228
+                ],
+                [
+                  2390,
+                  405
+                ],
+                [
+                  2213,
+                  404
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              52.24,
+              575.6,
+              99.44
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/projects/assets/teaching/public-speaking-classroom-practice.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/projects/assets/teaching/public-speaking-classroom-practice.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "sha256": "6b23bcbff34fe4a2ad137800589eae4eaa22052d87fe9478fe17dc9abf0c6d8e",
+      "pages": 9,
+      "renders": [
+        {
+          "page": 9,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  1136,
+                  1352
+                ],
+                [
+                  1227,
+                  1352
+                ],
+                [
+                  1227,
+                  1444
+                ],
+                [
+                  1136,
+                  1444
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.607,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              543.28,
+              646.96,
+              590.96,
+              695.12
+            ]
+          ]
+        },
+        {
+          "page": 9,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  2272,
+                  2705
+                ],
+                [
+                  2453,
+                  2705
+                ],
+                [
+                  2453,
+                  2887
+                ],
+                [
+                  2272,
+                  2887
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.603,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              543.28,
+              646.96,
+              590.96,
+              695.12
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/projects/assets/teaching/rhetorical-devices-for-modern-speeches.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/projects/assets/teaching/rhetorical-devices-for-modern-speeches.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "sha256": "6130be054921870f80a2d4efd6f00a227fd7d73a060dd9f8b4816762f1465487",
+      "pages": 16,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  1105,
+                  1268
+                ],
+                [
+                  1196,
+                  1268
+                ],
+                [
+                  1196,
+                  1359
+                ],
+                [
+                  1105,
+                  1359
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.607,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.4,
+              606.64,
+              576.08,
+              654.32
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  2210,
+                  2536
+                ],
+                [
+                  2392,
+                  2536
+                ],
+                [
+                  2392,
+                  2718
+                ],
+                [
+                  2210,
+                  2718
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.607,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.4,
+              606.64,
+              576.08,
+              654.32
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/projects/assets/teaching/rikki-tikki-tavi-graphic-reading.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/projects/assets/teaching/rikki-tikki-tavi-graphic-reading.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "sha256": "697902a02189071f1c7d7d02f9a68cfd3ab6128bdd41186b8a69013d3d0c6225",
+      "pages": 79,
+      "renders": [
+        {
+          "page": 79,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  1314,
+                  896
+                ],
+                [
+                  1385,
+                  896
+                ],
+                [
+                  1385,
+                  967
+                ],
+                [
+                  1314,
+                  967
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.473,
+              "quiet_zone_light_fraction": 0.963
+            }
+          ],
+          "regions_points": [
+            [
+              628.72,
+              428.08,
+              666.8,
+              466.16
+            ]
+          ]
+        },
+        {
+          "page": 79,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  2628,
+                  1792
+                ],
+                [
+                  2770,
+                  1792
+                ],
+                [
+                  2769,
+                  1933
+                ],
+                [
+                  2628,
+                  1934
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.47,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              628.72,
+              428.08,
+              666.8,
+              466.16
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/projects/assets/teaching/student-grammar-practice.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/projects/assets/teaching/student-grammar-practice.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "sha256": "8e4757f32fdb98b68854541a01996dac5d4382dfc8f9fab32ae805fc1a1b5477",
+      "pages": 10,
+      "renders": [
+        {
+          "page": 3,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  1137,
+                  287
+                ],
+                [
+                  1226,
+                  287
+                ],
+                [
+                  1225,
+                  375
+                ],
+                [
+                  1137,
+                  376
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              543.76,
+              135.76,
+              590.48,
+              182.48
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  2274,
+                  574
+                ],
+                [
+                  2451,
+                  574
+                ],
+                [
+                  2450,
+                  750
+                ],
+                [
+                  2275,
+                  750
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.583,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              543.76,
+              135.76,
+              590.48,
+              182.48
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/projects/assets/teaching/the-grammar-logic-2.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/projects/assets/teaching/the-grammar-logic-2.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "sha256": "0fa94c9e7a88638237bb0b1136cf34799f3bd9cae0863f9898dbb8538dc7761e",
+      "pages": 44,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  1106,
+                  1269
+                ],
+                [
+                  1195,
+                  1269
+                ],
+                [
+                  1194,
+                  1357
+                ],
+                [
+                  1106,
+                  1358
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              607.12,
+              575.6,
+              653.84
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  2213,
+                  2539
+                ],
+                [
+                  2389,
+                  2539
+                ],
+                [
+                  2390,
+                  2716
+                ],
+                [
+                  2213,
+                  2715
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              607.12,
+              575.6,
+              653.84
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/projects/assets/teaching/writing-contest-prompt-directory-2026-27.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/projects/assets/teaching/writing-contest-prompt-directory-2026-27.pdf",
+      "required": [
+        "https://seminarschools.com/projects/teaching/writing-contest-prompt-directory/"
+      ],
+      "sha256": "5259f206c970ec22b92ad7af47b01a16adfc4383532cd2a146eeb505b2646be5",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/projects/teaching/writing-contest-prompt-directory/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f70726f6a656374732f7465616368696e672f77726974696e672d636f6e746573742d70726f6d70742d6469726563746f72792f",
+              "corners_px": [
+                [
+                  1339,
+                  37
+                ],
+                [
+                  1411,
+                  37
+                ],
+                [
+                  1411,
+                  109
+                ],
+                [
+                  1339,
+                  109
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.48,
+              "quiet_zone_light_fraction": 0.9
+            }
+          ],
+          "regions_points": [
+            [
+              640.72,
+              15.760000000000002,
+              679.28,
+              54.32
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/projects/teaching/writing-contest-prompt-directory/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f70726f6a656374732f7465616368696e672f77726974696e672d636f6e746573742d70726f6d70742d6469726563746f72792f",
+              "corners_px": [
+                [
+                  2678,
+                  74
+                ],
+                [
+                  2822,
+                  74
+                ],
+                [
+                  2822,
+                  218
+                ],
+                [
+                  2678,
+                  218
+                ]
+              ],
+              "module_count": 37,
+              "symbol_width_in": 0.48,
+              "quiet_zone_light_fraction": 0.964
+            }
+          ],
+          "regions_points": [
+            [
+              640.72,
+              15.760000000000002,
+              679.28,
+              54.32
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "87ef9757e85ec555a220bf45e26db4a06c26f2e98ca02bdf5f7501594d7da3dc",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1136,
+                  31
+                ],
+                [
+                  1219,
+                  31
+                ],
+                [
+                  1219,
+                  114
+                ],
+                [
+                  1136,
+                  114
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.553,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              543.28,
+              12.88,
+              587.12,
+              56.72
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  2272,
+                  63
+                ],
+                [
+                  2437,
+                  63
+                ],
+                [
+                  2436,
+                  227
+                ],
+                [
+                  2272,
+                  228
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.547,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              543.28,
+              12.88,
+              587.12,
+              56.72
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-arts-culture-cv-ats.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-arts-culture-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "d3805e8e69a391b101e404d5e565b9b0473250d293daf3436028d577b8d8943e",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-arts-culture-cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-arts-culture-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "16a963e8fc1bedc0eabca39f225abeeb7759c9f3205bdfd13ae201bb41ad54f7",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-community-cv-ats.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-community-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "13c9983935ef1b8d94b67dc88eabd8fd9520b3aa7b3792ca9a1fb206632f3a37",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-community-cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-community-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "fe655d0889ada95b963e67c84d1ac89cd37264f0b030d675eb9a969e70c66fdb",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-complete-career-archive-cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-complete-career-archive-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "4e15733735eff6b46aed95addd09f5908e554d8b600631f3316eef13a19c23eb",
+      "pages": 5,
+      "renders": [
+        {
+          "page": 2,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  80
+                ],
+                [
+                  1007,
+                  81
+                ],
+                [
+                  1007,
+                  169
+                ],
+                [
+                  918,
+                  170
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 0.986
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              36.4,
+              485.36,
+              83.6
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  162
+                ],
+                [
+                  2014,
+                  162
+                ],
+                [
+                  2015,
+                  339
+                ],
+                [
+                  1838,
+                  338
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              36.4,
+              485.36,
+              83.6
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-customer-education-cv-ats.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-customer-education-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "f49e07abde5adf2558c9e1bcea0f2a5b7f68808a0baac270c45b6466ed7c9460",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-customer-education-cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-customer-education-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "e4e96aef062194b3bf7e37ba6bf50fb866b8de5a4401fda6d0b169fece7e3322",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-education-cv-ats.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-education-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "c78f3c37e0f0b7b505e24498c3f358374bbbbc2469cf714bf1fd06adae548bb7",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-education-cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-education-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "2f6ee898362fd7bd4219d654f10bc214e676570291c239eaff8f07fe7426a278",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-general-cv-ats.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-general-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "095aea4f949c2a0ae6dc3aaacb7283f092da8871360a60942a39338fbcc3a927",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  975,
+                  1316
+                ],
+                [
+                  1065,
+                  1316
+                ],
+                [
+                  1064,
+                  1404
+                ],
+                [
+                  975,
+                  1405
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              466.0,
+              629.68,
+              513.2,
+              676.4
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1952,
+                  2633
+                ],
+                [
+                  2128,
+                  2633
+                ],
+                [
+                  2129,
+                  2810
+                ],
+                [
+                  1952,
+                  2809
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              466.0,
+              629.68,
+              513.2,
+              676.4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-general-cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-general-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "a35113535f702c8e7b241ff13bf34e57924b2ac17a5f8e81cef8a9ef080fec4b",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  975,
+                  1316
+                ],
+                [
+                  1065,
+                  1316
+                ],
+                [
+                  1064,
+                  1404
+                ],
+                [
+                  975,
+                  1405
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              466.0,
+              629.68,
+              513.2,
+              676.4
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1952,
+                  2633
+                ],
+                [
+                  2128,
+                  2633
+                ],
+                [
+                  2129,
+                  2810
+                ],
+                [
+                  1952,
+                  2809
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              466.0,
+              629.68,
+              513.2,
+              676.4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-hospitality-cv-ats.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-hospitality-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "ca5de305d6059fc314091a9cf5fafa60a700bc7b89c38b64c22910309f0ac343",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-hospitality-cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-hospitality-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "157e906b6b6acc5b76d8ad6aca60fdcbcc4c33e219d294ea1a5613b4094648a5",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-performance-cv-ats.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-performance-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "e43c273191c932f7ab66d351e39ab6dae3d94b26c4b319ce68f80ed0364d41f7",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-performance-cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-performance-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "b3e3d32603e8d7a9ce688041a8cc4ba8b79767f373bbf1b690283f40e0ed09d0",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-portfolio-cv-ats.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-portfolio-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "8ad5d56bc29b71ff0adc4b42a302ae30e492c7692a516321e533303502e8350f",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  975,
+                  1316
+                ],
+                [
+                  1065,
+                  1316
+                ],
+                [
+                  1064,
+                  1404
+                ],
+                [
+                  975,
+                  1405
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              466.0,
+              629.68,
+              513.2,
+              676.4
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1952,
+                  2633
+                ],
+                [
+                  2128,
+                  2633
+                ],
+                [
+                  2129,
+                  2810
+                ],
+                [
+                  1952,
+                  2809
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              466.0,
+              629.68,
+              513.2,
+              676.4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-portfolio-cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-portfolio-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "c31ab2de37aa65ae851e35df2c64b176866713f80b0ac19843497646d167cc65",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  975,
+                  1316
+                ],
+                [
+                  1065,
+                  1316
+                ],
+                [
+                  1064,
+                  1404
+                ],
+                [
+                  975,
+                  1405
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              466.0,
+              629.68,
+              513.2,
+              676.4
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1952,
+                  2633
+                ],
+                [
+                  2128,
+                  2633
+                ],
+                [
+                  2129,
+                  2810
+                ],
+                [
+                  1952,
+                  2809
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              466.0,
+              629.68,
+              513.2,
+              676.4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-programs-cv-ats.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-programs-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "ca58dcfae6f2a2bf5df0986251c94ad9a806d25afe76fd0960713896b0b62c4b",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-programs-cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-programs-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "e50c29893351b9a6b8d0cd2efcbbe7f1c80acd743805abc84adcd2df49309d48",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-research-cv-ats.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-research-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "fcad1ddfe4bafe1f81aa9d65867f37f0acd3e2f67b8674ffa19a2f1139f8b7d8",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-research-cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-research-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "2564bc74d86c657979725412b815a2fbe4539a1b90243e6ce9efc0f733febc6c",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-teaching-cv-ats.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-teaching-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "0d7e242c640fd177e60c1bd60ba7ee7963c6cc17e7d0b9aa0e1312883334677c",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-teaching-cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-teaching-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "1c260832a7dcf7535f67d533dd04fe3b4592e338a74c2c61d5fb56216ae2823f",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "a6b834e935804dddee6431368d4cb15bd700220b18176c1499e22df7e1cb61c9",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1136,
+                  31
+                ],
+                [
+                  1219,
+                  31
+                ],
+                [
+                  1219,
+                  114
+                ],
+                [
+                  1136,
+                  114
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.553,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              543.28,
+              12.88,
+              587.12,
+              56.72
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  2272,
+                  63
+                ],
+                [
+                  2437,
+                  63
+                ],
+                [
+                  2436,
+                  227
+                ],
+                [
+                  2272,
+                  228
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.547,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              543.28,
+              12.88,
+              587.12,
+              56.72
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-protonmail.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-protonmail.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "1624ce786eb92a480f79913715eb7a07ee23787ead177c8e653a9d163fb6fa07",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1136,
+                  31
+                ],
+                [
+                  1219,
+                  31
+                ],
+                [
+                  1219,
+                  114
+                ],
+                [
+                  1136,
+                  114
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.553,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              543.28,
+              12.88,
+              587.12,
+              56.72
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  2272,
+                  63
+                ],
+                [
+                  2437,
+                  63
+                ],
+                [
+                  2436,
+                  227
+                ],
+                [
+                  2272,
+                  228
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.547,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              543.28,
+              12.88,
+              587.12,
+              56.72
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv-ats.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv-ats.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "9e4e8246ca6cfd34424cb472525ab5b44daf960aac7291e01bcd7f64ed78bba3",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv.pdf",
+      "required": [
+        "https://seminarschools.com/saul/"
+      ],
+      "sha256": "07e5f77ae59c2c807caf3b844276c30a2c12d0e2f03359b1c60b458b26f80585",
+      "pages": 1,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  918,
+                  1259
+                ],
+                [
+                  1008,
+                  1259
+                ],
+                [
+                  1007,
+                  1348
+                ],
+                [
+                  918,
+                  1349
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.593,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/saul/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f7361756c2f",
+              "corners_px": [
+                [
+                  1838,
+                  2520
+                ],
+                [
+                  2014,
+                  2520
+                ],
+                [
+                  2015,
+                  2697
+                ],
+                [
+                  1838,
+                  2696
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.64,
+              602.32,
+              485.84,
+              649.52
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/teacherresources/ENG3U_ENG2D_ENG4U_General_Course_Outline.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/teacherresources/ENG3U_ENG2D_ENG4U_General_Course_Outline.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "sha256": "bbd5e6c528801c41883b905ffb7cb4a348c425071b5b88054703c49c5868f58e",
+      "pages": 5,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  1749,
+                  408
+                ],
+                [
+                  1821,
+                  408
+                ],
+                [
+                  1820,
+                  479
+                ],
+                [
+                  1749,
+                  480
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.473,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              837.52,
+              193.84,
+              876.08,
+              232.4
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  3499,
+                  817
+                ],
+                [
+                  3641,
+                  817
+                ],
+                [
+                  3640,
+                  959
+                ],
+                [
+                  3499,
+                  959
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.47,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              837.52,
+              193.84,
+              876.08,
+              232.4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "sha256": "55f05c487f8fce4a9d2f0dbd1c0de7075ec87d93be5f3ab96ef1da033b88f574",
+      "pages": 44,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  1106,
+                  1269
+                ],
+                [
+                  1195,
+                  1269
+                ],
+                [
+                  1194,
+                  1357
+                ],
+                [
+                  1106,
+                  1358
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              607.12,
+              575.6,
+              653.84
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  2213,
+                  2539
+                ],
+                [
+                  2389,
+                  2539
+                ],
+                [
+                  2390,
+                  2716
+                ],
+                [
+                  2213,
+                  2715
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.587,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              528.88,
+              607.12,
+              575.6,
+              653.84
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Workbook.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Workbook.pdf",
+      "required": [
+        "https://seminarschools.com/grammarlogic/"
+      ],
+      "sha256": "01b850f3289f0d14ed94daf45595aa8294c3c08f71190cc6365c8b8a4cff0663",
+      "pages": 84,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  941,
+                  1266
+                ],
+                [
+                  1010,
+                  1266
+                ],
+                [
+                  1010,
+                  1335
+                ],
+                [
+                  941,
+                  1336
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.46,
+              "quiet_zone_light_fraction": 0.979
+            }
+          ],
+          "regions_points": [
+            [
+              449.68,
+              605.68,
+              486.8,
+              643.28
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/grammarlogic/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f6772616d6d61726c6f6769632f",
+              "corners_px": [
+                [
+                  1882,
+                  2533
+                ],
+                [
+                  2020,
+                  2534
+                ],
+                [
+                  2020,
+                  2671
+                ],
+                [
+                  1882,
+                  2671
+                ]
+              ],
+              "module_count": 29,
+              "symbol_width_in": 0.457,
+              "quiet_zone_light_fraction": 0.992
+            }
+          ],
+          "regions_points": [
+            [
+              449.68,
+              605.68,
+              486.8,
+              643.28
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/teacherresources/files/Pigeon_Monologues_Modular_Color_and_BW.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/teacherresources/files/Pigeon_Monologues_Modular_Color_and_BW.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/"
+      ],
+      "sha256": "747046aed023535cbdf7f7a7b29f378730ddc1a6d1def67e3bf89b1f64d38b6e",
+      "pages": 8,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  1136,
+                  1006
+                ],
+                [
+                  1227,
+                  1006
+                ],
+                [
+                  1227,
+                  1098
+                ],
+                [
+                  1136,
+                  1098
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.607,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              543.28,
+              480.88,
+              590.96,
+              529.04
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f",
+              "corners_px": [
+                [
+                  2272,
+                  2013
+                ],
+                [
+                  2453,
+                  2013
+                ],
+                [
+                  2453,
+                  2195
+                ],
+                [
+                  2272,
+                  2195
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.603,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              543.28,
+              480.88,
+              590.96,
+              529.04
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/teacherresources/ieltsrubric/ielts-band-guide-and-assessment-rubric.pdf",
+      "failures": [],
+      "advisories": [],
+      "rule": "public/teacherresources/ieltsrubric/ielts-band-guide-and-assessment-rubric.pdf",
+      "required": [
+        "https://seminarschools.com/teacherresources/ieltsrubric/"
+      ],
+      "sha256": "059bb88bb006c9d0cf282b9e2ad05626647a07f9ef9825effa3a609b1efdf4c6",
+      "pages": 35,
+      "renders": [
+        {
+          "page": 1,
+          "dpi": 150,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/ieltsrubric/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f69656c74737275627269632f",
+              "corners_px": [
+                [
+                  917,
+                  1291
+                ],
+                [
+                  1009,
+                  1291
+                ],
+                [
+                  1009,
+                  1383
+                ],
+                [
+                  917,
+                  1383
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.613,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.16,
+              617.68,
+              486.32,
+              665.84
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "dpi": 300,
+          "marks": [
+            {
+              "payload": "https://seminarschools.com/teacherresources/ieltsrubric/",
+              "byte_hex": "68747470733a2f2f73656d696e61727363686f6f6c732e636f6d2f746561636865727265736f75726365732f69656c74737275627269632f",
+              "corners_px": [
+                [
+                  1835,
+                  2583
+                ],
+                [
+                  2017,
+                  2583
+                ],
+                [
+                  2017,
+                  2765
+                ],
+                [
+                  1835,
+                  2765
+                ]
+              ],
+              "module_count": 33,
+              "symbol_width_in": 0.607,
+              "quiet_zone_light_fraction": 1.0
+            }
+          ],
+          "regions_points": [
+            [
+              438.16,
+              617.68,
+              486.32,
+              665.84
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-arts-culture-cv-ats.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-arts-culture-cv-ats.pdf",
+      "failures": [],
+      "sha256": "d3805e8e69a391b101e404d5e565b9b0473250d293daf3436028d577b8d8943e"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-arts-culture-cv.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-arts-culture-cv.pdf",
+      "failures": [],
+      "sha256": "16a963e8fc1bedc0eabca39f225abeeb7759c9f3205bdfd13ae201bb41ad54f7"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-community-cv-ats.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-community-cv-ats.pdf",
+      "failures": [],
+      "sha256": "13c9983935ef1b8d94b67dc88eabd8fd9520b3aa7b3792ca9a1fb206632f3a37"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-community-cv.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-community-cv.pdf",
+      "failures": [],
+      "sha256": "fe655d0889ada95b963e67c84d1ac89cd37264f0b030d675eb9a969e70c66fdb"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-complete-career-archive-cv.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-complete-career-archive-cv.pdf",
+      "failures": [],
+      "sha256": "4e15733735eff6b46aed95addd09f5908e554d8b600631f3316eef13a19c23eb"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-customer-education-cv-ats.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-customer-education-cv-ats.pdf",
+      "failures": [],
+      "sha256": "f49e07abde5adf2558c9e1bcea0f2a5b7f68808a0baac270c45b6466ed7c9460"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-customer-education-cv.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-customer-education-cv.pdf",
+      "failures": [],
+      "sha256": "e4e96aef062194b3bf7e37ba6bf50fb866b8de5a4401fda6d0b169fece7e3322"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-education-cv-ats.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-education-cv-ats.pdf",
+      "failures": [],
+      "sha256": "c78f3c37e0f0b7b505e24498c3f358374bbbbc2469cf714bf1fd06adae548bb7"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-education-cv.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-education-cv.pdf",
+      "failures": [],
+      "sha256": "2f6ee898362fd7bd4219d654f10bc214e676570291c239eaff8f07fe7426a278"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-general-cv-ats.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-general-cv-ats.pdf",
+      "failures": [],
+      "sha256": "095aea4f949c2a0ae6dc3aaacb7283f092da8871360a60942a39338fbcc3a927"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-general-cv.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-general-cv.pdf",
+      "failures": [],
+      "sha256": "a35113535f702c8e7b241ff13bf34e57924b2ac17a5f8e81cef8a9ef080fec4b"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-hospitality-cv-ats.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-hospitality-cv-ats.pdf",
+      "failures": [],
+      "sha256": "ca5de305d6059fc314091a9cf5fafa60a700bc7b89c38b64c22910309f0ac343"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-hospitality-cv.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-hospitality-cv.pdf",
+      "failures": [],
+      "sha256": "157e906b6b6acc5b76d8ad6aca60fdcbcc4c33e219d294ea1a5613b4094648a5"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-performance-cv-ats.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-performance-cv-ats.pdf",
+      "failures": [],
+      "sha256": "e43c273191c932f7ab66d351e39ab6dae3d94b26c4b319ce68f80ed0364d41f7"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-performance-cv.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-performance-cv.pdf",
+      "failures": [],
+      "sha256": "b3e3d32603e8d7a9ce688041a8cc4ba8b79767f373bbf1b690283f40e0ed09d0"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-portfolio-cv-ats.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-portfolio-cv-ats.pdf",
+      "failures": [],
+      "sha256": "8ad5d56bc29b71ff0adc4b42a302ae30e492c7692a516321e533303502e8350f"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-portfolio-cv.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-portfolio-cv.pdf",
+      "failures": [],
+      "sha256": "c31ab2de37aa65ae851e35df2c64b176866713f80b0ac19843497646d167cc65"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-programs-cv-ats.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-programs-cv-ats.pdf",
+      "failures": [],
+      "sha256": "ca58dcfae6f2a2bf5df0986251c94ad9a806d25afe76fd0960713896b0b62c4b"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-programs-cv.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-programs-cv.pdf",
+      "failures": [],
+      "sha256": "e50c29893351b9a6b8d0cd2efcbbe7f1c80acd743805abc84adcd2df49309d48"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-research-cv-ats.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-research-cv-ats.pdf",
+      "failures": [],
+      "sha256": "fcad1ddfe4bafe1f81aa9d65867f37f0acd3e2f67b8674ffa19a2f1139f8b7d8"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-research-cv.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-research-cv.pdf",
+      "failures": [],
+      "sha256": "2564bc74d86c657979725412b815a2fbe4539a1b90243e6ce9efc0f733febc6c"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-teaching-cv-ats.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-teaching-cv-ats.pdf",
+      "failures": [],
+      "sha256": "0d7e242c640fd177e60c1bd60ba7ee7963c6cc17e7d0b9aa0e1312883334677c"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-teaching-cv.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-teaching-cv.pdf",
+      "failures": [],
+      "sha256": "1c260832a7dcf7535f67d533dd04fe3b4592e338a74c2c61d5fb56216ae2823f"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf",
+      "failures": [],
+      "sha256": "a6b834e935804dddee6431368d4cb15bd700220b18176c1499e22df7e1cb61c9"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-ultimate-school-cv-2026-protonmail.pdf",
+      "same_as": "public/saul/cv.pdf",
+      "failures": [],
+      "sha256": "87ef9757e85ec555a220bf45e26db4a06c26f2e98ca02bdf5f7501594d7da3dc"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-volunteer-events-cv-ats.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv-ats.pdf",
+      "failures": [],
+      "sha256": "9e4e8246ca6cfd34424cb472525ab5b44daf960aac7291e01bcd7f64ed78bba3"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-volunteer-events-cv.pdf",
+      "same_as": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv.pdf",
+      "failures": [],
+      "sha256": "07e5f77ae59c2c807caf3b844276c30a2c12d0e2f03359b1c60b458b26f80585"
+    }
+  ],
+  "failed_files": 0,
+  "advisory_files": 2,
+  "scope": "digital evidence from source artwork and rendered PDF pages"
+}

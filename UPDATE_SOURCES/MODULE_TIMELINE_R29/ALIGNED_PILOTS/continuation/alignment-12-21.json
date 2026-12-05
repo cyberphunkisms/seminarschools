@@ -1,0 +1,1091 @@
+{
+  "sources": {
+    "pz-claim-support-question": {
+      "title": "Claim, Support, Question",
+      "framework": "Harvard Project Zero",
+      "code": "Thinking routine",
+      "locator": "Purpose · Reasoning with evidence",
+      "url": "https://pz.harvard.edu/resources/claim-support-question"
+    },
+    "eng4u-media-1.2": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 1.2",
+      "locator": "Printed p. 105 · Interpreting Messages",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=106"
+    },
+    "chy4u-inquiry-a1.4": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: Canadian and World Studies (2015 Revised)",
+      "framework": "Ontario CHY4U",
+      "code": "Historical Inquiry A1.4",
+      "locator": "Printed p. 393 · Interpret and analyse historical evidence",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/2015CWS11and12.pdf#page=394"
+    },
+    "chy4u-inquiry-a1.7": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: Canadian and World Studies (2015 Revised)",
+      "framework": "Ontario CHY4U",
+      "code": "Historical Inquiry A1.7",
+      "locator": "Printed p. 394 · Evaluate and synthesize findings",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/2015CWS11and12.pdf#page=395"
+    },
+    "ontario-application": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario English achievement chart",
+      "code": "Application",
+      "locator": "Printed p. 25 · Transfer to new contexts",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=26"
+    },
+    "eng4u-media-2.2": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 2.2",
+      "locator": "Printed p. 106 · Conventions and Techniques",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=107"
+    },
+    "ontario-thinking": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario English achievement chart",
+      "code": "Thinking",
+      "locator": "Printed p. 24 · Critical and creative thinking processes",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=25"
+    },
+    "eng4u-writing-2.6": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Writing 2.6",
+      "locator": "Printed p. 102 · Revision",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=103"
+    },
+    "ib-dp-a": {
+      "title": "International Baccalaureate Examiner Instructions 2026",
+      "framework": "IB DP Language A: Language and Literature",
+      "code": "Paper 1 Criterion A",
+      "locator": "Paper 1 · Understanding and interpretation",
+      "url": "https://ibpublishing.ibo.org/exinst/apps/exinst/index.html?chapter=1&doc=EX_instructions_2026_e&part=8"
+    },
+    "nbe3u-media-e2.2": {
+      "title": "The Ontario Curriculum, Grades 9 to 12: First Nations, Métis, and Inuit Studies",
+      "framework": "Ontario NBE3U",
+      "code": "Media Studies E2.2",
+      "locator": "Printed p. 141 · Conventions and Techniques",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/First-nations-metis-inuit-studies-grades-9-12.pdf#page=142"
+    },
+    "chy4u-inquiry-a1.3": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: Canadian and World Studies (2015 Revised)",
+      "framework": "Ontario CHY4U",
+      "code": "Historical Inquiry A1.3",
+      "locator": "Printed p. 393 · Assess source credibility",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/2015CWS11and12.pdf#page=394"
+    },
+    "eng4u-media-1.5": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 1.5",
+      "locator": "Printed p. 106 · Critical Literacy",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=107"
+    },
+    "eng4u-writing-1.3": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Writing 1.3",
+      "locator": "Printed pp. 100–101 · Research",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=101"
+    },
+    "ncea-91107": {
+      "title": "NZQA Achievement Standard 91107",
+      "framework": "New Zealand NCEA Level 2 English",
+      "code": "AS 91107",
+      "locator": "Close viewing or listening supported by evidence",
+      "url": "https://www.nzqa.govt.nz/ncea/assessment/view-detailed.do?standardNumber=91107"
+    },
+    "ib-dp-b": {
+      "title": "International Baccalaureate Examiner Instructions 2026",
+      "framework": "IB DP Language A: Language and Literature",
+      "code": "Paper 1 Criterion B",
+      "locator": "Paper 1 · Analysis and evaluation",
+      "url": "https://ibpublishing.ibo.org/exinst/apps/exinst/index.html?chapter=1&doc=EX_instructions_2026_e&part=8"
+    }
+  },
+  "modules": {
+    "12": {
+      "q1": {
+        "hint": "Replay or reread the part you remember best. Turn whatever you still wonder into a question.",
+        "successCriteria": [
+          "Names one identifiable fact, image, or change in the animation.",
+          "Asks a further question that follows from that detail."
+        ],
+        "citations": [
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "This pairs an observation with a question for further inquiry."
+          },
+          {
+            "source": "eng4u-writing-1.3",
+            "fit": "Influence",
+            "rationale": "The learner poses a question to guide a later search."
+          }
+        ]
+      },
+      "q2": {
+        "hint": "Make two columns headed Scale and One person. Record one observed detail in each before deciding what it means.",
+        "successCriteria": [
+          "Records one precise statement about the scale of the trade.",
+          "Identifies a specific image or line about its effect on an individual, without adding an inference."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-1.2",
+            "fit": "Practice",
+            "rationale": "Selecting two presented details prepares students to distinguish what the animation shows or says from what it implies."
+          }
+        ]
+      },
+      "q3": {
+        "hint": "Try completing “This moment supports my claim because…” for each type of claim. Which link is firmer?",
+        "successCriteria": [
+          "Selects scale or an individual experience and frames a claim that can be tested.",
+          "Cites one moment from the animation and names further evidence that could strengthen or challenge the claim."
+        ],
+        "citations": [
+          {
+            "source": "chy4u-inquiry-a1.4",
+            "fit": "Practice",
+            "rationale": "The item asks students to interpret particular historical evidence and identify a remaining evidence need."
+          },
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "Students state a claim, test it against one animation moment, then articulate what they still need to ask."
+          }
+        ]
+      },
+      "q4": {
+        "hint": "Ask what can be counted in one source and whose point of view you can hear in the other. Return to your own earlier claim.",
+        "successCriteria": [
+          "Identifies the part of the earlier claim that is retained, qualified, or revised and explains why.",
+          "States a question the voyage estimates can address and a distinct question Equiano’s account helps raise."
+        ],
+        "citations": [
+          {
+            "source": "chy4u-inquiry-a1.7",
+            "fit": "Practice",
+            "rationale": "Bringing two kinds of evidence into a revised judgment practices historical synthesis."
+          }
+        ]
+      },
+      "q5": {
+        "hint": "Read the number’s label before writing. Ask whose experience a route line and total could leave out.",
+        "successCriteria": [
+          "Uses two sentences that identify who was forced across and accurately state what the number measures.",
+          "Makes one aspect of the experience missing from the map explicit without claiming the map shows it."
+        ],
+        "citations": [
+          {
+            "source": "ontario-application",
+            "fit": "Practice",
+            "rationale": "The caption transfers source limitations to a new museum communication task."
+          },
+          {
+            "source": "chy4u-inquiry-a1.4",
+            "fit": "Practice",
+            "rationale": "The caption interprets a historical map, separating quantity from experiences the map cannot represent."
+          }
+        ]
+      },
+      "response": {
+        "hint": "Plan a detail from each source, then give each detail its own job in your explanation.",
+        "successCriteria": [
+          "Writes at least six complete sentences and includes an animation moment, a correctly interpreted figure, and a detail from Equiano.",
+          "Explains how the two new sources change or strengthen the original answer and separates conclusions about the crossing from unresolved questions."
+        ],
+        "citations": [
+          {
+            "source": "chy4u-inquiry-a1.7",
+            "fit": "Practice",
+            "rationale": "The paragraph synthesizes quantitative, narrative, and audiovisual evidence to reassess a historical claim."
+          }
+        ]
+      }
+    },
+    "13": {
+      "q1": {
+        "hint": "Choose one point before and one point after the demonstration. Notice whether your level of confidence differs.",
+        "successCriteria": [
+          "Names the point where confidence shifted or remained stable.",
+          "Explains how a precise detail affected that confidence."
+        ],
+        "citations": [
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "The learner checks a first judgment against identifiable support."
+          }
+        ]
+      },
+      "q2": {
+        "hint": "Pause when both knives are visible. Separate what you can see from how the film directs your attention.",
+        "successCriteria": [
+          "Identifies a visible feature of a knife used in the comparison.",
+          "Explains how a juror’s action or camera choice lets the viewer compare the knives."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-2.2",
+            "fit": "Practice",
+            "rationale": "Linking staging or framing to the effect of juxtaposition exercises analysis of a media technique."
+          },
+          {
+            "source": "ncea-91107",
+            "fit": "Practice",
+            "rationale": "A close-viewing detail supplies evidence for what the juxtaposition achieves."
+          }
+        ]
+      },
+      "q3": {
+        "hint": "Put the first juror’s claim and the stronger claim about the defendant in separate sentences. Try the same evidence against both.",
+        "successCriteria": [
+          "States which claim the two-knife demonstration weakens and gives a reason.",
+          "Draws a bounded conclusion from the knives and identifies what they cannot establish about the defendant."
+        ],
+        "citations": [
+          {
+            "source": "ontario-thinking",
+            "fit": "Practice",
+            "rationale": "The item evaluates what an observed counterexample logically warrants."
+          },
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "Students ask what the observation supports and what it leaves open."
+          }
+        ]
+      },
+      "q4": {
+        "hint": "Circle the piece of information that is new. Then check which part of your earlier reasoning depends on it.",
+        "successCriteria": [
+          "Uses the source’s account of where the juror found the knife accurately.",
+          "Explains what the location adds and what part of the earlier inference it changes or leaves intact."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-writing-2.6",
+            "fit": "Practice",
+            "rationale": "The learner revises an earlier answer in response to a defined new detail."
+          }
+        ]
+      },
+      "q5": {
+        "hint": "Separate “Could there be another one?” from “Who owns this particular one?” Test each with a different kind of evidence.",
+        "successCriteria": [
+          "Gives a possible case that defeats the exclusive claim about the pencil case.",
+          "Names ownership evidence that could identify the particular object and distinguishes it from the counterexample."
+        ],
+        "citations": [
+          {
+            "source": "ontario-application",
+            "fit": "Practice",
+            "rationale": "The prompt transfers a reasoning distinction from the film to an unfamiliar ownership claim."
+          }
+        ]
+      },
+      "response": {
+        "hint": "Break your paragraph into what the film shows, what the demonstration proves, and what evidence you would still want.",
+        "successCriteria": [
+          "Writes at least six complete sentences and explains one staging or framing choice using the scene.",
+          "States what the example establishes and proposes relevant evidence for the distinct unresolved question."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-2.2",
+            "fit": "Practice",
+            "rationale": "Connecting a formal choice to what a viewer can infer practices analysis of media conventions."
+          },
+          {
+            "source": "ib-dp-b",
+            "fit": "Practice",
+            "rationale": "Explaining how staging and framing affect a viewer’s interpretation practices a specific aspect of Criterion B."
+          }
+        ]
+      }
+    },
+    "14": {
+      "q1": {
+        "hint": "Compare what Cory seems to be asking with the words or gesture Troy uses in reply.",
+        "successCriteria": [
+          "Identifies the question Cory appears to be asking.",
+          "Uses a specific line or gesture to support a judgment about whether Troy answered it."
+        ],
+        "citations": [
+          {
+            "source": "ib-dp-a",
+            "fit": "Practice",
+            "rationale": "This uses a reference to develop and support an interpretation of an exchange."
+          }
+        ]
+      },
+      "q2": {
+        "hint": "Read one repeated line silently and then aloud. Notice what changes with a different pause or stress.",
+        "successCriteria": [
+          "Identifies a repeated word or answer and names its speaker.",
+          "Connects an audible detail of delivery to who can ask, answer, or redirect the conversation."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-2.2",
+            "fit": "Practice",
+            "rationale": "This analyzes how repetition and performance convey meaning and influence the viewer."
+          },
+          {
+            "source": "ncea-91107",
+            "fit": "Practice",
+            "rationale": "A close-listening detail such as pace or stress supports a claim about repeated speech."
+          }
+        ]
+      },
+      "q3": {
+        "hint": "Try putting Cory’s request into your own words before you look at Troy’s response again.",
+        "successCriteria": [
+          "States a plausible need or concern beneath Cory’s literal words.",
+          "Supports that reading with Cory’s question and a distinct detail of Troy’s answer."
+        ],
+        "citations": [
+          {
+            "source": "ib-dp-a",
+            "fit": "Practice",
+            "rationale": "The response interprets implied meaning through two specific references to the exchange."
+          }
+        ]
+      },
+      "q4": {
+        "hint": "Picture where Rose is during the exchange, then read what she says after Cory leaves.",
+        "successCriteria": [
+          "Uses one specific stage direction or line that establishes Rose’s presence or response.",
+          "Explains how that evidence changes or reinforces the earlier reading of Cory’s request."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-writing-2.6",
+            "fit": "Practice",
+            "rationale": "The learner reconsiders an initial interpretation in light of a second textual source."
+          },
+          {
+            "source": "ib-dp-a",
+            "fit": "Practice",
+            "rationale": "The stage direction or line becomes a specific reference used to refine an interpretation."
+          }
+        ]
+      },
+      "q5": {
+        "hint": "Draw the positions of all three people. Choose a camera position and ask what it would bring into view.",
+        "successCriteria": [
+          "Plans one shot tied to Rose’s position and identifies what would appear or stand out.",
+          "Explains an inference that the planned choice makes easier for a viewer to draw."
+        ],
+        "citations": [
+          {
+            "source": "ontario-application",
+            "fit": "Practice",
+            "rationale": "The item transfers an interpretation of the stage text to a specific camera choice."
+          }
+        ]
+      },
+      "response": {
+        "hint": "Give the clip, the stage excerpt, and your planned shot different roles in the argument.",
+        "successCriteria": [
+          "Writes at least six complete sentences and makes a claim about Troy’s idea of care.",
+          "Combines one speech or performance detail with one excerpt detail and explains why a director might redirect the viewer’s attention."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-2.2",
+            "fit": "Practice",
+            "rationale": "Comparing how different formal choices guide interpretation practices analysis of medium and audience."
+          },
+          {
+            "source": "ib-dp-b",
+            "fit": "Practice",
+            "rationale": "Students connect a director’s choice to the effects of stage and screen versions."
+          }
+        ]
+      }
+    },
+    "15": {
+      "q1": {
+        "hint": "Track what the family could do before each detail is revealed. Notice whether one moment narrows or expands those choices.",
+        "successCriteria": [
+          "Names an identifiable moment where the perceived degree of choice became clear.",
+          "Uses one observed detail to explain that initial judgment."
+        ],
+        "citations": [
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "Pairs a first judgment with evidence the learner can locate."
+          }
+        ]
+      },
+      "q2": {
+        "hint": "Make three brief notes headed Demand, Consequence, and Response. Record only what the scene presents.",
+        "successCriteria": [
+          "Accurately records the demand and its threatened consequence as separate details.",
+          "Identifies how a specific family member responds without inventing a motive."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-1.2",
+            "fit": "Practice",
+            "rationale": "The item separates the overt demand and threat from subsequent interpretation of the response."
+          }
+        ]
+      },
+      "q3": {
+        "hint": "Choose a single performance or filming choice. Describe what it shows before explaining why it matters.",
+        "successCriteria": [
+          "Uses the demand and threatened consequence to explain why the situation fits coercion.",
+          "Identifies a filmmaking or performance detail and links its effect to pressure on the family."
+        ],
+        "citations": [
+          {
+            "source": "nbe3u-media-e2.2",
+            "fit": "Practice",
+            "rationale": "The student explains how a technique in a media text shapes its portrayal of pressure on a First Nations family."
+          },
+          {
+            "source": "ncea-91107",
+            "fit": "Practice",
+            "rationale": "Students use close-viewing evidence to explain how the scene portrays pressure."
+          }
+        ]
+      },
+      "q4": {
+        "hint": "Underline what the report says about the policy. Mark anything in your earlier answer that concerns this family alone.",
+        "successCriteria": [
+          "Identifies what part of the interpretation the report supports and anchors it in the report’s wording or scope.",
+          "Identifies what it leaves unresolved about this family and specifies the kind of separate evidence needed."
+        ],
+        "citations": [
+          {
+            "source": "chy4u-inquiry-a1.3",
+            "fit": "Practice",
+            "rationale": "Comparing what a historical source can establish with a drama’s portrayal practices source evaluation."
+          },
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "The learner identifies what the report supports and turns an unresolved point into a question."
+          }
+        ]
+      },
+      "q5": {
+        "hint": "Look at the verb in the existing label. Check whether the source supports that description of agency and for whom.",
+        "successCriteria": [
+          "Replaces the inaccurate generalization with a bounded claim supported by the historical source.",
+          "Explains which implication the altered wording changes and why that difference matters."
+        ],
+        "citations": [
+          {
+            "source": "ontario-application",
+            "fit": "Practice",
+            "rationale": "The learner transfers evidence checking to a new museum communication task."
+          }
+        ]
+      },
+      "response": {
+        "hint": "Plan one claim about the scene and one claim about the policy. Ask which detail can properly support each.",
+        "successCriteria": [
+          "Writes at least six complete sentences and makes distinct, supported claims using a drama detail and a report fact.",
+          "Explains how the report changes the reading while keeping a historical policy separate from the evidentiary claim about this family."
+        ],
+        "citations": [
+          {
+            "source": "chy4u-inquiry-a1.7",
+            "fit": "Practice",
+            "rationale": "The response synthesizes sources while distinguishing their different evidentiary scopes."
+          },
+          {
+            "source": "nbe3u-media-e2.2",
+            "fit": "Practice",
+            "rationale": "The response connects a portrayal of a First Nations family to policy while separating the drama and report."
+          }
+        ]
+      }
+    },
+    "16": {
+      "q1": {
+        "hint": "Think about what you knew at the start of the meeting and what you learned later. Locate the detail that affected the prediction.",
+        "successCriteria": [
+          "Locates a moment when a prediction about the meeting could be made.",
+          "Supports that prediction with a stated line, action, or reaction from the same moment."
+        ],
+        "citations": [
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "The learner grounds a tentative judgment in a chosen piece of evidence."
+          }
+        ]
+      },
+      "q2": {
+        "hint": "Make a before and after note at the point when Dai learns who raised the money.",
+        "successCriteria": [
+          "Accurately identifies what Dai already knew about the donation.",
+          "Records a specific reaction after the identity of the fundraisers is disclosed."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-1.2",
+            "fit": "Practice",
+            "rationale": "Tracking information in sequence prepares analysis of how the exchange conveys meaning."
+          }
+        ]
+      },
+      "q3": {
+        "hint": "Look for what the characters actually do in addition to what they say. Ask whether either detail suggests a future relationship.",
+        "successCriteria": [
+          "Distinguishes a single donation from evidence of a developing relationship.",
+          "Explains the distinction using a concrete action and a line or reaction in the meeting."
+        ],
+        "citations": [
+          {
+            "source": "ib-dp-a",
+            "fit": "Practice",
+            "rationale": "The student supports an interpretation of a bounded exchange with relevant details."
+          },
+          {
+            "source": "ncea-91107",
+            "fit": "Practice",
+            "rationale": "Close viewing and listening supply the action and reaction needed to interpret the first meeting."
+          }
+        ]
+      },
+      "q4": {
+        "hint": "In the organizers’ account, look for actions at different times and in each direction. Compare those with your first interpretation.",
+        "successCriteria": [
+          "Cites a specific act from the historical account and identifies its significance in context.",
+          "Explains which part of the earlier claim it reinforces, qualifies, or changes."
+        ],
+        "citations": [
+          {
+            "source": "chy4u-inquiry-a1.7",
+            "fit": "Practice",
+            "rationale": "The item synthesizes information from one account and the screen text to revise a judgment."
+          },
+          {
+            "source": "eng4u-writing-2.6",
+            "fit": "Practice",
+            "rationale": "The answer specifies what the new historical account changes or confirms in the original interpretation."
+          }
+        ]
+      },
+      "q5": {
+        "hint": "Give each group a goal on paper. Look for a single step that advances both goals and an observable sign of follow-through.",
+        "successCriteria": [
+          "Designs one feasible shared action and explains how it helps each group.",
+          "Gives a concrete recurring action or observation that would show an alliance developing over time."
+        ],
+        "citations": [
+          {
+            "source": "ontario-application",
+            "fit": "Practice",
+            "rationale": "The learner applies a distinction about solidarity to a new coalition-building situation."
+          }
+        ]
+      },
+      "response": {
+        "hint": "Separate the beginning of the relationship from later actions that could help sustain it.",
+        "successCriteria": [
+          "Writes at least six complete sentences and uses a relevant detail from the conversation and from the organizers’ account.",
+          "Identifies an action outside the excerpt and explains how it could help the alliance last."
+        ],
+        "citations": [
+          {
+            "source": "chy4u-inquiry-a1.7",
+            "fit": "Practice",
+            "rationale": "The response combines historical and media evidence to reach a qualified conclusion about how an alliance develops."
+          }
+        ]
+      }
+    },
+    "17": {
+      "q1": {
+        "hint": "Track your reaction through the two comparisons. Notice which detail changes or confirms your first judgment.",
+        "successCriteria": [
+          "Identifies the specific moment or comparison when the judgment shifted or was confirmed.",
+          "Explains why that moment affected which argument seemed stronger."
+        ],
+        "citations": [
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "This records a change in a first claim and ties it to observable support."
+          }
+        ]
+      },
+      "q2": {
+        "hint": "State the two situations in separate phrases. Then ask which feature Janet wants Appa to compare.",
+        "successCriteria": [
+          "Accurately describes what Janet asks Appa to imagine someone doing.",
+          "Identifies the intended similarity between the two situations."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-1.2",
+            "fit": "Practice",
+            "rationale": "The student distinguishes the explicit example from the relationship it implies."
+          }
+        ]
+      },
+      "q3": {
+        "hint": "Check what the imagined imitation asks viewers to assume. Test that same rule against the second situation.",
+        "successCriteria": [
+          "Identifies the precise detail that makes an imitation a stereotype and articulates the reasoning rule.",
+          "Applies the rule consistently to Janet’s wearing of the hanbok and explains what makes the cases similar or different."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-1.5",
+            "fit": "Practice",
+            "rationale": "The response analyzes how a media portrayal can encode a perspective or stereotype."
+          },
+          {
+            "source": "ib-dp-a",
+            "fit": "Practice",
+            "rationale": "The student supports an inference about the imitation and tests it against a second case."
+          }
+        ]
+      },
+      "q4": {
+        "hint": "Choose one meaningful detail from the museum account. Ask which parts of your judgment it answers and which depend on the people or occasion.",
+        "successCriteria": [
+          "Explains what a specific fact about hanbok changes or leaves intact in the first judgment.",
+          "Names relevant missing information about permission or occasion and explains why it matters."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-writing-2.6",
+            "fit": "Practice",
+            "rationale": "The learner tests and potentially revises an interpretation with additional contextual evidence."
+          },
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "The museum fact supplies support or a challenge while permission or occasion becomes a question to investigate."
+          }
+        ]
+      },
+      "q5": {
+        "hint": "Imagine you are choosing one object for the display. Which decision calls for a rule, and which calls for asking someone directly?",
+        "successCriteria": [
+          "Offers one usable rule for selecting what to show in the stated situation.",
+          "Writes one specific question directed to the people represented that would help organizers follow the rule."
+        ],
+        "citations": [
+          {
+            "source": "ontario-application",
+            "fit": "Practice",
+            "rationale": "The item transfers prior reasoning about representation to an unfamiliar exhibit decision."
+          }
+        ]
+      },
+      "response": {
+        "hint": "Explain what the analogy helps Janet establish before testing where it stops being persuasive.",
+        "successCriteria": [
+          "Writes at least six complete sentences and explains a strength and a limit of the joke’s analogy.",
+          "Supports the reading with one exchange detail and one museum-source detail, then gives a reason for the proposed display rule."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-2.2",
+            "fit": "Practice",
+            "rationale": "The student analyzes the effect and limits of a technique used in a media text."
+          }
+        ]
+      }
+    },
+    "18": {
+      "q1": {
+        "hint": "Stop at one transition between slides. Ask what the presentation makes you expect from whatever follows.",
+        "successCriteria": [
+          "Identifies an exact moment in the presentation that prompts curiosity.",
+          "Explains what about that moment makes the next slide worth seeing."
+        ],
+        "citations": [
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "The learner ties an initial response to identifiable support."
+          }
+        ]
+      },
+      "q2": {
+        "hint": "Describe the image and the slide movement independently before relating them to the comparison.",
+        "successCriteria": [
+          "Names one specific photograph and one observable action involving the slides.",
+          "Explains how the two details make the time-machine metaphor persuasive or intelligible."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-2.2",
+            "fit": "Practice",
+            "rationale": "The item analyzes how visual choices and delivery create the effect of a metaphor."
+          },
+          {
+            "source": "ncea-91107",
+            "fit": "Practice",
+            "rationale": "An observed photograph and slide movement supply evidence for explaining an aspect of the visual text."
+          }
+        ]
+      },
+      "q3": {
+        "hint": "Separate what the projector physically does from what the pitch invites its audience to imagine.",
+        "successCriteria": [
+          "States the metaphorical promise and evaluates whether the pitch earns it.",
+          "Explains the evaluation with one concrete detail from the scene."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-1.2",
+            "fit": "Practice",
+            "rationale": "The question distinguishes the explicit product function from an implied promise."
+          },
+          {
+            "source": "ib-dp-a",
+            "fit": "Practice",
+            "rationale": "The student supports an interpretation of a promise with a precise detail from the scene."
+          }
+        ]
+      },
+      "q4": {
+        "hint": "Mark what the museum account says about the mechanism. Place Don’s decisions about the photos beside it.",
+        "successCriteria": [
+          "Identifies an element of the earlier claim supported by a correctly described design feature.",
+          "Explains what the mechanism alone cannot account for in the choice or order of photographs."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-writing-2.6",
+            "fit": "Practice",
+            "rationale": "The exercise practices revising or qualifying a claim when a new source distinguishes mechanism from presentation."
+          }
+        ]
+      },
+      "q5": {
+        "hint": "Order the three decades in two possible ways. Decide which sequence fits the name you would give your pitch.",
+        "successCriteria": [
+          "Places the three street photographs in a purposeful order and gives the projector a new name.",
+          "Explains how the order creates an effect appropriate for an archive and supports the name."
+        ],
+        "citations": [
+          {
+            "source": "ontario-application",
+            "fit": "Practice",
+            "rationale": "The learner transfers a technique from a sales pitch to a different audience and material."
+          }
+        ]
+      },
+      "response": {
+        "hint": "Give the picture, Don’s words and the museum fact one job each. Then imagine the same pitch with different photographs.",
+        "successCriteria": [
+          "Writes at least six complete sentences connecting a visual detail, line of speech and accurate design feature to the pitch’s effect.",
+          "Identifies what would still work with different photographs and explains why."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-2.2",
+            "fit": "Practice",
+            "rationale": "The student explains how audiovisual techniques interact and evaluates which effect relies on the examples."
+          }
+        ]
+      }
+    },
+    "19": {
+      "q1": {
+        "hint": "Consider the ad as if you had to approve it. Find the point in the pitch you would quote to explain your decision.",
+        "successCriteria": [
+          "States an approval judgment and pinpoints what settled it.",
+          "Explains how a particular line or detail affected that decision."
+        ],
+        "citations": [
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "The learner anchors an initial judgment in support that others can inspect."
+          }
+        ]
+      },
+      "q2": {
+        "hint": "Make two notes headed Moon landing and Dinner. In each, ask how the screen affects the people described.",
+        "successCriteria": [
+          "Describes what watching together does in the moon-landing example.",
+          "Explains a contrasting possible effect of a TV beside the dinner table in Peggy’s account."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-2.2",
+            "fit": "Practice",
+            "rationale": "The item analyzes how contrasting two viewing situations shapes the audience’s understanding."
+          }
+        ]
+      },
+      "q3": {
+        "hint": "Phrase the meal’s promise in a single sentence. Ask which part of the opening could support that promise.",
+        "successCriteria": [
+          "Identifies the benefit Peggy invites the audience to expect.",
+          "Uses a detail to judge how far the moon-landing example gives a reason to believe the promise."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-1.2",
+            "fit": "Practice",
+            "rationale": "The question separates an implied message from the evidence offered to persuade."
+          },
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "The learner formulates the implied claim and checks what its supporting example can establish."
+          }
+        ]
+      },
+      "q4": {
+        "hint": "List what NASA’s account establishes. Then identify what would still have to happen in an actual restaurant.",
+        "successCriteria": [
+          "Identifies the part of the earlier answer that the report supports using a precise reported detail.",
+          "Names evidence from diners that would address the restaurant claim and explains its relevance."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-writing-2.6",
+            "fit": "Practice",
+            "rationale": "The learner tests an earlier interpretation against new evidence and specifies the remaining gap."
+          }
+        ]
+      },
+      "q5": {
+        "hint": "Ask what changes when the viewers share neither a screen nor a moment. Use that difference to build a new opening.",
+        "successCriteria": [
+          "Identifies the original argumentative connection that asynchronous viewing would weaken.",
+          "Writes two sentences that make a coherent connection between the new opening and a shared meal."
+        ],
+        "citations": [
+          {
+            "source": "ontario-application",
+            "fit": "Practice",
+            "rationale": "The prompt transfers the argument into a new viewing context and requires a revised pitch."
+          }
+        ]
+      },
+      "response": {
+        "hint": "Plan three moves: what the broadcast set up, how the restaurant is presented, and where the evidence stops.",
+        "successCriteria": [
+          "Writes at least six complete sentences and links a detail from the opening to one from the restaurant description.",
+          "Uses NASA’s report to distinguish a documented broadcast fact from a belief the pitch invites."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-2.2",
+            "fit": "Practice",
+            "rationale": "The student analyzes how the structure and evidence of a pitch create an implied meaning."
+          },
+          {
+            "source": "ib-dp-b",
+            "fit": "Practice",
+            "rationale": "Explaining the function of the opening example practices evaluation of a compositional choice."
+          }
+        ]
+      }
+    },
+    "20": {
+      "q1": {
+        "hint": "Say each slogan aloud once. Notice a word, sound or image you can recall without looking back.",
+        "successCriteria": [
+          "Names the slogan predicted to be recalled the next day.",
+          "Identifies a feature of its wording or delivery that supports the prediction."
+        ],
+        "citations": [
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "The learner explains an initial response using a feature that can be inspected."
+          }
+        ]
+      },
+      "q2": {
+        "hint": "Compare the exact slogan with another expression that sounds almost the same. Then revisit the client’s response.",
+        "successCriteria": [
+          "Identifies the familiar phrase echoed by the slogan and the wording that links them.",
+          "Explains how the client interprets the medical wording by pointing to a line or reaction."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-2.2",
+            "fit": "Practice",
+            "rationale": "The question connects wordplay to its observable effect on an audience."
+          },
+          {
+            "source": "ncea-91107",
+            "fit": "Practice",
+            "rationale": "Close listening provides evidence for the effect of the slogan’s phrasing."
+          }
+        ]
+      },
+      "q3": {
+        "hint": "Give both slogans the same test. Ask what each invites the target audience to expect.",
+        "successCriteria": [
+          "Compares the client’s choice with one alternative and identifies what makes its promise attractive.",
+          "States an independent choice with a reason grounded in the comparison."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-1.2",
+            "fit": "Practice",
+            "rationale": "Analyzing what both slogans imply supports an evidence-based judgment about their appeal."
+          }
+        ]
+      },
+      "q4": {
+        "hint": "Separate how well the words work from who produced them and who presented them.",
+        "successCriteria": [
+          "Uses a specific detail of Peggy’s later account to confirm, refine, or change the prior judgment.",
+          "Identifies whether the information affects the slogan, the pitch, the credit owed, or several, and explains the connection."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-writing-2.6",
+            "fit": "Practice",
+            "rationale": "The learner revises an earlier evaluation by identifying what a new source affects."
+          },
+          {
+            "source": "ontario-thinking",
+            "fit": "Practice",
+            "rationale": "The student evaluates which parts of a judgment the later account affects by separating appeal from authorship and performance."
+          }
+        ]
+      },
+      "q5": {
+        "hint": "Draft the credit as if the audience would otherwise know only the person who spoke to the client.",
+        "successCriteria": [
+          "Writes one credit line that clearly identifies both roles.",
+          "Gives a criterion for equal or different recognition and applies it to these contributions."
+        ],
+        "citations": [
+          {
+            "source": "ontario-application",
+            "fit": "Practice",
+            "rationale": "The learner transfers the distinction between authorship and delivery to a new collaboration."
+          }
+        ]
+      },
+      "response": {
+        "hint": "Give your evaluation of the slogan and your credit decision separate reasons. Then decide what the second source can change.",
+        "successCriteria": [
+          "Writes at least six complete sentences and supports an explanation of the client’s choice with a meeting detail.",
+          "Uses Peggy’s account to defend a credit decision and explains whether it changes which slogan the student would choose."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-1.2",
+            "fit": "Practice",
+            "rationale": "The response evaluates an implied promise while distinguishing it from a claim about authorship."
+          }
+        ]
+      }
+    },
+    "21": {
+      "q1": {
+        "hint": "Find the point where the two positions are clearest to you. Ask what line or response supports your first judgment.",
+        "successCriteria": [
+          "Identifies the point where the judgment was formed or shifted.",
+          "Connects the judgment to a specific line or reaction from the scene."
+        ],
+        "citations": [
+          {
+            "source": "pz-claim-support-question",
+            "fit": "Teaching influence",
+            "rationale": "The learner makes a first judgment and identifies the evidence that supports it."
+          }
+        ]
+      },
+      "q2": {
+        "hint": "Make a separate line of notes for each speaker. Mark the difference between making an ad and receiving something in return.",
+        "successCriteria": [
+          "Accurately reports the contribution each person claims to have made.",
+          "Identifies what Don says Peggy receives, keeping his account distinct from hers."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-1.5",
+            "fit": "Practice",
+            "rationale": "This establishes whose perspective is being reported and where the accounts differ."
+          }
+        ]
+      },
+      "q3": {
+        "hint": "Imagine the same line spoken in a different tone or in front of other people. Notice what the original delivery adds.",
+        "successCriteria": [
+          "States whether the demand is for private thanks, public credit, or both and gives a reason.",
+          "Supports the reading with one exact line or identifiable excerpt and one detail of its delivery."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-2.2",
+            "fit": "Practice",
+            "rationale": "The learner relates performance to an interpretation of subtext."
+          },
+          {
+            "source": "ncea-91107",
+            "fit": "Practice",
+            "rationale": "A precise detail of delivery substantiates inferred meaning in the exchange."
+          }
+        ]
+      },
+      "q4": {
+        "hint": "Identify what new standpoint the interview offers, then check the original scene for a detail a different viewer could emphasize.",
+        "successCriteria": [
+          "Connects the interview’s point to the earlier answer and explains what is kept, changed, or qualified.",
+          "Cites a scene detail that could support a plausible alternative reading and explains the link."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-writing-2.6",
+            "fit": "Practice",
+            "rationale": "This is focused revision of a claim using contextual material and an alternative textual reading."
+          }
+        ]
+      },
+      "q5": {
+        "hint": "Name the contribution each classmate made. Decide what your private and public responses would let each person know.",
+        "successCriteria": [
+          "Proposes a specific private response or a reasoned decision to omit one, and gives a specific public response.",
+          "Explains which contribution each response recognizes and why its audience matters."
+        ],
+        "citations": [
+          {
+            "source": "ontario-application",
+            "fit": "Practice",
+            "rationale": "The item transfers the distinction between private recognition and public credit to a new situation."
+          }
+        ]
+      },
+      "response": {
+        "hint": "Write one supported account for each speaker before drawing on the interview or deciding the school case.",
+        "successCriteria": [
+          "Writes at least six complete sentences supporting each speaker’s position with a distinct scene detail.",
+          "Uses the interview to test a claim and applies the resulting reasoning to who receives credit in the school project."
+        ],
+        "citations": [
+          {
+            "source": "eng4u-media-1.5",
+            "fit": "Practice",
+            "rationale": "The response analyzes contrasting perspectives and tests how an additional standpoint shapes interpretation."
+          },
+          {
+            "source": "ib-dp-a",
+            "fit": "Practice",
+            "rationale": "References to both speakers’ words support distinct interpretations that can be tested against the interview."
+          }
+        ]
+      }
+    }
+  }
+}

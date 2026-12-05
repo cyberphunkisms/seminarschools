@@ -1,0 +1,61 @@
+{
+  "authority": {
+    "earlier_play_record": "https://chatgpt.com/library?file_id=libfile_fde3_f-10f89f900f088191825a2438c57730cf_5304b56f0d00819184fb40e21a34907d&account_id=personal",
+    "illustration_request": "December 4: distinct in-book identity and conditional “do it again” for the same scene. The individual clothing and cane remain candidate illustration choices.",
+    "implementation": "Saul, December 4: “alright update * files so we dont make the same mistakes”, following the seven-part audit in the Cyberpunk Warriors conversation",
+    "latest_play_confirmation": "December 4: “the 3 newspaper headlines we read” and the clarification that Saul added the robberies item and handed out the story, with actual reading uncertain",
+    "older_checkpoint_revision": 3
+  },
+  "intended_successor_version": 168,
+  "reuse_note": "The later website dossier already records the ending variants and the question contingent on the reader’s copy. Those specific reconciliations are included here; the default literary placement is distinct from the active party state.",
+  "scope": "bb-session-play-and-depiction-2026-12-04",
+  "scoped_validation": {
+    "account_wide_conversation_coverage_verified": false,
+    "cases": [
+      "same-party resume",
+      "wrong or missing party blocked",
+      "fresh start preserved",
+      "analytical question preserves lookup",
+      "contextual redo recovers only the depiction owner",
+      "older checkpoint retained",
+      "reading completion unresolved",
+      "candidate art advances no play"
+    ],
+    "classroom_latency": "Not measured.",
+    "exact_dialogue_cases": "Passed against the staged edited adapter and actual revision 4 save.",
+    "website_deployment_performed": false
+  },
+  "seven_audit_findings": [
+    {
+      "item": "latest_played_checkpoint",
+      "owner": "EDITABLE_MASTERS/BOOKWORM/campaigns/new-york-2026-11-13/record.json",
+      "writes": "revision 4. Older snapshot retained."
+    },
+    {
+      "item": "resume_versus_fresh_start_and_recap",
+      "operating_code": "scripts/lib/bb-session-context.js",
+      "owner": "BB* dm-115 and ses-005"
+    },
+    {
+      "item": "prepare_once_and_run_the_live_turn_from_the_briefing",
+      "owner": "BB* ses-005 and dm-119; ML* CORE+ current-turn handler"
+    },
+    {
+      "item": "origin_edition_time_and_reading_as_distinct_claims",
+      "owner": "MC* Harlem source dossier and private CC* record"
+    },
+    {
+      "item": "player_choice_with_or_without_completed_reading",
+      "owner": "BB* dm-109 and MC* anchor-text guidance"
+    },
+    {
+      "item": "book_world_appearance_and_scoped_image_correction",
+      "owner": "BB* char-006 and private CC* depiction history"
+    },
+    {
+      "item": "question_or_contextual_redo_and_visual_review",
+      "owner": "BB* char-006 and scripts/lib/bb-illustration-context.js"
+    }
+  ],
+  "source_version": 167
+}

@@ -1,0 +1,31 @@
+{
+  "r42_full_zip_sha256": "bf4db515135de78ec22da941c316dcdf50695beb63e0579b39059c27efc13b3a",
+  "r43_staged_manifest_sha256": "d047acfbd3c239d7d89906b64ba042d80f6279ede8c2a433704dc108c1b8c5f0",
+  "r44_received_archive_sha256": "f330bd0f64c96afc3bde6cde3127507df5f7023b0b0af7da5b385d492552a02d",
+  "r44_inner_archive_sha256": "13d7472997ed0fa1e7a641dc57874f733bbeaadccb322d46cb8298c81a9a0352",
+  "r44_package_manifest_sha256": "53bf23f069aa4587318c3d1880a6a305ec60bcce8b22497aa337ee3f207b94c3",
+  "r44_release_id": "seminar-schools-r44-2026-12-03",
+  "governing_master_version": 167,
+  "governing_master_part_1_sha256": "5e356c413d66c3e18fd849dba86ff7c64c6291e9232b7a4d308435d6c5526e06",
+  "earlier_source_ledger": "release-history/r43/source-set.json",
+  "supplied_site_5_2_sha256": "de18095fbb4244de2daf8cd172d497dbd876473967405ddb79012df7ddf6b111",
+  "geometry_patch_sha256": "12e9caa1ef67d20e6b2e6c974551c0dfaefa4b10bab0cf4db195554666348af5",
+  "private_lesson_source": "UPDATE_SOURCES/MODULE_TIMELINE_R30",
+  "project_register": "release-history/r45/PROJECTS.html",
+  "catalogue_count": 105,
+  "public_paths_retained_from_r42": 14188,
+  "previous_101_catalogue_ids_retained": 101,
+  "leizu": {
+    "currency": "CAD",
+    "starter_price": 480,
+    "paid_classes": 9,
+    "minutes_per_class": 80,
+    "additional_free_trials": 1,
+    "starting_assessment": true,
+    "written_student_report": true,
+    "existing_stripe_destinations": 6,
+    "duration_instruction_utc": "2026-12-04T01:20:39Z"
+  },
+  "publication_performed": false,
+  "complete_account_wide_transcript_available": false
+}

@@ -1,0 +1,382 @@
+{
+  "schema": "seminar-schools-geometry-route-variation-v1",
+  "evidence": "Production cameraAt with controlled DOM and clock; coordinate and behavior proof, not browser perceptibility, FPS, or physical-phone performance.",
+  "source_sha256": {
+    "js/indra.js": "ce2bef36250d292a176f31d03fbc6658b9d1fc510ce8d2210a62fc5e10cdfd2f",
+    "js/mandala.js": "385644d98014c11f3b63d8bda8b25f981a6b4f44476592907a74b0cb0e1d1e13",
+    "data/geometry-route-contracts.json": "0d034476669fdc631386688eb7261f6e4d5764820bacea22483c864532fe4bd3",
+    "scripts/verify-geometry.js": "5e2d810147d00ce7402a4bd58575a851a9087173f77c4102627087b1c4cce5d4"
+  },
+  "route_contracts_sha256": "4f337de315b90e5858a751554c5e5486fbb70285aea45b7a0d6d2fa1baf18070",
+  "routes": 10302,
+  "cameras": 2,
+  "progress_values": [
+    0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.32,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1
+  ],
+  "total_samples": 2266440,
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "routes": 10302,
+      "samples": 453288,
+      "ranges": {
+        "zoom": [
+          1.1065045561637237,
+          6.4419865046506875
+        ],
+        "focusX": [
+          -161.99015587149034,
+          161.96189959009666
+        ],
+        "focusY": [
+          -171.57360604336435,
+          161.9206021808293
+        ],
+        "focusRadius": [
+          0.11252232410690324,
+          185.69971659292273
+        ],
+        "translateRadius": [
+          0.06883177609538699,
+          749.6253145723516
+        ]
+      },
+      "nonfinite": 0,
+      "uniqueStartingZooms": [
+        10301,
+        10300
+      ],
+      "uniqueStartingFoci": [
+        10302,
+        10302
+      ],
+      "uniqueFixedSurfaceFoci": [
+        10302,
+        10302
+      ],
+      "uniqueJourneys": [
+        10302,
+        10302
+      ],
+      "travelFailures": [],
+      "extrema": {
+        "widest": {
+          "key": "/leizu/scholarship/",
+          "camera": 0,
+          "progress": 0.4,
+          "zoom": 1.1065045561637237,
+          "focus": [
+            74.57021067248671,
+            -37.22520979023926
+          ]
+        },
+        "closest": {
+          "key": "/polymyth/alwaysalready/",
+          "camera": 0,
+          "progress": 0.8,
+          "zoom": 6.4419865046506875,
+          "focus": [
+            23.728525447665614,
+            56.77234518222916
+          ]
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "routes": 10302,
+      "samples": 453288,
+      "ranges": {
+        "zoom": [
+          1.1065045561637237,
+          6.4419865046506875
+        ],
+        "focusX": [
+          -161.99015587149034,
+          161.96189959009666
+        ],
+        "focusY": [
+          -171.57360604336435,
+          161.9206021808293
+        ],
+        "focusRadius": [
+          0.11252232410690324,
+          185.69971659292273
+        ],
+        "translateRadius": [
+          0.6018332480316791,
+          975.2241012605924
+        ]
+      },
+      "nonfinite": 0,
+      "uniqueStartingZooms": [
+        10301,
+        10300
+      ],
+      "uniqueStartingFoci": [
+        10302,
+        10302
+      ],
+      "uniqueFixedSurfaceFoci": [
+        10302,
+        10302
+      ],
+      "uniqueJourneys": [
+        10302,
+        10302
+      ],
+      "travelFailures": [],
+      "extrema": {
+        "widest": {
+          "key": "/leizu/scholarship/",
+          "camera": 0,
+          "progress": 0.4,
+          "zoom": 1.1065045561637237,
+          "focus": [
+            74.57021067248671,
+            -37.22520979023926
+          ]
+        },
+        "closest": {
+          "key": "/polymyth/alwaysalready/",
+          "camera": 0,
+          "progress": 0.8,
+          "zoom": 6.4419865046506875,
+          "focus": [
+            23.728525447665614,
+            56.77234518222916
+          ]
+        }
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "routes": 10302,
+      "samples": 453288,
+      "ranges": {
+        "zoom": [
+          1.3831306952046545,
+          8.05248313081336
+        ],
+        "focusX": [
+          -161.99015587149034,
+          161.96189959009666
+        ],
+        "focusY": [
+          -171.57360604336435,
+          161.9206021808293
+        ],
+        "focusRadius": [
+          0.11252232410690324,
+          185.69971659292273
+        ],
+        "translateRadius": [
+          0.37128244584390757,
+          1055.76779400265
+        ]
+      },
+      "nonfinite": 0,
+      "uniqueStartingZooms": [
+        10302,
+        10302
+      ],
+      "uniqueStartingFoci": [
+        10302,
+        10302
+      ],
+      "uniqueFixedSurfaceFoci": [
+        10302,
+        10302
+      ],
+      "uniqueJourneys": [
+        10302,
+        10302
+      ],
+      "travelFailures": [],
+      "extrema": {
+        "widest": {
+          "key": "/leizu/scholarship/",
+          "camera": 0,
+          "progress": 0.4,
+          "zoom": 1.3831306952046545,
+          "focus": [
+            74.57021067248671,
+            -37.22520979023926
+          ]
+        },
+        "closest": {
+          "key": "/polymyth/alwaysalready/",
+          "camera": 0,
+          "progress": 0.8,
+          "zoom": 8.05248313081336,
+          "focus": [
+            23.728525447665614,
+            56.77234518222916
+          ]
+        }
+      }
+    },
+    {
+      "width": 1200,
+      "height": 800,
+      "routes": 10302,
+      "samples": 453288,
+      "ranges": {
+        "zoom": [
+          1.2448176256841894,
+          7.247234817732024
+        ],
+        "focusX": [
+          -161.99015587149034,
+          161.96189959009666
+        ],
+        "focusY": [
+          -171.57360604336435,
+          161.9206021808293
+        ],
+        "focusRadius": [
+          0.11252232410690324,
+          185.69971659292273
+        ],
+        "translateRadius": [
+          0.3449843567826383,
+          1635.4377575015571
+        ]
+      },
+      "nonfinite": 0,
+      "uniqueStartingZooms": [
+        10301,
+        10300
+      ],
+      "uniqueStartingFoci": [
+        10302,
+        10302
+      ],
+      "uniqueFixedSurfaceFoci": [
+        10302,
+        10302
+      ],
+      "uniqueJourneys": [
+        10302,
+        10302
+      ],
+      "travelFailures": [],
+      "extrema": {
+        "widest": {
+          "key": "/leizu/scholarship/",
+          "camera": 0,
+          "progress": 0.4,
+          "zoom": 1.2448176256841894,
+          "focus": [
+            74.57021067248671,
+            -37.22520979023926
+          ]
+        },
+        "closest": {
+          "key": "/polymyth/alwaysalready/",
+          "camera": 0,
+          "progress": 0.8,
+          "zoom": 7.247234817732024,
+          "focus": [
+            23.728525447665614,
+            56.77234518222916
+          ]
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "routes": 10302,
+      "samples": 453288,
+      "ranges": {
+        "zoom": [
+          1.2448176256841894,
+          7.247234817732024
+        ],
+        "focusX": [
+          -161.99015587149034,
+          161.96189959009666
+        ],
+        "focusY": [
+          -171.57360604336435,
+          161.9206021808293
+        ],
+        "focusRadius": [
+          0.11252232410690324,
+          185.69971659292273
+        ],
+        "translateRadius": [
+          0.5806783021104945,
+          2314.153452661033
+        ]
+      },
+      "nonfinite": 0,
+      "uniqueStartingZooms": [
+        10301,
+        10300
+      ],
+      "uniqueStartingFoci": [
+        10302,
+        10302
+      ],
+      "uniqueFixedSurfaceFoci": [
+        10302,
+        10302
+      ],
+      "uniqueJourneys": [
+        10302,
+        10302
+      ],
+      "travelFailures": [],
+      "extrema": {
+        "widest": {
+          "key": "/leizu/scholarship/",
+          "camera": 0,
+          "progress": 0.4,
+          "zoom": 1.2448176256841894,
+          "focus": [
+            74.57021067248671,
+            -37.22520979023926
+          ]
+        },
+        "closest": {
+          "key": "/polymyth/alwaysalready/",
+          "camera": 0,
+          "progress": 0.8,
+          "zoom": 7.247234817732024,
+          "focus": [
+            23.728525447665614,
+            56.77234518222916
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

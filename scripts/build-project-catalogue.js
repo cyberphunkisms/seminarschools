@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {SITEWIDE_KEYBOARD_VERSION} = require('./lib/sitewide-keyboard-version');
 const {HTML_ROUTE_ROOTS} = require('./lib/source-html-inventory');
+const {buildHomeWeb} = require('./lib/homepage-web-data');
 
 const root = path.resolve(__dirname, '..');
 const sourceDirectory = path.join(root, 'data', 'project-catalogue');
@@ -23,6 +24,8 @@ const sections = [
 ];
 const facetsPath = path.join(root, 'data', 'project-catalogue-facets.json');
 const states = new Set(['available', 'reference', 'trial', 'in-development']);
+// These catalogue entries open the class access form served by the tutoring function.
+const classEntrances = new Set(['/modules/', '/moduletimeline/']);
 const shortcutGroups = {
   index: {
     title: 'Start with a task',
@@ -61,9 +64,9 @@ const shortcutGroups = {
   },
 };
 const teachingGroups = [
-  ['teacher-planning', 'Teacher resources and game guides', ['teacher-resources', 'ai-teacher-resources', 'teaching-with-games']],
+  ['teacher-planning', 'Classroom lessons and teaching resources', ['teacher-resources', 'ai-teacher-resources', 'learning-modules', 'module-timeline', 'teaching-with-games']],
   ['assessment-ielts', 'Assessment and IELTS', ['seminar-schools-comprehensive-rubric', 'bookworm-burrows-pedagogical-rubric', 'ielts-band-guide', 'mindset-ielts-2']],
-  ['grammar-esl', 'Grammar and ESL', ['english-grammar-vocabulary', 'english-grammar-in-context', 'the-grammar-logic-2', 'esl-grammar-worksheet-progression', 'student-grammar-practice', 'esl-worksheet-collection']],
+  ['grammar-esl', 'Grammar and ESL', ['the-grammar-logic', 'english-grammar-vocabulary', 'english-grammar-in-context', 'the-grammar-logic-2', 'esl-grammar-worksheet-progression', 'student-grammar-practice', 'esl-worksheet-collection']],
   ['reading-writing-media', 'Reading, writing and media', ['english-language-arts-grades-2-3', 'english-language-arts-grades-4-6', 'rikki-tikki-tavi', 'writing-contest-prompt-directory', 'jamie-oliver-media-literacy']],
   ['speaking-performance', 'Speaking and performance', ['great-speeches-in-the-seminar', 'rhetorical-devices-modern-speeches', 'public-speaking-ted-style', 'drama-improv-ages-6-8', 'pigeon-monologues']],
 ];
@@ -93,7 +96,7 @@ function checkLink(href) {
   }
   const pathname = decodeURIComponent(href.split(/[?#]/, 1)[0]);
   if (pathname.split('/').some(part => part.startsWith('.')) ||
-      (pathname !== '/' && !HTML_ROUTE_ROOTS.includes(pathname.split('/')[1]))) {
+      (pathname !== '/' && !classEntrances.has(pathname) && !HTML_ROUTE_ROOTS.includes(pathname.split('/')[1]))) {
     throw new Error(`Private or invalid catalogue path: ${href}`);
   }
 }
@@ -111,6 +114,14 @@ function readCatalogue() {
       ids.add(record.id);
       const title = textField(record.title, `title for ${record.id}`);
       const summary = textField(record.summary, `summary for ${record.id}`);
+      const parentRecord = record.parentId ? records.find(item => item.id === record.parentId) : null;
+      if (record.parentId && (!parentRecord || parentRecord.id === record.id || parentRecord.parentId)) {
+        throw new Error(`Invalid parent project for ${record.id}`);
+      }
+      const parent = parentRecord ? {
+        title: textField(parentRecord.title, `parent title for ${record.id}`),
+        page: parentRecord.path || `${base}${section.id}/${parentRecord.id}/`,
+      } : null;
       if (!states.has(record.status)) throw new Error(`Invalid status for ${record.id}`);
       const page = record.path || `${base}${section.id}/${record.id}/`;
       checkLink(page);
@@ -127,7 +138,7 @@ function readCatalogue() {
           !Object.hasOwn(facets.types, type) || !Array.isArray(keywords)) {
         throw new Error(`Invalid catalogue filters for ${record.id}`);
       }
-      return {...record, title, summary, page, details, links, audiences, type, typeLabel: facets.types[type],
+      return {...record, title, summary, page, parent, details, links, audiences, type, typeLabel: facets.types[type],
         keywords: keywords.map(word => textField(word, `search keyword for ${record.id}`))};
 
     });
@@ -169,7 +180,7 @@ function validateLocalLinks(catalogue) {
       checkLink(href);
       if (!href.startsWith('/')) continue;
       const clean = href.split(/[?#]/, 1)[0];
-      if (!routes.has(clean) && !fs.statSync(routeFile(href), {throwIfNoEntry: false})?.isFile()) {
+      if (!routes.has(clean) && !classEntrances.has(clean) && !fs.statSync(routeFile(href), {throwIfNoEntry: false})?.isFile()) {
         throw new Error(`Missing catalogue destination for ${entry.title}: ${href}`);
       }
     }
@@ -207,8 +218,9 @@ function comingSoon(entry) {
 
 function row(entry, level = 3) {
   const heading = `h${level}`;
-  return `<li class="catalogue-row" data-project-row data-audiences="${entry.audiences.join(' ')}" data-resource-type="${entry.type}" data-search-aliases="${escape(entry.keywords.join(' '))}">
-    <div class="catalogue-row-title"><${heading} class="catalogue-item-title"><a href="${escape(entry.page)}">${escape(entry.title)}</a></${heading}><p class="catalogue-resource-type">${escape(entry.typeLabel)}</p></div>
+  const parent = entry.parent ? `<p class="catalogue-parent">In <a href="${escape(entry.parent.page)}">${escape(entry.parent.title)}</a></p>` : '';
+  return `<li class="catalogue-row${entry.parent ? ' catalogue-child' : ''}"${entry.parentId ? ` data-parent-project="${escape(entry.parentId)}"` : ''} data-project-row data-audiences="${entry.audiences.join(' ')}" data-resource-type="${entry.type}" data-search-aliases="${escape(entry.keywords.join(' '))}">
+    <div class="catalogue-row-title">${parent}<${heading} class="catalogue-item-title"><a href="${escape(entry.page)}">${escape(entry.title)}</a></${heading}><p class="catalogue-resource-type">${escape(entry.typeLabel)}</p></div>
     <div class="catalogue-row-body">${comingSoon(entry)}<p>${escape(entry.summary)}</p>${entry.path ? links(entry.links) : ''}</div>
   </li>`;
 }
@@ -309,6 +321,30 @@ function writePage(route, html) {
   fs.writeFileSync(filename, html);
 }
 
+function refreshHomeWeb(catalogue = readCatalogue().catalogue) {
+  const filename = path.join(root, 'index.html');
+  const source = fs.readFileSync(filename, 'utf8');
+  if (!source.includes('id="home-web-data"')) return;
+  const data = buildHomeWeb(catalogue, teachingGroups);
+  const serialized = JSON.stringify(data).replace(/</g, '\\u003c');
+  const byId = new Map(data.nodes.map(node => [node.id,node]));
+  function fallback(id) {
+    const node = byId.get(id);
+    const label = escape(node.label);
+    return node.children.length
+      ? `<li><details><summary>${label}</summary>${node.href ? `<a href="${escape(node.href)}">Open ${label}</a>` : ''}<ul>${node.children.map(fallback).join('')}</ul></details></li>`
+      : `<li><a href="${escape(node.href)}">${label}</a></li>`;
+  }
+  const fallbackHtml = `<nav class="noscript-list" aria-label="Project categories without JavaScript"><ul>${byId.get(data.root).children.map(fallback).join('')}</ul></nav>`;
+  let next = source.replace(/(<script type="application\/json" id="home-web-data">)[\s\S]*?(<\/script>)/, (_,open,close)=>open+serialized+close);
+  next = next.replace(/<!-- HOME_WEB_FALLBACK_START -->[\s\S]*?<!-- HOME_WEB_FALLBACK_END -->/,
+    '<!-- HOME_WEB_FALLBACK_START -->'+fallbackHtml+'<!-- HOME_WEB_FALLBACK_END -->');
+  const version = require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'js/homepage-web.js'))).digest('hex').slice(0,12);
+  next = next.replace(/\/js\/homepage-web\.js(?:\?[^"']*)?/, '/js/homepage-web.js?v=sha256-'+version);
+  if (source !== next) fs.writeFileSync(filename,next);
+  return data;
+}
+
 function main() {
   const {catalogue, facets} = readCatalogue();
   validateLocalLinks(catalogue);
@@ -338,7 +374,8 @@ function main() {
     }
   }
   console.log(`Project catalogue built: ${catalogue.reduce((total, section) => total + section.entries.length, 0)} entries and ${generatedRoutes(catalogue).length} pages.`);
+  refreshHomeWeb(catalogue);
 }
 
 if (require.main === module) main();
-module.exports = {sitemapRoutes};
+module.exports = {sitemapRoutes, readCatalogue, refreshHomeWeb};

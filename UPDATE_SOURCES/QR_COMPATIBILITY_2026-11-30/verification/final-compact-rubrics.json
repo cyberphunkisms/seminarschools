@@ -1,0 +1,106 @@
+{
+  "scope": "/tmp/ss_qr_20261130/revised",
+  "pdf_occurrences": 4,
+  "distinct_pdf_bytes": 4,
+  "render_dpi": 150,
+  "physical_print_scan_verified": false,
+  "counts": {
+    "verified-digital": 4,
+    "failed": 0,
+    "inaccessible": 0
+  },
+  "items": [
+    {
+      "path": "website/public/projects/assets/assessment/seminar-schools-comprehensive-rubric.pdf",
+      "expected_destination": "https://seminarschools.com/teacherresources/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "2937ba81f8d7455a030a4827b891e381259b2fb27153e8c0a2f719371b364f74",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/teacherresources/",
+          "rect": [
+            758.88,
+            30.24,
+            803.04,
+            73.92
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/1c716920ab50/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric-with-qr-leaf.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "75f3c9f824d16d6f52212139129783058a78af7ed6ca77900fff71aa283b9d1b",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            749.76,
+            25.44,
+            792.48,
+            68.16
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "source-editions/PDFs/06ffc207b2dd/Bookworm_Burrows_Pedagogical_Rubric.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "94ae40ecd9b121c085be41709b60b3d9f10e5b09cbd98c0ac189323d28f1dd6a",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            749.76,
+            25.44,
+            792.48,
+            68.16
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "source-editions/PDFs/e8f2f10b9325/bookworm-burrows-pedagogical-rubric.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "560085d291485e1cb6cace1efdd1afbb7ffb457abcf8ec2eb7bd474fae8fe9c3",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            749.76,
+            25.44,
+            792.48,
+            68.16
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    }
+  ]
+}

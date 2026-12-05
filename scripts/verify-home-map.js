@@ -70,7 +70,7 @@ const cardStart = home.indexOf('<header class="business-card"');
 const cardEnd = home.indexOf('</header>', cardStart);
 const card = cardStart >= 0 && cardEnd > cardStart ? home.slice(cardStart, cardEnd) : '';
 
-check(home.includes('data-homepage-contract="business-card-project-web-v1"'), 'current homepage contract is explicit');
+check(home.includes('data-homepage-contract="business-card-project-web-v2"'), 'current homepage contract is explicit');
 for (const token of [
   'Saul Karim Nassau',
   'Educator &amp; Director',
@@ -83,80 +83,79 @@ for (const token of [
 ]) check(card.includes(token), 'business card includes ' + token);
 check(!card.includes('Reviews'), 'business card excludes Reviews');
 
-const projectBlock = home.match(/const PROJECTS=\[([\s\S]*?)\];\n  const RELATIONSHIPS=/);
-const projectSource = projectBlock ? projectBlock[1] : '';
-const ids = [...projectSource.matchAll(/\{id:'([^']+)'/g)].map(match => match[1]);
-check(ids.length === 15, 'project web contains exactly fifteen project records');
-check(new Set(ids).size === 15, 'project identifiers are unique');
-
-const expected = new Map([
-  ['aa', '/aa/'],
-  ['aitr', '/aitr/'],
-  ['agora', '/agora/'],
-  ['bb', '/bb/'],
-  ['florilegium', '/florilegium/'],
-  ['leizu', '/leizu/'],
-  ['marginalia', '/marginalia/'],
-  ['nutrition', '/nutrition/'],
-  ['ohm', '/ohm-dome/'],
-  ['polymyth', '/polymyth/'],
-  ['commons', '/polymythcommons/'],
-  ['calendar', '/polymythseminars/'],
-  ['polymythlib', '/polymythlib/'],
-  ['sabachtan', '/agora/#sabachtan'],
-  ['teacher', '/teacherresources/'],
-]);
-const escapeRegex = value => value.replace(/[.*+?^{}$()|[\]\\]/g, '\\$&');
-for (const [id, href] of expected) {
-  const row = new RegExp("\\{id:'" + escapeRegex(id) + "'[\\s\\S]{0,420}?href:'" + escapeRegex(href) + "'");
-  check(row.test(projectSource), id + ' keeps its approved route');
+const dataMatch = home.match(/<script type="application\/json" id="home-web-data">([\s\S]*?)<\/script>/);
+const data = dataMatch ? JSON.parse(dataMatch[1]) : null;
+check(Boolean(data), 'homepage embeds its generated hierarchical catalogue data');
+const {createNavigator} = require('../js/homepage-web');
+const {readCatalogue, refreshHomeWeb} = require('./build-project-catalogue');
+const {buildHomeWeb} = require('./lib/homepage-web-data');
+const nav = createNavigator(data);
+const records = readCatalogue().catalogue.flatMap(section => section.entries);
+check(nav.visible().length === 7, 'the initial web contains seven subject categories');
+check(data.nodes.filter(node => node.catalogueId).length === records.length && records.length === 101,
+  'all 101 catalogue entries appear once in the homepage hierarchy');
+for (const record of records) {
+  const node=nav.nodes.get(record.id);
+  check(node && node.label===record.title && node.description===record.summary && node.href===record.page,
+    record.id+' preserves its canonical title, description and destination');
 }
-
-check(home.includes('aria-hidden="true" focusable="false"'), 'visual map is removed from the duplicate keyboard path');
-check(home.includes("button.setAttribute('aria-pressed','false')"), 'text controls expose selection state without expansion');
-check(home.includes("button.setAttribute('aria-controls',panel.id)"), 'every text control identifies the one shared preview region');
-check(home.includes('data-preview-layout="stacked-max-content"'), 'the shared preview declares its stable stacked layout');
-const previewRule = (home.match(/\.project-preview-card\{([^}]*)\}/) || [])[1] || '';
-check(previewRule.includes('grid-area:1/1'), 'all preview states occupy one grid cell');
-check(previewRule.includes('visibility:hidden') && !previewRule.includes('position:absolute'), 'inactive previews stay in layout to reserve the maximum wrapped height');
-check(home.includes('.project-preview-card.is-current{visibility:visible;pointer-events:auto}'), 'exactly the current preview becomes visible and interactive');
-check(home.includes("previews.set('none',panel.querySelector('[data-preview-id=\"none\"]'))"), 'the stable preview stack includes the neutral no-selection state');
-check(home.includes("preview.className='project-preview-card'"), 'every project receives one state in the shared preview stack');
-check(
-  home.includes("bb:['bookworm','burrows']")
-    && home.includes("polymyth:['polymorphous','mythology']")
-    && home.includes("heading.append(parts[0],document.createElement('wbr'),parts[1])"),
-  'long compound project names receive semantic mobile wrap opportunities',
-);
-check(home.includes("preview.toggleAttribute('inert',!active)"), 'inactive preview links are removed from interaction');
-check(!home.includes('mobile-project-detail') && !home.includes('detail.hidden') && !home.includes('aria-expanded'), 'no project description expands inside a list item');
-check(home.includes('.project-map{pointer-events:none}'), 'unlabelled compact map nodes are not interactive');
-check(home.includes("group.addEventListener('click',()=>toggleProject(project.id,listButtons.get(project.id)))"), 'map click previews and toggles a project');
-check(home.includes("button.addEventListener('click',()=>toggleProject(project.id,button))"), 'native list buttons preserve click, keyboard, and touch activation');
-check(home.includes("open.textContent='Open '+project.label+' ↗'"), 'an explicit open action follows every preview');
-check(home.includes('const state={selectedId:null}'), 'the whole network opens without a default project');
-const renderBlock = (home.match(/function renderSelection\(announce=true\)\{([\s\S]*?)\n  \}\n  function returnToProjects/) || [])[1] || '';
-for (const token of [
-  "document.querySelectorAll('.project-node')",
-  "document.querySelectorAll('.threads line')",
-  "document.querySelectorAll('.project-list-item')",
-  'previews.forEach',
-  'panel.dataset.selectedId=activePreviewId',
-]) check(renderBlock.includes(token), 'one render state synchronizes ' + token);
-check(!/addEventListener\(['"](?:mouseenter|mouseover|pointerenter|mousemove|pointermove)/.test(home), 'hover never activates or changes project state');
-check(home.includes('.project-list button:hover{') && home.includes('.project-list button.active{'), 'list hover and active states have distinct rules');
-check(home.includes('.project-node:hover .node-halo{opacity:.45}') && home.includes('.project-node.active .node-halo{opacity:1}'), 'map hover and active states are visually distinct');
-check(/@media\(max-width:760px\)\{[\s\S]*?\.project-panel\{display:grid;/.test(home), 'the same stable preview remains present on mobile and narrow zoom layouts');
-check(home.includes("sort((a,b)=>a.label.localeCompare"), 'the complete text index is alphabetical');
-check(home.includes('min-height:44px'), 'project and contact controls retain practical touch targets');
-check(home.includes('@media(forced-colors:active)'), 'forced-colour support remains present');
-check(home.includes('@media(prefers-reduced-motion:reduce)'), 'reduced-motion support remains present');
-check(home.includes('<ul class="project-list"'), 'the complete project directory uses list semantics');
-check(home.includes('aria-live="polite" aria-atomic="true"'), 'the project preview announces one complete update');
-check(home.includes('<a class="skip-link" href="#project-web">'), 'the skip link bypasses the business card');
-check(/<div class="home-opening">[\s\S]*?id="project-web"[\s\S]*?<img src="\/img\/agora\.jpg"[^>]+loading="lazy"/.test(home) && !/<link[^>]+rel="preload"[^>]+agora\.jpg/.test(home), 'the opening contains the web before the deferred Agora photograph');
-check(home.includes("RELATIONSHIPS.filter(edge=>edge.includes(project.id))") && home.includes("setSelectedProject(neighbour.id,true)"), 'connected projects can be followed through the same preview');
-check(home.includes("querySelector('h3').focus()") && home.includes("back.textContent='Return to the project list'") && home.includes("event.key==='Escape'"), 'preview selection and return are operable by keyboard');
+const expectedPaths = [
+  ['section-teaching','teacher-resources','ai-teacher-resources'],
+  ['section-games','bookworm-burrows','bb-campaigns','studio-qibla'],
+  ['section-games','bookworm-burrows','bb-make-belief','bbmb-plane-crash'],
+  ['section-games','dominus-mundi','scramble-for-africa'],
+  ['section-programmes','the-agora','sabachtan-seminar'],
+  ['section-research','polymorphousmythology','polymyth-coherence','coherence-development'],
+];
+for (const branch of expectedPaths) {
+  check(JSON.stringify(nav.path(branch.at(-1)).map(node=>node.id))===JSON.stringify(['home',...branch]),
+    'nested route '+branch.join(' / '));
+}
+for (const node of data.nodes) {
+  nav.open(node.id);
+  const group=nav.state.groupId;
+  if (!node.children.length) {
+    check(nav.state.selectedId===node.id && nav.visible().some(item=>item.id===node.id),node.id+' opens in its parent branch');
+    nav.clear();
+    check(nav.state.groupId===group && nav.state.selectedId===null,node.id+' clears without leaving its parent');
+  }
+  let steps=0;
+  while(nav.back()) {if(++steps>data.nodes.length)throw Error('Back navigation cycle');}
+  check(nav.state.groupId==='home' && nav.state.selectedId===null,node.id+' returns to all categories');
+}
+const beforeInvalid=JSON.stringify(nav.state);
+check(nav.open('missing-project')===false && JSON.stringify(nav.state)===beforeInvalid,'an unknown project cannot corrupt the navigation state');
+for (const malformed of [
+  {...data,nodes:[...data.nodes,data.nodes[0]]},
+  {...data,nodes:data.nodes.map(node=>node.id==='home'?{...node,children:[...node.children,'home']}:node)},
+  {...data,nodes:[...data.nodes,{id:'orphan',children:[]}]},
+]) {
+  let rejected=false;try{createNavigator(malformed);}catch{rejected=true;}
+  check(rejected,'duplicate, cyclic or unreachable navigation data is rejected');
+}
+for(const node of data.nodes) {
+  if(!node.href)continue;
+  const route=node.href.split(/[?#]/,1)[0];
+  const target=path.join(root,route.slice(1),route.endsWith('/')?'index.html':'');
+  check(fs.statSync(target,{throwIfNoEntry:false})?.isFile(),node.id+' points to an existing public page');
+}
+const js=fs.readFileSync(path.join(root,'js/homepage-web.js'),'utf8');
+const css=fs.readFileSync(path.join(root,'css/seminar-schools-home.css'),'utf8');
+check(home.includes('aria-hidden="true" focusable="false"'),'the visual web keeps its native text-control equivalent');
+check(home.includes('id="webBreadcrumbs"')&&home.includes('id="webBack"'),'the nested web has breadcrumb and parent navigation');
+check(home.includes('data-preview-layout="stacked-max-content"'),'the shared preview retains its stable stacked layout');
+check(js.includes("article.toggleAttribute('inert',!active)")&&js.includes('control.tabIndex=active?0:-1'),'inactive preview controls are removed from interaction');
+check(js.includes("button.type='button'")&&js.includes("button.addEventListener('click'"),'category and project navigation use native buttons');
+check(js.includes("event.key==='Escape'")&&js.includes('goBack(true)'),'Escape clears a preview or returns to its parent');
+check(!/addEventListener\(['"](?:mouseenter|mouseover|pointerenter|mousemove|pointermove)/.test(js),'hover never changes categories or selection');
+check(js.includes('win.history.replaceState')&&js.includes("initial.searchParams.get('web')"),'the current branch can be copied and restored from its URL');
+check(home.includes('HOME_WEB_FALLBACK_START')&&home.includes('<details><summary>Teaching</summary>'),'the no-script directory retains nested categories');
+for (const record of records) check(home.includes('href="'+record.page.replace(/&/g,'&amp;')+'"'),record.id+' remains available without JavaScript');
+check(css.includes('.web-breadcrumbs')&&css.includes('flex-wrap:wrap')&&css.includes('min-height:44px'),'the category path wraps with usable controls');
+const beforeBuild=fs.readFileSync(path.join(root,'index.html'));
+refreshHomeWeb();
+check(beforeBuild.equals(fs.readFileSync(path.join(root,'index.html'))),'homepage data and fallback generation are idempotent');
+try {new vm.Script(js,{filename:'homepage-web.js'});check(true,'homepage web JavaScript parses');}catch(error){check(false,error.message);}
 
 for (const forbidden of [
   'Open Polymythcal',
@@ -173,7 +172,7 @@ for (const token of ['/polymythcommons/', '/polymythlib/', '/aa/', '/agora/#saba
 }
 
 const inlineScripts = [...home.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)]
-  .filter(match => !/application\/ld\+json/i.test(match[1]))
+  .filter(match => !/application\/(?:ld\+)?json/i.test(match[1]))
   .map(match => match[2])
   .filter(source => source.trim());
 for (let index = 0; index < inlineScripts.length; index += 1) {
@@ -202,4 +201,4 @@ if (failures.length) {
   console.error('\n' + failures.length + ' homepage redesign check(s) failed.');
   process.exit(1);
 }
-console.log('\nHomepage business-card and complete-project-web guard passed.');
+console.log('\nHomepage business-card and nested-project-web guard passed.');

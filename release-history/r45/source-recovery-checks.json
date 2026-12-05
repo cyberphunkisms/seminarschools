@@ -1,0 +1,68 @@
+{
+  "results": {
+    "coherence_transition_chains_through_writing_and_both_bookworm_receipts": {
+      "pass": true,
+      "value": "a738f1811eade76c974f0f212408a4df9836555eba4b4bbe1a732e14eb200d45"
+    },
+    "later_audit_asset_binding": {
+      "pass": true,
+      "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "current_release_weight_authorization": {
+      "pass": true,
+      "value": false
+    },
+    "both_aggregate_weight_receipts": {
+      "pass": true,
+      "value": false
+    },
+    "writing_canonical_changes": {
+      "pass": true,
+      "value": 3
+    },
+    "writing_preserved_versions": {
+      "pass": true,
+      "value": 23234
+    },
+    "writing_canonical_baseline": {
+      "pass": true,
+      "value": 1276
+    },
+    "coherence_workbook_reading": {
+      "pass": true,
+      "value": 35
+    },
+    "november_current_website_asset_receipt": {
+      "pass": true,
+      "value": "receipt-verified"
+    },
+    "coherence_retention_ledger": {
+      "pass": true,
+      "value": 22641
+    },
+    "writing_amendment_metadata_receipt": {
+      "pass": true,
+      "value": 1
+    },
+    "full_research_metadata_projection": {
+      "pass": false,
+      "error": "ENOENT: no such file or directory, open '[private verification workspace]'"
+    }
+  },
+  "opened": [
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/preservation.json",
+    "UPDATE_SOURCES/BOOKWORMCARD_COMBINED_2026-10-29/preservation.json",
+    "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/preservation.json",
+    "UPDATE_SOURCES/COHERENCE_UPDATE_2026-10-29/artifact-transitions.json",
+    "UPDATE_SOURCES/COHERENCE_UPDATE_2026-10-29/instrument-v5.1.2-reading.json",
+    "UPDATE_SOURCES/COHERENCE_UPDATE_2026-10-29/public-change-receipt.json",
+    "UPDATE_SOURCES/COHERENCE_UPDATE_2026-10-29/v33-preservation.json",
+    "UPDATE_SOURCES/COMPREHENSIVE_SITE_UPDATE_2026-11-06/public-asset-receipt.json",
+    "UPDATE_SOURCES/ML_WRITING_RECONCILIATION_2026-10-29/artifact-transitions.json",
+    "UPDATE_SOURCES/ML_WRITING_RECONCILIATION_2026-10-29/canonical-baseline.json",
+    "UPDATE_SOURCES/ML_WRITING_RECONCILIATION_2026-10-29/canonical-changes.json",
+    "UPDATE_SOURCES/ML_WRITING_RECONCILIATION_2026-10-29/metadata-transitions.json",
+    "UPDATE_SOURCES/ML_WRITING_RECONCILIATION_2026-10-29/public-change-receipt.json",
+    "UPDATE_SOURCES/ML_WRITING_RECONCILIATION_2026-10-29/v34-preservation.json"
+  ]
+}

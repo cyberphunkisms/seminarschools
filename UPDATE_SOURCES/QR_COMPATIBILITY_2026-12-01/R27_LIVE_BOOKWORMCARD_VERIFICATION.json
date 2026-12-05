@@ -1,0 +1,27 @@
+{
+  "scope": "cl-next/qr/live-pdf",
+  "pdf_occurrences": 1,
+  "distinct_pdf_bytes": 1,
+  "render_dpi": 150,
+  "physical_print_scan_verified": false,
+  "counts": {
+    "verified-digital": 0,
+    "failed": 1,
+    "inaccessible": 0
+  },
+  "items": [
+    {
+      "path": "bookwormcard/pdf/bookwormcard.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "failed",
+      "errors": [
+        "No QR decoded from the rendered PDF",
+        "Required project QR missing or unreadable"
+      ],
+      "sha256": "535732acfe90e7a9fdc7efba9e802b11bf88faa5cfcca38d483331122b442350",
+      "pages": 22,
+      "codes": [],
+      "render_dpi": 300
+    }
+  ]
+}

@@ -1,0 +1,1233 @@
+{
+  "files": 153,
+  "pages": 650,
+  "rendered_checks": 7800,
+  "physical_scan": false,
+  "failed_files": 0,
+  "entries": [
+    {
+      "path": "2/lesson.pdf",
+      "sha256": "a75c05f3945ef42b8cc9a820295ff09649bc68dd88490a5812efb03822c1ae39",
+      "destination": "https://seminarschools.com/modules/2/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "2/teacher.pdf",
+      "sha256": "381846776b0165e514def5a8b9c79d74ffeb273df45229256ed715223dee97fe",
+      "destination": "https://seminarschools.com/modules/2/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "2/worksheet.pdf",
+      "sha256": "ca962b3bfe602ca1cd9df0f5967e1aa0de5810abc75be62d4101299b749c2100",
+      "destination": "https://seminarschools.com/modules/2/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "3/lesson.pdf",
+      "sha256": "153b7b12f2a66996d9d0bfb3f9543194d4a7afd6657b3b042778bb18ee95e3e2",
+      "destination": "https://seminarschools.com/modules/3/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "3/teacher.pdf",
+      "sha256": "7bf07311c815e3cc1822f51c030f60503db13c12487702750cf348bb4224f7b8",
+      "destination": "https://seminarschools.com/modules/3/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "3/worksheet.pdf",
+      "sha256": "5d5a801e4e09b6174cb1a9b363e9bba4303568ed0bb0dc8d1cb361558a54fb4a",
+      "destination": "https://seminarschools.com/modules/3/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "4/lesson.pdf",
+      "sha256": "b1b666fd729b9da96c28d1f710e73d425d567ac74d17eb7e0beaeb321cffaa89",
+      "destination": "https://seminarschools.com/modules/4/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "4/teacher.pdf",
+      "sha256": "bbafdb022624f7690b0b8c828fe3dbbb70184ef8b3b0e65ac04fc4faff7fdf04",
+      "destination": "https://seminarschools.com/modules/4/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "4/worksheet.pdf",
+      "sha256": "c8115ba20bdff632d91eb6640e0613ebbbe038e0fd359071e0758f83d8ed7959",
+      "destination": "https://seminarschools.com/modules/4/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "5/lesson.pdf",
+      "sha256": "e2668d9df471f7f2fe6bba20cf1f87d605e9dbbf5f4445119493707e767d83ad",
+      "destination": "https://seminarschools.com/modules/5/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "5/teacher.pdf",
+      "sha256": "14c1402f5bc4fe92a1627aab93170c6c02a67cb48b93b133f189f435658c817f",
+      "destination": "https://seminarschools.com/modules/5/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "5/worksheet.pdf",
+      "sha256": "30f18310e9a86c9351aaea1fe5372c873056f97f05c52b5a761d4963ddcfc770",
+      "destination": "https://seminarschools.com/modules/5/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "6/lesson.pdf",
+      "sha256": "aed6da83d339bd84e6022af567f0b793d102a6cfdaa4db5e73740264f741a55a",
+      "destination": "https://seminarschools.com/modules/6/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "6/teacher.pdf",
+      "sha256": "6e580fa59fa2bd28a64cc9df8e74ade092e556340a2f964c47484783767eab8c",
+      "destination": "https://seminarschools.com/modules/6/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "6/worksheet.pdf",
+      "sha256": "08f68c3961a514f8e22625a42c48adadb197a715dd5a68315a46c927d9b5c4cd",
+      "destination": "https://seminarschools.com/modules/6/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "7/lesson.pdf",
+      "sha256": "63dda435cff2ef8c226380dc0c80ff232454656ddbcfad870aa80f3faf49719d",
+      "destination": "https://seminarschools.com/modules/7/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "7/teacher.pdf",
+      "sha256": "a72745cb53adfbad91caf1885154112f830871cfd7ab6ebe2d6d06fe77cf96a0",
+      "destination": "https://seminarschools.com/modules/7/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "7/worksheet.pdf",
+      "sha256": "22be015d0d82dc5240dd9c00e9282a89613b70cba7a2ec1afcb529c86076b784",
+      "destination": "https://seminarschools.com/modules/7/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "8/lesson.pdf",
+      "sha256": "5ccb56ad04b30f67a7995c15000d8d3de2a1e831994069509e3d656d67270ff8",
+      "destination": "https://seminarschools.com/modules/8/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "8/teacher.pdf",
+      "sha256": "9fdf2cba578ea67bb065de7d167c886bab0c8b04f2fcd4b6e1a69fc2bb1c0c71",
+      "destination": "https://seminarschools.com/modules/8/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "8/worksheet.pdf",
+      "sha256": "9eefad603e53bff28937873ecf0cc082817f9f634cf8cbfef5a35a9b8700ff6a",
+      "destination": "https://seminarschools.com/modules/8/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "9/lesson.pdf",
+      "sha256": "d3ee97f0b5c3ac71c06e8761bcf84f4af7b0e5e3e3f1c20711b67334bd04da95",
+      "destination": "https://seminarschools.com/modules/9/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "9/teacher.pdf",
+      "sha256": "a34da099ff421994950c982626b726ae52bf389a68c7686aae067a1a9a6a5654",
+      "destination": "https://seminarschools.com/modules/9/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "9/worksheet.pdf",
+      "sha256": "eeeb75de56619f43a2804e24833330e5dca3737f052ee50c9a95205145af150d",
+      "destination": "https://seminarschools.com/modules/9/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "10/lesson.pdf",
+      "sha256": "a3084baffc61802bc26d738cefc75fdbdba4c4248dc055c65f8a3f46c48006ff",
+      "destination": "https://seminarschools.com/modules/10/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "10/teacher.pdf",
+      "sha256": "21436dcbf47da90d96e62c78b3bea99383271a9b1c3f448e21f73864731e4860",
+      "destination": "https://seminarschools.com/modules/10/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "10/worksheet.pdf",
+      "sha256": "6a3c838b26b7922a2448d4076ec5d738e57ccc757bae49c79fd5007ec101b6d6",
+      "destination": "https://seminarschools.com/modules/10/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "11/lesson.pdf",
+      "sha256": "7cf3715bd9ac9d37cf86c569978d71cd74b48ce9d28b9bae0248e9dcaf756838",
+      "destination": "https://seminarschools.com/modules/11/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "11/teacher.pdf",
+      "sha256": "9be25912fe19741d30c1d7f5465a3f80c5c43b7904369a5366a540b385e74f87",
+      "destination": "https://seminarschools.com/modules/11/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "11/worksheet.pdf",
+      "sha256": "eb141dc2fe8b0307a3cca2ca0423b7f806a7de6e175f7f32e0f2aec413af4a7e",
+      "destination": "https://seminarschools.com/modules/11/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "12/lesson.pdf",
+      "sha256": "061bfbf38b4e20ac2d393627ebd8761e5f1fc964ae28390a018b274687a21ffc",
+      "destination": "https://seminarschools.com/modules/12/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "12/teacher.pdf",
+      "sha256": "366244b4b4301396e26b2da47a9d0c28dfc1e0a041b25bbb47125be192dd2875",
+      "destination": "https://seminarschools.com/modules/12/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "12/worksheet.pdf",
+      "sha256": "52d0008d63c81fe5c2ad6ed861a42cf39f2deff91309e78ad98f22a45e8ddfd7",
+      "destination": "https://seminarschools.com/modules/12/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "13/lesson.pdf",
+      "sha256": "b242d7ada44b4648f12603d077e14dd3999add66b5d19a10e7808a1fc94b5e52",
+      "destination": "https://seminarschools.com/modules/13/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "13/teacher.pdf",
+      "sha256": "1c36516892ed106d3f962cac4a5d84240be7791a650079289711a4145a12bf6e",
+      "destination": "https://seminarschools.com/modules/13/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "13/worksheet.pdf",
+      "sha256": "347b0448b0e4b0eca063e1b115cac42effe87dd8112a923fe9b62da259ade0d7",
+      "destination": "https://seminarschools.com/modules/13/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "14/lesson.pdf",
+      "sha256": "013e48fdc3864e0c91c975288633fcc150dff5f04998b72929f4cbca09c98984",
+      "destination": "https://seminarschools.com/modules/14/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "14/teacher.pdf",
+      "sha256": "0fbfad4d6a4f9f4d9a6850abb0715c6012e40441313b7988cd391fa5438a76cc",
+      "destination": "https://seminarschools.com/modules/14/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "14/worksheet.pdf",
+      "sha256": "79840efa044c541b4b421249c72cd777b4f98ac538b136afadc4a49d9bb04964",
+      "destination": "https://seminarschools.com/modules/14/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "15/lesson.pdf",
+      "sha256": "d97814ff5703c7782c6c8dc3b090b64f8b16c04164ce49907e8a467bf82e66cc",
+      "destination": "https://seminarschools.com/modules/15/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "15/teacher.pdf",
+      "sha256": "554c02f35a59123e88e4508e4eeb37a5e4e0d6c88a7f2845903bdc679d406f6b",
+      "destination": "https://seminarschools.com/modules/15/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "15/worksheet.pdf",
+      "sha256": "907a7c91d0bd9917af4883f04cfd6c3749e4c2564980d91dea362127f6980dcb",
+      "destination": "https://seminarschools.com/modules/15/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "16/lesson.pdf",
+      "sha256": "27678a92fd8f1f12f1847666d6320948ccf7e965a11c3aab52ce928ddca58162",
+      "destination": "https://seminarschools.com/modules/16/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "16/teacher.pdf",
+      "sha256": "46f6daf5fdcf61a895ffb226d71a047ef816ebb6897e0da79db246a7a762c202",
+      "destination": "https://seminarschools.com/modules/16/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "16/worksheet.pdf",
+      "sha256": "a1389b8e41d9c5ccadabe32d6fa16afc91aad9160d0213ba5b72c8812fc9c331",
+      "destination": "https://seminarschools.com/modules/16/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "17/lesson.pdf",
+      "sha256": "b206f27c6d2b71cba19a66a1b39690c334a7fec6e58c7c642380c63005a087e9",
+      "destination": "https://seminarschools.com/modules/17/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "17/teacher.pdf",
+      "sha256": "372e29f36779b28b29e2e8f4b8ee64366903d80bf9a2de5bea04dafc45c08606",
+      "destination": "https://seminarschools.com/modules/17/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "17/worksheet.pdf",
+      "sha256": "1a10ce75db6a15dd9aacfbefa196217c89f17bfe8d7a5ab5139adfae93d005d8",
+      "destination": "https://seminarschools.com/modules/17/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "18/lesson.pdf",
+      "sha256": "4607af5ee89ad197afb41f39844f39802c5347c2fea535350dd1dcc810ede92b",
+      "destination": "https://seminarschools.com/modules/18/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "18/teacher.pdf",
+      "sha256": "b37e41943ba914af922aaece556622a15f0cc83adde7a3fa3fdaef124703aea6",
+      "destination": "https://seminarschools.com/modules/18/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "18/worksheet.pdf",
+      "sha256": "4e93a96fc80cf6d00fd6b80e31a71f173287e626085bf007a235bac855270204",
+      "destination": "https://seminarschools.com/modules/18/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "19/lesson.pdf",
+      "sha256": "a726539d4a2b8657732afb256d2e0ec71454674df1090e7f94f5b0ea961a58d6",
+      "destination": "https://seminarschools.com/modules/19/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "19/teacher.pdf",
+      "sha256": "bfcf470f76bb7f2e671cdc510579f16f763eedc4eb44d17b46e72ae33d93013b",
+      "destination": "https://seminarschools.com/modules/19/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "19/worksheet.pdf",
+      "sha256": "2e529d7e1c7572423255c2cd870df09a4b5e72e1ad0ae73773a5c3427c0dae67",
+      "destination": "https://seminarschools.com/modules/19/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "20/lesson.pdf",
+      "sha256": "980d0d6a9f7cb59c5274a1a862b104ea584d6696af5649b9c6266a94c87ebb21",
+      "destination": "https://seminarschools.com/modules/20/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "20/teacher.pdf",
+      "sha256": "76eb525529b0c1ef3cb61bb08cbb0c4f4169ea5d2559891dd8386cde13d2de9c",
+      "destination": "https://seminarschools.com/modules/20/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "20/worksheet.pdf",
+      "sha256": "eef19edad5588d0d49932ae2486e7e9682c1aa6a546665867762276323fd1602",
+      "destination": "https://seminarschools.com/modules/20/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "21/lesson.pdf",
+      "sha256": "5a508aba68cf390b4a1e18d61fa51caf366c62bdc4717e3ed84270631475c53f",
+      "destination": "https://seminarschools.com/modules/21/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "21/teacher.pdf",
+      "sha256": "e4ff957fe79316fc58eff07b2a641e600f9ab0099fc82f4a013614fa50d6369b",
+      "destination": "https://seminarschools.com/modules/21/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "21/worksheet.pdf",
+      "sha256": "375be0dc253291688c9fed840663084b911390c0d292deb50b9aed472bac2eb9",
+      "destination": "https://seminarschools.com/modules/21/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "22/lesson.pdf",
+      "sha256": "f9ae14ab766b76be7ee69dea262f28cd25ea36d78cfad6418c57bea0eb41bac7",
+      "destination": "https://seminarschools.com/modules/22/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "22/teacher.pdf",
+      "sha256": "e4b969940905aa7e380780218a312669420fd200292f691a0014683107f37d39",
+      "destination": "https://seminarschools.com/modules/22/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "22/worksheet.pdf",
+      "sha256": "ae94941d80638e670b8fce06b4a49eb09bd6628979ab05378cee46deba93abf9",
+      "destination": "https://seminarschools.com/modules/22/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "23/lesson.pdf",
+      "sha256": "e5deb6e47d5bbe7fdc770dc95804bc3c9af18c9056b526e22adf8bfcd92f0712",
+      "destination": "https://seminarschools.com/modules/23/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "23/teacher.pdf",
+      "sha256": "0d2b7d4d8b9c33a64c9b4b3ded0d5430233464478dbf6461170c2cb882b0ed33",
+      "destination": "https://seminarschools.com/modules/23/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "23/worksheet.pdf",
+      "sha256": "476a0e93aec1bdc320bbc525a7c3782802b156ad076e4f0b123870521d5168e8",
+      "destination": "https://seminarschools.com/modules/23/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "24/lesson.pdf",
+      "sha256": "7cc1224c897ff94ed5e4f49430fd2b70c948b0084b4a1a046fae50485cf468d4",
+      "destination": "https://seminarschools.com/modules/24/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "24/teacher.pdf",
+      "sha256": "56c9177b0d7799582df975706e9e63dcad933ecc2d2533686ce5be415125342b",
+      "destination": "https://seminarschools.com/modules/24/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "24/worksheet.pdf",
+      "sha256": "28f683f4e61708a6ac1d9c04c4f33b4fa079c18d1731b4568e2a91d032b70d4c",
+      "destination": "https://seminarschools.com/modules/24/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "25/lesson.pdf",
+      "sha256": "70cccc9c4aa8bced8ada8e0055c4d9bd435662f9ac23590b4ff3f6daf37fac54",
+      "destination": "https://seminarschools.com/modules/25/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "25/teacher.pdf",
+      "sha256": "840962a85072ba175759129dcff5bd869696d120e3527ff86d1a06c584fd0455",
+      "destination": "https://seminarschools.com/modules/25/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "25/worksheet.pdf",
+      "sha256": "17010880ba316bb44352a1d3c9f7bf104e7ee87683b0e6e6764a20a7d34f94d2",
+      "destination": "https://seminarschools.com/modules/25/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "26/lesson.pdf",
+      "sha256": "1fbeee67240c1d835fd67e0d6adbdeed209b62c155ccbe86fbd5076d5893f151",
+      "destination": "https://seminarschools.com/modules/26/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "26/teacher.pdf",
+      "sha256": "f52eb89b4b9df26f4b1e943541463d00964f47a4cb70a20b276f3bad2562c18f",
+      "destination": "https://seminarschools.com/modules/26/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "26/worksheet.pdf",
+      "sha256": "f55450cc188b6bfa7d0fdabb81cf9ecbbb857999c10f66c213ec78422c6a4997",
+      "destination": "https://seminarschools.com/modules/26/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "27/lesson.pdf",
+      "sha256": "f691b90f3e0df3d5da3c814b01bbcdda361a74bb487578b11b81957f30a4a864",
+      "destination": "https://seminarschools.com/modules/27/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "27/teacher.pdf",
+      "sha256": "0a249c73e232e3004f02b3d2621b521bf5fc334ae4993177e7f939aa2d0194a7",
+      "destination": "https://seminarschools.com/modules/27/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "27/worksheet.pdf",
+      "sha256": "04bafd8536429255118031238c832829657959054cb2f5d7744715f4cfd8ceca",
+      "destination": "https://seminarschools.com/modules/27/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "28/lesson.pdf",
+      "sha256": "c137fd87abc384d6698c9c7e9e0931ac4a2aea8f9839d4250f09384f9106468b",
+      "destination": "https://seminarschools.com/modules/28/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "28/teacher.pdf",
+      "sha256": "1a2920a44ba7c395b2a948388343cacb07a2ad785b52bf3f547f3f7d9c2bcae3",
+      "destination": "https://seminarschools.com/modules/28/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "28/worksheet.pdf",
+      "sha256": "86995d6e5ba05d78885b82133440573c8b88bcbf2b784c6d6f28edd4e2b9f4fe",
+      "destination": "https://seminarschools.com/modules/28/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "29/lesson.pdf",
+      "sha256": "a19913d95fc2570b0bf2a5d336fe05014aad392f25dd101875963db369774076",
+      "destination": "https://seminarschools.com/modules/29/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "29/teacher.pdf",
+      "sha256": "73fc8b0c443c15e447001f30d452705d8d754eac055f5b71f924b8b36155ecdb",
+      "destination": "https://seminarschools.com/modules/29/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "29/worksheet.pdf",
+      "sha256": "0ad34471a605d455959eaac7416165e492da935ce796672b312c81654b60689a",
+      "destination": "https://seminarschools.com/modules/29/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "30/lesson.pdf",
+      "sha256": "5c4860d133e83e29852c7de08cdf4ea489824b87368bbccf4ff1d4e19f7d0a8f",
+      "destination": "https://seminarschools.com/modules/30/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "30/teacher.pdf",
+      "sha256": "9bc9cb5ec9129d39e4b0475e22420c056609bcde2098b940f36626b14815e116",
+      "destination": "https://seminarschools.com/modules/30/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "30/worksheet.pdf",
+      "sha256": "583aff20aa4d7f892154efbbe02e89c1d8a572a85595163154e2ffd5d4b25b32",
+      "destination": "https://seminarschools.com/modules/30/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "31/lesson.pdf",
+      "sha256": "23461cd2344e130c1434ec661aa227aa44b3e4ff085592bbb0b4eba5b0a2443b",
+      "destination": "https://seminarschools.com/modules/31/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "31/teacher.pdf",
+      "sha256": "52866dfcac450b95fd6733ff7017b9cf5709bcc075c5d23198327b762e8d68f4",
+      "destination": "https://seminarschools.com/modules/31/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "31/worksheet.pdf",
+      "sha256": "a5a07c2ac5f625ee223b802110a74f1dd370a2b94387c2d822d167eab0bcb20b",
+      "destination": "https://seminarschools.com/modules/31/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "32/lesson.pdf",
+      "sha256": "37765778a626178e905718e4c822a11edd79fbf3a258befeaa004bad6aa54137",
+      "destination": "https://seminarschools.com/modules/32/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "32/teacher.pdf",
+      "sha256": "97d89258af7d892fc89f07b86e43246c0e50d98d71c83d4390e56ff95f0e5ce5",
+      "destination": "https://seminarschools.com/modules/32/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "32/worksheet.pdf",
+      "sha256": "6bcb6f6e1ff82db228908f5568bf4f7fab7f775b652ea60fb0dcbb30fec3d0cb",
+      "destination": "https://seminarschools.com/modules/32/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "33/lesson.pdf",
+      "sha256": "da718435c289086e6e99fba96b2990b11b59554915ec4e5df97e91e284aae40d",
+      "destination": "https://seminarschools.com/modules/33/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "33/teacher.pdf",
+      "sha256": "5bcaee140ac1882c6cf7c3a82426b122d4ea28c85d32048a8c1575674ea8047d",
+      "destination": "https://seminarschools.com/modules/33/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "33/worksheet.pdf",
+      "sha256": "c3e9bc9e6249b45389467d65a39fd45bd45fa537810ba5238a5e3ef47a36e39c",
+      "destination": "https://seminarschools.com/modules/33/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "34/lesson.pdf",
+      "sha256": "b8fb60a11891a631285e5ddf35265582d8d0f2f75a5fcdfd36f568f4eda0c774",
+      "destination": "https://seminarschools.com/modules/34/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "34/teacher.pdf",
+      "sha256": "cbffcec7aa6390816fb266d4b2539709a04753c5d8d5873a06a66926b44d382b",
+      "destination": "https://seminarschools.com/modules/34/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "34/worksheet.pdf",
+      "sha256": "8bf302f431ef270331d07f98eee12f659f9392367179998f6ab3634f40dbedd0",
+      "destination": "https://seminarschools.com/modules/34/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "35/lesson.pdf",
+      "sha256": "97e23866ff31c710bd974f81584fa25b4713675582246a19ad0d365e493ddce9",
+      "destination": "https://seminarschools.com/modules/35/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "35/teacher.pdf",
+      "sha256": "c023d59fe5d7ad37c67b44c0e626e0dfa973ef41e0cca889bf28dae5231fe845",
+      "destination": "https://seminarschools.com/modules/35/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "35/worksheet.pdf",
+      "sha256": "2ed7dc8bc45c839c1c75a49b89fc68ea3cd2a6621e00a363b0c2705f2afb762a",
+      "destination": "https://seminarschools.com/modules/35/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "36/lesson.pdf",
+      "sha256": "27985986cfb948783a00182f00d83893892b5ea17b7ed08e4dbc4709b862d151",
+      "destination": "https://seminarschools.com/modules/36/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "36/teacher.pdf",
+      "sha256": "c476473c83ce1801c4d65e79168bfd8e3144b1de78c48db70c32b7924b9e312f",
+      "destination": "https://seminarschools.com/modules/36/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "36/worksheet.pdf",
+      "sha256": "2d6c2089cb5ded6138a91d19ee186c705ca724a63b55b2325886fea9dfaa2556",
+      "destination": "https://seminarschools.com/modules/36/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "37/lesson.pdf",
+      "sha256": "c425d263cda0aec89dadf4503b3c7d62af0de0df80202ea5ac408bbb7f409454",
+      "destination": "https://seminarschools.com/modules/37/",
+      "checks": 72,
+      "errors": [],
+      "pages": 6
+    },
+    {
+      "path": "37/teacher.pdf",
+      "sha256": "ecaca66fc05ba2cf8b995c61ca9f62042dd6683c471cf160ad6ce77c800b7c0b",
+      "destination": "https://seminarschools.com/modules/37/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "37/worksheet.pdf",
+      "sha256": "0b0c6d18f774c0f70ea61ad7333102e23b431730c2c6059cef06bb7332cdac2d",
+      "destination": "https://seminarschools.com/modules/37/",
+      "checks": 48,
+      "errors": [],
+      "pages": 4
+    },
+    {
+      "path": "38/lesson.pdf",
+      "sha256": "c9cc0000f0f831a214adefc242419062a43b4fcc7c47ea44ecbe1f06927f257a",
+      "destination": "https://seminarschools.com/modules/38/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "38/teacher.pdf",
+      "sha256": "cc232bc1195b50a2ad8bc8fdb8949f18618d05c0f10d0a1fd23bc076071234a8",
+      "destination": "https://seminarschools.com/modules/38/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "38/worksheet.pdf",
+      "sha256": "b1af2ef6cb169ed7f022edfd402fba5890a970eb2f7e4b46f1f57f660a24af5b",
+      "destination": "https://seminarschools.com/modules/38/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "39/lesson.pdf",
+      "sha256": "f64e90806f8753077b253bd1b05021903eccb9dd131303b9354128c5b436ce87",
+      "destination": "https://seminarschools.com/modules/39/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "39/teacher.pdf",
+      "sha256": "d0229c034aef64e79b5725782235b78b575eed6dcd18f4695bce36dbc5621b5d",
+      "destination": "https://seminarschools.com/modules/39/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "39/worksheet.pdf",
+      "sha256": "7035802a3f4a024fa317287327d9ed1c9ff1e0818a12b12df57ea11dd4df9b65",
+      "destination": "https://seminarschools.com/modules/39/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "40/lesson.pdf",
+      "sha256": "b49b95df38fdf3d0508f81397ceca0027ea4734eb7b5fc0ee3c027ce7e564a54",
+      "destination": "https://seminarschools.com/modules/40/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "40/teacher.pdf",
+      "sha256": "3ffb3a086933b9abe2e674c9d6c17fda121eda70bf71eec5cb8bb19ceacfb961",
+      "destination": "https://seminarschools.com/modules/40/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "40/worksheet.pdf",
+      "sha256": "118855dee40ae75b2cfde02bf8b2b0c3816497bdfe9705ad292ec85bdd6f0d47",
+      "destination": "https://seminarschools.com/modules/40/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "41/lesson.pdf",
+      "sha256": "7ece0acab0e89ed10da9a7c15c3f4c54cb4ccf0ac5ded54c716d772684dcb7b5",
+      "destination": "https://seminarschools.com/modules/41/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "41/teacher.pdf",
+      "sha256": "297cb80361463240a8c0cd6f579a7981915c25da11098579dd6bed778a92a921",
+      "destination": "https://seminarschools.com/modules/41/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "41/worksheet.pdf",
+      "sha256": "70fc1a403613804b02ffa784983c94ca9792a75a945b5b90285e7a45d3c87428",
+      "destination": "https://seminarschools.com/modules/41/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "42/lesson.pdf",
+      "sha256": "df1ffc5169e74ad419af5df45f4f564d04872fa05996f158a186833d3009e8bb",
+      "destination": "https://seminarschools.com/modules/42/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "42/teacher.pdf",
+      "sha256": "79d058488c523bfeb41615d35e3ca6afae29f740fb86e47525442bf3462b6557",
+      "destination": "https://seminarschools.com/modules/42/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "42/worksheet.pdf",
+      "sha256": "aac7a1e4b2eadd6225ec06e2351f9783cf7002e4a2161c50f25f7e2058ac0d50",
+      "destination": "https://seminarschools.com/modules/42/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "43/lesson.pdf",
+      "sha256": "190c48729d3072868d7458e73407bd66c0db14c605f86ab606a2324d67de7268",
+      "destination": "https://seminarschools.com/modules/43/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "43/teacher.pdf",
+      "sha256": "ad362f974c9a1c7cfab135466c6babb76a32d7b8cd6edde2738b60f3d2237b57",
+      "destination": "https://seminarschools.com/modules/43/",
+      "checks": 48,
+      "errors": [],
+      "pages": 4
+    },
+    {
+      "path": "43/worksheet.pdf",
+      "sha256": "c5bd6be5290422eaf52ab01b57877c424a52b412dd9428abd3a1e47e7d736a8c",
+      "destination": "https://seminarschools.com/modules/43/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "44/lesson.pdf",
+      "sha256": "018748c3210d03fb0862171de58252b3e288d68d5cd6700df4083ce151fec795",
+      "destination": "https://seminarschools.com/modules/44/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "44/teacher.pdf",
+      "sha256": "743df3795d1c5c4525f0763cf33070c8049a111f730dac5e03bf424a19d6f599",
+      "destination": "https://seminarschools.com/modules/44/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "44/worksheet.pdf",
+      "sha256": "e8536a790fa74ecdb50569d9a908423b9c1a86a63f6057a35522fb1f08153e07",
+      "destination": "https://seminarschools.com/modules/44/",
+      "checks": 48,
+      "errors": [],
+      "pages": 4
+    },
+    {
+      "path": "45/lesson.pdf",
+      "sha256": "2ba7236feb222cccb2bc18185c789b7493a21964c54bcf6f81eddd8049501d32",
+      "destination": "https://seminarschools.com/modules/45/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "45/teacher.pdf",
+      "sha256": "c3d01c292f7e225a4a482674b04762fbaae93a2a856a7cd4377be994e85dcaa5",
+      "destination": "https://seminarschools.com/modules/45/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "45/worksheet.pdf",
+      "sha256": "b8b47e172325c1af61b4941c377335594b9aa3da3ab047c1e61593afd69dc25a",
+      "destination": "https://seminarschools.com/modules/45/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "46/lesson.pdf",
+      "sha256": "eaccf3dbd3c61eee694ba00c5c69bb53654c4d0ae61d8f5015664734683291c9",
+      "destination": "https://seminarschools.com/modules/46/",
+      "checks": 72,
+      "errors": [],
+      "pages": 6
+    },
+    {
+      "path": "46/teacher.pdf",
+      "sha256": "a7e23c1e35c74d8112c84d085b374fb2fc7e73726f9dc3a723269058d9929b4d",
+      "destination": "https://seminarschools.com/modules/46/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "46/worksheet.pdf",
+      "sha256": "b49a8596eb2a19c14da237cbd6df1df3331bd46a456530ee25f0accc28936915",
+      "destination": "https://seminarschools.com/modules/46/",
+      "checks": 48,
+      "errors": [],
+      "pages": 4
+    },
+    {
+      "path": "47/lesson.pdf",
+      "sha256": "09d81ae6638678982bfba68f2a0193d2021c54978bf435f665f0269d086fe019",
+      "destination": "https://seminarschools.com/modules/47/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "47/teacher.pdf",
+      "sha256": "6f50f058f03d445ababad51ab52d1dc054eca3c64cf4a2edf0e0269a652e5c56",
+      "destination": "https://seminarschools.com/modules/47/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "47/worksheet.pdf",
+      "sha256": "bc40688b7eb472b4cc7879949ece13d910654407a999cea4369496c1af3ba327",
+      "destination": "https://seminarschools.com/modules/47/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "48/lesson.pdf",
+      "sha256": "29ecd95da8bf24c2b9f742d59fb11e388b66644b0433a8ff824b8769132cb6db",
+      "destination": "https://seminarschools.com/modules/48/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "48/teacher.pdf",
+      "sha256": "7e52db19f175886360bebc0237a47d9f0485a7da8c50dae2f5c27113d10621ea",
+      "destination": "https://seminarschools.com/modules/48/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "48/worksheet.pdf",
+      "sha256": "b20c5d017b0dd43041214700abb04143b273b066244ab21fa24f7df385c8c80b",
+      "destination": "https://seminarschools.com/modules/48/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "49/lesson.pdf",
+      "sha256": "c55739508025b80cfa0213e15ef1d73ae2515853660d41064215f187b90b3478",
+      "destination": "https://seminarschools.com/modules/49/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "49/teacher.pdf",
+      "sha256": "6719cde01e8fe32e233ea8492819e729a58298ae005980cac66d80a4f67d2ceb",
+      "destination": "https://seminarschools.com/modules/49/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "49/worksheet.pdf",
+      "sha256": "627b72e12e846d61a567b0aa6be90fd50576949115f76a3118ed7f9ff4376db9",
+      "destination": "https://seminarschools.com/modules/49/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "50/lesson.pdf",
+      "sha256": "0aec0fcc18c8ecd82a3cc88f7742ddce304bac0849bb27c4731eb21aaaffb75b",
+      "destination": "https://seminarschools.com/modules/50/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "50/teacher.pdf",
+      "sha256": "8d1639796167c905ad274117519eadcd3801b94806c5fd4bfd58781d7394657f",
+      "destination": "https://seminarschools.com/modules/50/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "50/worksheet.pdf",
+      "sha256": "1779a8b23d100df69befc3287d0f68f783b779e1d880b255c225f8e4534636c4",
+      "destination": "https://seminarschools.com/modules/50/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "51/lesson.pdf",
+      "sha256": "2067b2146308ed87aa0308cae89bf97f1627103bb5b58f9bea2e747ba23d2a31",
+      "destination": "https://seminarschools.com/modules/51/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "51/teacher.pdf",
+      "sha256": "c32349ac844b589588af877ac787f44b049fca7667799e0da333c4e992734233",
+      "destination": "https://seminarschools.com/modules/51/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "51/worksheet.pdf",
+      "sha256": "0dc480f06e0009506da6abc238dfbdb1b1efe4bba409e1d3fd9eb798138e83a6",
+      "destination": "https://seminarschools.com/modules/51/",
+      "checks": 48,
+      "errors": [],
+      "pages": 4
+    },
+    {
+      "path": "52/lesson.pdf",
+      "sha256": "efd33fa23651b4de8ae9f5e38a337ac6b93906b51eed7d124626c09abe88a262",
+      "destination": "https://seminarschools.com/modules/52/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "52/teacher.pdf",
+      "sha256": "e52a04e460c68d653a23ae28ace4850f567f8fae64e0622b83c66633708c3e8d",
+      "destination": "https://seminarschools.com/modules/52/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    },
+    {
+      "path": "52/worksheet.pdf",
+      "sha256": "214e8f1f4d8bd19dcae25deedb6f5a1b3f1fe1521bc99a1db2623aa7c5b89ac5",
+      "destination": "https://seminarschools.com/modules/52/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    }
+  ]
+}

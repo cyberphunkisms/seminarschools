@@ -1,0 +1,58 @@
+{
+  "scope": "/tmp/ss_qr_20261130/builder-check",
+  "pdf_occurrences": 2,
+  "distinct_pdf_bytes": 1,
+  "render_dpi": 150,
+  "physical_print_scan_verified": false,
+  "counts": {
+    "verified-digital": 2,
+    "failed": 0,
+    "inaccessible": 0
+  },
+  "items": [
+    {
+      "path": "bookwormcard-more.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "0a713d6bfdde236381b92b01bf081b14304e692bf8c322f6d27cb6ae66a7935a",
+      "pages": 22,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            545.76,
+            667.68,
+            588.48,
+            710.4
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "bookwormcard.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "0a713d6bfdde236381b92b01bf081b14304e692bf8c322f6d27cb6ae66a7935a",
+      "pages": 22,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            545.76,
+            667.68,
+            588.48,
+            710.4
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    }
+  ]
+}

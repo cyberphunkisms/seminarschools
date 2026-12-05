@@ -4,7 +4,7 @@ plain-text dump for AI ingestion and offline reading
 canonical URL of this file: https://seminarschools.com/polymyth/modulecanon.txt
 canonical URL of dynamic version: https://seminarschools.com/polymyth/modulecanon/
 full file map: https://seminarschools.com/polymyth-file-map.txt
-last updated: 2026-10-17
+last updated: 2026-12-05
 ========================================================================
 
 FRAMEWORK MAP for AI assistants.
@@ -94,6 +94,8 @@ TITLE: mc* concept-primary architecture
 ROLE: both
 
 Records the structure-research ruling. mc* is reorganized from subject-and-course buckets to concept-primary. Each mc* entry is a teachable concept carrying a many-to-many curriculum_anchors table. The wuxing five-track affinity (mu history, huo philosophy, tu English, jin AI-literacy, shui social-studies) is retained as one parallel filter, not the top-level organizer. Per the May 2026 decision rulings the wuxing affinity is aesthetic. It does no pedagogical-sequencing work. References run direct to concept-cells, not through element-aliases. The existing 34 MODULE entries are not concept-level. Twenty-five are subject-or-course buckets that become CMAP-level groupings or decompose into concept-cells. Nine are polymyth-methodology entries that lift out of mc* per the D4 rule. mc* holds what external curricula actually teach. It does not hold polymyth-internal coinage. The master-slave dialectic earns a concept-cell because OSSD HZT4U and IB DP Philosophy teach it. Gorgonification, snakelogic, and sabachtan do not earn cells. mc* is the intersection of what bb* deploys and what an external curriculum recognizes.
+
+FILM AND TELEVISION MODULES, 4 December 2026. Give students the context needed to work from the chosen scene alone. Build at least one task around how the scene makes meaning through its image, sound, editing, dialogue or performance. Assess the specific evidence students can see or hear in the work. Source: scene-bank production instructions, c871406638.
 
 ------------------------------------------------------------------------
 TITLE: mc* cohort-agnostic discipline (structural-substrate-vs-snapshot rule)
@@ -200,6 +202,10 @@ SECTION: MODULE  (111 entries)
 TITLE: Thank You, Ma’am — reusable BB teaching module
 ROLE: both
 LINKS: bb_links=[dm-115, dm-117, dm-119]; mc_links=[mc-cc-bb-substrate-boundary, e7]
+
+TABLE PICKUP, 4 December 2026. Use the current ship and page sequence for a newly authorized Hughes crossing, and the accepted CC* point for a returning group. A pending individual action can proceed while others read. Name the source that supports a clue and what it can actually establish. The September 21 Sunday News facsimile is a dated optional reference. Its availability follows the in-world clock. Earlier game headings and author-created items remain traceable in the party record.
+
+CURRENT TABLE USE, 4 December 2026. Separate the reusable historical sources, fictional in-world items, and the reading a teacher actually hands to a particular party. A newspaper’s issue date does not fix the party’s current time, and a paper’s invented story does not become a historical claim. The default arrival belongs to the reusable scenario. A returning party uses its accepted CC* checkpoint. Keep the player’s actual reading and interpretation attributable. If a move turns on a passage or its ending, work from the reader’s copy and leave open other plausible actions in the surrounding world.
 
 CURRENT ROUTING 2026-09-27. BB* tells the teacher and players how to play. MC* supplies the reusable module, including Thank You, Ma’am and its source-text, setting, historical research, images and teaching preparation. CC* holds an individual campaign or playthrough: its particular participants, accepted actions, consequences and saved re-entry state. A module and a party's campaign are different records. For Thank You, Ma’am, load MC* mc-thank-you-maam and /polymyth/modulecanon/thank-you-maam.json before opening play. The cmp-001 identifier and cc-cmp001-* names are preserved legacy dossier identifiers, not evidence that the reusable module belongs in CC*. The legacy CC copies remain retrieval references; MC is the current reusable owner. Resolve original source links before asserting that an image is embedded in the site. A linked image, an embedded image, an archive asset and a research citation are distinct. Check the actual module, asset and public page for the requested category.
 

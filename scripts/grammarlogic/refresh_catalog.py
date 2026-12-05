@@ -6,13 +6,16 @@ import re
 import sys
 from pathlib import Path
 
+from public_issues import unique_index
+
 out = Path(sys.argv[1])
 catalogue = out/'catalog.json'
 d = json.loads(catalogue.read_text())
 e = html.escape
-stages = {s['id']:s for s in d['progression']}
-issues = {r['code']:r for r in d['issues']}
-resources = {r['code']:r for r in d['resources']}
+stages = unique_index(d['progression'], 'id')
+issues = unique_index(d['issues'], 'code')
+resources = unique_index(d['resources'], 'code')
+unique_index(d['activities'], 'id')
 listed = [c for s in stages.values() for c in s['issues']]
 if len(listed) != len(set(listed)) or set(listed)-set(issues):
     raise ValueError('An issue code occurs twice or has no catalogue entry')
@@ -27,6 +30,19 @@ for a in d['activities']:
     if not a['issues'] or set(a['issues'])-set(issues):
         raise ValueError('An activity requires a registered issue')
     a['reader_url']='practice/'+a['id']+'.html'
+
+# Targets are authored on the shared activity or resource. Derive issue indexes
+# in catalogue order so each change reaches the web finder and print selection.
+for issue in issues.values():
+    issue['activities'] = []
+    issue['resources'] = []
+    issue['packet'] = 'modules/'+issue['code']+'.pdf'
+for activity in d['activities']:
+    for code in activity['issues']:
+        issues[code]['activities'].append(activity['id'])
+for resource in resources.values():
+    for code in resource.get('targets', []):
+        issues[code]['resources'].append(resource['code'])
 books = {b['path']:b['id'].lower() for b in d['books']}
 def leaf(url):
     stem,_,number=url.partition('#page=')

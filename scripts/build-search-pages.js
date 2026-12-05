@@ -482,7 +482,7 @@ function resourceRoute(group, category, entry, i) {
   // compatibility fallback for older snapshots, while every current record
   // carries its own stable ID and route key.
   const stable = entry.route_key || hash(`${group.id}|${category.id}|${entry.title}|${entry.url}|${i}`);
-  return `/teacherresources/${slug(group.id)}/${slug(category.id)}/${slug(entry.title)}-${stable}/`;
+  return `/teacherresources/${slug(group.id)}/${slug(category.id)}/${slug(entry.route_title || entry.title)}-${stable}/`;
 }
 function relatedResourceLinks(entry, entryOffset, category, group, data, categoryStartIndex) {
   const candidates = category.entries.map((candidate, candidateOffset) => {
@@ -1020,18 +1020,24 @@ function generateSitemap(generated, previousManifest = {}) {
     SITE+'/saul/hospitality/',
   ];
   const projectRoutes=require('./build-project-catalogue').sitemapRoutes();
+  const grammarRoot = SITE + '/grammarlogic/';
+  const grammarIndex = JSON.parse(read('grammarlogic/pages/index.json'));
+  const grammarPages = grammarIndex.documents.flatMap(({pages}) => [
+    grammarRoot + path.posix.dirname(pages[0].html) + '/index.html',
+    ...pages.map(page => grammarRoot + page.html),
+  ]);
   const tabletDirectory=path.join(ROOT,'bookwormcard','tablet');
   const tabletRoutes=fs.existsSync(tabletDirectory)
     ? fs.readdirSync(tabletDirectory,{withFileTypes:true})
       .filter(entry=>entry.isFile()&&(entry.name==='index.html'||/^0[1-8]_[A-Za-z_]+\.html$/.test(entry.name)))
       .map(entry=>SITE+'/bookwormcard/tablet/'+(entry.name==='index.html'?'':entry.name))
     : [];
-  const keep=existingUrls.filter(u=> !u.startsWith(SITE+'/projects/') && !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
+  const keep=existingUrls.filter(u=> !u.startsWith(SITE+'/projects/') && !u.startsWith(grammarRoot+'pages/') && !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
   const bilingualEvents=generated.events.flatMap(item=>[
     item.url,
     item.url.replace('/polymythseminars/events/','/polymythseminars/fr/events/'),
   ]);
-  const all=[...new Set([...keep, SITE+'/teacherresources/', SITE+'/polymythseminars/subscribe/', ...POLYMYTHCAL_DISCOVERY_ROUTES, ...MODULE_ROUTES, ...GAME_ROUTES, ...require('../data/recovered-project-routes.json').map(route=>SITE+route), ...projectRoutes, ...tabletRoutes, ...['guide','pdf','workshop'].map(route=>SITE+'/bookwormcard/'+route+'/'), ...generated.resources.map(x=>x.url), ...bilingualEvents, ...generated.methodology.map(x=>x.url)])].sort((a,b)=>a.localeCompare(b));
+  const all=[...new Set([...keep, SITE+'/teacherresources/', SITE+'/polymythseminars/subscribe/', ...POLYMYTHCAL_DISCOVERY_ROUTES, ...MODULE_ROUTES, ...GAME_ROUTES, ...require('../data/recovered-project-routes.json').map(route=>SITE+route), ...projectRoutes, ...grammarPages, ...tabletRoutes, ...['guide','pdf','return','workshop'].map(route=>SITE+'/bookwormcard/'+route+'/'), ...generated.resources.map(x=>x.url), ...bilingualEvents, ...generated.methodology.map(x=>x.url)])].sort((a,b)=>a.localeCompare(b));
   const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
   const contentDates=require('./sitemap-content-dates');
   const dateState=contentDates.load();

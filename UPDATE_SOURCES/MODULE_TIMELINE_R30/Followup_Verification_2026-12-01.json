@@ -1,0 +1,29 @@
+{
+  "archive": {
+    "filename": "SeminarSchools_Historical_QR_Source_Editions.zip",
+    "library_id": "libfile_fde3_f-6d8055ac034c8191902bdc3e6295fcba_5304b56f0d00819184fb40e21a34907d",
+    "library_version": 3,
+    "sha256": "12245c29a80a910985c4b3f44ab8edb2816a1f2418c7a83048b3017a37fa73d9",
+    "source_editions": 58,
+    "total_added": 29,
+    "corrected": 22,
+    "working_originals": 7,
+    "previous_29_pdf_files_preserved": true
+  },
+  "direct_live_pdf_urls": 75,
+  "returned_different_pdf_bytes": 71,
+  "missing_live_pdf_urls": 4,
+  "paths_with_verified_rendered_project_qr": 1,
+  "paths_with_no_decodable_qr_in_rendered_checks": 70,
+  "registered_public_landing_pages_reached": 8,
+  "custom_domain_module_routes_returning_404": 43,
+  "tested_old_live_pdfs_rendered_dpi": [
+    150,
+    300
+  ],
+  "digitally_verified_letter_a4_and_actual_size_source_checks": 168,
+  "deployed_to_custom_domain": false,
+  "actual_classroom_trials_verified": false,
+  "physical_print_scans_verified": false,
+  "private_website_content_unchanged": true
+}

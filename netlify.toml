@@ -2,11 +2,8 @@
 # seminarschools.com static site
 
 [build]
-  # Netlify auto-detects only the conventional requirements.txt name. This
-  # repository's audited Python runtime lives in a fully pinned, hash-locked
-  # custom lockfile, so install that exact runtime before any Python-backed
-  # build step runs.
-  command = "node scripts/restore-upload-source.cjs && node scripts/verify-prebuilt-site.cjs"
+  # Verify the exact prebuilt files and their rendered QR codes before publish.
+  command = "node scripts/restore-upload-source.cjs && node scripts/verify-prebuilt-site.cjs && node scripts/prepare-protected-learning.mjs && python3 -m pip install --disable-pip-version-check -r scripts/requirements-pdf-qr.txt && npm run verify:qr-all"
   publish = "public"
   # Credit conservation (June 6 2026): skip the build entirely when a push
   # touches only workflow metadata, historical snapshots, scrape summaries,
@@ -25,6 +22,9 @@
 
 [functions]
   directory = "netlify/functions"
+
+[functions.tutoring-modules]
+  included_files = ["netlify/functions/tutoring-modules.enc"]
 
 # Stable short alias for the teacher resources catalog.
 [[redirects]]

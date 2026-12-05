@@ -22,7 +22,7 @@ function slug(value) {
 
 function route(group, category, entry) {
   if (!entry.route_key) throw new Error(`Missing route_key for ${entry.id || entry.title}`);
-  return `/teacherresources/${slug(group.id)}/${slug(category.id)}/${slug(entry.title)}-${entry.route_key}/`;
+  return `/teacherresources/${slug(group.id)}/${slug(category.id)}/${slug(entry.route_title || entry.title)}-${entry.route_key}/`;
 }
 
 // No exact editorial update time is recorded for this catalogue.

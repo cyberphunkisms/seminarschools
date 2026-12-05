@@ -1,0 +1,582 @@
+{
+  "module": "1",
+  "title": "Ran and Composing Movement",
+  "source": {
+    "path": "private-modules/1/index.html",
+    "sha256": "2d70caef42c4d50ee9239c7b0a4c88b5232ae7f8c68b9207bd567ad9cd1d1cee",
+    "cues": {
+      "arrowScene": {
+        "youtube": "Vwk0u5Y3b68",
+        "pauseSeconds": 58,
+        "resumeUntilSeconds": 64
+      },
+      "movementEssay": {
+        "youtube": "doaQC-S8de8",
+        "openingStillSeconds": 28
+      }
+    }
+  },
+  "scope": "The citations explain how to interpret the evidence elicited by each task. The student uses the criteria to check their own work.",
+  "sources": {
+    "eng4u-media-1.2": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 1.2",
+      "locator": "Printed p. 105 · Interpreting Messages",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=106"
+    },
+    "eng4u-media-2.2": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 2.2",
+      "locator": "Printed p. 106 · Conventions and Techniques",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=107"
+    },
+    "eng4u-writing-1.3": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Writing 1.3",
+      "locator": "Printed pp. 100–101 · Research",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=101"
+    },
+    "eng4u-writing-2.6": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Writing 2.6",
+      "locator": "Printed p. 102 · Revision",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=103"
+    },
+    "ontario-thinking": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario English achievement chart",
+      "code": "Thinking",
+      "locator": "Printed p. 24 · Critical and creative thinking processes",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=25"
+    },
+    "ontario-application": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario English achievement chart",
+      "code": "Application",
+      "locator": "Printed p. 25 · Transfer to new contexts",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=26"
+    },
+    "ib-dp-a": {
+      "title": "International Baccalaureate Examiner Instructions 2026",
+      "framework": "IB DP Language A: Language and Literature",
+      "code": "Paper 1 Criterion A",
+      "locator": "Paper 1 · Understanding and interpretation",
+      "url": "https://ibpublishing.ibo.org/exinst/apps/exinst/index.html?chapter=1&doc=EX_instructions_2026_e&part=8"
+    },
+    "ib-dp-b": {
+      "title": "International Baccalaureate Examiner Instructions 2026",
+      "framework": "IB DP Language A: Language and Literature",
+      "code": "Paper 1 Criterion B",
+      "locator": "Paper 1 · Analysis and evaluation",
+      "url": "https://ibpublishing.ibo.org/exinst/apps/exinst/index.html?chapter=1&doc=EX_instructions_2026_e&part=8"
+    },
+    "ncea-91107": {
+      "title": "NZQA Achievement Standard 91107",
+      "framework": "New Zealand NCEA Level 2 English",
+      "code": "AS 91107",
+      "locator": "Close viewing or listening supported by evidence",
+      "url": "https://www.nzqa.govt.nz/ncea/assessment/view-detailed.do?standardNumber=91107"
+    },
+    "pz-claim-support-question": {
+      "title": "Claim, Support, Question",
+      "framework": "Harvard Project Zero",
+      "code": "Thinking routine",
+      "locator": "Purpose · Reasoning with evidence",
+      "url": "https://pz.harvard.edu/resources/claim-support-question"
+    },
+    "berkeley-rubrics": {
+      "title": "Assessment Rubrics",
+      "framework": "UC Berkeley Center for Teaching and Learning",
+      "code": "Formative use of rubrics",
+      "locator": "Using rubrics to support student self-assessment",
+      "url": "https://teaching.berkeley.edu/teaching-strategies/assessing-learning/assessment-rubrics"
+    },
+    "snc1w-stem-a1.2": {
+      "title": "The Ontario Curriculum, Grade 9: Science (2022)",
+      "framework": "Ontario SNC1W",
+      "code": "STEM Investigation Skills A1.2",
+      "locator": "Overall and Specific Expectations · Strand A",
+      "url": "https://assets-us-01.kc-usercontent.com/fbd574c4-da36-0066-a0c5-849ffb2de96e/f464b33b-b717-45c4-acaf-85c34d95b3ae/edu-science9-en-2022-04-14_AODA.pdf#page=1"
+    },
+    "ngss-investigate": {
+      "title": "Science and Engineering Practices in the NGSS",
+      "framework": "Next Generation Science Standards",
+      "code": "Practice 3",
+      "locator": "Appendix F, printed pp. 7–9 · Planning and Carrying Out Investigations",
+      "url": "https://www.nextgenscience.org/sites/default/files/Appendix%20F%20%20Science%20and%20Engineering%20Practices%20in%20the%20NGSS%20-%20FINAL%20060513.pdf#page=7"
+    }
+  },
+  "questions": [
+    {
+      "number": "1",
+      "target": "claim",
+      "fields": [
+        "claim"
+      ],
+      "prompt": "Analogy (LD) uses a comparison to explain an idea. What is the father trying to explain by showing his sons one arrow and then three?",
+      "hint": "Compare what the father shows with what he asks his sons to understand. Start by explaining the difference between the two demonstrations.",
+      "successCriteria": [
+        "I put the father’s claim in my own words.",
+        "I explain how the difference between the single arrow and bundle helps him make that claim."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-1.2",
+          "fit": "Direct expectation",
+          "rationale": "The question asks how a visible demonstration conveys an idea beyond what it literally shows."
+        },
+        {
+          "source": "ib-dp-a",
+          "fit": "Practice toward criterion",
+          "rationale": "Connects literal details to a supported interpretation of an implication."
+        }
+      ],
+      "section": "watch",
+      "optional": false
+    },
+    {
+      "number": "2",
+      "target": "prediction",
+      "fields": [
+        "prediction"
+      ],
+      "prompt": "What do you think the blue prince will do with the bundle? Which detail makes you think so?",
+      "hint": "Pause about 0:58. Look back at what the blue prince does or says before he takes the bundle.",
+      "successCriteria": [
+        "I make one specific prediction before seeing the outcome.",
+        "I explain why a detail before the pause made that outcome seem possible."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-1.2",
+          "fit": "Direct expectation",
+          "rationale": "The prediction makes the student explain what earlier behavior may imply."
+        },
+        {
+          "source": "ib-dp-a",
+          "fit": "Practice toward criterion",
+          "rationale": "Makes relevant references support an inference rather than rewarding whether the prediction comes true."
+        }
+      ],
+      "section": "watch",
+      "optional": false
+    },
+    {
+      "number": "3",
+      "target": "break",
+      "fields": [
+        "break"
+      ],
+      "prompt": "Which part of his father’s claim does the blue prince challenge? Use one detail from the scene.",
+      "hint": "Separate the father’s demonstration into what it shows and what he concludes from it. Compare both with what the blue prince does.",
+      "successCriteria": [
+        "I identify which part of the father’s claim the action calls into question.",
+        "I explain how one specific action or reaction supports my reading."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-1.2",
+          "fit": "Direct expectation",
+          "rationale": "Requires the student to explain a challenge implied by action in a scene."
+        },
+        {
+          "source": "ontario-thinking",
+          "fit": "Achievement-chart category",
+          "rationale": "The student tests a claim against a specific piece of counterevidence."
+        },
+        {
+          "source": "ib-dp-a",
+          "fit": "Practice toward criterion",
+          "rationale": "Uses the literal action as a reference for interpreting its implication."
+        }
+      ],
+      "section": "watch",
+      "optional": false
+    },
+    {
+      "number": "optional-test",
+      "target": "test-claim",
+      "fields": [],
+      "prompt": "How would you test whether three arrows are harder to break than one? What would you keep the same in both tests?",
+      "hint": "Plan the two trials on paper. Decide what comparison would answer the question and which outside differences might make it unfair.",
+      "successCriteria": [
+        "I name one change to compare, what counts as evidence, and at least one condition I would hold constant.",
+        "I explain why keeping that condition the same makes the comparison fairer."
+      ],
+      "citations": [
+        {
+          "source": "snc1w-stem-a1.2",
+          "fit": "Practice toward criterion",
+          "rationale": "Plans a fair comparison as practice for experimentation; no investigation or resulting data is required here."
+        },
+        {
+          "source": "ngss-investigate",
+          "fit": "Practice toward criterion",
+          "rationale": "Applies the planning part of the practice by specifying variables and the needed evidence."
+        }
+      ],
+      "section": "watch",
+      "optional": true
+    },
+    {
+      "number": "4a",
+      "target": "scene-hint",
+      "fields": [
+        "scene-hint"
+      ],
+      "prompt": "Foreshadowing (LD) is when an early detail hints at what comes later. Before the bundle breaks, which detail, if any, hints that the blue prince will challenge his father?",
+      "hint": "Replay only the setup. Pause before the break and ask what a first-time viewer could have picked up on.",
+      "successCriteria": [
+        "I identify a detail from before the break and explain how it could prepare a viewer for the challenge.",
+        "If I see no convincing hint, I name a possible detail and explain why it falls short."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-1.2",
+          "fit": "Direct expectation",
+          "rationale": "Requires an interpretation of the implication of a detail before a later event inside the scene."
+        },
+        {
+          "source": "ib-dp-a",
+          "fit": "Practice toward criterion",
+          "rationale": "Checks whether the proposed implication follows from the details a viewer already has."
+        }
+      ],
+      "section": "watch",
+      "optional": false
+    },
+    {
+      "number": "4b",
+      "target": "foreshadowing",
+      "fields": [
+        "foreshadowing"
+      ],
+      "prompt": "What might the public challenge suggest about trouble between the brothers later on?",
+      "hint": "Watch the challenge as an event the other brothers witness. Consider what doing it in front of them might put at stake.",
+      "successCriteria": [
+        "I describe a plausible later tension between the brothers.",
+        "I link it to a detail in the public challenge and distinguish a possibility from a certainty."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-1.2",
+          "fit": "Direct expectation",
+          "rationale": "Asks how a public action implies a possible later conflict."
+        },
+        {
+          "source": "ib-dp-a",
+          "fit": "Practice toward criterion",
+          "rationale": "Distinguishes a reasoned interpretation from a claim that the clip already proves."
+        }
+      ],
+      "section": "watch",
+      "optional": false
+    },
+    {
+      "number": "5",
+      "target": "frame",
+      "fields": [
+        "frame"
+      ],
+      "prompt": "Framing is what the camera shows and where things appear in the image. What draws your eye in the still? Where does the arrow appear to pass?",
+      "hint": "Keep the 0:28 image still. Try tracing the route your eyes take from the first detail you notice.",
+      "successCriteria": [
+        "I identify a visible feature that directs my attention.",
+        "I describe where the arrow appears to pass in relation to another visible part of the frame."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-2.2",
+          "fit": "Practice toward criterion",
+          "rationale": "Practises identifying a framing choice and its effect on visual attention."
+        },
+        {
+          "source": "ncea-91107",
+          "fit": "Practice toward criterion",
+          "rationale": "Uses close viewing and a particular visual detail as preliminary evidence for analysis."
+        }
+      ],
+      "section": "analyze",
+      "optional": false
+    },
+    {
+      "number": "6",
+      "target": "motion",
+      "fields": [
+        "motion"
+      ],
+      "prompt": "Where do you look before the arrow moves? Where do you look next? How does the arrow’s path change what the shot suggests?",
+      "hint": "Watch once for where you look and again for what changes. Compare the moment before the arrow moves with what you notice after it passes.",
+      "successCriteria": [
+        "I describe my first and next points of attention.",
+        "I explain how the arrow’s path changes a possible interpretation of the shot."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-2.2",
+          "fit": "Direct expectation",
+          "rationale": "Requires an explanation of how a film technique directs the viewer and shapes meaning."
+        },
+        {
+          "source": "ib-dp-b",
+          "fit": "Practice toward criterion",
+          "rationale": "Links a choice in the filmmaking to its interpretive effect."
+        }
+      ],
+      "section": "analyze",
+      "optional": false
+    },
+    {
+      "number": "7",
+      "target": "movement-question",
+      "fields": [
+        "setting",
+        "group",
+        "individual",
+        "camera",
+        "cut"
+      ],
+      "prompt": "From 1:16 to 4:10, pick one example of each kind of movement. What does each example help you notice?",
+      "hint": "Use one line for each example. Start with what moves, then add what its movement made you notice.",
+      "successCriteria": [
+        "I use a concrete, locatable example for each of the five kinds of movement.",
+        "For each example, I explain an effect on attention or meaning.",
+        "I distinguish motion within one shot from motion that carries across a cut."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-2.2",
+          "fit": "Direct expectation",
+          "rationale": "Students identify five techniques and connect each to an effect rather than supplying labels alone."
+        },
+        {
+          "source": "ncea-91107",
+          "fit": "Practice toward criterion",
+          "rationale": "Students support their close-viewing notes with particular examples they can point to."
+        }
+      ],
+      "section": "check",
+      "optional": false
+    },
+    {
+      "number": "8",
+      "target": "inference",
+      "fields": [
+        "inference"
+      ],
+      "prompt": "Inference means working something out from clues. What do you think has happened in Seven Samurai? Which detail led you to that answer?",
+      "hint": "Keep separate what you can see from what you think might have happened. Which observed detail gives you the strongest clue?",
+      "successCriteria": [
+        "I state a plausible inference about the events.",
+        "I name a visible clue and explain why it supports the inference."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-1.2",
+          "fit": "Direct expectation",
+          "rationale": "Interprets a film’s implied meaning from a specific detail."
+        },
+        {
+          "source": "ib-dp-a",
+          "fit": "Practice toward criterion",
+          "rationale": "Uses a visual reference to support an interpretation beyond the literal action."
+        },
+        {
+          "source": "pz-claim-support-question",
+          "fit": "Design influence",
+          "rationale": "Uses the routine’s claim-and-support moves before the following prompt tests the reading."
+        }
+      ],
+      "section": "check",
+      "optional": false
+    },
+    {
+      "number": "9",
+      "target": "revision",
+      "fields": [
+        "revision"
+      ],
+      "prompt": "After hearing Zhou, would you change your first reading? Which detail would you use to support it now?",
+      "hint": "Read your first answer back before deciding. Find one detail in Zhou’s account that gives you a reason to keep it or change it.",
+      "successCriteria": [
+        "I say whether I keep, refine, or change my original interpretation.",
+        "I explain what one specific detail adds to the evidence for the reading I now support."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-1.2",
+          "fit": "Direct expectation",
+          "rationale": "The student reinterprets a media text by considering a second account and its evidence."
+        },
+        {
+          "source": "ontario-thinking",
+          "fit": "Achievement-chart category",
+          "rationale": "Revisits a first judgment in response to relevant evidence."
+        },
+        {
+          "source": "ib-dp-a",
+          "fit": "Practice toward criterion",
+          "rationale": "Makes the student ground a revised or retained interpretation in a specific reference."
+        }
+      ],
+      "section": "check",
+      "optional": false
+    },
+    {
+      "number": "10",
+      "target": "avengers",
+      "fields": [
+        "avengers"
+      ],
+      "prompt": "Choose one camera move in The Avengers. What would change if the camera stayed still?",
+      "hint": "Choose a point where you can track the camera itself. Imagine that its first position stays fixed while the scene continues.",
+      "successCriteria": [
+        "I describe one actual camera move clearly enough to locate it.",
+        "I explain one difference an unmoving camera would make to what the viewer notices or understands."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-2.2",
+          "fit": "Direct expectation",
+          "rationale": "Tests how a choice affects the audience by comparing it with a hypothetical alternative."
+        },
+        {
+          "source": "ib-dp-b",
+          "fit": "Practice toward criterion",
+          "rationale": "Uses a counterfactual to reveal what the actual authorial choice does."
+        }
+      ],
+      "section": "check",
+      "optional": false
+    },
+    {
+      "number": "11",
+      "target": "flag",
+      "fields": [
+        "flag"
+      ],
+      "prompt": "A cut is the switch from one shot to the next. Around 5:28 in Seven Samurai, follow the flag from one shot to the next. Where does it lead your eye?",
+      "hint": "Pause just before and just after the cut. Track the same moving feature on both sides.",
+      "successCriteria": [
+        "I describe where my eye is drawn just before the cut and where it goes after.",
+        "I use a specific detail from each shot to explain how I followed the change."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-2.2",
+          "fit": "Direct expectation",
+          "rationale": "Identifies a particular edit and explains its effect on the viewer’s attention."
+        },
+        {
+          "source": "ncea-91107",
+          "fit": "Practice toward criterion",
+          "rationale": "Uses closely observed evidence from both shots to explain the movement across the cut."
+        }
+      ],
+      "section": "check",
+      "optional": false
+    },
+    {
+      "number": "12",
+      "target": "transfer",
+      "fields": [
+        "transfer"
+      ],
+      "prompt": "What moves in the shot? What stays still? Explain what one of those choices tells you about the scene.",
+      "hint": "Try one viewing with the sound off. Notice a detail that changes and one you can use as a steady reference.",
+      "successCriteria": [
+        "I point to what moves and what stays still in this example.",
+        "I explain what one movement choice helps me understand about this scene."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-2.2",
+          "fit": "Direct expectation",
+          "rationale": "Explains a meaningful effect of a technique in a new clip."
+        },
+        {
+          "source": "ontario-application",
+          "fit": "Achievement-chart category",
+          "rationale": "Transfers the earlier way of analyzing movement to a fresh shot."
+        },
+        {
+          "source": "ncea-91107",
+          "fit": "Practice toward criterion",
+          "rationale": "Makes an evidence-backed interpretation from a new instance of close viewing."
+        }
+      ],
+      "section": "check",
+      "optional": false
+    },
+    {
+      "number": "13",
+      "target": "final-question",
+      "fields": [
+        "response"
+      ],
+      "prompt": "Symbolism (LD). How does the symbol of the arrow evolve from the father’s demonstration, through the blue prince’s breaking of the bundle, to the flaming arrow that appears to pass through the father’s head?",
+      "hint": "Give each of the three moments its own line of notes first. Then look for a change you can explain by pointing to a filmmaking choice in the last shot.",
+      "successCriteria": [
+        "I build one interpretation across the demonstration, challenge, and flaming-arrow shot.",
+        "I choose a precise detail from each moment and explain how the arrow’s meaning evolves.",
+        "I explain how a filmmaking choice shapes the final interpretation.",
+        "I write at least six complete sentences."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-media-1.2",
+          "fit": "Direct expectation",
+          "rationale": "Synthesizes implied meaning from the arrow’s three appearances."
+        },
+        {
+          "source": "eng4u-media-2.2",
+          "fit": "Direct expectation",
+          "rationale": "Explains how a film technique shapes the audience’s interpretation of the final shot."
+        },
+        {
+          "source": "eng4u-writing-1.3",
+          "fit": "Direct expectation",
+          "rationale": "The writing task requires selecting details from the film to support the paragraph’s ideas."
+        },
+        {
+          "source": "ib-dp-b",
+          "fit": "Practice toward criterion",
+          "rationale": "Practises analyzing a visual choice and explaining how it shapes meaning."
+        }
+      ],
+      "section": "write",
+      "optional": false
+    },
+    {
+      "number": "optional-revision",
+      "target": "paragraph-revision",
+      "fields": [
+        "paragraph-revision"
+      ],
+      "prompt": "Replay one moment. Change a sentence in your paragraph to bring in a more precise detail or explain a connection. Write your original sentence, your revised sentence, and what the replay helped you notice.",
+      "hint": "Choose a sentence where you could point to something more precise or say more clearly how a detail supports your reading.",
+      "successCriteria": [
+        "I keep both the original sentence and the revised one.",
+        "I explain how a replay prompted a specific improvement to the evidence or connection."
+      ],
+      "citations": [
+        {
+          "source": "eng4u-writing-2.6",
+          "fit": "Direct expectation",
+          "rationale": "Preserves a before-and-after record of a revision intended to strengthen content or clarity."
+        },
+        {
+          "source": "berkeley-rubrics",
+          "fit": "Design influence",
+          "rationale": "Uses a visible success criterion as a guide to self-assessment and revision."
+        }
+      ],
+      "section": "write",
+      "optional": true
+    }
+  ]
+}

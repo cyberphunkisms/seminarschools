@@ -1,0 +1,446 @@
+{
+  "schema": "seminar-schools-page-epigraphs-v1",
+  "quotes": {
+    "examination": {
+      "text": "the life which is unexamined is not worth living",
+      "author": "Plato",
+      "work": "Apology",
+      "locator": "38a, trans. Benjamin Jowett",
+      "url": "https://classics.mit.edu/Plato/apology.html"
+    },
+    "wonder": {
+      "text": "wonder is the feeling of a philosopher, and philosophy begins in wonder",
+      "author": "Plato",
+      "work": "Theaetetus",
+      "locator": "155d, trans. Benjamin Jowett",
+      "url": "https://classics.mit.edu/Plato/theatu.html"
+    },
+    "turning": {
+      "text": "the power and capacity of learning exists in the soul already",
+      "author": "Plato",
+      "work": "Republic",
+      "locator": "7, 518c, trans. Benjamin Jowett",
+      "url": "https://classics.mit.edu/Plato/republic.8.vii.html"
+    },
+    "living-word": {
+      "text": "the living word of knowledge which has a soul",
+      "author": "Plato",
+      "work": "Phaedrus",
+      "locator": "276a, trans. Benjamin Jowett",
+      "url": "https://classics.mit.edu/Plato/phaedrus.html"
+    },
+    "doing": {
+      "text": "For the things we have to learn before we can do them, we learn by doing them",
+      "author": "Aristotle",
+      "work": "Nicomachean Ethics",
+      "locator": "2.1, trans. W. D. Ross",
+      "url": "https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html"
+    },
+    "plot": {
+      "text": "The plot, then, is the first principle, and, as it were, the soul of a tragedy",
+      "author": "Aristotle",
+      "work": "Poetics",
+      "locator": "6, 1450a, trans. S. H. Butcher",
+      "url": "https://classics.mit.edu/Aristotle/poetics.1.1.html"
+    },
+    "civic": {
+      "text": "man is by nature a political animal",
+      "author": "Aristotle",
+      "work": "Politics",
+      "locator": "1.2, trans. Benjamin Jowett",
+      "url": "https://classics.mit.edu/Aristotle/politics.1.one.html"
+    },
+    "time": {
+      "text": "gather and save your time",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "locator": "1.1, trans. Richard M. Gummere",
+      "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_1"
+    },
+    "teach": {
+      "text": "The process is mutual; for men learn while they teach.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "locator": "7.8, trans. Richard M. Gummere",
+      "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_7"
+    },
+    "agency": {
+      "text": "There are things which are within our power, and there are things which are beyond our power.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "1, trans. Thomas Wentworth Higginson",
+      "url": "https://www.gutenberg.org/files/45109/45109-h/45109-h.htm"
+    },
+    "judgment": {
+      "text": "Men are disturbed, not by things, but by the principles and notions which they form concerning things.",
+      "author": "Epictetus",
+      "work": "Enchiridion",
+      "locator": "5, trans. Elizabeth Carter",
+      "url": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    "cooperation": {
+      "text": "For we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth.",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "2.1, trans. George Long",
+      "url": "https://classics.mit.edu/Antoninus/meditations.2.two.html"
+    },
+    "retreat": {
+      "text": "it is in thy power whenever thou shalt choose to retire into thyself",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "4.3, trans. George Long",
+      "url": "https://classics.mit.edu/Antoninus/meditations.4.four.html"
+    },
+    "correction": {
+      "text": "If any man is able to convince me and show me that I do not think or act right, I will gladly change",
+      "author": "Marcus Aurelius",
+      "work": "Meditations",
+      "locator": "6.21, trans. George Long",
+      "url": "https://classics.mit.edu/Antoninus/meditations.6.six.html"
+    },
+    "writing": {
+      "text": "Reading maketh a full man; conference a ready man; and writing an exact man.",
+      "author": "Francis Bacon",
+      "work": "Essays",
+      "locator": "“Of Studies,” 1625",
+      "url": "https://www.gutenberg.org/cache/epub/575/pg575-images.html"
+    },
+    "experience-study": {
+      "text": "They perfect nature, and are perfected by experience",
+      "author": "Francis Bacon",
+      "work": "Essays",
+      "locator": "“Of Studies,” 1625",
+      "url": "https://www.gutenberg.org/cache/epub/575/pg575-images.html"
+    },
+    "space": {
+      "text": "The eternal silence of these infinite spaces frightens me.",
+      "author": "Blaise Pascal",
+      "work": "Pensées",
+      "locator": "206, trans. W. F. Trotter",
+      "url": "https://www.gutenberg.org/files/18269/18269-h/18269-h.htm"
+    },
+    "persistence": {
+      "text": "Everything, in so far as it is in itself, endeavours to persist in its own being.",
+      "author": "Baruch Spinoza",
+      "work": "Ethics",
+      "locator": "3, proposition 6, trans. R. H. M. Elwes",
+      "url": "https://www.gutenberg.org/cache/epub/948/pg948.html"
+    },
+    "virtue": {
+      "text": "Blessedness is not the reward of virtue, but virtue itself",
+      "author": "Baruch Spinoza",
+      "work": "Ethics",
+      "locator": "5, proposition 42, trans. R. H. M. Elwes",
+      "url": "https://www.gutenberg.org/files/3800/3800-h/3800-h.htm"
+    },
+    "evidence": {
+      "text": "A wise man, therefore, proportions his belief to the evidence.",
+      "author": "David Hume",
+      "work": "An Enquiry Concerning Human Understanding",
+      "locator": "10.1, “Of Miracles”",
+      "url": "https://www.gutenberg.org/files/9662/9662-h/9662-h.htm"
+    },
+    "passions": {
+      "text": "Reason is, and ought only to be the slave of the passions",
+      "author": "David Hume",
+      "work": "A Treatise of Human Nature",
+      "locator": "2.3.3, “Of the Influencing Motives of the Will”",
+      "url": "https://www.gutenberg.org/files/4705/4705-h/4705-h.htm"
+    },
+    "liberty": {
+      "text": "obedience to a law which we prescribe to ourselves is liberty",
+      "author": "Jean-Jacques Rousseau",
+      "work": "The Social Contract",
+      "locator": "1.8, trans. G. D. H. Cole",
+      "url": "https://www.gutenberg.org/files/46333/old/46333-h/46333-h.htm"
+    },
+    "own-reason": {
+      "text": "Have courage to use your own reason!",
+      "author": "Immanuel Kant",
+      "work": "An Answer to the Question: What Is Enlightenment?",
+      "locator": "1784, trans. Lewis White Beck",
+      "url": "https://en.wikisource.org/wiki/What_is_Enlightenment%3F"
+    },
+    "mind": {
+      "text": "Strengthen the female mind by enlarging it, and there will be an end to blind obedience",
+      "author": "Mary Wollstonecraft",
+      "work": "A Vindication of the Rights of Woman",
+      "locator": "Chapter 2, 1792",
+      "url": "https://www.gutenberg.org/cache/epub/3420/pg3420-images.html"
+    },
+    "trust": {
+      "text": "Trust thyself: every heart vibrates to that iron string.",
+      "author": "Ralph Waldo Emerson",
+      "work": "Essays, First Series",
+      "locator": "“Self-Reliance,” 1841",
+      "url": "https://www.gutenberg.org/files/2944/2944-h/2944-h.htm"
+    },
+    "circles": {
+      "text": "The eye is the first circle; the horizon which it forms is the second",
+      "author": "Ralph Waldo Emerson",
+      "work": "Essays, First Series",
+      "locator": "“Circles,” 1841",
+      "url": "https://www.gutenberg.org/files/2944/2944-h/2944-h.htm"
+    },
+    "literacy": {
+      "text": "From that moment, I understood the pathway from slavery to freedom.",
+      "author": "Frederick Douglass",
+      "work": "Narrative of the Life of Frederick Douglass, an American Slave",
+      "locator": "Chapter 6, 1845, p. 33",
+      "url": "https://en.wikisource.org/wiki/Page:Narrative_of_the_Life_of_Frederick_Douglass,_an_American_Slave.djvu/57"
+    },
+    "dawn": {
+      "text": "Only that day dawns to which we are awake.",
+      "author": "Henry David Thoreau",
+      "work": "Walden",
+      "locator": "“Conclusion,” 1854",
+      "url": "https://www.gutenberg.org/files/205/205-h/205-h.htm"
+    },
+    "other-side": {
+      "text": "He who knows only his own side of the case, knows little of that.",
+      "author": "John Stuart Mill",
+      "work": "On Liberty",
+      "locator": "Chapter 2, “Of the Liberty of Thought and Discussion”",
+      "url": "https://www.gutenberg.org/files/34901/34901-h/34901-h.htm"
+    },
+    "star": {
+      "text": "one must still have chaos in one, to give birth to a dancing star.",
+      "author": "Friedrich Nietzsche",
+      "work": "Thus Spake Zarathustra",
+      "locator": "Prologue, §5, trans. Thomas Common",
+      "url": "https://www.gutenberg.org/files/1998/1998-h/1998-h.htm"
+    },
+    "attention": {
+      "text": "My experience is what I agree to attend to.",
+      "author": "William James",
+      "work": "The Principles of Psychology",
+      "locator": "Vol. 1, Chapter 11, “Attention”",
+      "url": "https://www.gutenberg.org/files/57628/57628-h/57628-h.htm"
+    },
+    "double-consciousness": {
+      "text": "this sense of always looking at one’s self through the eyes of others",
+      "author": "W. E. B. Du Bois",
+      "work": "The Souls of Black Folk",
+      "locator": "Chapter 1, “Of Our Spiritual Strivings”",
+      "url": "https://www.gutenberg.org/files/408/408-h/408-h.htm"
+    },
+    "uncertainty": {
+      "text": "The value of philosophy is, in fact, to be sought largely in its very uncertainty.",
+      "author": "Bertrand Russell",
+      "work": "The Problems of Philosophy",
+      "locator": "Chapter 15, 1912",
+      "url": "https://www.gutenberg.org/files/5827/5827-h/5827-h.htm"
+    },
+    "growth": {
+      "text": "education is all one with growing; it has no end beyond itself.",
+      "author": "John Dewey",
+      "work": "Democracy and Education",
+      "locator": "Chapter 4, “Education as Growth”",
+      "url": "https://www.gutenberg.org/files/852/852-h/852-h.htm"
+    },
+    "experience": {
+      "text": "An ounce of experience is better than a ton of theory",
+      "author": "John Dewey",
+      "work": "Democracy and Education",
+      "locator": "Chapter 11, “Experience and Thinking”",
+      "url": "https://www.gutenberg.org/files/852/852-h/852-h.htm"
+    },
+    "step": {
+      "text": "the journey of a thousand li commenced with a single step.",
+      "author": "Laozi",
+      "work": "Tao Te Ching",
+      "locator": "64, trans. James Legge",
+      "url": "https://www.gutenberg.org/files/216/216-h/216-h.htm"
+    },
+    "self-knowledge": {
+      "text": "He who knows other men is discerning; he who knows himself is intelligent.",
+      "author": "Laozi",
+      "work": "Tao Te Ching",
+      "locator": "33, trans. James Legge",
+      "url": "https://www.gutenberg.org/files/216/216-h/216-h.htm"
+    },
+    "dawn-star": {
+      "text": "There is more day to dawn. The sun is but a morning star.",
+      "author": "Henry David Thoreau",
+      "work": "Walden",
+      "locator": "“Conclusion,” 1854",
+      "url": "https://www.gutenberg.org/files/205/205-h/205-h.htm"
+    },
+    "improve": {
+      "text": "Welcome those whom you yourself can improve.",
+      "author": "Seneca",
+      "work": "Moral Letters to Lucilius",
+      "locator": "7.8, trans. Richard M. Gummere",
+      "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_7"
+    },
+    "conversation": {
+      "text": "the greatest good of man is daily to converse about virtue",
+      "author": "Plato",
+      "work": "Apology",
+      "locator": "38a, trans. Benjamin Jowett",
+      "url": "https://classics.mit.edu/Plato/apology.html"
+    },
+    "place": {
+      "text": "Who has put me here?",
+      "author": "Blaise Pascal",
+      "work": "Pensées",
+      "locator": "205, trans. W. F. Trotter",
+      "url": "https://www.gutenberg.org/files/18269/18269-h/18269-h.htm"
+    }
+  },
+  "pages": {
+    "index.html": "examination",
+    "404.html": "space",
+    "about/index.html": "attention",
+    "projects/index.html": "circles",
+    "sitemap/index.html": "wonder",
+    "polymyth/sitemap/index.html": "wonder",
+    "reviews/index.html": "correction",
+    "saul/index.html": "doing",
+    "leizu/index.html": "teach",
+    "grammarlogic/index.html": "writing",
+    "teacherresources/index.html": "turning",
+    "polymythcal/index.html": "time",
+    "polymythseminars/index.html": "time",
+    "polymythpersonalitytest/index.html": "self-knowledge",
+    "polymythpersonalitytest/pilot/index.html": "trust",
+    "polymyth/index.html": "living-word",
+    "polymythcommons/index.html": "cooperation",
+    "polymythlib/index.html": "uncertainty",
+    "polymyth/sabachtan/index.html": "other-side",
+    "agora/index.html": "conversation",
+    "florilegium/index.html": "dawn",
+    "marginalia/index.html": "evidence",
+    "nutrition/index.html": "experience",
+    "ohm-dome/index.html": "retreat",
+    "bb/index.html": "growth",
+    "bbinvite/index.html": "step",
+    "bookwormcard/index.html": "star",
+    "campaigns/index.html": "plot",
+    "games/index.html": "experience",
+    "dominusmundi/index.html": "agency",
+    "dominusmundi/mindmap/index.html": "liberty",
+    "writingclub/index.html": "writing",
+    "writingkids/index.html": "growth",
+    "writingjuniors/index.html": "living-word",
+    "writingteens/index.html": "own-reason",
+    "writinggrads/index.html": "evidence",
+    "rome/index.html": "civic",
+    "maps/index.html": "place",
+    "lectures/index.html": "wonder",
+    "philosophy/index.html": "uncertainty",
+    "university/index.html": "mind",
+    "humanities/index.html": "literacy",
+    "cfps/index.html": "evidence",
+    "fellowships/index.html": "persistence",
+    "modules/index.html": "experience-study",
+    "modules/access/index.html": "step",
+    "leizu/writing/index.html": "improve"
+  },
+  "families": {
+    "reading": [
+      "living-word",
+      "attention",
+      "literacy",
+      "wonder",
+      "writing"
+    ],
+    "history": [
+      "evidence",
+      "other-side",
+      "liberty",
+      "civic",
+      "double-consciousness"
+    ],
+    "self": [
+      "trust",
+      "judgment",
+      "double-consciousness",
+      "own-reason",
+      "retreat",
+      "passions",
+      "self-knowledge"
+    ],
+    "film": [
+      "plot",
+      "living-word",
+      "attention",
+      "judgment"
+    ],
+    "writing": [
+      "writing",
+      "living-word",
+      "attention",
+      "own-reason",
+      "literacy"
+    ],
+    "grammar": [
+      "writing",
+      "doing",
+      "attention",
+      "experience-study",
+      "growth"
+    ],
+    "calendar": [
+      "time",
+      "dawn",
+      "attention",
+      "step"
+    ],
+    "teaching": [
+      "teach",
+      "turning",
+      "doing",
+      "growth",
+      "experience",
+      "experience-study",
+      "improve"
+    ],
+    "play": [
+      "doing",
+      "experience",
+      "star",
+      "cooperation",
+      "step",
+      "agency"
+    ],
+    "inquiry": [
+      "wonder",
+      "examination",
+      "uncertainty",
+      "other-side",
+      "evidence",
+      "own-reason",
+      "correction",
+      "conversation"
+    ],
+    "archive": [
+      "attention",
+      "circles",
+      "wonder",
+      "dawn",
+      "evidence",
+      "living-word",
+      "dawn-star"
+    ],
+    "project": [
+      "circles",
+      "wonder",
+      "persistence",
+      "own-reason",
+      "dawn",
+      "examination",
+      "experience-study",
+      "place"
+    ]
+  },
+  "extraStar": [
+    "polymyth/alwaysalready/index.html",
+    "polymyth/polymythdnd/index.html",
+    "Archipelagos/index.html"
+  ],
+  "starSubtrees": [
+    "polymyth/methodologylist/"
+  ]
+}

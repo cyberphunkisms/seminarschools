@@ -1,0 +1,37 @@
+{
+  "scripts/grammarlogic/inventory.py": {
+    "exit_code": 0,
+    "seconds": 1.1,
+    "last_line": "3293 reviewed public course files. 0 changed PDFs passed QR verification. 2 files updated."
+  },
+  "scripts/restore-upload-source.cjs": {
+    "exit_code": 0,
+    "seconds": 0.2,
+    "last_line": "Restored 0 source files; existing local edits were retained."
+  },
+  "scripts/verify-prebuilt-site.cjs": {
+    "exit_code": 0,
+    "seconds": 1.4,
+    "last_line": "Prebuilt website verified: 14188 public files / 713739906 bytes. Full release status remains in CURRENT_RELEASE_STATUS.json."
+  },
+  "scripts/verify-front-facing-boundary.js": {
+    "exit_code": 0,
+    "seconds": 6.0,
+    "last_line": "Coverage: 10330 source HTML; 10329 public HTML; 20540 reader-facing documents; 117 deliberate manual/tool documents; 86 browser JavaScript files; 23 generator/data sources; 36 summary-only locale routes; 346 Polymythlib records; 8828 generated event pages; 32 methodology section pages."
+  },
+  "scripts/verify-visible-geometry.js": {
+    "exit_code": 0,
+    "seconds": 3.7,
+    "last_line": "VISIBLE GEOMETRY CHECK PASSED — 10302 source and 10302 public included pages use content token sha256-89805d143332, one exact spectrum, protected page-fit fading, and document/nested/full-screen input ownership; 26 source/26 public star pages and 1 source-only control remain free of shared geometry."
+  },
+  "scripts/verify-meaningful-geometry.js": {
+    "exit_code": 0,
+    "seconds": 2.5,
+    "last_line": "PATH-STABLE CANONICAL GEOMETRY CHECK PASSED — 10302 source and 10302 public included pages use sha256-89805d143332; their exact spectrum and drawing are invariant while normalized-path cameras and bounded fading fit each page. 26 source/26 public star pages and 1 source-only control remain free of shared geometry."
+  },
+  "scripts/verify-geometry.js": {
+    "exit_code": 0,
+    "seconds": 1.8,
+    "last_line": "GEOMETRY CHECK PASSED — the full three-gasket/flower/prismatic-jewel web, exact spectrum, two cameras, and bounded page-fit fading are canonical on every included page; star files and the source-only dashboard control remain free of shared geometry, and reduced motion remains visible and static."
+  }
+}

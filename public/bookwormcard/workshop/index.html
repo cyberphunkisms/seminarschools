@@ -5,7 +5,7 @@
 <script>document.documentElement.classList.add('bookwormcard-js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bookwormcard · Optional Guided Workshop</title>
+<title>Story Workshop · Bookworm Burrows</title>
 <meta name="description" content="Create a Bookwormcard for BookwormBurrows, the BB character gate where reading, writing, admired people, burrowing animals, and classroom play become a wormcard.">
 <link rel="canonical" href="https://seminarschools.com/bookwormcard/workshop/">
 <meta property="og:type" content="website">
@@ -852,7 +852,7 @@
   @media (max-width:900px){#static-bookwormcard-context{margin:1rem;padding:1.1rem}.layout{min-height:auto}.terminal,.preview{min-height:auto}}
 </style>
 <link rel="stylesheet" href="/mobile-slim.css?v=cl91" media="screen and (max-width:640px)">
-<link rel="stylesheet" href="/css/alive.css?v=sha256-b2b5c4a61b06">
+<link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
 <link rel="stylesheet" href="/css/theme.css?v=20260725-audit45">
 <style id="final8-linklike-button">.linklike-button{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:0;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}</style>
 <link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=20260814-reader-word-integrity" data-site-wide-type-zoom="20260814-reader-word-integrity">
@@ -899,6 +899,8 @@ html.bookwormcard-js .bookwormcard-runtime-title{display:block!important}
 </style>
 <link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43">
 <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
+<link rel="stylesheet" href="/bookwormcard/workshop/workshop-controls.css?v=20261130-story">
+<link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>
 </head>
 <body data-route-type="game-tool" data-geometry="indra-web" data-indra-intensity="0.200" data-indra-fade-source="route-register" data-geometry-role="relation movement" data-geometry-key="/bookwormcard/workshop/" data-geometry-seed="5c77caf3b53654f1" data-geometry-register="expressive" data-geometry-profile="dual-field" data-geometry-motion-preset="flow" data-front-facing="general-audience" class="bypass-mode bookwormcard-page" data-page-weight="heavy">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -920,12 +922,6 @@ html.bookwormcard-js .bookwormcard-runtime-title{display:block!important}
      can play, see what bb is, get a feel for the depth-game.
      But to actually save a wormcard, they need a desktop.
      ============================================================ -->
-<div id="mobile-trial-banner" role="alert">
-  <strong>⚠ TRIAL MODE</strong>
-  <span class="banner-body">mobile is best for a quick trial. for the smooth save-as-PDF flow, open <strong>seminarschools.com/bb</strong> on a laptop or desktop.</span>
-</div>
-<a href="/bookwormcard/about/" class="bypass-help">[ what is this? ]</a>
-
 <section id="static-bookwormcard-context" aria-labelledby="bookwormcard-static-title">
   <h1 id="bookwormcard-static-title">Bookwormcard is the character gate for BookwormBurrows</h1>
   <p><strong>BB is the game. Bookwormcard is how a player becomes a character inside it.</strong> The page asks reflective questions, turns answers into a wormcard, and gives the player a portable PDF they can bring into <a href="/bb/">BookwormBurrows</a>, a classroom session, or a teacher-led BB session.</p>
@@ -959,19 +955,38 @@ html.bookwormcard-js .bookwormcard-runtime-title{display:block!important}
   <div class="sample-card"><strong>Privacy/data note.</strong> Bookwormcard saves checkpoints in your browser so you can resume. Longer answers can be processed by the optional feedback layer while that layer is active. The final card opens as a PDF/print file for you to save. Links: <a href="/bookwormcard/about/">about</a>, <a href="/bookwormcard/glossary/">glossary</a>, <a href="/bookwormcard/workshop/print/?blank=1">blank card</a>.</div>
 </section>
 
-<section id="student-start-card" aria-labelledby="student-start-title">
-  <h2 id="student-start-title">Optional guided workshop</h2><p>AI comments start off. If you choose to turn them on, your responses can be sent to the configured feedback service. Keep personal details out.</p><button type="button" id="enable-ai-comments">Turn on optional AI comments</button><p><a href="/bookwormcard/">Use the shorter character card</a>. This longer workshop keeps the earlier animal picker, influences, star and calendar ideas, and writing prompts. You can skip questions. It does not award traits, XP or health penalties from your wording. Use invented birth details if you try the calendar activity. Keep private details off shared copies.</p>
-  <p>You will answer questions, pick a burrowing animal, and build a character for playing inside a book-world. You can skip most questions. At the end, save your wormcard as PDF.</p>
-  <ol aria-label="How BookwormBurrows is played">
-    <li><strong>Pick a text.</strong> Book, poem, story, article, or scene.</li>
-    <li><strong>Make this card.</strong> It becomes your burrowing character.</li>
-    <li><strong>Give it to the Dimensional Master.</strong> The teacher runs the table and may use AI for tracking.</li>
-    <li><strong>Enter the text-world.</strong> The story stays protected while you play in the world around it.</li>
-    <li><strong>Complete quests.</strong> Assignments become motivated actions inside the game.</li>
-    <li><strong>Write and grow.</strong> Your work changes what happens next.</li>
-  </ol>
-  <button type="button" id="start-wormcard">Start my wormcard</button>
-</section>
+<header id="student-start-card">
+  <nav class="workshop-actions" aria-label="Character creator links">
+    <a href="/bookwormcard/">Choose another creator</a>
+    <a href="/bookwormcard/tablet/">Open the tablet rubric</a>
+  </nav>
+  <h1 id="student-start-title">Story Workshop</h1>
+  <p>Name your character, choose a burrowing animal and answer the story prompts you like. You can review your card as soon as you have something to keep.</p>
+  <div id="workshop-entry-actions" class="workshop-actions" hidden>
+    <button type="button" id="start-wormcard">Start a character</button>
+    <button type="button" id="resume-workshop" hidden>Continue my draft</button>
+    <button type="button" id="restore-workshop" hidden>Open my previous draft</button>
+    <button type="button" id="resume-from-file">Open a saved card</button>
+  </div>
+  <p id="workshop-storage-status" role="status"></p>
+  <details id="workshop-help">
+    <summary>How to play and save</summary>
+    <p>Pick a text with your group and bring your card to the guide. As you play inside the text, use details from it to decide what your character does and write about what changes.</p>
+    <p>Use invented dates and places if you try the calendar. Your draft stays in this browser, and you can download your answers before leaving a shared device.</p>
+    <button type="button" id="enable-ai-comments" aria-pressed="false">Turn on optional AI comments</button>
+    <p>Comments are off by default. When enabled, answers can go to the feedback service. Use fictional details.</p>
+    <p><a href="/bookwormcard/workshop/print/?blank=1">Open the blank wormcard</a> or <a href="/bookwormcard/about/">read about the workshop</a>.</p>
+  </details>
+</header>
+<dialog id="workshop-print-menu" aria-labelledby="workshop-print-title">
+  <h2 id="workshop-print-title">Save or print your wormcard</h2>
+  <p>The full wormcard keeps your workshop answers so you can reopen them later.</p>
+  <div class="workshop-actions">
+    <button type="button" id="print-workshop-save">Print my full wormcard</button>
+    <a href="/bookwormcard/workshop/print/?blank=1" target="_blank" rel="noopener">Open the blank wormcard</a>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </div>
+</dialog>
 
 <div id="display-status" class="sr-status" role="status" aria-live="polite"></div>
 
@@ -1084,65 +1099,102 @@ html.bookwormcard-js .bookwormcard-runtime-title{display:block!important}
 <div id="tier-cinematic"><div class="tier-text"></div></div>
 
 <div class="layout">
-  <h1 class="sr-only bookwormcard-runtime-title">Bookwormcard · BookwormBurrows character gate</h1>
+  
 <main id="main-content" class="terminal">
     <div class="header">
-      <span>bookwormburrows · <b>/bookwormcard/</b></span>
+      <span><a href="/bookwormcard/">Character creators</a> · <a href="/bookwormcard/tablet/">Tablet rubric</a></span>
       <span class="progress-dots" id="progress-dots"></span>
     </div>
-    <p class="bookwormcard-reader-intro">Answer the prompts to build a playable BookwormBurrows character card. Your card preview updates as you choose.</p>
     <div id="chat" aria-live="polite" aria-atomic="false"></div>
     <div id="input-area">
       <div id="prompt-line">
         <span class="prompt-arrow">›</span>
-        <input id="user-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Bookwormcard response" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="menu" aria-expanded="false">
+        <input id="user-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" aria-describedby="placeholder-hint">
         <span id="cursor-block"></span>
       </div>
       <div id="word-count" aria-hidden="true"></div>
       <div id="placeholder-hint"></div>
-      <div id="menu" role="listbox" aria-label="options"></div>
+      <div id="menu" role="listbox" aria-label="Choices"></div>
+      <div id="workshop-animal-picker" class="workshop-actions" hidden>
+        <label for="workshop-animal">Burrowing animal</label>
+        <select id="workshop-animal"></select>
+      </div>
       <!-- Command bar. The buttons issue the same commands as the
            keyboard shortcuts so a player can navigate without memorizing
            typed commands. The prev/next pair only works during animal choice. -->
       <div id="touch-bar" role="toolbar" aria-label="wormcard controls">
-        <button type="button" class="tb-btn tb-prev" data-action="prev-animal" aria-label="previous animal">←</button>
-        <button type="button" class="tb-btn tb-next" data-action="next-animal" aria-label="next animal">→</button>
-        <button type="button" class="tb-btn tb-back" data-action="back" aria-label="go back">back</button>
-        <button type="button" class="tb-btn tb-skip" data-action="skip" aria-label="skip">skip</button>
-        <button type="button" class="tb-btn tb-why" data-action="why" aria-label="explain this question">why?</button>
-        <button type="button" class="tb-btn tb-finish" data-action="finish" aria-label="finish early">finish</button>
-        <button type="button" class="tb-btn tb-enter" data-action="enter" aria-label="submit">enter ↵</button>
+        <button type="button" class="tb-btn tb-enter" data-action="enter">Continue</button>
+        <button type="button" class="tb-btn tb-back" data-action="back">Back</button>
+        <button type="button" class="tb-btn tb-skip" data-action="skip">Skip prompt</button>
+        <button type="button" class="tb-btn tb-why" data-action="why" aria-label="Why this question?">Why?</button>
+        <button type="button" class="tb-btn tb-finish" data-action="finish">Review card</button>
+        <button type="button" class="tb-btn tb-prev" data-action="prev-animal" aria-label="Previous animal">←</button>
+        <button type="button" class="tb-btn tb-next" data-action="next-animal" aria-label="Next animal">→</button>
+        <button type="button" class="tb-btn" data-action="open-calendar" hidden>Try the fictional calendar</button>
+        <button type="button" class="tb-btn" data-action="leave-calendar" hidden>Go to the story</button>
       </div>
+    </div>
+    <section id="workshop-review" aria-labelledby="workshop-review-title" hidden>
+      <h2 id="workshop-review-title" tabindex="-1">Your character card</h2>
+      <p>Download the two-sided card to play. The full wormcard keeps all your submitted workshop answers.</p>
+      <div id="workshop-pending" class="workshop-actions" hidden>
+        <p>Your latest answer is still a draft. Return to that question and choose Continue to include it.</p>
+        <button type="button" id="workshop-return-to-prompt">Return to my answer</button>
+      </div>
+      <div class="workshop-actions">
+        <button type="button" id="download-workshop-card">Download two-sided play card</button>
+        <button type="button" id="review-workshop-print">Print my full wormcard</button>
+        <button type="button" id="workshop-edit">Edit an answer</button>
+        <button type="button" id="workshop-copy">Copy full answers</button>
+        <a id="workshop-guide-card" href="/bookwormcard/return/#tablet-review">Review with the tablet rubric</a>
+      </div>
+      <details id="workshop-play-details">
+        <summary>Add details for the play card</summary>
+        <p>Use your character’s own words to describe what they can do and when it works.</p>
+        <div class="workshop-fields">
+          <label>Character name <input data-play-field="characterName" autocomplete="off"></label>
+          <label>Class or role <input data-play-field="characterClass" autocomplete="off"></label>
+          <label>Current moves <textarea data-play-field="abilities" rows="3"></textarea></label>
+          <label>Limits on those moves <textarea data-play-field="abilityLimits" rows="3"></textarea></label>
+          <label>What they carry <input data-play-field="carriedObject" autocomplete="off"></label>
+          <label>A writing challenge they want to try <textarea data-play-field="writingChallenge" rows="2"></textarea></label>
+          <label>Choose a portrait for this download <input id="workshop-portrait" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        </div>
+      </details>
+      <p id="workshop-card-status" role="status"></p>
+    </section>
+    <div id="workshop-edit-panel" class="workshop-actions" hidden>
+      <label for="workshop-edit-field">Answer to edit</label>
+      <select id="workshop-edit-field"></select>
+      <button id="workshop-edit-go" type="button">Edit this answer</button>
+      <button id="workshop-edit-close" type="button">Back to my card</button>
     </div>
   </main>
   <aside class="preview" id="preview-pane">
     <div class="tamagotchi-pane" id="tamagotchi-mount"></div>
     <div class="preview-title">
       <span>your wormcard</span>
-      <button type="button" class="legend-toggle" id="legend-toggle" aria-label="show visual legend" title="what the symbols mean">?</button>
+      <button type="button" class="legend-toggle" id="legend-toggle" aria-expanded="false" aria-controls="legend-panel" aria-label="Show visual legend" title="what the symbols mean">?</button>
     </div>
-    <pre id="card-preview"><span class="empty">your wormcard preview will build here.</span></pre>
+    <pre id="card-preview"><span class="empty">Your answers will appear here as you add them.</span></pre>
     <div class="legend-panel" id="legend-panel" hidden></div>
   </aside>
 </div>
 
 <div class="keys-hint" id="keys-hint">
-  <span><b>↵ enter</b> · advance</span>
-  <span><b>↑</b> · go back</span>
-  <span><b>← →</b> · pick animal</span>
-  <span><b>buttons</b> · back · skip · why · finish · enter</span>
-  <span><b>typed shortcuts</b> · skip · why · finish</span>
-  <span class="skip-game-link"><a href="/bookwormcard/glossary/">glossary · what the symbols mean →</a></span>
-  <span class="skip-game-link"><button id="resume-from-file" class="linklike-button" type="button">resume from a saved wormcard →</button></span>
-  <span class="skip-game-link"><a href="/bookwormcard/workshop/print/?blank=1">skip the game · download blank card →</a></span>
+  <span>Use <b>Enter</b> to continue from a short answer or <b>Ctrl/⌘+Enter</b> from a long one.</span>
+  <span class="skip-game-link"><a href="/bookwormcard/glossary/">Glossary</a></span>
+  <span class="skip-game-link"><button id="workshop-file-later" class="linklike-button" type="button">Open a saved wormcard</button></span>
+  <span class="skip-game-link"><a href="/bookwormcard/workshop/print/?blank=1">Get a blank wormcard</a></span>
 </div>
 
 <!-- File-picker fallback for keyboard-only and mobile users.
      Drag-drop is the primary path; this input is invisible and
      opened by the resume-from-file link. Same handler path. -->
-<input type="file" id="resume-file-input" aria-label="Choose a saved wormcard file" accept=".pdf,.html,.htm,.json,.txt,application/pdf,text/html,application/json,text/plain" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<input type="file" id="resume-file-input" hidden accept=".pdf,.html,.htm,.json,.txt,application/pdf,text/html,application/json,text/plain">
 
 <script src="/bookwormcard/save-reader.js?v=20261026-revision"></script>
+<script src="/bookwormcard/play-card.js?v=20261130"></script>
 <script src="/bookwormcard/polymyth-horoscope.js?v=20260506011901"></script>
 <script src="/bookwormcard/archetypes-set1.js?v=20260506011901"></script>
 <script src="/bookwormcard/archetypes-set2.js?v=20260506011901"></script>
@@ -1151,7 +1203,7 @@ html.bookwormcard-js .bookwormcard-runtime-title{display:block!important}
 <script src="/bookwormcard/depth-engine.js?v=20261026-character-overhaul"></script>
 <script src="/bookwormcard/tamagotchi.js?v=20260506011901"></script>
 <script src="/bookwormcard/reactions.js?v=20260506011901"></script>
-<script src="/bookwormcard/tier-prose.js?v=20260506011901"></script>
+<script src="/bookwormcard/tier-prose.js?v=20261130-story"></script>
 <script src="/bookwormcard/aa-bridge.js?v=20260506011901"></script>
 <script src="/bookwormcard/gemini-bridge.js?v=20261026-character-overhaul"></script>
 <script>
@@ -1164,6 +1216,7 @@ html.bookwormcard-js .bookwormcard-runtime-title{display:block!important}
 function emptyWorkshopData(){return {
   handle:'',email:'',birthYear:'',birthMonth:'',birthDay:'',
   birthHour:'',birthMinute:'',birthPlace:'',
+  characterName:'',characterClass:'',abilities:'',abilityLimits:'',carriedObject:'',writingChallenge:'',
   animal:'',backstory:'',motivation:'',fear:'',flaw:'',
   bond:'',ideal:'',secret:'',pivotalEvent:'',
   mixes:[], mixSynthesis:'', wildcard:'',
@@ -1189,7 +1242,8 @@ function emptyWorkshopData(){return {
   hpPotionsUsed: 0,         // 1-time-only revival on death
   qualityHistory: [],       // [{phase, input, statsHit, quirksHit, xpDelta, hpDelta, ts, xpAfter, hpAfter}]
   tier: 'worm',             // current life-stage of the creature
-  promptVariants: {},       // per-field last-used prompt index, for alternation memory
+  promptVariants: {},       // Legacy variant indexes
+  promptChoices: {},        // The question stays paired with its answer.
   // ---------------------------------------------------
   series:'',          // assigned on first save · "I", "II", etc · system metadata
   card_no:'',         // assigned on first save · zero-padded counter
@@ -1290,9 +1344,9 @@ var currentState = 'bypass';
 // ============================================================
 var editReturnTarget = null;
 var editTargetField = null;
-var typing = false;
-var typeQueue = [];
-var typeAbort = false;
+var promptDrafts = Object.create(null);
+var promptSaveTimer = 0;
+var questionSerial = 0;
 var menuItems = [];
 var menuIndex = 0;
 // Animal-picker cycle state. Index 0 = worm (initial state, no animal chosen).
@@ -1740,10 +1794,15 @@ function currentDepthScore(){
 // ============================================================
 function pickPrompt(field){
   if(!window.TierProse) return null;
-  data.promptVariants = data.promptVariants || {};
-  var lastIdx = (data.promptVariants[field] != null) ? data.promptVariants[field] : -1;
-  var r = window.TierProse.pickPrompt(field, currentDepthScore(), lastIdx);
-  data.promptVariants[field] = r.index;
+  var options=window.TierProse._internals.PROMPTS[field];
+  var saved=data.promptChoices[field];
+  if(saved && options && ['easy','middle','deep'].includes(saved.tier) && Number.isInteger(saved.index)){
+    var previous=(options[saved.tier] || options.middle || options.easy)?.[saved.index];
+    if(previous) return previous;
+  }
+  var r=window.TierProse.pickPrompt(field,currentDepthScore(),data.promptVariants[field] ?? -1);
+  data.promptVariants[field]=r.index;
+  data.promptChoices[field]={tier:r.tier,index:r.index};
   return r.prompt;
 }
 
@@ -1921,68 +1980,55 @@ function showTierCinematic(name, sub){
 // jumps to a sensible state. Used by drag-drop upload handler.
 // Returns true on success, false on bad payload.
 // ============================================================
-function restoreFromSavePayload(payload){
-  if(!payload || typeof payload !== 'object') return false;
-  if(payload.type !== 'bb_wormcard_save') return false;
-  if(!payload.data || typeof payload.data !== 'object') return false;
-  // Validate before changing the active workshop card.
-  var restored;try{restored=window.BookwormSaveReader.normalize(payload);}catch(e){return false;}
-  // Apply data
-  for(var collection of ['mixes','qualityHistory'])if(restored[collection]!==undefined&&!Array.isArray(restored[collection]))return false;
-  for(var mapping of ['stats','quirks','promptVariants'])if(restored[mapping]!==undefined&&(!restored[mapping]||typeof restored[mapping]!=='object'||Array.isArray(restored[mapping])))return false;
+function validWorkshopData(restored){
+  if(!restored || typeof restored!=='object' || Array.isArray(restored)) return false;
+  for(var collection of ['mixes','qualityHistory']) if(restored[collection]!==undefined&&!Array.isArray(restored[collection])) return false;
+  for(var mapping of ['stats','quirks','promptVariants','promptChoices']) if(restored[mapping]!==undefined&&(!restored[mapping]||typeof restored[mapping]!=='object'||Array.isArray(restored[mapping]))) return false;
   var defaults=emptyWorkshopData();
-  for(var field of Object.keys(defaults))if(typeof defaults[field]==='string'&&restored[field]!==undefined&&!['string','number'].includes(typeof restored[field]))return false;
-  if(restored.mixes&&!restored.mixes.every(function(m){return m&&typeof m==='object'&&typeof m.name==='string'&&typeof m.quality==='string'}))return false;
-  try{var previous=localStorage.getItem(SAVE_KEY);if(previous)localStorage.setItem('bb_wormcard_previous_v3',previous);}catch(e){throw Error('This browser could not keep a copy of your current card. Save it as a file before opening another.');}
-  data=Object.assign(defaults,restored);
-  // Backfill any missing character engine fields
-  if(!data.stats) data.stats = {};
-  if(!data.mixes) data.mixes = [];
-  if(!data.quirks) data.quirks = {};
-  if(typeof data.xp !== 'number') data.xp = 0;
-  if(typeof data.hp !== 'number') data.hp = 100;
-  if(typeof data.hpPotionsUsed !== 'number') data.hpPotionsUsed = 0;
-  if(!Array.isArray(data.qualityHistory)) data.qualityHistory = [];
-  if(!data.promptVariants) data.promptVariants = {};
-  if(!data.tier) data.tier = window.DepthEngine ? window.DepthEngine.tierFor(data.xp) : 'worm';
-  // Apply state-history
-  stateHistory=Array.isArray(payload.stateHistory)?payload.stateHistory.slice():[];
-  // Sync UI
+  for(var field of Object.keys(defaults)) if(typeof defaults[field]==='string'&&restored[field]!==undefined&&!['string','number'].includes(typeof restored[field])) return false;
+  return !restored.mixes || restored.mixes.every(function(m){return m&&typeof m==='object'&&typeof m.name==='string'&&typeof m.quality==='string';});
+}
+function playableState(state){
+  return Object.prototype.hasOwnProperty.call(STATES,state) && !['bypass','opening','edit-pick','submitting','complete'].includes(state);
+}
+function restoreFromSavePayload(payload, sameDraft){
+  if(payload?.type!=='bb_wormcard_save' || !payload.data) return false;
+  var restored;
+  try{restored=window.BookwormSaveReader.normalize(payload);}catch(e){return false;}
+  if(!validWorkshopData(restored)) return false;
+  try {
+    var current=localStorage.getItem(SAVE_KEY);
+    if(lastWorkshopSave!==undefined && current!==lastWorkshopSave && currentState!=='bypass'){
+      throw Error('A draft changed in another tab. Save this card before opening another.');
+    }
+    var previous=loadCheckpoint();
+    if(previous && !sameDraft) localStorage.setItem(PREVIOUS_WORKSHOP_SAVE,previous.raw);
+    lastWorkshopSave=current;
+  } catch(e){
+    if(e.message.startsWith('A draft changed')) throw e;
+    storageMessage('Browser storage is unavailable. Download the opened card before leaving.');
+  }
+  data=Object.assign(emptyWorkshopData(),restored);
+  for(var field of ['xp','hp','hpPotionsUsed']) if(!Number.isFinite(data[field])) data[field]=field==='hp'?100:0;
+  stateHistory=Array.isArray(payload.stateHistory)?payload.stateHistory.filter(playableState):[];
+  promptDrafts=Object.create(null);
+  for(var [key,value] of Object.entries(payload.drafts||{})){
+    if(playableState(key) && typeof value==='string') promptDrafts[key]=value;
+  }
+  mixTemp = ['name','quality'].every(function(k){return typeof payload.pendingMix?.[k]==='string';})
+    ? {name:payload.pendingMix.name,quality:payload.pendingMix.quality} : {name:'',quality:''};
+  mixStage=['name','quality','continue'].includes(payload.mixStage)?payload.mixStage:'name';
+  var resume=playableState(payload.currentState)?payload.currentState:'review';
+  editTargetField = payload.editTarget===resume ? resume : null;
+  editReturnTarget = editTargetField ? 'review' : null;
   markWormcardStarted();
   document.body.classList.remove('bypass-mode');
   recalcHoroscope();
   renderCardPreview();
-  if(typeof syncTamagotchi === 'function') syncTamagotchi();
-  // Save fresh checkpoint so localStorage matches
+  syncTamagotchi();
+  appendLine('Your saved card is open. You can continue from here.', {gap:true,instant:true});
+  enterWorkshopState(resume);
   saveCheckpoint();
-  // Jump to a sensible resume state
-  var resumeState = payload.currentState;
-  // Build a richer load-confirmation line, name the handle, the
-  // state, and what's carrying forward (mixes, stats) so the
-  // player can see what the save brought back rather than the
-  // resume happening silently.
-  var mixCount = (data.mixes || []).length;
-  var statCount = Object.keys(data.stats || {}).length;
-  var loadSummary = '<span class="system">save loaded.</span> ^' + escapeHtml(data.characterName||data.handle||'unnamed');
-  var carryBits = [];
-  if(data.animal) carryBits.push(escapeHtml(data.animal));
-  if(mixCount) carryBits.push(mixCount + ' mix' + (mixCount===1?'':'es'));
-  if(statCount) carryBits.push(statCount + ' stats');
-  if(data.tier && data.tier !== 'worm') carryBits.push(escapeHtml(data.tier));
-  if(carryBits.length){
-    loadSummary += ' &middot; ' + carryBits.join(' &middot; ');
-  }
-  if(resumeState && STATES[resumeState] && resumeState !== 'bypass' && resumeState !== 'submitting'){
-    currentState = resumeState;
-    window.dispatchEvent(new CustomEvent('bookwormcard-statechange'));
-    appendLine(loadSummary, {gap:false});
-    appendLine('<span class="quiet">resuming from where you left off.</span>', {gap:true, instant:true});
-    STATES[resumeState].enter();
-  } else {
-    appendLine(loadSummary, {gap:false});
-    appendLine('<span class="quiet">resuming at the seal.</span>', {gap:true, instant:true});
-    transitionTo('review');
-  }
   return true;
 }
 
@@ -2178,114 +2224,105 @@ function bumpFontSize(delta){
 // Print/PDF, open browser print dialog. Print-specific CSS handles formatting.
 // Two modes: filled-card (default) or blank questionnaire.
 function openBookwormcardWindow(url, label){
-  var opened = window.open(url, '_blank', 'noopener');
-  if(!opened && typeof appendLine === 'function'){
-    appendLine('<span class="system">open this link to continue:</span> <a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(label)+'</a>', {gap:true, instant:true});
+  var opened = window.open('about:blank', '_blank');
+  if(opened){
+    opened.opener = null;
+    opened.location.replace(url);
+  } else {
+    appendLine('<a href="'+escapeHtml(url)+'" target="_blank" rel="noopener">'+escapeHtml(label)+'</a>', {gap:true, instant:true});
   }
-  return opened;
 }
 
 function printCard(){
-  // Save current state to localStorage so the print template can read it,
-  // then open the integrated print page with autoprint trigger.
-  saveCheckpoint();
-  openBookwormcardWindow('/bookwormcard/workshop/print/?autoprint=1', 'Save my wormcard as PDF');
+  if(currentState==='bypass' || !saveCheckpoint()){
+    showError('Open your draft before printing it. You can download a two-sided play card without browser storage.');
+    return;
+  }
+  openBookwormcardWindow('/bookwormcard/workshop/print/?autoprint=1', 'Print my full wormcard');
 }
 
-// Print blank questionnaire, open the print template without autoprint
-// and without data (a fresh tab would still see localStorage data, so we
-// pass ?blank=1 to skip the fill step)
 function printBlank(){
-  openBookwormcardWindow('/bookwormcard/workshop/print/?blank=1', 'Print blank wormcard');
+  openBookwormcardWindow('/bookwormcard/workshop/print/?blank=1', 'Open the blank wormcard');
 }
 
 function showPrintMenu(){
-  // ============================================================
-  // EXPORT MENU, ONE CARD. ONE BUTTON.
-  // The bookwormcard is a single artifact: the PDF. It carries
-  // every paragraph, embeds the save blob, prints natively, drops
-  // back into the game on resume, and is plain-text readable. Earlier
-  // builds spread the export across PDF/SVG/TXT/JSON which was
-  // use-case proliferation against the project's own ONE CARD
-  // frame. The blank-questionnaire option remains for the player
-  // who wants paper to fill by hand.
-  // ============================================================
-  var menu = document.createElement('div');
-  menu.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.85);z-index:300';
-  var btnStyle = 'display:block;width:100%;background:transparent;border:1px solid var(--fg-dim);color:var(--fg);padding:0.85rem 0.9rem;font-family:inherit;text-align:left;margin-bottom:0.55rem;cursor:pointer';
-  menu.innerHTML = '<div style="background:var(--bg);border:2px solid var(--fg);padding:1.6rem 1.6rem 1rem;max-width:480px;font-family:VT323,monospace">' +
-    '<div style="font-size:1.4rem;color:var(--fg);margin-bottom:0.4rem">take your wormcard</div>' +
-    '<div style="font-size:0.92rem;color:var(--fg-dim);margin-bottom:1.1rem;line-height:1.4">one card. it is your save file, your record, and your share. drop it back here anytime to resume.</div>' +
-    '<button id="print-card" style="'+btnStyle+'">' +
-      '<div style="font-size:1.05rem;color:var(--fg);font-weight:bold">your wormcard (PDF)</div>' +
-      '<div style="font-size:0.86rem;color:var(--fg-dim);margin-top:0.15rem;line-height:1.3">every paragraph, every mix, every stat. choose Save as PDF in the print window.</div>' +
-    '</button>' +
-    '<button id="print-blank" style="'+btnStyle+';opacity:0.65">' +
-      '<div style="font-size:0.95rem;color:var(--fg)">blank questionnaire</div>' +
-      '<div style="font-size:0.82rem;color:var(--fg-dim);margin-top:0.1rem">paper form for filling by hand.</div>' +
-    '</button>' +
-    '<button id="print-cancel" style="display:block;width:100%;background:transparent;border:none;color:var(--fg-dim);padding:0.4rem;font-family:inherit;font-size:0.95rem;cursor:pointer;margin-top:0.4rem">close</button>' +
-    '</div>';
-  document.body.appendChild(menu);
-  document.getElementById('print-card').onclick = function(){ document.body.removeChild(menu); printCard(); };
-  document.getElementById('print-blank').onclick = function(){ document.body.removeChild(menu); printBlank(); };
-  document.getElementById('print-cancel').onclick = function(){ document.body.removeChild(menu); };
-  menu.onclick = function(e){ if(e.target === menu) document.body.removeChild(menu); };
+  var dialog = document.getElementById('workshop-print-menu');
+  if(!dialog.open) dialog.showModal();
 }
-
 
 var SAVE_KEY = 'bb_wormcard_checkpoint_v2';
 var LEGACY_SAVE_KEYS = ['bb_wormcard_checkpoint_v3','bb_wormcard_checkpoint_v1'];
+var PREVIOUS_WORKSHOP_SAVE = 'bb_wormcard_workshop_previous_v2';
+var PRIOR_SHARED_SAVE = 'bb_wormcard_previous_v3';
+function previousWorkshopKeys(){return [PREVIOUS_WORKSHOP_SAVE,PRIOR_SHARED_SAVE];}
+var lastWorkshopSave;
 function allSaveKeys(){ return [SAVE_KEY].concat(LEGACY_SAVE_KEYS); }
+function storageMessage(message){document.getElementById('workshop-storage-status').textContent=message;}
 function saveCheckpoint(){
+  if(currentState==='bypass' || currentState==='opening') return false;
   try {
-    if (typeof assignCardId === 'function') assignCardId();
-    // Carry the computed horoscope readings inside data so the print
-    // template (and the pdf save blob) can fill the ten-tradition grid.
-    try {
-      if (horoscope && horoscope.readings) data.horoscope = horoscope.readings;
-    } catch(e){}
+    var current = localStorage.getItem(SAVE_KEY);
+    if(lastWorkshopSave!==undefined && current!==lastWorkshopSave){
+      storageMessage('A draft changed in another tab. Download your card here or reload to open the newer draft.');
+      return false;
+    }
+    assignCardId();
+    if(horoscope && horoscope.readings) data.horoscope = horoscope.readings;
     var payload = {
-      data: data,
-      currentState: currentState,
-      stateHistory: stateHistory,
-      timestamp: Date.now()
+      data: data, currentState: currentState, stateHistory: stateHistory, timestamp: Date.now(),
+      drafts: promptDrafts, editTarget: editTargetField, pendingMix: mixTemp, mixStage: mixStage
     };
-    localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+    var raw=JSON.stringify(payload);
+    localStorage.setItem(SAVE_KEY,raw);
+    lastWorkshopSave=raw;
+    return true;
   } catch(e){
-    // localStorage may be disabled, silently skip
+    storageMessage('This browser could not save the draft. Download your card before leaving.');
+    return false;
   }
 }
-function loadCheckpoint(){
-  try {
-    var keys = allSaveKeys();
-    for(var i=0;i<keys.length;i++){
-      var raw = localStorage.getItem(keys[i]);
+function loadCheckpoint(keys){
+  for(var key of keys || allSaveKeys()){
+    try {
+      var raw=localStorage.getItem(key);
       if(!raw) continue;
-      var parsed = JSON.parse(raw);
-      // Saved cards remain available until the player clears them.
-      // Migrate older cards to the current key after a successful read.
-      if(keys[i] !== SAVE_KEY){
-        try { localStorage.setItem(SAVE_KEY, JSON.stringify(parsed)); } catch(e){}
-      }
-      return parsed;
-    }
-    return null;
-  } catch(e){ return null; }
+      var parsed=JSON.parse(raw);
+      if(parsed?.modularView || parsed?.creationView || !Object.keys(parsed?.data || {}).length) continue;
+      if(validWorkshopData(parsed.data)) return {key:key,raw:raw,payload:parsed};
+    } catch(e){}
+  }
+  return null;
 }
-function clearCheckpoint(){
+function startWorkshop(){
+  var old=loadCheckpoint();
   try {
-    allSaveKeys().forEach(function(k){ localStorage.removeItem(k); });
-  } catch(e){}
+    if(old) localStorage.setItem(PREVIOUS_WORKSHOP_SAVE,old.raw);
+    lastWorkshopSave=localStorage.getItem(SAVE_KEY);
+  } catch(e){storageMessage('This browser could not keep a separate copy of the earlier draft.');}
+  data=emptyWorkshopData();
+  horoscope={readings:[],hegelianekittyTier:false};
+  promptDrafts=Object.create(null);
+  stateHistory=[];
+  mixTemp={name:'',quality:''};
+  mixStage='name';
+  editReturnTarget=null;
+  editTargetField=null;
+  transitionTo('opening');
 }
+function resumeWorkshop(previous){
+  var checkpoint=loadCheckpoint(previous?previousWorkshopKeys():undefined);
+  if(!checkpoint){storageMessage('There is no readable saved draft in this browser. You can open a saved file.');return;}
+  restoreFromSavePayload({...checkpoint.payload,type:'bb_wormcard_save'},!previous);
+}
+window.addEventListener('pagehide',function(){clearTimeout(promptSaveTimer);saveCheckpoint();});
 
 // ============================================================
 // PROGRESS PHASE LABELS, show where the player is in plain language
 // ============================================================
 var PHASES = [
   {id:'animal', label:'Animal'},
-  {id:'time', label:'Time'},
-  {id:'name', label:'Name'},
+  {id:'time', label:'Fictional calendar'},
+  {id:'name', label:'Character name'},
   {id:'story', label:'Story'},
   {id:'people', label:'People'},
   {id:'deep', label:'Deep Questions'},
@@ -2319,7 +2356,7 @@ function renderProgressDots(){
   var idx = STAGE_MAP[currentState];
   if(idx == null) idx = 0;
   var phase = PHASES[idx] || PHASES[0];
-  el.textContent = 'Phase ' + (idx + 1) + ' of ' + PHASES.length + ' · ' + phase.label;
+  el.textContent = phase.label;
 }
 
 // Append a chat line, optionally typed char-by-char
@@ -2335,15 +2372,12 @@ function appendLine(text, opts){
   var line = document.createElement('span');
   line.className = 'line' + (opts.gap?' gap':'') + (opts.cls?(' '+opts.cls):'') + (opts.question?' question':'');
   chatEl.appendChild(line);
-  if(opts.instant){
-    line.innerHTML = text;
-    if(opts.question) addEslHelperAfter(line, text);
-    scrollChatBottom();
-    return Promise.resolve();
-  }
-  return typeInto(line, text, opts.speed||30).then(function(){
-    if(opts.question) addEslHelperAfter(line, text);
-  });
+  if(opts.question) line.id = 'workshop-question-' + (++questionSerial);
+  if(!opts.instant) line.classList.add('workshop-line-in');
+  line.innerHTML = text;
+  if(opts.question) addEslHelperAfter(line, text);
+  scrollChatBottom();
+  return Promise.resolve();
 }
 
 // ============================================================
@@ -2358,6 +2392,7 @@ function showError(text){
   var last = chatEl.lastElementChild;
   if(last && last.classList && last.classList.contains('error-line')){
     last.innerHTML = text;
+    if(currentState==='bypass') storageMessage(last.textContent);
     scrollChatBottom();
     return;
   }
@@ -2365,6 +2400,7 @@ function showError(text){
   line.className = 'line gap error-line';
   line.innerHTML = text;
   chatEl.appendChild(line);
+  if(currentState==='bypass') storageMessage(line.textContent);
   scrollChatBottom();
 }
 
@@ -2388,94 +2424,44 @@ function appendGap(){
   appendLine('', { gap:true, instant:true });
 }
 
-function typeInto(el, text, charsPerSec){
-  return new Promise(function(resolve){
-    typing = true;
-    var i = 0;
-    var ms = 1000/charsPerSec;
-    var html = '';
-    function step(){
-      if(typeAbort){
-        el.innerHTML = text;
-        scrollChatBottom();
-        typeAbort = false;
-        typing = false;
-        resolve();
-        return;
-      }
-      if(i>=text.length){
-        typing = false;
-        resolve();
-        return;
-      }
-      // handle html entities atomically
-      if(text[i]==='&'){
-        var end = text.indexOf(';',i);
-        if(end>0 && end-i<8){html += text.slice(i,end+1); i = end+1;}
-        else {html += text[i]; i++;}
-      } else {
-        html += text[i]; i++;
-      }
-      el.innerHTML = html;
-      scrollChatBottom();
-      setTimeout(step, ms);
-    }
-    step();
-  });
-}
-
-function pause(ms){
-  return new Promise(function(resolve){
-    var t = setTimeout(resolve, ms);
-    // allow keypress to skip
-    var skip = function(){clearTimeout(t);typeAbort=false;resolve();document.removeEventListener('keydown',skip);};
-    document.addEventListener('keydown',skip,{once:true});
-  });
-}
-
-// Handle skipping typing animation: any keypress during typing finishes line instantly
-document.addEventListener('keydown', function(e){
-  if(typing && (e.key==='Enter' || e.key===' ' || e.key==='Escape')){
-    typeAbort = true;
-    e.preventDefault();
-  }
-});
-
-// Prefers-reduced-motion: skip all typing animations
-if(document.documentElement.dataset.motion === 'calm' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
-  var origAppend = appendLine;
-  appendLine = function(text, opts){
-    opts = opts || {};
-    opts.instant = true;
-    return origAppend(text, opts);
-  };
-}
-
 // ============================================================
 // INPUT MANAGEMENT
 // ============================================================
+var workshopStateFields = {
+  handle:'handle', email:'email', year:'birthYear', month:'birthMonth', day:'birthDay',
+  hour:'birthHour', minute:'birthMinute', place:'birthPlace', 'mix-synthesis':'mixSynthesis',
+  'wormhole-1':'backstory', 'wormhole-2':'motivation', 'wormhole-bond':'bond',
+  'wormhole-ideal':'ideal', 'wormhole-fear':'fear', 'wormhole-flaw':'flaw',
+  'wormhole-secret':'secret', 'wormhole-pivotal':'pivotalEvent', wildcard:'wildcard'
+};
+var workshopCalendarStates = ['year','month','day','hour','minute','place'];
+
+function stateField(state){
+  return workshopStateFields[state] || state.replace(/^(?:deep|stamp)-/, '');
+}
+
 function setPrompt(hint, multiline){
-  inputEl.value = '';
+  if(multiline) swapToTextarea();
+  else swapToInput();
+  var old = data[stateField(currentState)];
+  inputEl.value = Object.prototype.hasOwnProperty.call(promptDrafts,currentState) ? promptDrafts[currentState]
+    : (typeof old==='string'||typeof old==='number') ? String(old) : '';
   var wcEl = document.getElementById('word-count');
   if(wcEl){ wcEl.classList.remove('visible','med','high','epic'); wcEl.textContent = ''; }
-  if(multiline){
-    inputEl.tagName === 'TEXTAREA' || swapToTextarea();
-  } else {
-    inputEl.tagName === 'INPUT' || swapToInput();
-  }
   hint = simplifyPromptHint(hint);
-  if(hint){
-    placeholderEl.textContent = hint;
-    placeholderEl.classList.add('visible');
-  } else {
-    placeholderEl.classList.remove('visible');
-    placeholderEl.textContent = '';
-  }
-  inputEl.setAttribute('aria-label', 'Bookwormcard response' + (hint ? ': ' + hint : ''));
-  inputEl.focus({preventScroll:true});
+  placeholderEl.textContent = hint || '';
+  placeholderEl.classList.toggle('visible', !!hint && !inputEl.value);
+  var question = Array.from(chatEl.querySelectorAll('.question')).pop();
+  inputEl.setAttribute('aria-label', 'Your answer');
+  inputEl.setAttribute('aria-describedby', 'placeholder-hint');
+  if(question && currentState!=='bypass'&&currentState!=='review') inputEl.setAttribute('aria-labelledby',question.id);
+  else inputEl.removeAttribute('aria-labelledby');
+  if(menuEl.classList.contains('visible') && inputEl.value) filterMenu(inputEl.value.toLowerCase().trim());
+  if(!['bypass','review','edit-pick','animal'].includes(currentState)) inputEl.focus({preventScroll:true});
 }
 
 function swapToTextarea(){
+  if(inputEl.tagName === 'TEXTAREA') return;
   var newEl = document.createElement('textarea');
   newEl.id = 'user-input';
   newEl.className = 'multiline';
@@ -2504,132 +2490,71 @@ function attachInputHandler(){
   configureMenuInput(inputEl);
   inputEl.addEventListener('keydown', handleInputKey);
   inputEl.addEventListener('input', handleInputChange);
-  inputEl.focus({preventScroll:true});
 }
 
-function handleInputKey(e){
-  // ============================================================
-  // ANIMAL ARROW CYCLING, handle FIRST, before any other gate.
-  // The typing gate that follows would block arrow presses during
-  // the 1-2 second typewriter for "first: pick your animal."; some
-  // players press arrows during that window and saw no response.
-  // Cycling has no dependency on typing being done, handle it
-  // unconditionally when the conditions are right.
-  // ============================================================
-  if(currentState === 'animal' && (!inputEl || inputEl.value === '') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')){
-    if(menuEl && menuEl.classList.contains('visible')) {
-      // menu is up, let menu navigation handle it below
-    } else {
-      e.preventDefault();
-      var totalA = animalCycleList.length + 1;
-      if(totalA <= 1) return;
-      if(e.key === 'ArrowRight'){
-        animalCycleIndex = (animalCycleIndex + 1) % totalA;
-      } else {
-        animalCycleIndex = (animalCycleIndex - 1 + totalA) % totalA;
-      }
-      renderAnimalCyclePreview();
-      return;
-    }
+function moveAnimal(delta){
+  if(currentState!=='animal' || !animalCycleList.length) return;
+  var total = animalCycleList.length + 1;
+  chooseAnimalPosition((animalCycleIndex + delta + total) % total);
+}
+
+function chooseAnimalPosition(index){
+  animalCycleIndex = index;
+  inputEl.value = '';
+  delete promptDrafts.animal;
+  handleInputChange();
+  renderAnimalCyclePreview();
+}
+
+function submitWorkshopAnswer(){
+  var raw = inputEl.value;
+  var input = raw.trim();
+  if(currentState==='doorway'&&!input){runWorkshopAnswer('deeper','deeper');return;}
+  if(menuEl.classList.contains('visible') && !/^(skip|back|why|\?|static|finish|exit|quit|done|enough)$/i.test(input)){
+    if(!menuSelect()) showError('Choose one of the matching options or skip this question.');
+    return;
   }
-  if(typing)return; // wait until typing finishes (for non-animal-arrow keys)
+  runWorkshopAnswer(input, raw);
+}
+
+function runWorkshopAnswer(input, raw){
+  clearTimeout(promptSaveTimer);
+  var previous = currentState;
+  if(window.Tamagotchi && !/^(why|back|static|\?)$/i.test(input)) window.Tamagotchi.reactToFeed(raw);
+  handleAdvance(input, raw);
+  if(previous!==currentState && !/^(why|back|finish|exit|quit|done|enough)$/i.test(input)){
+    delete promptDrafts[previous];
+    saveCheckpoint();
+  } else if(previous!=='bypass') saveCheckpoint();
+}
+
+function handleInputKey(event){
+  if(event.isComposing || event.keyCode===229 || event.defaultPrevented || event.repeat) return;
+  var key=event.key;
   if(menuEl.classList.contains('visible')){
-    if(e.key==='ArrowDown'){
-      e.preventDefault();
-      menuMove(1);
-      return;
-    } else if(e.key==='ArrowUp'){
-      e.preventDefault();
-      menuMove(-1);
-      return;
-    } else if(e.key==='Enter'){
-      e.preventDefault();
-      menuSelect();
-      return;
-    } else if(e.key==='Escape'){
-      e.preventDefault();
-      menuClose();
-      return;
-    }
-  } else {
-    // ANIMAL CYCLE PICKER, arrows cycle through worm + burrowing animals.
-    // Only fires when in the animal state and the input is empty (so kids
-    // can still type a slug directly to jump to a specific animal).
-    if(currentState === 'animal' && inputEl.value === '' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')){
-      e.preventDefault();
-      var total = animalCycleList.length + 1;  // +1 for worm at index 0
-      if(total <= 1) return;  // animals not loaded yet
-      if(e.key === 'ArrowRight'){
-        animalCycleIndex = (animalCycleIndex + 1) % total;
-      } else {
-        animalCycleIndex = (animalCycleIndex - 1 + total) % total;
-      }
-      renderAnimalCyclePreview();
-      return;
-    }
-    // No menu open, up-arrow goes back to previous question
-    if(e.key==='ArrowUp' && inputEl.value === '' && stateHistory.length > 0){
-      e.preventDefault();
-      var prev = stateHistory.pop();
-      if(prev && STATES[prev]){
-        // Preserve any existing data, DO NOT erase
-        var fieldMap = {
-          handle:'handle', email:'email', year:'birthYear', month:'birthMonth',
-          day:'birthDay', hour:'birthHour', minute:'birthMinute', place:'birthPlace',
-          'wormhole-1':'backstory','wormhole-2':'motivation',
-          'wormhole-bond':'bond','wormhole-ideal':'ideal',
-          'wormhole-fear':'fear','wormhole-flaw':'flaw',
-          'wormhole-secret':'secret','wormhole-pivotal':'pivotalEvent',
-          wildcard:'wildcard',
-          // 13 deep-question fields (build 5)
-          'deep-trait_unlearned':'trait_unlearned',
-          'deep-trait_avoided':'trait_avoided',
-          'deep-trait_surfacing':'trait_surfacing',
-          'deep-cognition':'cognition',
-          'deep-belief_loud':'belief_loud',
-          'deep-belief_quiet':'belief_quiet',
-          'deep-belief_doubted':'belief_doubted',
-          'deep-dilemma_friend':'dilemma_friend',
-          'deep-dilemma_stranger':'dilemma_stranger',
-          'deep-dilemma_witness':'dilemma_witness',
-          'deep-teach_short':'teach_short',
-          'deep-teach_long':'teach_long',
-          'deep-face_after':'face_after',
-          // 5 stampcard fields (build 12)
-          'stamp-driving_principles':'driving_principles',
-          'stamp-tuesday_mundane':'tuesday_mundane',
-          'stamp-register_shift':'register_shift',
-          'stamp-idiolect_marker':'idiolect_marker',
-          'stamp-unique_knowledge':'unique_knowledge'
-        };
-        var dataKey = fieldMap[prev];
-        if(dataKey && data[dataKey]){
-          appendLine('<span class="quiet">going back. previous answer kept: <span class="answer">'+escapeHtml(String(data[dataKey]))+'</span></span>', {gap:true, instant:true});
-          appendLine('<span class="quiet">type a new answer to overwrite, or press up again to go further back.</span>', {gap:true, instant:true});
-        }
-        currentState = prev;
-        window.dispatchEvent(new CustomEvent('bookwormcard-statechange'));
-        renderProgressDots();
-        saveCheckpoint();
-        STATES[prev].enter();
-      }
-      return;
-    }
+    if(key==='ArrowUp'||key==='ArrowDown'){event.preventDefault();menuMove(key==='ArrowDown'?1:-1);return;}
+    if(key==='Escape'){event.preventDefault();menuClose();return;}
+  } else if(currentState==='animal' && !inputEl.value && (key==='ArrowLeft'||key==='ArrowRight')){
+    event.preventDefault();
+    moveAnimal(key==='ArrowRight'?1:-1);
+    return;
+  } else if(key==='ArrowUp' && !inputEl.value && inputEl.tagName!=='TEXTAREA' && stateHistory.length){
+    event.preventDefault();
+    goBack();
+    return;
   }
-  if(e.key==='Enter' && !e.shiftKey){
-    e.preventDefault();
-    var raw = inputEl.value;
-    var trimmed = raw.trim();
-    // Throw a piece of food across the box on every Enter. The feed
-    // visual is decoupled from validity. Pressing Enter is the act of
-    // feeding the creature, it happens whether the answer turns out
-    // to be valid, a skip, an error, or an empty submit.
-    if(window.Tamagotchi) window.Tamagotchi.reactToFeed(raw);
-    handleAdvance(trimmed, raw);
+  if(key==='Enter' && (inputEl.tagName!=='TEXTAREA'||event.ctrlKey||event.metaKey) && !event.shiftKey){
+    event.preventDefault();
+    submitWorkshopAnswer();
   }
 }
 
 function handleInputChange(){
+  if(currentState!=='bypass' && currentState!=='review' && currentState!=='edit-pick'){
+    promptDrafts[currentState]=inputEl.value;
+    clearTimeout(promptSaveTimer);
+    promptSaveTimer=setTimeout(saveCheckpoint,240);
+  }
   // The creature no longer reacts per-keystroke. The previous behaviour
   // claimed the worm was "eating" while the player was still composing
   // an answer. Feeding now fires only on Enter via reactToFeed below.
@@ -2720,83 +2645,36 @@ attachInputHandler();
 // the player is not in the animal state, so the player learns by
 // reading the bar that the arrows are scoped to that one phase.
 // ============================================================
-(function wireTouchBar(){
-  var bar = document.getElementById('touch-bar');
-  if(!bar) return;
-  function syncAnimalButtons(){
-    var inAnimal = currentState === 'animal';
-    var prev = bar.querySelector('.tb-prev');
-    var next = bar.querySelector('.tb-next');
-    if(prev) prev.style.opacity = inAnimal ? '1' : '0.35';
-    if(next) next.style.opacity = inAnimal ? '1' : '0.35';
+var touchBar = document.getElementById('touch-bar');
+function syncWorkshopControls(){
+  var isPlaying = !['bypass','opening','review','edit-pick','submitting','complete'].includes(currentState);
+  touchBar.hidden = !isPlaying;
+  touchBar.querySelector('.tb-prev').hidden = currentState!=='animal';
+  touchBar.querySelector('.tb-next').hidden = currentState!=='animal';
+  touchBar.querySelector('.tb-back').disabled = !stateHistory.length && !editReturnTarget;
+  document.getElementById('workshop-animal-picker').hidden = currentState!=='animal';
+  touchBar.querySelector('[data-action="open-calendar"]').hidden = currentState!=='wormhole-1'||!!editReturnTarget;
+  touchBar.querySelector('[data-action="leave-calendar"]').hidden = !workshopCalendarStates.includes(currentState)||!!editReturnTarget;
+  document.getElementById('workshop-review').hidden = currentState!=='review';
+  document.getElementById('workshop-edit-panel').hidden = currentState!=='edit-pick';
+  document.body.classList.toggle('workshop-reviewing',currentState==='review'||currentState==='edit-pick');
+  if(currentState==='review'){
+    var pending = promptDrafts[stateHistory[stateHistory.length-1]];
+    document.getElementById('workshop-pending').hidden = !pending?.trim();
+    document.querySelectorAll('[data-play-field]').forEach(function(field){field.value=data[field.dataset.playField]||'';});
   }
-  syncAnimalButtons();
-  window.addEventListener('bookwormcard-statechange', syncAnimalButtons);
-  bar.addEventListener('click', function(e){
-    var btn = e.target.closest('.tb-btn');
-    if(!btn) return;
-    var action = btn.getAttribute('data-action');
-    if(inputEl) inputEl.focus({preventScroll:true});
-    if(action === 'prev-animal' || action === 'next-animal'){
-      if(currentState !== 'animal') return;
-      var total = (animalCycleList.length || 0) + 1;
-      if(total <= 1) return;
-      if(action === 'next-animal'){
-        animalCycleIndex = (animalCycleIndex + 1) % total;
-      } else {
-        animalCycleIndex = (animalCycleIndex - 1 + total) % total;
-      }
-      renderAnimalCyclePreview();
-      return;
-    }
-    if(action === 'back'){
-      if(window.Tamagotchi) window.Tamagotchi.reactToFeed('back');
-      handleAdvance('back', 'back');
-      return;
-    }
-    if(action === 'skip'){
-      if(window.Tamagotchi) window.Tamagotchi.reactToFeed('skip');
-      handleAdvance('skip', 'skip');
-      return;
-    }
-    if(action === 'why'){
-      handleAdvance('why', 'why');
-      return;
-    }
-    if(action === 'finish'){
-      if(window.Tamagotchi) window.Tamagotchi.reactToFeed('finish');
-      handleAdvance('finish', 'finish');
-      return;
-    }
-    if(action === 'enter'){
-      var raw = inputEl ? inputEl.value : '';
-      var trimmed = raw.trim();
-      if(window.Tamagotchi) window.Tamagotchi.reactToFeed(raw);
-      handleAdvance(trimmed, raw);
-      return;
-    }
-  });
-})();
-
-// Document-level fallback for animal-phase arrow cycling.
-// If for any reason the input loses focus (player clicks the page,
-// browser quirks, etc.), arrow keys still cycle the picker.
-// No `typing` gate here either, cycling is independent of any
-// in-flight typewriter animation.
-document.addEventListener('keydown', function(e){
-  if(currentState !== 'animal') return;
-  if(inputEl && inputEl.value && inputEl.value.length > 0) return;
-  if(menuEl && menuEl.classList.contains('visible')) return;
-  if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  e.preventDefault();
-  var total = animalCycleList.length + 1;
-  if(total <= 1) return;
-  if(e.key === 'ArrowRight'){
-    animalCycleIndex = (animalCycleIndex + 1) % total;
-  } else {
-    animalCycleIndex = (animalCycleIndex - 1 + total) % total;
-  }
-  renderAnimalCyclePreview();
+}
+window.addEventListener('bookwormcard-statechange', syncWorkshopControls);
+touchBar.addEventListener('click', function(event){
+  var button = event.target.closest('button[data-action]');
+  if(!button || button.disabled) return;
+  var action = button.dataset.action;
+  if(action==='prev-animal'){moveAnimal(-1);return;}
+  if(action==='next-animal'){moveAnimal(1);return;}
+  if(action==='open-calendar'){transitionTo('year');return;}
+  if(action==='leave-calendar'){returnFromCalendar();return;}
+  if(action==='enter'){submitWorkshopAnswer();return;}
+  runWorkshopAnswer(action, action);
 });
 
 // ============================================================
@@ -2807,6 +2685,10 @@ function menuOptionId(index){
 }
 function configureMenuInput(el){
   if(!el || el.tagName !== 'INPUT') return;
+  if(!menuEl.classList.contains('visible')){
+    ['role','aria-autocomplete','aria-haspopup','aria-controls','aria-expanded','aria-activedescendant'].forEach(function(name){el.removeAttribute(name);});
+    return;
+  }
   el.setAttribute('role','combobox');
   el.setAttribute('aria-autocomplete','list');
   el.setAttribute('aria-haspopup','listbox');
@@ -2847,13 +2729,14 @@ function showMenu(items, breadcrumb){
   menuBreadcrumb = breadcrumb || '';
   renderMenu();
   menuEl.classList.add('visible');
+  configureMenuInput(inputEl);
   setMenuExpanded(true);
   syncMenuSelection();
 }
 function menuClose(){
   menuEl.classList.remove('visible');
   menuEl.removeAttribute('aria-activedescendant');
-  setMenuExpanded(false);
+  configureMenuInput(inputEl);
   menuItems = [];
   menuBreadcrumb = '';
   menuEl.innerHTML = '';
@@ -2931,7 +2814,7 @@ function filterMenu(q){
   menuEl.querySelectorAll('.menu-item').forEach(function(el){
     var idx = parseInt(el.getAttribute('data-index'), 10);
     var item = menuItems[idx];
-    if(item && (item.label.toLowerCase().indexOf(q)>=0 || (item.searchKey||'').toLowerCase().indexOf(q)>=0)){
+    if(item && (item.label.toLowerCase().indexOf(q)>=0 || (item.searchKey||'').toLowerCase().indexOf(q)>=0 || String(item.value)===q || (/^\d+$/.test(q)&&String(item.value)===String(Number(q))))){
       el.classList.remove('hidden');
     } else {
       el.classList.add('hidden');
@@ -2943,13 +2826,14 @@ function filterMenu(q){
 function menuSelect(){
   if(menuItems.length===0)return;
   var el = menuEl.querySelector('.menu-item.selected:not(.hidden)') || menuEl.querySelector('.menu-item:not(.hidden)');
-  if(!el)return;
+  if(!el)return false;
   var idx = parseInt(el.getAttribute('data-index'), 10);
   var item = menuItems[idx];
   menuClose();
   inputEl.value = '';
   placeholderEl.classList.remove('visible');
-  handleAdvance(item.value, item.label);
+  runWorkshopAnswer(item.value, item.label);
+  return true;
 }
 
 // ============================================================
@@ -3187,13 +3071,13 @@ function buildPlaintextCard(){
 // HOROSCOPE RECALC (after each birth-data answer)
 // ============================================================
 function recalcHoroscope(){
-  if(!data.birthYear)return;
-  horoscope = window.PolymythHoroscope.readAll({
+  if(!data.birthYear){horoscope={readings:[],hegelianekittyTier:false};delete data.horoscope;return;}
+  horoscope = window.PolymythHoroscope?.readAll({
     year:data.birthYear, month:data.birthMonth, day:data.birthDay,
     hour:data.birthHour===''?null:data.birthHour,
     minute:data.birthMinute===''?null:data.birthMinute,
     place:data.birthPlace||null
-  });
+  }) || {readings:[],hegelianekittyTier:false};
 }
 
 // ============================================================
@@ -3229,48 +3113,18 @@ function showAnimalCycleLine(text){
 // Updates the tamagotchi sprite. Also bounces the prompt label so the
 // player has clear feedback that the arrow press registered.
 function renderAnimalCyclePreview(){
-  // Visual feedback in the tamagotchi
-  if(animalCycleIndex === 0){
-    if(window.Tamagotchi){
-      window.Tamagotchi.updateState({animal: null});
-    }
-    setPrompt('← → to browse · enter to choose');
-    showAnimalCycleLine('<span class="quiet">browsing:</span> <span class="answer">the worm</span> <span class="quiet">· press → to see the others, ← to go back. enter to choose.</span>');
-    if(inputEl && typeof inputEl.focus === 'function') inputEl.focus({preventScroll:true});
-    return;
-  }
   var animal = animalCycleList[animalCycleIndex - 1];
-  if(!animal) return;
-  if(window.Tamagotchi){
-    window.Tamagotchi.updateState({animal: animal.slug});
-  }
-  // Show the animal name in the prompt placeholder so the player sees
-  // exactly which one they have selected at any moment.
-  setPrompt(animal.name.toLowerCase() + '  ·  ← → to browse  ·  enter to choose');
-  // Brief visual pulse on the prompt so the change is felt
-  var ph = document.getElementById('placeholder-hint');
-  if(ph){
-    ph.classList.remove('cycle-pulse');
-    void ph.offsetWidth;
-    ph.classList.add('cycle-pulse');
-  }
-  // Update the chat status line so the player sees the cycle land
-  // somewhere obvious. The status line is REPLACED (not appended) so
-  // 38 arrow presses do not produce 38 chat lines of clutter.
-  var emoji = (typeof ANIMAL_EMOJI !== 'undefined' && ANIMAL_EMOJI[animal.slug]) ? (ANIMAL_EMOJI[animal.slug] + ' ') : '';
-  showAnimalCycleLine('<span class="quiet">browsing:</span> <span class="answer">' + emoji + escapeHtml(animal.name.toLowerCase()) + '</span> <span class="quiet">· ' + (animalCycleIndex) + ' of ' + animalCycleList.length + ' · enter to choose, ← → to keep browsing.</span>');
-  // Defensive re-focus, if the player clicked away during the intro
-  // and the input lost focus, the inputEl-level keydown handler would
-  // stop firing. The document-level fallback at line ~2420 still
-  // works, but re-focusing the input ensures both handlers stay live.
-  if(inputEl && typeof inputEl.focus === 'function') inputEl.focus({preventScroll:true});
+  document.getElementById('workshop-animal').selectedIndex = animalCycleIndex;
+  window.Tamagotchi?.updateState({animal: animal?.slug || null});
+  if(animal) showAnimalCycleLine('<span class="answer">'+escapeHtml(animal.name)+'</span> <span class="quiet">'+escapeHtml(animal.writeup)+'</span>');
+  else chatEl.querySelector('.animal-cycle-line')?.remove();
 }
 
 // Lock in the animal at the current cycle position. Worm position
 // shows a hint instead of advancing, the animal phase is required.
 function commitAnimalCycle(){
   if(animalCycleIndex === 0){
-    showError('<span class="err">browse with ← → first. pick an animal to keep going.</span>');
+    showError('<span class="err">Use the arrows to choose an animal, or skip this question.</span>');
     return;
   }
   var animal = animalCycleList[animalCycleIndex - 1];
@@ -3301,188 +3155,56 @@ function commitAnimalCycle(){
   appendLine('<span class="answer">you are a '+prefix+animal.name.toLowerCase()+'.</span>', {gap:false, instant:true});
   appendLine('<span class="quiet">'+escapeHtml(animal.writeup)+'</span>', {gap:true, instant:true});
   renderCardPreview();
-  transitionTo('year');
+  transitionTo('wormhole-1');
+}
+
+function returnFromCalendar(){
+  transitionTo(data.handle||stateHistory.includes('wormhole-1') ? 'wormhole-1' : 'handle');
 }
 
 var STATES = {
 
   bypass: {
     enter: function(){
-      var self = this;
-      promptArrow.classList.add('thinking');
       var checkpoint = loadCheckpoint();
-      var hasCheckpoint = checkpoint && checkpoint.data && checkpoint.data.handle;
-      Promise.resolve()
-        .then(function(){
-          if(hasCheckpoint){
-            return appendLine('we left off with <span class="system">^'+escapeHtml(checkpoint.data.handle)+'</span>.', {gap:false});
-          }
-          return appendLine('you are about to make a wormcard for a reading game.', {gap:false, cls:'system'});
-        })
-        .then(function(){
-          if(hasCheckpoint){
-            return appendLine('type <span class="system">resume</span> to pick up where you left off.', {gap:false});
-          }
-          return appendLine('the card turns your answers into a character you can bring inside a book-world.', {gap:false});
-        })
-        .then(function(){
-          if(hasCheckpoint){
-            return appendLine('or press <span class="system">enter</span> on empty to start fresh.', {gap:true});
-          }
-          return appendLine('answer what you can. skip what you want. only the animal is required.', {gap:false});
-        })
-        .then(function(){
-          if(hasCheckpoint){
-            return Promise.resolve();
-          }
-          return appendLine('press <span class="system">enter</span> when you are ready.', {gap:true});
-        })
-        .then(function(){
-          promptArrow.classList.remove('thinking');
-          if(hasCheckpoint){
-            setPrompt('resume · or enter for new', true);
-          } else {
-            setPrompt('press enter to begin', true);
-          }
-        });
+      document.getElementById('resume-workshop').hidden = !checkpoint;
+      document.getElementById('restore-workshop').hidden = !loadCheckpoint(previousWorkshopKeys());
+      document.getElementById('start-wormcard').textContent = checkpoint ? 'Start another character' : 'Start a character';
+      setPrompt(checkpoint ? 'Type resume to continue your draft' : 'Press Enter to begin', true);
     },
     advance: function(input, raw){
-      var lower = (input||'').toLowerCase().trim();
-      var checkpoint = loadCheckpoint();
-      var hasCheckpoint = checkpoint && checkpoint.data && checkpoint.data.handle;
-      // PDF shortcut, open the blank questionnaire in a new tab
-      // Power-user shortcut, kept available but no longer surfaced in the intro
-      if(lower === 'pdf' || lower === 'blank' || lower === 'skip game' || lower === 'questionnaire'){
-        appendLine('<span class="answer">'+escapeHtml(lower)+'</span>', {gap:true});
-        appendLine('<span class="system">opening blank wormcard.</span> fill it on paper or in your reader. drop it back in any time to resume.', {gap:true, instant:true});
-        printBlank();
-        if(hasCheckpoint){
-          setPrompt('resume · or enter for new', true);
-        } else {
-          setPrompt('press enter to begin', true);
-        }
-        return;
-      }
-      if(lower === 'resume' && hasCheckpoint){
-        Object.assign(data, checkpoint.data);
-        if(!data.stats) data.stats = {};
-        if(!data.mixes) data.mixes = [];
-        // Backfill character state fields for older checkpoints
-        if(!data.quirks) data.quirks = {};
-        if(typeof data.xp !== 'number') data.xp = 0;
-        if(typeof data.hp !== 'number') data.hp = 100;
-        if(typeof data.hpPotionsUsed !== 'number') data.hpPotionsUsed = 0;
-        if(!Array.isArray(data.qualityHistory)) data.qualityHistory = [];
-        if(!data.tier) data.tier = window.DepthEngine ? window.DepthEngine.tierFor(data.xp) : 'worm';
-        appendLine('<span class="system">resumed</span>: ^'+escapeHtml(data.handle), {gap:true});
-        recalcHoroscope();
-        renderCardPreview();
-        syncTamagotchi();
-        // Resume at last state if it makes sense
-        document.body.classList.remove('bypass-mode');
-        markWormcardStarted();
-        var resumeState = checkpoint.currentState;
-        if(resumeState && STATES[resumeState] && resumeState !== 'bypass' && resumeState !== 'submitting'){
-          currentState = resumeState;
-          window.dispatchEvent(new CustomEvent('bookwormcard-statechange'));
-          STATES[resumeState].enter();
-        } else {
-          transitionTo('review');
-        }
-        return;
-      }
-      if(!raw || !raw.trim()){
-        clearCheckpoint();
-        transitionTo('opening');
-      } else {
-        var parsed = parseCard(raw);
-        if(parsed){
-          Object.assign(data, parsed.data);
-          if(!data.stats) data.stats = {};
-          if(!data.mixes) data.mixes = [];
-          // Backfill character state fields for older pasted cards
-          if(!data.quirks) data.quirks = {};
-          if(typeof data.xp !== 'number') data.xp = 0;
-          if(typeof data.hp !== 'number') data.hp = 100;
-          if(typeof data.hpPotionsUsed !== 'number') data.hpPotionsUsed = 0;
-          if(!Array.isArray(data.qualityHistory)) data.qualityHistory = [];
-          if(!data.tier) data.tier = window.DepthEngine ? window.DepthEngine.tierFor(data.xp) : 'worm';
-          appendLine('<span class="system">card loaded</span>: ^'+escapeHtml(data.handle), {gap:true});
-          recalcHoroscope();
-          renderCardPreview();
-          syncTamagotchi();
-            transitionTo('review');
-        } else {
-          // Player typed something we don't recognize.
-          // Tell them clearly what to do, different message based on whether
-          // a checkpoint exists (returning vs first-time).
-          if(hasCheckpoint){
-            showError('try <span class="system">resume</span> to continue, or press <span class="system">enter</span> on empty input to start fresh.');
-          } else {
-            showError('press <span class="system">enter</span> with the input empty to begin.');
-          }
-        }
-      }
+      var command = input.toLowerCase();
+      if(command==='resume') return resumeWorkshop();
+      if(['pdf','blank','skip game','questionnaire'].includes(command)) return printBlank();
+      if(!input) return startWorkshop();
+      var parsed = parseCard(raw);
+      if(parsed && restoreFromSavePayload({...parsed,type:'bb_wormcard_save'})) return;
+      showError('Choose Start a character or Continue my draft. You can also open a saved wormcard.');
     }
   },
 
   opening: {
     enter: function(){
-      promptArrow.classList.add('thinking');
-      placeholderEl.classList.remove('visible');
-      var seq = [
-        ['first, we make the wormcard.', {speed:32, cls:'system'}],
-        ['this is your character card for playing inside a book, poem, story, article, or scene.', {speed:32}],
-        ['after the card is saved, give it to the Dimensional Master. the teacher runs the table and keeps the record of what changes.', {speed:32}],
-        ['the helper opens the text-world. you choose actions. you use evidence from the text. the world responds.', {speed:32, gap:true}],
-        ['this card has four easy starting parts.', {speed:32}],
-        ['a burrowing animal. a date and place. a name. a few story answers.', {speed:32}],
-        ['you can skip most questions. only the animal is required.', {speed:32, gap:true}],
-        ['start with the animal.', {speed:30, cls:'system'}]
-      ];
-      var p = Promise.resolve();
-      seq.forEach(function(item){
-        p = p.then(function(){return appendLine(item[0], item[1]);});
-      });
-      p.then(function(){
-        promptArrow.classList.remove('thinking');
-        transitionTo('animal');
-      });
+      transitionTo('handle');
     },
     advance: function(){}
   },
 
   animal: {
     enter: function(){
-      appendLine('first: pick your animal.', {gap:false, question:true, cls:'system'});
-      appendLine('<span class="quiet">arrow through them. one will feel right. press enter when it does.</span>', {gap:true, instant:true});
-      // Initialize the cycle picker. Position 0 = the worm (default).
-      // Positions 1..N = the burrowing animals.
-      animalCycleIndex = 0;
+      appendLine('Which burrowing animal do you want to play?', {gap:false, question:true, cls:'system'});
       animalCycleList = (window.BurrowingAnimals || []).slice();
-      // Loud diagnostic if the animal list never loaded, almost always
-      // means the player opened bb/index.html standalone without its
-      // sibling JS files (burrowing-animals.js etc.). The picker would
-      // silently no-op without this check.
+      var chosen = animalCycleList.findIndex(function(animal){return animal.slug===data.animal;});
+      animalCycleIndex = chosen + 1;
       if(animalCycleList.length === 0){
-        showError('<span class="err">animal list failed to load. you may be viewing this file alone, load it from /bookwormcard/ on the deployed site instead.</span>');
-        setPrompt('animal data missing');
+        showError('The animal list could not load. Choose Skip prompt to continue your story.');
         return;
       }
-      setPrompt('← → to browse · enter to choose');
-      // Render the position-0 preview RIGHT NOW so the player sees
-      // the picker is alive. Without this initial call, animal.enter
-      // sets up the list but produces no visual confirmation that
-      // arrow input would do anything. Position 0 is the worm
-      // (default), no animal selected, but the prompt placeholder
-      // updates and the chat-status-line below reassures the player.
+      var picker = document.getElementById('workshop-animal');
+      picker.replaceChildren(new Option('Choose an animal',''), ...animalCycleList.map(function(animal){return new Option(animal.name,animal.slug);}));
+      setPrompt('You can also type the animal’s name here.');
       renderAnimalCyclePreview();
-      // Append a STATUS LINE in the chat that gets replaced (not
-      // appended) on each subsequent arrow press. Strong, visible,
-      // unmistakable feedback that arrow keys are working, the
-      // tamagotchi sprite update and the placeholder text change
-      // were too subtle for some players to notice.
-      showAnimalCycleLine('press ← or → to browse the animals.');
+      picker.focus({preventScroll:true});
     },
     advance: function(input){
       // UNIVERSAL SKIP (Saul-directed 2026-06-05): every question is
@@ -3492,7 +3214,7 @@ var STATES = {
         data.animal = '';
         appendLine('<span class="answer quiet">skipped</span>',{gap:true});
         renderCardPreview();
-        transitionTo('year');
+        transitionTo('wormhole-1');
         return;
       }
 
@@ -3500,13 +3222,13 @@ var STATES = {
       // (kept as an escape hatch for kids who know what they want).
       var slug = (input || '').toLowerCase().trim();
       if(slug){
-        var direct = animalCycleList.find(function(a){return a.slug===slug;});
+        var direct = animalCycleList.find(function(a){return a.slug===slug || a.name.toLowerCase()===slug;});
         if(direct){
           animalCycleIndex = animalCycleList.indexOf(direct) + 1;
           renderAnimalCyclePreview();
           return commitAnimalCycle();
         }
-        showError('<span class="err">use ← → to browse, then enter to choose.</span>');
+        showError('Choose an animal from the list or type its full name.');
         return;
       }
       // Empty enter, commit current selection
@@ -3516,12 +3238,8 @@ var STATES = {
 
   handle: {
     enter: function(){
-      // Section opener, fires only first time entering handle
-      if(!data.handle){
-        appendLine('anchored. now we name you.', {gap:true, instant:true, cls:'system'});
-      }
-      appendLine('what should i call you?', {gap:false, question:true});
-      setPrompt('letters numbers _ -  no spaces');
+      appendLine('What is your character’s name?', {gap:false, question:true});
+      setPrompt('Enter an invented name, or choose Skip prompt.');
     },
     advance: function(input){
       // UNIVERSAL SKIP (Saul-directed 2026-06-05): every question is
@@ -3531,13 +3249,12 @@ var STATES = {
         data.handle = '';
         appendLine('<span class="answer quiet">skipped</span>',{gap:true});
         renderCardPreview();
-        transitionTo('email');
+        transitionTo(data.animal?'wormhole-1':'animal');
         return;
       }
 
-      if(!input){showError('<span class="err">handle required.</span>');return;}
-      if(!/^[A-Za-z0-9_-]+$/.test(input)){
-        showError('<span class="err">letters numbers _ - only.</span>');return;
+      if(!input || input.length>80 || /[\u0000-\u001f\u007f]/.test(input)){
+        showError('Enter a name of up to 80 characters, or choose Skip prompt.');return;
       }
       data.handle = input;
       var emoji = ANIMAL_EMOJI[data.animal]||'';
@@ -3545,15 +3262,14 @@ var STATES = {
       appendLine('<span class="answer">'+prefix+'^'+escapeHtml(input)+'</span>', {gap:false});
       showReaction('handle', input);
       renderCardPreview();
-      transitionTo('email');
+      transitionTo(data.animal?'wormhole-1':'animal');
     }
   },
 
   email: {
     enter: function(){
-      appendLine('what email should the card carry?', {gap:false, question:true});
-      appendLine('<span class="quiet">optional. it rides inside the saved card so a future session can find you. nothing is mailed to it. type skip to leave it off.</span>', {gap:false, instant:true});
-      setPrompt('email · skip');
+      appendLine('Do you want an email on the full workshop save? You can skip this to keep it private.', {gap:false, question:true});
+      setPrompt('Enter an email address, or choose Skip.');
     },
     advance: function(input){
       if(!input || input.toLowerCase()==='skip'){
@@ -3576,13 +3292,8 @@ var STATES = {
   year: {
     enter: function(){
       // Section opener, fires only first time entering year, not on revisit
-      if(!data.birthYear){
-        appendLine('the form is chosen. now we anchor it in time.', {gap:true, instant:true, cls:'system'});
-        appendLine('when did this version of you arrive?', {gap:false});
-        appendLine('<span class="quiet">six questions. they open the horoscope. skip any.</span>', {gap:true, instant:true});
-      }
-      appendLine('what year were you born?', {gap:false, question:true});
-      setPrompt('1920 - 2030');
+      appendLine('What year was your character born? Use an invented date if you want a calendar reading, or skip ahead.', {gap:true, question:true});
+      setPrompt('Choose a year from 1920 to 2030.');
     },
     advance: function(input){
       // UNIVERSAL SKIP (Saul-directed 2026-06-05): every question is
@@ -3598,7 +3309,7 @@ var STATES = {
       }
 
       var y = parseInt(input,10);
-      if(!y || y<1920 || y>2030){
+      if(!/^\d{4}$/.test(input) || y<1920 || y>2030){
         showError('<span class="err">year between 1920 and 2030.</span>');return;
       }
       data.birthYear = y;
@@ -3614,11 +3325,11 @@ var STATES = {
 
   month: {
     enter: function(){
-      appendLine('what month?', {gap:false, question:true});
+      appendLine('Which month was your character born?', {gap:false, question:true});
       var names = ['january','february','march','april','may','june','july','august','september','october','november','december'];
       var items = names.map(function(n,i){return {value:String(i+1), label:n, searchKey:n};});
       showMenu(items);
-      setPrompt('type to filter · arrows · enter');
+      setPrompt('Type to filter the months or choose one from the list.');
     },
     advance: function(input){
       // UNIVERSAL SKIP (Saul-directed 2026-06-05): every question is
@@ -3634,7 +3345,7 @@ var STATES = {
       }
 
       var m = parseInt(input,10);
-      if(!m || m<1 || m>12){showError('<span class="err">pick a month.</span>');return;}
+      if(!/^\d{1,2}$/.test(input) || m<1 || m>12){showError('Choose a month from the list.');return;}
       data.birthMonth = m;
       var names = ['january','february','march','april','may','june','july','august','september','october','november','december'];
       appendLine('<span class="answer">'+names[m-1]+'</span>', {gap:true});
@@ -3644,8 +3355,8 @@ var STATES = {
 
   day: {
     enter: function(){
-      appendLine('what day?', {gap:false, question:true});
-      setPrompt('1 - 31');
+      appendLine('Which day of the month was your character born?', {gap:false, question:true});
+      setPrompt('Enter the day, or choose Skip.');
     },
     advance: function(input){
       // UNIVERSAL SKIP (Saul-directed 2026-06-05): every question is
@@ -3661,7 +3372,8 @@ var STATES = {
       }
 
       var d = parseInt(input,10);
-      if(!d || d<1 || d>31){showError('<span class="err">day between 1 and 31.</span>');return;}
+      var maxDay=data.birthMonth?new Date(Number(data.birthYear)||2000,Number(data.birthMonth),0).getDate():31;
+      if(!/^\d{1,2}$/.test(input) || d<1 || d>maxDay){showError('Enter a day from 1 to '+maxDay+' for this month.');return;}
       data.birthDay = d;
       appendLine('<span class="answer">'+d+'</span>', {gap:false});
       var prevCount = horoscope.readings.length;
@@ -3676,18 +3388,19 @@ var STATES = {
 
   hour: {
     enter: function(){
-      appendLine('what hour? (24h)', {gap:false, question:true});
-      setPrompt('0 - 23 · or skip');
+      appendLine('What hour was your character born?', {gap:false, question:true});
+      setPrompt('Use the 24-hour clock from 0 to 23, or choose Skip.');
     },
     advance: function(input){
       if(input.toLowerCase()==='skip'){
+        data.birthHour = '';
+        recalcHoroscope();
         appendLine('<span class="answer quiet">skipped</span>',{gap:true});
-        appendLine('<span class="quiet">type back to revisit. or press up.</span>', {gap:true, instant:true});
-        transitionTo('place');
+        transitionTo('minute');
         return;
       }
       var h = parseInt(input,10);
-      if(isNaN(h) || h<0 || h>23){showError('<span class="err">0 to 23 or type skip.</span>');return;}
+      if(!/^\d{1,2}$/.test(input) || h<0 || h>23){showError('<span class="err">0 to 23 or type skip.</span>');return;}
       data.birthHour = h;
       appendLine('<span class="answer">'+pad2(h)+'</span>', {gap:false});
       var prevCount = horoscope.readings.length;
@@ -3702,21 +3415,19 @@ var STATES = {
 
   minute: {
     enter: function(){
-      if(!data.birthMinute){
-        appendLine('<span class="quiet">the smallest unit. and the most arbitrary.</span>', {gap:true, instant:true});
-      }
-      appendLine('what minute?', {gap:false, question:true});
-      setPrompt('0 - 59 · or skip');
+      appendLine('At what minute of the hour was your character born?', {gap:false, question:true});
+      setPrompt('Enter a minute from 0 to 59, or choose Skip.');
     },
     advance: function(input){
       if(input.toLowerCase()==='skip'){
+        data.birthMinute = '';
+        recalcHoroscope();
         appendLine('<span class="answer quiet">skipped</span>',{gap:true});
-        appendLine('<span class="quiet">type back to revisit. or press up.</span>', {gap:true, instant:true});
         transitionTo('place');
         return;
       }
       var m = parseInt(input,10);
-      if(isNaN(m) || m<0 || m>59){showError('<span class="err">0 to 59 or type skip.</span>');return;}
+      if(!/^\d{1,2}$/.test(input) || m<0 || m>59){showError('<span class="err">0 to 59 or type skip.</span>');return;}
       data.birthMinute = m;
       appendLine('<span class="answer">'+pad2(m)+'</span>', {gap:true});
       transitionTo('place');
@@ -3725,17 +3436,15 @@ var STATES = {
 
   place: {
     enter: function(){
-      if(!data.birthPlace){
-        appendLine('<span class="quiet">when is anchored. now where.</span>', {gap:true, instant:true});
-      }
-      appendLine('what city were you born in?', {gap:false, question:true});
-      setPrompt('city, country · or skip');
+      appendLine('Where was your character born?', {gap:false, question:true});
+      setPrompt('Enter an invented city and country, or choose Skip.');
     },
     advance: function(input){
       if(input.toLowerCase()==='skip'){
+        data.birthPlace = '';
+        recalcHoroscope();
         appendLine('<span class="answer quiet">skipped</span>',{gap:true});
-        appendLine('<span class="quiet">type back to revisit. or press up.</span>', {gap:true, instant:true});
-        transitionTo('handle');
+        returnFromCalendar();
         return;
       }
       data.birthPlace = input;
@@ -3747,7 +3456,7 @@ var STATES = {
       recalcHoroscope();
       showReaction('birth-place', input);
       renderCardPreview();
-      transitionTo('handle');
+      returnFromCalendar();
     }
   },
 
@@ -3755,7 +3464,7 @@ var STATES = {
   // Order: light first (backstory, motivation, bond, ideal, wildcard preview).
   // Heavy three (fear, flaw, secret, pivotal-event) gated by stats for under-13.
   'wormhole-1': makeWormhole('backstory', 'What was your character doing before the adventure? A short answer is enough.', 'wormhole-2', true),
-  'wormhole-2': makeWormhole('motivation', 'what do you want most?', 'wormhole-bond'),
+  'wormhole-2': makeWormhole('motivation', 'What does your character want most?', 'wormhole-bond'),
   'wormhole-bond': makeWormhole('bond', 'Who or what does your character care about?', 'wormhole-ideal'),
   'wormhole-ideal': makeWormhole('ideal', 'What matters to your character?', 'wormhole-gate'),
   // GATE: decides whether to show heavy questions (fear/flaw/secret/pivotal) based on age + stat count
@@ -3829,8 +3538,7 @@ var STATES = {
       if(input.toLowerCase()==='skip' || input.toLowerCase()==='done' || input.toLowerCase()==='n'){
         if(data.mixes.length===0){
           appendLine('<span class="answer quiet">skipped</span>',{gap:true});
-          appendLine('<span class="quiet">type back to revisit. or press up.</span>', {gap:true, instant:true});
-          transitionTo('wildcard');
+            transitionTo('wildcard');
         } else {
           appendLine('<span class="quiet">'+data.mixes.length+' figure'+(data.mixes.length>1?'s':'')+' mixed.</span>',{gap:true, instant:true});
           transitionTo('mix-synthesis');
@@ -3861,8 +3569,8 @@ var STATES = {
 
   'mix-quality': {
     enter: function(){
-      appendLine('what would you take from '+escapeHtml(mixTemp.name)+'?', {gap:false});
-      setPrompt('the specific quality');
+      appendLine('What would you take from '+escapeHtml(mixTemp.name)+'?', {gap:false,question:true});
+      setPrompt('Name a quality and say how your character would use it.');
     },
     advance: function(input){
       // skip / done / n at the quality stage = abandon this figure
@@ -3915,13 +3623,12 @@ var STATES = {
       appendLine('you took something from <span class="answer">'+escapeHtml(names)+'</span>.', {gap:false});
       appendLine('now describe the character who is none of them. who carries the pieces you took. who is yours.', {gap:false});
       appendLine('<span class="quiet">two or three sentences. type skip to leave it for later.</span>', {gap:true, instant:true});
-      setPrompt('free text · skip', true);
+      setPrompt('Describe the character in your own words, or choose Skip.', true);
     },
     advance: function(input){
       if(isGlobalEscape(input)){ sealAndReview(input); return; }
       if(input.toLowerCase()==='skip' || !input){
         appendLine('<span class="answer quiet">skipped</span>',{gap:true});
-        appendLine('<span class="quiet">type back to revisit. or press up.</span>', {gap:true, instant:true});
         transitionTo('wildcard');
         return;
       }
@@ -3953,7 +3660,6 @@ var STATES = {
       if(isGlobalEscape(input)){ sealAndReview(input); return; }
       if(input.toLowerCase()==='skip' || !input){
         appendLine('<span class="answer quiet">skipped</span>',{gap:true});
-        appendLine('<span class="quiet">type back to revisit. or press up.</span>', {gap:true, instant:true});
       } else {
         data.wildcard = input;
         appendLine('<span class="answer">'+escapeHtml(input)+'</span>', {gap:false});
@@ -3973,17 +3679,14 @@ var STATES = {
   // ============================================================
   doorway: {
     enter: function(){
-      appendLine('the surface of the card is filled in.', {gap:true, instant:true, cls:'system'});
-      appendLine('you can stop here, or take the worm further down.', {gap:false});
-      appendLine('<span class="quiet">six more sections wait under the surface. each one a part of the card the easy questions did not reach.</span>', {gap:true, instant:true});
-      appendLine('type <span class="system">deeper</span> to take them. type <span class="system">finish</span> to seal the card now.', {gap:true, instant:true});
-      setPrompt('deeper · finish', false);
+      appendLine('Would you like to write more about your character? Continue to explore their beliefs and choices, or finish with what you have.', {gap:true,question:true});
+      setPrompt('Choose Continue for the longer prompts, or Finish to make your card.', false);
     },
     advance: function(input){
       var lower = (input||'').toLowerCase().trim();
       if(lower === 'deeper' || lower === 'go' || lower === 'continue' || lower === 'down'){
         appendLine('<span class="answer">'+escapeHtml(lower)+'</span>', {gap:true});
-        appendLine('<span class="quiet">six sections. each one a part of the card the surface did not reach. type finish at any prompt to seal early.</span>', {gap:true, instant:true});
+        appendLine('Use Finish whenever you are ready to make your card.', {gap:true, instant:true});
         transitionTo('deep-trait_unlearned');
         return;
       }
@@ -4111,25 +3814,8 @@ var STATES = {
         }
       }
 
-      appendLine('choose <span class="system">Save my wormcard as PDF</span>.', {gap:false});
-      appendLine('your wormcard PDF carries every paragraph you wrote. save it, give it to the Dimensional Master, and use it as your character sheet inside a book-world.', {gap:true, instant:true});
-      // Mobile players see the trial-mode banner at the top of the
-      // page already. Repeat the warning here so the player who's
-      // been scrolled into the chat for a while gets reminded right
-      // when they're about to try saving.
-      if(window.matchMedia && window.matchMedia('(max-width:900px)').matches){
-        appendLine('<span class="system">mobile trial mode.</span> desktop gives the smooth save-as-PDF flow. open <span class="system">seminarschools.com/bb</span> on a laptop or desktop to take your card.', {gap:true, instant:true});
-      }
-      appendLine('<span class="system">save pdf</span> · Save my wormcard as PDF &middot; <span class="system">edit</span> · Edit answers &middot; <span class="system">copy</span> · Copy text &middot; <span class="system">blank</span> · Print blank card.', {gap:true, instant:true});
-      appendLine('<span class="quiet">drop your saved PDF back here anytime to keep working on this card.</span>', {gap:true, instant:true});
-
-      // Post-card narrative, what to do with the card after the seal.
-      // Threaded into the chat itself rather than a separate guide page.
-      appendLine('the card is yours.', {gap:false});
-      appendLine('bring your pdf to your Dimensional Master. use it as the character record for the next BB session.', {gap:false});
-      appendLine('your AI runs the table. you bring the card.', {gap:true});
-
-      setPrompt('save pdf · edit · copy · blank');
+      setPrompt('Save PDF, edit, copy or blank');
+      document.getElementById('workshop-review-title').focus({preventScroll:true});
     },
     advance: function(input){
       var cmd = input.toLowerCase();
@@ -4138,22 +3824,11 @@ var STATES = {
         printCard();
         appendLine('<span class="system">opening your wormcard. choose Save as PDF in the print dialog. the PDF is your save file too.</span>', {gap:true, instant:true});
       } else if(cmd==='edit'){
-        appendLine('<span class="system">type the name of the field to revise:</span> <span class="quiet">edit one field, return to the seal.</span>', {gap:true, instant:true});
-        appendLine('<span class="quiet">identity:</span> handle · email · animal', {gap:false, instant:true});
-        appendLine('<span class="quiet">birth:</span> year · month · day · hour · minute · place', {gap:false, instant:true});
-        appendLine('<span class="quiet">wormhole:</span> backstory · motivation · bond · ideal · fear · flaw · secret · pivotal', {gap:false, instant:true});
-        appendLine('<span class="quiet">wildcard:</span> wildcard &middot; <span class="quiet">mix:</span> synthesis', {gap:false, instant:true});
-        if(data.trait_unlearned || data.cognition || data.belief_loud || data.dilemma_friend || data.teach_short || data.face_after){
-          appendLine('<span class="quiet">deep:</span> unlearned · avoided · surfacing · cognition · loud · quiet · doubted · friend · stranger · witness · teach-short · teach-long · face', {gap:true, instant:true});
-        } else {
-          appendLine('', {gap:true, instant:true});
-        }
-        currentState = 'edit-pick';
-        window.dispatchEvent(new CustomEvent('bookwormcard-statechange'));
+        openWorkshopEdit();
       } else if(cmd==='copy' || cmd==='copy text' || cmd==='save text' || cmd==='clipboard'){
         copyCardToClipboard();
       } else if(cmd==='blank' || cmd==='blank card' || cmd==='print blank' || cmd==='print blank card'){
-        window.open('/bookwormcard/workshop/print/?blank=1', '_blank', 'noopener');
+        printBlank();
       } else {
         showError('<span class="err">save pdf · edit · copy · blank</span>');
       }
@@ -4161,7 +3836,7 @@ var STATES = {
   },
 
   'edit-pick': {
-    enter: function(){},
+    enter: function(){setPrompt('Choose an answer to edit, or type its name.');},
     advance: function(input){
       var f = input.toLowerCase().trim();
       var map = {
@@ -4198,9 +3873,10 @@ var STATES = {
         idiolect:'stamp-idiolect_marker','idiolect-marker':'stamp-idiolect_marker',
         'unique-knowledge':'stamp-unique_knowledge',knowledge:'stamp-unique_knowledge'
       };
-      var target = map[f];
+      if(!f || f==='cancel' || f==='review'){enterWorkshopState('review');return;}
+      var target = map[f] || (Object.values(map).includes(f) ? f : '');
       if(!target){
-        showError('<span class="err">unknown field. type the name of any field to edit it, or <span class="system">enter</span> to seal.</span>');
+        showError('Choose an answer from the list or return to your card.');
         return;
       }
       // Arm the edit-flow intercept so the target's advance handler's
@@ -4235,27 +3911,25 @@ function makeWormhole(field, prompt, next, multiline, isLast){
   return {
     enter: function(){
       if(field==='backstory'){
-        appendLine('<span class="quiet">the surface is anchored. now we go beneath it.</span>', {gap:true, instant:true});
-        appendLine('eight questions ahead. <span class="quiet">type skip on any. type why for context. type finish to seal the card with what you have so far.</span>', {gap:true, instant:true});
+        appendLine('The story prompts are optional. Use Why for help with a question.', {gap:true, instant:true});
       }
       // Use tier-prose if available, it already has the original prompts
       // as middle-tier and adds easy/deep variants. Falls back to hardcoded
       // prompt only if tier-prose not loaded.
       var dynamicPrompt = (typeof pickPrompt === 'function') ? pickPrompt(field) : null;
-      appendLine(dynamicPrompt || prompt, {gap:true});
-      setPrompt('type · skip · why', !!multiline);
+      appendLine(dynamicPrompt || prompt, {gap:true,question:true});
+      setPrompt(multiline ? 'Write your answer, then choose Continue or press Ctrl+Enter.' : 'Write your answer or choose Skip.', !!multiline);
     },
     advance: function(input){
       if(isGlobalEscape(input)){ sealAndReview(input); return; }
       if(input.toLowerCase()==='why'){
         var why = window.Reactions ? window.Reactions.whyFor(explainKey) : 'context unavailable.';
         appendLine('<span class="quiet">'+escapeHtml(why)+'</span>', {gap:true, instant:true});
-        setPrompt('type · skip', !!multiline);
+        setPrompt('Write your answer or choose Skip prompt.', !!multiline);
         return;
       }
       if(input.toLowerCase()==='skip' || !input){
         appendLine('<span class="answer quiet">skipped</span>',{gap:true});
-        appendLine('<span class="quiet">type back to revisit. or press up.</span>', {gap:true, instant:true});
       } else {
         data[field] = input;
         appendLine('<span class="answer">'+escapeHtml(input.length>140?input.slice(0,140)+'...':input)+'</span>',{gap:false});
@@ -4306,8 +3980,8 @@ function makeDeepQuestion(field, next, opts){
         transitionTo(next);
         return;
       }
-      appendLine(prompt, {gap:true});
-      setPrompt('type · skip · why · finish', multiline);
+      appendLine(prompt, {gap:true,question:true});
+      setPrompt(multiline ? 'Write your answer, then choose Continue or press Ctrl+Enter.' : 'Write your answer or choose Skip.', multiline);
     },
     advance: function(input){
       if(isGlobalEscape(input)){ sealAndReview(input); return; }
@@ -4339,7 +4013,6 @@ function makeDeepQuestion(field, next, opts){
       // Skip
       if(lower === 'skip' || !input){
         appendLine('<span class="answer quiet">skipped</span>', {gap:true});
-        appendLine('<span class="quiet">type back to revisit. or press up.</span>', {gap:true, instant:true});
         transitionTo(next);
         return;
       }
@@ -4375,15 +4048,14 @@ function makeStampQuestion(field, prompt, next, opts){
       if(firstInSection && sectionLabel){
         appendLine('<span class="system">'+escapeHtml(sectionLabel)+'</span>', {gap:true, instant:true});
       }
-      appendLine(prompt, {gap:true});
-      setPrompt('type · skip · finish', multiline);
+      appendLine(prompt, {gap:true,question:true});
+      setPrompt(multiline ? 'Write your answer, then choose Continue or press Ctrl+Enter.' : 'Write your answer or choose Skip.', multiline);
     },
     advance: function(input){
       if(isGlobalEscape(input)){ sealAndReview(input); return; }
       var lower = (input||'').toLowerCase().trim();
       if(lower === 'skip' || !input){
         appendLine('<span class="answer quiet">skipped</span>', {gap:true});
-        appendLine('<span class="quiet">type back to revisit. or press up.</span>', {gap:true, instant:true});
         transitionTo(next);
         return;
       }
@@ -4486,10 +4158,11 @@ function transitionTo(name){
     editReturnTarget = null;
     editTargetField = null;
   }
-  if(currentState !== 'edit-pick' && currentState !== 'bypass' && currentState !== 'opening'){
+  if(currentState !== 'edit-pick' && currentState !== 'bypass' && currentState !== 'opening' && currentState!==name){
     stateHistory.push(currentState);
   }
-  // FEEDING FLOOR, every forward state advance is worth at least one
+  // The creature reacts as prompts advance. This never awards game XP.
+  /* FEEDING FLOOR, every forward state advance is worth at least one
   // XP. The act of pressing Enter feeds the worm. Without this floor
   // a player who skips heavily, or who answers in short phrases that
   // miss every regex stat-pattern, sits at zero through the whole
@@ -4498,53 +4171,45 @@ function transitionTo(name){
   // Excluded transitions: from 'opening' (auto-running intro typing,
   // not a user Enter) and into 'bypass' (the cold-start screen).
   // Back-navigation does not pass through transitionTo so it cannot
-  // farm the floor.
-  if(currentState !== 'opening' && name !== 'bypass'){
-    feedXpFloor();
-  }
+  // farm the floor. */
   // Drop bypass-mode chrome-stripping class when leaving the intro screen.
   if(currentState === 'bypass' && name !== 'bypass'){
     document.body.classList.remove('bypass-mode');
     markWormcardStarted();
   }
+  enterWorkshopState(name);
+  saveCheckpoint();
+  try { checkFullCompletionTransition(); } catch(e){}
+}
+
+function enterWorkshopState(name){
+  if(!Object.prototype.hasOwnProperty.call(STATES,name)) return;
+  menuClose();
+  if(name!=='animal') chatEl.querySelector('.animal-cycle-line')?.remove();
   currentState = name;
   window.dispatchEvent(new CustomEvent('bookwormcard-statechange'));
   renderProgressDots();
-  saveCheckpoint();
-  // Watch for the false→true transition into a fully-filled card so
-  // the dynamic hegeliane{animal} cinematic fires the moment the
-  // last cell gets content. Keyed by chosen-animal slug, so the
-  // moment plays once per chosen destiny.
-  try { checkFullCompletionTransition(); } catch(e){}
-  var s = STATES[name];
-  if(!s){console.error('unknown state',name);return;}
-  s.enter();
+  STATES[name].enter();
 }
 
-// ============================================================
-// FEED-VISUAL, every forward Enter triggers the food-projectile
-// reaction on the tamagotchi (📖🍃🌰 etc. flying toward the
-// creature, "eating" status flash). NO XP grant. The earlier
-// implementation conflated visual feedback with mechanical
-// progress and gave a +1 XP per Enter that let skip-spammers
-// reach the silkworm tier by attendance alone. The visual is
-// the visual; XP comes only from quality scoring. The fix
-// keeps the worm visibly fed on every commit while restoring
-// the character engine doorways to their original meaning.
-//
-// Empty-Enter (skip-without-typing) gets a generic feed because
-// the player still committed an action. A separate reactToFeed
-// call from the input handler covers Enters with text. Both
-// paths converge on the same visual.
-// ============================================================
-function feedXpFloor(){
-  // No XP grant. No tier recalc. Pure visual.
-  if(window.Tamagotchi && window.Tamagotchi.reactToFeed){
-    window.Tamagotchi.reactToFeed('');
+function goBack(){
+  if(editReturnTarget){
+    editReturnTarget = null;
+    editTargetField = null;
+    enterWorkshopState('review');
+  } else {
+    var prev = stateHistory.pop();
+    if(!prev) return;
+    enterWorkshopState(prev);
   }
+  saveCheckpoint();
 }
 
 function handleAdvance(input, raw){
+  var command = input.toLowerCase();
+  if(command==='finish' && !['bypass','opening','review','edit-pick','submitting','complete'].includes(currentState)){
+    return sealAndReview('');
+  }
   // global commands
   if(input.toLowerCase()==='why' || input === '?'){
     // Map current state to explain key
@@ -4558,7 +4223,7 @@ function handleAdvance(input, raw){
       'wormhole-secret':'secret', 'wormhole-pivotal':'pivotal-event',
       'mix-name':'mix-name', 'mix-quality':'mix-quality', wildcard:'wildcard'
     };
-    var key = explainMap[currentState];
+    var key = explainMap[currentState] || (currentState.startsWith('deep-') ? stateField(currentState) : '');
     if(key && window.Reactions){
       var staticWhy = window.Reactions.whyFor(key);
       var whySpan = document.createElement('span');
@@ -4575,32 +4240,20 @@ function handleAdvance(input, raw){
           }
         });
       }
-      inputEl.value = '';
-      inputEl.focus({preventScroll:true});
       return;
     }
-  }
-  if(input.toLowerCase()==='back' && currentState!=='bypass' && currentState!=='opening' && currentState!=='submitting' && currentState!=='complete'){
-    var prev = stateHistory.pop();
-    if(prev){
-      currentState = prev;
-      window.dispatchEvent(new CustomEvent('bookwormcard-statechange'));
-      renderProgressDots();
-      saveCheckpoint();
-      var s = STATES[prev];
-      if(s) s.enter();
-    }
+    appendQuiet('This prompt is optional. You can answer in your own words or choose Skip.');
     return;
   }
-  // Static command: type "static" disables Gemini layer for the rest of session
-  if(input.toLowerCase()==='static'){
-    if(window.GeminiBridge){
-      window.GeminiBridge.disable();
-      appendLine('<span class="system">gemini layer disabled. running static-only for this session.</span>', {gap:true, instant:true});
-      inputEl.value = '';
-      inputEl.focus({preventScroll:true});
-      return;
-    }
+  if(input.toLowerCase()==='back' && currentState!=='bypass' && currentState!=='opening' && currentState!=='submitting' && currentState!=='complete'){
+    return goBack();
+  }
+  if(command==='static'){
+    window.GeminiBridge?.disable();
+    document.getElementById('enable-ai-comments').dataset.enabled='false';
+    updateWorkshopAI();
+    appendQuiet('Optional AI comments are off.');
+    return;
   }
   var s = STATES[currentState];
   if(!s)return;
@@ -4640,7 +4293,7 @@ function parseCard(text){
   for(var i=0;i<lines.length;i++){
     var l = lines[i];
     if(!l) continue;
-    var m = l.match(/\^([A-Za-z0-9_-]+)/);
+    var m = l.match(/^(?:.*?\s)?\^(.+)$/);
     if(m){d.handle = m[1]; break;}
     if(i>3) break;
   }
@@ -4749,7 +4402,6 @@ function submitForm(){
                  body: new URLSearchParams(fd).toString() })
       .catch(function(){});
   }catch(e){}
-  clearCheckpoint();
   printCard();
 }
 
@@ -4810,24 +4462,75 @@ function buildQualityHistorySummary(){
 // BOOT
 // ============================================================
 var bookwormcardBooted = false;
+function updateWorkshopAI(){
+  var button=document.getElementById('enable-ai-comments');
+  var enabled=Boolean(window.GeminiBridge?.optedIn?.() || button.dataset.enabled==='true');
+  button.setAttribute('aria-pressed',String(enabled));
+  button.textContent=enabled?'Turn off optional AI comments':'Turn on optional AI comments';
+}
+var WORKSHOP_EDIT_OPTIONS = [
+  ['handle','Name in the workshop'],['email','Email on the full wormcard'],['animal','Burrowing animal'],
+  ['year','Year'],['month','Month'],['day','Day'],['hour','Hour'],['minute','Minute'],['place','Place'],
+  ['backstory','Backstory'],['motivation','Purpose'],['bond','Someone important'],['ideal','Belief'],
+  ['fear','Fear'],['flaw','Flaw'],['secret','Secret'],['pivotal','Turning point'],['wildcard','Wildcard'],
+  ['synthesis','Influences together'],['unlearned','Unlearned trait'],['avoided','Avoided trait'],
+  ['surfacing','Emerging trait'],['cognition','Way of thinking'],['loud','Public belief'],
+  ['quiet','Private belief'],['doubted','Doubt'],['friend','The friend'],['stranger','The stranger'],
+  ['witness','The witness'],['teach-short','What they could teach'],['teach-long','How they would teach'],
+  ['face','How they changed'],['principles','Principles'],['tuesday','An ordinary Tuesday'],
+  ['register','Change of voice'],['idiolect','Signature phrase'],['knowledge','What only they know']
+];
+function openWorkshopEdit(){
+  enterWorkshopState('edit-pick');
+  document.getElementById('workshop-edit-field').focus();
+}
+function workshopPlayPayload(){
+  return window.BookwormPlayCard.workshopSave(data);
+}
 function bootBookwormcard(){
-  var aiButton=document.getElementById("enable-ai-comments");
-  if(aiButton && !aiButton.dataset.bound){aiButton.dataset.bound="1";aiButton.addEventListener("click",function(){if(window.GeminiBridge && window.GeminiBridge.enable)window.GeminiBridge.enable();aiButton.textContent="AI comments on - type static to switch off";});}
   if(bookwormcardBooted) return;
   bookwormcardBooted = true;
   document.body.classList.add('game-ready');
+  var $=function(id){return document.getElementById(id);};
+  $('workshop-entry-actions').hidden=false;
+  $('start-wormcard').addEventListener('click',startWorkshop);
+  $('resume-workshop').addEventListener('click',function(){resumeWorkshop(false);});
+  $('restore-workshop').addEventListener('click',function(){resumeWorkshop(true);});
+  $('enable-ai-comments').addEventListener('click',function(){
+    var enabled = this.dataset.enabled !== 'true';
+    if(enabled) window.GeminiBridge?.enable();
+    else window.GeminiBridge?.disable();
+    this.dataset.enabled=String(enabled);
+    updateWorkshopAI();
+  });
+  var printMenu=$('workshop-print-menu');
+  $('print-workshop-save').addEventListener('click',function(){printMenu.close();printCard();});
+  printMenu.querySelector('a').addEventListener('click',function(){printMenu.close();});
+  $('review-workshop-print').addEventListener('click',printCard);
+  $('workshop-return-to-prompt').addEventListener('click',goBack);
+  $('workshop-animal').addEventListener('change',function(){chooseAnimalPosition(this.selectedIndex);});
+  $('workshop-copy').addEventListener('click',copyCardToClipboard);
+  $('workshop-edit').addEventListener('click',openWorkshopEdit);
+  var picker=$('workshop-edit-field');
+  for(var [key,title] of WORKSHOP_EDIT_OPTIONS) picker.add(new Option(title,key));
+  $('workshop-edit-go').addEventListener('click',function(){runWorkshopAnswer(picker.value,picker.value);});
+  $('workshop-edit-close').addEventListener('click',function(){enterWorkshopState('review');});
+  $('workshop-play-details').addEventListener('input',function(event){
+    var key=event.target.dataset.playField;
+    if(!key) return;
+    data[key]=event.target.value;
+    saveCheckpoint();
+    renderCardPreview();
+  });
+  $('download-workshop-card').addEventListener('click',function(){
+    window.BookwormPlayCard.downloadFrom(this,$('workshop-card-status'),workshopPlayPayload(),$('workshop-portrait').files[0]);
+  });
+  $('workshop-guide-card').addEventListener('click',function(event){
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+    window.BookwormPlayCard.sendToGuide(workshopPlayPayload());
+  });
+  syncWorkshopControls();
   renderProgressDots();
-  var startBtn = document.getElementById('start-wormcard');
-  if(startBtn){
-    startBtn.addEventListener('click', function(){
-      if(inputEl) inputEl.focus({preventScroll:true});
-      if(currentState === 'bypass'){
-        handleAdvance('', '');
-      } else if(currentState === 'review'){
-        printCard();
-      }
-    });
-  }
   applyToggles();
   document.getElementById('t-esl').addEventListener('click', toggleEsl);
   document.getElementById('t-theme').addEventListener('click', toggleTheme);
@@ -4869,6 +4572,7 @@ function installLegendPanel(){
   btn.addEventListener('click', function(){
     if(!built){ buildLegendPanel(panel); built = true; }
     var isOpen = !panel.hasAttribute('hidden');
+    btn.setAttribute('aria-expanded',String(!isOpen));
     if(isOpen){
       panel.setAttribute('hidden','');
       btn.classList.remove('is-open');
@@ -4943,12 +4647,11 @@ function installDragDropSaveLoader(){
   // can't drag-drop). Same handler path as drag-drop, so file
   // detection, marker extraction, and resume announcement all work
   // identically regardless of how the file arrives.
-  var pickerLink = document.getElementById('resume-from-file');
+  var pickerLinks = document.querySelectorAll('#resume-from-file,#workshop-file-later');
   var pickerInput = document.getElementById('resume-file-input');
-  if(pickerLink && pickerInput){
-    pickerLink.addEventListener('click', function(e){
-      e.preventDefault();
-      pickerInput.click();
+  if(pickerInput){
+    pickerLinks.forEach(function(button){
+      button.addEventListener('click', function(){pickerInput.click();});
     });
     pickerInput.addEventListener('change', function(e){
       var file = e.target.files && e.target.files[0];
@@ -5031,7 +4734,7 @@ function handleDroppedSaveFile(file){
           showError('<span class="err">no save data found in that file.</span>');
           return;
         }
-        restoreFromSavePayload(payload2);
+        if(!restoreFromSavePayload(payload2)) showError('This file does not contain a readable wormcard.');
         return;
       }
       if(isPdf){
@@ -5082,18 +4785,24 @@ function syncTamagotchi(){
 
 // Keep focus behaviour local to the response area so unrelated clicks never move the page.
 document.getElementById('input-area')?.addEventListener('click', function(e){
-  if(e.target.closest('a, button, [role="button"]')) return;
-  if(!typing && inputEl && typeof inputEl.focus === 'function') inputEl.focus({preventScroll:true});
+  if(e.target.closest('a, button, select, input, textarea, label, [role="button"]')) return;
+  if(inputEl && typeof inputEl.focus === 'function') inputEl.focus({preventScroll:true});
 });
 
 })();
 </script>
 <script src="/js/bookworm-rain.js?v=20260724-rain-lifecycle" defer></script>
 <script src="/js/theme.js?v=cl91" defer></script>
-<script src="/js/mandala.js?v=sha256-b2b5c4a61b06" defer></script>
-<script src="/js/indra.js?v=sha256-b2b5c4a61b06" defer></script>
+<script src="/js/mandala.js?v=sha256-89805d143332" defer></script>
+<script src="/js/indra.js?v=sha256-89805d143332" defer></script>
 <script src="/js/footer.js?v=20260805-predeploy-audit" defer></script>
 <script src="/js/autolink.js?v=cl91" defer></script>
 <script defer src="/js/site-keyboard-enhancements.js?v=20260725-audit45"></script>
+<!-- page-epigraph:start -->
+<figure class="page-epigraph" lang="en" data-page-epigraph="agency">
+  <blockquote cite="https://www.gutenberg.org/files/45109/45109-h/45109-h.htm">“There are things which are within our power, and there are things which are beyond our power.”</blockquote>
+  <figcaption>Epictetus · <a href="https://www.gutenberg.org/files/45109/45109-h/45109-h.htm"><cite>Enchiridion</cite>, 1, trans. Thomas Wentworth Higginson</a></figcaption>
+</figure>
+<!-- page-epigraph:end -->
 </body>
 </html>

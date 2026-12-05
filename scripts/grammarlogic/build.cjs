@@ -19,5 +19,6 @@ try {
     executable=windows ? path.join(venv,'Scripts','python.exe') : path.join(venv,'bin','python');
     execFileSync(executable,['-m','pip','install','--disable-pip-version-check','--require-hashes','--only-binary=:all:','-r',lock],options);
   }
-  execFileSync(executable,[path.join(__dirname,'build.py'),path.resolve(__dirname,'../../public/grammarlogic'),directory],options);
+  execFileSync(executable, [path.join(__dirname, '../run-with-build-lock.py'), '--', executable,
+    path.join(__dirname, 'build.py'), path.resolve(__dirname, '../../public/grammarlogic'), directory], options);
 } finally {fs.rmSync(directory,{recursive:true,force:true});}

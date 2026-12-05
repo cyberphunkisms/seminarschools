@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Explore Seminar Schools lessons by the time and subjects they teach.">
+  <title>Module Timeline · Seminar Schools</title>
+  <link rel="stylesheet" href="timeline.css">
+  <script src="atlas-data.js" defer></script>
+  <script src="timeline.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#results-heading">Skip to lessons</a>
+  <header class="topbar">
+    <a href="/moduletimeline" class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Seminar Schools</a>
+    <nav aria-label="Module views">
+      <a href="/moduletimeline" id="nav-timeline" aria-current="page">Timeline</a>
+      <a href="?view=links" id="nav-links">Link map</a>
+      <a href="ted-ed/" id="nav-ted">TED-Ed playlist</a>
+      <a href="/moduletimeline/eng4u-portfolio/">ENG4U portfolio</a>
+    </nav>
+  </header>
+  <main class="layout">
+    <header class="intro">
+      <div>
+        <h1>Module<br>Timeline<span aria-hidden="true">.</span></h1>
+        <p>Find a lesson in the time it teaches. Follow a subject across eras, or compare what different subjects do with the same evidence.</p>
+      </div>
+      <div class="intro-summary" aria-label="Catalogue summary">
+        <div><span id="lesson-total"></span><span>lessons and projects</span></div>
+        <div><span id="dated-total"></span><span>placed in time</span></div>
+      </div>
+    </header>
+
+    <section class="explorer" aria-label="Explore the timeline">
+      <form id="filters" class="filters" role="search">
+        <label for="search" class="search-label"><span>Find a lesson</span><input id="search" type="search" placeholder="Try Denote, Ran or inference"></label>
+        <label for="type"><span>Show</span><select id="type"><option value="all">Lessons and projects</option><option value="lesson">Interactive lessons</option><option value="project">Existing projects</option><option value="ready">Ready to teach</option></select></label>
+        <label for="placement"><span>Dates</span><select id="placement"><option value="main">Main date per lesson</option><option value="all">All documented dates</option></select></label>
+        <button class="reset" id="reset" type="button">Reset</button>
+      </form>
+      <nav id="eras" class="eras" aria-label="Filter by period"></nav>
+      <details class="subject-map"><summary>Subject map</summary><div id="subject-matrix" class="matrix-scroll"></div></details>
+      <noscript>This interactive timeline requires JavaScript. <a href="/modules/">Browse the existing module catalogue.</a></noscript>
+    </section>
+
+    <div class="workspace">
+      <aside class="subject-panel" aria-labelledby="subject-heading">
+        <h2 id="subject-heading">Subjects</h2>
+        <div id="subjects" class="subjects"></div>
+      </aside>
+      <section class="results" aria-labelledby="results-heading">
+        <header class="results-bar">
+          <div><h2 id="results-heading" tabindex="-1">Timeline</h2><p id="counts" role="status"></p></div>
+          <button type="button" id="share">Copy view link</button>
+        </header>
+        <div id="results"></div>
+        <p id="status" class="visually-hidden" role="status"></p>
+      </section>
+    </div>
+    <footer class="footer"><a href="/modules/">Module catalogue</a><a href="ted-ed/" id="footer-ted">TED-Ed source playlist</a></footer>
+  </main>
+  <dialog id="sources" aria-labelledby="source-title">
+    <div class="dialog-body"><form method="dialog"><button type="submit">Close</button></form><h2 id="source-title"></h2><div id="source-list"></div></div>
+  </dialog>
+</body>
+</html>

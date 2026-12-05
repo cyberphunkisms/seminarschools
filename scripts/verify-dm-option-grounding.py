@@ -58,10 +58,10 @@ def main():
     s=read('data/dominusmundi/dm-star.json');t=read('data/dominusmundi/playtests/river-people-strategy-v1.json');l=read('data/dominusmundi/option-grounding.json')
     e=read('data/dominusmundi/option-expansion.json');expected=inventory(s,t,e)
     # Current contracts override retained historical drafts with the same stable identifier.
-    for name in ['origin-presentation','food-work-presentation']:
+    for name in ['templates/origin-presentation-0.3.34','origin-presentation','food-work-presentation']:
         sc=read('data/dominusmundi/'+name+'.json')['current_player_scene']
-        for c in sc['choices']+sc.get('residence_choices',sc.get('party_choices',[])):
-            expected[c['grounding_id']]='**'+c['title']+'** '+c['body']
+        for c in sc['choices']+sc.get('provision_choices',[])+sc.get('commitment_choices',sc.get('residence_choices',sc.get('party_choices',[]))):
+            expected[c['grounding_id']]='**'+c['title']+'** '+(c['cost']+'. ' if c.get('cost') else '')+c['body']
     options=validate(l,expected);groups=1
     # A source pointer alone, stale prose, or invented reference must not pass.
     for mutation in ['missing','unknown','stale','local_only','dropped']:
@@ -74,7 +74,9 @@ def main():
         try:validate(bad,expected)
         except AssertionError:groups+=1
         else:raise AssertionError('Invalid case accepted: '+mutation)
-    assert s['version']==l['edition']==t['rules']['version']==e['edition']
+    assert s['version']==l['edition']==t['current_prepared_opening']['edition']
+    assert t['rules']['version']=='0.3.33' and e['edition']=='0.3.33', 'Historical fixture and unchanged repertoire retain their original edition'
+    current=read(t['current_prepared_opening']['presentation']);assert current['edition']==s['version']
     mirror='\n\n'.join([s['game_title'],'DM* operating instructions, edition '+s['version'],'The referee is the '+s['referee_title']+'.',s['scope']]+[p for section in s['sections'] for p in [section['title']]+section['paragraphs']])+'\n'
     assert (ROOT/'dominusmundi/dm-star.txt').read_text()==mirror==(ROOT/'public/dominusmundi/dm-star.txt').read_text();groups+=1
     p=t['pregame'];assert p['answers']==[] and p['governance_profile'] is None and p['established_history']=={}

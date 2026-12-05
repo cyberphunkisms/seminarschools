@@ -1,0 +1,219 @@
+{
+  "checked_at": "2026-12-01T19:46:07.678028+00:00",
+  "anonymous": true,
+  "physical_phone_scans": false,
+  "items": [
+    {
+      "path": "/bookwormcard/",
+      "status": 200,
+      "final": "https://seminarschools.com/bookwormcard/",
+      "type": "text/html; charset=UTF-8",
+      "redirects": [],
+      "title": "Bookwormcard \u00b7 Make a BookwormBurrows Character",
+      "heading": "Make your character",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/teacherresources/",
+      "status": 200,
+      "final": "https://seminarschools.com/teacherresources/",
+      "type": "text/html; charset=UTF-8",
+      "redirects": [],
+      "title": "Teacher Resources by Subject, Grade & Format | Seminar Schools",
+      "heading": "Teacher Resources.",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/grammarlogic/",
+      "status": 200,
+      "final": "https://seminarschools.com/grammarlogic/",
+      "type": "text/html; charset=UTF-8",
+      "redirects": [],
+      "title": "The Grammar Logic | Seminar Schools",
+      "heading": "The Grammar Logic",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/Archipelagos/",
+      "status": 200,
+      "final": "https://seminarschools.com/archipelagos/",
+      "type": "text/html; charset=UTF-8",
+      "redirects": [
+        {
+          "status": 301,
+          "location": "/archipelagos/"
+        }
+      ],
+      "title": "Archipelagos | Seminar Schools",
+      "heading": "Archipelagos",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/teacherresources/ieltsrubric/",
+      "status": 200,
+      "final": "https://seminarschools.com/teacherresources/ieltsrubric/",
+      "type": "text/html; charset=UTF-8",
+      "redirects": [],
+      "title": "IELTS Evidence Guide and Assessment Rubric | Seminar Schools",
+      "heading": "IELTS Evidence Guide and Assessment Rubric",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/saul/",
+      "status": 200,
+      "final": "https://seminarschools.com/saul/",
+      "type": "text/html; charset=UTF-8",
+      "redirects": [],
+      "title": "Saul Karim Nassau | Educator, Program Coordinator & Community Organizer",
+      "heading": "Saul Karim M Hosaini Nassau, MA",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/projects/teaching/writing-contest-prompt-directory/",
+      "status": 200,
+      "final": "https://seminarschools.com/projects/teaching/writing-contest-prompt-directory/",
+      "type": "text/html; charset=UTF-8",
+      "redirects": [],
+      "title": "Writing Contest Prompt Directory | Seminar Schools",
+      "heading": "Writing Contest Prompt Directory",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/polymyth/",
+      "status": 200,
+      "final": "https://seminarschools.com/polymyth/",
+      "type": "text/html; charset=UTF-8",
+      "redirects": [],
+      "title": "polymorphousmythology",
+      "heading": "polymorphous mythology",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/modules/",
+      "status": 404,
+      "final": "https://seminarschools.com/modules/",
+      "type": "text/html; charset=utf-8",
+      "redirects": [],
+      "title": "Not found. Seminar Schools.",
+      "heading": "The page you sought is not here.",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/modules/1/",
+      "status": 404,
+      "final": "https://seminarschools.com/modules/1/",
+      "type": "text/html; charset=utf-8",
+      "redirects": [],
+      "title": "Not found. Seminar Schools.",
+      "heading": "The page you sought is not here.",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/modules/22/",
+      "status": 404,
+      "final": "https://seminarschools.com/modules/22/",
+      "type": "text/html; charset=utf-8",
+      "redirects": [],
+      "title": "Not found. Seminar Schools.",
+      "heading": "The page you sought is not here.",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/modules/42/",
+      "status": 404,
+      "final": "https://seminarschools.com/modules/42/",
+      "type": "text/html; charset=utf-8",
+      "redirects": [],
+      "title": "Not found. Seminar Schools.",
+      "heading": "The page you sought is not here.",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/bb/about/",
+      "status": 200,
+      "final": "https://seminarschools.com/bookwormcard/about/",
+      "type": "text/html; charset=UTF-8",
+      "redirects": [
+        {
+          "status": 301,
+          "location": "/bookwormcard/about/"
+        }
+      ],
+      "title": "Bookwormcard \u00b7 About BookwormBurrows",
+      "heading": "What is BookwormBurrows?",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/TR/",
+      "status": 200,
+      "final": "https://seminarschools.com/teacherresources/",
+      "type": "text/html; charset=UTF-8",
+      "redirects": [
+        {
+          "status": 301,
+          "location": "/teacherresources/"
+        }
+      ],
+      "title": "Teacher Resources by Subject, Grade & Format | Seminar Schools",
+      "heading": "Teacher Resources.",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/bb/print/",
+      "status": 200,
+      "final": "https://seminarschools.com/bookwormcard/print/",
+      "type": "text/html; charset=UTF-8",
+      "redirects": [
+        {
+          "status": 301,
+          "location": "/bookwormcard/print/"
+        }
+      ],
+      "title": "Bookwormcard \u00b7 Review and Print",
+      "heading": "Review your card",
+      "pdf_magic": false,
+      "curl_error": null
+    },
+    {
+      "path": "/bb/bookwormcard/bookwormcard.pdf",
+      "status": 200,
+      "final": "https://seminarschools.com/bookwormcard/pdf/bookwormcard.pdf",
+      "type": "application/pdf",
+      "redirects": [
+        {
+          "status": 301,
+          "location": "/bookwormcard/pdf/bookwormcard.pdf"
+        }
+      ],
+      "title": null,
+      "heading": null,
+      "pdf_magic": true,
+      "curl_error": null
+    },
+    {
+      "path": "/leizu/",
+      "status": 200,
+      "final": "https://seminarschools.com/leizu/",
+      "type": "text/html; charset=UTF-8",
+      "redirects": [],
+      "title": "Toronto Tutor for OSSD, IB & Writing | Leizu Academy",
+      "heading": "Leizu Academy",
+      "pdf_magic": false,
+      "curl_error": null
+    }
+  ]
+}

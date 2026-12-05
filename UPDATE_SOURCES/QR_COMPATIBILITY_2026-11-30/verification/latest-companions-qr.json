@@ -1,0 +1,819 @@
+{
+  "scope": "/tmp/ss_qr_20261130/revised",
+  "pdf_occurrences": 35,
+  "distinct_pdf_bytes": 35,
+  "render_dpi": 150,
+  "physical_print_scan_verified": false,
+  "counts": {
+    "verified-digital": 35,
+    "failed": 0,
+    "inaccessible": 0
+  },
+  "items": [
+    {
+      "path": "private/private-modules/13/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/13/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "94a049496145c01e8d014122ba0b06dff293ace149c216f9f91a2fc7d7130012",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/13/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/13/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/13/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "229b93c9d84702c914cdbaf4a3f6b8ad237b43f1a44a00903417552194021c26",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/13/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/13/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/13/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "c4166fe9412275bdb0314373ea9b04193882bc373557f891c33fd08628ae51a8",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/13/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/14/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/14/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "1d6844e29178b243e1d498f5e8403be0a9581c22eb39689c36968ef80a1efce4",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/14/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/14/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/14/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "4e75b13afd41600f04499fa723764865a70c9182722f1d5c960b6e17477ebc77",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/14/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/14/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/14/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "512a53b7b6b8bb21c7b2939b4e536d7528c9ae2ba6d699b653fed653127280ba",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/14/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/15/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/15/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "a8f33b90401b8e320cd7b4cdc1409f67ba911cd2f0bbb6e95cf8d0c8228227f5",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/15/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/15/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/15/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "f0f8299246149cfa54f6d20ef1cc7b61a93817bdeea67e43286c0550a99ac94d",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/15/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/15/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/15/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "baac11edbd01f504944f55a962a7b168e5e287c4200326f1237e44542d3903cb",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/15/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/16/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/16/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "88e05743b427e73ec4d387b5b0e302130bf8dbf2f221ca10b81301f0b0ccfcbb",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/16/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/16/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/16/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "fdd1a15b26196f7b810552bda00b61aaf57639d69d0c3d55daad6d7431e1faea",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/16/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/16/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/16/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "a32ecc1b83c358ae2eebcb4e7204d022297f043bba6a8825c98c9a54a390c8c1",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/16/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/17/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/17/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "3958566ed86aa9c9e5f7de4568054f9217777d62d3c1481de635db86d030b771",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/17/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/17/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/17/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "880f0c84fcab355ce2709dba278ac2be1f40b1f2873b29a39f46debf23c94a7f",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/17/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "private/private-modules/17/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/17/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "eb9aeea9202cf067fc2980d8c3f2257fa5ad35b3b9d41ff3a7441399f18e1e2d",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/17/",
+          "rect": [
+            440.16,
+            626.4,
+            473.76,
+            659.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/188bb246594a/bookwormcard/pdf/archive/bookwormcard-more-v25.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "da70c6719794985834a4f030283ee64d554dc9cc21ee63013f186cc11ab80cc2",
+      "pages": 8,
+      "codes": [
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            508.32,
+            144.48,
+            577.92,
+            214.08
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/1c716920ab50/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric-with-qr-leaf.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "269c108fa2fbccf4e82579f2c3a8bc97d20dca43a36c1a2d64e142d05284f503",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            749.76,
+            25.44,
+            792.48,
+            68.16
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/2732c0cef14b/polymyth/notebook/the-burrow-notebook_v2-1.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "29aede585d516364e8a3f5023bfaa2d75ce8ebd447cea2110f9f87e549e425a8",
+      "pages": 32,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            329.76,
+            431.52,
+            372.48,
+            474.24
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/37e0ea493159/polymyth/notebook/your-teammate-page_v0-1.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "c03e90f9f7739ed2a8cf6e173c8dd13e026bcb1d05c039ccd8fdbe4aec3ede40",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            35.04,
+            671.52,
+            119.04,
+            755.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/3b09921d19f5/bookwormcard/pdf/books/modular-adventure-book-with-qr-leaf.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "cd4e6ec7db06b093139f46b101637478c13da9f7626081956a364307440ca8be",
+      "pages": 69,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            280.32,
+            196.32,
+            323.52,
+            239.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/52812d6a512e/bookwormcard/pdf/archive/bookwormcard-v24.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "9f0772c03656ad3c2d73e8cd2c6d8c21fd89111f8dd6a281688b8ba9eb6498bc",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            492.0,
+            41.76,
+            576.0,
+            126.24
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/535732acfe90/bookwormcard/pdf/bookwormcard-more.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "38e41352ede3443e41563af985ecc78dc5773308e284f4246ac420a4bfb89ddb",
+      "pages": 22,
+      "codes": [
+        {
+          "page": 22,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            492.0,
+            196.32,
+            576.0,
+            280.8
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/6cdfddb92ff8/bookwormcard/pdf/archive/bookwormcard-v25.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "3a5d0cb7b33630537c42283042a31dafea90b1e6a6fd7489e66e1f0322d4df5c",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            492.0,
+            41.76,
+            576.0,
+            126.24
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/8108e2678315/bookwormcard/pdf/books/first-letters-v10.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "2a45a9530bdb5ab4e940dc3da63d670c24fedd8880f23f3f95ada5848ddc09af",
+      "pages": 77,
+      "codes": [
+        {
+          "page": 77,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            35.04,
+            680.64,
+            119.04,
+            764.64
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/89afb9a4d3a5/bookwormcard/pdf/archive/bookwormcard-more-v24.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "ff9f3ac66d784e67a21ab43ca839f56cd55ec09b84626d1452d8c036807b7f2f",
+      "pages": 8,
+      "codes": [
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            514.08,
+            145.92,
+            583.2,
+            215.04
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/9f07f67b4245/bookwormcard/pdf/books/illustrated-character-book-v26.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "4870edb687ad3916ecb0635d2a00ff5b0a831f53788d83529d3d30915d99c1c8",
+      "pages": 124,
+      "codes": [
+        {
+          "page": 124,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            476.16,
+            689.76,
+            560.16,
+            773.76
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/afcc94d32d40/polymyth/notebook/the-burrow-notebook-supplement_v0-1.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "259941b56defe495e12f05b01acacaf1fe2c58cf6d91be72a76348416bc11841",
+      "pages": 6,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            409.44,
+            699.36,
+            452.64,
+            742.56
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/e3d9dd2f5b5a/polymyth/notebook/the-burrow-notebook_v2-0.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "0a9874b1f3510ffd1d0e8b69ac7c294d0c1bbfaa6b8cd2d85dbf06399e9169a1",
+      "pages": 32,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            329.76,
+            383.52,
+            372.48,
+            426.24
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/f48f7bbb32a8/bookwormcard/pdf/books/collage-map.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "7ff0ceeb269b5ce4622d14bda06ec8de53f4d9900811455a6fa18815d2a6dd08",
+      "pages": 31,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            33.12,
+            635.52,
+            102.72,
+            705.12
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-18/SeminarSchools_01_Website/fd3a317404a3/bookwormcard/pdf/books/opening-preview-with-qr-leaf.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "2a6ca70ffaa26cfc3cddd16dee8262d8b0c49a76a3d71b248318f20fced4575f",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            296.64,
+            684.48,
+            339.36,
+            727.68
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "historical-1/PDFs/2026-11-26/SeminarSchools_01_Website/b9ec919c7aa3/bookwormcard/pdf/books/character-class-workbook.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "080a69630ccd5651762878ebe085233503c26cf584f7909c45255d05f55bdaa4",
+      "pages": 6,
+      "codes": [
+        {
+          "page": 6,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            193.92,
+            635.04,
+            278.4,
+            719.04
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "source-editions/PDFs/06ffc207b2dd/Bookworm_Burrows_Pedagogical_Rubric.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "2cb9cdd83414d05f90f8774153fb072a69d6e5258d77252729c17afe30dba521",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            749.76,
+            25.44,
+            792.48,
+            68.16
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "source-editions/PDFs/e8f2f10b9325/bookworm-burrows-pedagogical-rubric.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "692a496946d970854cff64fc712a50c366033a4845d61c2ff66e88430fa4320d",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            749.76,
+            25.44,
+            792.48,
+            68.16
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "standalone-ran/Ran_Student_Lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/1/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "7f3a39d22d39d98633d0f34ba359d678bfcd9945e4fb130abe74b5f3df2dbc10",
+      "pages": 4,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/1/",
+          "rect": [
+            436.32,
+            591.36,
+            469.44,
+            624.48
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    },
+    {
+      "path": "standalone-ran/Ran_Complete_Teaching_Module.pdf",
+      "expected_destination": "https://seminarschools.com/modules/1/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "3f123bdcfe670ebb46354993d192d0bf50ce0a6bbd04811d40ab6a287462baf7",
+      "pages": 8,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/1/",
+          "rect": [
+            436.32,
+            591.36,
+            469.44,
+            624.48
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-protected-handler-and-private-source"
+    }
+  ]
+}

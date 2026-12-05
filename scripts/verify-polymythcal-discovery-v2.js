@@ -48,6 +48,9 @@ const research = json('polymythseminars/research.json');
 const surfaces = json('data/polymythcal-publication-surfaces.json');
 const report = json('scripts/reports/polymythcal-browser-payload-report.json');
 const buildManifest = json('data/polymythcal-build-manifest.json');
+const retiredUndatedIcs = new Set(fs.readdirSync(path.join(ROOT, 'data'))
+  .filter(n => /^polymythcal-reviewed-corrections-\d{4}-\d{2}-\d{2}\.json$/.test(n))
+  .flatMap(n => json('data/'+n).retained_undated_feeds || []));
 const release = json('RELEASE_MANIFEST.json');
 const publicRelease = json('public/site-release.json');
 const expected = buildDiscoveryPayloads(canonical, { builtAt: browse._generated_at });
@@ -761,7 +764,12 @@ for (const event of chronology) {
   check(TEMPORAL_TYPES.includes(event.temporal?.type), `Chronology event ${event.id} has an unknown temporal type.`);
   check(event.temporal?.type === temporalType(source, false), `Chronology event ${event.id} temporal type differs from the canonical policy.`);
   check(JSON.stringify(event.temporal) === JSON.stringify(projectedTemporal), `Chronology event ${event.id} temporal projection is not canonical.`);
-  if (['global-instant', 'local-date-time', 'deadline'].includes(event.temporal?.type)) {
+  const organizerDayOnly = event.temporal?.type === 'deadline'
+    && source.date_precision === 'date' && source.time_precision === 'not-applicable'
+    && /^\d{4}-\d{2}-\d{2}$/.test(source.date || '') && !source.timezone;
+  if (organizerDayOnly) {
+    check(!Object.hasOwn(event.temporal || {}, 'timezone'), `Date-only deadline ${event.id} invents a timezone.`);
+  } else if (['global-instant', 'local-date-time', 'deadline'].includes(event.temporal?.type)) {
     check(core.validTimeZone(event.temporal?.timezone), `Chronology event ${event.id} has no valid IANA timezone.`);
   } else {
     check(!Object.hasOwn(event.temporal || {}, 'timezone'), `Chronology event ${event.id} exposes an inapplicable timezone.`);
@@ -825,7 +833,10 @@ for (const event of watched) {
   const detailRelative = `polymythseminars/events/${event.id}/index.html`;
   const icsRelative = `polymythseminars/ics/${event.id}.ics`;
   check(exists(detailRelative), `Stable monitoring detail route is missing for ${event.id}.`);
-  check(!exists(icsRelative), `Monitoring record ${event.id} leaked into an individual ICS file.`);
+  if (retiredUndatedIcs.has(event.id)) {
+    check(exists(icsRelative) && !/^(?:BEGIN:VEVENT|DTSTART|DTEND|DUE)/m.test(textFile(icsRelative)),
+       `Retired ICS for ${event.id} still publishes a date.`);
+  } else check(!exists(icsRelative), `Monitoring record ${event.id} leaked into an individual ICS file.`);
   if (!exists(detailRelative)) continue;
   const detail = textFile(detailRelative);
   check(detail.includes('data-publication-surface="watchlist"'), `Monitoring detail ${event.id} has the wrong publication surface.`);

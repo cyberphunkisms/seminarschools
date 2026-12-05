@@ -1,0 +1,60 @@
+{
+  "scope": "public",
+  "pdf_occurrences": 2,
+  "distinct_pdf_bytes": 2,
+  "render_dpi": 150,
+  "physical_print_scan_verified": false,
+  "counts": {
+    "verified-digital": 2,
+    "failed": 0,
+    "inaccessible": 0
+  },
+  "items": [
+    {
+      "path": "polymyth/archive/pre-meaninglib/contentinternet-idiomary-source.pdf",
+      "expected_destination": "https://seminarschools.com/polymyth/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "fcb2586eb0c19bcf16798916b0b490e086744641c6f7ad00e6f8d5c3847253a6",
+      "pages": 61,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/polymyth/",
+          "rect": [
+            451.68,
+            619.2,
+            484.8,
+            652.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "polymyth/archive/pre-meaninglib/year-of-the-snakes-source.pdf",
+      "expected_destination": "https://seminarschools.com/polymyth/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "76e24141c226f06f79c44f19fdc97ee22467ed0649b95c3761b3f670d80eea7c",
+      "pages": 28,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/polymyth/",
+          "rect": [
+            451.68,
+            619.2,
+            484.8,
+            652.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    }
+  ]
+}

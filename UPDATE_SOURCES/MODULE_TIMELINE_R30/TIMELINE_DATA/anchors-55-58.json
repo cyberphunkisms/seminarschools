@@ -1,0 +1,87 @@
+[
+  {
+    "id": 55,
+    "subject": "english",
+    "subjects": [
+      "media"
+    ],
+    "slug": "accents",
+    "anchors": [
+      {
+        "start": 2018,
+        "display": "December 2018",
+        "label": "Frohman announces the animation of Accents",
+        "kind": "publication",
+        "primary": true,
+        "source": {
+          "title": "Denice Frohman’s announcement, 21 December 2018",
+          "url": "https://www.denicefrohman.com/news/2018/12/21/accents-is-now-animated-on-ted-ed"
+        }
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "subject": "english",
+    "subjects": [
+      "media"
+    ],
+    "slug": "the-road-not-taken",
+    "anchors": [
+      {
+        "start": 1916,
+        "display": "1916",
+        "label": "The poem appears in Mountain Interval",
+        "kind": "publication",
+        "primary": true,
+        "source": {
+          "title": "University of Toronto Libraries, Representative Poetry Online",
+          "url": "https://rpo.library.utoronto.ca/content/road-not-taken"
+        }
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "subject": "philosophy",
+    "subjects": [
+      "english"
+    ],
+    "slug": "admissions-reasoning",
+    "anchors": [
+      {
+        "start": 2022,
+        "display": "June 2022",
+        "label": "TED-Ed publishes the admissions fallacy lesson",
+        "kind": "publication",
+        "primary": true,
+        "source": {
+          "title": "TED, Elizabeth Cox’s admissions fallacy lesson",
+          "url": "https://www.ted.com/talks/elizabeth_cox_can_you_outsmart_the_college_admissions_fallacy"
+        }
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "subject": "media",
+    "subjects": [
+      "english",
+      "anthropology"
+    ],
+    "slug": "kettle-viewpoint",
+    "anchors": [
+      {
+        "start": 1880,
+        "display": "1880",
+        "label": "Griffis publishes The Wonderful Tea-Kettle in Japanese Fairy World",
+        "kind": "publication",
+        "primary": true,
+        "source": {
+          "title": "International Research Center for Japanese Studies, 1880 title page and contents",
+          "url": "https://shinku.nichibun.ac.jp/gpub/book/g0479.html"
+        }
+      }
+    ]
+  }
+]

@@ -33,7 +33,7 @@
 <link rel="alternate" hreflang="fa" href="https://seminarschools.com/leizu/fa/intake/">
 <link rel="alternate" hreflang="x-default" href="https://seminarschools.com/leizu/intake/">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+TC:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/alive.css?v=sha256-b2b5c4a61b06">
+<link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
 <link rel="stylesheet" href="/css/theme.css?v=20260725-audit45">
 <style>
 :root{
@@ -190,6 +190,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
 <link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=20260814-reader-word-integrity" data-site-wide-type-zoom="20260814-reader-word-integrity">
 <link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43">
 <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
+<link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>
 </head>
 <body data-route-type="service-form" data-geometry="indra-web" data-indra-intensity="0.115" data-indra-fade-source="route-register" data-geometry-role="relation return" data-geometry-key="/leizu/intake/" data-geometry-seed="0fa384ce01265f52" data-geometry-register="quiet" data-geometry-profile="dual-field" data-geometry-motion-preset="flow" data-front-facing="general-audience" class="leizu-revamp">
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -254,6 +255,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
         <label for="purpose">What brings you here? <span class="req">needed</span></label>
         <select id="purpose" name="purpose" required>
           <option value="" disabled selected>Choose one</option>
+          <option value="trial" lang="en" dir="ltr">Request a free trial class</option>
           <option value="starter">Starting with a Starter block</option>
           <option value="term">Starting a Term</option>
           <option value="forest">Inquiring about the Forest Year</option>
@@ -354,14 +356,14 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
         <div class="bubble-body" id="bubble-body" role="region" aria-label="Enrol now">
           <p id="plan-picker-copy">This form begins any inquiry. A selected course path needs one of the published plans below before it moves to secure payment.</p>
           <div class="tier-row">
-            <button class="tier-pick" data-payment-key="starter_block" type="button">Starter block <span class="small">select</span></button>
-            <button class="tier-pick" data-payment-key="term" type="button">Term <span class="small">select</span></button>
-            <button class="tier-pick" data-payment-key="forest_year_upfront" type="button">Forest Year, up front <span class="small">select</span></button>
-            <button class="tier-pick" data-payment-key="forest_year_two" type="button">Forest Year, two payments <span class="small">select</span></button>
-            <button class="tier-pick" data-payment-key="forest_year_term" type="button">Forest Year, by term <span class="small">select</span></button>
-            <button class="tier-pick" data-payment-key="forest_year_monthly" type="button">Forest Year, monthly <span class="small">select</span></button>
+            <button class="tier-pick" data-payment-key="starter_block" type="button">Starter Block · $480 CAD once <span class="small">select</span></button>
+            <button class="tier-pick" data-payment-key="term" type="button">Term · $200 now, then $100 per month <span class="small">select</span></button>
+            <button class="tier-pick" data-payment-key="forest_year_upfront" type="button">Forest Year · $8,400 per year <span class="small">select</span></button>
+            <button class="tier-pick" data-payment-key="forest_year_two" type="button">Forest Year · $4,700 every six months <span class="small">select</span></button>
+            <button class="tier-pick" data-payment-key="forest_year_term" type="button">Forest Year · $3,300 every three months <span class="small">select</span></button>
+            <button class="tier-pick" data-payment-key="forest_year_monthly" type="button">Forest Year · $900 per month <span class="small">select</span></button>
           </div>
-          <p class="book-line">Use this form for the Seminar Year or a custom plan. Prefer a first conversation? <a href="https://cal.com/seminarschools/class" target="_blank" rel="noopener noreferrer">Book a first conversation</a>.</p>
+          <p class="book-line">Use this form for the Seminar Year or a custom plan. Prefer a first conversation? <a href="mailto:saulnassau@protonmail.com">Email to request a free 20-minute call</a>.</p>
         </div>
       </div>
 
@@ -427,6 +429,15 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
   var offerNote = document.getElementById('offer-note');
   var thanksTitle = document.getElementById('thanks-title');
   var thanksCopy = document.getElementById('thanks-copy');
+  var trialCopy = {
+    trial: "Request a free trial class",
+    intro: "Tell me what the student would like to work on. I’ll get in touch to arrange a time.",
+    sent: "I received your trial request.",
+    next: "I’ll reply by email to arrange the free trial class.",
+    no_payment: "The trial is free. You can decide whether to enrol afterwards.",
+    route: "Type of request"
+  };
+
 
   function validId(value){ return /^[a-z0-9-]{1,80}$/i.test(String(value || '')); }
   function validIntakeId(value){ return /^leizu_[A-Za-z0-9_]{12,180}$/.test(String(value || '')); }
@@ -438,9 +449,18 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
     return 'leizu_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 14);
   }
   function getProduct(key){ return cfg && cfg.getProduct ? cfg.getProduct(key) : null; }
+  function planLabel(key){
+    var product = getProduct(key);
+    if(!product) return '';
+    var lang = document.documentElement && document.documentElement.lang;
+    return cfg.getLabel ? cfg.getLabel(key, lang) : product.label;
+  }
   var pathLabels = { forest:'Forest Year', ib:'IB Diploma preparation', ossd:'OSSD preparation' };
   function hasCourseSelection(){ return Boolean(selectedCourses.value || selectedEslCourses.value || (selectedPath && selectedPath.value)); }
-  function sourceRequiresReview(){ return Boolean(sourceInput && sourceInput.value === 'portfolio'); }
+  function isPortfolioRoute(){ return Boolean(sourceInput && sourceInput.value === 'portfolio'); }
+  function isScholarshipRoute(){ return Boolean(sourceInput && sourceInput.value === 'mulberry'); }
+  function isTrialRoute(){ return (sourceInput && sourceInput.value === 'trial') || (purpose && purpose.value === 'trial'); }
+  function sourceRequiresReview(){ return isPortfolioRoute() || isScholarshipRoute() || isTrialRoute(); }
   function courseLabel(id){ return labels[id] || 'Selected course'; }
   function labelList(ids){ return ids.map(courseLabel); }
   function appendText(parent, tag, className, text){
@@ -476,9 +496,13 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
     var bubble = document.getElementById('enrol-bubble');
     var toggle = document.getElementById('bubble-toggle');
     if(!copy || !bubble) return;
+    if(isTrialRoute()){
+      bubble.hidden = true;
+      return;
+    }
     if(sourceRequiresReview()){
       bubble.hidden = true;
-      copy.textContent = 'Your portfolio receives a personal review before the portfolio rate and next step are confirmed.';
+      copy.textContent = isScholarshipRoute() ? 'The Mulberry Fund reviews your request. No payment is needed to apply.' : 'Your portfolio receives a personal review before the portfolio rate and next step are confirmed.';
       return;
     }
     bubble.hidden = false;
@@ -512,8 +536,12 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
       updatePlanPicker();
       return;
     }
-    if(sourceRequiresReview()) appendCourseRow(box, 'Route', ['Portfolio intake']);
-    if(product) appendCourseRow(box, 'Plan', [product.label]);
+    if(isTrialRoute()){
+      appendCourseRow(box, trialCopy.route, [trialCopy.trial]);
+      box.lastElementChild.lang = 'en';
+      box.lastElementChild.dir = 'ltr';
+    } else if(sourceRequiresReview()) appendCourseRow(box, 'Route', [isScholarshipRoute() ? 'Mulberry Fund application' : 'Portfolio intake']);
+    if(product) appendCourseRow(box, 'Plan', [planLabel(selectedTier.value)]);
     if(selectedPath && pathLabels[selectedPath.value]) appendCourseRow(box, 'Selected path', [pathLabels[selectedPath.value]]);
     appendCourseRow(box, 'Selected subjects', courseNames);
     appendCourseRow(box, 'ESL support', eslCourseNames);
@@ -555,10 +583,11 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
   function showThanks(product){
     var wrap = document.getElementById('intake-wrap');
     var thanks = document.getElementById('thanks');
-    var portfolioRoute = sourceRequiresReview();
+    var portfolioRoute = isPortfolioRoute();
+    var scholarshipRoute = isScholarshipRoute();
     if(wrap) wrap.style.display = 'none';
     if(thanks) thanks.classList.add('show');
-    if(product && !portfolioRoute){
+    if(product && !sourceRequiresReview()){
       var email = form.querySelector('[name="email"]').value.trim();
       thanksTitle.textContent = 'Your intake is in.';
       thanksCopy.textContent = 'Your plan is ready. Continue to secure Stripe payment. After payment, you will choose a session time.';
@@ -566,12 +595,20 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
       stripeLink.textContent = 'Continue to secure payment';
       paymentStep.hidden = false;
       offerNote.hidden = true;
-    } else {
-      thanksTitle.textContent = portfolioRoute ? 'Your portfolio intake is in.' : 'Your message is in.';
-      thanksCopy.textContent = portfolioRoute ? 'I will review the work you shared and confirm the portfolio rate and next step.' : 'I will read what you sent and reply with the right next step.';
+    } else if(isTrialRoute()){
+      thanksTitle.textContent = trialCopy.sent;
+      thanksCopy.textContent = trialCopy.next;
       paymentStep.hidden = true;
+      stripeLink.removeAttribute('href');
       offerNote.hidden = false;
-      offerNote.textContent = portfolioRoute ? 'Your work receives a personal review before payment.' : 'I will read what you sent and reply with the right plan, usually within one day.';
+      offerNote.textContent = trialCopy.no_payment;
+    } else {
+      thanksTitle.textContent = scholarshipRoute ? 'Your Mulberry Fund application is in.' : portfolioRoute ? 'Your portfolio intake is in.' : 'Your message is in.';
+      thanksCopy.textContent = scholarshipRoute ? 'I will review your application and reply with the next step.' : portfolioRoute ? 'I will review the work you shared and confirm the portfolio rate and next step.' : 'I will read what you sent and reply with the right next step.';
+      paymentStep.hidden = true;
+      stripeLink.removeAttribute('href');
+      offerNote.hidden = false;
+      offerNote.textContent = scholarshipRoute ? 'No payment is needed to apply.' : portfolioRoute ? 'Your work receives a personal review before payment.' : 'I will read what you sent and reply with the right plan, usually within one day.';
     }
     window.scrollTo({top:0, behavior:'auto'});
   }
@@ -587,7 +624,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
     if(selectedGoals.value) query.set('esl_goals',selectedGoals.value);
     if(selectedDeepMastery.value) query.set('deep_mastery',selectedDeepMastery.value);
     if(selectedPath && pathLabels[selectedPath.value]) query.set('path', selectedPath.value);
-    if(sourceInput && sourceInput.value) query.set('source', sourceInput.value);
+    if(isTrialRoute()) query.set('source', 'trial');
+    else if(sourceInput && sourceInput.value) query.set('source', sourceInput.value);
     if(languageInput && /^(fr|zh|zhs|fa)$/.test(languageInput.value)) query.set('lang', languageInput.value);
     return '/leizu/intake/?' + query.toString();
   }
@@ -612,9 +650,29 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
   if(languageInput) languageInput.value = preferredLanguage;
   try { localStorage.setItem('leizu-lang', preferredLanguage); } catch(e){}
   var source = String(params.get('source') || '').toLowerCase();
-  var sourcePurposes = { seminar:'seminar', mulberry:'mulberry', contact:'question', portfolio:'portfolio' };
+  var sourcePurposes = { seminar:'seminar', mulberry:'mulberry', contact:'question', portfolio:'portfolio', trial:'trial' };
   if(sourceInput) sourceInput.value = Object.prototype.hasOwnProperty.call(sourcePurposes, source) ? source : '';
   if(purpose && sourcePurposes[source]) purpose.value = sourcePurposes[source];
+  if((isScholarshipRoute() || source === 'trial') && purpose){
+    var routePurpose = sourcePurposes[source];
+    Array.prototype.forEach.call(purpose.options, function(option){
+      if(option.value !== routePurpose) option.disabled = true;
+    });
+  }
+  if(source === 'trial'){
+    var trialHeading = document.querySelector('.masthead-en');
+    var trialIntro = document.querySelector('.masthead-sub');
+    if(trialHeading){
+      trialHeading.textContent = trialCopy.trial;
+      trialHeading.lang = "en";
+      trialHeading.dir = "ltr";
+    }
+    if(trialIntro){
+      trialIntro.textContent = trialCopy.intro;
+      trialIntro.lang = "en";
+      trialIntro.dir = "ltr";
+    }
+  }
   if(source === 'portfolio'){
     var intakeHeading = document.querySelector('.masthead-en');
     var intakeSubheading = document.querySelector('.masthead-sub');
@@ -623,6 +681,10 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
   }
   setTier(params.get('tier'));
   updateSummary();
+  if(purpose) purpose.addEventListener('change', function(){
+    if(isTrialRoute()) selectedTier.value = '';
+    updateSummary();
+  });
 
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal:not(.in)'));
   if('IntersectionObserver' in window && reveals.length){
@@ -673,6 +735,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
     });
   }
   document.querySelectorAll('.tier-pick').forEach(function(button){
+    var label = planLabel(button.dataset.paymentKey);
+    if(label && button.firstChild && button.firstChild.nodeType === 3) button.firstChild.nodeValue = label + ' ';
+
     button.addEventListener('click', function(event){
       event.preventDefault();
       if(setTier(button.getAttribute('data-payment-key'))){
@@ -696,7 +761,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
     if(form.dataset.nativeSubmit === 'true') return;
     event.preventDefault();
     if(typeof form.reportValidity === 'function' && !form.reportValidity()) return;
-    if(hasCourseSelection() && !getProduct(selectedTier.value)){
+    if(hasCourseSelection() && !getProduct(selectedTier.value) && !sourceRequiresReview()){
       var requiredBubble = document.getElementById('enrol-bubble');
       var requiredToggle = document.getElementById('bubble-toggle');
       if(requiredBubble) requiredBubble.classList.add('open');
@@ -729,9 +794,15 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{box-shadow:0 2px
 </script>
 <script src="/leizu/language-state.js?v=20260725-audit45" defer></script>
 <script src="/js/theme.js?v=cl91" defer></script>
-<script src="/js/mandala.js?v=sha256-b2b5c4a61b06" defer></script>
-<script src="/js/indra.js?v=sha256-b2b5c4a61b06" defer></script>
+<script src="/js/mandala.js?v=sha256-89805d143332" defer></script>
+<script src="/js/indra.js?v=sha256-89805d143332" defer></script>
 <script src="/js/footer.js?v=20260805-predeploy-audit" defer></script>
 <script defer src="/js/site-keyboard-enhancements.js?v=20260725-audit45"></script>
+<!-- page-epigraph:start -->
+<figure class="page-epigraph" lang="en" data-page-epigraph="experience">
+  <blockquote cite="https://www.gutenberg.org/files/852/852-h/852-h.htm">“An ounce of experience is better than a ton of theory”</blockquote>
+  <figcaption>John Dewey · <a href="https://www.gutenberg.org/files/852/852-h/852-h.htm"><cite>Democracy and Education</cite>, Chapter 11, “Experience and Thinking”</a></figcaption>
+</figure>
+<!-- page-epigraph:end -->
 </body>
 </html>

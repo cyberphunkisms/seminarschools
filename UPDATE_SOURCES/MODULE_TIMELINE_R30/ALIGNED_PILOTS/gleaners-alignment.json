@@ -1,0 +1,220 @@
+{
+  "id": "gleaners",
+  "title": "The Gleaners",
+  "displayTitle": "Look at a painting",
+  "opening": "Take a quiet first look. Work through questions 1 to 3 before opening the museum context. You will be able to compare your first judgment with your later one.",
+  "painting": {
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project.jpg/1280px-Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project.jpg",
+    "width": 1280,
+    "height": 958,
+    "alt": "Three figures bend toward the ground in a field. Farther away are heaps, people and a cart. A rider appears at the right.",
+    "imageNotice": "If the image is hard to view, open the visual description before answering.",
+    "visualDescription": "In the foreground, three figures in head coverings and long skirts bend toward the ground. Two reach down while the figure on the right stands a little higher. Loose stalks are visible near their hands. The middle ground is an open stretch of field. Farther back are large heaps of stalks, many smaller figures and a cart. Near the right edge, a figure sits on a horse. Light falls on the distant field and on parts of the three figures in front.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Gleaners_-_Google_Art_Project.jpg",
+    "sourceCredit": "Jean-François Millet, The Gleaners (1857), Musée d’Orsay. Reproduction via Google Art Project and Wikimedia Commons, marked public domain."
+  },
+  "reveal": {
+    "label": "Read the museum context",
+    "afterQuestion": "q3",
+    "title": "The Gleaners",
+    "caption": "Jean-François Millet, 1857. Oil on canvas. Musée d’Orsay, RF 592.",
+    "text": "In the rural setting depicted, gleaners had permission to collect loose ears of grain the harvesters had left. The Musée d’Orsay identifies these women with the rural working class. The museum also suggests that the rider may be a steward. Return to the image and your Q3 answer to decide what this information changes for you.",
+    "sourceLabel": "Musée d’Orsay: collection record",
+    "sourceUrl": "https://www.musee-orsay.fr/en/artworks/des-glaneuses-342",
+    "researchPrompt": "Find one fact about where or when the painting was shown and one response from someone writing at the time. Cite each source. Explain which part of your Q3 judgment you would keep or revise, and why.",
+    "researchSources": [
+      {
+        "title": "Musée d’Orsay exhibition history (Paris Salon, no. 1936)",
+        "url": "https://www.musee-orsay.fr/en/artworks/des-glaneuses-342"
+      },
+      {
+        "title": "Maxime Du Camp, Le Salon de 1857, pp. 43–46",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Le_Salon_de_1857_-_peinture%2C_sculpture_%28IA_lesalonde1857pei00duca%29.pdf#page=51"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "phase": "before",
+      "label": "Initial reaction",
+      "prompt": "What catches your eye when you first look at the painting? Record your reaction in one sentence so you can compare it with your later judgment.",
+      "hint": "Look away for a moment, then look back. What do you notice before you start explaining the scene?",
+      "successCriteria": [
+        "Name the detail that drew your attention in one sentence.",
+        "Record your own first response so you can return to it later."
+      ],
+      "alignments": [
+        {
+          "kind": "curriculum",
+          "framework": "Ontario Grade 12 Visual Arts",
+          "identifier": "AVI4M B1.1",
+          "locator": "2010, p. 208, The Critical Analysis Process",
+          "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/arts1112curr2010.pdf#page=210",
+          "rationale": "A recorded first response gives the learner a baseline for later evidence about artistic form and function. The support required by B1.1 comes in Q2 and Q3."
+        },
+        {
+          "kind": "teaching_method",
+          "framework": "Harvard Project Zero",
+          "identifier": "Looking: Ten Times Two",
+          "locator": "Launch, first look with little guidance",
+          "url": "https://www.pz.harvard.edu/resources/looking-ten-times-two",
+          "rationale": "The quiet, lightly guided first look borrows the first viewing principle; we use one sentence here to preserve the initial reaction."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "phase": "before",
+      "label": "Objective description",
+      "prompt": "Record one visible detail from each area: the foreground, middle ground and background. Describe what is there and how it is shown. You can describe colour, light, texture or placement. Separate what you see from what you infer.",
+      "hint": "Move from the nearest part of the picture to the farthest. For each detail, ask if another person could point to it in the image.",
+      "successCriteria": [
+        "Locate one precise detail in each area and describe how at least one detail is shown.",
+        "Separate what you can point to from what you infer."
+      ],
+      "alignments": [
+        {
+          "kind": "curriculum",
+          "framework": "Ontario Grade 12 Visual Arts",
+          "identifier": "AVI4M B1.2",
+          "locator": "2010, p. 208, The Critical Analysis Process",
+          "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/arts1112curr2010.pdf#page=210",
+          "rationale": "Locating and separating visible details exercises the visual deconstruction required by B1.2. Q3 develops the account of their effects."
+        },
+        {
+          "kind": "curriculum",
+          "framework": "IB Diploma Programme Visual Arts",
+          "identifier": "Contextual investigations",
+          "locator": "First assessment 2027 guide, p. 31, Syllabus content",
+          "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/visual-arts-first-assessment-2027-guide-sbs.pdf#page=37",
+          "rationale": "The guide treats noticing details and discussing formal choices as elements of contextual investigation. This question practises observation as one part of that process."
+        },
+        {
+          "kind": "teaching_method",
+          "framework": "Harvard Project Zero",
+          "identifier": "See, Think, Wonder",
+          "locator": "Visible Thinking routine, first two moves",
+          "url": "https://pz.harvard.edu/resources/see-think-wonder",
+          "rationale": "The task adapts the distinction between seeing and thinking by requiring separate observation and inference."
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "phase": "before",
+      "label": "Subjective judgment",
+      "prompt": "Explain what you think the painting communicates and how you judge its artistic value, using at least two details from question 2. Consider how another viewer might use the same details to support a different judgment.",
+      "hint": "Choose two details from your own list. Try finishing this sentence for each: “That detail matters because…” Then ask how someone else could read it.",
+      "successCriteria": [
+        "State what you think the painting communicates and explain your judgment of its artistic value.",
+        "Use at least two visible details from Q2 and explain what they support.",
+        "Describe a different judgment another viewer could defend using the same evidence."
+      ],
+      "alignments": [
+        {
+          "kind": "curriculum",
+          "framework": "Ontario Grade 12 Visual Arts",
+          "identifier": "AVI4M B1.1 and B1.4",
+          "locator": "2010, p. 208, The Critical Analysis Process",
+          "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/arts1112curr2010.pdf#page=210",
+          "rationale": "Students ground their response in what they saw and use that evidence to evaluate meaning and artistic effectiveness."
+        },
+        {
+          "kind": "curriculum",
+          "framework": "New Zealand NCEA Level 3 Art History",
+          "identifier": "AS 91483",
+          "locator": "Standard summary: Examine how meanings are communicated through art works",
+          "url": "https://www.nzqa.govt.nz/ncea/assessment/view-detailed.do?standardNumber=91483",
+          "rationale": "This is one-work practice in explaining how visual choices communicate meanings. The full external standard has additional requirements."
+        },
+        {
+          "kind": "teaching_method",
+          "framework": "Harvard Project Zero",
+          "identifier": "Claim, Support, Question",
+          "locator": "Visible Thinking routine, claim and support",
+          "url": "https://pz.harvard.edu/resources/claim-support-question",
+          "rationale": "The learner states an interpretation, supports it with details, and considers a competing claim that the same evidence could support."
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "phase": "after",
+      "label": "Context",
+      "prompt": "After learning about the context of the painting, did your subjective opinion (question 3) change?",
+      "support": "Read your Q3 answer beside this question. Explain which part of your judgment you would keep or revise, and why.",
+      "compareWith": "q3",
+      "hint": "Choose one line from Q3. Ask what each source helps you test and what it leaves open.",
+      "successCriteria": [
+        "Identify your earlier judgment, cite one exhibition fact and attribute one contemporary response.",
+        "Use each source for what it can support. Explain why you would keep or revise your judgment."
+      ],
+      "alignments": [
+        {
+          "kind": "curriculum",
+          "framework": "Ontario Grade 12 Visual Arts",
+          "identifier": "AVI4M B1.3",
+          "locator": "2010, p. 208, The Critical Analysis Process",
+          "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/arts1112curr2010.pdf#page=210",
+          "rationale": "Students examine how historical context affects interpretation. A provided note offers focused practice toward the expectation, which also calls for extended research and a range of works."
+        },
+        {
+          "kind": "curriculum",
+          "framework": "British Columbia Grade 12 English Studies",
+          "identifier": "Comprehend and connect: cultural contexts",
+          "locator": "Curricular competency, recognize cultural contexts, values and perspectives in texts",
+          "url": "https://curriculum.gov.bc.ca/content/ccenglish-studiesgrade-12recognize-and-identify-personal-social-and-cultural-contexts-values",
+          "rationale": "The comparison connects a socio-economic detail to how a visual text is understood and makes that interpretive change explicit."
+        },
+        {
+          "kind": "curriculum",
+          "framework": "IB Diploma Programme Visual Arts",
+          "identifier": "SL Connections study, criterion C",
+          "locator": "First assessment 2027 guide, p. 70, Investigation of cultural significance",
+          "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/visual-arts-first-assessment-2027-guide-sbs.pdf#page=76",
+          "rationale": "Relating a contextual finding to how the work is read gives focused practice in investigating cultural significance. A one-painting response covers only part of the Connections study."
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "phase": "after",
+      "label": "Judgment with context",
+      "prompt": "When judging the value of a painting, do we or should we consider context?",
+      "support": "Distinguish what happened in your own reading from the principle you would defend for another viewer.",
+      "hint": "Try applying your proposed rule twice: once when context changes what a viewer understands, and once when it may leave the viewer’s opinion of the painting unchanged.",
+      "successCriteria": [
+        "Separate what you noticed about your own process from what you think a viewer should do.",
+        "State which kind of value you are judging and give a reason or example for your principle.",
+        "Consider a situation that might require an exception or qualification."
+      ],
+      "alignments": [
+        {
+          "kind": "curriculum",
+          "framework": "Ontario Grade 12 Visual Arts",
+          "identifier": "AVI4M B1.4",
+          "locator": "2010, p. 208, The Critical Analysis Process",
+          "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/arts1112curr2010.pdf#page=210",
+          "rationale": "The student evaluates art using reasons and examines when contextual knowledge should count as one of their criteria."
+        },
+        {
+          "kind": "curriculum",
+          "framework": "IB Diploma Programme Theory of Knowledge",
+          "identifier": "TOK essay assessment instrument",
+          "locator": "2026 examiner instructions, The descriptors on the assessment instrument",
+          "url": "https://ibpublishing.ibo.org/exinst/apps/exinst/index.html?chapter=1&doc=EX_instructions_2026_e&part=15",
+          "rationale": "The question practises defending a claim about how judgments are justified, testing it with examples, and considering an alternative. A TOK essay also requires a prescribed title and treatment of two areas of knowledge."
+        },
+        {
+          "kind": "teaching_method",
+          "framework": "Harvard Project Zero",
+          "identifier": "Claim, Support, Question",
+          "locator": "Visible Thinking routine, questioning the claim",
+          "url": "https://pz.harvard.edu/resources/claim-support-question",
+          "rationale": "The learner tests the reach of a general rule by asking what a contrasting case does to the claim."
+        }
+      ]
+    }
+  ]
+}

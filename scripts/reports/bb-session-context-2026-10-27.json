@@ -38,7 +38,27 @@
       "status": "pass"
     },
     {
-      "name": "valid prepared demo trace passes the structural guard",
+      "name": "the unnamed party can stop on the ship with its original identities",
+      "status": "pass"
+    },
+    {
+      "name": "no crossing or invented name before the players make the choice",
+      "status": "pass"
+    },
+    {
+      "name": "a confirmed party name does not replace the ship opening",
+      "status": "pass"
+    },
+    {
+      "name": "the crossing must use the supplied party name",
+      "status": "pass"
+    },
+    {
+      "name": "valid named demo crossing passes the structural guard",
+      "status": "pass"
+    },
+    {
+      "name": "the Harlem packet binds the current SS-0 card alongside its distinct ship, teaching and landing owners",
       "status": "pass"
     },
     {
@@ -98,6 +118,18 @@
       "status": "pass"
     },
     {
+      "name": "conversational BB restart resumes only the selected party and does not start another game",
+      "status": "pass"
+    },
+    {
+      "name": "conversational spelling also works with an apostrophe and a selected party",
+      "status": "pass"
+    },
+    {
+      "name": "quoted, conditional and technical uses of restart stay lookups",
+      "status": "pass"
+    },
+    {
       "name": "resume preserves the identified party, its later time, location and event record",
       "status": "pass"
     },
@@ -111,6 +143,10 @@
     },
     {
       "name": "resume requires the selected party rather than accepting any supplied state",
+      "status": "pass"
+    },
+    {
+      "name": "a blocked Harlem pickup exposes no other party or foreign module state",
       "status": "pass"
     },
     {
@@ -306,26 +342,34 @@
       "status": "pass"
     },
     {
-      "name": "First Letters opens only as the requested Burrows draft and keeps later modules separate",
+      "name": "First Letters binds the current invitation and opens through the named-party gate",
+      "status": "pass"
+    },
+    {
+      "name": "First Letters resume retains the accepted party position and prior events without a new opening",
+      "status": "pass"
+    },
+    {
+      "name": "First Letters access pack and Meaning Library lookup bind the same current sources",
       "status": "pass"
     }
   ],
-  "passed": 77,
+  "passed": 88,
   "source_bindings": [
     {
       "path": "polymyth/bookwormburrows/index.html",
-      "sha256": "1fa7916b4cd4fe1252a2f59e3283242ccff6ff4956b2334cc0e7515b5442ecab",
-      "bytes": 1415511
+      "sha256": "7594b0521317e44f29e1cbdaffa950d8046433d4f5e7b060e1171c272aaa44b6",
+      "bytes": 1440523
     },
     {
       "path": "polymyth/modulecanon/index.html",
-      "sha256": "aaf66212f675611b9672d1faab526f1aa7f6aaf70c80facdca9f28294f51d8d6",
-      "bytes": 402455
+      "sha256": "8890d4a3dcde4d43b075da535e7fdebfe475fef0180418c56870d3abb62b4da7",
+      "bytes": 403930
     },
     {
       "path": "polymyth/modulecanon/thank-you-maam.json",
-      "sha256": "feba8797e71c0a73d788e785f11631a1af9c0d0934ddabd508cd582643ddceb4",
-      "bytes": 818764
+      "sha256": "b8c30fc61c0bb4af2e9f3ca29e5735dcc8b76381501558b34b35d546f961eea5",
+      "bytes": 832143
     }
   ],
   "scope": "Current-source retrieval, packet generation, explicit state and structural runtime failure tests",

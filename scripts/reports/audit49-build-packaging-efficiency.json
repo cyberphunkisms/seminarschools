@@ -1,7 +1,7 @@
 {
   "schema": "seminar-schools-audit49-build-packaging-efficiency-v1",
-  "release_id": "2026-11-01-archipelagos-chronicle-7",
-  "generated_at": "2026-11-02T03:39:20.330937+00:00",
+  "release_id": "seminar-schools-r43-2026-12-03",
+  "generated_at": "2026-11-23T23:31:06.277824+00:00",
   "status": "passed",
   "metrics": {
     "baseline_reuse_runner_checks": 159,
@@ -26,22 +26,22 @@
     "deployer_explicit_duplicate_browser_gates_after": 0,
     "selection": {
       "deployer": {
-        "directories_visited": 16212,
-        "files_selected": 29038,
-        "polymythcal_artifacts_pruned": 0,
-        "public_files_selected": 10478,
+        "directories_visited": 16753,
+        "files_selected": 32871,
+        "polymythcal_artifacts_pruned": 4,
+        "public_files_selected": 14186,
         "reconstruction_duplicates_pruned": 0,
-        "selected_bytes_excluding_generated_reports": 5688861279,
+        "selected_bytes_excluding_generated_reports": 2030810546,
         "disposable_directory_pruning_enforced": true,
         "broad_post_descent_filtering_avoided": true
       },
       "source": {
-        "directories_visited": 8451,
-        "files_selected": 18560,
-        "polymythcal_artifacts_pruned": 0,
+        "directories_visited": 8622,
+        "files_selected": 18685,
+        "polymythcal_artifacts_pruned": 2,
         "public_files_selected": 0,
         "reconstruction_duplicates_pruned": 0,
-        "selected_bytes_excluding_generated_reports": 5094172986,
+        "selected_bytes_excluding_generated_reports": 1317072552,
         "disposable_directory_pruning_enforced": true,
         "broad_post_descent_filtering_avoided": true
       }

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/theme-init.js?v=20260723-steady"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sitemap (graph). Seminar Schools.</title>
+<meta name="description" content="Explore the links among Seminar Schools projects and resources.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://seminarschools.com/polymyth/sitemap/graph/">
+<meta property="og:title" content="Sitemap (graph). Seminar Schools.">
+<meta property="og:description" content="Explore the links among Seminar Schools projects and resources.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seminarschools.com/polymyth/sitemap/graph/">
+<meta property="og:site_name" content="Seminar Schools">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2A1A14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="/js/vendor/d3-7.9.0.min.js" defer></script>
+<style>
+:root {
+  --display: 'Fraunces', Georgia, serif;
+  --body: 'Newsreader', Georgia, serif;
+  --mono: 'JetBrains Mono', monospace;
+  --bg: #F5EBE4;
+  --fg: #2A1A14;
+  --fg-soft: #5A4A40;
+  --fg-fade: #8A7A70;
+  --accent: #B85638;
+  --rule: rgba(42, 26, 20, 0.18);
+  --rule-soft: rgba(42, 26, 20, 0.08);
+  --cat-home: #C49A3C;
+  --cat-practice: #B85638;
+  --cat-resources: #4A7A4A;
+  --cat-framework: #5A6A8A;
+  --cat-instruments: #6A5A8A;
+  --cat-about: #8A7A70;
+  --cat-utility: #B0A099;
+}
+:root.dark, :root[data-theme="dark"]{--bg:#1A1410;--fg:#F3EADD;--fg-soft:#C8B6A6;--fg-fade:#9A8678;--accent:#E0857A;--rule:rgba(243,234,221,0.2);--rule-soft:rgba(243,234,221,0.08);}
+@media (prefers-color-scheme: dark){ :root:not(.light){--bg:#1A1410;--fg:#F3EADD;--fg-soft:#C8B6A6;--fg-fade:#9A8678;--accent:#E0857A;--rule:rgba(243,234,221,0.2);--rule-soft:rgba(243,234,221,0.08);} }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: inherit; text-decoration: none; }
+a.skip-link { position: absolute; top: -40px; left: 0; background: var(--accent); color: var(--bg); padding: 0.5rem 1rem; z-index: 200; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; }
+a.skip-link:focus { top: 0; }
+
+.topbar { display: flex; flex: none; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; background: var(--bg); }
+.topbar .brand em { font-style: italic; color: var(--accent); }
+.topbar .right { color: var(--fg-soft); }
+
+.view-toggle { position: relative; z-index: 50; flex: none; background: var(--bg); border-bottom: 1px solid var(--rule); padding: 0.5rem 2rem; display: flex; gap: 1rem; align-items: center; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.view-toggle .label { color: var(--fg-fade); }
+.view-toggle a { min-height: 44px; padding: 0.55rem 0.8rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--fg-soft); transition: border-color 0.15s, color 0.15s, background-color 0.15s; display: inline-flex; align-items: center; }
+.view-toggle a:hover { border-color: var(--accent); color: var(--accent); }
+.view-toggle a.current { border-color: var(--accent); color: var(--accent); background: rgba(184, 86, 56, 0.08); }
+
+.graph-frame { position: relative; width: 100%; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+#graph-svg { width: 100%; height: 100%; cursor: grab; background: var(--bg); }
+#graph-svg:active { cursor: grabbing; }
+
+/* Edge styling */
+.link { stroke: var(--rule); stroke-width: 1; fill: none; opacity: 0.4; pointer-events: none; transition: stroke 0.2s, stroke-width 0.2s, opacity 0.2s; }
+.link.outbound { stroke: var(--accent); stroke-width: 2; opacity: 0.85; }
+.link.inbound { stroke: #5A6A8A; stroke-width: 2; opacity: 0.85; }
+.link.dimmed { opacity: 0.06; }
+
+/* Node styling */
+.node-circle { cursor: pointer; transition: stroke-width 0.15s; stroke: var(--bg); stroke-width: 2; }
+.node-circle:hover { stroke-width: 4; }
+.node-circle.dimmed { opacity: 0.18; }
+.node-circle.highlighted { stroke: var(--fg); stroke-width: 3; }
+.node-label { font-family: var(--mono); font-size:0.72rem; fill: var(--fg-soft); pointer-events: none; text-anchor: middle; }
+.node-label.dimmed { opacity: 0.18; }
+.node-label.highlighted { fill: var(--fg); font-weight: 500; }
+
+/* Legend */
+.legend { position: absolute; z-index: 10; top: 1rem; left: 1rem; background: rgba(245, 235, 228, 0.94); border: 1px solid var(--rule); border-radius: 8px; padding: 0.8rem 1rem; font-family: var(--mono); font-size:0.72rem; letter-spacing: 0.08em; text-transform: uppercase; max-width: 200px; backdrop-filter: blur(4px); }
+.legend h2 { font-size:0.72rem; letter-spacing: 0.16em; margin-bottom: 0.5rem; color: var(--fg-fade); }
+.legend ul { list-style: none; }
+.legend li { display: flex; align-items: center; gap: 0.5rem; padding: 0.18rem 0; }
+.legend .swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* Search + controls */
+.controls { position: absolute; z-index: 20; top: 1rem; right: 1rem; background: rgba(245, 235, 228, 0.94); border: 1px solid var(--rule); border-radius: 8px; padding: 0.6rem 0.8rem; font-family: var(--mono); font-size: 0.7rem; backdrop-filter: blur(4px); display: flex; flex-direction: column; gap: 0.4rem; min-width: 200px; }
+.controls input { min-height: 44px; font-family: var(--mono); font-size: 0.72rem; padding: 0.55rem 0.65rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--fg); outline: none; width: 100%; }
+.controls input:focus { border-color: var(--accent); }
+.controls button { min-height: 44px; font-family: var(--mono); font-size:0.72rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.55rem 0.7rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--fg-soft); cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+.controls button:hover { border-color: var(--accent); color: var(--accent); }
+.controls .stats { color: var(--fg-fade); font-size:0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.2rem; }
+
+/* Detail panel */
+.detail-panel { position: absolute; z-index: 60; bottom: 1rem; right: 1rem; left: 1rem; max-width: 480px; margin-left: auto; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 1.2rem 1.4rem 1.4rem; box-shadow: 0 6px 20px rgba(42, 26, 20, 0.12); transform: translateY(120%); opacity: 0; transition: transform 0.25s ease, opacity 0.25s ease; pointer-events: none; }
+.detail-panel.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+.detail-panel .close { position: absolute; top: 0.35rem; right: 0.5rem; min-width: 44px; min-height: 44px; background: transparent; border: none; cursor: pointer; font-family: var(--mono); font-size: 0.9rem; color: var(--fg-fade); }
+.detail-panel .close:hover { color: var(--accent); }
+.detail-panel h2 { font-family: var(--display); font-size: 1.3rem; font-weight: 500; color: var(--fg); margin-bottom: 0.3rem; padding-right: 1.5rem; line-height: 1.2; }
+.detail-panel .panel-path { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 0.7rem; }
+.detail-panel .panel-desc { font-size: 0.92rem; color: var(--fg-soft); font-style: italic; line-height: 1.5; margin-bottom: 0.8rem; }
+.detail-panel .panel-stats { font-family: var(--mono); font-size:0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-fade); margin-bottom: 0.9rem; display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.detail-panel .panel-stats strong { color: var(--fg); font-weight: 500; }
+.detail-panel .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.detail-panel .actions a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--mono); font-size:0.72rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.5rem 0.9rem; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; transition: border-color 0.15s, color 0.15s, background-color 0.15s; }
+.detail-panel .actions a:hover { background: var(--accent); color: var(--bg); }
+.detail-panel .actions a.secondary { border-color: var(--rule); color: var(--fg-soft); }
+.detail-panel .actions a.secondary:hover { border-color: var(--fg-soft); background: transparent; color: var(--fg); }
+
+.connections { margin-top: 0.7rem; font-family: var(--mono); font-size:0.72rem; color: var(--fg-fade); max-height: 90px; overflow-y: auto; padding-top: 0.4rem; border-top: 1px solid var(--rule-soft); }
+.connections strong { display: block; color: var(--fg-soft); letter-spacing: 0.16em; text-transform: uppercase; margin-top: 0.5rem; margin-bottom: 0.2rem; font-size:0.72rem; }
+.connections a { display: inline-block; padding: 0.1rem 0.4rem; margin: 0.1rem 0.2rem 0.1rem 0; border: 1px solid var(--rule-soft); border-radius: 4px; color: var(--fg-soft); }
+.connections a:hover { color: var(--accent); border-color: var(--accent); }
+
+:where(a, button, input, .node-group):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.node-group:focus-visible .node-circle { stroke: var(--fg); stroke-width: 4; }
+.graph-fallback { position: absolute; z-index: 70; inset: 50% auto auto 50%; width: min(34rem, calc(100% - 2rem)); transform: translate(-50%, -50%); padding: 1rem 1.2rem; border: 1px solid var(--accent); border-radius: 10px; background: var(--bg); color: var(--fg); text-align: center; }
+.graph-fallback a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+.graph-footer { flex: none; background: var(--bg); border-top: 1px solid var(--rule); padding: 0.5rem 1rem; font-family: var(--mono); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--fg-fade); display:flex; justify-content:space-between; align-items:center; }
+.graph-footer a { color: var(--accent); border-bottom: 1px solid var(--accent); }
+
+/* Mobile */
+@media (max-width: 720px) {
+  .topbar { padding: 0.7rem 1rem; }
+  .view-toggle { padding: 0.6rem 1rem; font-size:0.72rem; gap: 0.6rem; }
+  .legend { top: auto; bottom: 1rem; left: 1rem; right: 1rem; max-width: none; }
+  .controls { top: 0.6rem; left: 0.6rem; right: 0.6rem; max-width: none; }
+  .detail-panel { left: 0.6rem; right: 0.6rem; }
+  .view-toggle { overflow-x: auto; }
+  .view-toggle .label:last-child { margin-left: 0 !important; }
+}
+.actions button,.connections button{min-height:44px;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;cursor:pointer}.connections button{display:block;width:100%;text-align:left;padding:.55rem .45rem;margin:.15rem 0;border-color:transparent}.connections button:hover{border-color:currentColor}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+@media (forced-colors: active) {
+  .legend, .controls, .detail-panel, .graph-fallback { background: Canvas; border-color: CanvasText; }
+  .node-circle { forced-color-adjust: auto; fill: Canvas; stroke: CanvasText; }
+  .link { stroke: CanvasText; }
+}
+</style>
+<link rel="stylesheet" href="/css/mobile-overlay.css?v=cl91">
+<script src="/js/site.js?v=cl91" defer></script>
+<link rel="stylesheet" href="/mobile-slim.css?v=cl91" media="screen and (max-width:640px)">
+<link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
+<link rel="stylesheet" href="/css/theme.css?v=20260725-audit45">
+<link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=20260814-reader-word-integrity" data-site-wide-type-zoom="20260814-reader-word-integrity">
+<link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43">
+<link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
+</head>
+<body data-route-type="map" data-geometry="indra-web" data-indra-intensity="0.200" data-indra-fade-source="route-register" data-geometry-role="relation movement synthesis" data-geometry-key="/polymyth/sitemap/graph/" data-geometry-seed="fa4e87761fad6e92" data-geometry-register="expressive" data-geometry-profile="dual-field" data-geometry-motion-preset="overview" data-front-facing="general-audience">
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="topbar">
+  <a href="/" class="brand">Seminar <em>Schools</em></a>
+  <span class="right">Sitemap &middot; Graph</span>
+</header>
+
+<nav class="view-toggle" aria-label="Sitemap view selector">
+  <span class="label">View:</span>
+  <a href="/polymyth/sitemap/">Tree</a>
+  <a href="/polymyth/sitemap/graph/" class="current">Graph</a>
+  <a href="/sitemap.xml">XML</a>
+  <span class="label" style="margin-left:auto"><a href="/polymyth/methodologylist/" style="border:none">&larr; back to ml*</a></span>
+</nav>
+
+<h1 class="sr-only">Polymyth Graph</h1>
+<main id="main" class="graph-frame">
+  <p id="graph-help" class="sr-only">Use the arrow keys to move between page nodes. Press Enter or Space to inspect a node.</p>
+  <svg id="graph-svg" role="group" aria-label="Interactive force-directed graph of site pages and their cross-links" aria-describedby="graph-help"></svg>
+  <div id="graph-fallback" class="graph-fallback" role="alert" hidden>
+    The graph could not load. The complete <a href="/polymyth/sitemap/">tree sitemap</a> remains available.
+  </div>
+
+  <aside class="legend" aria-label="Node category legend">
+    <h2>Categories</h2>
+    <ul>
+      <li><span class="swatch" style="background:var(--cat-home)"></span> Home</li>
+      <li><span class="swatch" style="background:var(--cat-practice)"></span> Practice</li>
+      <li><span class="swatch" style="background:var(--cat-resources)"></span> Resources</li>
+      <li><span class="swatch" style="background:var(--cat-framework)"></span> Framework</li>
+      <li><span class="swatch" style="background:var(--cat-instruments)"></span> Instruments</li>
+      <li><span class="swatch" style="background:var(--cat-about)"></span> About</li>
+      <li><span class="swatch" style="background:var(--cat-utility)"></span> Utility</li>
+    </ul>
+  </aside>
+
+  <div class="controls" aria-label="Graph controls">
+    <input id="search" type="text" placeholder="Filter by path or title&hellip;" aria-label="Filter graph">
+    <button id="btn-reset" type="button">Reset view</button>
+    <div class="stats" id="stats">Loading&hellip;</div>
+  </div>
+
+  <section class="detail-panel" id="detail" aria-live="polite" aria-hidden="true" inert>
+    <button class="close" id="detail-close" aria-label="Close detail panel">&times;</button>
+    <h2 id="d-title">Page</h2>
+    <div class="panel-path" id="d-path">/path/</div>
+    <p class="panel-desc" id="d-desc">Description</p>
+    <div class="panel-stats">
+      <span><strong id="d-in">0</strong> inbound</span>
+      <span><strong id="d-out">0</strong> outbound</span>
+      <span><strong id="d-cat">category</strong></span>
+    </div>
+    <div class="actions">
+      <a id="d-visit" href="/polymyth/sitemap/" target="_blank" rel="noopener noreferrer">Open page &rarr;</a>
+      <button id="d-focus" type="button" class="secondary">Focus this node</button>
+    </div>
+    <div class="connections" id="d-connections"></div>
+  </section>
+</main>
+
+<script id="graph-data" type="application/json">{"nodes":[{"id":"/","title":"Seminar Schools","desc":"A Toronto institution of seminars, lectures, and tutoring.","category":"home","in":42,"out":28},{"id":"/404.html","title":"Not found ,  Seminar Schools","desc":"The page you were looking for has moved or never existed.","category":"about","in":2,"out":4},{"id":"/aa/","title":"aa* — Archetype Archive","desc":"A comprehensive reference catalog of every existing archetype taxonomy across depth psychology, comparative mythology, folklore, dramaturgy, religion, gaming, and indigenous traditions. Search by taxo","category":"instruments","in":16,"out":4},{"id":"/aa/cloud/","title":"aa* / cloud — recursive growth","desc":"aa* archetype archive in cloud-growth mode. Empty until you click. Every concept spawns related concepts. Build your own taxonomy by walking it.","category":"instruments","in":4,"out":2},{"id":"/aa/editorial.html","title":"aa* — Editorial Log","desc":"Editorial decisions log for the aa* archetype archive. Schema versions, routing decisions, refusals.","category":"instruments","in":3,"out":1},{"id":"/aa/views/","title":"aa* — alternative views","desc":"aa* derivation views. Five lenses over the archetype catalog: originator index, timeline, cross-tradition heatmap, co-occurrence weighting, tradition-pair affinity matrix.","category":"instruments","in":4,"out":2},{"id":"/about/","title":"About Seminar Schools","desc":"Read about the school, its projects and its founder.","category":"about","in":13,"out":15},{"id":"/agora/","title":"The Agora. Seminar Schools.","desc":"The Agora is a monthly outdoor philosophy gathering at the Barry Zukerman Amphitheatre in Earl Bales Park, Toronto. Part of the Seminar Schools practice.","category":"practice","in":13,"out":12},{"id":"/agora/#sabachtan","title":"Sabachtan Gnosticism Seminar. Seminar Schools.","desc":"Sabachtan Gnosticism Philosophy Seminar. Toronto.","category":"practice","in":11,"out":12},{"id":"/Archipelagos/","title":"Archipelagos","desc":"Open the complete game, its rules and its printable resources.","category":"practice","in":7,"out":3},{"id":"/bb/","title":"bookwormburrows · two paths in","desc":"bookwormburrows. Two paths in. The character-creation game lives at /bookwormcard/. The teacher operation file lives at /polymyth/bookwormburrows/.","category":"practice","in":7,"out":8},{"id":"/bbinvite/","title":"The First Letters from Bookworm Burrows","desc":"Read the Rainbow Spirit’s illustrated invitation.","category":"practice","in":9,"out":3},{"id":"/bookwormcard/","title":"bookwormburrows","desc":"Make a wormcard inside bookwormburrows, laying eleven cosmological traditions over your birth data and choosing among thirty-eight burrowing animals, then smashing characters together through a matrix terminal interface.","category":"instruments","in":21,"out":6},{"id":"/bookwormcard/about/","title":"bookwormburrows · about","desc":"What bookwormburrows is. A pedagogical game where you make a character of yourself and your AI runs the table. Any text becomes a visitable world.","category":"instruments","in":5,"out":6},{"id":"/bookwormcard/glossary/","title":"bookwormburrows · glossary","desc":"The vocabulary of the bookwormburrows depth-engine.","category":"instruments","in":4,"out":1},{"id":"/bookwormcard/pdf/","title":"The Bookwormcard · bookwormburrows","desc":"The Bookwormcard. A character punch card for bookwormburrows. Carry it through seminars, fill it as you read, scan it back into the matrix when full. Download the PDF or use the in-browser printable v","category":"instruments","in":7,"out":6},{"id":"/bookwormcard/print/","title":"The Bookwormcard","desc":"The Bookwormcard, in-browser printable version. A character punch card for bookwormburrows. Fill it as you read; scan it back into the matrix when full.","category":"instruments","in":4,"out":3},{"id":"/bookwormcard/success/","title":"transmission complete · bookwormburrows","desc":"Your wormcard has been received.","category":"utility","in":2,"out":6},{"id":"/bookwormcard/tablet/","title":"Bookworm Burrows Skill Tablet","desc":"Find the printable rubric and choose a reading packet.","category":"instruments","in":9,"out":2},{"id":"/bookwormcard/workshop/","title":"Bookworm Burrows Story Workshop","desc":"Create a Bookworm and prepare a character card.","category":"instruments","in":6,"out":5},{"id":"/campaigns/","title":"Campaigns. Seminar Schools.","desc":"Bookwormburrows campaigns. Each one renders a single text as a world you can move through and read from the inside.","category":"practice","in":8,"out":6},{"id":"/campaigns/studio-qibla/","title":"Studio Qibla","desc":"Explore the educational role-playing campaign.","category":"practice","in":8,"out":3},{"id":"/campaigns/thank-you-mam/","title":"Thank You M'am — 48 Hours in Harlem, September 1958","desc":"A pedagogical RPG campaign set in Harlem on September 20–22, 1958. Built around Langston Hughes's short story Thank You M'am. Forty-eight hours of exploration around a single canonical encounter, with","category":"practice","in":7,"out":9},{"id":"/campaigns/thank-you-mam/pregame/","title":"Pregame Arena · Thank You M'am · Session Zero DM Brief","desc":"DM-facing session-zero runbook for the Thank You M'am bookwormburrows campaign. Pre-session checklist, opening script, dimension introduction, burrow-point protocol, first scene, Mrs Jones NPC quick-c","category":"practice","in":3,"out":7},{"id":"/dominusmundi/","title":"Dominium Mundi","desc":"Explore the civilization game and its interactive design atlas.","category":"practice","in":7,"out":4},{"id":"/florilegium/","title":"Florilegium. Seminar Schools.","desc":"Articles from across Seminar Schools. Lecture commentary, polymyth analyses, nutrition writing, and other pieces from the practice. Every article also lives in its canonical section.","category":"resources","in":12,"out":9},{"id":"/games/","title":"Games","desc":"Game guides, character tools, modules and campaigns.","category":"practice","in":14,"out":16},{"id":"/games/scramble-for-africa/","title":"Scramble for Africa","desc":"Open the Berlin Conference classroom simulation.","category":"practice","in":7,"out":4},{"id":"/grammarlogic/","title":"The Grammar Logic","desc":"Find a grammar issue, practise it and print individual pages.","category":"resources","in":5,"out":2},{"id":"/leizu/","title":"嫘祖學院 / Leizu Academy","desc":"嫘祖學院. The tutoring practice within Seminar Schools.","category":"resources","in":13,"out":3},{"id":"/leizu/booking-success/","title":"Payment received. Booking your session.","desc":"Payment confirmed. Forwarding you to schedule your session.","category":"utility","in":2,"out":0},{"id":"/leizu/cloud/","title":"Leizu Academy / cloud — curriculum growth","desc":"Leizu Academy curriculum in cloud-growth mode. Five subjects of the productive cycle expand into courses, routes, and cross-subject thematic threads.","category":"resources","in":3,"out":1},{"id":"/leizu/donate/","title":"Mulberry Fund. Support Leizu Scholars.","desc":"The Mulberry Fund supports Leizu Scholars: tuition-free education for students who can't afford regular fees.","category":"resources","in":2,"out":1},{"id":"/leizu/intake/?source=portfolio","title":"Leizu portfolio intake","desc":"The portfolio route inside the canonical Leizu intake.","category":"utility","in":3,"out":5},{"id":"/leizu/policies/","title":"Policies / Leizu Academy / 嫘祖學院","desc":"Leizu Academy policies. Cancellations, rescheduling, no-shows, seminar gating.","category":"resources","in":2,"out":0},{"id":"/leizu/scholarship/","title":"Leizu Scholars. Need-based learning at Leizu Academy.","desc":"Leizu Scholars is a need-based program offering tuition-free education at Leizu Academy. Apply with a letter.","category":"resources","in":2,"out":1},{"id":"/leizu/teach/","title":"Teach at Leizu Academy / 嫘祖學院","desc":"Teaching at Leizu Academy. Eighty percent of session rate, small student loads, the seminar method.","category":"resources","in":2,"out":1},{"id":"/marginalia/","title":"Marginalia. Seminar Schools.","desc":"Essays on free public lectures around Toronto, each working through a single talk written within days of attending.","category":"practice","in":11,"out":9},{"id":"/modules/","title":"Learning Modules","desc":"Sign in to open classroom lessons, worksheets and printable materials.","category":"resources","in":7,"out":0},{"id":"/modules/english/ran","title":"The Three Arrows","desc":"Study the use of colour, movement and framing in Kurosawa’s Ran. Class sign-in is required.","category":"resources","in":2,"out":1},{"id":"/moduletimeline/","title":"Module Timeline","desc":"Sign in to browse the learning modules by historical period.","category":"resources","in":5,"out":1},{"id":"/nutrition/","title":"Nutrition. Substrate over proxy.","desc":"Food writing from Saul Nassau. Substrate over proxy. Bang-for-buck cooking. Toronto diaspora groceries.","category":"practice","in":12,"out":13},{"id":"/ohm-dome/","title":"Ohm Dome. Seminar Schools.","desc":"Ohm Dome. A biometric-responsive LED installation in public space, Toronto.","category":"practice","in":12,"out":12},{"id":"/polymyth/alwaysalready/","title":"Always Already","desc":"Public sightings of inherited stories, characters, and mythic forms already being used as interpretive machinery.","category":"framework","in":5,"out":1},{"id":"/polymyth/archive/pre-meaninglib/","title":"Pre-Meaninglib Source Archive","desc":"Verbatim Contentinternet Idiomary and The Year of the Snakes sources, the verified Polymyth Carrd bridge, legacy vocabulary, and complete link registers.","category":"framework","in":2,"out":1},{"id":"/polymyth/bookwormburrows/","title":"Bookwormburrows*","desc":"Bookwormburrows. A pedagogical dimensional-traveling game where bookworms eat text to gain subjectivity. Rainbowsol is the DM. Any book becomes a visitable dimension.","category":"framework","in":13,"out":8},{"id":"/polymyth/campaigncodex/","title":"Campaigncodex*","desc":"Campaigncodex. D&D-based OSSD English curriculum. Sibling file to bb* (pedagogy substrate) and mc* (academic curriculum specs). v1 scaffold with 7 course stubs, 3 framework citations, 5 pending entrie","category":"framework","in":11,"out":8},{"id":"/polymyth/coherence/","title":"Polymyth Coherence","desc":"Blank Internal–Mezo–External assessment instrument with a model-neutral application protocol; case results remain separate.","category":"framework","in":5,"out":2},{"id":"/polymyth/concordance/","title":"Concordance — polymorphousmythology","desc":"Cross-corpus index of contentinternet vocabulary. Every polymyth term links here; every entry that uses the term is listed with context and source.","category":"framework","in":7,"out":4},{"id":"/polymyth/methodologylist/","title":"Polymyth Methodologylist*","desc":"polymorphousmythology methodologylist. A living framework for cultural pattern analysis, gorgonification diagnosis, and degorgonification operations.","category":"framework","in":16,"out":8},{"id":"/polymyth/modulecanon/","title":"Modulecanon*","desc":"Modulecanon. Curriculum modules independent of delivery vehicle. Sibling file to ml* (methodologylist) and bb* (bookwormburrows). v1 trimmed schema with 24 Leizu seed entries; pending slots track prim","category":"framework","in":9,"out":7},{"id":"/polymyth/polymythdnd/","title":"Polymythdnd compatibility landscape","desc":"Polymythdnd compatibility landscape. 33 D&D and OSR mechanics from 10 systems, ranked by polymyth-compatibility, mapped to four table functions. A reference for any DM building a richer, agency-respec","category":"framework","in":4,"out":6},{"id":"/polymyth/sitemap/","title":"Sitemap (tree). Seminar Schools.","desc":"Hierarchical tree of every page across seminarschools.com.","category":"about","in":15,"out":68},{"id":"/polymyth/sitemap/graph/","title":"Sitemap (graph). Seminar Schools.","desc":"Interactive force-directed graph of every cross-page link on the site.","category":"about","in":1,"out":67},{"id":"/polymythcommons/","title":"Polymyth Commons","desc":"The Commons umbrella for Polymythlib, Teacher Resources, Polymythcal, shared method, contribution, and governance.","category":"resources","in":8,"out":3},{"id":"/polymythpersonalitytest/","title":"Polymythpersonalitytest","desc":"Explore overlapping personality patterns and the Spider-Man film case.","category":"instruments","in":5,"out":3},{"id":"/polymythseminars/","title":"Seminars","desc":"Lectures, panels, screenings with director Q&A, philosophy cafes, scholar talks. Tested against the four-condition seminar form.","category":"resources","in":17,"out":3},{"id":"/projects/","title":"Project catalogue","desc":"Browse all seven categories of Seminar Schools projects.","category":"resources","in":11,"out":44},{"id":"/projects/about/","title":"About","desc":"The school, its teaching portfolio and ways to get in touch.","category":"resources","in":10,"out":11},{"id":"/projects/books/","title":"Books and Writing","desc":"Manuscripts, essays, chapters and collections.","category":"resources","in":10,"out":11},{"id":"/projects/games/","title":"Games","desc":"Reading adventures, classroom games and historical simulations.","category":"resources","in":11,"out":22},{"id":"/projects/programmes/","title":"Programmes and Events","desc":"Tutoring, public seminars and events.","category":"resources","in":10,"out":13},{"id":"/projects/research/","title":"Research","desc":"Research methods, source collections and current studies.","category":"resources","in":11,"out":18},{"id":"/projects/teaching/","title":"Teaching","desc":"Classroom resources, courses and assessments.","category":"resources","in":10,"out":12},{"id":"/projects/tools/","title":"Tools","desc":"Working tools, design records and prototypes.","category":"resources","in":10,"out":8},{"id":"/reviews/","title":"Reviews, references & testimonials","desc":"Source-linked professional recommendations and public references.","category":"about","in":5,"out":1},{"id":"/rome/","title":"Rome · An Atlas of Belonging","desc":"Explore Roman political geography and historical accounts of belonging.","category":"instruments","in":2,"out":0},{"id":"/saul/","title":"Saul Karim NMH. CV.","desc":"Saul Karim NMH. Curriculum vitae. Toronto-based educator and philosopher. Founder of Leizu Academy and Seminar Schools.","category":"about","in":13,"out":2},{"id":"/teacherresources/","title":"Teacher Resources. Seminar Schools.","desc":"A curated, growing index of teaching resources for ELA and beyond. Subscribe via RSS for updates.","category":"resources","in":24,"out":15}],"edges":[{"source":"/","target":"/aa/"},{"source":"/","target":"/about/"},{"source":"/","target":"/agora/"},{"source":"/","target":"/Archipelagos/"},{"source":"/","target":"/bbinvite/"},{"source":"/","target":"/bookwormcard/"},{"source":"/","target":"/campaigns/studio-qibla/"},{"source":"/","target":"/dominusmundi/"},{"source":"/","target":"/florilegium/"},{"source":"/","target":"/games/"},{"source":"/","target":"/games/scramble-for-africa/"},{"source":"/","target":"/grammarlogic/"},{"source":"/","target":"/modules/"},{"source":"/","target":"/moduletimeline/"},{"source":"/","target":"/ohm-dome/"},{"source":"/","target":"/polymyth/alwaysalready/"},{"source":"/","target":"/polymythcommons/"},{"source":"/","target":"/polymythpersonalitytest/"},{"source":"/","target":"/polymythseminars/"},{"source":"/","target":"/projects/"},{"source":"/","target":"/projects/about/"},{"source":"/","target":"/projects/books/"},{"source":"/","target":"/projects/games/"},{"source":"/","target":"/projects/programmes/"},{"source":"/","target":"/projects/research/"},{"source":"/","target":"/projects/teaching/"},{"source":"/","target":"/projects/tools/"},{"source":"/","target":"/teacherresources/"},{"source":"/404.html","target":"/"},{"source":"/404.html","target":"/florilegium/"},{"source":"/404.html","target":"/polymyth/sitemap/"},{"source":"/404.html","target":"/polymythseminars/"},{"source":"/aa/","target":"/"},{"source":"/aa/","target":"/aa/cloud/"},{"source":"/aa/","target":"/aa/editorial.html"},{"source":"/aa/","target":"/aa/views/"},{"source":"/aa/cloud/","target":"/aa/"},{"source":"/aa/cloud/","target":"/aa/views/"},{"source":"/aa/editorial.html","target":"/aa/"},{"source":"/aa/views/","target":"/aa/"},{"source":"/aa/views/","target":"/aa/cloud/"},{"source":"/about/","target":"/aa/"},{"source":"/about/","target":"/agora/"},{"source":"/about/","target":"/agora/#sabachtan"},{"source":"/about/","target":"/bb/"},{"source":"/about/","target":"/leizu/"},{"source":"/about/","target":"/leizu/intake/?source=portfolio"},{"source":"/about/","target":"/marginalia/"},{"source":"/about/","target":"/nutrition/"},{"source":"/about/","target":"/ohm-dome/"},{"source":"/about/","target":"/polymyth/methodologylist/"},{"source":"/about/","target":"/polymyth/sitemap/"},{"source":"/about/","target":"/polymythcommons/"},{"source":"/about/","target":"/polymythseminars/"},{"source":"/about/","target":"/saul/"},{"source":"/about/","target":"/teacherresources/"},{"source":"/agora/","target":"/"},{"source":"/agora/","target":"/about/"},{"source":"/agora/","target":"/agora/#sabachtan"},{"source":"/agora/","target":"/florilegium/"},{"source":"/agora/","target":"/leizu/"},{"source":"/agora/","target":"/marginalia/"},{"source":"/agora/","target":"/nutrition/"},{"source":"/agora/","target":"/ohm-dome/"},{"source":"/agora/","target":"/polymyth/sitemap/"},{"source":"/agora/","target":"/polymythseminars/"},{"source":"/agora/","target":"/saul/"},{"source":"/agora/","target":"/teacherresources/"},{"source":"/agora/#sabachtan","target":"/"},{"source":"/agora/#sabachtan","target":"/about/"},{"source":"/agora/#sabachtan","target":"/agora/"},{"source":"/agora/#sabachtan","target":"/florilegium/"},{"source":"/agora/#sabachtan","target":"/leizu/"},{"source":"/agora/#sabachtan","target":"/marginalia/"},{"source":"/agora/#sabachtan","target":"/nutrition/"},{"source":"/agora/#sabachtan","target":"/ohm-dome/"},{"source":"/agora/#sabachtan","target":"/polymyth/sitemap/"},{"source":"/agora/#sabachtan","target":"/polymythseminars/"},{"source":"/agora/#sabachtan","target":"/saul/"},{"source":"/agora/#sabachtan","target":"/teacherresources/"},{"source":"/Archipelagos/","target":"/"},{"source":"/Archipelagos/","target":"/games/"},{"source":"/Archipelagos/","target":"/teacherresources/"},{"source":"/bb/","target":"/"},{"source":"/bb/","target":"/bbinvite/"},{"source":"/bb/","target":"/bookwormcard/"},{"source":"/bb/","target":"/bookwormcard/tablet/"},{"source":"/bb/","target":"/campaigns/studio-qibla/"},{"source":"/bb/","target":"/games/"},{"source":"/bb/","target":"/polymyth/bookwormburrows/"},{"source":"/bb/","target":"/polymyth/sitemap/"},{"source":"/bbinvite/","target":"/"},{"source":"/bbinvite/","target":"/bookwormcard/"},{"source":"/bbinvite/","target":"/bookwormcard/pdf/"},{"source":"/bookwormcard/","target":"/bbinvite/"},{"source":"/bookwormcard/","target":"/bookwormcard/about/"},{"source":"/bookwormcard/","target":"/bookwormcard/glossary/"},{"source":"/bookwormcard/","target":"/bookwormcard/print/"},{"source":"/bookwormcard/","target":"/bookwormcard/tablet/"},{"source":"/bookwormcard/","target":"/bookwormcard/workshop/"},{"source":"/bookwormcard/about/","target":"/"},{"source":"/bookwormcard/about/","target":"/aa/"},{"source":"/bookwormcard/about/","target":"/bookwormcard/"},{"source":"/bookwormcard/about/","target":"/bookwormcard/workshop/"},{"source":"/bookwormcard/about/","target":"/polymyth/methodologylist/"},{"source":"/bookwormcard/about/","target":"/teacherresources/"},{"source":"/bookwormcard/glossary/","target":"/bookwormcard/"},{"source":"/bookwormcard/pdf/","target":"/"},{"source":"/bookwormcard/pdf/","target":"/bbinvite/"},{"source":"/bookwormcard/pdf/","target":"/bookwormcard/"},{"source":"/bookwormcard/pdf/","target":"/bookwormcard/print/"},{"source":"/bookwormcard/pdf/","target":"/bookwormcard/tablet/"},{"source":"/bookwormcard/pdf/","target":"/bookwormcard/workshop/"},{"source":"/bookwormcard/print/","target":"/bookwormcard/"},{"source":"/bookwormcard/print/","target":"/bookwormcard/pdf/"},{"source":"/bookwormcard/print/","target":"/bookwormcard/workshop/"},{"source":"/bookwormcard/success/","target":"/"},{"source":"/bookwormcard/success/","target":"/aa/"},{"source":"/bookwormcard/success/","target":"/bookwormcard/"},{"source":"/bookwormcard/success/","target":"/bookwormcard/about/"},{"source":"/bookwormcard/success/","target":"/leizu/"},{"source":"/bookwormcard/success/","target":"/teacherresources/"},{"source":"/bookwormcard/tablet/","target":"/bookwormcard/"},{"source":"/bookwormcard/tablet/","target":"/bookwormcard/pdf/"},{"source":"/bookwormcard/workshop/","target":"/bb/"},{"source":"/bookwormcard/workshop/","target":"/bookwormcard/"},{"source":"/bookwormcard/workshop/","target":"/bookwormcard/about/"},{"source":"/bookwormcard/workshop/","target":"/bookwormcard/glossary/"},{"source":"/bookwormcard/workshop/","target":"/bookwormcard/tablet/"},{"source":"/campaigns/","target":"/"},{"source":"/campaigns/","target":"/campaigns/studio-qibla/"},{"source":"/campaigns/","target":"/campaigns/thank-you-mam/"},{"source":"/campaigns/","target":"/games/"},{"source":"/campaigns/","target":"/polymyth/campaigncodex/"},{"source":"/campaigns/","target":"/polymyth/sitemap/"},{"source":"/campaigns/studio-qibla/","target":"/"},{"source":"/campaigns/studio-qibla/","target":"/campaigns/"},{"source":"/campaigns/studio-qibla/","target":"/polymyth/campaigncodex/"},{"source":"/campaigns/thank-you-mam/","target":"/"},{"source":"/campaigns/thank-you-mam/","target":"/bookwormcard/"},{"source":"/campaigns/thank-you-mam/","target":"/campaigns/"},{"source":"/campaigns/thank-you-mam/","target":"/campaigns/thank-you-mam/pregame/"},{"source":"/campaigns/thank-you-mam/","target":"/polymyth/bookwormburrows/"},{"source":"/campaigns/thank-you-mam/","target":"/polymyth/campaigncodex/"},{"source":"/campaigns/thank-you-mam/","target":"/polymyth/methodologylist/"},{"source":"/campaigns/thank-you-mam/","target":"/polymyth/modulecanon/"},{"source":"/campaigns/thank-you-mam/","target":"/teacherresources/"},{"source":"/campaigns/thank-you-mam/pregame/","target":"/"},{"source":"/campaigns/thank-you-mam/pregame/","target":"/bookwormcard/"},{"source":"/campaigns/thank-you-mam/pregame/","target":"/campaigns/"},{"source":"/campaigns/thank-you-mam/pregame/","target":"/campaigns/thank-you-mam/"},{"source":"/campaigns/thank-you-mam/pregame/","target":"/polymyth/bookwormburrows/"},{"source":"/campaigns/thank-you-mam/pregame/","target":"/polymyth/campaigncodex/"},{"source":"/campaigns/thank-you-mam/pregame/","target":"/polymyth/methodologylist/"},{"source":"/dominusmundi/","target":"/"},{"source":"/dominusmundi/","target":"/games/"},{"source":"/dominusmundi/","target":"/games/scramble-for-africa/"},{"source":"/dominusmundi/","target":"/teacherresources/"},{"source":"/florilegium/","target":"/"},{"source":"/florilegium/","target":"/about/"},{"source":"/florilegium/","target":"/agora/"},{"source":"/florilegium/","target":"/agora/#sabachtan"},{"source":"/florilegium/","target":"/marginalia/"},{"source":"/florilegium/","target":"/nutrition/"},{"source":"/florilegium/","target":"/ohm-dome/"},{"source":"/florilegium/","target":"/polymythseminars/"},{"source":"/florilegium/","target":"/teacherresources/"},{"source":"/games/","target":"/"},{"source":"/games/","target":"/Archipelagos/"},{"source":"/games/","target":"/bb/"},{"source":"/games/","target":"/bbinvite/"},{"source":"/games/","target":"/bookwormcard/"},{"source":"/games/","target":"/bookwormcard/tablet/"},{"source":"/games/","target":"/campaigns/"},{"source":"/games/","target":"/campaigns/studio-qibla/"},{"source":"/games/","target":"/campaigns/thank-you-mam/"},{"source":"/games/","target":"/dominusmundi/"},{"source":"/games/","target":"/games/scramble-for-africa/"},{"source":"/games/","target":"/polymyth/bookwormburrows/"},{"source":"/games/","target":"/polymyth/campaigncodex/"},{"source":"/games/","target":"/polymyth/modulecanon/"},{"source":"/games/","target":"/projects/games/"},{"source":"/games/","target":"/teacherresources/"},{"source":"/games/scramble-for-africa/","target":"/"},{"source":"/games/scramble-for-africa/","target":"/dominusmundi/"},{"source":"/games/scramble-for-africa/","target":"/games/"},{"source":"/games/scramble-for-africa/","target":"/teacherresources/"},{"source":"/grammarlogic/","target":"/"},{"source":"/grammarlogic/","target":"/teacherresources/"},{"source":"/leizu/","target":"/leizu/cloud/"},{"source":"/leizu/","target":"/saul/"},{"source":"/leizu/","target":"/teacherresources/"},{"source":"/leizu/cloud/","target":"/leizu/"},{"source":"/leizu/donate/","target":"/"},{"source":"/leizu/intake/?source=portfolio","target":"/"},{"source":"/leizu/intake/?source=portfolio","target":"/aa/"},{"source":"/leizu/intake/?source=portfolio","target":"/agora/"},{"source":"/leizu/intake/?source=portfolio","target":"/bookwormcard/"},{"source":"/leizu/intake/?source=portfolio","target":"/leizu/"},{"source":"/leizu/scholarship/","target":"/"},{"source":"/leizu/teach/","target":"/"},{"source":"/marginalia/","target":"/"},{"source":"/marginalia/","target":"/about/"},{"source":"/marginalia/","target":"/agora/"},{"source":"/marginalia/","target":"/agora/#sabachtan"},{"source":"/marginalia/","target":"/florilegium/"},{"source":"/marginalia/","target":"/nutrition/"},{"source":"/marginalia/","target":"/ohm-dome/"},{"source":"/marginalia/","target":"/polymythseminars/"},{"source":"/marginalia/","target":"/teacherresources/"},{"source":"/modules/english/ran","target":"/modules/"},{"source":"/moduletimeline/","target":"/modules/"},{"source":"/nutrition/","target":"/"},{"source":"/nutrition/","target":"/about/"},{"source":"/nutrition/","target":"/agora/"},{"source":"/nutrition/","target":"/agora/#sabachtan"},{"source":"/nutrition/","target":"/florilegium/"},{"source":"/nutrition/","target":"/leizu/"},{"source":"/nutrition/","target":"/marginalia/"},{"source":"/nutrition/","target":"/ohm-dome/"},{"source":"/nutrition/","target":"/polymyth/methodologylist/"},{"source":"/nutrition/","target":"/polymyth/sitemap/"},{"source":"/nutrition/","target":"/polymythseminars/"},{"source":"/nutrition/","target":"/saul/"},{"source":"/nutrition/","target":"/teacherresources/"},{"source":"/ohm-dome/","target":"/"},{"source":"/ohm-dome/","target":"/about/"},{"source":"/ohm-dome/","target":"/agora/"},{"source":"/ohm-dome/","target":"/agora/#sabachtan"},{"source":"/ohm-dome/","target":"/florilegium/"},{"source":"/ohm-dome/","target":"/leizu/"},{"source":"/ohm-dome/","target":"/marginalia/"},{"source":"/ohm-dome/","target":"/nutrition/"},{"source":"/ohm-dome/","target":"/polymyth/sitemap/"},{"source":"/ohm-dome/","target":"/polymythseminars/"},{"source":"/ohm-dome/","target":"/saul/"},{"source":"/ohm-dome/","target":"/teacherresources/"},{"source":"/polymyth/alwaysalready/","target":"/"},{"source":"/polymyth/archive/pre-meaninglib/","target":"/polymyth/methodologylist/"},{"source":"/polymyth/bookwormburrows/","target":"/aa/"},{"source":"/polymyth/bookwormburrows/","target":"/bookwormcard/"},{"source":"/polymyth/bookwormburrows/","target":"/games/"},{"source":"/polymyth/bookwormburrows/","target":"/polymyth/campaigncodex/"},{"source":"/polymyth/bookwormburrows/","target":"/polymyth/concordance/"},{"source":"/polymyth/bookwormburrows/","target":"/polymyth/methodologylist/"},{"source":"/polymyth/bookwormburrows/","target":"/polymyth/modulecanon/"},{"source":"/polymyth/bookwormburrows/","target":"/polymyth/sitemap/"},{"source":"/polymyth/campaigncodex/","target":"/aa/"},{"source":"/polymyth/campaigncodex/","target":"/bookwormcard/"},{"source":"/polymyth/campaigncodex/","target":"/games/"},{"source":"/polymyth/campaigncodex/","target":"/polymyth/bookwormburrows/"},{"source":"/polymyth/campaigncodex/","target":"/polymyth/concordance/"},{"source":"/polymyth/campaigncodex/","target":"/polymyth/methodologylist/"},{"source":"/polymyth/campaigncodex/","target":"/polymyth/modulecanon/"},{"source":"/polymyth/campaigncodex/","target":"/polymyth/sitemap/"},{"source":"/polymyth/coherence/","target":"/polymyth/methodologylist/"},{"source":"/polymyth/coherence/","target":"/polymyth/sitemap/"},{"source":"/polymyth/concordance/","target":"/polymyth/bookwormburrows/"},{"source":"/polymyth/concordance/","target":"/polymyth/campaigncodex/"},{"source":"/polymyth/concordance/","target":"/polymyth/methodologylist/"},{"source":"/polymyth/concordance/","target":"/polymyth/modulecanon/"},{"source":"/polymyth/methodologylist/","target":"/aa/"},{"source":"/polymyth/methodologylist/","target":"/nutrition/"},{"source":"/polymyth/methodologylist/","target":"/polymyth/bookwormburrows/"},{"source":"/polymyth/methodologylist/","target":"/polymyth/coherence/"},{"source":"/polymyth/methodologylist/","target":"/polymyth/concordance/"},{"source":"/polymyth/methodologylist/","target":"/polymyth/modulecanon/"},{"source":"/polymyth/methodologylist/","target":"/polymyth/sitemap/"},{"source":"/polymyth/methodologylist/","target":"/saul/"},{"source":"/polymyth/modulecanon/","target":"/aa/"},{"source":"/polymyth/modulecanon/","target":"/games/"},{"source":"/polymyth/modulecanon/","target":"/polymyth/bookwormburrows/"},{"source":"/polymyth/modulecanon/","target":"/polymyth/campaigncodex/"},{"source":"/polymyth/modulecanon/","target":"/polymyth/concordance/"},{"source":"/polymyth/modulecanon/","target":"/polymyth/methodologylist/"},{"source":"/polymyth/modulecanon/","target":"/polymyth/sitemap/"},{"source":"/polymyth/polymythdnd/","target":"/"},{"source":"/polymyth/polymythdnd/","target":"/bookwormcard/"},{"source":"/polymyth/polymythdnd/","target":"/polymyth/bookwormburrows/"},{"source":"/polymyth/polymythdnd/","target":"/polymyth/campaigncodex/"},{"source":"/polymyth/polymythdnd/","target":"/polymyth/methodologylist/"},{"source":"/polymyth/polymythdnd/","target":"/polymyth/modulecanon/"},{"source":"/polymyth/sitemap/","target":"/"},{"source":"/polymyth/sitemap/","target":"/404.html"},{"source":"/polymyth/sitemap/","target":"/aa/"},{"source":"/polymyth/sitemap/","target":"/aa/cloud/"},{"source":"/polymyth/sitemap/","target":"/aa/editorial.html"},{"source":"/polymyth/sitemap/","target":"/aa/views/"},{"source":"/polymyth/sitemap/","target":"/about/"},{"source":"/polymyth/sitemap/","target":"/agora/"},{"source":"/polymyth/sitemap/","target":"/agora/#sabachtan"},{"source":"/polymyth/sitemap/","target":"/Archipelagos/"},{"source":"/polymyth/sitemap/","target":"/bb/"},{"source":"/polymyth/sitemap/","target":"/bbinvite/"},{"source":"/polymyth/sitemap/","target":"/bookwormcard/"},{"source":"/polymyth/sitemap/","target":"/bookwormcard/about/"},{"source":"/polymyth/sitemap/","target":"/bookwormcard/glossary/"},{"source":"/polymyth/sitemap/","target":"/bookwormcard/pdf/"},{"source":"/polymyth/sitemap/","target":"/bookwormcard/print/"},{"source":"/polymyth/sitemap/","target":"/bookwormcard/success/"},{"source":"/polymyth/sitemap/","target":"/bookwormcard/tablet/"},{"source":"/polymyth/sitemap/","target":"/bookwormcard/workshop/"},{"source":"/polymyth/sitemap/","target":"/campaigns/"},{"source":"/polymyth/sitemap/","target":"/campaigns/studio-qibla/"},{"source":"/polymyth/sitemap/","target":"/campaigns/thank-you-mam/"},{"source":"/polymyth/sitemap/","target":"/campaigns/thank-you-mam/pregame/"},{"source":"/polymyth/sitemap/","target":"/dominusmundi/"},{"source":"/polymyth/sitemap/","target":"/florilegium/"},{"source":"/polymyth/sitemap/","target":"/games/"},{"source":"/polymyth/sitemap/","target":"/games/scramble-for-africa/"},{"source":"/polymyth/sitemap/","target":"/grammarlogic/"},{"source":"/polymyth/sitemap/","target":"/leizu/"},{"source":"/polymyth/sitemap/","target":"/leizu/booking-success/"},{"source":"/polymyth/sitemap/","target":"/leizu/cloud/"},{"source":"/polymyth/sitemap/","target":"/leizu/donate/"},{"source":"/polymyth/sitemap/","target":"/leizu/intake/?source=portfolio"},{"source":"/polymyth/sitemap/","target":"/leizu/policies/"},{"source":"/polymyth/sitemap/","target":"/leizu/scholarship/"},{"source":"/polymyth/sitemap/","target":"/leizu/teach/"},{"source":"/polymyth/sitemap/","target":"/marginalia/"},{"source":"/polymyth/sitemap/","target":"/modules/"},{"source":"/polymyth/sitemap/","target":"/modules/english/ran"},{"source":"/polymyth/sitemap/","target":"/moduletimeline/"},{"source":"/polymyth/sitemap/","target":"/nutrition/"},{"source":"/polymyth/sitemap/","target":"/ohm-dome/"},{"source":"/polymyth/sitemap/","target":"/polymyth/alwaysalready/"},{"source":"/polymyth/sitemap/","target":"/polymyth/archive/pre-meaninglib/"},{"source":"/polymyth/sitemap/","target":"/polymyth/bookwormburrows/"},{"source":"/polymyth/sitemap/","target":"/polymyth/campaigncodex/"},{"source":"/polymyth/sitemap/","target":"/polymyth/coherence/"},{"source":"/polymyth/sitemap/","target":"/polymyth/concordance/"},{"source":"/polymyth/sitemap/","target":"/polymyth/methodologylist/"},{"source":"/polymyth/sitemap/","target":"/polymyth/modulecanon/"},{"source":"/polymyth/sitemap/","target":"/polymyth/polymythdnd/"},{"source":"/polymyth/sitemap/","target":"/polymyth/sitemap/graph/"},{"source":"/polymyth/sitemap/","target":"/polymythcommons/"},{"source":"/polymyth/sitemap/","target":"/polymythpersonalitytest/"},{"source":"/polymyth/sitemap/","target":"/polymythseminars/"},{"source":"/polymyth/sitemap/","target":"/projects/"},{"source":"/polymyth/sitemap/","target":"/projects/about/"},{"source":"/polymyth/sitemap/","target":"/projects/books/"},{"source":"/polymyth/sitemap/","target":"/projects/games/"},{"source":"/polymyth/sitemap/","target":"/projects/programmes/"},{"source":"/polymyth/sitemap/","target":"/projects/research/"},{"source":"/polymyth/sitemap/","target":"/projects/teaching/"},{"source":"/polymyth/sitemap/","target":"/projects/tools/"},{"source":"/polymyth/sitemap/","target":"/reviews/"},{"source":"/polymyth/sitemap/","target":"/rome/"},{"source":"/polymyth/sitemap/","target":"/saul/"},{"source":"/polymyth/sitemap/","target":"/teacherresources/"},{"source":"/polymyth/sitemap/graph/","target":"/"},{"source":"/polymyth/sitemap/graph/","target":"/404.html"},{"source":"/polymyth/sitemap/graph/","target":"/aa/"},{"source":"/polymyth/sitemap/graph/","target":"/aa/cloud/"},{"source":"/polymyth/sitemap/graph/","target":"/aa/editorial.html"},{"source":"/polymyth/sitemap/graph/","target":"/aa/views/"},{"source":"/polymyth/sitemap/graph/","target":"/about/"},{"source":"/polymyth/sitemap/graph/","target":"/agora/"},{"source":"/polymyth/sitemap/graph/","target":"/agora/#sabachtan"},{"source":"/polymyth/sitemap/graph/","target":"/Archipelagos/"},{"source":"/polymyth/sitemap/graph/","target":"/bb/"},{"source":"/polymyth/sitemap/graph/","target":"/bbinvite/"},{"source":"/polymyth/sitemap/graph/","target":"/bookwormcard/"},{"source":"/polymyth/sitemap/graph/","target":"/bookwormcard/about/"},{"source":"/polymyth/sitemap/graph/","target":"/bookwormcard/glossary/"},{"source":"/polymyth/sitemap/graph/","target":"/bookwormcard/pdf/"},{"source":"/polymyth/sitemap/graph/","target":"/bookwormcard/print/"},{"source":"/polymyth/sitemap/graph/","target":"/bookwormcard/success/"},{"source":"/polymyth/sitemap/graph/","target":"/bookwormcard/tablet/"},{"source":"/polymyth/sitemap/graph/","target":"/bookwormcard/workshop/"},{"source":"/polymyth/sitemap/graph/","target":"/campaigns/"},{"source":"/polymyth/sitemap/graph/","target":"/campaigns/studio-qibla/"},{"source":"/polymyth/sitemap/graph/","target":"/campaigns/thank-you-mam/"},{"source":"/polymyth/sitemap/graph/","target":"/campaigns/thank-you-mam/pregame/"},{"source":"/polymyth/sitemap/graph/","target":"/dominusmundi/"},{"source":"/polymyth/sitemap/graph/","target":"/florilegium/"},{"source":"/polymyth/sitemap/graph/","target":"/games/"},{"source":"/polymyth/sitemap/graph/","target":"/games/scramble-for-africa/"},{"source":"/polymyth/sitemap/graph/","target":"/grammarlogic/"},{"source":"/polymyth/sitemap/graph/","target":"/leizu/"},{"source":"/polymyth/sitemap/graph/","target":"/leizu/booking-success/"},{"source":"/polymyth/sitemap/graph/","target":"/leizu/cloud/"},{"source":"/polymyth/sitemap/graph/","target":"/leizu/donate/"},{"source":"/polymyth/sitemap/graph/","target":"/leizu/intake/?source=portfolio"},{"source":"/polymyth/sitemap/graph/","target":"/leizu/policies/"},{"source":"/polymyth/sitemap/graph/","target":"/leizu/scholarship/"},{"source":"/polymyth/sitemap/graph/","target":"/leizu/teach/"},{"source":"/polymyth/sitemap/graph/","target":"/marginalia/"},{"source":"/polymyth/sitemap/graph/","target":"/modules/"},{"source":"/polymyth/sitemap/graph/","target":"/modules/english/ran"},{"source":"/polymyth/sitemap/graph/","target":"/moduletimeline/"},{"source":"/polymyth/sitemap/graph/","target":"/nutrition/"},{"source":"/polymyth/sitemap/graph/","target":"/ohm-dome/"},{"source":"/polymyth/sitemap/graph/","target":"/polymyth/alwaysalready/"},{"source":"/polymyth/sitemap/graph/","target":"/polymyth/archive/pre-meaninglib/"},{"source":"/polymyth/sitemap/graph/","target":"/polymyth/bookwormburrows/"},{"source":"/polymyth/sitemap/graph/","target":"/polymyth/campaigncodex/"},{"source":"/polymyth/sitemap/graph/","target":"/polymyth/coherence/"},{"source":"/polymyth/sitemap/graph/","target":"/polymyth/methodologylist/"},{"source":"/polymyth/sitemap/graph/","target":"/polymyth/modulecanon/"},{"source":"/polymyth/sitemap/graph/","target":"/polymyth/polymythdnd/"},{"source":"/polymyth/sitemap/graph/","target":"/polymyth/sitemap/"},{"source":"/polymyth/sitemap/graph/","target":"/polymythcommons/"},{"source":"/polymyth/sitemap/graph/","target":"/polymythpersonalitytest/"},{"source":"/polymyth/sitemap/graph/","target":"/polymythseminars/"},{"source":"/polymyth/sitemap/graph/","target":"/projects/"},{"source":"/polymyth/sitemap/graph/","target":"/projects/about/"},{"source":"/polymyth/sitemap/graph/","target":"/projects/books/"},{"source":"/polymyth/sitemap/graph/","target":"/projects/games/"},{"source":"/polymyth/sitemap/graph/","target":"/projects/programmes/"},{"source":"/polymyth/sitemap/graph/","target":"/projects/research/"},{"source":"/polymyth/sitemap/graph/","target":"/projects/teaching/"},{"source":"/polymyth/sitemap/graph/","target":"/projects/tools/"},{"source":"/polymyth/sitemap/graph/","target":"/reviews/"},{"source":"/polymyth/sitemap/graph/","target":"/rome/"},{"source":"/polymyth/sitemap/graph/","target":"/saul/"},{"source":"/polymyth/sitemap/graph/","target":"/teacherresources/"},{"source":"/polymythcommons/","target":"/"},{"source":"/polymythcommons/","target":"/polymythseminars/"},{"source":"/polymythcommons/","target":"/teacherresources/"},{"source":"/polymythpersonalitytest/","target":"/"},{"source":"/polymythpersonalitytest/","target":"/projects/"},{"source":"/polymythpersonalitytest/","target":"/projects/research/"},{"source":"/polymythseminars/","target":"/"},{"source":"/polymythseminars/","target":"/polymythcommons/"},{"source":"/polymythseminars/","target":"/teacherresources/"},{"source":"/projects/","target":"/"},{"source":"/projects/","target":"/aa/"},{"source":"/projects/","target":"/about/"},{"source":"/projects/","target":"/agora/"},{"source":"/projects/","target":"/agora/#sabachtan"},{"source":"/projects/","target":"/Archipelagos/"},{"source":"/projects/","target":"/bb/"},{"source":"/projects/","target":"/bbinvite/"},{"source":"/projects/","target":"/bookwormcard/"},{"source":"/projects/","target":"/bookwormcard/pdf/"},{"source":"/projects/","target":"/bookwormcard/tablet/"},{"source":"/projects/","target":"/campaigns/"},{"source":"/projects/","target":"/campaigns/studio-qibla/"},{"source":"/projects/","target":"/campaigns/thank-you-mam/"},{"source":"/projects/","target":"/dominusmundi/"},{"source":"/projects/","target":"/florilegium/"},{"source":"/projects/","target":"/games/"},{"source":"/projects/","target":"/games/scramble-for-africa/"},{"source":"/projects/","target":"/grammarlogic/"},{"source":"/projects/","target":"/leizu/"},{"source":"/projects/","target":"/marginalia/"},{"source":"/projects/","target":"/modules/"},{"source":"/projects/","target":"/moduletimeline/"},{"source":"/projects/","target":"/nutrition/"},{"source":"/projects/","target":"/ohm-dome/"},{"source":"/projects/","target":"/polymyth/alwaysalready/"},{"source":"/projects/","target":"/polymyth/bookwormburrows/"},{"source":"/projects/","target":"/polymyth/coherence/"},{"source":"/projects/","target":"/polymyth/concordance/"},{"source":"/projects/","target":"/polymyth/methodologylist/"},{"source":"/projects/","target":"/polymyth/polymythdnd/"},{"source":"/projects/","target":"/polymythcommons/"},{"source":"/projects/","target":"/polymythpersonalitytest/"},{"source":"/projects/","target":"/polymythseminars/"},{"source":"/projects/","target":"/projects/about/"},{"source":"/projects/","target":"/projects/books/"},{"source":"/projects/","target":"/projects/games/"},{"source":"/projects/","target":"/projects/programmes/"},{"source":"/projects/","target":"/projects/research/"},{"source":"/projects/","target":"/projects/teaching/"},{"source":"/projects/","target":"/projects/tools/"},{"source":"/projects/","target":"/reviews/"},{"source":"/projects/","target":"/saul/"},{"source":"/projects/","target":"/teacherresources/"},{"source":"/projects/about/","target":"/"},{"source":"/projects/about/","target":"/about/"},{"source":"/projects/about/","target":"/projects/"},{"source":"/projects/about/","target":"/projects/books/"},{"source":"/projects/about/","target":"/projects/games/"},{"source":"/projects/about/","target":"/projects/programmes/"},{"source":"/projects/about/","target":"/projects/research/"},{"source":"/projects/about/","target":"/projects/teaching/"},{"source":"/projects/about/","target":"/projects/tools/"},{"source":"/projects/about/","target":"/reviews/"},{"source":"/projects/about/","target":"/saul/"},{"source":"/projects/books/","target":"/"},{"source":"/projects/books/","target":"/florilegium/"},{"source":"/projects/books/","target":"/marginalia/"},{"source":"/projects/books/","target":"/polymythseminars/"},{"source":"/projects/books/","target":"/projects/"},{"source":"/projects/books/","target":"/projects/about/"},{"source":"/projects/books/","target":"/projects/games/"},{"source":"/projects/books/","target":"/projects/programmes/"},{"source":"/projects/books/","target":"/projects/research/"},{"source":"/projects/books/","target":"/projects/teaching/"},{"source":"/projects/books/","target":"/projects/tools/"},{"source":"/projects/games/","target":"/"},{"source":"/projects/games/","target":"/Archipelagos/"},{"source":"/projects/games/","target":"/bb/"},{"source":"/projects/games/","target":"/bbinvite/"},{"source":"/projects/games/","target":"/bookwormcard/"},{"source":"/projects/games/","target":"/bookwormcard/pdf/"},{"source":"/projects/games/","target":"/bookwormcard/tablet/"},{"source":"/projects/games/","target":"/campaigns/"},{"source":"/projects/games/","target":"/campaigns/studio-qibla/"},{"source":"/projects/games/","target":"/campaigns/thank-you-mam/"},{"source":"/projects/games/","target":"/dominusmundi/"},{"source":"/projects/games/","target":"/games/"},{"source":"/projects/games/","target":"/games/scramble-for-africa/"},{"source":"/projects/games/","target":"/polymyth/bookwormburrows/"},{"source":"/projects/games/","target":"/polymyth/polymythdnd/"},{"source":"/projects/games/","target":"/projects/"},{"source":"/projects/games/","target":"/projects/about/"},{"source":"/projects/games/","target":"/projects/books/"},{"source":"/projects/games/","target":"/projects/programmes/"},{"source":"/projects/games/","target":"/projects/research/"},{"source":"/projects/games/","target":"/projects/teaching/"},{"source":"/projects/games/","target":"/projects/tools/"},{"source":"/projects/programmes/","target":"/"},{"source":"/projects/programmes/","target":"/agora/"},{"source":"/projects/programmes/","target":"/agora/#sabachtan"},{"source":"/projects/programmes/","target":"/leizu/"},{"source":"/projects/programmes/","target":"/ohm-dome/"},{"source":"/projects/programmes/","target":"/polymythseminars/"},{"source":"/projects/programmes/","target":"/projects/"},{"source":"/projects/programmes/","target":"/projects/about/"},{"source":"/projects/programmes/","target":"/projects/books/"},{"source":"/projects/programmes/","target":"/projects/games/"},{"source":"/projects/programmes/","target":"/projects/research/"},{"source":"/projects/programmes/","target":"/projects/teaching/"},{"source":"/projects/programmes/","target":"/projects/tools/"},{"source":"/projects/research/","target":"/"},{"source":"/projects/research/","target":"/aa/"},{"source":"/projects/research/","target":"/nutrition/"},{"source":"/projects/research/","target":"/polymyth/alwaysalready/"},{"source":"/projects/research/","target":"/polymyth/coherence/"},{"source":"/projects/research/","target":"/polymyth/concordance/"},{"source":"/projects/research/","target":"/polymyth/methodologylist/"},{"source":"/projects/research/","target":"/polymythcommons/"},{"source":"/projects/research/","target":"/polymythpersonalitytest/"},{"source":"/projects/research/","target":"/polymythseminars/"},{"source":"/projects/research/","target":"/projects/"},{"source":"/projects/research/","target":"/projects/about/"},{"source":"/projects/research/","target":"/projects/books/"},{"source":"/projects/research/","target":"/projects/games/"},{"source":"/projects/research/","target":"/projects/programmes/"},{"source":"/projects/research/","target":"/projects/teaching/"},{"source":"/projects/research/","target":"/projects/tools/"},{"source":"/projects/research/","target":"/teacherresources/"},{"source":"/projects/teaching/","target":"/"},{"source":"/projects/teaching/","target":"/grammarlogic/"},{"source":"/projects/teaching/","target":"/modules/"},{"source":"/projects/teaching/","target":"/moduletimeline/"},{"source":"/projects/teaching/","target":"/projects/"},{"source":"/projects/teaching/","target":"/projects/about/"},{"source":"/projects/teaching/","target":"/projects/books/"},{"source":"/projects/teaching/","target":"/projects/games/"},{"source":"/projects/teaching/","target":"/projects/programmes/"},{"source":"/projects/teaching/","target":"/projects/research/"},{"source":"/projects/teaching/","target":"/projects/tools/"},{"source":"/projects/teaching/","target":"/teacherresources/"},{"source":"/projects/tools/","target":"/"},{"source":"/projects/tools/","target":"/projects/"},{"source":"/projects/tools/","target":"/projects/about/"},{"source":"/projects/tools/","target":"/projects/books/"},{"source":"/projects/tools/","target":"/projects/games/"},{"source":"/projects/tools/","target":"/projects/programmes/"},{"source":"/projects/tools/","target":"/projects/research/"},{"source":"/projects/tools/","target":"/projects/teaching/"},{"source":"/reviews/","target":"/saul/"},{"source":"/saul/","target":"/about/"},{"source":"/saul/","target":"/reviews/"},{"source":"/teacherresources/","target":"/"},{"source":"/teacherresources/","target":"/about/"},{"source":"/teacherresources/","target":"/agora/"},{"source":"/teacherresources/","target":"/agora/#sabachtan"},{"source":"/teacherresources/","target":"/Archipelagos/"},{"source":"/teacherresources/","target":"/florilegium/"},{"source":"/teacherresources/","target":"/games/"},{"source":"/teacherresources/","target":"/leizu/"},{"source":"/teacherresources/","target":"/marginalia/"},{"source":"/teacherresources/","target":"/nutrition/"},{"source":"/teacherresources/","target":"/ohm-dome/"},{"source":"/teacherresources/","target":"/polymyth/sitemap/"},{"source":"/teacherresources/","target":"/polymythcommons/"},{"source":"/teacherresources/","target":"/polymythseminars/"},{"source":"/teacherresources/","target":"/saul/"}]}</script>
+
+<script>
+(function() {
+  function showFallback(message) {
+    const fallback = document.getElementById('graph-fallback');
+    const stats = document.getElementById('stats');
+    if (fallback) {
+      fallback.firstChild.textContent = `${message} `;
+      fallback.hidden = false;
+    }
+    if (stats) stats.textContent = 'Graph unavailable';
+  }
+
+  function init() {
+    if (window.__seminarSchoolsGraphMounted) return;
+    window.__seminarSchoolsGraphMounted = true;
+    if (typeof window.d3 === 'undefined') {
+      showFallback('The interactive graph library did not load.');
+      return;
+    }
+
+    const d3 = window.d3;
+    let raw;
+    try {
+      raw = JSON.parse(document.getElementById('graph-data').textContent);
+      if (!Array.isArray(raw.nodes) || !Array.isArray(raw.edges) || raw.nodes.length === 0) {
+        throw new Error('Graph data is incomplete');
+      }
+    } catch (error) {
+      showFallback('The graph data could not be read.');
+      return;
+    }
+    const nodes = raw.nodes.map(n => Object.assign({}, n));
+    const links = raw.edges.map(e => ({ source: e.source, target: e.target }));
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const steadyLayout = () =>
+      reducedMotionQuery.matches ||
+      document.documentElement.dataset.motion === 'calm';
+
+    const catColor = {
+      home: 'var(--cat-home)',
+      practice: 'var(--cat-practice)',
+      resources: 'var(--cat-resources)',
+      framework: 'var(--cat-framework)',
+      instruments: 'var(--cat-instruments)',
+      about: 'var(--cat-about)',
+      utility: 'var(--cat-utility)'
+    };
+
+    const svg = d3.select('#graph-svg');
+    const container = svg.node().parentNode;
+    let width = container.clientWidth;
+    let height = container.clientHeight;
+
+    svg.attr('viewBox', `0 0 ${width} ${height}`);
+
+    // Zoomable group
+    const zoomLayer = svg.append('g');
+    const zoom = d3.zoom().scaleExtent([0.2, 6]).on('zoom', (event) => {
+      zoomLayer.attr('transform', event.transform);
+    });
+    svg.call(zoom);
+
+    // Click empty space resets
+    svg.on('click', (event) => {
+      if (event.target.tagName === 'svg' || event.target.tagName === 'SVG') {
+        clearSelection();
+      }
+    });
+
+    // Simulation
+    const sim = d3.forceSimulation(nodes)
+      .force('link', d3.forceLink(links).id(d => d.id).distance(70).strength(0.5))
+      .force('charge', d3.forceManyBody().strength(-180))
+      .force('center', d3.forceCenter(width / 2, height / 2))
+      .force('collide', d3.forceCollide().radius(d => nodeRadius(d) + 4));
+
+    function nodeRadius(d) {
+      return Math.max(5, Math.min(22, Math.sqrt((d.in || 0) + (d.out || 0)) * 3));
+    }
+
+    // Links
+    const linkSel = zoomLayer.append('g').attr('class', 'links')
+      .selectAll('line')
+      .data(links)
+      .join('line')
+      .attr('class', 'link');
+
+    // Nodes group
+    const nodeG = zoomLayer.append('g').attr('class', 'nodes')
+      .selectAll('g')
+      .data(nodes)
+      .join('g')
+      .attr('class', 'node-group')
+      .attr('role', 'button')
+      .attr('tabindex', (d, index) => index === 0 ? 0 : -1)
+      .attr('aria-pressed', 'false')
+      .attr('aria-label', d => `${d.title || d.id}. ${d.in || 0} inbound links, ${d.out || 0} outbound links.`)
+      .call(drag(sim))
+      .on('focus', function() {
+        nodeG.attr('tabindex', -1);
+        d3.select(this).attr('tabindex', 0);
+      })
+      .on('click', (event, d) => {
+        event.stopPropagation();
+        selectNode(d);
+      })
+      .on('keydown', function(event, d) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          selectNode(d);
+          return;
+        }
+        const current = nodes.indexOf(d);
+        let next = current;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % nodes.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (current - 1 + nodes.length) % nodes.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = nodes.length - 1;
+        else return;
+        event.preventDefault();
+        const target = nodeG.nodes()[next];
+        if (target) target.focus();
+      });
+
+    nodeG.append('circle')
+      .attr('class', 'node-circle')
+      .attr('r', d => nodeRadius(d))
+      .attr('fill', d => catColor[d.category] || 'var(--cat-utility)');
+
+    nodeG.append('text')
+      .attr('class', 'node-label')
+      .attr('dy', d => -nodeRadius(d) - 6)
+      .text(d => labelFor(d));
+
+    function labelFor(d) {
+      if (d.id === '/') return 'home';
+      const parts = d.id.split('/').filter(x => x);
+      return parts[parts.length - 1].replace(/\.html$/, '').replace(/_/g, ' ');
+    }
+
+    function renderPositions() {
+      linkSel
+        .attr('x1', d => d.source.x)
+        .attr('y1', d => d.source.y)
+        .attr('x2', d => d.target.x)
+        .attr('y2', d => d.target.y);
+      nodeG.attr('transform', d => `translate(${d.x},${d.y})`);
+    }
+    sim.on('tick', renderPositions);
+    if (steadyLayout()) {
+      sim.stop();
+      for (let index = 0; index < 300; index += 1) sim.tick();
+      renderPositions();
+    }
+
+    function drag(simulation) {
+      function dragstarted(event, d) {
+        if (!event.active && !steadyLayout()) simulation.alphaTarget(0.3).restart();
+        d.fx = d.x; d.fy = d.y;
+      }
+      function dragged(event, d) {
+        d.fx = event.x; d.fy = event.y;
+        if (steadyLayout()) {
+          d.x = event.x; d.y = event.y;
+          renderPositions();
+        }
+      }
+      function dragended(event, d) {
+        if (!event.active && !steadyLayout()) simulation.alphaTarget(0);
+        d.fx = null; d.fy = null;
+      }
+      return d3.drag().on('start', dragstarted).on('drag', dragged).on('end', dragended);
+    }
+
+    // Selection / focus logic
+    let selected = null;
+    let selectedElement = null;
+
+    function selectNode(d) {
+      selected = d;
+      selectedElement = nodeG.filter(n => n.id === d.id).node();
+      nodeG.attr('aria-pressed', n => n.id === d.id ? 'true' : 'false');
+      // Compute outbound and inbound for this node
+      const out = links.filter(l => (l.source.id || l.source) === d.id);
+      const inc = links.filter(l => (l.target.id || l.target) === d.id);
+      const outIds = new Set(out.map(l => (l.target.id || l.target)));
+      const incIds = new Set(inc.map(l => (l.source.id || l.source)));
+      const connectedIds = new Set([d.id, ...outIds, ...incIds]);
+
+      linkSel
+        .classed('outbound', l => (l.source.id || l.source) === d.id)
+        .classed('inbound', l => (l.target.id || l.target) === d.id)
+        .classed('dimmed', l => {
+          const s = l.source.id || l.source, t = l.target.id || l.target;
+          return s !== d.id && t !== d.id;
+        });
+
+      nodeG.select('.node-circle')
+        .classed('dimmed', n => !connectedIds.has(n.id))
+        .classed('highlighted', n => n.id === d.id);
+      nodeG.select('.node-label')
+        .classed('dimmed', n => !connectedIds.has(n.id))
+        .classed('highlighted', n => n.id === d.id);
+
+      openDetail(d, [...outIds], [...incIds]);
+    }
+
+    function clearSelection(restoreFocus) {
+      const focusTarget = selectedElement;
+      selected = null;
+      selectedElement = null;
+      nodeG.attr('aria-pressed', 'false');
+      linkSel.classed('outbound', false).classed('inbound', false).classed('dimmed', false);
+      nodeG.select('.node-circle').classed('dimmed', false).classed('highlighted', false);
+      nodeG.select('.node-label').classed('dimmed', false).classed('highlighted', false);
+      const detail = document.getElementById('detail');
+      detail.classList.remove('open');
+      detail.setAttribute('aria-hidden', 'true');
+      detail.inert = true;
+      if (restoreFocus && focusTarget) focusTarget.focus();
+    }
+
+    // Detail panel
+    function openDetail(d, outIds, incIds) {
+      document.getElementById('d-title').textContent = d.title || d.id;
+      document.getElementById('d-path').textContent = d.id;
+      document.getElementById('d-desc').textContent = d.desc || '(no description)';
+      document.getElementById('d-in').textContent = incIds.length;
+      document.getElementById('d-out').textContent = outIds.length;
+      document.getElementById('d-cat').textContent = d.category;
+      const visit = document.getElementById('d-visit');
+      visit.href = d.id;
+      visit.textContent = 'Open page \u2192';
+
+      const focus = document.getElementById('d-focus');
+      focus.onclick = () => {
+        const transform = d3.zoomIdentity.translate(width / 2 - d.x * 2, height / 2 - d.y * 2).scale(2);
+        const reducedMotion = steadyLayout();
+        svg.transition().duration(reducedMotion ? 0 : 750).call(zoom.transform, transform);
+      };
+
+      const conn = document.getElementById('d-connections');
+      conn.replaceChildren();
+      function addConnections(label, ids) {
+        if (!ids.length) return;
+        const heading = document.createElement('strong');
+        heading.textContent = label;
+        conn.appendChild(heading);
+        ids.forEach(id => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = id;
+          button.addEventListener('click', () => {
+            const target = nodes.find(n => n.id === id);
+            if (target) selectNode(target);
+          });
+          conn.appendChild(button);
+        });
+      }
+      addConnections('Links out to', outIds);
+      addConnections('Linked from', incIds);
+
+      const detail = document.getElementById('detail');
+      detail.inert = false;
+      detail.setAttribute('aria-hidden', 'false');
+      detail.classList.add('open');
+    }
+
+    document.getElementById('detail-close').onclick = () => clearSelection(true);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && selected) {
+        clearSelection(true);
+        event.preventDefault();
+      }
+    });
+
+    // Search
+    const searchInput = document.getElementById('search');
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) {
+        clearSelection();
+        return;
+      }
+      const matches = new Set(nodes.filter(n =>
+        (n.id || '').toLowerCase().includes(q) ||
+        (n.title || '').toLowerCase().includes(q)
+      ).map(n => n.id));
+      nodeG.select('.node-circle')
+        .classed('dimmed', n => !matches.has(n.id))
+        .classed('highlighted', n => matches.has(n.id) && matches.size <= 5);
+      nodeG.select('.node-label')
+        .classed('dimmed', n => !matches.has(n.id))
+        .classed('highlighted', n => matches.has(n.id));
+      linkSel.classed('dimmed', l => {
+        const s = l.source.id || l.source, t = l.target.id || l.target;
+        return !matches.has(s) || !matches.has(t);
+      });
+    });
+
+    // Reset button
+    document.getElementById('btn-reset').onclick = () => {
+      clearSelection();
+      searchInput.value = '';
+      svg.transition().duration(steadyLayout() ? 0 : 500).call(zoom.transform, d3.zoomIdentity);
+    };
+
+    // Stats
+    document.getElementById('stats').textContent = `${nodes.length} pages · ${links.length} edges`;
+
+    // Container-aware, frame-coalesced resize lifecycle. A ResizeObserver
+    // catches flex/layout changes that do not emit a window resize.
+    let resizeFrame = 0;
+    function settleGraph(ticks) {
+      sim.alpha(0.3).stop();
+      for (let index = 0; index < ticks; index += 1) sim.tick();
+      renderPositions();
+    }
+    function resizeGraph() {
+      resizeFrame = 0;
+      const nextWidth = container.clientWidth;
+      const nextHeight = container.clientHeight;
+      if (nextWidth <= 0 || nextHeight <= 0) return;
+      if (nextWidth === width && nextHeight === height) return;
+      width = nextWidth;
+      height = nextHeight;
+      svg.attr('viewBox', `0 0 ${width} ${height}`);
+      sim.force('center', d3.forceCenter(width / 2, height / 2));
+      if (steadyLayout()) settleGraph(120);
+      else sim.alpha(0.3).restart();
+    }
+    function scheduleResize() {
+      if (resizeFrame) return;
+      resizeFrame = requestAnimationFrame(resizeGraph);
+    }
+    let resizeObserver = null;
+    if ('ResizeObserver' in window) {
+      resizeObserver = new ResizeObserver(scheduleResize);
+      resizeObserver.observe(container);
+    } else {
+      window.addEventListener('resize', scheduleResize, { passive: true });
+    }
+
+    let graphWasSteady = steadyLayout();
+    function syncGraphMotion() {
+      if (document.hidden) {
+        sim.stop();
+        return;
+      }
+      const graphIsSteady = steadyLayout();
+      if (graphIsSteady) {
+        if (!graphWasSteady) settleGraph(120);
+        else sim.stop();
+      } else {
+        sim.alpha(0.2).restart();
+      }
+      graphWasSteady = graphIsSteady;
+    }
+    document.addEventListener('visibilitychange', syncGraphMotion);
+    if (reducedMotionQuery.addEventListener) {
+      reducedMotionQuery.addEventListener('change', syncGraphMotion);
+    } else if (reducedMotionQuery.addListener) {
+      reducedMotionQuery.addListener(syncGraphMotion);
+    }
+    let motionObserver = null;
+    if ('MutationObserver' in window) {
+      motionObserver = new MutationObserver(syncGraphMotion);
+      motionObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-motion']
+      });
+    }
+    window.addEventListener('pageshow', () => {
+      scheduleResize();
+      if (!steadyLayout()) sim.alpha(Math.max(sim.alpha(), 0.1)).restart();
+    });
+    window.addEventListener('pagehide', () => {
+      if (resizeFrame) cancelAnimationFrame(resizeFrame);
+      resizeFrame = 0;
+      sim.stop();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<footer class="graph-footer">
+  <span>&copy; 2026 Seminar Schools &middot; Toronto</span>
+  <span><a href="/">&larr; Home</a></span>
+</footer>
+
+<script src="/js/mandala.js?v=sha256-89805d143332" defer></script>
+<script src="/js/indra.js?v=sha256-89805d143332" defer></script>
+<script src="/js/footer.js?v=20260805-predeploy-audit" defer></script>
+<script src="/js/theme.js?v=cl91" defer></script>
+<script defer src="/js/site-keyboard-enhancements.js?v=20260725-audit45"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+{
+  "canonical_owners_changed": 0,
+  "changes": [
+    {
+      "after_bytes": null,
+      "after_sha256": null,
+      "before_bytes": 4863445,
+      "before_sha256": "9cbb1f72b31f8a8cca0237fe4a397e0b34884d121721d6edd215783e39a4fbb1",
+      "path": "PACKAGE_CONTENTS_SHA256.json",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/9cbb1f72b31f8a8cca0237fe4a397e0b34884d121721d6edd215783e39a4fbb1.bin"
+    },
+    {
+      "after_bytes": null,
+      "after_sha256": null,
+      "before_bytes": 14444141,
+      "before_sha256": "29bd1b193e5893a94ef3870d67899075b7f7760d5d0c329ddb1ee0102dc0c0c0",
+      "path": "RELEASE_MANIFEST.json",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/29bd1b193e5893a94ef3870d67899075b7f7760d5d0c329ddb1ee0102dc0c0c0.bin"
+    },
+    {
+      "after_bytes": 2311,
+      "after_sha256": "12ac3677234cce52dd5d89c61aa35dea2de4500c3acf65e377bc9b8435096745",
+      "before_bytes": 3806,
+      "before_sha256": "7da488671f6ae92317adfed70c73ceadf6c9a3073218b12fc808d3db69707b0b",
+      "path": "START_HERE_CURRENT_RELEASE.md",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/7da488671f6ae92317adfed70c73ceadf6c9a3073218b12fc808d3db69707b0b.bin"
+    },
+    {
+      "after_bytes": 196604,
+      "after_sha256": "96a429f5950480b363a2a1c0ddf1fb9d3e53cfc95112af5ef709bcd081ba5ed8",
+      "before_bytes": 196102,
+      "before_sha256": "8e14667c35ab6bb8472fc4d7249fe17bfda237f4aa1aaa2a7034a65268ecbe0e",
+      "path": "bookwormcard-more.pdf",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/8e14667c35ab6bb8472fc4d7249fe17bfda237f4aa1aaa2a7034a65268ecbe0e.bin"
+    },
+    {
+      "after_bytes": 95386,
+      "after_sha256": "fce9a9fe005987622cb5f97ab039b506cd8f223db02a52d00f3da24ca16555e0",
+      "before_bytes": 94865,
+      "before_sha256": "5113e87cbb16886ca2aca8c35f35988f4bc196ddd769ebc5ad65ccef324eb79b",
+      "path": "bookwormcard.pdf",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/5113e87cbb16886ca2aca8c35f35988f4bc196ddd769ebc5ad65ccef324eb79b.bin"
+    },
+    {
+      "after_bytes": 49037,
+      "after_sha256": "7d06c4c94cd22ac2f592ed32c2664f850c3ccc47d3ce4baf88c71d7ff4d6c21c",
+      "before_bytes": 48468,
+      "before_sha256": "e72e3f22d4f2ba7b5832dcadd7e1b725303b2d1f138d7fedc6a0c22de95a50ce",
+      "path": "bookwormcard/creation-content.json",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/e72e3f22d4f2ba7b5832dcadd7e1b725303b2d1f138d7fedc6a0c22de95a50ce.bin"
+    },
+    {
+      "after_bytes": 12307,
+      "after_sha256": "5f2150aec17d358b06e7c751721c2048c4e40dacc22199fc6f0762ca4edfd42a",
+      "before_bytes": 12309,
+      "before_sha256": "0da3c315c8879d2c713135428aebbf1156385a86a38ec73fa88aef2a570cf523",
+      "path": "bookwormcard/index.html",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/0da3c315c8879d2c713135428aebbf1156385a86a38ec73fa88aef2a570cf523.bin"
+    },
+    {
+      "after_bytes": 171439,
+      "after_sha256": "26c85275ae0e0f5227a17c9e9f27476a4347ec6e28dc8342b96c79fe5f68be30",
+      "before_bytes": 170937,
+      "before_sha256": "b104ea02472dbc1738a8b2d6f51c4019f80724c012f55d13a74966528dcf12d0",
+      "path": "bookwormcard/pdf/bookwormcard-more.pdf",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/b104ea02472dbc1738a8b2d6f51c4019f80724c012f55d13a74966528dcf12d0.bin"
+    },
+    {
+      "after_bytes": 70254,
+      "after_sha256": "59e459a254416444381bc689cdcec4da30e0ba0feb380679ecca9e7c43fc57be",
+      "before_bytes": 69733,
+      "before_sha256": "a3d06457e7fa69542f96872fe7b857036513efa92787210ba1494269585b6b93",
+      "path": "bookwormcard/pdf/bookwormcard.pdf",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/a3d06457e7fa69542f96872fe7b857036513efa92787210ba1494269585b6b93.bin"
+    },
+    {
+      "after_bytes": 5331,
+      "after_sha256": "27813e6ec746346e3b01b8774cf25ae9a1ae88ced77df6698b06ee26352b1403",
+      "before_bytes": 5292,
+      "before_sha256": "643dcc64c5e55e7b68c0591e4e92d903fbf47530ec9b6e258fd2e615630430ee",
+      "path": "bookwormcard/pdf/index.html",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/643dcc64c5e55e7b68c0591e4e92d903fbf47530ec9b6e258fd2e615630430ee.bin"
+    },
+    {
+      "after_bytes": 49037,
+      "after_sha256": "7d06c4c94cd22ac2f592ed32c2664f850c3ccc47d3ce4baf88c71d7ff4d6c21c",
+      "before_bytes": 48468,
+      "before_sha256": "e72e3f22d4f2ba7b5832dcadd7e1b725303b2d1f138d7fedc6a0c22de95a50ce",
+      "path": "public/bookwormcard/creation-content.json",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/e72e3f22d4f2ba7b5832dcadd7e1b725303b2d1f138d7fedc6a0c22de95a50ce.bin"
+    },
+    {
+      "after_bytes": 12307,
+      "after_sha256": "5f2150aec17d358b06e7c751721c2048c4e40dacc22199fc6f0762ca4edfd42a",
+      "before_bytes": 12309,
+      "before_sha256": "0da3c315c8879d2c713135428aebbf1156385a86a38ec73fa88aef2a570cf523",
+      "path": "public/bookwormcard/index.html",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/0da3c315c8879d2c713135428aebbf1156385a86a38ec73fa88aef2a570cf523.bin"
+    },
+    {
+      "after_bytes": 171439,
+      "after_sha256": "26c85275ae0e0f5227a17c9e9f27476a4347ec6e28dc8342b96c79fe5f68be30",
+      "before_bytes": 170937,
+      "before_sha256": "b104ea02472dbc1738a8b2d6f51c4019f80724c012f55d13a74966528dcf12d0",
+      "path": "public/bookwormcard/pdf/bookwormcard-more.pdf",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/b104ea02472dbc1738a8b2d6f51c4019f80724c012f55d13a74966528dcf12d0.bin"
+    },
+    {
+      "after_bytes": 70254,
+      "after_sha256": "59e459a254416444381bc689cdcec4da30e0ba0feb380679ecca9e7c43fc57be",
+      "before_bytes": 69733,
+      "before_sha256": "a3d06457e7fa69542f96872fe7b857036513efa92787210ba1494269585b6b93",
+      "path": "public/bookwormcard/pdf/bookwormcard.pdf",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/a3d06457e7fa69542f96872fe7b857036513efa92787210ba1494269585b6b93.bin"
+    },
+    {
+      "after_bytes": 5331,
+      "after_sha256": "27813e6ec746346e3b01b8774cf25ae9a1ae88ced77df6698b06ee26352b1403",
+      "before_bytes": 5292,
+      "before_sha256": "643dcc64c5e55e7b68c0591e4e92d903fbf47530ec9b6e258fd2e615630430ee",
+      "path": "public/bookwormcard/pdf/index.html",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/643dcc64c5e55e7b68c0591e4e92d903fbf47530ec9b6e258fd2e615630430ee.bin"
+    },
+    {
+      "after_bytes": 12190,
+      "after_sha256": "d9ea9087d155aa9df03490fe6c5ef753332136a43c7e9d6be4d7a88042139507",
+      "before_bytes": 12486,
+      "before_sha256": "86f964a0079e19cddd322a1e019a0e07e11df1c60d4bc7adc10527a0adf7a38b",
+      "path": "scripts/build-bookwormcard-pdfs.py",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/86f964a0079e19cddd322a1e019a0e07e11df1c60d4bc7adc10527a0adf7a38b.bin"
+    },
+    {
+      "after_bytes": 11970,
+      "after_sha256": "ac7c79eb83d0d0a501befeccbc7c96b48ccc3f92c89d153562685b1793a4c8b0",
+      "before_bytes": 11514,
+      "before_sha256": "c56dda8788127d3311e79603c4dcc3e60f88d842d37a1cb652b818d81ecab0a1",
+      "path": "scripts/build-current-release-handoff.py",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/c56dda8788127d3311e79603c4dcc3e60f88d842d37a1cb652b818d81ecab0a1.bin"
+    },
+    {
+      "after_bytes": 4947,
+      "after_sha256": "d77c107a95d2272258bb14c5100d4ca208d591e672380500da0b3d763f2b69a1",
+      "before_bytes": 4681,
+      "before_sha256": "6f4450e4e39accfb4c019070f98d52d677ff64e281e1203e0cd9a7e688513705",
+      "path": "scripts/lib/ml-writing-reconciliation-release-binding.js",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/6f4450e4e39accfb4c019070f98d52d677ff64e281e1203e0cd9a7e688513705.bin"
+    },
+    {
+      "after_bytes": 3301,
+      "after_sha256": "18eb13c43eb0883cc31a0844f02fa2561a36e417a97749b70daf24a01362dc00",
+      "before_bytes": 3148,
+      "before_sha256": "aad9e5cd00e18b4297dce9bc4f0bad96ebc0a00d6231bee7bf94c1af85a90b0f",
+      "path": "scripts/lib/preserved-payload.js",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/aad9e5cd00e18b4297dce9bc4f0bad96ebc0a00d6231bee7bf94c1af85a90b0f.bin"
+    },
+    {
+      "after_bytes": 17996,
+      "after_sha256": "952185e9a46b4a682d8117a9f3df431c3ffe0913c4f6c9ba6c6f38fe6a51d26b",
+      "before_bytes": 17996,
+      "before_sha256": "7823846ec399acde66fc7f1d7a7560179eff726747474d9e1f44c168f54102de",
+      "path": "scripts/reports/asset-weight-report.json",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/7823846ec399acde66fc7f1d7a7560179eff726747474d9e1f44c168f54102de.bin"
+    },
+    {
+      "after_bytes": 6523,
+      "after_sha256": "81cfe3dad35050948838e4246e4761e6dd7eb2ebfb9dbd55b6dc0e93b201e952",
+      "before_bytes": 6490,
+      "before_sha256": "23545e69af36896da02a0bd2f94e27981ee6c87f1bfdcd01217e959c6ac97dd2",
+      "path": "scripts/restore-audit-predecessor.py",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/23545e69af36896da02a0bd2f94e27981ee6c87f1bfdcd01217e959c6ac97dd2.bin"
+    },
+    {
+      "after_bytes": 3685,
+      "after_sha256": "7c691d3dde0582bc794bf702f29f167df9882120662ee57e6a6d108f79bac6b1",
+      "before_bytes": 3638,
+      "before_sha256": "8ac95ea3d5d17d9a6d3a6be577ef14bc8f2ebab513f2c0b45453b2a256fdb39e",
+      "path": "scripts/verify-coherence-update.js",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/8ac95ea3d5d17d9a6d3a6be577ef14bc8f2ebab513f2c0b45453b2a256fdb39e.bin"
+    },
+    {
+      "after_bytes": 5769,
+      "after_sha256": "c821e23c122a4eb8c128448d38f871959dfe676d4b32a034725479d46678f2d2",
+      "before_bytes": 5684,
+      "before_sha256": "a54ac4cd5ea61cb00618f875cb44734381a93cd3585f7ff7e004b7702c0b91ac",
+      "path": "scripts/verify-ml-writing-reconciliation.js",
+      "storage_path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/objects/a54ac4cd5ea61cb00618f875cb44734381a93cd3585f7ff7e004b7702c0b91ac.bin"
+    }
+  ],
+  "deployment_performed": false,
+  "editable_masters_changed": 0,
+  "input_version": 35,
+  "method_release_promoted": false,
+  "original_asset_ceilings_changed": false,
+  "predecessor_payloads": 23354,
+  "predecessor_sha256": "73558fc50aca694fcaefbef1616347d34b15c9585bc38812c883fd506b6ceb70",
+  "public_after": {
+    "bytes": 181861512,
+    "files": 10065,
+    "tree_sha256": "534edda5e380559bf85617e1361d88b8c9fda931f84d8acb5622a6a37f35dff4"
+  },
+  "question_ids_changed": 0,
+  "schema": "bookwormcard-wording-preservation-v1"
+}

@@ -286,7 +286,7 @@ def public_temporal_value(e,projected,key='date'):
  temporal_type=str((projected.get('temporal') or {}).get('type') or '')
  if temporal_type in {'global-instant','local-date-time','deadline','date-range'} and e.get('time_precision')=='exact':
   moment=projected_datetime(e,projected,key)
-  return moment.isoformat(timespec='minutes') if moment else ''
+  return moment.isoformat(timespec="seconds" if moment.second else "minutes") if moment else ''
  return str(projected.get(key) or '')
 def temporal_presentation(e,projected,is_watch=False):
  if e.get('availability_model')=='rolling':return ('Rolling submissions without a fixed deadline','','Rolling submissions')
@@ -299,11 +299,11 @@ def temporal_presentation(e,projected,is_watch=False):
    start_label=start_moment.strftime('%Y-%m-%d %H:%M %Z')
    end_label=end_moment.strftime('%Y-%m-%d %H:%M %Z') if end_moment else ''
    label=f'{start_label} – {end_label}' if end_label else start_label
-   return (label,start_moment.isoformat(timespec='minutes'),start_moment.strftime('%Y-%m-%d'))
+   return (label,start_moment.isoformat(timespec="seconds" if start_moment.second else "minutes"),start_moment.strftime('%Y-%m-%d'))
  if temporal_type in {'global-instant','local-date-time','deadline'} and e.get('time_precision')=='exact':
   moment=projected_datetime(e,projected)
   if moment:
-   return (moment.strftime('%Y-%m-%d %H:%M %Z'),moment.isoformat(timespec='minutes'),moment.strftime('%Y-%m-%d'))
+   return (moment.strftime('%Y-%m-%d %H:%M %Z'),moment.isoformat(timespec="seconds" if moment.second else "minutes"),moment.strftime('%Y-%m-%d'))
  start=str(projected.get('date') or '')[:10]
  end=str(projected.get('end_date') or '')[:10]
  if e.get('end_date_precision')=='month':
@@ -493,7 +493,16 @@ for e in events:
   legacy_id=str(value)
   register_alias(legacy_id,sid)
   register_alias(legacy_alias(legacy_id),sid)
-clean_dirs(valid_ids,set(alias_targets),set(chronology_public))
+retained_undated_feeds={
+ value for ledger in (ROOT/'data').glob('polymythcal-reviewed-corrections-????-??-??.json')
+ for value in json.loads(ledger.read_text()).get('retained_undated_feeds',[])
+ if value in watchlist_public
+}
+clean_dirs(valid_ids,set(alias_targets),set(chronology_public)|retained_undated_feeds)
+for sid in sorted(retained_undated_feeds):
+ text='\r\n'.join(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Seminar Schools//Polymythcal//EN',
+  'CALSCALE:GREGORIAN','X-WR-CALNAME:Date not yet announced','END:VCALENDAR',''])
+ write_if_changed(icsdir/(sid+'.ics'),text)
 title_date_counts={}
 canonical_ics={}
 for e in events:
@@ -548,6 +557,7 @@ for e in events:
  }
  destination_source=destination_status.startswith('source-')
  if destination_kind=='schedule' and destination_source:destination_label='Open source schedule'
+ elif destination_kind=='schedule' and destination_scope=='event':destination_label='Open schedule'
  elif destination_kind in destination_labels:destination_label=destination_labels[destination_kind]
  elif destination_scope=='series' and destination_source:destination_label='Open series source page'
  elif destination_scope=='series':destination_label='Open official series page'

@@ -1,0 +1,78 @@
+{
+  "authorization": "Saul, 4 December 2026: update the star files from recovered BB conversations and prepare the current session.",
+  "findings": [
+    {
+      "authority": "November 27 naming discussion and November 29 play record p. 9. The present instruction authorizes the rule update.",
+      "change": "Direct individual action and expressed group consensus, with each participant’s observations carried accurately.",
+      "owner": "BB* dm-109 and CC* cc-bb-card-return"
+    },
+    {
+      "authority": "November 29 play record p. 9 and verified December 4 R47 resume fixes.",
+      "change": "Bare resume opens at the accepted cue. A declared action receives its immediate consequence. Unmatched saved details stay private.",
+      "owner": "BB* ses-005 and scripts/lib/bb-session-context.js"
+    },
+    {
+      "authority": "November opening corrections and later verified R47 materials.",
+      "change": "First Letters uses the current invitation, linked writing edition and ship naming gate. The Hughes startup keeps its distinct page, ritual and Sunday default.",
+      "owner": "BB* dm-115, MC* mc-thank-you-maam and cc-cmp001-ss-0"
+    },
+    {
+      "authority": "R46 redraw fix carried in R47; actual December 4 question and conditional redo.",
+      "change": "A refusal or a quotation does not trigger a rerender. A condition that keeps a detail can still allow a specifically requested redraw.",
+      "owner": "BB* char-006 and scripts/lib/bb-illustration-context.js"
+    },
+    {
+      "authority": "Verified historical sources and the November 29 prepared witness ruling.",
+      "change": "The paper’s issue date, street time, claim, witness and reading edition are separate evidence. The earlier Tuesday issue draft remains labelled.",
+      "owner": "MC* cc-cmp001-amsterdam-news and cc-cmp001-sp-anchor-text"
+    },
+    {
+      "authority": "Existing dated preparation, the exact revision 4 record and December 4 depiction correction.",
+      "change": "Earlier grocer and masked-form material stays identifiable as prior preparation. The accepted newsstand save remains the ordinary pickup.",
+      "owner": "Private CC-related shared preparation and scoped Starting New York Applications"
+    }
+  ],
+  "observed_master_library_version": 167,
+  "predecessor_amendment": "SeminarSchools_Current_Project_Update_4.zip, version 0, SHA-256 b115c57e6af6d7953d9deac73f89bfcf86fa785ecacd52852d9e84f4788e9ddf",
+  "retrieval_scope": "Current thread, retrieved related BB conversations and located firsthand artifacts. Account-wide conversation completeness is unverified.",
+  "scope": "bb-table-preparation-and-continuity-2026-12-04",
+  "source_validation": {
+    "checks": [
+      "actual five-person party picks up from JJ’s open paper",
+      "resuming loads the live-turn and direct-action owners",
+      "mixed practice language preserves lookup",
+      "conversational pick up retains the selected module",
+      "blocked resume exposes no private state",
+      "valid named threshold and fresh Harlem launch keep the world’s Sunday default outside the saved run",
+      "First Letters selects the current print edition, invitation and named-party gate",
+      "First Letters resumes without the cold introduction and blocks unrelated saves",
+      "question about the previous depiction stays an explanation",
+      "explicit contextual redo selects just char-006",
+      "negative and quoted redraws preserve the scene and current picture",
+      "one retained detail does not cancel an authorized redraw",
+      "showing the kit leaves reading, time, lead, XP and Fang’s run open as recorded",
+      "candidate illustration matches the archived byte reference"
+    ],
+    "live_classroom_timing_measured": false,
+    "passed": 14,
+    "scope": "Local source-bound regression checks and static session packet"
+  },
+  "sources": [
+    "November 29 play record p. 9 https://chatgpt.com/library?file_id=libfile_fde3_f-10f89f900f088191825a2438c57730cf_5304b56f0d00819184fb40e21a34907d&account_id=personal",
+    "https://kinginstitute.stanford.edu/publications/papers-martin-luther-king-jr-volume-iv",
+    "https://www.scholastic.ca/books/app/webroot/img/pdfs/9780545723336.pdf#page=9",
+    "https://atribeofthemiddlepassage.voices.wooster.edu/wp-content/uploads/sites/213/2019/04/Adina_Back_Exposing_the_Whole_Segregation_Myth_wo-marks.pdf#page=23",
+    "https://www.commonlit.org/texts/thank-you-m-am"
+  ],
+  "unchanged_played_checkpoint": {
+    "record": "EDITABLE_MASTERS/BOOKWORM/campaigns/new-york-2026-11-13/record.json",
+    "revision": 4,
+    "sha256": "5996669fd384f1f86d05b8f41d3e6193ccdd6819bc3a2fae62e98080ce3f6cd2"
+  },
+  "verified_rebuild_comparator": {
+    "effect": "Reconciled the later redraw refusal, same-place and unrelated-state controls, and current First Letters and fresh Harlem setup. The public website release still has its own provenance.",
+    "filename": "SeminarSchools_Mephistodata_2026-12-04_R47_Rebuild_Kit.zip",
+    "sha256": "8315345aa1149996f4518fdd077f3560c809698f76f371c81e5dc24980c5b590"
+  },
+  "website_published": false
+}

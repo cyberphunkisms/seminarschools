@@ -1,0 +1,2374 @@
+{
+  "destination": "https://seminarschools.com/",
+  "source_zip": "SeminarSchools_Mephistodata_2026-11-30_R22.zip",
+  "source_zip_sha256": "e6b410b6ea32f4b9a5f922bd921d7fff0f2e72cb82553906296f0b81769b1354",
+  "direct_pdfs": [
+    {
+      "path": "public/Archipelagos/Archipelagos_Complete_Game.pdf",
+      "source_sha256": "449412fa4bade403a2cb079dc87e1c882a4d47608f631c7196f77cf3dbdc4dfc",
+      "output": "public/Archipelagos/Archipelagos_Complete_Game.pdf",
+      "source_pages": 208,
+      "status": "verified-in-place",
+      "output_pages": 208,
+      "output_sha256": "01ed3c0aa6001e4f7c98cdbcb3b827b0d692dc1328e46411e868814a28726546",
+      "preserved_links_forms_text_geometry": true,
+      "placements": [
+        {
+          "page": 1,
+          "points": [
+            443.75,
+            600,
+            543.75,
+            700
+          ],
+          "artwork": "seminarschools-qr-2in.png",
+          "destination": "https://seminarschools.com/",
+          "mupdf_full_page": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "poppler_full_page": {
+            "150": true,
+            "200": true,
+            "300": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "public/Archipelagos/editions/2026-11-05-archipelagos-14/Archipelagos_Complete_Game.pdf",
+      "source_sha256": "921a21efe1518a4a10c4ec7fe944e8b77f93154d37579b8e291ff610faa51c54",
+      "output": "public/Archipelagos/editions/2026-11-05-archipelagos-14/Archipelagos_Complete_Game.pdf",
+      "source_pages": 73,
+      "status": "verified-in-place",
+      "page": 73,
+      "rect_points": [
+        32.9545,
+        614.7727,
+        176.9545,
+        758.7727
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 73,
+      "output_sha256": "1959f86d64060e5f3f6d85cfa096e18fe09fadd79d895be8537d045a6705ff65",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/archive/bookwormcard-more-v24.pdf",
+      "source_sha256": "36549410f52118bfd37386cc45f0b25fb08ea4ed5c56ea9e6e792edf792ddf92",
+      "output": "public/bookwormcard/pdf/archive/bookwormcard-more-v24.pdf",
+      "source_pages": 8,
+      "status": "verified-in-place",
+      "page": 4,
+      "rect_points": [
+        462.5,
+        623.8636,
+        577.7,
+        739.0636
+      ],
+      "artwork_width_in": 1.6,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 8,
+      "output_sha256": "d44860b182c0245117fe995f3482b21f9573ba47a91e02313a29f6c8a1052929",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/archive/bookwormcard-more-v25.pdf",
+      "source_sha256": "b60e6209a779065408d4357e0659a0d55c2326542717719c9b7fb4a909dd3625",
+      "output": "public/bookwormcard/pdf/archive/bookwormcard-more-v25.pdf",
+      "source_pages": 8,
+      "status": "verified-in-place",
+      "page": 4,
+      "rect_points": [
+        462.5,
+        623.8636,
+        577.7,
+        739.0636
+      ],
+      "artwork_width_in": 1.6,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 8,
+      "output_sha256": "bc11e7bf48c3160288083d430769fe67caad74bb75f394e61d9a93be062c60bf",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/archive/bookwormcard-v21.pdf",
+      "source_sha256": "c87ac9f645d64109fb9a240296f273930e1850359799a6b114ebecbfaead0f91",
+      "output": "public/bookwormcard/pdf/archive/bookwormcard-v21.pdf",
+      "source_pages": 12,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        32.9545,
+        642.0455,
+        148.1545,
+        757.2455
+      ],
+      "artwork_width_in": 1.6,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 12,
+      "output_sha256": "b9f5c1450d209cd58160b7ad03c1a835fe582523d5991e250fb7b117557cb807",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/archive/bookwormcard-v24.pdf",
+      "source_sha256": "6cce333fb5cb8effd15ff8f40f0b399c7a307a94853a1b4fe87013b91d6d9dcf",
+      "output": "public/bookwormcard/pdf/archive/bookwormcard-v24.pdf",
+      "source_pages": 2,
+      "status": "verified-in-place",
+      "page": 2,
+      "rect_points": [
+        435.2273,
+        203.4091,
+        579.2273,
+        347.4091
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 2,
+      "output_sha256": "c66ee2e982359953dd654fbacd9a34d143df0892b1bc1fd9b2575eaf2fb05d0b",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/archive/bookwormcard-v25.pdf",
+      "source_sha256": "faf4929f6dd776b35fa3108956261f154e471e779fc34edacb777bf52db29e5b",
+      "output": "public/bookwormcard/pdf/archive/bookwormcard-v25.pdf",
+      "source_pages": 2,
+      "status": "verified-in-place",
+      "page": 2,
+      "rect_points": [
+        435.2273,
+        203.4091,
+        579.2273,
+        347.4091
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 2,
+      "output_sha256": "9ddc0c3776a50fff02eefbe14fe55ef1eda966a14b6491961afa9d8fb7cfdd75",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/character-class-workbook.pdf",
+      "source_sha256": "63b4f7cfc39456750fe272c5ebc25ee777026d3820327e31012719cf2bb60800",
+      "output": "public/bookwormcard/pdf/books/character-class-workbook.pdf",
+      "source_pages": 6,
+      "status": "verified-in-place",
+      "page": 6,
+      "rect_points": [
+        32.9545,
+        582.9545,
+        176.9545,
+        726.9545
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 6,
+      "output_sha256": "5eb7f192d042813415cb306b00fcb03a0555cce8e1fe0e35b4838d1690f7df92",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/collage-map.pdf",
+      "source_sha256": "b064b6dee7d93a08261f13007b4eef73aa0ec4ddbdeb9b1d8f6e437cdee4c8ca",
+      "output": "public/bookwormcard/pdf/books/collage-map.pdf",
+      "source_pages": 31,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        155.6818,
+        646.5909,
+        299.6818,
+        790.5909
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 31,
+      "output_sha256": "29cd9baaca50e46e188d930787c2bdd7be54c8c5a21830a27d63ce9a0a55e74d",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/diceless-character-kit.pdf",
+      "source_sha256": "ac468efab5218bba49350e1e1b42c3b9223567f6c2ebb4a73292383de601abc2",
+      "output": "public/bookwormcard/pdf/books/diceless-character-kit.pdf",
+      "source_pages": 8,
+      "status": "verified-in-place",
+      "page": 8,
+      "rect_points": [
+        439.7727,
+        642.0455,
+        554.9727,
+        757.2455
+      ],
+      "artwork_width_in": 1.6,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 8,
+      "output_sha256": "dce338e15c1461ae00657409eb4a08b8e45345234de7770ed1c84f98afdeb6b4",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/first-letters-v10.pdf",
+      "source_sha256": "18cce3b6ef83374d7dc8f3c19ffedaf8ede97bed9d5a4fd494b6d8afd4f79943",
+      "output": "public/bookwormcard/pdf/books/first-letters-v10.pdf",
+      "source_pages": 77,
+      "status": "verified-in-place",
+      "page": 77,
+      "rect_points": [
+        417.0455,
+        628.4091,
+        561.0455,
+        772.4091
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 77,
+      "output_sha256": "12d2db7ec41054d6fccc712a020214afce44adb3363ddb0f70c5c2e57df5a485",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/first-letters-writing-edition.pdf",
+      "source_sha256": "1804dd14d868fe4f0e3b1de3d59196cc722f9a67da17830a33ade15175a10c25",
+      "output": "public/bookwormcard/pdf/books/first-letters-writing-edition.pdf",
+      "source_pages": 20,
+      "status": "verified-in-place",
+      "page": 6,
+      "rect_points": [
+        337.5,
+        664.7727,
+        452.7,
+        779.9727
+      ],
+      "artwork_width_in": 1.6,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 20,
+      "output_sha256": "20985910ca68fb8a19ce040d18db228d7995f726c7e3b2eab73d0d28e5433ebf",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/illustrated-character-book-v26.pdf",
+      "source_sha256": "906ea3ec8f8d8347d2a22c9b88828e1fb0fdfa75754da4e6ebdd8e04897ffbff",
+      "output": "public/bookwormcard/pdf/books/illustrated-character-book-v26.pdf",
+      "source_pages": 124,
+      "status": "verified-in-place",
+      "page": 124,
+      "rect_points": [
+        32.9545,
+        664.7727,
+        176.9545,
+        808.7727
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 124,
+      "output_sha256": "ecc49ecb96412ed019c65c68afbc9e24b71fd2377f1f4223ddc8fb5e4ffe637d",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/kids-character-booklet.pdf",
+      "source_sha256": "cf490cdee4bd380190cc060e94ff2315df9aa60f88ddc8f0d58ffc4e6f8cc3da",
+      "output": "public/bookwormcard/pdf/books/kids-character-booklet.pdf",
+      "source_pages": 8,
+      "status": "verified-in-place",
+      "page": 2,
+      "rect_points": [
+        39.7727,
+        594.3182,
+        133.3727,
+        687.9182
+      ],
+      "artwork_width_in": 1.2999999999999998,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 8,
+      "output_sha256": "1fe153f48a248d085314af018398640bdafad7295c38e7d32b86261df24444fb",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/modular-adventure-book.pdf",
+      "source_sha256": "368557ec58101a0907d762812cf6b32cf69554f76882d6218b57943bc9be2727",
+      "output": "public/bookwormcard/pdf/books/modular-adventure-book.pdf",
+      "source_pages": 69,
+      "status": "verified-in-place",
+      "output_pages": 69,
+      "output_sha256": "f0ee7c900716f37fa7484376b4a09210ffe1f229298643a24c105b745cbebcf6",
+      "preserved_links_forms_text_geometry": true,
+      "placements": [
+        {
+          "page": 1,
+          "points": [
+            13.636363636363637,
+            750.0,
+            91.63636363636364,
+            828.0
+          ],
+          "artwork": "seminarschools-qr-2in.png",
+          "destination": "https://seminarschools.com/",
+          "mupdf_full_page": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "poppler_full_page": {
+            "150": true,
+            "200": true,
+            "300": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/opening-preview.pdf",
+      "source_sha256": "3f7f7be40d2ec2e1c3f03ae94fbb4a52f2adb2d0a332de99b642c757b4e9e18c",
+      "output": "public/bookwormcard/pdf/books/opening-preview.pdf",
+      "source_pages": 2,
+      "status": "verified-in-place",
+      "output_pages": 2,
+      "output_sha256": "7e88b857d9b8e3762a175dbfe9471c7fee583f72e70b5296bf13deb5bacf3fd9",
+      "preserved_links_forms_text_geometry": true,
+      "placements": [
+        {
+          "page": 1,
+          "points": [
+            31.0,
+            753.0,
+            105.0,
+            827.0
+          ],
+          "artwork": "seminarschools-qr-2in.png",
+          "mupdf_full_page": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "mupdf_crop": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "poppler_full_page": {
+            "150": true,
+            "300": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/books/quick-character-sheet.pdf",
+      "source_sha256": "fb82aee37e9cf28101864d931e86b7ee33426a680ad899cacbc86014e591558e",
+      "output": "public/bookwormcard/pdf/books/quick-character-sheet.pdf",
+      "source_pages": 2,
+      "status": "verified-in-place",
+      "output_pages": 2,
+      "output_sha256": "49056eb29a9c25b7c1a03e36ea81b11cc347f948198b5a0a5ca3d921b77ab37b",
+      "preserved_links_forms_text_geometry": true,
+      "placements": [
+        {
+          "page": 1,
+          "points": [
+            521.0,
+            36.0,
+            599.0,
+            114.0
+          ],
+          "visual_region_affected": [
+            520.0,
+            36.0,
+            599.0,
+            114.0
+          ],
+          "artwork": "seminarschools-qr-2in.png",
+          "mupdf_full_page": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "poppler_full_page": {
+            "150": true,
+            "300": true
+          }
+        },
+        {
+          "page": 2,
+          "points": [
+            521.0,
+            36.0,
+            599.0,
+            114.0
+          ],
+          "visual_region_affected": [
+            520.0,
+            36.0,
+            599.0,
+            114.0
+          ],
+          "artwork": "seminarschools-qr-2in.png",
+          "mupdf_full_page": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "poppler_full_page": {
+            "150": true,
+            "300": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "public/bookwormcard/pdf/bookwormcard-more.pdf",
+      "source_sha256": "8de7af6d0299c4b22dbe185a97b62b393394cbd774010559687a21d81e6bd480",
+      "output": "public/bookwormcard/pdf/bookwormcard-more.pdf",
+      "source_pages": 22,
+      "status": "verified-in-place",
+      "page": 22,
+      "rect_points": [
+        435.2273,
+        35.2273,
+        579.2273,
+        179.2273
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 22,
+      "output_sha256": "9ef6dcfe9fa5bcfc3c6e9426e461688d407003e6947c0221442b842b853e3640",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/pdf/bookwormcard.pdf",
+      "source_sha256": "50b653eb465ab0b7ef4ddf6c9a1b91779212a680057f76f7e0e9f5b3f151b7b3",
+      "output": "public/bookwormcard/pdf/bookwormcard.pdf",
+      "source_pages": 22,
+      "status": "verified-in-place",
+      "page": 22,
+      "rect_points": [
+        435.2273,
+        35.2273,
+        579.2273,
+        179.2273
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 22,
+      "output_sha256": "8cf81091c5ed107130fc73e1be62c52ff9b313527703cc15744f771fcef4ec62",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/bookwormcard/return/card-back.pdf",
+      "source_sha256": "39473b2da3966390767d5a2f222d08282c93200bce29098320b3ab5c00f48aee",
+      "output": "public/bookwormcard/return/card-back.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "output_pages": 1,
+      "output_sha256": "562c9337cd209f0ed678675e2729f70b8bc5a5de9efd314278022c5ef1cb1202",
+      "preserved_links_forms_text_geometry": true,
+      "rect_points": [
+        63.175994873046875,
+        737.0,
+        147.17599487304688,
+        821.0
+      ],
+      "artwork_width_in": 1.16667,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      }
+    },
+    {
+      "path": "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf",
+      "source_sha256": "f52848e3851ca1db6147de7eb71587c59510e48d5c30b50d00e6498093a2b11b",
+      "output": "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf",
+      "source_pages": 2,
+      "status": "verified-in-place",
+      "output_pages": 2,
+      "output_sha256": "fd96cdcd2283950e7e6f8e4da4549dde3fff82be06b358b0b17895955304700b",
+      "preserved_links_forms_text_geometry": true,
+      "placements": [
+        {
+          "page": 1,
+          "points": [
+            30.0,
+            1102.0,
+            105.0,
+            1177.0
+          ],
+          "artwork": "seminarschools-qr-2in.png",
+          "mupdf_full_page": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "mupdf_crop": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "poppler_full_page": {
+            "150": true,
+            "300": true
+          }
+        },
+        {
+          "page": 2,
+          "points": [
+            30.0,
+            1102.0,
+            105.0,
+            1177.0
+          ],
+          "artwork": "seminarschools-qr-2in.png",
+          "mupdf_full_page": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "mupdf_crop": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "poppler_full_page": {
+            "150": true,
+            "300": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "public/grammarlogic/books/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "source_sha256": "271d08c8d421f86b404d8b76e6e8e7ffb82940b6afe1035ce499db83c88a1f32",
+      "output": "public/grammarlogic/books/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "source_pages": 44,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        603.4091,
+        579.2273,
+        747.4091
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 44,
+      "output_sha256": "04a0012769b14c45197ecf8a60dafab4ff81d6280ec01cbd68122038cbd4ca03",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/grammarlogic/books/English_Grammar_and_Vocabulary_Workbook.pdf",
+      "source_sha256": "a204d52a73dfea240c1431901f4d0daecefcf17bf35c31f103a7f00e2b008c66",
+      "output": "public/grammarlogic/books/English_Grammar_and_Vocabulary_Workbook.pdf",
+      "source_pages": 84,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        603.4091,
+        579.2273,
+        747.4091
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 84,
+      "output_sha256": "ca3166631db7cbbdccf1d48da635b61885416743ace2daebf19c9e82a2c0223f",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/grammarlogic/books/English_Grammar_in_Context.pdf",
+      "source_sha256": "01507db19a5cbf6f700de4f6c1ff1169ecae54d154aadcd17143c5d9981c8893",
+      "output": "public/grammarlogic/books/English_Grammar_in_Context.pdf",
+      "source_pages": 117,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        48.8636,
+        579.2273,
+        192.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 117,
+      "output_sha256": "77519dd49df44249da2605440d6bc9eff66d86e448768fa709e187a2475a1632",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/grammarlogic/books/The_Grammar_Logic.pdf",
+      "source_sha256": "b924a07694f60c6dcbc3ac18d0bd2485480f17ab1ef0ed1fa20563ec31d2bcae",
+      "output": "public/grammarlogic/books/The_Grammar_Logic.pdf",
+      "source_pages": 100,
+      "status": "verified-in-place",
+      "page": 6,
+      "rect_points": [
+        435.2273,
+        260.2273,
+        579.2273,
+        404.2273
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 100,
+      "output_sha256": "7fe4b94bae3df83808b1d845175c8ab66223f65c25256dd3f61a3393d268ad65",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/grammarlogic/books/The_Grammar_Logic_2.pdf",
+      "source_sha256": "f06ec30336fb474a2bf7e8d9483bf6daf0da247733cbcabb9543a6bd134dbabb",
+      "output": "public/grammarlogic/books/The_Grammar_Logic_2.pdf",
+      "source_pages": 108,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        603.4091,
+        579.2273,
+        747.4091
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 108,
+      "output_sha256": "7a55afe6fa3dc16b807ed901e873a45c93fad97cce48e3ce0594088350798940",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/polymyth/archive/pre-meaninglib/contentinternet-idiomary-source.pdf",
+      "source_sha256": "1eb4ce47bcf35d25834f83f4c5d3728a1222ac60443fa40f93678d2659132f7f",
+      "output": "public/polymyth/archive/pre-meaninglib/contentinternet-idiomary-source.pdf",
+      "source_pages": 61,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        614.7727,
+        579.2273,
+        758.7727
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 61,
+      "output_sha256": "2ec21b99ea15497d2774e000dd86962966b5fd0b67b416d4658ec21fe6650cb7",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/polymyth/archive/pre-meaninglib/year-of-the-snakes-source.pdf",
+      "source_sha256": "d16f4abfa8e24ce7bcd57b2542a3dc09a5bab5ac353148b56d06024712855093",
+      "output": "public/polymyth/archive/pre-meaninglib/year-of-the-snakes-source.pdf",
+      "source_pages": 28,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        614.7727,
+        579.2273,
+        758.7727
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 28,
+      "output_sha256": "6babcb452086c8e61bf9b3e67b6db78e0c587c003315500187f2bd75cffb1811",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/polymyth/notebook/the-burrow-notebook-supplement_v0-1.pdf",
+      "source_sha256": "9eaf00bb4d7fb76c1b68b11253ab418af854305a899638ead025c4882ded8769",
+      "output": "public/polymyth/notebook/the-burrow-notebook-supplement_v0-1.pdf",
+      "source_pages": 6,
+      "status": "verified-in-place",
+      "page": 1,
+      "output_pages": 6,
+      "output_sha256": "fb0fdc003fe0a0043789412a91acb84be3c8f7b12ba3bc5c4c780506a0739ac9",
+      "preserved_links_forms_text_geometry": true,
+      "rect_points": [
+        447.727294921875,
+        590.9091186523438,
+        591.727294921875,
+        734.9091186523438
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      }
+    },
+    {
+      "path": "public/polymyth/notebook/the-burrow-notebook_v2-0.pdf",
+      "source_sha256": "347181ad9c97e71713bbb1b747f7a9fcda1fdcb2d026c3a5a95df60913c5b491",
+      "output": "public/polymyth/notebook/the-burrow-notebook_v2-0.pdf",
+      "source_pages": 32,
+      "status": "verified-in-place",
+      "page": 32,
+      "output_pages": 32,
+      "output_sha256": "08aee7979426d54c7885876ad6f60be6e53dda0387ce931db4eed946b1d8ab87",
+      "preserved_links_forms_text_geometry": true,
+      "rect_points": [
+        231.81817626953125,
+        20.45452880859375,
+        375.81817626953125,
+        164.45452880859375
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      }
+    },
+    {
+      "path": "public/polymyth/notebook/the-burrow-notebook_v2-1.pdf",
+      "source_sha256": "627a2d9b072bb49def1934ceea01c800d9544b28217d969394777f69a8dcaad8",
+      "output": "public/polymyth/notebook/the-burrow-notebook_v2-1.pdf",
+      "source_pages": 32,
+      "status": "verified-in-place",
+      "page": 32,
+      "output_pages": 32,
+      "output_sha256": "c84b6cf97c1c88331ad83db3976700f8aece8368da1c4801d36fa4013b1093b2",
+      "preserved_links_forms_text_geometry": true,
+      "rect_points": [
+        231.81817626953125,
+        20.45452880859375,
+        375.81817626953125,
+        164.45452880859375
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      }
+    },
+    {
+      "path": "public/polymyth/notebook/your-teammate-page_v0-1.pdf",
+      "source_sha256": "30254bd2facda71a3b5eb5bc89d1ea90d84cb8131aecbe34d24b4288312e1365",
+      "output": "public/polymyth/notebook/your-teammate-page_v0-1.pdf",
+      "source_pages": 3,
+      "status": "verified-in-place",
+      "page": 3,
+      "rect_points": [
+        435.2273,
+        614.7727,
+        579.2273,
+        758.7727
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 3,
+      "output_sha256": "38e655b47e140a2c624d3a2da52dad1c7bc508fb523241269f34ca2744c5b447",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf",
+      "source_sha256": "136b1d65a86dbb2c2233cc8586e8c7ba7b15bacd8745d577a82468d97578e649",
+      "output": "public/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf",
+      "source_pages": 2,
+      "status": "verified-in-place",
+      "output_pages": 2,
+      "output_sha256": "2dd73dbba3dfbe3412cb88120a1836316f2a6d4fa21f81241b77a479869ccf5c",
+      "preserved_links_forms_text_geometry": true,
+      "placements": [
+        {
+          "page": 1,
+          "points": [
+            30.0,
+            1102.0,
+            105.0,
+            1177.0
+          ],
+          "artwork": "seminarschools-qr-2in.png",
+          "mupdf_full_page": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "mupdf_crop": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "poppler_full_page": {
+            "150": true,
+            "300": true
+          }
+        },
+        {
+          "page": 2,
+          "points": [
+            30.0,
+            1102.0,
+            105.0,
+            1177.0
+          ],
+          "artwork": "seminarschools-qr-2in.png",
+          "mupdf_full_page": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "mupdf_crop": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "poppler_full_page": {
+            "150": true,
+            "300": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "public/projects/assets/assessment/seminar-schools-comprehensive-rubric.pdf",
+      "source_sha256": "c30be011c9c7743c81d15ee38d88979c5e0d4df83a640bf51d398ccda30ce402",
+      "output": "public/projects/assets/assessment/seminar-schools-comprehensive-rubric.pdf",
+      "source_pages": 2,
+      "status": "verified-extra-page",
+      "page": 3,
+      "rect_points": [
+        36.0,
+        1010.551,
+        180.0,
+        1154.551
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 3,
+      "output_sha256": "2c1e0853d415ecf79d6c6dd432b3d9e9247899f8eed6bb457362e46fac1dac3d",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/projects/assets/teaching/drama-improv-ages-6-8.pdf",
+      "source_sha256": "c467d159d7ad9a7556d078ebe5a8eb7e4adfc4d011d2eb4b84ae032abd3d0b95",
+      "output": "public/projects/assets/teaching/drama-improv-ages-6-8.pdf",
+      "source_pages": 51,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        614.7727,
+        579.2273,
+        758.7727
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 51,
+      "output_sha256": "6df26665f6908b93bd7c83a9ff7468610b62c3b7b9944479e3c83c965abc0fd4",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/projects/assets/teaching/english-grammar-in-context.pdf",
+      "source_sha256": "01507db19a5cbf6f700de4f6c1ff1169ecae54d154aadcd17143c5d9981c8893",
+      "output": "public/projects/assets/teaching/english-grammar-in-context.pdf",
+      "source_pages": 117,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        48.8636,
+        579.2273,
+        192.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 117,
+      "output_sha256": "0b1a3d2dfd9e4545a51d966685992c85d7c322c8b141156f782b4157da14dd72",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/projects/assets/teaching/public-speaking-classroom-practice.pdf",
+      "source_sha256": "77b9bac40ec04301203efce9cdbf0fd4344bcf6733859636fc8a9c363c534385",
+      "output": "public/projects/assets/teaching/public-speaking-classroom-practice.pdf",
+      "source_pages": 9,
+      "status": "verified-extra-page",
+      "page": 10,
+      "rect_points": [
+        36.0,
+        612.0,
+        180.0,
+        756.0
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 10,
+      "output_sha256": "dbfbd1311f659b59cd65002600af97740f26b9538567e0217d5f18f02e620e60",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/projects/assets/teaching/rhetorical-devices-for-modern-speeches.pdf",
+      "source_sha256": "7fdbc4d433384fefa22e066b0d05dd97b9da5dcaa7856082a53788f176a36ae0",
+      "output": "public/projects/assets/teaching/rhetorical-devices-for-modern-speeches.pdf",
+      "source_pages": 16,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        603.4091,
+        579.2273,
+        747.4091
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 16,
+      "output_sha256": "9ddf0e9b8564c122636dbb9e0c0e7257642dc0eb2c3e60c6dc50c844b5618fbd",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/projects/assets/teaching/rikki-tikki-tavi-graphic-reading.pdf",
+      "source_sha256": "7494704d1c5c91d37775e47527624fbff9c408c06c96791d20484813210c9290",
+      "output": "public/projects/assets/teaching/rikki-tikki-tavi-graphic-reading.pdf",
+      "source_pages": 79,
+      "status": "verified-in-place",
+      "page": 79,
+      "rect_points": [
+        614.7727,
+        426.1364,
+        758.7727,
+        570.1364
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 79,
+      "output_sha256": "824ef100f14caeba4f87727c347d7559b9741c6286a42689ae2d49cdba726514",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/projects/assets/teaching/student-grammar-practice.pdf",
+      "source_sha256": "4829ca8f7c330f6fa99cee47178ac17f81bb19c998b8ef661aa908524214bb4a",
+      "output": "public/projects/assets/teaching/student-grammar-practice.pdf",
+      "source_pages": 10,
+      "status": "verified-extra-page",
+      "page": 11,
+      "rect_points": [
+        36.0,
+        612.0,
+        180.0,
+        756.0
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 11,
+      "output_sha256": "7addd58149dc9e3ea297581730be10954bbec48da7284db4950a00c255c0114e",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/projects/assets/teaching/the-grammar-logic-2.pdf",
+      "source_sha256": "45b1b74f21ce532119b75417efbf800cbfc5fadfc2c3f4627161504a8c787bd4",
+      "output": "public/projects/assets/teaching/the-grammar-logic-2.pdf",
+      "source_pages": 44,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        603.4091,
+        579.2273,
+        747.4091
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 44,
+      "output_sha256": "67e60ddead4d7705d2e6ae8acefa0334ed949579ea625d6d5a082dc1cbfc04ce",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/projects/assets/teaching/writing-contest-prompt-directory-2026-27.pdf",
+      "source_sha256": "4bf885ddc4b481aac9e6340d651d5809ea623a4feb8c76685542b5b56ecc5f17",
+      "output": "public/projects/assets/teaching/writing-contest-prompt-directory-2026-27.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "output_pages": 1,
+      "output_sha256": "1900bb724dd6f741c885e3b98d03933275d95ed511ef91cce1400eb0b063a1e5",
+      "preserved_links_forms_text_geometry": true,
+      "placements": [
+        {
+          "page": 1,
+          "points": [
+            627.0,
+            14.0,
+            705.0,
+            92.0
+          ],
+          "visual_region_affected": [
+            624.0,
+            12.0,
+            711.0,
+            96.0
+          ],
+          "artwork": "seminarschools-qr-2in.png",
+          "mupdf_full_page": {
+            "150": true,
+            "200": true,
+            "300": true
+          },
+          "poppler_full_page": {
+            "150": true,
+            "300": true
+          }
+        }
+      ]
+    },
+    {
+      "path": "public/saul/cv.pdf",
+      "source_sha256": "1943bc04fff6c1cce31ab921a302011253c69ac3ebfa95fea9647528c4379bfe",
+      "output": "public/saul/cv.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        540.0,
+        10.0,
+        590.0,
+        60.0
+      ],
+      "artwork_width_in": 0.69444,
+      "digital_decode": {
+        "96": false,
+        "150": false,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "2ba4a433506ce43e6067e27258aff4d63f956aa027b5072179d1555802ae1be3",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-arts-culture-cv-ats.pdf",
+      "source_sha256": "9f2cd74260da26f2cae4b3e8651a2191ed7da58c2297ae10b48c34c937f7b29e",
+      "output": "public/saul/downloads/saul-karim-nassau-arts-culture-cv-ats.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "f805568e718b150e242046f96dbf223ed0f0ce4130074ac8e14314528f49b4c6",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-arts-culture-cv.pdf",
+      "source_sha256": "56201a3512b095ea6100b438c56d7cb0d955b4e55474aaa9b2c7d522e0043bb1",
+      "output": "public/saul/downloads/saul-karim-nassau-arts-culture-cv.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "ac57178c68b167aa4cc30ec6dc9f2beb7d0f5ce8cbc558225aad08eba0ff1474",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-community-cv-ats.pdf",
+      "source_sha256": "4c250fc657840a332972c3e24808112d39996e043533bb9ee27ef43dbe489b6d",
+      "output": "public/saul/downloads/saul-karim-nassau-community-cv-ats.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "0d34ea2ed916ddca648b5398b74fb590d2a79104a61a873594a1fe1a85fc9e71",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-community-cv.pdf",
+      "source_sha256": "8c6893c1ba2cbcdb143de0f3ba1bb5f554355bffd17ff16b7b84233050c439e6",
+      "output": "public/saul/downloads/saul-karim-nassau-community-cv.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "b3e900f22d82053cc2dafbcb65ef2e0008c31837826e6a8612a2b8534f16b198",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-complete-career-archive-cv.pdf",
+      "source_sha256": "786ca9dfe51a86ffd9656706d513e43fb670a577738bc56bb23ab33c59c5980b",
+      "output": "public/saul/downloads/saul-karim-nassau-complete-career-archive-cv.pdf",
+      "source_pages": 5,
+      "status": "verified-in-place",
+      "page": 2,
+      "rect_points": [
+        435.2273,
+        32.9545,
+        579.2273,
+        176.9545
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 5,
+      "output_sha256": "2c042f5bb50b713c4a6dc71ca730a14232cebe0a965bbd78827e3b54494f4c4b",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-customer-education-cv-ats.pdf",
+      "source_sha256": "10beb175400522767d01d1632cf3ae337efeba366b15ff3cd2253b531ccc4361",
+      "output": "public/saul/downloads/saul-karim-nassau-customer-education-cv-ats.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "ab9880281dbe5a17f2e751dcaca04b8681a9f635e362b4d10d38d4d8705ab50b",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-customer-education-cv.pdf",
+      "source_sha256": "2dcec6ae37fb7b5f0d4845727cbcfbddeb0dc5e9fdf8d5abd2ff993fdbd5dfeb",
+      "output": "public/saul/downloads/saul-karim-nassau-customer-education-cv.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "cbedc87c58a0c069ecfbe4ec263636e610b936715e68f236e68b08b9f5c24df2",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-education-cv-ats.pdf",
+      "source_sha256": "12457bf0bf77155c16adc4bd7f734600fdd4ace2ad3745ab50a19b33cd42904a",
+      "output": "public/saul/downloads/saul-karim-nassau-education-cv-ats.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "ee02fec3d6133a876c0230ab1796c68518e3cd129940cc1c204ef627f939d728",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-education-cv.pdf",
+      "source_sha256": "6fec2955941eebafc072ddf21d438c9891a6b31226b2e9151ac43e1995b83b83",
+      "output": "public/saul/downloads/saul-karim-nassau-education-cv.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "1febd57a694dec5181d29f245c1439d3cf556e1170be06e2561ddd791a3d0028",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-general-cv-ats.pdf",
+      "source_sha256": "79f392737935fba208590932a31eb95b689785759b5a38c9b87c5f43a7c19e21",
+      "output": "public/saul/downloads/saul-karim-nassau-general-cv-ats.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        462.5,
+        626.1364,
+        577.7,
+        741.3364
+      ],
+      "artwork_width_in": 1.6,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "c1937202cec2b9048d68a2a9a1e447b396468b5c826fe3facf564ba71bfa65a5",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-general-cv.pdf",
+      "source_sha256": "87b07a2d044e6d4ae52f43e9816a5fd96b39f2408781f147bb3c304b01eae9fc",
+      "output": "public/saul/downloads/saul-karim-nassau-general-cv.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        462.5,
+        626.1364,
+        577.7,
+        741.3364
+      ],
+      "artwork_width_in": 1.6,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "1c72a7ab69180840d665a5ccb7e547e9bda07bd1790a67d3dff4c057ce50524d",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-hospitality-cv-ats.pdf",
+      "source_sha256": "3432c5f72744cb5b618f662590443565a752627f0e2e24037865c503fe817829",
+      "output": "public/saul/downloads/saul-karim-nassau-hospitality-cv-ats.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "ea083b183dbd597e28f7d8ad02c1795d2de5b06b8d31a31063e4d805570cd85f",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-hospitality-cv.pdf",
+      "source_sha256": "62929a2d03556e0597f76b531825f257af3df148e1feb1cc2fc2a732ed974eec",
+      "output": "public/saul/downloads/saul-karim-nassau-hospitality-cv.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "77061adbc24fadbb6dd03c23b7960b28ca2fbbc283db0ee4282267db79add162",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-performance-cv-ats.pdf",
+      "source_sha256": "a3547899d9a6064514e812dc8f55c3dc3cf001265130fe728d8628e422c3565f",
+      "output": "public/saul/downloads/saul-karim-nassau-performance-cv-ats.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "d593f49018f415cb04da7bbd702340783e97a7c7e9a4014c0a61aa88601d5690",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-performance-cv.pdf",
+      "source_sha256": "e2ff10b627f851123036579a87b081f0baabd46754aac580421db07edb71209a",
+      "output": "public/saul/downloads/saul-karim-nassau-performance-cv.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "48f6e6c04729fa7a89e2de7df801d50a65bd164d3c312085efabbbf596fcbfd4",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-portfolio-cv-ats.pdf",
+      "source_sha256": "f9b311463f3cc6148e03237f33fb4dbf42db53005d15fc1ec436b3d6996eadef",
+      "output": "public/saul/downloads/saul-karim-nassau-portfolio-cv-ats.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        462.5,
+        626.1364,
+        577.7,
+        741.3364
+      ],
+      "artwork_width_in": 1.6,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "fcce582e82fc4b18db98cdb3c5406b060b28958819e2f1e4094995c9d74f460f",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-portfolio-cv.pdf",
+      "source_sha256": "95ff420403ac719e450a2fa54998964db15b706ad13cbf7da95ec0a1fefa1b8b",
+      "output": "public/saul/downloads/saul-karim-nassau-portfolio-cv.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        462.5,
+        626.1364,
+        577.7,
+        741.3364
+      ],
+      "artwork_width_in": 1.6,
+      "digital_decode": {
+        "96": false,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "c0139bfd4a92d8b01d06e65d5ebba6e17c2c97d6bd695ebaffd79a233ded5f74",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-programs-cv-ats.pdf",
+      "source_sha256": "c481bd19356281e57b24f57efa432899c9b893f6ab74f5efcd5826adff6bdcba",
+      "output": "public/saul/downloads/saul-karim-nassau-programs-cv-ats.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "ec96daf324688d79383239467c515d531b87b7109576fac78e55d17f16d792fa",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-programs-cv.pdf",
+      "source_sha256": "6b3e2b2050447a290ec09111508cde18302837817879de8bb98faf1e349dccd9",
+      "output": "public/saul/downloads/saul-karim-nassau-programs-cv.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "c480ef349882d0444a23da2b7358f397fba7643775c4e2a0eeefcc22851b52c8",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-research-cv-ats.pdf",
+      "source_sha256": "02e6fd0e341d1fa5f9d0a67e9e67dbf8c4e5c18d0192f2f61bcd46b283814f14",
+      "output": "public/saul/downloads/saul-karim-nassau-research-cv-ats.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "49887e13ec004a69f9353f12ddcb9cccbbc0844d76a5b3995f882dedba396a24",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-research-cv.pdf",
+      "source_sha256": "742060082e134ddf1093d8ffb1bdeae2f8a241a31c126cea6d840f0e4a820dce",
+      "output": "public/saul/downloads/saul-karim-nassau-research-cv.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "9ba6231eda2e57f4d5ee2edaf480c04afc0949128088c1eb335a8a5ac24d5a53",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-teaching-cv-ats.pdf",
+      "source_sha256": "25dd1525f433f022eeedc7bbddf23250577900d8155b604dea5a5f8fc2d0a84f",
+      "output": "public/saul/downloads/saul-karim-nassau-teaching-cv-ats.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "a18e19f5f5692fb82067b0231aecf5ff17d78d9cec3511dbfa90189b0c5622a2",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-teaching-cv.pdf",
+      "source_sha256": "3d21b9e1e95f353f5c3ba8c1a7c295044c9e5d1f11d858949da21eb60e6c5289",
+      "output": "public/saul/downloads/saul-karim-nassau-teaching-cv.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "e02003991fcde852e2c259a839d83bf97a73c5c472b6720ff6cd7daf1ff34feb",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf",
+      "source_sha256": "6fe24c2c1caa5f6d9961b4023805f544a7a4102b2be8c33b1f0d17d3e90de11a",
+      "output": "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        540.0,
+        10.0,
+        590.0,
+        60.0
+      ],
+      "artwork_width_in": 0.69444,
+      "digital_decode": {
+        "96": false,
+        "150": false,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "990f84abf3a0ad2e4730e185cd4dc41fe8f9396a1281467c789031a67eb17e23",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-protonmail.pdf",
+      "source_sha256": "e01bcf97af1fda15d74c2b0db99f81576258ef9996881e3115ad46c86c23202b",
+      "output": "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-protonmail.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        540.0,
+        10.0,
+        590.0,
+        60.0
+      ],
+      "artwork_width_in": 0.69444,
+      "digital_decode": {
+        "96": false,
+        "150": false,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "d34ac36c187f779396da1c5d68b2482d3cef0d7c66f5f4fd68b950359996b949",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv-ats.pdf",
+      "source_sha256": "6d5526a23d8eacfaac08e07c505aefa308ac79c861eb933b1c89911a908f4fdd",
+      "output": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv-ats.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "f0538918e92a34dd246b2612d70f730dbedb87e06d9fbc76cf314879029ab4ef",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv.pdf",
+      "source_sha256": "a0dfeb196d2d0d1b2c6fc37f123449e93ca453fcf87e5b1182ac8edfcc228ed2",
+      "output": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv.pdf",
+      "source_pages": 1,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        598.8636,
+        579.2273,
+        742.8636
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 1,
+      "output_sha256": "61610057d78eb729c82094d11430719c35fbe443a295f36d09ef59dfebf48e83",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/teacherresources/ENG3U_ENG2D_ENG4U_General_Course_Outline.pdf",
+      "source_sha256": "f0fa3f954150910cf9180e45b59a2972e381f443d45290cec439170e8b6bb627",
+      "output": "public/teacherresources/ENG3U_ENG2D_ENG4U_General_Course_Outline.pdf",
+      "source_pages": 5,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        823.8636,
+        192.0455,
+        967.8636,
+        336.0455
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 5,
+      "output_sha256": "1edfe583ef77be11fcad2a358f3d41b7eb6034fde97aadd20d3d24e6b0c0c961",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "source_sha256": "271d08c8d421f86b404d8b76e6e8e7ffb82940b6afe1035ce499db83c88a1f32",
+      "output": "public/teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "source_pages": 44,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        603.4091,
+        579.2273,
+        747.4091
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 44,
+      "output_sha256": "734f9e7c2d0bbb7785ad8cce4f62a46fdc8ef78d14bfa659df609411bd9fee1b",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Workbook.pdf",
+      "source_sha256": "a204d52a73dfea240c1431901f4d0daecefcf17bf35c31f103a7f00e2b008c66",
+      "output": "public/teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Workbook.pdf",
+      "source_pages": 84,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        603.4091,
+        579.2273,
+        747.4091
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 84,
+      "output_sha256": "a0de612632b288bc1a299ee3f7cc8af4f68ae052fc90fdfca8bbb16cbbfe9455",
+      "preserved_links_forms_text_geometry": true
+    },
+    {
+      "path": "public/teacherresources/files/Pigeon_Monologues_Modular_Color_and_BW.pdf",
+      "source_sha256": "49f313f716ad17122b686b069604544266f2e026605b78036c10e31a326a9abf",
+      "output": "public/teacherresources/files/Pigeon_Monologues_Modular_Color_and_BW.pdf",
+      "source_pages": 8,
+      "status": "verified-in-place",
+      "page": 1,
+      "output_pages": 8,
+      "output_sha256": "fbe614bc77455eb94540c77d5fbdd3067dc336237808b6945f9bc44801fd7f5e",
+      "preserved_links_forms_text_geometry": true,
+      "qr_sheets": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "qr_sheet_rects": [
+        {
+          "page": 1,
+          "rect_points": [
+            511.0,
+            20.0,
+            583.0,
+            92.0
+          ]
+        },
+        {
+          "page": 2,
+          "rect_points": [
+            511.0,
+            20.0,
+            583.0,
+            92.0
+          ]
+        },
+        {
+          "page": 3,
+          "rect_points": [
+            511.0,
+            20.0,
+            583.0,
+            92.0
+          ]
+        },
+        {
+          "page": 4,
+          "rect_points": [
+            511.0,
+            20.0,
+            583.0,
+            92.0
+          ]
+        },
+        {
+          "page": 5,
+          "rect_points": [
+            511.0,
+            20.0,
+            583.0,
+            92.0
+          ]
+        },
+        {
+          "page": 6,
+          "rect_points": [
+            511.0,
+            20.0,
+            583.0,
+            92.0
+          ]
+        },
+        {
+          "page": 7,
+          "rect_points": [
+            511.0,
+            20.0,
+            583.0,
+            92.0
+          ]
+        },
+        {
+          "page": 8,
+          "rect_points": [
+            511.0,
+            20.0,
+            583.0,
+            92.0
+          ]
+        }
+      ],
+      "rect_points": [
+        511.0,
+        20.0,
+        583.0,
+        92.0
+      ],
+      "artwork_width_in": 1.0,
+      "digital_decode": {
+        "96": false,
+        "150": false,
+        "300": true
+      }
+    },
+    {
+      "path": "public/teacherresources/ieltsrubric/ielts-band-guide-and-assessment-rubric.pdf",
+      "source_sha256": "8c7d99ed748c68be9c019e0a96b86571229a31b9399661311f92fd5ad7ada4d8",
+      "output": "public/teacherresources/ieltsrubric/ielts-band-guide-and-assessment-rubric.pdf",
+      "source_pages": 35,
+      "status": "verified-in-place",
+      "page": 1,
+      "rect_points": [
+        435.2273,
+        614.7727,
+        579.2273,
+        758.7727
+      ],
+      "artwork_width_in": 2.0,
+      "digital_decode": {
+        "96": true,
+        "150": true,
+        "300": true
+      },
+      "output_pages": 35,
+      "output_sha256": "b5df1d72da916ddcb5d40ab577ad67f2ce51b83eae68338db9b812380cfd8bb8",
+      "preserved_links_forms_text_geometry": true
+    }
+  ],
+  "packed_cv_copies": [
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-arts-culture-cv-ats.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-arts-culture-cv-ats.pdf",
+      "source_sha256": "9f2cd74260da26f2cae4b3e8651a2191ed7da58c2297ae10b48c34c937f7b29e",
+      "output_sha256": "f805568e718b150e242046f96dbf223ed0f0ce4130074ac8e14314528f49b4c6",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-arts-culture-cv.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-arts-culture-cv.pdf",
+      "source_sha256": "56201a3512b095ea6100b438c56d7cb0d955b4e55474aaa9b2c7d522e0043bb1",
+      "output_sha256": "ac57178c68b167aa4cc30ec6dc9f2beb7d0f5ce8cbc558225aad08eba0ff1474",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-community-cv-ats.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-community-cv-ats.pdf",
+      "source_sha256": "4c250fc657840a332972c3e24808112d39996e043533bb9ee27ef43dbe489b6d",
+      "output_sha256": "0d34ea2ed916ddca648b5398b74fb590d2a79104a61a873594a1fe1a85fc9e71",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-community-cv.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-community-cv.pdf",
+      "source_sha256": "8c6893c1ba2cbcdb143de0f3ba1bb5f554355bffd17ff16b7b84233050c439e6",
+      "output_sha256": "b3e900f22d82053cc2dafbcb65ef2e0008c31837826e6a8612a2b8534f16b198",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-complete-career-archive-cv.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-complete-career-archive-cv.pdf",
+      "source_sha256": "786ca9dfe51a86ffd9656706d513e43fb670a577738bc56bb23ab33c59c5980b",
+      "output_sha256": "2c042f5bb50b713c4a6dc71ca730a14232cebe0a965bbd78827e3b54494f4c4b",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-customer-education-cv-ats.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-customer-education-cv-ats.pdf",
+      "source_sha256": "10beb175400522767d01d1632cf3ae337efeba366b15ff3cd2253b531ccc4361",
+      "output_sha256": "ab9880281dbe5a17f2e751dcaca04b8681a9f635e362b4d10d38d4d8705ab50b",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-customer-education-cv.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-customer-education-cv.pdf",
+      "source_sha256": "2dcec6ae37fb7b5f0d4845727cbcfbddeb0dc5e9fdf8d5abd2ff993fdbd5dfeb",
+      "output_sha256": "cbedc87c58a0c069ecfbe4ec263636e610b936715e68f236e68b08b9f5c24df2",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-education-cv-ats.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-education-cv-ats.pdf",
+      "source_sha256": "12457bf0bf77155c16adc4bd7f734600fdd4ace2ad3745ab50a19b33cd42904a",
+      "output_sha256": "ee02fec3d6133a876c0230ab1796c68518e3cd129940cc1c204ef627f939d728",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-education-cv.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-education-cv.pdf",
+      "source_sha256": "6fec2955941eebafc072ddf21d438c9891a6b31226b2e9151ac43e1995b83b83",
+      "output_sha256": "1febd57a694dec5181d29f245c1439d3cf556e1170be06e2561ddd791a3d0028",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-general-cv-ats.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-general-cv-ats.pdf",
+      "source_sha256": "79f392737935fba208590932a31eb95b689785759b5a38c9b87c5f43a7c19e21",
+      "output_sha256": "c1937202cec2b9048d68a2a9a1e447b396468b5c826fe3facf564ba71bfa65a5",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-general-cv.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-general-cv.pdf",
+      "source_sha256": "87b07a2d044e6d4ae52f43e9816a5fd96b39f2408781f147bb3c304b01eae9fc",
+      "output_sha256": "1c72a7ab69180840d665a5ccb7e547e9bda07bd1790a67d3dff4c057ce50524d",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-hospitality-cv-ats.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-hospitality-cv-ats.pdf",
+      "source_sha256": "3432c5f72744cb5b618f662590443565a752627f0e2e24037865c503fe817829",
+      "output_sha256": "ea083b183dbd597e28f7d8ad02c1795d2de5b06b8d31a31063e4d805570cd85f",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-hospitality-cv.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-hospitality-cv.pdf",
+      "source_sha256": "62929a2d03556e0597f76b531825f257af3df148e1feb1cc2fc2a732ed974eec",
+      "output_sha256": "77061adbc24fadbb6dd03c23b7960b28ca2fbbc283db0ee4282267db79add162",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-performance-cv-ats.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-performance-cv-ats.pdf",
+      "source_sha256": "a3547899d9a6064514e812dc8f55c3dc3cf001265130fe728d8628e422c3565f",
+      "output_sha256": "d593f49018f415cb04da7bbd702340783e97a7c7e9a4014c0a61aa88601d5690",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-performance-cv.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-performance-cv.pdf",
+      "source_sha256": "e2ff10b627f851123036579a87b081f0baabd46754aac580421db07edb71209a",
+      "output_sha256": "48f6e6c04729fa7a89e2de7df801d50a65bd164d3c312085efabbbf596fcbfd4",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-portfolio-cv-ats.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-portfolio-cv-ats.pdf",
+      "source_sha256": "f9b311463f3cc6148e03237f33fb4dbf42db53005d15fc1ec436b3d6996eadef",
+      "output_sha256": "fcce582e82fc4b18db98cdb3c5406b060b28958819e2f1e4094995c9d74f460f",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-portfolio-cv.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-portfolio-cv.pdf",
+      "source_sha256": "95ff420403ac719e450a2fa54998964db15b706ad13cbf7da95ec0a1fefa1b8b",
+      "output_sha256": "c0139bfd4a92d8b01d06e65d5ebba6e17c2c97d6bd695ebaffd79a233ded5f74",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-programs-cv-ats.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-programs-cv-ats.pdf",
+      "source_sha256": "c481bd19356281e57b24f57efa432899c9b893f6ab74f5efcd5826adff6bdcba",
+      "output_sha256": "ec96daf324688d79383239467c515d531b87b7109576fac78e55d17f16d792fa",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-programs-cv.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-programs-cv.pdf",
+      "source_sha256": "6b3e2b2050447a290ec09111508cde18302837817879de8bb98faf1e349dccd9",
+      "output_sha256": "c480ef349882d0444a23da2b7358f397fba7643775c4e2a0eeefcc22851b52c8",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-research-cv-ats.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-research-cv-ats.pdf",
+      "source_sha256": "02e6fd0e341d1fa5f9d0a67e9e67dbf8c4e5c18d0192f2f61bcd46b283814f14",
+      "output_sha256": "49887e13ec004a69f9353f12ddcb9cccbbc0844d76a5b3995f882dedba396a24",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-research-cv.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-research-cv.pdf",
+      "source_sha256": "742060082e134ddf1093d8ffb1bdeae2f8a241a31c126cea6d840f0e4a820dce",
+      "output_sha256": "9ba6231eda2e57f4d5ee2edaf480c04afc0949128088c1eb335a8a5ac24d5a53",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-teaching-cv-ats.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-teaching-cv-ats.pdf",
+      "source_sha256": "25dd1525f433f022eeedc7bbddf23250577900d8155b604dea5a5f8fc2d0a84f",
+      "output_sha256": "a18e19f5f5692fb82067b0231aecf5ff17d78d9cec3511dbfa90189b0c5622a2",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-teaching-cv.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-teaching-cv.pdf",
+      "source_sha256": "3d21b9e1e95f353f5c3ba8c1a7c295044c9e5d1f11d858949da21eb60e6c5289",
+      "output_sha256": "e02003991fcde852e2c259a839d83bf97a73c5c472b6720ff6cd7daf1ff34feb",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf",
+      "source_sha256": "6fe24c2c1caa5f6d9961b4023805f544a7a4102b2be8c33b1f0d17d3e90de11a",
+      "output_sha256": "990f84abf3a0ad2e4730e185cd4dc41fe8f9396a1281467c789031a67eb17e23",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-ultimate-school-cv-2026-protonmail.pdf",
+      "loose_path": "public/saul/cv.pdf",
+      "source_sha256": "1943bc04fff6c1cce31ab921a302011253c69ac3ebfa95fea9647528c4379bfe",
+      "output_sha256": "2ba4a433506ce43e6067e27258aff4d63f956aa027b5072179d1555802ae1be3",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-volunteer-events-cv-ats.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv-ats.pdf",
+      "source_sha256": "6d5526a23d8eacfaac08e07c505aefa308ac79c861eb933b1c89911a908f4fdd",
+      "output_sha256": "f0538918e92a34dd246b2612d70f730dbedb87e06d9fbc76cf314879029ab4ef",
+      "status": "verified-identical-alias"
+    },
+    {
+      "path": "public/saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-volunteer-events-cv.pdf",
+      "loose_path": "public/saul/downloads/saul-karim-nassau-volunteer-events-cv.pdf",
+      "source_sha256": "a0dfeb196d2d0d1b2c6fc37f123449e93ca453fcf87e5b1182ac8edfcc228ed2",
+      "output_sha256": "61610057d78eb729c82094d11430719c35fbe443a295f36d09ef59dfebf48e83",
+      "status": "verified-identical-alias"
+    }
+  ],
+  "print_changes": [
+    "public/bbinvite/experience.js",
+    "public/bbinvite/index.html",
+    "public/bbinvite/letters/index.html",
+    "public/bbinvite/sw.js",
+    "public/bookwormcard/print/index.html",
+    "public/bookwormcard/return/index.html",
+    "public/bookwormcard/workshop/print/index.html",
+    "public/css/seminar-schools-print-qr.css",
+    "public/leizu/fa/flyer/index.html",
+    "public/leizu/flyer/index.html",
+    "public/leizu/fr/flyer/index.html",
+    "public/leizu/zh-hans/flyer/index.html",
+    "public/leizu/zh-hant/flyer/index.html",
+    "public/saul/fa/index.html",
+    "public/saul/fr/index.html",
+    "public/saul/index.html",
+    "public/saul/zh-hans/index.html",
+    "public/saul/zh-hant/index.html",
+    "public/teacherresources/ieltsrubric/index.html",
+    "public/teacherresources/index.html"
+  ],
+  "physical_print_scan": "Pending.",
+  "previous_files": "The predecessor retains exact originals. Recovered historical QR variants are packaged separately.",
+  "independent_digital_scans": {
+    "placements": 82,
+    "method": "ZBar on grayscale rendered crop at stated DPI; not a physical scan. Counts are placements, not files.",
+    "passed": {
+      "96_pass": 57,
+      "150_pass": 71,
+      "300_pass": 82
+    }
+  },
+  "r24_compatibility": {
+    "predecessor": "SeminarSchools_Mephistodata_2026-11-30_R23.zip",
+    "previous_archive_sha256": "93a9b9b23f2f99e132319f5beb50bbf5db1f0df3043d1b8b231158166fb7715d",
+    "retained_provenance": "The pre-R24 independent scan aggregate documents the prior placements.",
+    "page_count_preserving_replacements": [
+      "public/bookwormcard/pdf/books/opening-preview.pdf",
+      "public/bookwormcard/pdf/books/quick-character-sheet.pdf",
+      "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf",
+      "public/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf",
+      "public/projects/assets/teaching/writing-contest-prompt-directory-2026-27.pdf"
+    ]
+  },
+  "r25_compatibility": {
+    "predecessor": "SeminarSchools_Mephistodata_2026-11-30_R24.zip",
+    "previous_archive_sha256": "15f05e9b6b83c1bf3cf376dd82022051611d85377268a5b24cd02e6e00ae8243",
+    "project_destination": "https://seminarschools.com/bookwormcard/",
+    "project_pdf_paths": [
+      "public/bookwormcard/pdf/archive/bookwormcard-more-v24.pdf",
+      "public/bookwormcard/pdf/archive/bookwormcard-more-v25.pdf",
+      "public/bookwormcard/pdf/archive/bookwormcard-v21.pdf",
+      "public/bookwormcard/pdf/archive/bookwormcard-v24.pdf",
+      "public/bookwormcard/pdf/archive/bookwormcard-v25.pdf",
+      "public/bookwormcard/pdf/books/character-class-workbook.pdf",
+      "public/bookwormcard/pdf/books/collage-map.pdf",
+      "public/bookwormcard/pdf/books/diceless-character-kit.pdf",
+      "public/bookwormcard/pdf/books/first-letters-v10.pdf",
+      "public/bookwormcard/pdf/books/first-letters-writing-edition.pdf",
+      "public/bookwormcard/pdf/books/illustrated-character-book-v26.pdf",
+      "public/bookwormcard/pdf/books/kids-character-booklet.pdf",
+      "public/bookwormcard/pdf/books/modular-adventure-book.pdf",
+      "public/bookwormcard/pdf/books/opening-preview.pdf",
+      "public/bookwormcard/pdf/books/quick-character-sheet.pdf",
+      "public/bookwormcard/pdf/bookwormcard-more.pdf",
+      "public/bookwormcard/pdf/bookwormcard.pdf",
+      "public/bookwormcard/return/card-back.pdf",
+      "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf",
+      "public/polymyth/notebook/the-burrow-notebook-supplement_v0-1.pdf",
+      "public/polymyth/notebook/the-burrow-notebook_v2-0.pdf",
+      "public/polymyth/notebook/the-burrow-notebook_v2-1.pdf",
+      "public/polymyth/notebook/your-teammate-page_v0-1.pdf",
+      "public/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf"
+    ],
+    "page_count_preserving_replacements": [
+      {
+        "path": "public/Archipelagos/Archipelagos_Complete_Game.pdf",
+        "page": 1,
+        "rect_points": [
+          443.75,
+          600,
+          543.75,
+          700
+        ],
+        "artwork": "seminarschools-qr-2in.png",
+        "source_sha256": "449412fa4bade403a2cb079dc87e1c882a4d47608f631c7196f77cf3dbdc4dfc",
+        "output_sha256": "01ed3c0aa6001e4f7c98cdbcb3b827b0d692dc1328e46411e868814a28726546",
+        "source_pages": 208,
+        "output_pages": 208,
+        "status": "verified-in-place",
+        "scans": {
+          "mupdf": {
+            "150": [
+              "https://seminarschools.com/"
+            ],
+            "200": [
+              "https://seminarschools.com/"
+            ],
+            "300": [
+              "https://seminarschools.com/"
+            ]
+          },
+          "poppler": {
+            "150": [
+              "https://seminarschools.com/"
+            ],
+            "200": [
+              "https://seminarschools.com/"
+            ],
+            "300": [
+              "https://seminarschools.com/"
+            ]
+          }
+        },
+        "changed_content_streams_only_on_pages": [
+          1
+        ],
+        "output": "public/Archipelagos/Archipelagos_Complete_Game.pdf",
+        "artwork_width_in": 1.3888888888888888,
+        "preserved_links_forms_text_geometry": true,
+        "raster_changes_only_inside_box": true,
+        "digital_decode": {
+          "96": false,
+          "150": true,
+          "300": true
+        },
+        "mupdf_full_page": {
+          "150": true,
+          "200": true,
+          "300": true
+        },
+        "poppler_full_page": {
+          "150": true,
+          "200": true,
+          "300": true
+        }
+      },
+      {
+        "path": "public/bookwormcard/pdf/books/modular-adventure-book.pdf",
+        "source_sha256": "368557ec58101a0907d762812cf6b32cf69554f76882d6218b57943bc9be2727",
+        "output_sha256": "f0ee7c900716f37fa7484376b4a09210ffe1f229298643a24c105b745cbebcf6",
+        "output_pages": 69,
+        "status": "verified-in-place",
+        "page": 1,
+        "rect_points": [
+          13.636363636363637,
+          750.0,
+          91.63636363636364,
+          828.0
+        ],
+        "artwork": "seminarschools-qr-2in.png",
+        "digital_decode": {
+          "96": false,
+          "150": true,
+          "300": true
+        },
+        "mupdf_full_page": {
+          "150": true,
+          "200": true,
+          "300": true
+        },
+        "poppler_full_page": {
+          "150": true,
+          "200": true,
+          "300": true
+        },
+        "preserved_links_forms_text_geometry": true,
+        "raster_changes_only_inside_box": true,
+        "output": "public/bookwormcard/pdf/books/modular-adventure-book.pdf",
+        "artwork_width_in": 1.0833333333333333,
+        "source_pages": 69,
+        "preserved_original_bookworm_qr": true,
+        "original_bookworm_qr_rect_points": [
+          491.33660888671875,
+          748.8900146484375,
+          559.3366088867188,
+          816.8900146484375
+        ],
+        "exact_poppler_full_page_destinations": {
+          "150": [
+            "https://seminarschools.com/bookwormcard/",
+            "https://seminarschools.com/"
+          ],
+          "200": [
+            "https://seminarschools.com/bookwormcard/",
+            "https://seminarschools.com/"
+          ],
+          "300": [
+            "https://seminarschools.com/bookwormcard/",
+            "https://seminarschools.com/"
+          ]
+        },
+        "exact_mupdf_full_page_destinations": {
+          "150": [
+            "https://seminarschools.com/"
+          ],
+          "300": [
+            "https://seminarschools.com/bookwormcard/",
+            "https://seminarschools.com/"
+          ]
+        },
+        "original_bookworm_qr_full_page_150_mupdf_failure_preexisting": true
+      }
+    ],
+    "retest": "See PRINT_QR_CHECKS.md for exact public PDF coverage and advisory handling. Prior digital scan aggregates refer to earlier published package assets."
+  }
+}

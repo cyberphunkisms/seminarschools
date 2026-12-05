@@ -5,6 +5,9 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
+const source = fs.existsSync(path.join(root, 'public', 'bookwormcard'))
+  ? path.join(root, 'public')
+  : root;
 const routes = [
   ['campaigns/thank-you-mam/index.html', 'nav'],
   ['campaigns/thank-you-mam/pregame/index.html', 'nav'],
@@ -19,7 +22,7 @@ function count(text, pattern) {
 }
 
 for (const [relativePath, placement] of routes) {
-  const html = fs.readFileSync(path.join(root, relativePath), 'utf8');
+  const html = fs.readFileSync(path.join(source, relativePath), 'utf8');
   const qrAnchors = html.match(/<a\b[^>]*\bdata-bb-qr(?:=""|)[^>]*>/gi) || [];
   if (qrAnchors.length !== 1) {
     failures.push(`${relativePath}: expected one data-bb-qr link; found ${qrAnchors.length}`);
@@ -79,7 +82,7 @@ for (const [relativePath, placement] of routes) {
   }
 }
 
-const pngPath = path.join(root, 'bookwormcard', 'qr-ouroboros-indra.png');
+const pngPath = path.join(source, 'bookwormcard', 'qr-ouroboros-indra.png');
 if (!fs.existsSync(pngPath)) {
   failures.push('bookwormcard/qr-ouroboros-indra.png: asset is missing');
 } else {
@@ -95,6 +98,9 @@ if (!fs.existsSync(pngPath)) {
     }
   }
 }
+
+const decodeResult = require('node:child_process').spawnSync('python3', [path.join(__dirname, 'verify-qr-image.py'), pngPath, 'https://seminarschools.com/bookwormcard/'], { encoding: 'utf8' });
+if (decodeResult.status !== 0) failures.push('Canonical QR image failed actual decoding: ' + (decodeResult.stderr || decodeResult.stdout || decodeResult.error));
 
 if (failures.length) {
   console.error('BB QR PLACEMENT CHECK FAILED');

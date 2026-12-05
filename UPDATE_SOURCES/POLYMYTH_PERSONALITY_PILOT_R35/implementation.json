@@ -1,0 +1,46 @@
+{
+  "release": "R35",
+  "scope": "Interactive Polymythpersonalitytest V5.6 browser pilot and Research catalogue links",
+  "route": "/polymythpersonalitytest/pilot/",
+  "project_route": "/polymythpersonalitytest/",
+  "catalogue": "/projects/research/",
+  "source_package": {
+    "name": "SeminarSchools_Mephistodata_2026-12-02_R34.zip",
+    "sha256": "fda5d4bfaecc64ed313c0c0b50b363e89e19e436647d55e48ca393963b8bd0cf"
+  },
+  "test_kit": {
+    "name": "Better_MBTI_v5_6.zip",
+    "sha256": "d80280ae13f6b8588ec63bdfced5e99818f16c9a3d957be6d0872235f0f4cdec"
+  },
+  "methodology_source": {
+    "library_root_id": "libfile_08b0551ef0b0819190a92a05888c2118",
+    "version": 167,
+    "handler": "coreplus-legacy-slot-24"
+  },
+  "reviewed_evidence": [
+    "Original November 29 and 30 questionnaire and Spider-Man comparison conversations as retrieved.",
+    "V5.6 prior_handoff/conversation_log.md and the merged handoff, decision record, current CL register and validation protocol.",
+    "The V5.4 through V5.6 run and correction in the current thread, including the decision to revert separate Peter Parker and Spider-Man scores.",
+    "The December 2 request for its own Seminar Schools website and the R33 demonstration, retained by R34."
+  ],
+  "implemented": {
+    "scenario_families": 40,
+    "matched_facets": 20,
+    "assigned_scenarios_per_visit": 12,
+    "allocation_patterns": 160,
+    "visits": 2,
+    "type_overlaps": 16,
+    "checkins": 12,
+    "distinct_function_statements": 48,
+    "distinct_shadow_statements": 32,
+    "reports_per_fictional_portrayal": 1,
+    "role": "Context on individual examples",
+    "data_handling": "Local browser responses with user-initiated JSON and CSV exports."
+  },
+  "verified": [
+    "V5.6 source kit checksums and pilot check",
+    "Browser completion, refresh resume, retest, first check-in, three sample views and export controls",
+    "Numeric parity for the appeal scores, all overlaps and ranges, comparison, function scores, shadow scores and CSV formats"
+  ],
+  "site_deployed": false
+}

@@ -9,10 +9,7 @@ from urllib.parse import urljoin
 
 GAME_CODE = re.compile(r'GL-G([0-9]+)\Z')
 MARKUP = re.compile(r'(\*\*[^*]+\*\*|\*[^*]+\*|(?<!_)__(?!_)[^_]+?__(?!_))')
-STYLE = '''.game-sample { margin: .48rem 0 .3rem; color: var(--navy); }
-.game-sample summary { cursor: pointer; width: fit-content; text-decoration: underline; text-underline-offset: .18em; font-size: .92rem; }
-.game-sample p { margin: .4rem 0; padding: .3rem .65rem; border-left: 2px solid var(--line); }
-.game-issues { margin: 1rem 0 .6rem; color: var(--muted); }
+STYLE = '''.game-issues { margin: 1rem 0 .6rem; color: var(--muted); }
 .game-issues h2 { margin: 0 0 .32rem; font-size: 1rem; color: var(--navy); }
 .game-issues ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .23rem .9rem; }
 .game-issues li { font-size: .9rem; }
@@ -22,7 +19,6 @@ STYLE = '''.game-sample { margin: .48rem 0 .3rem; color: var(--navy); }
 .domino .cut { border-left: 1px dashed #586976; line-height: 1; align-self: stretch; margin-left: .2rem; }
 .domino .cut span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media print {
-  .game-sample { display: none !important; }
   .game-issues { margin: 4pt 0 9pt; flex: none; }
   .game-issues h2 { display: inline; font-size: 8.7pt; }
   .game-issues ul { display: inline; }
@@ -76,15 +72,15 @@ def prompt_item(item,i,lines,cuttable):
             f'<div class="response"><label class="sr-only" for="response-{i}">Your response to prompt {i}</label>'
             f'<textarea id="response-{i}" aria-describedby="q-{i}" rows="{lines}" spellcheck="true"></textarea>'
             f'<div class="paper-space" aria-hidden="true">{lines_html}</div><div class="printed-response"></div></div>'
-            f'<details class="game-sample"><summary>Sample answer<span class="sr-only"> for prompt {i}</span></summary><p>{rich(item["sample_answer"])}</p></details></li>')
+            '</li>')
 
 
 def worksheet(game,previous,following,issues,route):
     code=game['code'];title=rich(game['title'])
     if not game['instructions'].strip() or not game['duration'].strip() or not game['players'].strip():
         raise ValueError('Missing directions, duration or players for '+code)
-    if not game['prompts'] or any(not p['prompt'].strip() or not p['sample_answer'].strip() for p in game['prompts']):
-        raise ValueError('Missing prompt or sample answer for '+code)
+    if not game['prompts'] or any(not p['prompt'].strip() for p in game['prompts']):
+        raise ValueError('Missing prompt for '+code)
     cuttable='vertical break' in game['instructions'].casefold()
     lines=3 if len(game['prompts'])>=5 else 4
     prompts=''.join(prompt_item(p,i,lines,cuttable) for i,p in enumerate(game['prompts'],1))
@@ -100,7 +96,7 @@ def worksheet(game,previous,following,issues,route):
     visible_url=escape(route.split('://',1)[-1].rstrip('/'))
     return (f'<!doctype html>\n<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
       f'<title>{escape(game["title"])} · {code} · The Grammar Logic</title><link rel="canonical" href="{canonical}">'
-      '<link rel="stylesheet" href="../activity.css"><link rel="stylesheet" href="../game.css"><script src="../activity.js" defer></script></head><body>'
+      '<link rel="stylesheet" href="../activity.css"><link rel="stylesheet" href="../game.css"><script src="../activity.js" defer></script><link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=20260814-reader-word-integrity" data-site-wide-type-zoom="20260814-reader-word-integrity"></head><body data-front-facing="general-audience">'
       '<a class="skip" href="#worksheet">Skip to game</a><div class="screen-bar"><div><nav class="crumbs" aria-label="Breadcrumb">'
       '<a href="../">Grammar Logic</a><a href="../#games">Games</a></nav><button class="print-button" type="button" hidden>Print game</button></div></div>'
       '<main id="worksheet"><article class="sheet game-sheet" aria-labelledby="game-title"><header class="sheet-head"><p class="series-name">The Grammar Logic</p>'
@@ -133,7 +129,7 @@ def build(public_dir):
     (root/'game.css').write_text(STYLE,encoding='utf-8',newline='\n')
     for code,sheet in sheets.items():
         (destination/(code+'.html')).write_text(sheet,encoding='utf-8',newline='\n')
-    print(f'{len(sheets)} games and {sum(len(g["prompts"]) for g in games)} prompt/answer pairs in {destination}')
+    print(f'{len(sheets)} games and {sum(len(g["prompts"]) for g in games)} prompts in {destination}')
     return destination
 
 

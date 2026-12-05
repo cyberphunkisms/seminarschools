@@ -1,0 +1,26 @@
+{
+  "pdfs": [
+    {
+      "file": "bookwormcard.pdf",
+      "pages": 22,
+      "fields": 56,
+      "widgets": 56,
+      "field_widget_parity": true
+    },
+    {
+      "file": "bookwormcard-more.pdf",
+      "pages": 22,
+      "fields": 56,
+      "widgets": 56,
+      "field_widget_parity": true
+    }
+  ],
+  "checks": [
+    "PDF alias bytes match after normalizing generated incremental trailer IDs",
+    "bookwormcard.pdf lined response space on every page, logical fields, geometry, copyable URLs and two-parser links",
+    "bookwormcard-more.pdf lined response space on every page, logical fields, geometry, copyable URLs and two-parser links",
+    "bookwormcard.pdf filled AcroForm fixture reopened with field/widget values and appearances",
+    "bookwormcard-more.pdf filled AcroForm fixture reopened with field/widget values and appearances",
+    "Both download aliases decode to the Bookwormcard destination without text or widget overlap"
+  ]
+}

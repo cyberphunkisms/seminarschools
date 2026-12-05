@@ -31,29 +31,32 @@ test('Succession and recorded teaching require supplied conditions',()=>{const w
 test('Source projection excludes private locators and retains every record',()=>{assert.equal(pub.variables.length,m.variables.length);assert.equal(pub.relationships.length,m.relationships.length);assert(!JSON.stringify(pub).includes('libfile_'));assert(!fs.existsSync(path.join(route,'sources/visible-user-requirements.json')));});
 test('Generator is a content fixed point', () => {
   const builder = 'scripts/build-dominus-mundi.js';
-  const landingTemplate = 'data/page-templates/games/dominusmundi.html.in';
   const outputs = [
     'data/dominusmundi/model.json', 'dominusmundi/dm-star.txt',
     ...['model.json', 'model-meta.json', 'model.schema.json', 'plan.json']
       .map(name => `dominusmundi/mindmap/graph/${name}`),
   ];
-  const inputs = [builder, landingTemplate,
-    ...['model-v02-preserved.json', 'extension-v03.json', 'dm-star.json', 'plan-v01.json',
-      'bb-v26-excerpt.json', 'external-definitions.json'].map(name => `data/dominusmundi/${name}`),
-  ];
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'ss-dm-generator-'));
   const digest = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
   try {
-    for (const relative of new Set([...inputs, ...outputs])) {
+    for (const directory of ['scripts', 'data', 'css', 'js']) {
+      fs.cpSync(path.join(root, directory), path.join(fixture, directory), { recursive: true });
+    }
+    for (const relative of outputs) {
       const target = path.join(fixture, relative);
       fs.mkdirSync(path.dirname(target), {recursive: true});
       fs.copyFileSync(path.join(root, relative), target);
     }
     const before = outputs.map(file => digest(path.join(fixture, file)));
-    // Test the raw generator away from the normalized, deployable landing page.
-    cp.execFileSync(process.execPath, [path.join(fixture, builder)], {cwd: fixture, stdio: 'pipe'});
+    const generate = () => cp.execFileSync(process.execPath, [path.join(fixture, builder)], {cwd: fixture, stdio: 'pipe'});
+    generate();
     assert.deepEqual(outputs.map(file => digest(path.join(fixture, file))), before);
-    assert.equal(digest(path.join(fixture, 'dominusmundi/index.html')), digest(path.join(fixture, landingTemplate)));
+    const landing = path.join(fixture, 'dominusmundi/index.html');
+    assert.match(fs.readFileSync(landing, 'utf8'), /id="origin-story"/);
+    const landingHash = digest(landing);
+    generate();
+    assert.equal(digest(landing), landingHash);
+    assert.deepEqual(outputs.map(file => digest(path.join(fixture, file))), before);
   } finally {
     fs.rmSync(fixture, {recursive: true, force: true});
   }

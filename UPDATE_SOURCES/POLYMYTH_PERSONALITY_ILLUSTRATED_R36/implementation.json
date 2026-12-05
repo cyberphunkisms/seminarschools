@@ -1,0 +1,48 @@
+{
+  "release": "R36",
+  "scope": "Illustrated Polymythpersonalitytest with linked compasses and an archetype gallery",
+  "predecessor": {
+    "name": "SeminarSchools_Mephistodata_2026-12-02_R35.zip",
+    "sha256": "593c2142d7b1f1fc707185d839318839ee0560afe15ab0e1a92019e455ba09cd"
+  },
+  "test_kit": {
+    "name": "Better_MBTI_v5_6.zip",
+    "sha256": "d80280ae13f6b8588ec63bdfced5e99818f16c9a3d957be6d0872235f0f4cdec"
+  },
+  "canonical_methodology": {
+    "version": 167,
+    "handler": "coreplus-legacy-slot-24",
+    "entries": [
+      "method-venn-self-2026-12-01",
+      "method-perplex-2026-12-01"
+    ]
+  },
+  "project_decisions": [
+    "Current conversation: Political Compass structure, then the four-dimensional linked views, and the site-wide floral vensphere design.",
+    "Current conversation: one profile per Spider-Man portrayal, with role retained on the scene and decision examples.",
+    "Bookworm parchment creator conversations of November 3 and 7, 2026: weave images into the parchment and let work change the record.",
+    "V5.6 conversation log, merged handoff, scoring specification and film evidence reviewed for the report structure."
+  ],
+  "illustrated_entries": {
+    "myth_and_literary": 8,
+    "film_portrayals": 3,
+    "symbols_per_entry": 7,
+    "total": 11,
+    "symbol_total": 77,
+    "type_patterns_linked": 16,
+    "evidence_and_readings": "polymythpersonalitytest/pilot/archetypes.js",
+    "art": "New interpretive paintings, including eight myth plates, three film still lifes, and the cover."
+  },
+  "verified": [
+    "Artwork and sources present for 11 entries, 7 distinct symbols each, 16 discoverable patterns.",
+    "Browser checked linked compass selection, archetype filtering and a sourced symbol, earlier profile, visit comparison, check-ins, exports.",
+    "A fresh two-visit and check-in workflow plus scoring and CSV passed with the original V5.6 inputs.",
+    "The question bank and scoring module are byte-identical to R35."
+  ],
+  "private_site": {
+    "url": "https://polymythpersonalitytest.cyberphunkisms.chatgpt.site",
+    "commit": "066e24ba3bc0421aaec78ad66a0b9556994b557f",
+    "version": 2
+  },
+  "seminar_schools_production_deployed": false
+}

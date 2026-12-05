@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "browser": {
+    "passed": [
+      "Full chooser areas start Quick and Workbook, retain one draft and produce both PDF formats",
+      "Guided bookmark and First Letters remain connected",
+      "Workshop help, AI opt-in and opt-out, theme, contrast, font sizes, legend and print-dialog controls respond",
+      "Legacy JSON, malformed input, generated PDF reopening, copy, full print and previous-draft recovery work",
+      "Opening tablet, guide confirmation, feature addition, eleven whole scores, editable record, print and original combiner work",
+      "Manual tablet entry rejects an incomplete review and accepts a sourced zero after review"
+    ],
+    "errors": []
+  },
+  "existing_creator_checks": 25,
+  "pdfs": [
+    {
+      "test": "play-classic",
+      "pages": 2,
+      "fields_by_page": [
+        9,
+        41
+      ],
+      "verified": true
+    },
+    {
+      "test": "play-quick",
+      "pages": 2,
+      "fields_by_page": [
+        9,
+        41
+      ],
+      "verified": true
+    },
+    {
+      "test": "play-guide",
+      "pages": 2,
+      "fields_by_page": [
+        9,
+        41
+      ],
+      "verified": true
+    },
+    {
+      "test": "play-reviewed",
+      "pages": 2,
+      "fields_by_page": [
+        9,
+        41
+      ],
+      "verified": true
+    },
+    {
+      "test": "play-reviewed-zeros",
+      "pages": 2,
+      "fields_by_page": [
+        9,
+        41
+      ],
+      "verified": true
+    },
+    {
+      "test": "play-safe",
+      "pages": 2,
+      "fields_by_page": [
+        9,
+        41
+      ],
+      "verified": true
+    },
+    {
+      "test": "recombined",
+      "pages": 2,
+      "fields_by_page": [
+        0,
+        41
+      ],
+      "verified": true
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "checks": [
+      "The four primary creator links and tablet rubric are in the first viewport.",
+      "Pointer and keyboard share filtered month choice.",
+      "Help keeps typed text and Back restores the answer.",
+      "Finish works from the calendar.",
+      "Long answers accept line breaks and reload at the original question.",
+      "The play card and guide handoff retain the entered answers."
+    ]
+  },
+  "pdf_contract": {
+    "format": "two portrait A4 pages",
+    "duplex": "long edge",
+    "qr": "https://seminarschools.com/bookwormcard/",
+    "qr_check_dpi": 300,
+    "layout_reference": "The fillable first-party card and revised Adventure Notes, 27 November user approval."
+  },
+  "previous_website": {
+    "release": "SeminarSchools_Mephistodata_2026-11-29_R17.zip",
+    "sha256": "e4df9d2b9829d1c42a83548d1aebe11ef96498401dc57459abd618a596ef6821",
+    "intervening_reviews_update_preserved": true
+  },
+  "website_wide_checks": {
+    "release_certified": false,
+    "static_geometry_contract": "Passed.",
+    "visible_geometry_inventory": "Four existing French event pages lack required geometry metadata. Their source bytes are unchanged.",
+    "live_publish": "Pending."
+  },
+  "predecessor_reconciliation": "The website already included the newer combiner that registers copied PDF widgets and long-edge duplex. This version keeps those changes and accepts the QR link alongside the widgets.",
+  "scope": "Matrix+ chooser, original Matrix workshop, and the two-sided rubric card.",
+  "deployed": false
+}

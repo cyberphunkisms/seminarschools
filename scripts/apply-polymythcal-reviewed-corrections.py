@@ -4,7 +4,9 @@
 The dated ledger preserves complete predecessor records and source evidence.
 Its fixed review date is never advanced by rebuilding or harvesting.
 """
+import argparse
 import json
+import re
 from datetime import datetime
 import os
 import time
@@ -21,10 +23,16 @@ def same_instant(left, right):
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ledgers = [json.loads(path.read_text()) for path in
-           sorted((ROOT / 'data').glob('polymythcal-reviewed-corrections-????-??-??.json'))]
-target = ROOT / 'polymythseminars/events.json'
-payload = json.loads(target.read_text())
+parser = argparse.ArgumentParser()
+parser.add_argument('--reviewed-on', help='Apply only this dated ledger to a current release.')
+args = parser.parse_args()
+if args.reviewed_on and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', args.reviewed_on):
+    parser.error('--reviewed-on expects YYYY-MM-DD')
+ledger_paths = [ROOT / 'data' / f'polymythcal-reviewed-corrections-{args.reviewed_on}.json'] if args.reviewed_on else sorted((ROOT / 'data').glob('polymythcal-reviewed-corrections-????-??-??.json'))
+ledgers = [json.loads(ledger_path.read_text()) for ledger_path in ledger_paths]
+master = ROOT / 'data/polymyth-seminar-events.json'
+mirror = ROOT / 'polymythseminars/events.json'
+payload = json.loads(master.read_text())
 records = {record['id']: record for record in payload['events']}
 for ledger in ledgers:
     for identifier, fields in ledger['corrections'].items():
@@ -44,17 +52,18 @@ for ledger in ledgers:
         winner = records[current]
         predecessor = records.pop(old, ledger['pre_correction_records'][old])
         winner['legacy_ids'] = sorted(set(winner.get('legacy_ids', []) + [old, predecessor.get('identity_key') or old]))
-        winner['previous_dates'] = sorted(set(winner.get('previous_dates', []) + [str(predecessor.get('date') or '')]))
+        if old not in ledger.get('watch_aliases_without_schedule', []):
+            winner['previous_dates'] = sorted(set(winner.get('previous_dates', []) + [str(predecessor.get('date') or '')]))
 payload['events'] = list(records.values())
 for key in ('count', '_total_events'):
     if key in payload:
         payload[key] = len(records)
 text = json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n'
-if target.read_text() != text:
-    prior_mtime = target.stat().st_mtime
-    write_text_atomic(target, text)
-    # Extracted artifacts can carry future stamps. Keep corrected content newer
-    # than that generation so a workspace overlay cannot restore the old bytes.
-    if prior_mtime > time.time() + 60:
-        os.utime(target, (prior_mtime + 2, prior_mtime + 2))
+for target in (master, mirror):
+    if target.read_text() != text:
+        prior_mtime = target.stat().st_mtime
+        write_text_atomic(target, text)
+        # Keep an earlier build overlay from replacing corrected source bytes.
+        if prior_mtime > time.time() + 60:
+            os.utime(target, (prior_mtime + 2, prior_mtime + 2))
 print(f'Reviewed corrections applied from {len(ledgers)} dated ledgers; {len(records)} distinct records, {sum(len(ledger["identity_migrations"]) for ledger in ledgers)} preserved identity aliases.')

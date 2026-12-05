@@ -1,0 +1,46 @@
+{
+  "base_revised_content_files": 64,
+  "full_overlay_files": 98,
+  "updated_static_public_pages": 47,
+  "all_present_as_public_source_pairs": true,
+  "paid_classes": 9,
+  "free_trial": 1,
+  "minutes_including_trial": 80,
+  "paid_total_hours": 12,
+  "paid_price_per_hour_CAD": 40,
+  "price_CAD": 480,
+  "trial_and_paid_lesson_structure": [
+    35,
+    10,
+    35
+  ],
+  "existing_stripe_links": 6,
+  "retained_intake_phone_call_minutes": 20,
+  "retained_teacher_buffer_minutes": 10,
+  "scheduled_private_classes_modified": false,
+  "offline_owner_checks": [
+    "verify-main-leizu-funnel.js",
+    "verify-payments.js",
+    "verify-leizu-pipeline.js",
+    "verify-leizu-experience.js",
+    "current/verify-leizu-experience.js",
+    "test-leizu-selection-handoff.js",
+    "verify-leizu-localization-funnel.js",
+    "verify-leizu-simplified-chinese.js",
+    "verify-leizu-persian.js"
+  ],
+  "source_rebuild": {
+    "regenerated_locale_dictionaries": "LEIZU I18N SOURCE BUILT — en=270, zh=270, zhs=270, fa=270, fr=270",
+    "rebuilt_guarded_language_routes": 40,
+    "localized_source_hashes_checked": 40,
+    "private_public_mirrors_checked": 40,
+    "generator_source_pre_post_decoration_difference": []
+  },
+  "retained_nonclass_durations": [
+    "20-minute free intake call",
+    "10-minute teacher calendar buffer",
+    "Calendar event durations and independent classroom lesson times",
+    "Lateness and cancellation policy cutoffs",
+    "Archived R43 and earlier offer descriptions"
+  ]
+}

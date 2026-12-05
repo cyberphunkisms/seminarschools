@@ -61,7 +61,9 @@ h1 .fire{color:var(--fire)}
 .entry-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
 .entry-point{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:92px;padding:14px 15px;border:1px solid var(--brd2);background:var(--bg1);color:var(--txt);text-align:left;text-decoration:none;transition:.15s;border-radius:3px}
 button.entry-point{width:100%;font:inherit;cursor:pointer}
-.entry-point:hover,.entry-point:focus-visible{border-color:var(--fire);outline:none}
+.entry-point:hover{border-color:var(--fire)}
+.entry-point:focus-visible{border-color:var(--fire);outline:2px solid var(--fire2);outline-offset:3px}
+@media(forced-colors:active){.entry-point:focus-visible{outline-color:Highlight}}
 .entry-kicker{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:.7px;text-transform:uppercase;color:var(--fire)}
 .entry-name{font-size:16px;line-height:1.25}
 .entry-detail{font-size:13px;line-height:1.35;color:var(--dim)}
@@ -83,30 +85,32 @@ button.entry-point{width:100%;font:inherit;cursor:pointer}
 .main-site-exit a{color:var(--dim);text-decoration:none}.main-site-exit a:hover,.main-site-exit a:focus-visible{color:var(--fire2)}
 
 </style>
-<link rel="stylesheet" href="/css/alive.css?v=sha256-b2b5c4a61b06">
+<link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
 <link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=20260814-reader-word-integrity" data-site-wide-type-zoom="20260814-reader-word-integrity">
 <link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43">
 <script src="/js/audit43-reader.js?v=20260725-audit43"></script>
 <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
 <!-- Audit49 generic WebPage schema -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://seminarschools.com/polymyth/#webpage","url":"https://seminarschools.com/polymyth/","name":"polymorphousmythology","description":"polymorphousmythology. A framework for diagnosing how living thought gets captured into enforced repetition, and how to reverse it.","inLanguage":"en","isPartOf":{"@id":"https://seminarschools.com/#website"}}</script>
+<link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>
 </head>
 <body data-route-type="project-archive" data-geometry="indra-web" data-indra-intensity="0.200" data-indra-fade-source="route-register" data-geometry-role="relation" data-geometry-key="/polymyth/" data-geometry-seed="829e5436bb2b6716" data-geometry-register="expressive" data-geometry-profile="dual-field" data-geometry-motion-preset="overview" data-front-facing="general-audience" data-reader-eligible="true">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <!-- CL_SELF_ROUTE_NOTE -->
 <div class="route-note archive-route-note" role="note"><span class="route-note-kicker">Project archive</span>Start with the overview, then open the tool or section that matches the question.</div>
-<main id="main-content"><div class="wrap">
+<main id="main-content" tabindex="-1"><div class="wrap">
 <header>
 <h1>polymorphous<wbr><span class="fire">mythology</span></h1>
 <p class="sub">we all come here by ourselves</p>
 </header>
 
-<section class="section">
-<div class="section-title">Use the framework</div>
+<section class="section" aria-labelledby="use-the-framework">
+<h2 class="section-title" id="use-the-framework">Use the framework</h2>
 <div class="activate">
 <p>Use methodologylist to make an AI challenge weak premises, trace claims to sources, and keep a disagreement in the strongest form its defender would recognize.</p>
 <p>The methodologylist contains over a thousand entries naming specific operations that capture living thought into enforced repetition and the reversals that undo them.</p>
-<p class="entry-intro">Choose the form that fits your tool.</p>
+<p>Start with one question. For example, ask an AI to state the strongest argument against your claim, cite the evidence for it and say what would change its conclusion.</p>
+<p class="entry-intro">Read online to explore the entries. Copy or download the text if you want to use it in an AI conversation.</p>
 <div class="step"><span class="step-num">1</span><span class="step-text">Give the text, file, activation prompt, or retrieved records to the AI.</span></div>
 <div class="step"><span class="step-num">2</span><span class="step-text">Correct it when it softens, flatters, skips a source, or changes the question.</span></div>
 <div class="entry-points" role="group" aria-label="Mephistodata entry points">
@@ -136,7 +140,8 @@ button.entry-point{width:100%;font:inherit;cursor:pointer}
 <span class="entry-detail">Use the machine-readable rows, relations, retrieval files, and version history.</span>
 </a>
 </div>
-<p class="access-note">The Hugging Face route currently requires an authorized account. The website and archive remain the source of truth.</p>
+<p class="access-note">The online entries and downloads work without a Hugging Face account. The structured dataset requires one.</p>
+<p class="access-note">The <a href="methodologylist/methodology/#inter-independence-rule">inter-independence rule</a> means each project works on its own. The links show how one project can help with another without making it required reading.</p>
 </div>
 </section>
 
@@ -218,7 +223,13 @@ document.getElementById('mlCopy').addEventListener('click', function(){
 });
 </script>
 <script defer src="/js/site-keyboard-enhancements.js?v=20260725-audit45"></script>
-<script src="/js/mandala.js?v=sha256-b2b5c4a61b06" defer></script>
-<script src="/js/indra.js?v=sha256-b2b5c4a61b06" defer></script>
+<script src="/js/mandala.js?v=sha256-89805d143332" defer></script>
+<script src="/js/indra.js?v=sha256-89805d143332" defer></script>
+<!-- page-epigraph:start -->
+<figure class="page-epigraph" lang="en" data-page-epigraph="living-word">
+  <blockquote cite="https://classics.mit.edu/Plato/phaedrus.html">“the living word of knowledge which has a soul”</blockquote>
+  <figcaption>Plato · <a href="https://classics.mit.edu/Plato/phaedrus.html"><cite>Phaedrus</cite>, 276a, trans. Benjamin Jowett</a></figcaption>
+</figure>
+<!-- page-epigraph:end -->
 </body>
 </html>

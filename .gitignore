@@ -1,4 +1,4 @@
-﻿# Seminar Schools deploy safety: local-only secrets and generated folders
+# Seminar Schools deploy safety: local-only secrets and generated folders
 .env
 .env.*
 !.env.example
@@ -16,25 +16,35 @@ venv/
 Thumbs.db
 
 # BEGIN Seminar Schools deploy safety
-# Local-only secrets and generated folders. Required by deployer.
 .env
 .env.*
 !.env.example
 !.env*.example
 .npmrc
-node_modules
 node_modules/
-.netlify
 .netlify/
+/EDITABLE_MASTERS/
 /CONTINUALLY_EDITABLE_FILES/
-*.log
-SeminarSchools-Deploy-*.log
-__pycache__/
-*.pyc
+/DEPLOY_TOOLS/
 .venv/
+.venv-*/
 venv/
+venv-*/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
 .DS_Store
 Thumbs.db
+SeminarSchools-Deploy-*.log
+SeminarSchools-Resume-*.log
+SeminarSchools-Deploy-*.cmd
+SeminarSchools-Deploy-*.bat
+SeminarSchools-Deploy-*.ps1
+SeminarSchools-Resume-*.ps1
+RESUME-SeminarSchools.cmd
 # END Seminar Schools deploy safety
 
 

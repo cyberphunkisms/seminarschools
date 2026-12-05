@@ -4,10 +4,16 @@
     "title": "The First Letters from Bookworm Burrows",
     "intro": "I remember the first time we met in the Burrows, though for you it hasn’t happened yet. I’ve curled my rainbow tail through the fold of this letter so you can find me from either side.",
     "prompts": [
+      "What name shall I call your Bookworm?",
+      "Think of three people or story characters you admire. For each one, tell me one thing they did and a feature, skill or habit that could grow from it.",
+      "Put those choices into one Bookworm. Draw or describe them, then show two parts working together in one action.",
+      "My rainbow tail is curling through the fold. What does your Bookworm do when they see it, and what do they hope will happen? You can begin as a worm and add features later."
+    ],
+    "previousPrompts": [
       "Come through as a Bookworm. What name shall I call you?",
-      "List story characters or real people you admire, and tell me why you chose each.",
-      "What will you take from each of them? Smash those parts together into your own Bookworm. Draw or tell me how they fit and what they can do.",
-      "These pages lead into stories. Call across the fold or come closer. What would you like to do first? You can stay a worm and add parts as we go."
+      "Name the people or story characters you admire. For each one, describe something they do that explains why you chose them.",
+      "Which parts will you borrow from the people on your list? Combine them into one Bookworm. Draw or describe how your character looks, and show how one chosen part works.",
+      "My rainbow tail is curling through the fold of this letter. What would your Bookworm try first when they find it, and what would they want to happen? You can begin as a worm and add features later."
     ]
   },
   {
@@ -15,9 +21,14 @@
     "title": "The Other Side of Your Shadow",
     "intro": "I’ve turned the letter so I can see your other side.",
     "prompts": [
-      "What can I see from here that I missed before? Show me what you want me to notice.",
-      "Look at the character you made from your list. Which part shows each reason? What would you like to keep, add or change?",
-      "Try moving with your parts together. What can you do, where might you need help, and what should I change in my description?"
+      "Show your Bookworm from the back or side. Add one detail we could only see from there.",
+      "Pick one feature you borrowed in Letter 1. What did you change about its shape, size or place so it fits this body?",
+      "An object is just out of reach. How does your Bookworm try to get it? Name the part they use and any help they need."
+    ],
+    "previousPrompts": [
+      "Show your Bookworm from the back or side. What feature would we notice from there that we might miss from the front?",
+      "Choose someone from your list. Which part of your Bookworm shows what you admire about them? Explain the connection between your reason and the part you chose.",
+      "Imagine your Bookworm reaching for an object just out of reach. Describe which parts they use and whether they need help."
     ]
   },
   {
@@ -25,9 +36,14 @@
     "title": "Someone Asks Your Name",
     "intro": "Another Bookworm makes room beside them. “What should I call you?” they ask.",
     "prompts": [
-      "How close will you go, and how will you answer? You can watch for a while first.",
-      "What will they notice about you? Show which parts come from your heroes and why you chose them.",
-      "Will you show them something you carry, offer it or keep it close? What would you like to ask them?"
+      "Show how your Bookworm answers when someone asks their name. Write their words or describe a sound or gesture they use. They can watch before answering.",
+      "Your Bookworm walks past this companion. Which detail might the companion notice first, and what makes it stand out?",
+      "What would your Bookworm offer or tell this companion? They can also name something they would keep to themselves."
+    ],
+    "previousPrompts": [
+      "Another Bookworm has asked your name. Show how your character responds, including how close they go and the words, sound or gesture they use. They can watch before answering.",
+      "Which feature would this new companion notice first? Explain how it connects to someone you admire or to an idea of your own.",
+      "What would your Bookworm choose to share with this new companion? Show what they offer or tell them, and what they would rather keep to themselves."
     ]
   },
   {
@@ -35,9 +51,14 @@
     "title": "The Way You Chose",
     "intro": "Your move has left a bend in the paper.",
     "prompts": [
-      "Where were you trying to go, and what did you want to happen? Show me how you tried.",
-      "What would your heroes tell you to do next? What will you choose for yourself?",
-      "Try your choice with the parts or tools you have. What happened, and what should we keep or change before another try?"
+      "Pick a thing your Bookworm wants to do, such as helping someone cross a gap. What do they do first and why?",
+      "Pick one of the people from Letter 1. What would that person do differently here? Tell me which approach your Bookworm would use and why.",
+      "What tool or part makes that approach possible? Describe one obstacle that would make your Bookworm switch to a different plan."
+    ],
+    "previousPrompts": [
+      "Choose one action your Bookworm has tried or would like to try. What are they trying to achieve, and how would they go about it?",
+      "Choose someone from your list. How would that person or character approach the action you chose? Explain whether your Bookworm would follow their example or try another way.",
+      "Which feature or tool makes your chosen approach possible? After your guide describes the result, say whether you would keep this approach or change part of it, and why."
     ]
   },
   {
@@ -45,9 +66,14 @@
     "title": "The Answer They Haven’t Heard",
     "intro": "“My hero is my sister,” a Bookworm says. “She taught me to make paper boats.” Another reader interrupts. “Put brave. We’re missing the beginning.” The first worm falls quiet.",
     "prompts": [
-      "What would you like to ask the quiet Bookworm before we join the others?",
-      "What will you do from where you are? Show which part of your character helps, and listen for their answer.",
-      "Leave a mark so we’ll know your character when we return. What earlier choice does it remind you of, and what will you keep or change?"
+      "What question would your Bookworm ask the quiet Bookworm so they can finish telling their own story?",
+      "Show your Bookworm's response to the interruption. Write their words or actions and show a habit that makes the response theirs.",
+      "Choose a mark, object or gesture the group could remember. Show how your Bookworm uses it during this moment."
+    ],
+    "previousPrompts": [
+      "The quiet Bookworm has not finished explaining why they chose their sister. What could you ask to help them finish in their own words?",
+      "How does your Bookworm respond to the interruption? Write what they say or describe what they do, showing how a feature or habit shapes their response.",
+      "Choose a mark, object or gesture that would help the others recognise your Bookworm next time. How does it connect to the response you chose in this scene?"
     ]
   },
   {
@@ -55,9 +81,14 @@
     "title": "Show Me What Your Bookworm Can Do",
     "intro": "I’ve made room on the paper for something you want to try.",
     "prompts": [
-      "What can your Bookworm do really well? Show me how you learned or practised it.",
-      "Which part or tool will you use? What might make this hard, and who could help?",
-      "Try it and tell me what to watch for. After our guide answers, what will you keep, change or practise?"
+      "Choose one ability your Bookworm can use or wants to learn. How did they learn it, or who could teach them? Show one thing it could do.",
+      "When does this ability work? Name what it needs, what can stop it, and one kind of help that would make a difference.",
+      "Describe one test your Bookworm would try. What would they see or hear if the ability worked? After your guide answers, write what they would practise next."
+    ],
+    "previousPrompts": [
+      "Choose one ability your Bookworm has or would like to develop. Describe something specific it lets them do and how they gained or learned it.",
+      "What has to be present or happen before this ability works? Describe one situation that makes it harder to use, and who or what could help.",
+      "Describe one attempt to use this ability and tell your guide what result you hope for. After the guide answers, what would your Bookworm practise or adjust?"
     ]
   },
   {
@@ -65,9 +96,14 @@
     "title": "Tell Me About What You Carry",
     "intro": "Put something you carry beside your Bookworm, or show me how you keep it with you.",
     "prompts": [
-      "What is it, what does it do, and why do you keep it?",
-      "Who made, found or gave it to you? Show me a mark, worn place or repair with a story behind it.",
-      "What will you try with it now? If another Bookworm asks to borrow it, what will you say?"
+      "Name one thing your Bookworm carries. Describe a moment when they would use it and what it helps them do.",
+      "How did your Bookworm get this object? Point to a mark, repair or worn spot that shows a piece of its history.",
+      "A companion asks to borrow it. What does your Bookworm say? If they agree, say how they want the object used or returned."
+    ],
+    "previousPrompts": [
+      "Name one object your Bookworm carries and describe what it does. What makes it worth carrying?",
+      "Who made this object, or how did your Bookworm get it? Describe a mark, worn place or repair that tells us part of its story.",
+      "Imagine a companion asking to borrow this object while you are apart. What does your Bookworm say, and what condition would they set, if any?"
     ]
   },
   {
@@ -75,9 +111,14 @@
     "title": "Who Will Read Your Letter",
     "intro": "There is room beside my writing for a letter from you.",
     "prompts": [
-      "Who will you write to, and what do you want them to understand?",
-      "Let me hear the words, sound or gesture they would know as yours. What do you want to ask or promise them?",
-      "Write, draw or perform your message. What may the others hear, and where can the answer reach you?"
+      "Who will get your Bookworm's message? Say what that person needs to understand.",
+      "Write or say the message, including a question or a promise. Use words that sound like your Bookworm.",
+      "How could the recipient reply? Say where the reply should go and which part of the first message the other Bookworms may hear."
+    ],
+    "previousPrompts": [
+      "Choose who will receive your Bookworm's letter. What is the one thing you want that reader to understand by the end?",
+      "Write the words your Bookworm would use to ask this reader a question or make a promise. What makes those words sound like your character?",
+      "Finish the message as a letter, labelled drawing or spoken message. Say how the recipient can reply and which parts of the message your companions may hear."
     ]
   },
   {
@@ -85,9 +126,14 @@
     "title": "Stay With Me for a Quiet Moment",
     "intro": "We can rest beside the letter before you choose where to go.",
     "prompts": [
-      "What would your Bookworm enjoy doing here? Show me something they make, mend, collect or play.",
-      "Tell me about a good, quiet day before this adventure. Where did it begin, and what made it feel like home?",
-      "Tell me something that happened to your Bookworm. What would you like to remember, and what would you change?"
+      "What does your Bookworm do when they have time to themselves? Show one part of it they enjoy.",
+      "Where would your Bookworm go to rest? Describe one sight, sound or object that makes it feel like home.",
+      "Tell me one memory your Bookworm wants to keep. What do they do now because of what happened?"
+    ],
+    "previousPrompts": [
+      "What does your Bookworm choose to do in their free time? Describe one small activity and what they enjoy about it.",
+      "Choose a place where your Bookworm can rest, whether it is from their past or somewhere they hope to find. Describe a detail that makes it feel like home.",
+      "Choose a memory your Bookworm would want to keep. What happened, and how does it affect something they do now?"
     ]
   },
   {
@@ -95,9 +141,14 @@
     "title": "What Would You Choose for Yourself",
     "intro": "Bring a choice your Bookworm made, or one you would like to try.",
     "prompts": [
-      "What do you want to protect or make happen? What might happen to someone else because of your choice?",
-      "If your heroes gave different advice, what would each say? What will you choose, and why?",
-      "What would you need to learn before trying your choice? Tell me what could make you change your mind."
+      "Name something your Bookworm wants to protect or achieve. Show a choice about it that would affect another person.",
+      "Give two actions your Bookworm could take. What does each action do for the other person? Use someone you admire to explain your choice.",
+      "What fact would your Bookworm look for before deciding? Say what answer would make them choose the other action."
+    ],
+    "previousPrompts": [
+      "Choose something your Bookworm wants to protect or achieve. Describe a decision that could affect someone else as well as your character.",
+      "Compare two actions your Bookworm could take in this situation. How do the people or characters you admire help you decide which action fits your Bookworm?",
+      "What would you want to find out before making this decision? Explain how different answers could lead your Bookworm to choose differently."
     ]
   },
   {
@@ -105,9 +156,14 @@
     "title": "Show Me How You Found That Out",
     "intro": "Show me something you want the other Bookworms to understand.",
     "prompts": [
-      "What did you notice, and how did you learn about it?",
-      "Point to what you saw or heard. Which part is your own idea about it?",
-      "What could we check together? After we check, what will you keep or change, and what will you do next?"
+      "Write one claim your Bookworm would make about a place, person or event. Say where they heard or read about it.",
+      "Quote the words or describe the detail that supports that claim. Then explain in your own words how it supports the claim.",
+      "What could a companion check? Give one thing they could find that would make your Bookworm change the claim."
+    ],
+    "previousPrompts": [
+      "Write one statement you want the other Bookworms to believe. Tell them where you learned it.",
+      "Copy the words or describe the detail that supports your statement. Explain what you think it means, keeping your own explanation separate from what you found.",
+      "What could someone check to see whether your statement is reliable? Describe a finding that would make you revise it."
     ]
   },
   {
@@ -115,9 +171,14 @@
     "title": "Show Me What You Found",
     "intro": "Put the clue you found beside this letter.",
     "prompts": [
-      "What did you see or hear? Show me exactly where we can find it again.",
-      "What do you think it means, and which details make you think so? What else might explain it?",
-      "What will you check or try next? After our guide answers, what will you keep or change in your idea?"
+      "Choose something odd you found in a book, picture or adventure. Describe exactly what you noticed and give its page, place or moment.",
+      "Give two explanations for the same clue. For each, point to one detail that makes it possible.",
+      "What would your Bookworm check next to tell the explanations apart? Say how the answer would change their next move."
+    ],
+    "previousPrompts": [
+      "Choose a detail from a book, a picture or your current adventure that makes you curious. Describe it and give the page, place or moment where you found it.",
+      "Give one explanation for this detail and point to what supports it. What is a different explanation that could also fit what you found?",
+      "Choose something to check that could help you decide between these explanations. What would you look for, and how would the answer change your next move?"
     ]
   },
   {
@@ -125,9 +186,14 @@
     "title": "When You Step Into the Story",
     "intro": "The book you and our guide chose lies beside this letter.",
     "prompts": [
-      "Which book and page will we enter? Who is there, what is happening, and what draws you to that place?",
-      "Which part of your Bookworm must come with you? How could it fit this story while keeping what matters to you?",
-      "Tell our guide what you want to try first. What words in the book could help, and what will each companion do?"
+      "After you and your guide choose a book, name the passage. Who is there and what is happening when your Bookworm arrives?",
+      "Copy one feature or ability from your original Bookworm. Below it, describe a version that could work in this passage and point to something in the book that makes it possible.",
+      "What would your Bookworm try after arriving? Point to a detail in the passage that affects the attempt, and name the help they would ask from a companion."
+    ],
+    "previousPrompts": [
+      "Name the book and passage you and your guide have chosen. Who is present, and what is happening in that passage?",
+      "Choose a feature or ability from your Bookworm's original form. How might it appear or work inside this book's world? Keep the original description beside your proposed version so your guide can compare them.",
+      "What would your Bookworm try first after arriving? Point to a detail in the passage that matters to the attempt, and say what help you would ask from a companion."
     ]
   },
   {
@@ -135,9 +201,14 @@
     "title": "The Page After Your Attempt",
     "intro": "Put this beside the page about your last try.",
     "prompts": [
-      "What were you trying to do, how did you try, and what did our guide say happened?",
-      "Which words in the book helped you understand the result? Show what changed and what is still difficult.",
-      "What would you change before another try? If someone needs news, what will your Bookworm tell them?"
+      "After your guide tells you the result, record what your Bookworm wanted, what they tried and what happened.",
+      "Find words in the book that help explain the result. Say why those words explain what changed or why a problem remains.",
+      "What would your Bookworm change on a second try? If they finished, name their next task and who needs to hear the result."
+    ],
+    "previousPrompts": [
+      "Use an attempt your guide has already resolved. What did your Bookworm want, what did they try, and what result did the guide describe?",
+      "Which words in the book help explain the result? Use them to explain what changed or why an obstacle remains.",
+      "What would your Bookworm do differently in another attempt? If the task is finished, what would they do next, and who needs to hear what happened?"
     ]
   },
   {
@@ -145,9 +216,14 @@
     "title": "A Page for What You Make",
     "intro": "There is room here for something your Bookworm wants to make.",
     "prompts": [
-      "Who could use it, and what do they need it to do? Show me your first idea.",
-      "What will you borrow from a book or picture, and what will you add? Which skills, tools or helpers will you use?",
-      "What could go wrong when someone tries it? Show what you would keep or change, then ask our guide if you can try it."
+      "What does your Bookworm want to make? Name who would use it and what it should help them do.",
+      "Pick an idea from a book or picture for your design. Show what you would change, and list the materials or help you need.",
+      "What test would show whether it works? Say what result would make you change the design before asking to try it in the story."
+    ],
+    "previousPrompts": [
+      "Choose something your Bookworm wants to make. Who is it for, and what should that person be able to do with it?",
+      "Which idea from a book or picture will you use in your design? Explain what you will change and name the materials, skills or help you need.",
+      "Describe a test that would show whether your creation works as intended. What result would lead you to change the design before asking your guide whether you can try it in the story?"
     ]
   },
   {
@@ -155,9 +231,14 @@
     "title": "When You Come Back Through the Fold",
     "intro": "We’re back beside the fold in the paper.",
     "prompts": [
-      "What did you and your companions do, and what changed? Tell me where and when it happened.",
-      "Lay your earlier drawing beside this one. What will you keep or change? What do you want to take with you? Ask our guide what can come.",
-      "Show something the group learned or can now do. Who helped, and what would you like to explore next?"
+      "Record an event your guide confirmed. Give its place and time, what the group did and what changed.",
+      "Compare your earlier and latest character. Mark the changes your guide confirmed, then list the new ideas. Ask which objects or abilities can go with you.",
+      "Name something the group learned or can do now. Which moment helped them learn it, and who contributed?"
+    ],
+    "previousPrompts": [
+      "Choose an event your guide has confirmed. Where and when did it happen, what did your group do, and what changed because of it?",
+      "Put your earlier and latest drawings or descriptions side by side. Which differences were confirmed during the adventure, and which are new ideas? Ask your guide which objects or abilities can travel with you.",
+      "Name something the group learned or became able to do. Describe the moment that helped them learn it and give credit to the people who contributed."
     ]
   },
   {
@@ -165,9 +246,14 @@
     "title": "The Letter You Want to Send Ahead",
     "intro": "I have paper ready for a letter you may send later.",
     "prompts": [
-      "What would you like your Bookworm to discover or make next, and why?",
-      "What small step will you try? Who could help, and when would you rather work alone?",
-      "What might make you choose a different way? Tell me what should stay the same about your Bookworm as we go."
+      "What does your Bookworm want to discover or make next? Say why it matters to them.",
+      "Give one step they could take now. Say which part they can do alone and what help they would ask for.",
+      "Name a result or obstacle that would make them change the plan. Which part of themselves would they keep through that change, and why?"
+    ],
+    "previousPrompts": [
+      "Choose one discovery or creation your Bookworm wants to work toward next. Why does this goal matter to them?",
+      "What is the first step your Bookworm could take toward this goal? Say which part they can do alone and where they would ask for help.",
+      "What could make your Bookworm change the plan? Name a part of their character they would still want to keep, and explain why."
     ]
   },
   {
@@ -175,9 +261,14 @@
     "title": "Let Me See How Your Ideas Meet",
     "intro": "Put the names or pictures of your heroes beside your Bookworm.",
     "prompts": [
-      "Which part comes from each hero or story, and why? What will you leave out?",
-      "Try a scene where your parts work together. If they pull you toward different choices, what will you do?",
-      "Introduce your Bookworm to someone who knows none of those stories. What else should they know, and what should we ask next?"
+      "Go back to a feature you borrowed in Letter 1. Tell me one part you kept and one part you left out on purpose.",
+      "Give your Bookworm a problem where two borrowed parts suggest different actions. Show how they choose between them or make them work together.",
+      "Introduce your Bookworm to someone who has never heard of their heroes. Use what the Bookworm does and wants to show who they are."
+    ],
+    "previousPrompts": [
+      "Choose a feature from your Bookworm and trace it back to the person or story that inspired it. What did you keep, and what did you deliberately leave out?",
+      "Imagine a problem in which two of your Bookworm's features suggest different ways to act. Show how they decide, or how those features can work together.",
+      "Introduce your Bookworm to a reader who does not know any of your inspirations. Explain who your character is, what they want and how their features work without relying only on the heroes' names."
     ]
   },
   {
@@ -185,9 +276,14 @@
     "title": "Show Me the Character They Meet",
     "intro": "Another Bookworm turns to look at you.",
     "prompts": [
-      "What would they notice first, and what would you like them to understand about it?",
-      "Show how you move past other Bookworms. What changes if you are in a hurry?",
-      "Draw your Bookworm or add a picture you made. What might someone guess wrongly from its looks, and what would you tell them?"
+      "A stranger notices one part of your Bookworm. What could that part do that would surprise the stranger?",
+      "Show your Bookworm hurrying through a crowd. Which parts of their body change the way they move?",
+      "Add one recognizable detail to your portrait. What might someone guess wrongly from the way your Bookworm looks? Write the answer your Bookworm would give them."
+    ],
+    "previousPrompts": [
+      "Choose the first thing a stranger would notice about your Bookworm. What would you want that stranger to understand about it?",
+      "Imagine your Bookworm moving through a crowded space. Which parts of their body affect how they move, and what changes when they hurry?",
+      "Draw or describe your Bookworm so a new reader could recognise them. What wrong assumption might someone make from their appearance, and what would your Bookworm say in reply?"
     ]
   },
   {
@@ -195,9 +291,14 @@
     "title": "The Character You Want to Bring",
     "intro": "Bring a character you made before, or begin one here.",
     "prompts": [
-      "What is your character’s name, and where and when shall I meet them? What would you like to be in this game?",
-      "Draw or describe them in your own way. Who or what helped you choose each part, and why?",
-      "What do you wish I had asked? Tell me your answer or ask me a question, then correct anything I have misunderstood."
+      "If this character is new to these letters, give their name. Tell me where and when I would first meet them.",
+      "If this is a new character, draw or describe them and one ability, and say what inspired it. If I already know them, show one detail or ability you want to add or change.",
+      "What does your guide still need to know to play with this character? Add a detail, correct something from an earlier answer or ask a question in your own words."
+    ],
+    "previousPrompts": [
+      "What is your character's name, and where and when would I first meet them? Say whether this is a character you already made or someone new you want to develop.",
+      "Draw or describe this character's appearance and one ability they can use. Explain what inspired those choices, whether it was a person, a story, a picture or your own idea.",
+      "What important part of your character is still missing from these questions? Tell me about it, ask a question of your own, or correct something I have misunderstood."
     ]
   }
 ]

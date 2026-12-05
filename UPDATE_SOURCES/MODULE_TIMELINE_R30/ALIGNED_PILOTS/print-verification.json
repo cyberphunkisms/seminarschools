@@ -1,0 +1,41 @@
+{
+  "files": 4,
+  "pages": 18,
+  "rendered_checks": 216,
+  "tagged_files": 4,
+  "physical_scan": false,
+  "entries": [
+    {
+      "path": "1/worksheet.pdf",
+      "sha256": "227b5dc2d0cf9386c2f4a0b65e2541991b6b0b0c70dd533f1a2fc91d1eade235",
+      "destination": "https://seminarschools.com/modules/1/",
+      "checks": 72,
+      "errors": [],
+      "pages": 6
+    },
+    {
+      "path": "43/lesson.pdf",
+      "sha256": "190c48729d3072868d7458e73407bd66c0db14c605f86ab606a2324d67de7268",
+      "destination": "https://seminarschools.com/modules/43/",
+      "checks": 60,
+      "errors": [],
+      "pages": 5
+    },
+    {
+      "path": "43/teacher.pdf",
+      "sha256": "ad362f974c9a1c7cfab135466c6babb76a32d7b8cd6edde2738b60f3d2237b57",
+      "destination": "https://seminarschools.com/modules/43/",
+      "checks": 48,
+      "errors": [],
+      "pages": 4
+    },
+    {
+      "path": "43/worksheet.pdf",
+      "sha256": "c5bd6be5290422eaf52ab01b57877c424a52b412dd9428abd3a1e47e7d736a8c",
+      "destination": "https://seminarschools.com/modules/43/",
+      "checks": 36,
+      "errors": [],
+      "pages": 3
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+.pilot-main {
+  padding-block: 2.4rem 1rem;
+}
+.pilot-work {
+  margin-bottom: .6rem;
+  color: var(--muted);
+}
+.pilot-intro {
+  margin-top: .5rem;
+  max-width: 68ch;
+}
+.pilot-clip {
+  margin-top: 1rem;
+}
+.pilot-reveal .work-panel {
+  margin-top: .3rem;
+}
+.pilot-reveal > ul {
+  margin-top: 0;
+}
+.pilot-main #sentence-count {
+  margin-top: .5rem;
+}
+.pilot-main [data-pilot-note-preview] dd {
+  margin: .25rem 0 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pilot-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  margin-block: 1.2rem 2rem;
+  padding-top: .8rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.pilot-footer img {
+  display: block;
+  width: 9rem;
+  height: 9rem;
+}
+.pilot-footer a {
+  flex: none;
+}
+.pilot-main #copy-fallback {
+  margin-top: 1rem;
+}
+.pilot-main .work-panel > p + ol {
+  margin-top: .6rem;
+}
+.pilot-main li + li {
+  margin-top: .45rem;
+}
+@media print {
+  .site-header,
+  .pilot-clip [data-video-screen],
+  .pilot-main [data-export],
+  .pilot-main #copy-fallback {
+    display: none;
+  }
+  .pilot-main {
+    padding-top: 0;
+  }
+}

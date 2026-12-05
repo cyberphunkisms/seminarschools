@@ -341,7 +341,7 @@ def statically_localize_polymythcal_shell(text: str, english_url: str) -> str:
         "Utilisez des mots exacts, des expressions entre guillemets, des préfixes progressifs d’au moins cinq caractères ou un champ comme titre:, personne:, organisme:, lieu:, sujet: ou forme:. Les graphies proches ne paraissent que comme suggestions à choisir. Appuyez sur / pour atteindre la recherche.",
     )
     language_pattern = re.compile(
-        r'(<a\b[^>]*\bid=["\']pmLanguageLink["\'][^>]*>)[\s\S]*?(</a>)',
+        r'(<a\b[^>]*\bid=["\']pmd?LanguageLink["\'][^>]*>)[\s\S]*?(</a>)',
         re.I,
     )
 
@@ -403,10 +403,10 @@ LEIZU_SUMMARIES = {
         "fa": ("پرداخت دریافت شد", "پیش از بازشدن تقویم، پرداخت Stripe بررسی می‌شود. پس از تأیید، زمان جلسه را انتخاب کنید؛ تأیید نهایی با ایمیل می‌رسد."),
     },
     "policies": {
-        "fr": ("Politiques actuelles de Leizu", "Annulation gratuite jusqu’à 24 h; une annulation tardive sans pénalité par trimestre; Forest Year peut annuler en tout temps. Retard: grâce de 15 min. Trois absences en un mois entraînent une probation. Les cours sont en ligne par défaut; Toronto en personne coûte 5 $ de plus et le papier 5 $ de plus. Les forfaits sont payés d’avance; remboursement des séances inutilisées dans les 14 jours. L’admissibilité au séminaire exige normalement 20 à 40 séances et une préparation observable. Les plaintes écrites reçoivent une réponse sous 14 jours. Le Code des droits de la personne de l’Ontario et les lois applicables demeurent en vigueur."),
-        "zh-hant": ("Leizu 現行政策", "24 小時前可免費取消；每學期一次臨時取消免罰；Forest Year 可隨時取消。遲到寬限 15 分鐘。一個月三次缺席會進入學業觀察期。課程預設線上；多倫多面授每節加 5 元，紙本材料再加 5 元。方案預付；開始後 14 天內可退未使用課節。研討班通常需 20 至 40 節私人課及可觀察的準備程度。書面投訴在 14 天內回覆。安大略人權法規及適用法律仍然有效。"),
-        "zh-hans": ("Leizu 现行政策", "24 小时前可免费取消；每学期一次临时取消免罚；Forest Year 可随时取消。迟到宽限 15 分钟。一个月三次缺席会进入学业观察期。课程默认线上；多伦多面授每节加 5 元，纸本材料再加 5 元。方案预付；开始后 14 天内可退未使用课节。研讨班通常需 20 至 40 节私人课及可观察的准备程度。书面投诉在 14 天内回复。安大略人权法规及适用法律仍然有效。"),
-        "fa": ("سیاست‌های جاری لیزو", "لغو تا ۲۴ ساعت پیش رایگان است؛ هر ترم یک لغو دیرهنگام بدون جریمه و برای Forest Year لغو در هر زمان ممکن است. مهلت تأخیر ۱۵ دقیقه است. سه غیبت در یک ماه به دورهٔ نظارت آموزشی می‌انجامد. کلاس‌ها پیش‌فرض آنلاین‌اند؛ حضوری تورنتو ۵ دلار و مواد کاغذی ۵ دلار اضافه دارد. بسته‌ها پیش‌پرداخت‌اند و جلسات استفاده‌نشده تا ۱۴ روز قابل بازپرداخت‌اند. ورود به سمینار معمولاً ۲۰ تا ۴۰ جلسهٔ خصوصی و آمادگی قابل مشاهده می‌خواهد. به شکایت کتبی ظرف ۱۴ روز پاسخ داده می‌شود. قانون حقوق بشر انتاریو و قوانین لازم‌الاجرا پابرجاست."),
+        "fr": ("Politiques actuelles de Leizu", "Le forfait de départ de 480 $ CA comprend neuf cours payants de 80 minutes, une évaluation initiale et un bilan écrit de l’élève. Un cours d’essai supplémentaire est offert avant l’inscription. Annulation gratuite jusqu’à 24 h; une annulation tardive sans pénalité par trimestre; Forest Year peut annuler en tout temps. Retard: grâce de 15 min. Trois absences en un mois entraînent une probation. Les cours sont en ligne par défaut; Toronto en personne coûte 5 $ de plus et le papier 5 $ de plus. Les forfaits sont payés d’avance; remboursement des séances inutilisées dans les 14 jours. L’admissibilité au séminaire exige normalement 20 à 40 séances et une préparation observable. Les plaintes écrites reçoivent une réponse sous 14 jours. Le Code des droits de la personne de l’Ontario et les lois applicables demeurent en vigueur."),
+        "zh-hant": ("Leizu 現行政策", "起步方案共 480 加元，包括九堂 80 分鐘的付費課、入學評估和學生書面報告。報名前另有一堂免費試課。24 小時前可免費取消；每學期一次臨時取消免罰；Forest Year 可隨時取消。遲到寬限 15 分鐘。一個月三次缺席會進入學業觀察期。課程預設線上；多倫多面授每節加 5 元，紙本材料再加 5 元。方案預付；開始後 14 天內可退未使用課節。研討班通常需 20 至 40 節私人課及可觀察的準備程度。書面投訴在 14 天內回覆。安大略人權法規及適用法律仍然有效。"),
+        "zh-hans": ("Leizu 现行政策", "起步方案共 480 加元，包括九堂 80 分钟的付费课、入学评估和学生书面报告。报名前另有一堂免费试课。24 小时前可免费取消；每学期一次临时取消免罚；Forest Year 可随时取消。迟到宽限 15 分钟。一个月三次缺席会进入学业观察期。课程默认线上；多伦多面授每节加 5 元，纸本材料再加 5 元。方案预付；开始后 14 天内可退未使用课节。研讨班通常需 20 至 40 节私人课及可观察的准备程度。书面投诉在 14 天内回复。安大略人权法规及适用法律仍然有效。"),
+        "fa": ("سیاست‌های جاری لیزو", "شهریهٔ بستهٔ آغاز ۴۸۰ دلار کانادا است و نه جلسهٔ ۸۰ دقیقه‌ای، ارزیابی اولیه و گزارش کتبی پیشرفت دانش‌آموز را در بر می‌گیرد. یک جلسهٔ آزمایشی جداگانه پیش از ثبت‌نام رایگان است. لغو تا ۲۴ ساعت پیش رایگان است؛ هر ترم یک لغو دیرهنگام بدون جریمه و برای Forest Year لغو در هر زمان ممکن است. مهلت تأخیر ۱۵ دقیقه است. سه غیبت در یک ماه به دورهٔ نظارت آموزشی می‌انجامد. کلاس‌ها پیش‌فرض آنلاین‌اند؛ حضوری تورنتو ۵ دلار و مواد کاغذی ۵ دلار اضافه دارد. بسته‌ها پیش‌پرداخت‌اند و جلسات استفاده‌نشده تا ۱۴ روز قابل بازپرداخت‌اند. ورود به سمینار معمولاً ۲۰ تا ۴۰ جلسهٔ خصوصی و آمادگی قابل مشاهده می‌خواهد. به شکایت کتبی ظرف ۱۴ روز پاسخ داده می‌شود. قانون حقوق بشر انتاریو و قوانین لازم‌الاجرا پابرجاست."),
     },
     "scholarship": {
         "fr": ("Bourses Leizu", "Une aide complète ou partielle pour les élèves sérieux dont les frais réguliers sont hors de portée. Envoyez une lettre de 200 à 500 mots sur l’élève, sa situation, son projet d’étude et l’usage de cette possibilité. Aucuns frais; réponse sous sept jours. La promesse de soutenir un futur boursier n’est jamais une dette."),
@@ -415,10 +415,10 @@ LEIZU_SUMMARIES = {
         "fa": ("بورسیه‌های لیزو", "معافیت کامل یا جزئی برای دانش‌آموزان جدی که شهریهٔ معمول برایشان دسترس‌پذیر نیست. نامه‌ای ۲۰۰ تا ۵۰۰ کلمه‌ای دربارهٔ دانش‌آموز، وضعیت مالی، هدف تحصیل و استفاده از فرصت بفرستید. هزینه‌ای ندارد و ظرف هفت روز پاسخ داده می‌شود؛ تعهد حمایت آینده هرگز بدهی نیست."),
     },
     "donate": {
-        "fr": ("Fonds Mulberry", "Les dons financent directement les places des boursiers: 75 $ pour une séance, 480 $ pour quatre séances, 900 $ pour un mois et environ 10 800 $ pour une année Forest. Environ 95 % vont aux frais de scolarité et 5 % au traitement et aux outils de base. Aucun reçu fiscal n’est émis actuellement."),
-        "zh-hant": ("桑樹基金", "捐款直接資助獎學生名額：75 元一節、480 元四節、900 元一個月，約 10,800 元資助完整 Forest Year。約 95% 用於教學，5% 用於付款處理與基本工具。目前不提供抵稅收據。"),
-        "zh-hans": ("桑树基金", "捐款直接资助奖学生名额：75 元一节、480 元四节、900 元一个月，约 10,800 元资助完整 Forest Year。约 95% 用于教学，5% 用于付款处理与基本工具。目前不提供抵税收据。"),
-        "fa": ("صندوق توت", "کمک‌ها مستقیماً جای دانش‌پژوه را تأمین می‌کنند: ۷۵ دلار یک جلسه، ۴۸۰ دلار چهار جلسه، ۹۰۰ دلار یک ماه و حدود ۱۰٬۸۰۰ دلار یک سال Forest. حدود ۹۵٪ صرف آموزش و ۵٪ صرف پردازش و ابزارهای پایه می‌شود. فعلاً رسید مالیاتی صادر نمی‌شود."),
+        "fr": ("Fonds Mulberry", "Les dons financent directement les places des boursiers: 75 $ pour une séance, 480 $ pour le forfait de neuf cours de 80 minutes avec évaluation initiale, bilan écrit et un cours d’essai gratuit en plus, 900 $ pour un mois et environ 10 800 $ pour une année Forest. Environ 95 % vont aux frais de scolarité et 5 % au traitement et aux outils de base. Aucun reçu fiscal n’est émis actuellement."),
+        "zh-hant": ("桑樹基金", "捐款直接資助獎學生。75 加元資助一次個別輔導。起步方案共 480 加元，包括九堂 80 分鐘的付費課、入學評估和學生書面報告。報名前另有一堂免費試課。森林學年按月為 900 加元，十二個月共 10,800 加元。約 95% 用於教學，5% 用於付款處理與基本工具。目前不提供抵稅收據。"),
+        "zh-hans": ("桑树基金", "捐款直接资助奖学生。75 加元资助一次个别辅导。起步方案共 480 加元，包括九堂 80 分钟的付费课、入学评估和学生书面报告。报名前另有一堂免费试课。森林学年按月为 900 加元，十二个月共 10,800 加元。约 95% 用于教学，5% 用于付款处理与基本工具。目前不提供抵税收据。"),
+        "fa": ("صندوق توت", "کمک‌ها مستقیماً جای دانش‌پژوه را تأمین می‌کنند: ۷۵ دلار یک جلسه، ۴۸۰ دلار برای بستهٔ نه جلسهٔ ۸۰ دقیقه‌ای همراه با ارزیابی اولیه، گزارش کتبی دانش‌آموز و یک جلسهٔ آزمایشی رایگانِ اضافه، ۹۰۰ دلار یک ماه و حدود ۱۰٬۸۰۰ دلار یک سال Forest. حدود ۹۵٪ صرف آموزش و ۵٪ صرف پردازش و ابزارهای پایه می‌شود. فعلاً رسید مالیاتی صادر نمی‌شود."),
     },
     "teach": {
         "fr": ("Enseigner à Leizu", "Les enseignants fixent leurs disponibilités et leur tarif dans une fourchette recommandée et reçoivent 80 % du tarif. Paiement hebdomadaire par Stripe Connect ou Interac. Leizu recherche notamment les mathématiques OSSD/IB, les sciences IB, le français, les langues et l’informatique. Envoyez votre expérience, votre matière, votre méthode et un CV ou portfolio."),
@@ -427,10 +427,10 @@ LEIZU_SUMMARIES = {
         "fa": ("تدریس در لیزو", "معلمان زمان و نرخ خود را در بازهٔ پیشنهادی تعیین می‌کنند و ۸۰٪ نرخ جلسه را می‌گیرند؛ پرداخت هفتگی با Stripe Connect یا Interac است. لیزو به‌ویژه برای ریاضی OSSD/IB، علوم IB، فرانسه، زبان‌ها و علوم رایانه معلم می‌خواهد. تجربه، درس، روش و رزومه یا نمونه‌کار را بفرستید."),
     },
     "toronto-tutoring": {
-        "fr": ("Tutorat à Toronto et en ligne", "Soutien OSSD et IB en lecture, rédaction, recherche, théorie de la connaissance, dissertation prolongée, histoire, sciences humaines et admissions. Les séances privées durent 90 minutes. Le bloc de départ comprend quatre séances à 120 $ CA chacune; les prix et politiques sont visibles avant paiement."),
-        "zh-hant": ("多倫多及線上輔導", "提供 OSSD 與 IB 閱讀、寫作、研究、知識論、延伸論文、歷史、人文及大學申請支援。私人課每節 90 分鐘。Starter Block 為四節，每節 120 加元；付款前可查看完整價格與政策。"),
-        "zh-hans": ("多伦多及线上辅导", "提供 OSSD 与 IB 阅读、写作、研究、知识论、延伸论文、历史、人文及大学申请支持。私人课每节 90 分钟。Starter Block 为四节，每节 120 加元；付款前可查看完整价格与政策。"),
-        "fa": ("تدریس در تورنتو و آنلاین", "پشتیبانی OSSD و IB در خواندن، نوشتن، پژوهش، نظریهٔ دانش، مقالهٔ بلند، تاریخ، علوم انسانی و پذیرش دانشگاه. جلسات خصوصی ۹۰ دقیقه‌اند. Starter Block چهار جلسه، هر جلسه ۱۲۰ دلار کانادا است؛ قیمت و سیاست‌ها پیش از پرداخت دیده می‌شوند."),
+        "fr": ("Tutorat à Toronto et en ligne", "Soutien OSSD et IB en lecture, rédaction, recherche, théorie de la connaissance, dissertation prolongée, histoire, sciences humaines et admissions. Le forfait de départ de 480 $ CA comprend neuf cours payants de 80 minutes, une évaluation initiale et un bilan écrit de l’élève. Un cours d’essai supplémentaire est offert avant l’inscription."),
+        "zh-hant": ("多倫多及線上輔導", "提供 OSSD 與 IB 閱讀、寫作、研究、知識論、延伸論文、歷史、人文及大學申請支援。起步方案共 480 加元，包括九堂 80 分鐘的付費課、入學評估和學生書面報告。報名前另有一堂免費試課。"),
+        "zh-hans": ("多伦多及线上辅导", "提供 OSSD 与 IB 阅读、写作、研究、知识论、延伸论文、历史、人文及大学申请支持。起步方案共 480 加元，包括九堂 80 分钟的付费课、入学评估和学生书面报告。报名前另有一堂免费试课。"),
+        "fa": ("تدریس در تورنتو و آنلاین", "پشتیبانی OSSD و IB در خواندن، نوشتن، پژوهش، نظریهٔ دانش، مقالهٔ بلند، تاریخ، علوم انسانی و پذیرش دانشگاه. شهریهٔ بستهٔ آغاز ۴۸۰ دلار کانادا است و نه جلسهٔ ۸۰ دقیقه‌ای، ارزیابی اولیه و گزارش کتبی پیشرفت دانش‌آموز را در بر می‌گیرد. یک جلسهٔ آزمایشی جداگانه پیش از ثبت‌نام رایگان است."),
     },
     "cloud": {
         "fr": ("Vue de progression Leizu", "Une visualisation facultative de la croissance des compétences. Elle ne remplace ni l’évaluation de l’élève ni le plan écrit."),
@@ -439,10 +439,10 @@ LEIZU_SUMMARIES = {
         "fa": ("نمای رشد لیزو", "نمایش اختیاری رشد مهارت‌ها؛ جای ارزیابی دانش‌آموز یا برنامهٔ مکتوب را نمی‌گیرد."),
     },
     "flyer": {
-        "fr": ("Leizu Academy", "Tutorat à Toronto et en ligne pour l’IB et l’OSSD."),
-        "zh-hant": ("嫘祖學院", "多倫多及線上 IB、OSSD 輔導。"),
-        "zh-hans": ("嫘祖学院", "多伦多及线上 IB、OSSD 辅导。"),
-        "fa": ("آکادمی لیزو", "تدریس IB و OSSD در تورنتو و آنلاین."),
+        "fr": ("Leizu Academy", "Tutorat à Toronto et en ligne pour l’IB et l’OSSD. Le forfait de départ de 480 $ CA comprend neuf cours payants de 80 minutes, une évaluation initiale et un bilan écrit de l’élève. Un cours d’essai supplémentaire est offert avant l’inscription."),
+        "zh-hant": ("嫘祖學院", "多倫多及線上 IB、OSSD 輔導。起步方案共 480 加元，包括九堂 80 分鐘的付費課、入學評估和學生書面報告。報名前另有一堂免費試課。"),
+        "zh-hans": ("嫘祖学院", "多伦多及线上 IB、OSSD 辅导。起步方案共 480 加元，包括九堂 80 分钟的付费课、入学评估和学生书面报告。报名前另有一堂免费试课。"),
+        "fa": ("آکادمی لیزو", "تدریس IB و OSSD در تورنتو و آنلاین. شهریهٔ بستهٔ آغاز ۴۸۰ دلار کانادا است و نه جلسهٔ ۸۰ دقیقه‌ای، ارزیابی اولیه و گزارش کتبی پیشرفت دانش‌آموز را در بر می‌گیرد. یک جلسهٔ آزمایشی جداگانه پیش از ثبت‌نام رایگان است."),
     },
 }
 
@@ -564,6 +564,12 @@ def clone_leizu_funnel(governance: list[dict]) -> list[str]:
                 flags=re.I,
             )
             title_text, summary = route_copy[segment]
+            if route == "flyer":
+                localized = re.sub(
+                    r'(<p class="starter-offer")[^>]*>[^<]*</p>',
+                    lambda match: match[1] + f' lang="{tag}" dir="{direction}">' + htmllib.escape(summary) + '</p>',
+                    localized, count=1,
+                )
             localized_title = f"{title_text} · Leizu Academy"
             localized = replace_title(localized, localized_title)
             localized = replace_or_add_meta(localized, "description", summary)
@@ -739,7 +745,7 @@ PM_LABELS = {
         "pending_details": "Details still pending",
         "previous": "Previous date", "related": "Related listings", "checked": "Last checked",
         "event_page": "Open official event page", "series_page": "Open official series page",
-        "schedule_page": "Open official schedule", "registration_page": "Open registration page",
+        "schedule_page": "Open official schedule", "event_schedule": "Open schedule", "registration_page": "Open registration page",
         "event_source_page": "Open event source page", "series_source_page": "Open series source page", "source_schedule_page": "Open source schedule",
         "application_page": "Open application page", "submission_page": "Open submission page",
         "tickets_page": "Open ticket page", "review_page": "Open review page", "results_page": "Open results page",
@@ -756,7 +762,7 @@ PM_LABELS = {
         "pending_details": "Détails à confirmer",
         "previous": "Date précédente", "related": "Fiches connexes", "checked": "Dernière vérification",
         "event_page": "Ouvrir la page officielle de l’événement", "series_page": "Ouvrir la page officielle de la série",
-        "schedule_page": "Ouvrir l’horaire officiel", "registration_page": "Ouvrir la page d’inscription",
+        "schedule_page": "Ouvrir l’horaire officiel", "event_schedule": "Ouvrir l’horaire", "registration_page": "Ouvrir la page d’inscription",
         "event_source_page": "Ouvrir la page source de l’événement", "series_source_page": "Ouvrir la page source de la série", "source_schedule_page": "Ouvrir l’horaire source",
         "application_page": "Ouvrir la page de candidature", "submission_page": "Ouvrir la page de soumission",
         "tickets_page": "Ouvrir la billetterie", "review_page": "Ouvrir la page d’évaluation", "results_page": "Ouvrir la page des résultats",
@@ -1015,7 +1021,7 @@ def public_polymythcal_temporal_value(
         and event.get("time_precision") == "exact"
     ):
         moment = projected_polymythcal_datetime(event, public_record, key)
-        return moment.isoformat(timespec="minutes") if moment else ""
+        return moment.isoformat(timespec="seconds" if moment.second else "minutes") if moment else ""
     return str(public_record.get(key) or "")
 
 
@@ -1042,7 +1048,7 @@ def polymythcal_temporal_presentation(
             label = f"{start_label} – {end_label}" if end_label else start_label
             return (
                 label,
-                start_moment.isoformat(timespec="minutes"),
+                start_moment.isoformat(timespec="seconds" if start_moment.second else "minutes"),
                 start_moment.strftime("%Y-%m-%d"),
             )
     if (
@@ -1053,7 +1059,7 @@ def polymythcal_temporal_presentation(
         if moment:
             return (
                 moment.strftime("%Y-%m-%d %H:%M %Z"),
-                moment.isoformat(timespec="minutes"),
+                moment.isoformat(timespec="seconds" if moment.second else "minutes"),
                 moment.strftime("%Y-%m-%d"),
             )
     start = str(public_record.get("date") or "")[:10]
@@ -1137,6 +1143,8 @@ def event_page(
     destination_source = str(event.get("destination_status") or "").startswith("source-")
     if destination_kind == "schedule" and destination_source:
         destination_label = labels["source_schedule_page"]
+    elif destination_kind == "schedule" and destination_scope == "event":
+        destination_label = labels["event_schedule"]
     else:
         destination_label = labels.get(f"{destination_kind}_page") or (
             labels["series_source_page"] if destination_source and destination_scope == "series"
@@ -1540,7 +1548,7 @@ def build_polymythcal(governance: list[dict]) -> list[str]:
         source_text = replace_hreflang_block(source_text, [("en-CA", english_url), ("fr-CA", french_url), ("x-default", english_url)])
         source_text = replace_canonical(source_text, english_url)
         source_text = re.sub(
-            r'(<a\b[^>]*\bid=["\']pmLanguageLink["\'][^>]*\bhref=["\'])[^"\']*(["\'])',
+            r'(<a\b[^>]*\bid=["\']pmd?LanguageLink["\'][^>]*\bhref=["\'])[^"\']*(["\'])',
             rf"\g<1>{french_url}\g<2>",
             source_text,
             count=1,

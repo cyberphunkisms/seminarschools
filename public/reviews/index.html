@@ -42,14 +42,49 @@ h2{margin:0;font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.7rem);font-wei
 .reference p{margin:0;font:400 .84rem/1.65 var(--sans);color:var(--muted)}
 .arrow{font:500 1.5rem/1 var(--serif);color:var(--accent)}
 .future{margin:1rem 0 0;padding:1.2rem 0 0;border-top:1px solid var(--line);font:400 .78rem/1.7 var(--sans);color:var(--muted)}
-.review-images{display:flex;flex-direction:column;align-items:flex-start;gap:1.5rem}
-.review-shot{margin:0;max-width:100%}
-.review-shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:.35rem}
-.review-shot figcaption{font:400 .95rem/1.7 var(--sans)}
-.review-shot blockquote{margin:.75rem 0 0;max-width:58ch}
-.review-shot figcaption p{margin:.5rem 0}
-.review-shot figcaption a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 0;text-underline-offset:.2em}
-.review-shot a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.student-reviews .list-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+}
+.google-reviews-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 600 .95rem/1.4 var(--sans);
+  text-underline-offset: .22em;
+}
+.google-reviews-link:hover { color: var(--accent); }
+.google-reviews-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.review-list { margin: 0; padding: 0; list-style: none; }
+.review-entry {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: .45rem clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.1rem, 3vw, 1.65rem) 0;
+  border-top: 1px solid var(--line);
+}
+.review-entry:last-child { border-bottom: 1px solid var(--line); }
+.review-stars {
+  color: var(--accent);
+  font: 500 1.15rem/1.4 var(--sans);
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+.review-entry blockquote {
+  margin: 0;
+  max-width: 64ch;
+  font: 400 1rem/1.75 var(--body);
+}
+.review-entry p { margin: 0; }
+@media (max-width: 600px) {
+  .review-entry { grid-template-columns: minmax(0, 1fr); }
+}
 @media(max-width:760px){.hero{grid-template-columns:1fr;align-items:start}.hero-note{max-width:42ch}.reference{grid-template-columns:2.5rem minmax(0,1fr)}.arrow{display:none}.list-head{display:block}.count{display:block;margin-top:.5rem}}
 @media(max-width:400px){
   h1{font-size:clamp(1.25rem,9.5vw,2.5rem);line-height:.98;letter-spacing:-.015em}
@@ -58,11 +93,12 @@ h2{margin:0;font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.7rem);font-wei
   .reference h3{font-size:clamp(1.05rem,8vw,1.5rem);overflow-wrap:normal;word-break:normal}
 }
 </style>
-<link rel="stylesheet" href="/css/alive.css?v=sha256-b2b5c4a61b06">
+<link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Reviews and Recommendations","url":"https://seminarschools.com/reviews/","mainEntity":{"@type":"Person","name":"Saul Karim Nassau","url":"https://seminarschools.com/saul/"}}</script>
 <link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=20260814-reader-word-integrity" data-site-wide-type-zoom="20260814-reader-word-integrity">
 <link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43">
 <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
+<link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>
 </head>
 <body data-route-type="cv-reviews" data-geometry="indra-web" data-indra-intensity="0.160" data-indra-fade-source="page" data-geometry-role="relation" data-geometry-key="/reviews/" data-geometry-seed="7d0975f42b7d0df1" data-geometry-register="quiet" data-geometry-profile="dual-field" data-geometry-motion-preset="reading" data-front-facing="general-audience">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -72,18 +108,33 @@ h2{margin:0;font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.7rem);font-wei
 <div><span class="eyebrow">Professional record</span><h1>Reviews.</h1><p class="lede">Student reviews and a professional recommendation for Saul Karim Nassau.</p></div>
 <p class="hero-note">Read the student reviews below or open the original professional recommendation.</p>
 </section>
-<section class="list" aria-labelledby="studentReviewsTitle">
-<div class="list-head"><h2 id="studentReviewsTitle">Student reviews</h2></div>
-<div class="review-images">
-<figure class="review-shot">
-<img src="/reviews/images/karen-solomon-review.png" width="507" height="207" alt="Karen Solomon, five stars. Sal is one of the best tutors I have ever had the pleasure of learning from." loading="lazy" decoding="async">
-<figcaption><p><strong>Karen Solomon</strong> · Five stars</p><blockquote><p>Sal is one of the best tutors I have ever had the pleasure of learning from.</p></blockquote><a href="/reviews/images/karen-solomon-review.png">Open Karen Solomon’s review at full size</a></figcaption>
-</figure>
-<figure class="review-shot">
-<img src="/reviews/images/eric-wang-review.png" width="594" height="162" alt="Eric Wang, five stars. W Saul for giving me really eye opening classes." loading="lazy" decoding="async">
-<figcaption><p><strong>Eric Wang</strong> · Five stars</p><blockquote><p>W Saul for giving me really eye opening classes.</p></blockquote><a href="/reviews/images/eric-wang-review.png">Open Eric Wang’s review at full size</a></figcaption>
-</figure>
+<section class="list student-reviews" aria-labelledby="studentReviewsTitle">
+<div class="list-head">
+  <h2 id="studentReviewsTitle">Student reviews</h2>
+  <a class="google-reviews-link" href="https://share.google/91m5iwOKNFBknQ20i">Read reviews on Google</a>
 </div>
+<ul class="review-list" role="list">
+  <li class="review-entry" aria-label="Review by Karen Solomon">
+    <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote cite="https://share.google/91m5iwOKNFBknQ20i"><p>Sal is one of the best tutors I have ever had the pleasure of learning from.</p></blockquote>
+  </li>
+  <li class="review-entry" aria-label="Review by Eric Wang">
+    <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote cite="https://share.google/91m5iwOKNFBknQ20i"><p>W Saul for giving me really eye opening classes.</p></blockquote>
+  </li>
+  <li class="review-entry" aria-label="Review by Alex Liu">
+    <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote cite="https://share.google/91m5iwOKNFBknQ20i"><p>Saul is a great teacher and shows great enthusiasm while teaching. He not only teaches but also loves to give practical tips and tricks on how to be a more effective student.</p></blockquote>
+  </li>
+  <li class="review-entry" aria-label="Review by YanTong Huo">
+    <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote cite="https://share.google/91m5iwOKNFBknQ20i"><p>Saul is one of the most inspiring teachers I have ever met. His passion, encouragement, and especially his guidance on how to create effective presentations have truly inspired me and changed the way I approach my work. Miss you! 💗 ...</p></blockquote>
+  </li>
+  <li class="review-entry" aria-label="Review by Andrew">
+    <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote cite="https://share.google/91m5iwOKNFBknQ20i"><p>Great learning experience with Mr. Saul!</p></blockquote>
+  </li>
+</ul>
 </section>
 <section class="list" aria-labelledby="referencesTitle">
 <div class="list-head"><h2 id="referencesTitle">Professional recommendation</h2></div>
@@ -93,9 +144,15 @@ h2{margin:0;font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.7rem);font-wei
 </section>
 </main>
 <script src="/js/theme.js?v=20260710-reviews-zoom-font-a" defer></script>
-<script src="/js/mandala.js?v=sha256-b2b5c4a61b06" defer></script>
-<script src="/js/indra.js?v=sha256-b2b5c4a61b06" defer></script>
+<script src="/js/mandala.js?v=sha256-89805d143332" defer></script>
+<script src="/js/indra.js?v=sha256-89805d143332" defer></script>
 <script src="/js/footer.js?v=20260805-predeploy-audit" defer></script>
 <script defer src="/js/site-keyboard-enhancements.js?v=20260725-audit45"></script>
+<!-- page-epigraph:start -->
+<figure class="page-epigraph" lang="en" data-page-epigraph="correction">
+  <blockquote cite="https://classics.mit.edu/Antoninus/meditations.6.six.html">“If any man is able to convince me and show me that I do not think or act right, I will gladly change”</blockquote>
+  <figcaption>Marcus Aurelius · <a href="https://classics.mit.edu/Antoninus/meditations.6.six.html"><cite>Meditations</cite>, 6.21, trans. George Long</a></figcaption>
+</figure>
+<!-- page-epigraph:end -->
 </body>
 </html>

@@ -185,6 +185,16 @@ html.dark .project-catalogue-page {
   margin: 0;
   font: 500 clamp(1.19rem, 2vw, 1.6rem)/1.18 var(--catalogue-serif);
 }
+.catalogue-row.catalogue-child {
+  margin-inline-start: clamp(.75rem, 3vw, 2rem);
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--catalogue-line);
+}
+.catalogue-row .catalogue-parent {
+  margin-bottom: .35rem;
+  color: var(--catalogue-muted);
+  font: 400 .875rem/1.45 var(--catalogue-ui);
+}
 .catalogue-item-title a { color: var(--catalogue-ink); text-decoration-thickness: .065em; }
 .catalogue-row .catalogue-resource-type {
   margin-top: .45rem;

@@ -1,0 +1,264 @@
+{
+  "audiences": {
+    "teachers": "Teachers",
+    "learners": "Learners and families",
+    "researchers": "Researchers",
+    "readers": "General readers"
+  },
+  "types": {
+    "teaching": "Teaching resource",
+    "assessment": "Assessment",
+    "game": "Game or simulation",
+    "research": "Research or reference",
+    "writing": "Book or writing",
+    "software": "Tool or software",
+    "programme": "Programme or event",
+    "profile": "Profile or contact"
+  },
+  "sectionDefaults": {
+    "teaching": {
+      "audiences": [
+        "teachers",
+        "learners"
+      ],
+      "type": "teaching"
+    },
+    "games": {
+      "audiences": [
+        "teachers",
+        "learners",
+        "readers"
+      ],
+      "type": "game"
+    },
+    "research": {
+      "audiences": [
+        "researchers",
+        "readers"
+      ],
+      "type": "research"
+    },
+    "books": {
+      "audiences": [
+        "researchers",
+        "readers"
+      ],
+      "type": "writing"
+    },
+    "tools": {
+      "audiences": [
+        "researchers",
+        "readers"
+      ],
+      "type": "software"
+    },
+    "programmes": {
+      "audiences": [
+        "learners",
+        "readers"
+      ],
+      "type": "programme"
+    },
+    "about": {
+      "audiences": [
+        "teachers",
+        "learners",
+        "researchers",
+        "readers"
+      ],
+      "type": "profile"
+    }
+  },
+  "projects": {
+    "teacher-resources": {
+      "audiences": [
+        "teachers"
+      ]
+    },
+    "ai-teacher-resources": {
+      "audiences": [
+        "teachers"
+      ]
+    },
+    "seminar-schools-comprehensive-rubric": {
+      "type": "assessment"
+    },
+    "bookworm-burrows-pedagogical-rubric": {
+      "type": "assessment",
+      "keywords": [
+        "BB rubric",
+        "writing assessment",
+        "print"
+      ]
+    },
+    "ielts-band-guide": {
+      "type": "assessment"
+    },
+    "teaching-with-games": {
+      "audiences": [
+        "teachers"
+      ]
+    },
+    "bookworm-burrows": {
+      "keywords": [
+        "BookwormBurrows",
+        "BB",
+        "reading RPG",
+        "first letters",
+        "character sheets"
+      ]
+    },
+    "dominus-mundi": {
+      "keywords": [
+        "Dominus Mundi",
+        "DM",
+        "civilization",
+        "strategy",
+        "referee",
+        "atlas"
+      ]
+    },
+    "archipelagos": {
+      "keywords": [
+        "Archipelagos classroom game",
+        "island simulation",
+        "printing guide"
+      ]
+    },
+    "polymyth-coherence": {
+      "keywords": [
+        "coherence engine",
+        "workbook"
+      ]
+    },
+    "methodologylist": {
+      "keywords": [
+        "ML",
+        "methodology list",
+        "research methods"
+      ]
+    },
+    "language-and-comparison": {
+      "keywords": [
+        "Lacan dictionary",
+        "Circle symbolism"
+      ]
+    },
+    "film-and-case-research": {
+      "keywords": [
+        "Kurosawa",
+        "Jim Carrey"
+      ]
+    },
+    "historical-research": {
+      "keywords": [
+        "Rome Atlas of Belonging",
+        "Roman coin find-spots",
+        "Israeli official rhetoric chronology"
+      ]
+    },
+    "medusa-research": {
+      "keywords": [
+        "Gorgon Ouroboros corpus"
+      ]
+    },
+    "philosophers-stone": {
+      "keywords": [
+        "Philosophers Stone"
+      ]
+    },
+    "stone-studies": {
+      "keywords": [
+        "Chapter 0 What Matters"
+      ]
+    },
+    "research-in-development": {
+      "keywords": [
+        "Panda Polymyth"
+      ]
+    },
+    "critical-research-archives": {
+      "keywords": [
+        "Antipsychology",
+        "MeToo foundational dissent"
+      ]
+    },
+    "writing-contest-prompt-directory": {
+      "keywords": [
+        "Writing opportunities for teens"
+      ]
+    },
+    "polymythcal": {
+      "audiences": [
+        "teachers",
+        "learners",
+        "researchers",
+        "readers"
+      ],
+      "keywords": [
+        "calendar",
+        "seminars",
+        "festivals",
+        "protests"
+      ]
+    },
+    "leizu-academy": {
+      "keywords": [
+        "tutoring",
+        "Toronto",
+        "OSSD",
+        "IB Diploma",
+        "Forest Year"
+      ]
+    },
+    "saul-nassau-cv": {
+      "keywords": [
+        "curriculum vitae",
+        "portfolio",
+        "resume"
+      ]
+    },
+    "polymythpersonalitytest": {
+      "keywords": [
+        "MBTI",
+        "Spider-Man",
+        "Peter Parker",
+        "personality",
+        "overlapping profiles"
+      ]
+    },
+    "learning-modules": {
+      "keywords": [
+        "password",
+        "lessons",
+        "teaching modules",
+        "ESL",
+        "English",
+        "social studies",
+        "Ran",
+        "Gleaners",
+        "Denote"
+      ]
+    },
+    "module-timeline": {
+      "keywords": [
+        "chronology",
+        "historical periods",
+        "art",
+        "history",
+        "subject map"
+      ]
+    },
+    "the-grammar-logic": {
+      "keywords": [
+        "grammarlogic",
+        "worksheet",
+        "printable",
+        "grammar pack",
+        "ESL",
+        "grammar issues",
+        "lessons"
+      ]
+    }
+  }
+}

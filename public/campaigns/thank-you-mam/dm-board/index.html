@@ -344,11 +344,12 @@ body { background: var(--bg); color: var(--text); font-family: var(--font); font
 }
 </style>
 <link href="/mobile-slim.css?v=cl91" media="screen and (max-width:640px)" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/alive.css?v=sha256-b2b5c4a61b06">
+<link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
 <link href="/css/theme.css?v=20260725-audit45" rel="stylesheet"/>
 <link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=20260814-reader-word-integrity" data-site-wide-type-zoom="20260814-reader-word-integrity">
 <link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43">
 <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
+<link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>
 </head>
 <body data-route-type="campaign-tool" data-geometry="indra-web" data-indra-intensity="0.200" data-indra-fade-source="route-register" data-geometry-role="relation movement" data-geometry-key="/campaigns/thank-you-mam/dm-board/" data-geometry-seed="1e35b551eb584636" data-geometry-register="expressive" data-geometry-profile="dual-field" data-geometry-motion-preset="flow" data-front-facing="general-audience">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -377,11 +378,11 @@ body { background: var(--bg); color: var(--text); font-family: var(--font); font
 <div class="map-area">
 <div class="scene-header">Active Scene</div>
 <div class="scene-title" id="sceneTitle" aria-live="polite" aria-atomic="true">East 128th Street between Madison and Park</div>
-<div class="scene-desc" id="sceneDesc">Saturday 11 PM. Mrs. Luella Bates Washington Jones is walking home from the beauty shop. A large purse hangs from her shoulder. The street is lit by a single streetlight. Layer A overlay: Hughes texts ambient on building walls. A faint radio from an upper window plays WLIB.</div>
+<div class="scene-desc" id="sceneDesc">Saturday 11 PM. Mrs. Luella Bates Washington Jones is walking home from the beauty shop. A large purse hangs from her shoulder. The street is lit by a single streetlight. Layer A overlay: Hughes texts ambient on building walls. A door clicks shut upstairs.</div>
 <div class="harlem-grid" id="harlemGrid"></div>
 </div>
 <div class="ambient-bar" id="ambientBar">
-<div><span class="amb-label">Radio</span> WWRL 1600 AM (WLIB off air after sunset ~6:55 PM)</div>
+<div><span class="amb-label">Radio</span> Hallway sounds. No station identified.</div>
 <div><span class="amb-label">Apollo</span> R&amp;B Revue format (specific Sep 19-25 bill UNVERIFIED)</div>
 <div><span class="amb-label">News</span> King stabbing at Blumstein's, 3:20 PM today</div>
 </div>
@@ -407,7 +408,8 @@ body { background: var(--bg); color: var(--text); font-family: var(--font); font
 <script>
 // ===== GAME STATE =====
 const state = {
-  currentTime: 29, // hours into the 48-hour window (0 = Fri 6PM, 29 = Sat 11PM)
+  selectedBlock: '128th',
+  currentTime: 29, // hours into the 63-hour window (0 = Fri 6PM, 29 = Sat 11PM)
   layer: 'A',
   bookworms: [],
   metNPCs: new Set(),
@@ -423,7 +425,7 @@ const timeSlots = [
   { hour: 6, label: "Sat 12 AM · Midnight", npcs: 1 },
   { hour: 12, label: "Sat 6 AM · Dawn", npcs: 2 },
   { hour: 15, label: "Sat 9 AM · Morning", npcs: 5 },
-  { hour: 21, label: "Sat 3 PM · King stabbing at Blumstein's", npcs: 8 },
+  { hour: 21, label: "Sat 3 PM hour · King stabbing at Blumstein's", npcs: 8 },
   { hour: 24, label: "Sat 6 PM · Evening", npcs: 6 },
   { hour: 27, label: "Sat 9 PM · Mrs Jones walking home from shift", npcs: 4 },
   { hour: 29, label: "Sat 11 PM · THE ENCOUNTER · East 128th", npcs: 3 },
@@ -444,8 +446,8 @@ const npcs = [
   { id: "roger", name: "Roger", loc: "East 128th (the snatch)", role: "Primary. 14-15. Blue suede shoes. No parents home.", color: "#b8893a", hours: [29,30,31,32,33,34,35,60,61,62] },
   { id: "hughes", name: "Langston Hughes", loc: "20 East 127th (workroom, top floor)", role: "Dream-pop trigger. Finding Hughes pops the dream bubble.", color: "#7a5a8a", hours: [0,1,2,3,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62] },
   { id: "king", name: "Martin Luther King Jr.", loc: "Harlem Hospital (post-surgery recovery)", role: "Historical anchor. Stabbed 3:20 PM Saturday at Blumstein's.", color: "#a04040", hours: [21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63] },
-  { id: "coretta", name: "Coretta Scott King", loc: "Harlem Hospital (bedside)", role: "NEC voice/violin graduate 1954. At hospital from Saturday evening.", color: "#8a4a6a", hours: [24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63] },
-  { id: "powell", name: "Adam Clayton Powell Jr.", loc: "Abyssinian Baptist Church (Sunday sermon)", role: "Pastor since 1937. Congressman. Sunday sermon addresses stabbing.", color: "#4a6a8a", hours: [36,37,38,39,40,41,42,43,44,45] },
+  { id: "coretta", name: "Coretta Scott King", loc: "Harlem Hospital (optional dramatized Sunday scene)", role: "Arrived in New York early Sunday. Available only on the Sunday route after Abyssinian. Monday newsfilm is teacher material; filming time is unknown.", color: "#8a4a6a", hours: [42,43,44,45,46,47,48,49,50,51,52,53] },
+  { id: "powell", name: "Adam Clayton Powell Jr.", loc: "Abyssinian Baptist Church (dramatized Sunday service)", role: "Documented pastor. This particular service is a game reconstruction.", color: "#4a6a8a", hours: [36,37,38,39,40,41,42,43,44,45] },
   { id: "holiday", name: "Billie Holiday", loc: "26 W 87th St apt 1B (Upper West Side, NOT Theresa)", role: "Lady in Satin released June 1958. Cabaret card revoked 1947, cannot perform NYC alcohol venues. Present through MUSIC on radios/turntables, not as walk-in NPC. Dies July 1959.", color: "#6a4a6a", hours: [] },
   { id: "hutson", name: "Jean Blackwell Hutson", loc: "Schomburg Center (curator)", role: "Curator 1948-1980. Second Black Barnard graduate. Hughes friend.", color: "#4a8a4a", hours: [0,1,2,3,15,16,17,18,19,20] },
   { id: "maynard", name: "Dr. Aubré de Lambert Maynard", loc: "Harlem Hospital (Chief of Surgery)", role: "Oversaw surgery but Cordice was lead thoracic surgeon. 44-year credit displacement.", color: "#8a6a4a", hours: [21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39] },
@@ -490,14 +492,14 @@ const threads = [
     "P002-03 Stride Toward Freedom review", "P002-12 Debate brief"
   ]},
   { id: 4, name: "Maynard/Curry", color: "#8a6a4a", desc: "Surgical team and assailant", assignments: [
-    "P-SS0-04 Credit displacement study", "P002-09 Bunche telegram study", "P002-06 Coretta epistolary"
+    "P-SS0-04 Credit displacement study", "P002-09 Bunche telegram study", "P002-06 Coretta epistolary (only after Sunday service if the party chooses Harlem Hospital)"
   ]},
   { id: 5, name: "Hughes", color: "#7a5a8a", desc: "Author of the dimension", assignments: [
     "P001-05 DeCarava ekphrastic", "P-SS0-06 Hughes window", "P-SS0-12 Bontemps letter",
     "P002-07 I Dream a World intertext", "P001-21 Found poem"
   ]},
   { id: 6, name: "Salem/Abyssinian", color: "#4a6a8a", desc: "Congregation and Powell Sunday", assignments: [
-    "P002-01 Sunday journal", "P002-02 Sermon close reading", "P002-10 Comparative geography",
+    "P002-01 Sunday journal", "P002-02 Close reading of the game sermon", "P002-10 Comparative geography",
     "P002-08 Youth March brief", "P002-15 Sunday mock-up", "P001-15 Hot Seat Powell"
   ]},
   { id: 7, name: "Roger-peer", color: "#6a8a4a", desc: "Boys on the street", assignments: [
@@ -513,8 +515,8 @@ const crossings = [
   { id: 1, name: "Friday Theresa Rally", hour: 1, threads: [1,3,4,7,8], desc: "King speaks. Ellington. Robinson. Curry heckling. VERIFIED." },
   { id: 2, name: "Saturday Blumstein's 3PM", hour: 21, threads: [3,4,8], desc: "Stabbing. Howard/Romano. Amsterdam News ad exec restrains Curry." },
   { id: 3, name: "Saturday 11PM East 128th", hour: 29, threads: [1,2], desc: "THE ENCOUNTER. Fixed event. All bookworms converge." },
-  { id: 4, name: "Sunday Abyssinian", hour: 39, threads: [2,6,8], desc: "Powell sermon PROBABLE. Congregation processes stabbing." },
-  { id: 5, name: "Monday Newsstand", hour: 60, threads: [1,7,8], desc: "King-recovery headline. Roger carries secret." },
+  { id: 4, name: "Sunday Abyssinian", hour: 39, threads: [2,6,8], desc: "9 a.m. is a game arrival marker. The optional service starts at 10 a.m. game time; the historical time and wording are not verified." },
+  { id: 5, name: "Monday Newsstand", hour: 60, threads: [1,7,8], desc: "Ask what the Monday newsstand has without naming an unverified issue." },
   { id: 6, name: "Hughes Workroom (any time)", hour: -1, threads: [5], desc: "Finding the dreamer. Dream-pop. Available anytime." }
 ];
 
@@ -670,6 +672,8 @@ function setTime(h) {
   renderTimeline();
   renderNPCs();
   renderMap();
+  renderTriggers();
+  selectBlock(state.selectedBlock);
   updateAmbient(h);
 }
 
@@ -680,11 +684,12 @@ function setLayer(l) {
   document.getElementById('layerA').setAttribute('aria-pressed', l === 'A' ? 'true' : 'false');
   document.getElementById('layerB').setAttribute('aria-pressed', l === 'B' ? 'true' : 'false');
   renderMap();
+  selectBlock(state.selectedBlock);
 }
 
 function formatHour(h) {
   const days = ['Fri','Sat','Sun','Mon'];
-  const dayIdx = Math.floor(h / 24);
+  const dayIdx = Math.floor((18 + h) / 24);
   const hourOfDay = (18 + h) % 24;
   const ampm = hourOfDay >= 12 ? 'PM' : 'AM';
   const h12 = hourOfDay === 0 ? 12 : hourOfDay > 12 ? hourOfDay - 12 : hourOfDay;
@@ -693,7 +698,7 @@ function formatHour(h) {
 
 function formatGameClock(h) {
   const days = ['FRIDAY','SATURDAY','SUNDAY','MONDAY'];
-  const dayIdx = Math.floor(h / 24);
+  const dayIdx = Math.floor((18 + h) / 24);
   const hourOfDay = (18 + h) % 24;
   const ampm = hourOfDay >= 12 ? 'PM' : 'AM';
   const h12 = hourOfDay === 0 ? 12 : hourOfDay > 12 ? hourOfDay - 12 : hourOfDay;
@@ -702,18 +707,17 @@ function formatGameClock(h) {
 
 function updateAmbient(h) {
   const bar = document.getElementById('ambientBar');
-  let radio = "WWRL 1600 AM";
+  let radio = "Hallway sounds. No station identified.";
   let apollo = "R&B Revue (specific bill unconfirmed)";
   let news = "";
   if (h < 21) news = "Pre-stabbing. King at Blumstein's book signing scheduled for 3 PM.";
-  else if (h === 21) news = "BREAKING: King stabbed at Blumstein's 3:20 PM. Letter opener. Harlem Hospital surgery.";
-  else if (h < 39) news = "King in recovery at Harlem Hospital. Sneeze away from death. Izola Ware Curry in custody.";
-  else if (h < 48) news = "Powell sermon addressed stabbing. Community processing. King stable.";
-  else news = "Monday. School opens. Weekend news still reverberating.";
+  else if (h === 21) news = "Later this hour: King is attacked at Blumstein’s and taken to Harlem Hospital.";
+  else if (h < 30) news = "King is at Harlem Hospital. News of the attack spreads; surgery takes place Saturday night.";
+  else if (h < 54) news = "Sunday reports describe King as recovering and still on the critical list. The optional Abyssinian scene is a game reconstruction.";
+  else news = "Monday. The weekend’s news can lead to a school inquiry. Verify any named issue or school event before using it as fact.";
 
   const hourOfDay = (18 + h) % 24;
-  if (hourOfDay >= 7 && hourOfDay < 19) radio = "WLIB 1190 AM · Hal Jackson (daytime) + WWRL 1600 AM";
-    else radio = "WWRL 1600 AM only (WLIB off-air, daytime-only station)";
+  if (hourOfDay >= 9 && hourOfDay < 18) radio = "WLIB 1190 AM is a plausible daytime station. No bulletin or host is confirmed for this hour.";
   if (hourOfDay >= 23 || hourOfDay < 10) apollo = "Apollo dark";
 
   bar.innerHTML = `
@@ -737,9 +741,11 @@ function showTool(code) {
 
 function selectBlock(id) {
   const b = blocks.find(x => x.id === id);
+  if (!b) return;
+  state.selectedBlock = id;
   document.getElementById('sceneTitle').textContent = `${b.street} · ${b.poi}`;
   const layerText = state.layer === 'A' && b.layer_a ? `Layer A overlay: ${b.layer_a} surfaces here.` : 'Layer B: historical 1958 Harlem. No literary overlay.';
-  document.getElementById('sceneDesc').textContent = `${formatGameClock(state.currentTime)}. ${b.poi}. ${layerText}`;
+  document.getElementById('sceneDesc').textContent = `${formatGameClock(state.currentTime)}. ${b.poi}. ${layerText}${id === '128th' && state.currentTime === 29 ? ' The encounter happens here.' : ''}`;
 }
 
 function toggleMet(id) { state.metNPCs.has(id) ? state.metNPCs.delete(id) : state.metNPCs.add(id); renderNPCs(); closeModalDirect(); }
@@ -811,9 +817,15 @@ renderDMTools();
 renderLog();
 </script>
 <script defer="" src="/js/theme.js?v=cl91"></script>
-<script src="/js/mandala.js?v=sha256-b2b5c4a61b06" defer></script>
-<script src="/js/indra.js?v=sha256-b2b5c4a61b06" defer></script>
+<script src="/js/mandala.js?v=sha256-89805d143332" defer></script>
+<script src="/js/indra.js?v=sha256-89805d143332" defer></script>
 <script defer="" src="/js/footer.js?v=20260805-predeploy-audit"></script>
 <script defer="" src="/js/site-keyboard-enhancements.js?v=20260725-audit45"></script>
+<!-- page-epigraph:start -->
+<figure class="page-epigraph" lang="en" data-page-epigraph="agency">
+  <blockquote cite="https://www.gutenberg.org/files/45109/45109-h/45109-h.htm">“There are things which are within our power, and there are things which are beyond our power.”</blockquote>
+  <figcaption>Epictetus · <a href="https://www.gutenberg.org/files/45109/45109-h/45109-h.htm"><cite>Enchiridion</cite>, 1, trans. Thomas Wentworth Higginson</a></figcaption>
+</figure>
+<!-- page-epigraph:end -->
 </body>
 </html>

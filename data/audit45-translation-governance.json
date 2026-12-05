@@ -1,0 +1,446 @@
+{
+  "schema": "seminar-schools-translation-governance-v1",
+  "release": "audit45",
+  "english_source_of_truth": true,
+  "organizer_text_policy": "preserve verbatim; mark source language; never silently translate",
+  "high_stakes_policy": "localized summaries remain visibly distinct from complete English detail and noindex until fully translated",
+  "routes": [
+    {
+      "route": "/leizu/fr/",
+      "locale": "fr",
+      "source": "leizu/index.html",
+      "source_sha256": "8d1e4be38255a8ade7e347f4370ca9570efc040830eec6b0c163759308705a05",
+      "status": "complete-owned-copy"
+    },
+    {
+      "route": "/leizu/zh-hant/",
+      "locale": "zh-Hant",
+      "source": "leizu/index.html",
+      "source_sha256": "8d1e4be38255a8ade7e347f4370ca9570efc040830eec6b0c163759308705a05",
+      "status": "complete-owned-copy"
+    },
+    {
+      "route": "/leizu/zh-hans/",
+      "locale": "zh-Hans",
+      "source": "leizu/index.html",
+      "source_sha256": "8d1e4be38255a8ade7e347f4370ca9570efc040830eec6b0c163759308705a05",
+      "status": "complete-owned-copy"
+    },
+    {
+      "route": "/leizu/fa/",
+      "locale": "fa",
+      "source": "leizu/index.html",
+      "source_sha256": "8d1e4be38255a8ade7e347f4370ca9570efc040830eec6b0c163759308705a05",
+      "status": "complete-owned-copy"
+    },
+    {
+      "route": "/leizu/fr/intake/",
+      "locale": "fr",
+      "source": "leizu/intake/index.html",
+      "source_sha256": "6265e955f32456d73155e8286af00d1f773d7370e105ce2dfecedf9f5d563115",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hant/intake/",
+      "locale": "zh-Hant",
+      "source": "leizu/intake/index.html",
+      "source_sha256": "6265e955f32456d73155e8286af00d1f773d7370e105ce2dfecedf9f5d563115",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hans/intake/",
+      "locale": "zh-Hans",
+      "source": "leizu/intake/index.html",
+      "source_sha256": "6265e955f32456d73155e8286af00d1f773d7370e105ce2dfecedf9f5d563115",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fa/intake/",
+      "locale": "fa",
+      "source": "leizu/intake/index.html",
+      "source_sha256": "6265e955f32456d73155e8286af00d1f773d7370e105ce2dfecedf9f5d563115",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fr/booking-success/",
+      "locale": "fr",
+      "source": "leizu/booking-success/index.html",
+      "source_sha256": "77c3d90a3a093996583d2427e455727ef6f017d00c462ee18aea57bac78abfbb",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hant/booking-success/",
+      "locale": "zh-Hant",
+      "source": "leizu/booking-success/index.html",
+      "source_sha256": "77c3d90a3a093996583d2427e455727ef6f017d00c462ee18aea57bac78abfbb",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hans/booking-success/",
+      "locale": "zh-Hans",
+      "source": "leizu/booking-success/index.html",
+      "source_sha256": "77c3d90a3a093996583d2427e455727ef6f017d00c462ee18aea57bac78abfbb",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fa/booking-success/",
+      "locale": "fa",
+      "source": "leizu/booking-success/index.html",
+      "source_sha256": "77c3d90a3a093996583d2427e455727ef6f017d00c462ee18aea57bac78abfbb",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fr/policies/",
+      "locale": "fr",
+      "source": "leizu/policies/index.html",
+      "source_sha256": "8c0b75722aef5559565e8dd12e185bd7b66cebf107860aefb3e33e36a928654e",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hant/policies/",
+      "locale": "zh-Hant",
+      "source": "leizu/policies/index.html",
+      "source_sha256": "8c0b75722aef5559565e8dd12e185bd7b66cebf107860aefb3e33e36a928654e",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hans/policies/",
+      "locale": "zh-Hans",
+      "source": "leizu/policies/index.html",
+      "source_sha256": "8c0b75722aef5559565e8dd12e185bd7b66cebf107860aefb3e33e36a928654e",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fa/policies/",
+      "locale": "fa",
+      "source": "leizu/policies/index.html",
+      "source_sha256": "8c0b75722aef5559565e8dd12e185bd7b66cebf107860aefb3e33e36a928654e",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fr/scholarship/",
+      "locale": "fr",
+      "source": "leizu/scholarship/index.html",
+      "source_sha256": "3d4a0a737ff65109ac755f88ec495a83a6f5b26e8bda6cdb0737306bff5cc0c8",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hant/scholarship/",
+      "locale": "zh-Hant",
+      "source": "leizu/scholarship/index.html",
+      "source_sha256": "3d4a0a737ff65109ac755f88ec495a83a6f5b26e8bda6cdb0737306bff5cc0c8",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hans/scholarship/",
+      "locale": "zh-Hans",
+      "source": "leizu/scholarship/index.html",
+      "source_sha256": "3d4a0a737ff65109ac755f88ec495a83a6f5b26e8bda6cdb0737306bff5cc0c8",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fa/scholarship/",
+      "locale": "fa",
+      "source": "leizu/scholarship/index.html",
+      "source_sha256": "3d4a0a737ff65109ac755f88ec495a83a6f5b26e8bda6cdb0737306bff5cc0c8",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fr/donate/",
+      "locale": "fr",
+      "source": "leizu/donate/index.html",
+      "source_sha256": "cd78f18a82fe4745516e40ee4b0daca27432e6880cf7ca5cd669288d0eb57df8",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hant/donate/",
+      "locale": "zh-Hant",
+      "source": "leizu/donate/index.html",
+      "source_sha256": "cd78f18a82fe4745516e40ee4b0daca27432e6880cf7ca5cd669288d0eb57df8",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hans/donate/",
+      "locale": "zh-Hans",
+      "source": "leizu/donate/index.html",
+      "source_sha256": "cd78f18a82fe4745516e40ee4b0daca27432e6880cf7ca5cd669288d0eb57df8",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fa/donate/",
+      "locale": "fa",
+      "source": "leizu/donate/index.html",
+      "source_sha256": "cd78f18a82fe4745516e40ee4b0daca27432e6880cf7ca5cd669288d0eb57df8",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fr/teach/",
+      "locale": "fr",
+      "source": "leizu/teach/index.html",
+      "source_sha256": "90fbcb7b1ca0a290edac40dea733319fd199a8b00f49f943100974472791d195",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hant/teach/",
+      "locale": "zh-Hant",
+      "source": "leizu/teach/index.html",
+      "source_sha256": "90fbcb7b1ca0a290edac40dea733319fd199a8b00f49f943100974472791d195",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hans/teach/",
+      "locale": "zh-Hans",
+      "source": "leizu/teach/index.html",
+      "source_sha256": "90fbcb7b1ca0a290edac40dea733319fd199a8b00f49f943100974472791d195",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fa/teach/",
+      "locale": "fa",
+      "source": "leizu/teach/index.html",
+      "source_sha256": "90fbcb7b1ca0a290edac40dea733319fd199a8b00f49f943100974472791d195",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fr/toronto-tutoring/",
+      "locale": "fr",
+      "source": "leizu/toronto-tutoring/index.html",
+      "source_sha256": "120eae768adb251e522af14772e46b1432972f39a55c62a65e956f870ae12cfa",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hant/toronto-tutoring/",
+      "locale": "zh-Hant",
+      "source": "leizu/toronto-tutoring/index.html",
+      "source_sha256": "120eae768adb251e522af14772e46b1432972f39a55c62a65e956f870ae12cfa",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hans/toronto-tutoring/",
+      "locale": "zh-Hans",
+      "source": "leizu/toronto-tutoring/index.html",
+      "source_sha256": "120eae768adb251e522af14772e46b1432972f39a55c62a65e956f870ae12cfa",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fa/toronto-tutoring/",
+      "locale": "fa",
+      "source": "leizu/toronto-tutoring/index.html",
+      "source_sha256": "120eae768adb251e522af14772e46b1432972f39a55c62a65e956f870ae12cfa",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fr/cloud/",
+      "locale": "fr",
+      "source": "leizu/cloud/index.html",
+      "source_sha256": "fa20105d634c483f024ed2eaed0645c68d67d0c32dbf9bb0efad5e5e4e29b30c",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hant/cloud/",
+      "locale": "zh-Hant",
+      "source": "leizu/cloud/index.html",
+      "source_sha256": "fa20105d634c483f024ed2eaed0645c68d67d0c32dbf9bb0efad5e5e4e29b30c",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hans/cloud/",
+      "locale": "zh-Hans",
+      "source": "leizu/cloud/index.html",
+      "source_sha256": "fa20105d634c483f024ed2eaed0645c68d67d0c32dbf9bb0efad5e5e4e29b30c",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fa/cloud/",
+      "locale": "fa",
+      "source": "leizu/cloud/index.html",
+      "source_sha256": "fa20105d634c483f024ed2eaed0645c68d67d0c32dbf9bb0efad5e5e4e29b30c",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fr/flyer/",
+      "locale": "fr",
+      "source": "leizu/flyer/index.html",
+      "source_sha256": "2f2169d63e139d1e163824882de6ad8fd09039f0acc5e1cf7d84eb1679086ac1",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hant/flyer/",
+      "locale": "zh-Hant",
+      "source": "leizu/flyer/index.html",
+      "source_sha256": "2f2169d63e139d1e163824882de6ad8fd09039f0acc5e1cf7d84eb1679086ac1",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/zh-hans/flyer/",
+      "locale": "zh-Hans",
+      "source": "leizu/flyer/index.html",
+      "source_sha256": "2f2169d63e139d1e163824882de6ad8fd09039f0acc5e1cf7d84eb1679086ac1",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route": "/leizu/fa/flyer/",
+      "locale": "fa",
+      "source": "leizu/flyer/index.html",
+      "source_sha256": "2f2169d63e139d1e163824882de6ad8fd09039f0acc5e1cf7d84eb1679086ac1",
+      "status": "localized-summary-english-detail"
+    },
+    {
+      "route_pattern": "/polymythseminars/fr/events/{event_id}/",
+      "locale": "fr-CA",
+      "source": "polymythseminars/events.json",
+      "source_sha256": "aa13079e6a39f349bc2bd27eb667f546266d197197013633e357866610c1c220",
+      "status": "localized-interface-source-verbatim",
+      "count": 2169,
+      "legacy_alias_count": 38
+    },
+    {
+      "route": "/polymythseminars/fr/",
+      "locale": "fr-CA",
+      "source": "polymythseminars/index.html",
+      "source_sha256": "293752706f8f0ffee88813034f359fe9d80e316d97c569cf548b826b1c6ba963",
+      "status": "complete-owned-interface"
+    },
+    {
+      "route": "/writingclub/fr/",
+      "locale": "fr-CA",
+      "source": "writingclub/index.html",
+      "source_sha256": "702887181a87665b92c5e6b52dec4e9aca558f02405385ac1d85fcdf7a6c5b61",
+      "status": "complete-owned-interface"
+    },
+    {
+      "route": "/writingkids/fr/",
+      "locale": "fr-CA",
+      "source": "writingkids/index.html",
+      "source_sha256": "ac3550cb2b6b55526089bfdaa28078982f0fc8418a3427649f9dc15050929f00",
+      "status": "complete-owned-interface"
+    },
+    {
+      "route": "/writingjuniors/fr/",
+      "locale": "fr-CA",
+      "source": "writingjuniors/index.html",
+      "source_sha256": "aa0d7f13cf62acaf741050efd664130fb2debe08814a7019ed15c2355e652642",
+      "status": "complete-owned-interface"
+    },
+    {
+      "route": "/writingteens/fr/",
+      "locale": "fr-CA",
+      "source": "writingteens/index.html",
+      "source_sha256": "3f0181e671e0048197ba3682001d5315bbbff745055fe00a3566da11b4b01fb8",
+      "status": "complete-owned-interface"
+    },
+    {
+      "route": "/writinggrads/fr/",
+      "locale": "fr-CA",
+      "source": "writinggrads/index.html",
+      "source_sha256": "d23b5fb25d9a24a39f19c3a2af381054e0c1f81b096039f55d6d43af30ba2840",
+      "status": "complete-owned-interface"
+    },
+    {
+      "route": "/university/fr/",
+      "locale": "fr-CA",
+      "source": "university/index.html",
+      "source_sha256": "c29c69c478ef74fed796fc073a7f16934386be26ff46eba077c865a063e19882",
+      "status": "complete-owned-interface"
+    },
+    {
+      "route": "/philosophy/fr/",
+      "locale": "fr-CA",
+      "source": "philosophy/index.html",
+      "source_sha256": "aa4fc23d7f72ed3af61a50b5c433b9fe1e620e574d21766b75c969ab646fda11",
+      "status": "complete-owned-interface"
+    },
+    {
+      "route": "/humanities/fr/",
+      "locale": "fr-CA",
+      "source": "humanities/index.html",
+      "source_sha256": "c8eda87ccf7cbee4af5fa4a55f803c17345dc3ab37da97a2e5b3eed08a87ae84",
+      "status": "complete-owned-interface"
+    },
+    {
+      "route": "/cfps/fr/",
+      "locale": "fr-CA",
+      "source": "cfps/index.html",
+      "source_sha256": "9c86c73ba6fcde649d4b06c957d8c6bf4b0457116811a9a38ff70968b8e057fd",
+      "status": "complete-owned-interface"
+    },
+    {
+      "route": "/lectures/fr/",
+      "locale": "fr-CA",
+      "source": "lectures/index.html",
+      "source_sha256": "65d9931f5d6754f6c17bb1ed3c60cea774307f69a625de12cfd8f6f6b8aedb91",
+      "status": "complete-owned-interface"
+    },
+    {
+      "route": "/fellowships/fr/",
+      "locale": "fr-CA",
+      "source": "fellowships/index.html",
+      "source_sha256": "8ff1eea4b1a8eaf679ac6296ab90ea1eb999ef4686dc9541dbed3ea47538160b",
+      "status": "complete-owned-interface"
+    },
+    {
+      "route": "/polymythseminars/fr/submit/",
+      "locale": "fr-CA",
+      "source": "polymythseminars/submit/index.html",
+      "source_sha256": "1f4936a4ad57e3717b1d51b2ab5e033f0fbaacf285f2ddd101cc1b189547dcfb",
+      "status": "complete-owned-copy"
+    },
+    {
+      "route": "/polymythseminars/fr/correct/",
+      "locale": "fr-CA",
+      "source": "polymythseminars/correct/index.html",
+      "source_sha256": "c52212e925d830b8a2f9a8217ea007e0c71a499fa21ea181707b202d01d07148",
+      "status": "complete-owned-copy"
+    },
+    {
+      "route": "/polymythseminars/fr/subscribe/",
+      "locale": "fr-CA",
+      "source": "polymythseminars/feeds/index.json",
+      "source_sha256": "e48e70e0383e93488751fe4a55ef12ef0c5f98a97a731ab801a8bea69092104f",
+      "status": "complete-owned-copy"
+    },
+    {
+      "route": "/saul/fr/",
+      "locale": "fr",
+      "source": "saul/index.html",
+      "source_sha256": "c5b33823033a9e2a7ef6ae6383a3e31d682dadfd26944a771fa79b49f5d434dd",
+      "status": "localized-career-archive"
+    },
+    {
+      "route": "/saul/zh-hant/",
+      "locale": "zh-Hant",
+      "source": "saul/index.html",
+      "source_sha256": "c5b33823033a9e2a7ef6ae6383a3e31d682dadfd26944a771fa79b49f5d434dd",
+      "status": "localized-career-archive"
+    },
+    {
+      "route": "/saul/zh-hans/",
+      "locale": "zh-Hans",
+      "source": "saul/index.html",
+      "source_sha256": "c5b33823033a9e2a7ef6ae6383a3e31d682dadfd26944a771fa79b49f5d434dd",
+      "status": "localized-career-archive"
+    },
+    {
+      "route": "/saul/fa/",
+      "locale": "fa",
+      "source": "saul/index.html",
+      "source_sha256": "c5b33823033a9e2a7ef6ae6383a3e31d682dadfd26944a771fa79b49f5d434dd",
+      "status": "localized-career-archive"
+    },
+    {
+      "route": "/bb/why/zh/",
+      "locale": "zh-Hans",
+      "source": "bb/why/index.html",
+      "source_sha256": "7e0ba0f57c9da82baddfa8709a98146da871358c8f90e42e33abce8aaf9552bf",
+      "status": "complete-owned-copy"
+    }
+  ],
+  "counts": {
+    "leizu_locales": 4,
+    "polymythcal_interface_locales": 2,
+    "polymythcal_event_routes_per_locale": 2169,
+    "polymythcal_french_legacy_alias_routes": 38,
+    "saul_archive_locales": 4,
+    "teacher_resources": 645
+  }
+}

@@ -57,7 +57,7 @@ const PUBLIC_DIRS = [
   '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bbinvite', 'bookwormcard', 'campaigns',
   'cfps', 'css', 'fellowships', 'florilegium', 'grammarlogic', 'humanities', 'img', 'js',
   'lectures', 'leizu', 'about', 'main', 'marginalia', 'nutrition', 'ohm-dome',
-  'philosophy', 'polymyth', 'polymythcal', 'polymythseminars', 'reviews',
+  'philosophy', 'polymyth', 'polymythcal', 'polymythpersonalitytest', 'polymythseminars', 'reviews',
   'polymythcommons', 'polymythlib', 'saul', 'seminars', 'sitemap', 'teacherresources', 'university',
   'writingclub', 'writinggrads', 'writingjuniors', 'writingkids', 'writingteens',
 ];

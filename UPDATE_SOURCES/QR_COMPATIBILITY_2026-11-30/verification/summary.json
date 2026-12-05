@@ -1,0 +1,36 @@
+{
+  "pdf_occurrences": 280,
+  "distinct_output_pdf_bytes": 252,
+  "changed_occurrences": 278,
+  "qr_only_pages_removed": 23,
+  "pages_added": 0,
+  "verified_digital": 280,
+  "failed_pdfs": 0,
+  "inaccessible_selected_pdfs": 0,
+  "inaccessible_containers": [
+    {
+      "path": "website/netlify/functions/tutoring-modules.enc",
+      "status": "encrypted-container-not-decoded",
+      "reason": "Existing MODULES_KEY is unavailable; original encrypted bundle retained. All 50 recovered private-source PDFs were repaired separately."
+    }
+  ],
+  "unexamined_older_release_revisions": [
+    "R03",
+    "R05",
+    "R10",
+    "R12",
+    "R15",
+    "R17"
+  ],
+  "account_wide_or_all_historical_coverage_claimed": false,
+  "physical_print_scan_verified": false,
+  "deployment_performed": false,
+  "fresh_bookworm_generator_contract": {
+    "pages": 22,
+    "fields": 57,
+    "existing_download_fields": 56,
+    "additional_source_field": "bb_priorityPreferences",
+    "legacy_field_count_check_preserved": true,
+    "installed_over_existing_downloads": false
+  }
+}

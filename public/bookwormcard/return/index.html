@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/js/theme-init.js?v=20260723-steady"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Return a Character Card | Bookworm Burrows</title>
+<meta name="description" content="Open a player’s character work, record reviewed abilities, and print a two-sided Bookworm Burrows character card.">
+<link rel="canonical" href="https://seminarschools.com/bookwormcard/return/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="return-card.css?v=20261130-tablet">
+<script defer src="/bookwormcard/save-reader.js"></script>
+<script defer src="/bbinvite/player-work.js?v=20261126"></script>
+<script defer src="/bookwormcard/vendor/pdf-lib.min.js"></script>
+<script defer src="/bookwormcard/play-card.js?v=20261130"></script>
+<script defer src="/bookwormcard/tablet-rules.js?v=20261130"></script>
+<script defer src="append-card-back.js?v=20261130"></script>
+<script defer src="tablet-review.js?v=20261130"></script>
+<script defer src="return-card.js?v=20261130"></script>
+<link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
+<link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=20260814-reader-word-integrity" data-site-wide-type-zoom="20260814-reader-word-integrity">
+<link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
+<link rel="stylesheet" href="/bookwormcard/matrix.css?v=1">
+<link rel="stylesheet" href="/css/seminar-schools-print-qr.css">
+<link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>
+</head>
+<body data-route-type="game-tool" data-geometry="indra-web" data-indra-intensity="0.200" data-indra-fade-source="route-register" data-geometry-role="relation movement" data-geometry-key="/bookwormcard/return/" data-geometry-seed="a01635da4ff9fbfb" data-geometry-register="expressive" data-geometry-profile="dual-field" data-geometry-motion-preset="flow" data-front-facing="general-audience">
+<div id="card-workbench">
+  <header class="masthead">
+    <nav aria-label="Bookworm Burrows"><a href="/bookwormcard/">Character creators</a><a href="/bookwormcard/tablet/">Tablet rubric</a><a href="/bb/">Bookworm Burrows</a><a href="/bbinvite/">First Letters</a><a href="/bookwormcard/pdf/">Printable editions</a></nav>
+    <h1>Return a character card</h1>
+    <p>Keep the player’s work. Give them the front for what they can do and the back for what they carry, discover and change.</p>
+  </header>
+  <main>
+    <section class="intake" aria-labelledby="intake-title">
+      <h2 id="intake-title">Open the player’s work</h2>
+      <label class="file-input">Choose a saved letter, filled PDF, guide record or text file
+        <input id="source-file" type="file" accept=".pdf,.json,.txt,application/pdf,application/json,text/plain">
+      </label>
+      <p>For handwriting or a scan, read the sheet and enter the player’s own words below. A file you open here stays on this device.</p>
+      <p><a id="view-source" href="#" target="_blank" rel="noopener" hidden>Open the submitted PDF</a></p>
+      <p id="import-status" role="status"></p>
+      <details id="player-notes"><summary>Read or paste the player’s full answers</summary>
+        <label for="source-text">Player’s words</label>
+        <textarea id="source-text" rows="8"></textarea>
+      </details>
+    </section>
+
+    <details class="intake">
+      <summary>I already have a card front</summary>
+      <p><a href="card-back.pdf?v=20261128-r11" download>Download the fillable Adventure Notes back</a> to print behind your current front or type into in a PDF reader. Save the filled copy to keep using it.</p>
+      <label class="file-input">Or choose your existing one-page A4 card PDF
+        <input id="existing-front" type="file" accept="application/pdf,.pdf">
+      </label>
+      <p id="append-status" role="status"></p>
+      <button id="append-back" type="button" disabled>Download front and back together</button>
+    </details>
+
+    <form id="guide-fields">
+      <details open>
+        <summary>Card front</summary>
+        <div class="input-grid">
+          <label>Character name <input name="character" type="text"></label>
+          <label>Form, class or role <input name="role" type="text"></label>
+          <label>Player name or nickname <input name="player" type="text"></label>
+          <label>Party or book <input name="party" type="text"></label>
+          <label>Assignment XP <input name="xp" type="text" inputmode="numeric"></label>
+          <label>Head-worms · current condition <input name="headworms" type="text"></label>
+          <div class="file-input"><label for="portrait-file">Player’s illustration</label><input id="portrait-file" type="file" accept="image/png,image/jpeg,image/webp"><button type="button" id="remove-portrait">Remove picture</button></div>
+          <div><button type="button" id="starting-condition">Use the new character’s starting condition</button></div>
+          <label>My line, sound or gesture <textarea name="signature" rows="2"></textarea></label>
+          <label>My purpose <textarea name="purpose" rows="2"></textarea></label>
+          <label>My current moves <textarea name="moves" rows="4"></textarea></label>
+          <label>My current limits <textarea name="limits" rows="4"></textarea></label>
+          <label>Someone or something important to me <textarea name="personal" rows="2"></textarea></label>
+          <label>A possible next writing challenge <textarea name="challenge" rows="2"></textarea></label>
+          <label>My last change and the writing that shows it <textarea name="review_change" rows="2"></textarea></label>
+          <label>Change date <input name="review_date" type="date"></label>
+          <label>Guide’s name or initials <input name="guide" type="text"></label>
+          <label>Character ID or version <input name="version" type="text"></label>
+        </div>
+      </details>
+      <details id="tablet-review">
+        <summary>Calculate scores with the tablet rubric</summary>
+        <p>Use the <a href="/bookwormcard/tablet/">tablet rubric</a> to record what the player demonstrated and how they wrote about it. The card calculates the scores from your review.</p>
+        <label class="file-input">Open an existing BB-RUBRIC-7.2 review
+          <input type="file" id="tablet-assessment-file" accept=".json,application/json">
+        </label>
+        <p id="tablet-file-name"></p>
+        <button type="button" id="clear-tablet-file">Enter a review here</button>
+        <div id="tablet-review-editor">
+          <p>For each ability, enter the evidence and choose the four writing bands. Use 0 when you reviewed the work and found no relevant evidence.</p>
+          <div id="tablet-abilities"></div>
+        </div>
+        <label>Guide’s name or initials <input id="tablet-reviewer" autocomplete="off"></label>
+        <label class="review-check"><input id="confirm-tablet-review" type="checkbox"> I reviewed the work and confirmed this assessment belongs to this character.</label>
+        <button type="button" id="apply-tablet-review">Calculate the eleven play scores</button>
+        <p id="tablet-review-status" role="status"></p>
+      </details>
+      <details>
+        <summary>Use scores already reviewed by a guide</summary>
+        <p>Enter the guide’s reviewed whole numbers and give a specific use or limit beside a score when it matters in play.</p>
+        <p><a href="/bookwormcard/tablet/">Open the Skill Tablet</a></p>
+        <div id="rating-inputs"></div>
+        <label class="review-check"><input name="reviewed" type="checkbox"> The guide reviewed all eleven ratings against the supplied work.</label>
+      </details>
+      <details>
+        <summary>Card back</summary>
+        <p>Fill what the player needs at the table. Leave space to write on the printed copy.</p>
+        <div id="inventory-inputs"></div>
+        <div class="input-grid">
+          <label>Current effects, conditions or things to remember <textarea name="effects" rows="3"></textarea></label>
+          <label>What I’m trying to do next <textarea name="next" rows="3"></textarea></label>
+          <label>What I want to remember <textarea name="notes" rows="4"></textarea></label>
+          <label>A change I want to try <textarea name="proposed" rows="3"></textarea></label>
+          <label>What I did or wrote that shows the change <textarea name="evidence" rows="3"></textarea></label>
+          <label>What my guide agreed changed <textarea name="accepted" rows="3"></textarea></label>
+          <label>Change agreed on <input name="upgrade_date" type="date"></label>
+          <label>Guide’s initials for the change <input name="upgrade_guide" type="text"></label>
+        </div>
+      </details>
+      <div class="return-controls">
+        <p id="card-status" role="status"></p>
+        <button class="primary" type="button" id="download-play-card">Download two-sided card</button>
+        <button type="button" id="print-card">Print both sides</button>
+        <button type="button" id="print-back">Print only the back</button>
+        <button type="button" id="save-record">Save guide record</button>
+        <p>Use A4 paper and flip on the long edge. Print to PDF to send the two pages as one file.</p>
+      </div>
+    </form>
+  </main>
+</div>
+
+<div id="card-preview" class="card-preview-qr" aria-label="Character card preview">
+  <section class="card-sheet card-front" aria-label="Card front">
+    <div class="card-frame">
+      <header class="card-header matrix-card-header"><div>
+        <p><strong>BOOKWORM BURROWS</strong><span data-value="party"></span></p>
+        <h2 data-value="character" data-empty="Character name"></h2>
+        <div class="role" data-value="role"></div>
+      </div><div class="ss-print-brand-pair ss-return-pair"><a class="matrix-stamp" href="/bookwormcard/"><img src="/bookwormcard/qr-ouroboros-indra.png" width="405" height="405" alt=""><span>Character creator</span></a></div></header>
+      <div class="card-top">
+        <div class="portrait-pane"><div id="portrait-output"><span>My portrait</span></div><h3>My line, sound or gesture</h3><div class="ruled voice" data-value="signature"></div></div>
+        <div id="ratings-output" aria-label="Current abilities"></div>
+      </div>
+      <div class="card-mid">
+        <div class="metadata">
+          <p><strong>Player</strong><span data-value="player"></span></p>
+          <p><strong>Assignment XP</strong><span data-value="xp"></span></p>
+        </div>
+        <div class="purpose">
+          <h3>My purpose</h3>
+          <p data-value="purpose"></p>
+          <p class="condition"><strong>Head-worms</strong> <span data-value="headworms"></span></p>
+        </div>
+      </div>
+      <div class="card-moves">
+        <div><h3 class="band">My current moves</h3><p data-value="moves"></p></div>
+        <div><h3 class="band">My current limits</h3><p data-value="limits"></p></div>
+      </div>
+      <div class="card-personal"><h3 class="band">Someone or something important to me</h3><div data-value="personal" class="ruled"></div></div>
+      <div class="card-writing"><h3 class="band">A possible next writing challenge</h3><div data-value="challenge" class="ruled"></div></div>
+      <div class="change">
+        <div><h3>Date</h3><div data-value="review_date" class="ruled"></div></div>
+        <div><h3>My change and the writing that shows it</h3><div data-value="review_change" class="ruled"></div></div>
+        <div><h3>Guide</h3><div data-value="guide" class="ruled"></div></div>
+      </div>
+      <footer class="card-footer"><div><strong>How are my stats scored? See the tablet.</strong><small data-value="version"></small></div><span id="review-label">Guide review needed</span></footer>
+    </div>
+  </section>
+
+  <section class="card-sheet card-back" aria-label="Card back">
+    <div class="card-frame">
+      <header class="card-header matrix-card-header"><div>
+        <p><strong>BOOKWORM BURROWS</strong><span>CARD BACK</span></p>
+        <h2>Adventure notes</h2>
+      </div><div class="ss-print-brand-pair ss-return-pair"><a class="matrix-stamp" href="/bookwormcard/"><img src="/bookwormcard/qr-ouroboros-indra.png" width="405" height="405" alt=""><span>Character creator</span></a></div></header>
+      <section class="card-notes">
+        <h3 class="band">What I want to remember</h3>
+        <p>Write or draw what happened and what changed. Add a date or a book and page when it helps.</p>
+        <div class="ruled" data-value="notes"></div>
+      </section>
+      <section>
+        <h3 class="band">My next move</h3><div class="ruled" data-value="next"></div>
+      </section>
+      <section>
+        <h3 class="band">Clues and questions</h3>
+        <div class="card-reminders">
+          <div><h3>What I found and where</h3><p>Add the place, page, or who told you.</p><div class="ruled"></div></div>
+          <div><h3>My guess or how I’d check</h3><div class="ruled"></div></div>
+        </div>
+      </section>
+      <div class="card-reminders">
+        <div><h3 class="band">People and promises</h3><p>Who can help? What did we agree to?</p><div class="ruled"></div></div>
+        <div><h3 class="band">What’s affecting me now</h3><p>How does it change what I can do? What ends it?</p><div class="ruled" data-value="effects"></div></div>
+      </div>
+      <section class="back-inventory">
+        <h3 class="band">What I’m carrying</h3>
+        <table><thead><tr><th scope="col">Item</th><th scope="col">What it helps me do</th><th scope="col">Amount and condition</th><th scope="col">Where it is or who has it</th></tr></thead><tbody id="inventory-output"></tbody></table>
+      </section>
+      <section class="card-upgrades">
+        <h3 class="band">How I might grow</h3>
+        <h3>What I want to learn or change</h3><div class="ruled proposal" data-value="proposed"></div>
+        <div class="approval-log">
+          <strong>Date and guide</strong><strong>What I did or wrote to show it</strong><strong>What my guide approved</strong>
+          <div><p>Date <span data-value="upgrade_date"></span></p><p>Guide <span data-value="upgrade_guide"></span></p></div>
+          <div class="ruled" data-value="evidence"></div><div class="ruled" data-value="accepted"></div>
+          <div><p>Date</p><p>Guide</p></div><div class="ruled"></div><div class="ruled"></div>
+        </div>
+      </section>
+      <footer class="card-footer"><strong>Keep this card with your character’s work.</strong><span>Side 2 · Adventure notes</span></footer>
+    </div>
+  </section>
+</div>
+<script src="/js/mandala.js?v=sha256-89805d143332" defer></script>
+<script src="/js/indra.js?v=sha256-89805d143332" defer></script>
+<!-- page-epigraph:start -->
+<figure class="page-epigraph" lang="en" data-page-epigraph="star">
+  <blockquote cite="https://www.gutenberg.org/files/1998/1998-h/1998-h.htm">“one must still have chaos in one, to give birth to a dancing star.”</blockquote>
+  <figcaption>Friedrich Nietzsche · <a href="https://www.gutenberg.org/files/1998/1998-h/1998-h.htm"><cite>Thus Spake Zarathustra</cite>, Prologue, §5, trans. Thomas Common</a></figcaption>
+</figure>
+<!-- page-epigraph:end -->
+</body>
+</html>

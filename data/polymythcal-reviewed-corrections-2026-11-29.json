@@ -1,0 +1,408 @@
+{
+  "reviewed_on": "2026-11-29",
+  "purpose": "Verify three November 30 writing submission listings against publisher rules and operating portal evidence. Preserve all event identities.",
+  "corrections": {
+    "patricia-grodd-poetry-prize-for-young-writers-2026": {
+      "description": "Submit by November 30, 2026 at 11:59 p.m. Eastern. The entry portal shows November 30; the rules say December 15. Use the earlier portal deadline. One unpublished poem, free, no simultaneous submissions. U.S. grades 10 and 11.",
+      "raw_excerpt": "",
+      "last_checked_at": "2026-11-29T11:56:13Z",
+      "date": "2026-11-30T23:59:59-05:00",
+      "date_precision": "exact",
+      "time_precision": "exact",
+      "venue": "Online",
+      "city": "Online",
+      "province": "",
+      "country": "International",
+      "corridor_zone": "online-global",
+      "source_language": "en-CA",
+      "source_languages": [
+        "en-CA"
+      ],
+      "source_language_method": "source-reviewed",
+      "destination_url": "https://thekenyonreview.submittable.com/submit/6852/the-patricia-grodd-poetry-prize-for-young-writers-open-only-to-high-school-sopho",
+      "destination_status": "official-event-page",
+      "destination_scope": "event",
+      "destination_kind": "detail",
+      "destination_evidence": "reviewed-override",
+      "decision_fields": {
+        "eligibility": "High school sophomore or junior (U.S. grades 10 and 11)",
+        "eligibility_fr": "10e ou 11e année du système américain",
+        "cost": "Free",
+        "cost_fr": "Gratuit",
+        "submission": "One unpublished poem, no simultaneous submission",
+        "submission_fr": "Un poème inédit, sans soumission simultanée",
+        "benefit": "Publication for winner and runners-up; workshop scholarship for winner",
+        "benefit_fr": "Publication des textes primés; bourse d’atelier pour la personne gagnante",
+        "deadline_precision": "Use November 30, 11:59 p.m. Eastern. The rules separately say December 15.",
+        "deadline_precision_fr": "Envoyez votre poème d’ici le 30 novembre 2026 à 23 h 59, heure de l’Est. Le portail affiche le 30 novembre; le règlement indique le 15 décembre. Respectez la date indiquée par le portail."
+      },
+      "field_evidence": [
+        {
+          "source_url": "https://thekenyonreview.submittable.com/submit/6852/the-patricia-grodd-poetry-prize-for-young-writers-open-only-to-high-school-sopho",
+          "source_name": "Kenyon Review submission portal",
+          "fields": [
+            "date",
+            "timezone",
+            "cost",
+            "submission"
+          ],
+          "checked_at": "2026-11-29T11:56:13Z",
+          "note": "The entry category shows November 30, 11:59 p.m. Eastern; the public machine-readable cutoff is 23:59:59. Use that date.",
+          "note_fr": "Envoyez votre poème d’ici le 30 novembre 2026 à 23 h 59, heure de l’Est. Le portail affiche le 30 novembre; le règlement indique le 15 décembre. Respectez la date indiquée par le portail."
+        },
+        {
+          "source_url": "https://kenyonreview.org/submit/patricia-grodd/",
+          "source_name": "Kenyon Review prize rules",
+          "fields": [
+            "date",
+            "eligibility",
+            "benefit"
+          ],
+          "checked_at": "2026-11-29T11:56:13Z",
+          "note": "The rules say December 15 at 11:59 p.m. Eastern, which conflicts with the operating category.",
+          "note_fr": "Le règlement donne le 15 décembre à 23 h 59, heure de l’Est, contrairement au portail."
+        }
+      ],
+      "source_notes": "Publisher rules and operational portal conflict. Use the public portal cutoff only. Rules list no geographic restriction; the scholarship may have separate terms.",
+      "deadline_confidence": "official-current-cycle"
+    },
+    "polyphony-fall-heritage-2026": {
+      "description": "Both contests list November 30. Fall is free for the first 200 entries, then $4; check the amount and currency at entry. The separate Heritage contest is free, for eligible Latinx or Native American high school writers aged 14–18, including First Nations, and may close at 200.",
+      "raw_excerpt": "",
+      "last_checked_at": "2026-11-29T11:56:13Z",
+      "decision_fields": {
+        "cost": "Fall: first 200 free, then $4. Heritage: free and may close at 200.",
+        "cost_fr": "Automne : 200 premières participations gratuites, puis 4 $. Patrimoine : gratuit, avec fermeture possible à 200 participations.",
+        "eligibility": "High school ages 14–18; the Heritage contest has additional identity requirements.",
+        "eligibility_fr": "Élèves de 14 à 18 ans; le concours Patrimoine comporte des critères d’identité supplémentaires."
+      },
+      "field_evidence": [
+        {
+          "source_url": "https://www.polyphonylit.org/submission-guidelines",
+          "source_name": "Polyphony Lit guidelines",
+          "fields": [
+            "date",
+            "cost",
+            "eligibility"
+          ],
+          "checked_at": "2026-11-29T11:56:13Z",
+          "note": "The Autumn and Heritage contests have separate caps and fee rules. No currency or free availability was verified.",
+          "note_fr": "Les règles de frais et de capacité diffèrent selon le concours. La devise et le nombre de places gratuites restantes ne sont pas confirmés."
+        },
+        {
+          "source_url": "https://polyphony.submittable.com/submit",
+          "source_name": "Polyphony Lit submission manager",
+          "fields": [
+            "lifecycle_status"
+          ],
+          "checked_at": "2026-11-29T11:56:13Z",
+          "note": "The public manager lists Fall Continued and a distinct Heritage card.",
+          "note_fr": "Le portail affiche une fiche Automne prolongé et une autre pour Patrimoine."
+        }
+      ]
+    },
+    "polyphony-general-fall-2026": {
+      "description": "Volume 22 general poetry and prose: free with editorial feedback, until November 30 or 200 submissions, whichever comes first. The public entry manager did not show an active general poetry or prose category when checked. Cover art and contests are separate.",
+      "raw_excerpt": "",
+      "last_checked_at": "2026-11-29T11:56:13Z",
+      "confirmation_status": "unconfirmed",
+      "decision_fields": {
+        "cost": "Free with feedback, if still accepting entries",
+        "cost_fr": "Gratuit, avec commentaires, si les soumissions sont encore acceptées",
+        "deadline_precision": "November 30 or 200 entries. Current general writing availability is unverified.",
+        "deadline_precision_fr": "Le 30 novembre ou 200 soumissions. L’ouverture actuelle des soumissions générales n’est pas confirmée."
+      },
+      "field_evidence": [
+        {
+          "source_url": "https://www.polyphonylit.org/submission-guidelines",
+          "source_name": "Polyphony Lit guidelines",
+          "fields": [
+            "date",
+            "cost"
+          ],
+          "checked_at": "2026-11-29T11:56:13Z",
+          "note": "General submissions are free with feedback; the window can close early at 200.",
+          "note_fr": "Les soumissions générales sont gratuites et reçoivent des commentaires. La période peut se terminer dès 200 soumissions."
+        },
+        {
+          "source_url": "https://polyphony.submittable.com/submit",
+          "source_name": "Polyphony Lit submission manager",
+          "fields": [
+            "lifecycle_status"
+          ],
+          "checked_at": "2026-11-29T11:56:13Z",
+          "note": "No active category for general fall poetry and prose was visible; capacity was not verified.",
+          "note_fr": "Aucune catégorie générale de poésie ou de prose pour l’automne n’était visible. Le nombre de places n’est pas confirmé."
+        }
+      ],
+      "qualification_reasons": [
+        "occurrence-unconfirmed"
+      ]
+    }
+  },
+  "identity_migrations": {},
+  "pre_correction_records": {
+    "patricia-grodd-poetry-prize-for-young-writers-2026": {
+      "date": "2026-11-30T23:59:00-05:00",
+      "end_date": null,
+      "title": "Patricia Grodd Poetry Prize for Young Writers",
+      "type": "contest",
+      "secondary_types": [],
+      "speaker_or_director": null,
+      "venue": "Poetry submission window, November 1 to 30. One unpublished poem. Open internationally, grades 10 and 11. Free. Winner publishes in The Kenyon Review and earns a Young Writers workshop scholarship.",
+      "source_url": "https://kenyonreview.org/submit/patricia-grodd/",
+      "source_id": "writing-competitions-2",
+      "description": "Poetry submission window, November 1 to 30. One unpublished poem. Open internationally, grades 10 and 11. Free. Winner publishes in The Kenyon Review and earns a Young Writers workshop scholarship.",
+      "age_band": "Youth, grades 10 to 11",
+      "parent_id": null,
+      "is_parent_festival": false,
+      "_src": "manual",
+      "review_status": "manual",
+      "confidence": 90,
+      "four_condition_test": {
+        "time_place": true,
+        "prepared_offering": true,
+        "substantive_engagement": true,
+        "intellectual_stake": true
+      },
+      "id": "patricia-grodd-poetry-prize-for-young-writers-2026",
+      "writing_bands": [
+        "teens",
+        "grads"
+      ],
+      "record_kind": "opportunity",
+      "date_precision": "date",
+      "time_precision": "not-applicable",
+      "source_quality": "official-or-institutional",
+      "first_seen_at": "2026-07-20T00:00:00-04:00",
+      "last_checked_at": "2026-07-20T00:00:00-04:00",
+      "lifecycle_status": "active",
+      "scraped_at": "2026-07-20T00:00:00-04:00",
+      "city": "Unknown",
+      "province": "Ontario",
+      "country": "Canada",
+      "corridor_zone": "unknown",
+      "timezone": "America/Toronto",
+      "confirmation_status": "unconfirmed",
+      "qualification_reasons": [
+        "occurrence-unconfirmed"
+      ],
+      "legacy_ids": [],
+      "identity_key": "d30728dd59c78201385b",
+      "missing_count": 0,
+      "source_language": "und",
+      "source_languages": [],
+      "source_language_review": "required",
+      "source_language_method": "not-yet-determined",
+      "destination_url": "https://kenyonreview.org/submit/patricia-grodd/",
+      "destination_status": "official-event-page",
+      "destination_scope": "event",
+      "destination_kind": "detail",
+      "destination_evidence": "specific-source-url"
+    },
+    "polyphony-fall-heritage-2026": {
+      "id": "polyphony-fall-heritage-2026",
+      "identity_key": "3800a9289abca12e76ea",
+      "date": "2026-11-30T00:00-05:00",
+      "end_date": null,
+      "title": "Polyphony Lit Fall and Latin/Native American Heritage contests",
+      "venue": "Online / organizer-defined",
+      "source_url": "https://www.polyphonylit.org/submission-guidelines",
+      "source_id": "polyphony-lit",
+      "type": "contest",
+      "speaker_or_director": "Polyphony Lit",
+      "attendance_confirmed": true,
+      "confidence": 96,
+      "four_condition_test": {
+        "time_place": false,
+        "prepared_offering": true,
+        "substantive_engagement": true,
+        "intellectual_stake": true
+      },
+      "raw_excerpt": "Fall and heritage-month contest deadline.",
+      "scraped_at": "2026-08-13T00:00:00-04:00",
+      "review_status": "manual",
+      "marginalia_url": null,
+      "secondary_types": [],
+      "parent_id": "polyphony-lit-2026-2027-parent",
+      "is_parent_festival": false,
+      "age_band": "Ages 14–18 worldwide",
+      "description": "Fall and heritage-month contest deadline.",
+      "_src": "manual-polymythcal-comprehensive-2026-08-13",
+      "record_kind": "opportunity",
+      "date_precision": "date",
+      "time_precision": "not-applicable",
+      "source_quality": "official-or-institutional",
+      "source_language": "en-CA",
+      "platform_adapter": "manual",
+      "first_seen_at": "2026-08-13T00:00:00-04:00",
+      "last_checked_at": "2026-08-13T00:00:00-04:00",
+      "lifecycle_status": "active",
+      "city": "Online",
+      "province": "",
+      "country": "International",
+      "corridor_zone": "online-global",
+      "timezone": "America/Toronto",
+      "confirmation_status": "confirmed",
+      "qualification_reasons": [],
+      "legacy_ids": [],
+      "missing_count": 0,
+      "writing_bands": [
+        "teens",
+        "grads"
+      ],
+      "academic_bands": [
+        "humanities"
+      ],
+      "subjects": [
+        "English",
+        "writing",
+        "literature"
+      ],
+      "genres": [
+        "creative writing"
+      ],
+      "opportunity_kind": "youth literary submission",
+      "deadline_confidence": "official-current-cycle",
+      "source_notes": "Official or organizer-controlled source reviewed in the Set 1-English research pass; imported 2026-08-13.",
+      "topics": [
+        "writing",
+        "literature"
+      ],
+      "organizer": "Polyphony Lit",
+      "research_id": "manual-polymythcal-comprehensive-2026-08-13:polyphony-fall-heritage-2026",
+      "research_source_ref": "1-English",
+      "research_priority": "comprehensive-set-import",
+      "research_registry_status": "included",
+      "source_name": "Polyphony Lit",
+      "source_languages": [
+        "en-CA"
+      ],
+      "source_language_method": "source-declared",
+      "entry_family": "opportunity",
+      "previous_dates": [],
+      "age_range": {
+        "min": 14,
+        "max": 18
+      },
+      "research_batch": "manual-polymythcal-comprehensive-2026-08-13",
+      "_upsert_batches": [
+        "manual-polymythcal-comprehensive-2026-08-13"
+      ],
+      "destination_url": "https://www.polyphonylit.org/submission-guidelines",
+      "destination_status": "official-series-page",
+      "destination_scope": "series",
+      "destination_kind": "detail",
+      "destination_evidence": "reviewed-override"
+    },
+    "polyphony-general-fall-2026": {
+      "id": "polyphony-general-fall-2026",
+      "identity_key": "c28612d6f65e0d4932b1",
+      "date": "2026-11-30T00:00-05:00",
+      "end_date": null,
+      "title": "Polyphony Lit general submissions — fall window",
+      "venue": "Online / organizer-defined",
+      "source_url": "https://www.polyphonylit.org/submission-guidelines",
+      "source_id": "polyphony-lit",
+      "type": "contest",
+      "speaker_or_director": "Polyphony Lit",
+      "attendance_confirmed": true,
+      "confidence": 96,
+      "four_condition_test": {
+        "time_place": false,
+        "prepared_offering": true,
+        "substantive_engagement": true,
+        "intellectual_stake": true
+      },
+      "raw_excerpt": "General submissions run October 1–November 30.",
+      "scraped_at": "2026-08-13T00:00:00-04:00",
+      "review_status": "manual",
+      "marginalia_url": null,
+      "secondary_types": [],
+      "parent_id": "polyphony-lit-2026-2027-parent",
+      "is_parent_festival": false,
+      "age_band": "Ages 14–18 worldwide",
+      "description": "General submissions run October 1–November 30.",
+      "_src": "manual-polymythcal-comprehensive-2026-08-13",
+      "record_kind": "opportunity",
+      "date_precision": "date",
+      "time_precision": "not-applicable",
+      "source_quality": "official-or-institutional",
+      "source_language": "en-CA",
+      "platform_adapter": "manual",
+      "first_seen_at": "2026-08-13T00:00:00-04:00",
+      "last_checked_at": "2026-08-13T00:00:00-04:00",
+      "lifecycle_status": "active",
+      "city": "Online",
+      "province": "",
+      "country": "International",
+      "corridor_zone": "online-global",
+      "timezone": "America/Toronto",
+      "confirmation_status": "confirmed",
+      "qualification_reasons": [],
+      "legacy_ids": [],
+      "missing_count": 0,
+      "writing_bands": [
+        "teens",
+        "grads"
+      ],
+      "academic_bands": [
+        "humanities"
+      ],
+      "subjects": [
+        "English",
+        "writing",
+        "literature"
+      ],
+      "genres": [
+        "creative writing"
+      ],
+      "opportunity_kind": "youth literary submission",
+      "deadline_confidence": "official-current-cycle",
+      "source_notes": "Official or organizer-controlled source reviewed in the Set 1-English research pass; imported 2026-08-13.",
+      "topics": [
+        "writing",
+        "literature"
+      ],
+      "organizer": "Polyphony Lit",
+      "research_id": "manual-polymythcal-comprehensive-2026-08-13:polyphony-general-fall-2026",
+      "research_source_ref": "1-English",
+      "research_priority": "comprehensive-set-import",
+      "research_registry_status": "included",
+      "source_name": "Polyphony Lit",
+      "source_languages": [
+        "en-CA"
+      ],
+      "source_language_method": "source-declared",
+      "entry_family": "opportunity",
+      "previous_dates": [],
+      "age_range": {
+        "min": 14,
+        "max": 18
+      },
+      "research_batch": "manual-polymythcal-comprehensive-2026-08-13",
+      "_upsert_batches": [
+        "manual-polymythcal-comprehensive-2026-08-13"
+      ],
+      "destination_url": "https://www.polyphonylit.org/submission-guidelines",
+      "destination_status": "official-series-page",
+      "destination_scope": "series",
+      "destination_kind": "detail",
+      "destination_evidence": "reviewed-override"
+    }
+  },
+  "sources": {
+    "patricia-grodd-poetry-prize-for-young-writers-2026": [
+      "https://thekenyonreview.submittable.com/submit/6852/the-patricia-grodd-poetry-prize-for-young-writers-open-only-to-high-school-sopho",
+      "https://kenyonreview.org/submit/patricia-grodd/"
+    ],
+    "polyphony-fall-heritage-2026": [
+      "https://www.polyphonylit.org/submission-guidelines",
+      "https://polyphony.submittable.com/submit"
+    ],
+    "polyphony-general-fall-2026": [
+      "https://www.polyphonylit.org/submission-guidelines",
+      "https://polyphony.submittable.com/submit"
+    ]
+  }
+}

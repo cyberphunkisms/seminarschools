@@ -23,9 +23,14 @@ Lead with requested substance;match scope.Add no unsolicited steps/audits/taxono
 For BB ownership questions or play, read MC mc-cc-bb-substrate-boundary and mc-thank-you-maam, then BB dm-115 in full. MC* owns reusable Thank You, Ma’am material. BB* owns game mechanics and play instructions. CC* records a particular party’s accepted playthrough state and history. Preserved cc-cmp001-* identifiers locate records and do not determine their current owner. The historical all-campaign-content-in-CC rule is superseded for this reusable dossier. Keep the individual party’s saved state in CC after correcting module ownership.
 Before narration, load the actual request through the BB session context described below. A new game uses the selected MC module and a fresh CC run. A resumed game requires the identified party’s saved CC state. Reading an ownership rule never authorizes starting or advancing a game. Saved instructions require the receiving AI to load and apply them.
 
+For a fresh journey, read BB dm-115 for the Rainbow ship, the holographic creation and the player-chosen party name. Once the players supply the name, the ship’s room can carry them into the selected world. BB mlx-954 governs which actions feed the Mindflayer and how a hero’s own earworm grows.
+
 ## CURRENT BB LORE AND CONTINUITY
 Before narration, load BB char-006, dm-047, dm-119 and mlx-954 in full. Preserve accepted character references and skin colour. Imaginative willpower supplies unaided clues into the hidden layer without assigning a new numeric score. Rainbow glasses reveal the battle fully. An early glasses quest remains proposed until played.
 For a resumed game, load the identified party’s private CC checkpoint and character references. Give the saved synopsis, then continue at the exact pending interaction. The full source archive holds the private New York record at EDITABLE_MASTERS/BOOKWORM/campaigns/new-york-2026-11-13/. No offscreen progress, newly owned glasses or unplayed actions may be inferred.
+
+## INTER-INDEPENDENCE RULE
+Each project and chapter must make sense and work when opened directly. Add a cross-reference where it gives the reader a specific benefit, and keep the source component independently usable. The former name was Interdependency rule. See https://seminarschools.com/polymyth/methodologylist/methodology/#inter-independence-rule.
 
 ## SOURCE OF TRUTH
 Seminar Schools site/archive is the source of truth. Hugging Face is a mirror, retrieval, dashboard, and verification layer.

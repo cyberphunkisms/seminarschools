@@ -1,0 +1,159 @@
+#student-start-card {
+  max-width: 55rem;
+  margin: 1.65rem auto 1rem;
+  padding: 1rem 1.25rem;
+  text-shadow: none;
+}
+#student-start-card h1 { margin: .5rem 0 .3rem; font-size: clamp(1.65rem, 5vw, 2.35rem); line-height: 1.1; }
+#student-start-card details { margin-top: .85rem; }
+#student-start-card details p { max-width: 60ch; }
+#student-start-card summary, #workshop-play-details summary { cursor: pointer; padding: .3rem 0; }
+.workshop-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .7rem; }
+.workshop-actions[hidden], #workshop-review[hidden], #touch-bar[hidden], #input-area[hidden] { display: none !important; }
+.workshop-actions button, .workshop-actions a, #workshop-help button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem .68rem;
+  font: inherit;
+  line-height: 1.15;
+  text-align: left;
+  text-shadow: none;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--fg-dim);
+  border-radius: .24rem;
+}
+button, summary { cursor: pointer; }
+.workshop-actions button:hover, .workshop-actions a:hover, #workshop-help button:hover {
+  background: color-mix(in srgb, var(--fg) 11%, var(--bg)); color: var(--fg);
+}
+#start-wormcard, #download-workshop-card { border-color: var(--fg); font-weight: 700; }
+.workshop-actions button:disabled, #touch-bar .tb-btn:disabled { opacity: .55; cursor: default; }
+#student-start-card [hidden] { display: none; }
+#workshop-storage-status:empty, #workshop-card-status:empty { display: none; }
+#workshop-print-menu {
+  margin: auto;
+  padding: 1rem;
+  width: min(94vw, 27rem);
+  max-height: 85svh;
+  background: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--fg-dim);
+}
+#workshop-print-menu::backdrop { background: #06030be0; }
+#workshop-print-menu p { margin: .45rem 0 .8rem; }
+#workshop-print-menu button, #workshop-print-menu a { border-color: var(--fg-dim); }
+#workshop-review { order: 2; overflow-wrap: anywhere; padding: .75rem 0; border-top: 1px solid var(--fg-dim); text-shadow: none; }
+#workshop-review p { margin: .4rem 0 .7rem; max-width: 65ch; }
+#workshop-edit-panel { order: 2; padding-block: .65rem; }
+#input-area { order: 3; }
+#workshop-play-details { margin-top: .65rem; }
+.workshop-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem .8rem; }
+.workshop-fields input, .workshop-fields textarea, #workshop-edit-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: .3rem .4rem;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--fg-dim);
+}
+#workshop-edit-field { width: auto; max-width: 100%; }
+.workshop-fields input[type=file] { font-size: .85rem; }
+#touch-bar .tb-btn { text-transform: none; letter-spacing: 0; }
+#touch-bar .tb-enter { flex: 1 1 auto; }
+#toggles button, #toggles a, #legend-toggle { min-width: 44px; min-height: 44px; }
+#toggles :focus-visible, #touch-bar :focus-visible, .workshop-actions :focus-visible, #workshop-review :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+#menu .menu-item { min-height: 44px; align-content: center; }
+body.bypass-mode #toggles, body.bypass-mode .preview, body.bypass-mode .header, body.bypass-mode .keys-hint { visibility: hidden; }
+body.bypass-mode .layout { min-height: 0; height: auto; }
+body.bypass-mode .terminal { min-height: 0; height: auto; padding: .3rem 1.25rem; }
+body.bypass-mode .bookwormcard-reader-intro { display: none; }
+body.workshop-reviewing .terminal { overflow-y: auto; padding-bottom: 4.25rem; }
+body.workshop-reviewing #chat { flex: 0 1 26vh; min-height: 4.5rem; }
+body.light-mode.contrast {
+  --bg: #fff;
+  --fg: #1a1a1a;
+  --fg-dim: #333;
+  --fg-darker: #505050;
+  --accent: #4a2171;
+  --danger: #98132b;
+}
+.workshop-line-in { animation: workshop-line-in 150ms ease-out both; }
+@keyframes workshop-line-in { from { opacity: .45; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .workshop-line-in { animation: none; }
+}
+@media (max-width: 900px) {
+  body.bypass-mode { overflow-y: auto; }
+  #student-start-card { margin: .5rem; padding: .75rem; }
+  body.workshop-reviewing .terminal { padding-bottom: 1rem; }
+}
+@media (max-width: 440px) {
+  .workshop-fields { grid-template-columns: 1fr; }
+}
+@media print {
+  #workshop-review, #workshop-edit-panel, #workshop-print-menu { display: none !important; }
+}
+
+body:not(.light-mode):not(.contrast) {
+  --fg: #f0ddf3;
+  --fg-dim: #d3b5df;
+  --fg-darker: #aa90ba;
+  --accent: #e8bbff;
+  --danger: #ff9caa;
+  --glow: none;
+}
+body.light-mode:not(.contrast) { --fg-darker: #586448; }
+#student-start-card {
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  padding: clamp(.85rem, 3vw, 1.75rem);
+  background: var(--bg);
+}
+#student-start-card h1 { font: 650 clamp(1.85rem, 6vw, 3rem)/1.1 Georgia, serif; color: var(--fg); }
+#student-start-card > p { max-width: 54ch; margin: .65rem 0 1.05rem; }
+#student-start-card nav a { border-color: transparent; padding-inline: 0; margin-right: .55rem; }
+#workshop-entry-actions { margin-bottom: .6rem; }
+#start-wormcard, #download-workshop-card, #touch-bar .tb-enter {
+  color: var(--bg);
+  background: var(--fg);
+  border-color: var(--fg);
+  text-shadow: none;
+}
+#start-wormcard:hover, #download-workshop-card:hover, #touch-bar .tb-enter:hover {
+  color: var(--bg);
+  background: color-mix(in srgb, var(--fg) 90%, var(--bg));
+}
+#workshop-animal-picker { margin-block: .7rem; }
+#workshop-animal-picker select {
+  min-height: 44px;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--fg-darker);
+  border-radius: .28rem;
+  padding-inline: .35rem;
+  font: inherit;
+}
+#workshop-animal-picker select:focus-visible, #prompt-line:focus-within {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+#prompt-line { border: 1px solid var(--fg-darker); border-radius: .3rem; padding: .4rem .55rem; }
+#user-input { min-height: 34px; width: 100%; caret-color: currentColor; text-shadow: none; }
+#cursor-block { display: none; }
+#touch-bar .tb-btn, .workshop-actions button, .workshop-actions a { border-radius: .28rem; }
+#touch-bar .tb-btn:not(.tb-enter) { color: var(--fg); background: var(--bg); border-color: var(--fg-darker); }
+#touch-bar .tb-btn:not(.tb-enter):hover { background: color-mix(in srgb, var(--fg) 12%, var(--bg)); }
+#touch-bar .tb-enter { flex: 1.35 1 auto; }
+#touch-bar .tb-back { border-style: solid; }
+#touch-bar .tb-btn[hidden], #workshop-pending[hidden] { display: none; }
+#workshop-pending { margin-block: .65rem; padding: .45rem .65rem; border: 1px solid var(--fg-darker); border-radius: .28rem; }
+#workshop-pending p { margin: 0; }
+.header .progress-dots { color: var(--fg); background: var(--bg); text-shadow: none; }
+@media (max-width: 900px) {
+  #input-area { padding-bottom: 1.25rem; }
+}

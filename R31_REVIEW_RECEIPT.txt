@@ -1,0 +1,15 @@
+R31 complete private package. Nothing published.
+
+R28 full rollback
+https://chatgpt.com/library?file_id=libfile_fde3_f-5a48ff17e54081918e27688e971b8100_5304b56f0d00819184fb40e21a34907d&account_id=personal
+SHA-256 cd55322d1f1210c5bbd333e12a13a76348f2cfb078713b2c6408f257a7256fc5
+
+R29 protected source
+https://chatgpt.com/library?file_id=libfile_fde3_f-c8d611ccd4608191911125887987b1bf_5304b56f0d00819184fb40e21a34907d&account_id=personal
+SHA-256 0f46a7d17e07da6c4ad388d5127832eb346fbfff72dc260dcaa7933097899e7a
+
+R30 protected source
+https://chatgpt.com/library?file_id=libfile_fde3_f-42314f7ca1588191a750f011428357b1_5304b56f0d00819184fb40e21a34907d&account_id=personal
+SHA-256 0bfc7ae38bfbf19e0fbf45f78f7943d3d7b53de83095c01c4352bb46159286f1
+
+R31 changed only the Bookworm generator, the Bookworm provenance reader, the package manifest, the release notes and the private teaching source. Verified the source installers, protected routes with isolated dummy settings, simulated Docs export, and the before/after staging regression fixture. The test verifies the source labels after opening the reveal and 24 deferred anchors before opening, with Ran and Denote retained. The current Bookworm session (85) and ownership (22) checks passed. A separate historical preservation suite references a missing R28 predecessor fixture and could not run to completion. Actual browser, phone and print trials, production sealing, real Google authorization, and checkout contract reconciliation are separate. Latest content was not exposed to the public build.

@@ -673,6 +673,7 @@ function classifyPlace(event) {
   if (/\b(online|virtual|zoom|global)\b/.test(combined) || event.corridor_zone === 'online-global') return 'online';
   // Cambridge also names cities outside Ontario; the venue must disambiguate.
   if (missingCity && /\bcambridge\b/.test(venue) && !/\b(ontario|canada)\b/.test(venue)) return 'other';
+  if (declaredCity === 'oshawa' && normalizeSearchText(event.province) === 'ontario') return 'toronto-gta';
   if (['toronto', 'mississauga', 'brampton', 'markham', 'vaughan', 'oakville', 'richmond hill'].some(value => city.includes(value))) return 'toronto-gta';
   if (['hamilton', 'burlington'].some(value => city.includes(value))) return 'hamilton';
   if (['guelph', 'waterloo', 'kitchener', 'cambridge'].some(value => city.includes(value))) return 'guelph-waterloo';

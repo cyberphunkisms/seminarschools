@@ -1,0 +1,43 @@
+participant,visit,position,item_id,condition,wording,first_option,choice,reason,appeal_first,appeal_second,opportunity,recent_example,reviewer_1,reviewer_2,setting,stress,company,decision_context,choice_basis,evidence_group
+Maguire,1,1,EI01A,1,A,A,1,He goes to MJ on the class trip to ask for a picture. Having a purpose gives him an opening even with visible hesitation. [M1],3,4,,,,,,,,civilian,analyst,raimi-solo
+Maguire,2,1,EI01A,1,A,A,unsure,The elevator exchange is with a stranger. It gives no direct comparison for greeting someone he has met before. [M2],,,,,,,,,,spider-man,analyst,raimi-solo
+Maguire,1,2,EI01B,0,A,A,2,Harry makes the introduction to Octavius. Peter readily engages after the opening has been made. This is an analogy for receiving an introduction. [M2],2,4,,,,,,,,civilian,analyst,raimi-solo
+Maguire,2,2,EI01B,0,A,A,2,The other rider starts the elevator conversation and Spider-Man responds. A shared volunteer task might change who starts. [M2b],2,4,,,,,,,,spider-man,analyst,raimi-solo
+Maguire,1,3,EI02A,0,A,A,1,He eventually volunteers specific details to Aunt May about his decision preceding Ben's death. Trust and time to prepare matter. [M2],3,4,,,,,,,,civilian,analyst,raimi-solo
+Maguire,2,3,EI02A,0,A,A,unsure,"An anonymous costume conversation and the exchange with Otto do not establish what reaction he would share with a trusted colleague. [M2,M2b]",,,,,,,,,,spider-man,analyst,raimi-solo
+Maguire,1,4,EI04A,1,A,A,2,He has already developed ideas about fusion before the meeting with Octavius. The visit also shows willingness to discuss those ideas once invited. [M2],3,4,,,,,,,,civilian,analyst,raimi-solo
+Maguire,2,4,EI04A,1,A,A,unsure,He appeals to Otto when both are present at the reactor. There is little freedom to choose a quiet first pass in that situation. [M2],,,,,,,,,,spider-man,analyst,raimi-solo
+Maguire,1,5,SN04A,0,A,A,unsure,Technical expertise in the conversation with Otto gives no clear choice between prior attempts and a current model. [M2],,,,,,,,,,civilian,analyst,raimi-solo
+Maguire,2,5,SN04A,0,A,A,unsure,He acts on the reactor failure with Otto. The scene supplies no comparable past attempts and does not isolate which source he uses first. [M2],,,,,,,,,,spider-man,analyst,raimi-solo
+Maguire,1,6,TF02A,1,A,A,unsure,The personal scenes used here offer no comparable choice between priority order and someone else's serious hardship. [M2],,,,,,,,,,civilian,analyst,raimi-solo
+Maguire,2,6,TF02A,1,A,A,2,Learning about Marko's family and remorse prompts a change of judgment. Applying it to a priority queue is a tentative analogue. [M3],3,4,,,,,,,,spider-man,analyst,raimi-solo
+Maguire,1,7,JP01A,1,A,A,unsure,Missed deadlines show competing obligations. Freedom to choose the work order before a handoff remains unclear. [M2],,,,,,,,,,civilian,analyst,raimi-solo
+Maguire,2,7,JP01A,1,A,A,unsure,The train rescue shows reacting under immediate hazard. The choice to set an advance work order was unavailable. [M2],,,,,,,,,,spider-man,analyst,raimi-solo
+Garfield,1,1,EI01A,1,A,A,1,He puts forward the idea of meeting Gwen even through an awkward exchange. The choice to make the first move can coexist with discomfort. [G1],3,4,,,,,,,,civilian,analyst,webb-solo
+Garfield,2,1,EI01A,1,A,A,1,He volunteers reassurance while helping the boy on the bridge. Making contact when someone might welcome it is an analogy with an urgent purpose. [G3],5,2,,,,,,,,spider-man,analyst,webb-solo
+Garfield,1,2,EI01B,0,A,A,1,He goes to Connors and makes a connection himself when he has a joint scientific question. [G2],4,3,,,,,,,,civilian,analyst,webb-solo
+Garfield,2,2,EI01B,0,A,A,depends,The bridge episode supports taking initiative to help. It leaves optional introductions to a new teammate open. [G3],,,,,,,,,,spider-man,analyst,webb-solo
+Garfield,1,3,EI02A,0,A,A,1,In private with Gwen he shares what went wrong with Connors and his part in it. Her relationship to the incident matters. [G2],4,3,,,,,,,,civilian,analyst,webb-solo
+Garfield,2,3,EI02A,0,A,A,unsure,His most detailed solo-film disclosures are to Gwen while the personal and superhero roles overlap. [G2],,,,,,,,,,spider-man,analyst,webb-solo
+Garfield,1,4,EI04A,1,A,A,2,He works through his father's material before consulting Connors. Voluntarily doing some thinking alone comes before the shared work. [G2],3,5,,,,,,,,civilian,analyst,webb-solo
+Garfield,2,4,EI04A,1,A,A,1,He seeks Gwen's help with an antidote while working on the Lizard problem. The emergency and her expertise could account for consulting immediately. [G2],4,3,,,,,,,,spider-man,analyst,webb-solo
+Garfield,1,5,SN04A,0,A,A,2,He brings a causal algorithm to Connors's experiments rather than relying exclusively on previous attempts. The wording transfer is indirect. [G2],3,5,,,,,,,,civilian,analyst,webb-solo
+Garfield,2,5,SN04A,0,A,A,2,When looking for a response to Connors he reasons from what the process does. This remains indirect evidence for how he would compare model and precedent. [G2],4,4,,,,,,,,spider-man,analyst,webb-solo
+Garfield,1,6,TF02A,1,A,A,unsure,"When Harry asks for help, the possible harm of the proposed treatment competes with Harry's desperation. There is no priority queue here. [G4]",,,,,,,,,,civilian,analyst,webb-solo
+Garfield,2,6,TF02A,1,A,A,2,He adapts his approach to one frightened child in a rescue. That gives a weak analogue for accommodating a person's hardship. [G3],3,4,,,,,,,,spider-man,analyst,webb-solo
+Garfield,1,7,JP01A,1,A,A,2,His investigation follows discoveries from his father's research. The scene does not establish the same schedule preference when someone requires a handoff. [G2],3,4,,,,,,,,civilian,analyst,webb-solo
+Garfield,2,7,JP01A,1,A,A,depends,Gwen and Peter divide urgent work on the antidote. The number of steps settled in advance is unclear. [G2],,,,,,,,,,spider-man,analyst,webb-solo
+Holland,1,1,EI01A,1,A,A,1,He asks Liz to the dance during a conversation he helps start and extend. Hesitation does not erase the initiative of asking. [H1],4,3,,,,,,,,civilian,analyst,holland-solo
+Holland,2,1,EI01A,1,A,A,1,He decides to contact Aaron as Spider-Man and opens the conversation. Getting information gives the interaction a clear purpose. [H2],4,2,,,,,,,,spider-man,analyst,holland-solo
+Holland,1,2,EI01B,0,A,A,depends,"He enlists Ned, an existing friend. His comfort taking the first turn with a completely new teammate is less clear. [H1]",,,,,,,,,,civilian,analyst,holland-solo
+Holland,2,2,EI01B,0,A,A,1,He introduces his connection to Peter during the exchange with Aaron. This is a goal-directed encounter with a less familiar person. [H2],4,3,,,,,,,,spider-man,analyst,holland-solo
+Holland,1,3,EI02A,0,A,A,1,He tells Ned the details of how he wants to approach MJ. There is comparative evidence for volunteering details to a trusted friend. [H3],5,3,,,,,,,,civilian,analyst,holland-solo
+Holland,2,3,EI02A,0,A,A,1,He tells Happy how badly things have gone before preparing to face Beck. Open discussion is possible with a trusted person even during a mission. [H3],4,3,,,,,,,,spider-man,analyst,holland-solo
+Holland,1,4,EI04A,1,A,A,1,He tells Ned his plan and recruits his help on the school trip. The technical vignette is a transfer from a shared problem. [H3],4,3,,,,,,,,civilian,analyst,holland-solo
+Holland,2,4,EI04A,1,A,A,1,He uses Ned's help to work through what the suit can do. The team members have different information about the device. [H1],5,2,,,,,,,,spider-man,analyst,holland-solo
+Holland,1,5,SN04A,0,A,A,unsure,The trip plan contains specific observations about MJ. It is not a comparison of model predictions with trial results. [H3],,,,,,,,,,civilian,analyst,holland-solo
+Holland,2,5,SN04A,0,A,A,unsure,Building the suit establishes design competence. It leaves open the order in which he consults a model and compares cases. [H4],,,,,,,,,,spider-man,analyst,holland-solo
+Holland,1,6,TF02A,1,A,A,unsure,"The pre-crossover private scenes cited here do not offer the same conflict between a general allocation rule and someone's serious need. [H1,H3]",,,,,,,,,,civilian,analyst,holland-solo
+Holland,2,6,TF02A,1,A,A,unsure,Choosing a local responsibility over an Avengers role has no comparable waiting-list rule. [H5],,,,,,,,,,spider-man,analyst,holland-solo
+Holland,1,7,JP01A,1,A,A,1,He lays out a multi-step plan involving Ned before leaving for Europe. It is one context with a strong reason to plan. [H3],5,2,,,,,,,,civilian,analyst,holland-solo
+Holland,2,7,JP01A,1,A,A,2,He chases a lead with the timing and plan still open. Missing shared support and time pressure could produce the same behavior. [H1],4,5,,,,,,,,spider-man,analyst,holland-solo

@@ -95,7 +95,8 @@ def qualify_with_reason(
         return None, "invalid-date"
     if event_dt < checked_at - timedelta(days=1):
         return None, "outside-publication-window-past"
-    if event_dt > checked_at + timedelta(days=180):
+    horizon_days = source.get("publication_window_days", 180)
+    if event_dt > checked_at + timedelta(days=horizon_days):
         return None, "outside-publication-window-future"
     if record.get("type") == "screening":
         screening_evidence = " ".join(

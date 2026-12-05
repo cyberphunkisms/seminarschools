@@ -1,12 +1,75 @@
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib');
-require('./grammarlogic/build.cjs');
-const root=path.resolve(__dirname,'..'),m=require('./grammarlogic/manifest.cjs').sources(JSON.parse(fs.readFileSync(path.join(root,'SOURCE_RESTORE_MANIFEST.json'),'utf8')));
-const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
-function target(name){if(typeof name!=='string'||name.includes('\\')||name.includes(':')||name.startsWith('/')||name.split('/').some(p=>!p||p==='.'||p==='..'))throw Error('Unsafe source path');return path.join(root,name);}
-function install(row,b){if(b.length!==row.bytes||sha(b)!==row.sha256)throw Error('Source bytes differ '+row.path);const dest=target(row.path);if(fs.existsSync(dest))return;fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,b,{flag:'wx'});}
-let restored=0;const need=m.packed.some(r=>!fs.existsSync(target(r.path)));
-if(need){const raw=fs.readFileSync(target(m.payload));if(raw.length!==m.payload_bytes||sha(raw)!==m.payload_sha256)throw Error('Source payload checksum differs');const b=zlib.brotliDecompressSync(raw);if(b.subarray(0,10).toString()!=='SSSOURCE1\n')throw Error('Source payload header differs');let at=10;for(const row of m.packed){if(at+12>b.length)throw Error('Truncated source record');const pn=b.readUInt32BE(at),n=Number(b.readBigUInt64BE(at+4));at+=12;if(at+pn+n>b.length)throw Error('Truncated source bytes');const name=b.subarray(at,at+pn).toString();at+=pn;if(name!==row.path||n!==row.bytes)throw Error('Source record differs');const missing=!fs.existsSync(target(row.path));install(row,b.subarray(at,at+n));if(missing)restored++;at+=n;}if(at!==b.length)throw Error('Unexpected source payload tail');}
-let pending=m.aliases.filter(r=>!fs.existsSync(target(r.path)));
-while(pending.length){let progressed=0;const next=[];for(const row of pending){const from=target(row.from);if(!fs.existsSync(from)){next.push(row);continue;}install(row,fs.readFileSync(from));restored++;progressed++;}if(!progressed)throw Error('Unresolved source copies');pending=next;}
-console.log('Restored '+restored+' source files; existing local edits were retained.');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const zlib = require('node:zlib');
+
+const root = path.resolve(__dirname, '..');
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'SOURCE_RESTORE_MANIFEST.json'), 'utf8'));
+const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+
+function target(name) {
+  if (typeof name !== 'string' || name.includes('\\') || name.includes(':') || name.startsWith('/') ||
+      name.split('/').some(part => !part || part === '.' || part === '..')) {
+    throw new Error('Unsafe source path');
+  }
+  return path.join(root, name);
+}
+
+function install(row, bytes) {
+  if (bytes.length !== row.bytes || digest(bytes) !== row.sha256) {
+    throw new Error(`Source bytes differ ${row.path}`);
+  }
+  const destination = target(row.path);
+  if (fs.existsSync(destination)) return false;
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.writeFileSync(destination, bytes, { flag: 'wx' });
+  return true;
+}
+
+function restorePackedSource({ payload, payload_bytes, payload_sha256, packed, codec = 'brotli' }) {
+  if (packed.every(row => fs.existsSync(target(row.path)))) return 0;
+  const compressed = fs.readFileSync(target(payload));
+  if (compressed.length !== payload_bytes || digest(compressed) !== payload_sha256) {
+    throw new Error(`Source payload checksum differs: ${payload}`);
+  }
+  const decompress = { brotli: zlib.brotliDecompressSync, zstd: zlib.zstdDecompressSync }[codec];
+  if (typeof decompress !== 'function') throw new Error(`Unsupported source payload codec: ${codec}`);
+  const records = decompress(compressed);
+  if (records.subarray(0, 10).toString() !== 'SSSOURCE1\n') throw new Error('Source payload header differs');
+
+  let offset = 10;
+  let restored = 0;
+  for (const row of packed) {
+    if (offset + 12 > records.length) throw new Error('Truncated source record');
+    const nameLength = records.readUInt32BE(offset);
+    const length = Number(records.readBigUInt64BE(offset + 4));
+    offset += 12;
+    if (offset + nameLength + length > records.length) throw new Error('Truncated source bytes');
+    const name = records.subarray(offset, offset + nameLength).toString();
+    offset += nameLength;
+    if (name !== row.path || length !== row.bytes) throw new Error(`Source record differs: ${row.path}`);
+    if (install(row, records.subarray(offset, offset + length))) restored++;
+    offset += length;
+  }
+  if (offset !== records.length) throw new Error('Unexpected source payload tail');
+  return restored;
+}
+
+let restored = restorePackedSource(manifest);
+for (const payload of manifest.additional_payloads ?? []) restored += restorePackedSource(payload);
+let pending = manifest.aliases.filter(row => !fs.existsSync(target(row.path)));
+while (pending.length) {
+  const unresolved = [];
+  for (const row of pending) {
+    const source = target(row.from);
+    if (fs.existsSync(source)) {
+      if (install(row, fs.readFileSync(source))) restored++;
+    } else {
+      unresolved.push(row);
+    }
+  }
+  if (unresolved.length === pending.length) throw new Error('Unresolved source copies');
+  pending = unresolved;
+}
+console.log(`Restored ${restored} source files; existing local edits were retained.`);

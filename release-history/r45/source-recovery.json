@@ -1,0 +1,100 @@
+{
+  "source": "SeminarSchools_All_Games_and_Conversations_2026-11-14.zip in the verified current split release, central directory in carrier 6, payloads in carrier 5",
+  "verified_part_sha256": [
+    "a7a93eb08444686fdfd89deed61fc2f8a09972e1f49e83b080f0a5733c3070bd",
+    "61e73767682cbae6ff82e6896056369eaccadda613c45956e37d201368117a08"
+  ],
+  "source_archive_sha256_according_to_transport": "d64bdadfa794b9984ac2cb1d759071e2dfd234fc82c41bae658c6afbd39e902a",
+  "manifest_public_paths_in_overlay": 0,
+  "later_existing_files_replaced": 0,
+  "source_locators": 140,
+  "source_locator_files_present_before": 0,
+  "classified_bound_legacy_receipts": 14,
+  "purpose": "Nine checksummed receipts from the two registered amendments, the catalogued original 35-sheet workbook reading and four further registered public-asset and Bookworm history receipts read by release checks. The full ML working archive and its predecessor objects remain separately archived.",
+  "files": [
+    {
+      "path": "UPDATE_SOURCES/COHERENCE_UPDATE_2026-10-29/artifact-transitions.json",
+      "bytes": 5815,
+      "sha256": "6c39c0db37e4d354d57428c12a6f728671504655749f1cefb70e52c01e9bca11",
+      "crc32": "2f6e8d1e"
+    },
+    {
+      "path": "UPDATE_SOURCES/COHERENCE_UPDATE_2026-10-29/instrument-v5.1.2-reading.json",
+      "bytes": 2550690,
+      "sha256": "a7377efce599f5768b760f65f777873edcdfc384f0d7d8e09ed7d2a98f9b9610",
+      "crc32": "513c1338"
+    },
+    {
+      "path": "UPDATE_SOURCES/COHERENCE_UPDATE_2026-10-29/public-change-receipt.json",
+      "bytes": 1897,
+      "sha256": "2c14ea18ed94a24213f57a653c9d8e2d4a4ed87140435175686869df415ec0d2",
+      "crc32": "5f37736d"
+    },
+    {
+      "path": "UPDATE_SOURCES/COHERENCE_UPDATE_2026-10-29/v33-preservation.json",
+      "bytes": 6929831,
+      "sha256": "3192fe45b28af096413947ec954139ae138f64a835ba1e2f43719335c8ba2d0f",
+      "crc32": "9469f668"
+    },
+    {
+      "path": "UPDATE_SOURCES/ML_WRITING_RECONCILIATION_2026-10-29/artifact-transitions.json",
+      "bytes": 30576,
+      "sha256": "5afc7d79b340d8b824f3bcb7e13cce9db95da576cdfed5a24dd4156c3eece59d",
+      "crc32": "cbd366c8"
+    },
+    {
+      "path": "UPDATE_SOURCES/ML_WRITING_RECONCILIATION_2026-10-29/canonical-baseline.json",
+      "bytes": 304773,
+      "sha256": "d1cc04e1637dabe85c8d8db026455bcfa4a42d864b7696d827b6872660fb27a9",
+      "crc32": "5d5b3cb2"
+    },
+    {
+      "path": "UPDATE_SOURCES/ML_WRITING_RECONCILIATION_2026-10-29/canonical-changes.json",
+      "bytes": 119568,
+      "sha256": "2686fe2826112545328bb842722d170d88d0b7fba401f7ce5bb69128ff6540a5",
+      "crc32": "d4850cac"
+    },
+    {
+      "path": "UPDATE_SOURCES/ML_WRITING_RECONCILIATION_2026-10-29/metadata-transitions.json",
+      "bytes": 445,
+      "sha256": "feb5167606705b46003c50c5e1c18e2d87fbf86eb608cde73e503c94847a4664",
+      "crc32": "df572790"
+    },
+    {
+      "path": "UPDATE_SOURCES/ML_WRITING_RECONCILIATION_2026-10-29/public-change-receipt.json",
+      "bytes": 12180,
+      "sha256": "de6e8a494f5e3fa3fe2255383cecccdedbda8d44d8fe1dc78933ac9cea60aa08",
+      "crc32": "c1bcc9d9"
+    },
+    {
+      "path": "UPDATE_SOURCES/ML_WRITING_RECONCILIATION_2026-10-29/v34-preservation.json",
+      "bytes": 7148023,
+      "sha256": "99b65afdaf2b8916a2c665296619a9b05e10ac9a754f55927404cbb0373797e7",
+      "crc32": "bdaa9e51"
+    },
+    {
+      "path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/preservation.json",
+      "bytes": 20702,
+      "sha256": "6a92d4c6ae13d498dc63a52d545bd11df096d65b015551641e9bd0112ef5d690",
+      "crc32": "7cac95bc"
+    },
+    {
+      "path": "UPDATE_SOURCES/BOOKWORMCARD_COMBINED_2026-10-29/preservation.json",
+      "bytes": 12215,
+      "sha256": "ef7c076f2fdf59906e6c395bde7529395de0f1069b78c74fb8b80f1316d6c4f8",
+      "crc32": "24a2e2b5"
+    },
+    {
+      "path": "UPDATE_SOURCES/BOOKWORMCARD_PLAYER_WORDING_2026-10-29/preservation.json",
+      "bytes": 10981,
+      "sha256": "cdbcba498bdfa9d656a1190fe6f1f91207605255cd65438189e959e0812bed55",
+      "crc32": "873ed639"
+    },
+    {
+      "path": "UPDATE_SOURCES/COMPREHENSIVE_SITE_UPDATE_2026-11-06/public-asset-receipt.json",
+      "bytes": 34119,
+      "sha256": "7a4454d2214c4e137aafd99288fa37ca630a5d3c6ad22efd7430aecb20f52d62",
+      "crc32": "76eec99e"
+    }
+  ]
+}

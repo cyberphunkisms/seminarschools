@@ -7,6 +7,7 @@ const path = require('path');
 const {
   COMMON_FACET_AXES,
   EXPECTED_MONITORING_MARKER_COUNT,
+  PUBLIC_ACTION_CANDIDATE_FIELDS,
   PUBLIC_EVENT_KEYS,
   PUBLIC_RESEARCH_KEYS,
   PUBLIC_WATCHLIST_KEYS,
@@ -25,6 +26,19 @@ const {
 const ROOT = path.resolve(__dirname, '..');
 const readJson = relative => JSON.parse(fs.readFileSync(path.join(ROOT, relative), 'utf8'));
 const canonical = readJson('data/polymyth-seminar-events.json');
+const retainedUndatedFeeds = new Set(fs.readdirSync(path.join(ROOT, 'data'))
+  .filter(name => /^polymythcal-reviewed-corrections-\d{4}-\d{2}-\d{2}\.json$/.test(name))
+  .flatMap(name => readJson('data/' + name).retained_undated_feeds || []));
+function assertUndatedCalendarBoundary(dir, id) {
+  const legacy = path.join(ROOT, dir, 'polymythseminars', 'ics', id+'.ics');
+  if (retainedUndatedFeeds.has(id)) {
+    const content=fs.readFileSync(legacy,'utf8');
+    assert(/^BEGIN:VCALENDAR\r?\n/.test(content) && /END:VCALENDAR\r?\n$/.test(content));
+    assert(!/^(?:BEGIN:VEVENT|DTSTART|DTEND|DUE)/m.test(content), id+': retired ICS may not export a date');
+  } else {
+    assert(!fs.existsSync(legacy), id+': undated watch must not have an individual calendar download');
+  }
+}
 const legacyWatch = {
   date: '2026-10-15T23:59-04:00', date_precision: 'exact', time_precision: 'exact',
   confirmation_status: 'unconfirmed', description: 'Projected source watch for a fellowship.',
@@ -142,12 +156,8 @@ for (const item of watchlist.items) {
   }
   assert.deepStrictEqual(item.temporal, { type: 'undated' });
   assert.strictEqual(item.date_status, 'awaiting-confirmed-date');
-  assert(!fs.existsSync(path.join(ROOT, 'polymythseminars', 'ics', `${item.id}.ics`)),
-    `${item.id}: undated source watches must not have calendar downloads`);
-  if (process.env.VERIFY_PUBLIC_DEPLOY === '1') {
-    assert(!fs.existsSync(path.join(ROOT, 'public', 'polymythseminars', 'ics', `${item.id}.ics`)),
-      `${item.id}: an obsolete calendar download survived in the public build`);
-  }
+  assertUndatedCalendarBoundary('', item.id);
+  if (process.env.VERIFY_PUBLIC_DEPLOY === '1') assertUndatedCalendarBoundary('public', item.id);
 }
 for (const record of research.records) {
   assertAllowedKeys(record, PUBLIC_RESEARCH_KEYS, record.id);
@@ -345,11 +355,23 @@ for (const review of readJson('data/polymythcal-reviewed-corrections-2026-10-02.
 }
 let exactExternalCount = 0;
 let unresolvedCount = 0;
+let suppressedRecordCount = 0;
+let suppressedActionCount = 0;
 for (const event of canonical.events) {
   const record = publicById.get(event.id);
   assert(record, `${event.id} is missing its public projection`);
   const internalActions = (record.actions || []).filter(action => action.url.startsWith('/'));
   const externalActions = (record.actions || []).filter(action => action.url.startsWith('https://'));
+  // Multiple unverified destinations can be suppressed on the same record.
+  // Count unique candidate URLs per record, independent of the report.
+  const suppressedCandidates = new Set(PUBLIC_ACTION_CANDIDATE_FIELDS
+    .map(([field]) => event[field])
+    .filter(url => typeof url === 'string' && url.startsWith('https://') && url !== event.destination_url));
+  if (suppressedCandidates.size > 0) suppressedRecordCount += 1;
+  suppressedActionCount += suppressedCandidates.size;
+  for (const action of externalActions) {
+    assert(!suppressedCandidates.has(action.url), `${event.id} leaks an unverified candidate URL`);
+  }
   assert.deepStrictEqual(
     internalActions,
     [{ kind: 'details', url: `/polymythseminars/events/${event.id}/`, scope: 'listing' }],
@@ -380,7 +402,8 @@ assert.strictEqual(payloadReport.unresolved_specific_destination_count, unresolv
 assert.strictEqual(payloadReport.missing_exact_external_action_count, 0);
 assert.strictEqual(payloadReport.mismatched_external_action_count, 0);
 assert.strictEqual(payloadReport.broad_source_projection_count, 0);
-assert.strictEqual(payloadReport.suppressed_unverified_candidate_action_count, payloadReport.suppressed_unverified_candidate_record_count);
+assert.strictEqual(payloadReport.suppressed_unverified_candidate_action_count, suppressedActionCount);
+assert.strictEqual(payloadReport.suppressed_unverified_candidate_record_count, suppressedRecordCount);
 
 for (const freshness of [browse.freshness, watchlist.freshness, research.freshness, surfaces.freshness]) {
   assert(Date.parse(freshness.built_at) >= Date.parse(freshness.newest_source_check_at));

@@ -41,8 +41,8 @@ FOCUSED = (
     "writinggrads", "university", "philosophy", "humanities", "cfps",
     "lectures", "fellowships",
 )
-# Two reviewed duplicate merges preserve both original IDs and identity aliases.
-FRENCH_LEGACY_ALIAS_COUNT = 32
+# The verified R28 website and the R42 event inventory preserve the same 38 alias-to-event mappings.
+FRENCH_LEGACY_ALIAS_COUNT = 38
 
 failures: list[str] = []
 assertions = 0

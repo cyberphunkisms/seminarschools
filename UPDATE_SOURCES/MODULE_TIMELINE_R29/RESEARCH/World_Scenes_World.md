@@ -1,0 +1,73 @@
+# World scene bank · Latin America, Africa, Oceania and Europe
+
+Fifteen scene or short-film candidates screened against the 42 existing Seminar Schools module titles. Thirteen are ready for question drafting from a traceable publication and source-supported action cue. Two remain in media review. This is a research intake. Verify playback, caption or transcript quality, the exact stopping point, and classroom embedding before publishing any candidate. Durations below come from the named source. Other stopping points are described by action.
+
+## Latin America
+
+### 1. Roma · Mexico · The surface of the floor
+
+**Ready to draft.** Use the single-shot teaser that adapts the opening. Stop before the teaser titles. Water moves across floor tiles, and an airplane passes in the water’s reflection. Watch once for movement and again for the two places suggested by one image. Ask which image would still support a claim about domestic work if the sound, title, and later camera movement were unavailable. Reveal who is washing the floor only after students commit to a first reading. The task teaches visual point of view and the difference between a precise observation and a contextual inference. Dialogue is unnecessary for the core question. [Film at Lincoln Center teaser](https://www.youtube.com/watch?v=6UlmQDB3vqQ) · [Teaser shot description](https://scroll.in/reel/888071/spotless-floors-and-soapy-dreams-in-alfonso-cuarons-roma-teaser) · [Production account of the feature opening](https://www.mpcvfx.com/en/news/roma-british-cinematographer/)
+
+### 2. Vida Maria · Brazil · The page by the window
+
+**Ready to draft.** Open on the young Maria at the window writing her name. Stop at the adult interruption, then show the later return to the name and writing surface. Ask what changes from one moment to the other and what the film can support about school access through that repetition. Offer two possible readings of the adult instruction and ask students to test them with another detail. The task teaches motif, editing across time, and how a story represents constraints on schooling. The Ceará cultural catalogue lists the Portuguese short at nine minutes. Supply a short translated line and visual description if needed. [Ceará cultural catalogue](https://siaramais.cultura.ce.gov.br/filme/?name=vida-maria1) · [Festival synopsis](https://www.ficar.org.br/2022/06/22/vida-maria/) · [Study describing the writing scene](https://www.biblioteca.pucminas.br/teses/Letras_AmaralLS_1.pdf#page=54)
+
+### 3. Historia de un oso · Chile · Looking through the mechanical theatre
+
+**Ready to draft.** Start with an old bear setting up a tin-puppet show. Stop when the first viewer looks through its peephole, then continue into the story of the separated circus bear. Ask what evidence links the storyteller to the bear in the show and how much of that link the clip leaves to inference. Afterward, reveal the director’s account of his grandfather’s exile and ask what this context changes about the reading of the two story levels. The task teaches frame narrative, inference, and the use of biographical context. The studio lists the full short at ten minutes. The core question can use images and sound without translation. [Studio’s film upload](https://vimeo.com/1054618439) · [Punkrobot’s production notes](https://punkrobot.cl/proyecto/historia-de-un-oso/)
+
+### 4. 31 Minutos · Chile · Bodoque and the air over Santiago
+
+**Ready to draft.** Use TVN’s exact Spanish-language Nota Verde report. Begin when the nephews introduce the concern about air pollution and follow the shift to the city tour. Ask students to separate an observation about the city, a proposed change in behaviour, and the evidence that would be needed to connect the two. Have them redesign one line of the report for a neighbourhood decision maker, keeping the difference between observation and recommendation visible. The task teaches public-service media, audience, and causal reasoning. English captions were not established. [TVN clip](https://www.youtube.com/watch?v=urjtUKiHwTc) · [Broadcaster’s synopsis](https://tvnplay.cl/show/31-minutos/episode/nota-verde-contaminacion-del-aire) · [Chile environmental education collection](https://repositorioambiental.mma.gob.cl/index.php/2019/10/15/video-la-nube-de-humo-bodoque-31-minutos-cap-1/)
+
+### 5. El abrazo de la serpiente · Colombia · “I’ve Never Dreamt”
+
+**Ready to draft.** Use the distributor’s excerpt. One traveller says he has never dreamt and reports what several communities told him could help. Ask students to mark which sentences report personal experience, which attribute knowledge to someone else, and which leave a claim open. Ask what the translation must preserve for the reader to tell the difference. This teaches attribution, perspective, and distinct grounds for knowing. The licensed clip title and an independent subtitle reference support the dialogue anchor. Check subtitle quality on the actual school device. [Oscilloscope excerpt](https://www.youtube.com/watch?v=tVlh4oJDgfk) · [Distributor’s film page](https://embraceoftheserpent.oscilloscope.net/) · [Dialogue locator for the feature](https://subtitlecat.com/subs/636/Embrace.of.the.Serpent.2015.SPANISH.720p.BluR.html)
+
+## Africa
+
+### 6. Pumzi · Kenya · A seed and a denied request
+
+**Ready to draft.** Explain that a curator lives inside a closed settlement. Start when Asha receives soil and test the transition from germination to her request for permission to investigate. Stop at the decision on the request. Ask what the seed demonstrates under the conditions she observed, what it cannot demonstrate about the outside, and whether a cautious council could still approve some way to check. The task teaches how evidence can challenge a policy without settling every claim in dispute. Choose the director-courtesy source first and check video and English-language access. [Director-courtesy release](https://artsandculture.google.com/asset/pumzi-courtesy-of-director-wanuri-kahiu/XQEXZuG_cKKBcQ?hl=en) · [BFI Player release](https://player.bfi.org.uk/free/film/watch-pumzi-2010-online) · [Festival synopsis](https://africanfilmny.org/films/pumzi/)
+
+### 7. La Nuit des rois · Côte d’Ivoire · Roman learns the terms of the story
+
+**Ready to draft.** The Academy identifies the exact scene in which Blackbeard tells the new storyteller what his role entails. Frame it with one sentence: in this prison, a new arrival has been chosen to tell a story. Play the film excerpt separately from the event’s discussion. Ask which detail makes the assignment sound like an honour, which makes it feel like a threat, and what each interpretation predicts about an audience’s power over the speaker. The task teaches role, audience, and how a framing narrative creates stakes. Cineuropa lists a separate English-subtitled clip. Confirm whether its cut contains this exact exchange before substituting it. [Academy scene and discussion](https://www.youtube.com/watch?v=en0quFeK2DA) · [Film distributor](https://www.neonrated.com/film/night-of-the-kings) · [Cineuropa subtitled excerpt](https://cineuropa.org/en/video/rdID/390619/f/t/)
+
+### 8. Timbuktu · Mauritania and France · Football without a ball
+
+**Media review.** The festival confirms the scene and its place within the film’s depiction of a ban on football. A third-party clip identifies the goal-net framing and players miming the absent ball. Play from the first goal-net view to the end of the imaginary play if a reliable classroom stream is confirmed. Ask viewers to mark the moment they know what object is missing and whether refusing to show it makes the game seem diminished, intact, or changed. Then reveal the ban and compare the interpretations. The task teaches off-screen inference and how a constraint can change a public act’s meaning. Third-party upload permission and a dependable alternative are still open. [Festival synopsis](https://www.idsffk.in/filmdetail/MTU1NDk2MjcxLjA0) · [National cinema education guide](https://ww2.ac-poitiers.fr/daac/sites/daac/IMG/pdf/timbuktu_-_livret_cnc_enseignants.pdf#page=18) · [Third-party scene reference](https://www.youtube.com/watch?v=BxunuZ_tSUc)
+
+## Oceania
+
+### 9. Rabbit-Proof Fence · Australia · The wrong fence
+
+**Ready to draft.** Use the NFSA’s named clip. Its education notes trace the opening map in the official’s office, the cuts between searchers and girls, and Molly learning that there is another fence. Explain briefly that the girls are trying to get home after removal. Ask how the same line on the map can serve two opposed objectives, and what a cut or detail lets the viewer know that a character does not. The task teaches crosscutting, maps as evidence, and differences in authority and situated knowledge. Provide a historical source for the policy context separately from the dramatization. [NFSA scene and shot description](https://www.nfsa.gov.au/collection/item/rabbit-proof-fence-wrong-fence) · [Australian Screen clip](https://aso.gov.au/titles/features/rabbit-proof-fence/clip2/) · [ACMI historical teaching notes](https://acmi-website-media-prod.s3.amazonaws.com/static/documents/Rabbit_Proof_Fence_ACMI_Education_Resource.pdf#page=4)
+
+### 10. Ten Canoes · Australia · The ancestors coming
+
+**Ready to draft.** Use Australian Screen Clip 1. David Gulpilil introduces the ancestors; the men walk in column, joke about position or conduct, and begin stripping bark for canoes. Pause after the initial narration and ask what kind of account students expect from its visual style. Continue through the men’s interaction and ask which evidence changes their answer about who is telling the story and to whom. The task teaches narration, documentary-looking images, and interpretive authority. Use the curator notes for context after the first viewing. [NFSA Australian Screen clip and curator evidence](https://aso.gov.au/titles/features/ten-canoes/clip1/) · [Production and language context](https://www.screenaustralia.gov.au/screen-guide/ten-canoes-19397/)
+
+### 11. Two Cars, One Night · Aotearoa New Zealand · The plastic ring
+
+**Ready to draft.** Two children wait in different cars outside a rural pub. Use the early rivalry and the later moments when Polly lets Romeo inspect her ring and gives it to him. Ask students to argue when the ring’s value changes, naming the action that changes it and testing a second plausible turning point. The task teaches symbolism through an object whose material remains the same, and interpretation through changes in a relationship. NZ On Screen lists the short at eleven minutes. Check captions or supply a short verified dialogue description. [NZ On Screen film](https://www.nzonscreen.com/videos/two-cars-one-night-2004/) · [New Zealand Film Commission press kit identifying the ring scenes](https://www.nzfilm.co.nz/sites/default/files/2017-11/Two%20Cars%2C%20One%20Night%20-%20Press%20Kit%202021.pdf#page=2)
+
+## Indigenous documentary
+
+### 12. Now Is the Time · Haida Gwaii, Canada · How to raise the pole
+
+**Ready to draft.** The NFB educator page identifies Clip 2 at five minutes and five seconds. The community chooses how to raise a pole carved by Robert Davidson. Ask students what a technically efficient solution can accomplish, what the community’s choice is meant to accomplish, and what a witness or archive image could establish about each. Have students justify a change to a museum caption that presently names only the carver and date. The task teaches decision criteria, the authority of community testimony, and documentary attribution. The NFB mini-lesson links to Haida sources and notes an instance of swearing in the full film. [NFB exact clip](https://www.nfb.ca/film/now-is-the-time/chapter/03e3b206bfa84a67ad1ef929ec6d819a/embed/player/) · [Lesson evidence and Haida source links](https://blog.nfb.ca/blog/2021/05/27/mini-lesson-for-now-is-the-time/)
+
+## Continental Europe
+
+### 13. La Haine · France · The news crew
+
+**Ready to draft.** Use the BFI’s named excerpt and French transcript. A crew approaches young men while remaining in its vehicle. Ask students to write the most neutral headline they can from the reporter’s possible footage, then revise one verb after considering the film’s view of where the crew stands. Have them distinguish evidence of an interaction from a generalization about a community. The task teaches framing, representation, and how access to one perspective limits a media claim. Use a brief translated transcript and disclose the scene’s strong language where appropriate. [BFI clip and transcript, Lesson 2](https://www.bfi.org.uk/resources-events-teachers/resources-teachers/french-la-haine-school-resources) · [BFI director and production context](https://www.bfi.org.uk/features/la-haine-redefining-rebellion)
+
+### 14. Daisies · Czechoslovakia · The banquet food fight
+
+**Ready to draft.** Use Criterion’s excerpt of the two Maries disrupting a formal banquet. Ask which behaviour signals that the room follows rules before dialogue names any expectation. Have students defend two readings of a specific disruption, for example play, criticism, or waste, and explain how the filming changes which reading is easier to support. After initial answers, use one fact from the production notes about the objections the film faced. The task teaches satire, competing interpretations, and the difference between an audience’s response and artistic intent. [Criterion excerpt](https://www.youtube.com/watch?v=zm9Gh8Fpy0c) · [Janus production notes](https://s3.amazonaws.com/criterion-production/janus_promo_packages/746-/Press%20Notes_Daisies_web_original.pdf) · [Czech National Film Archive](https://nfa.cz/en/25795-daisies/for-cinemas)
+
+### 15. Alike · Spain · Colour as a recurring signal
+
+**Media review.** The full animation is on the filmmakers’ school channel. The official synopsis establishes the father’s attempt to show his child the right path. Proposed action cues are the recurring route through the city, the park sequence, and the later variation on a familiar encounter. Ask students to propose two meanings of a colour shift and name a second scene that could distinguish them. The task teaches pattern, visual symbolism, and using a counterexample to refine an interpretation. Confirm the exact recurring beats and accessible non-colour descriptions before building questions around them. [Filmmaker’s release](https://vimeo.com/194276412) · [Spanish film institute entry](https://infoicaa.mcu.es/CatalogoICAA/en-us/Peliculas/Detalle?Pelicula=111915&q=true) · [Festival confirmation](https://alcine.org/en/programa/20106/alike/)

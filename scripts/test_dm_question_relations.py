@@ -4,7 +4,7 @@ from dm_origin_interaction import respond
 from dm_scene_builder import build_food
 from dm_choice_relations import validate
 ROOT=Path(__file__).resolve().parents[1]
-origin=json.loads((ROOT/'data/dominusmundi/origin-presentation.json').read_text());food=json.loads((ROOT/'data/dominusmundi/food-work-presentation.json').read_text())
+origin=json.loads((ROOT/'data/dominusmundi/templates/origin-presentation-0.3.34.json').read_text());food=json.loads((ROOT/'data/dominusmundi/food-work-presentation.json').read_text())
 assert validate(origin)['numbers']==5 and validate(food)['numbers']==7
 groups=1;branches=0
 for n in range(1,6):

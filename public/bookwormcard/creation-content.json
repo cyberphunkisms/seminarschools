@@ -1,7 +1,7 @@
 {
   "version": "2026-11-12-content-form-v6",
   "title": "Make your character",
-  "intro": "Answer as many questions as you can to give your character more detail.",
+  "intro": "Start with an ability and a goal. Open more questions when you want to show something new about your character.",
   "routes": [
     {
       "id": "dnd",
@@ -38,10 +38,10 @@
     },
     {
       "id": "abilities",
-      "label": "What can they do?",
+      "label": "What can they do in a scene?",
       "short": "Skills and limits",
-      "help": "Choose one skill or power, such as reading maps or making a small light.",
-      "example": "Reads maps and makes a small light.",
+      "help": "Name one skill or power. Write what they do with it and the result.",
+      "example": "I hold my lantern low so my sister can see the next step.",
       "evidence": [
         "choice",
         "examples"
@@ -49,10 +49,10 @@
     },
     {
       "id": "motivation",
-      "label": "What do they want?",
+      "label": "What goal would they work toward?",
       "short": "Want",
-      "help": "Find a missing friend, build a boat or learn a new skill.",
-      "example": "Find my sister.",
+      "help": "Name something they want to achieve and give one reason it matters.",
+      "example": "Find my sister because she is alone.",
       "evidence": [
         "choice",
         "examples"
@@ -60,9 +60,9 @@
     },
     {
       "id": "fear",
-      "label": "What are they afraid of?",
+      "label": "What do they fear facing or losing?",
       "short": "Fear",
-      "help": "For example, losing their way or letting a friend down.",
+      "help": "Show one thing they do when that fear comes close.",
       "example": "Getting lost underground.",
       "evidence": [
         "choice",
@@ -71,10 +71,10 @@
     },
     {
       "id": "carriedObject",
-      "label": "What do they always carry?",
+      "label": "What do they carry, and what is it for?",
       "short": "Carried object",
-      "help": "A compass, a photograph or a tool they use every day.",
-      "example": "A broken compass.",
+      "help": "Name a tool, keepsake or other item. Say how they use it.",
+      "example": "I carry a cracked compass to find my way home.",
       "evidence": [
         "choice",
         "examples"
@@ -82,10 +82,10 @@
     },
     {
       "id": "ideal",
-      "label": "What matters to them?",
+      "label": "What rule would they try to keep?",
       "short": "Value",
-      "help": "For example, keeping promises or protecting their home.",
-      "example": "Keep a promise.",
+      "help": "Give a principle they try to follow and one way they act on it, such as returning something they borrowed.",
+      "example": "I give back things I borrow, even when no one asks.",
       "evidence": [
         "choice",
         "examples"
@@ -93,9 +93,9 @@
     },
     {
       "id": "bond",
-      "label": "Who or what do they care about?",
+      "label": "Who or what would they go back for?",
       "short": "Connection",
-      "help": "Name a person, group, place or creature that matters to them.",
+      "help": "Name a person, place, group or creature they care about. Say what ties them together.",
       "example": "The crew who taught her to sail.",
       "evidence": [
         "choice",
@@ -186,13 +186,13 @@
         ],
         [
           "teach_short",
-          "What would you notice when you first meet them?",
-          "Describe something you could see or hear during the conversation."
+          "What would a stranger guess about them at first?",
+          "Give a detail the stranger sees or hears, then say whether the guess fits."
         ],
         [
           "teach_long",
-          "What would a friend learn about them over time?",
-          "A friend might learn that they tell terrible jokes or secretly repair broken toys."
+          "What would a friend only learn over time?",
+          "Show an action or habit that would change the friend’s first impression."
         ],
         [
           "secret",
@@ -256,8 +256,8 @@
         ],
         [
           "flaw",
-          "What sometimes gets in their way?",
-          "Describe a difficulty they face and how it affects what they do."
+          "What problem occurs even when their usual skills are working?",
+          "Show a habit, relationship or outside problem that makes an ordinary task harder."
         ]
       ],
       "evidence": [
@@ -459,6 +459,15 @@
       "evidence": [
         "explanation"
       ]
+    },
+    {
+      "id": "workbookTraits",
+      "label": "Traits from the workbook",
+      "help": "Choose traits or describe your own.",
+      "evidence": [
+        "choice",
+        "expression"
+      ]
     }
   ],
   "modules": [
@@ -466,7 +475,7 @@
       "id": "start",
       "title": "1. Start here",
       "short": "Start here",
-      "intro": "Fill in the starting card, then add more detail in the other sections. You can save and return later.",
+      "intro": "A name, a goal and one ability are enough to begin.",
       "purpose": "Describe someone you can play and the details that can travel with them across books.",
       "fields": [
         "characterName",
@@ -1907,5 +1916,423 @@
     "openDevelopment": "**Choose any direction.** Your starting abilities and attunement describe you now. You can develop magic or any other ability later, even if its score begins at 0. Your current moves and the suggested writing challenge leave your next direction open. Show the new idea and how it develops; your guide records it and follows the rules.",
     "headWorms": "**Your head-worms.** Every character begins with worms in their head and must resist their growth. Begin with “Present; resist growth.” Keep track of what happens and what your character learns. Some characters you meet can reveal a monster form by choice or because the situation leaves them no choice. Your guide reveals information through the story.",
     "monsterRevelation": "A supported monster revelation can be voluntary, forced or conditional on established information. See mlx-954 and the Guide; preserve source-world and campaign knowledge rules."
+  },
+  "matrixChoices": {
+    "classes": [
+      {
+        "title": "Dungeons & Dragons",
+        "items": [
+          "Barbarian",
+          "Bard",
+          "Cleric",
+          "Druid",
+          "Fighter",
+          "Monk",
+          "Paladin",
+          "Ranger",
+          "Rogue",
+          "Sorcerer",
+          "Warlock",
+          "Wizard",
+          "Artificer"
+        ]
+      },
+      {
+        "title": "D&D-compatible books",
+        "items": [
+          "Blood Hunter",
+          "Captain",
+          "Champion",
+          "Gunslinger",
+          "Illrigger",
+          "Kindred",
+          "Magus",
+          "Messenger",
+          "Monster Hunter",
+          "Pugilist",
+          "Scholar",
+          "Treasure Hunter",
+          "Warden"
+        ]
+      },
+      {
+        "title": "Pathfinder",
+        "items": [
+          "Alchemist",
+          "Animist",
+          "Barbarian",
+          "Bard",
+          "Champion",
+          "Cleric",
+          "Commander",
+          "Druid",
+          "Exemplar",
+          "Fighter",
+          "Guardian",
+          "Gunslinger",
+          "Inventor",
+          "Investigator",
+          "Kineticist",
+          "Magus",
+          "Monk",
+          "Necromancer",
+          "Oracle",
+          "Psychic",
+          "Ranger",
+          "Rogue",
+          "Runesmith",
+          "Sorcerer",
+          "Summoner",
+          "Swashbuckler",
+          "Thaumaturge",
+          "Witch",
+          "Wizard"
+        ]
+      },
+      {
+        "title": "Guild Wars 2",
+        "items": [
+          "Engineer",
+          "Necromancer",
+          "Thief",
+          "Elementalist",
+          "Warrior",
+          "Ranger",
+          "Mesmer",
+          "Guardian",
+          "Revenant"
+        ]
+      },
+      {
+        "title": "Final Fantasy XIV",
+        "items": [
+          "Paladin",
+          "Warrior",
+          "Dark Knight",
+          "Gunbreaker",
+          "White Mage",
+          "Scholar",
+          "Astrologian",
+          "Sage",
+          "Monk",
+          "Dragoon",
+          "Ninja",
+          "Samurai",
+          "Reaper",
+          "Viper",
+          "Beastmaster",
+          "Bard",
+          "Machinist",
+          "Dancer",
+          "Black Mage",
+          "Summoner",
+          "Red Mage",
+          "Pictomancer",
+          "Blue Mage"
+        ]
+      },
+      {
+        "title": "World of Warcraft",
+        "items": [
+          "Warrior",
+          "Hunter",
+          "Priest",
+          "Mage",
+          "Monk",
+          "Demon Hunter",
+          "Evoker",
+          "Paladin",
+          "Rogue",
+          "Shaman",
+          "Warlock",
+          "Druid",
+          "Death Knight"
+        ]
+      },
+      {
+        "title": "The Elder Scrolls Online",
+        "items": [
+          "Arcanist",
+          "Necromancer",
+          "Warden",
+          "Dragonknight",
+          "Sorcerer",
+          "Nightblade",
+          "Templar"
+        ]
+      },
+      {
+        "title": "Other games or invented roles",
+        "items": [
+          "Detective",
+          "Hacker",
+          "Pilot",
+          "Mechanic",
+          "Scientist",
+          "Medic",
+          "Cook",
+          "Builder",
+          "Courier",
+          "Athlete",
+          "Pirate",
+          "Ninja",
+          "Superhero",
+          "Monster tamer",
+          "Robot operator",
+          "Time traveller",
+          "Dream explorer",
+          "Magical artist",
+          "Healer",
+          "Knight",
+          "Protector",
+          "Explorer",
+          "Maker",
+          "Performer",
+          "Helper",
+          "Spellcaster"
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "title": "Dungeons & Dragons",
+        "items": [
+          "Aasimar",
+          "Dragonborn",
+          "Dwarf",
+          "Elf",
+          "Gnome",
+          "Goliath",
+          "Halfling",
+          "Human",
+          "Orc",
+          "Tiefling",
+          "Aarakocra",
+          "Air Genasi",
+          "Earth Genasi",
+          "Fire Genasi",
+          "Water Genasi",
+          "Astral Elf",
+          "Autognome",
+          "Bariaur",
+          "Boggart",
+          "Bugbear",
+          "Centaur",
+          "Changeling",
+          "Deep Gnome",
+          "Dhampir",
+          "Duergar",
+          "Duskling",
+          "Eladrin",
+          "Faerie",
+          "Fairy",
+          "Firbolg",
+          "Flamekin",
+          "Giff",
+          "Githyanki",
+          "Githzerai",
+          "Goblin",
+          "Grung",
+          "Hadozee",
+          "Half-Elf",
+          "Half-Orc",
+          "Harengon",
+          "Hexblood",
+          "Hobgoblin",
+          "Kalashtar",
+          "Kender",
+          "Kenku",
+          "Khoravar",
+          "Kithkin",
+          "Kobold",
+          "Leonin",
+          "Lizardfolk",
+          "Locathah",
+          "Lorwyn Changeling",
+          "Loxodon",
+          "Lupin",
+          "Minotaur",
+          "Owlin",
+          "Plasmoid",
+          "Reborn",
+          "Rimekin",
+          "Satyr",
+          "Sea Elf",
+          "Shadar-kai",
+          "Shifter",
+          "Simic Hybrid",
+          "Tabaxi",
+          "Thri-kreen",
+          "Tortle",
+          "Triton",
+          "Vedalken",
+          "Verdan",
+          "Warforged",
+          "Yuan-ti"
+        ]
+      },
+      {
+        "title": "Guild Wars 2",
+        "items": [
+          "Asura",
+          "Charr",
+          "Human",
+          "Norn",
+          "Sylvari"
+        ]
+      },
+      {
+        "title": "Starfinder",
+        "items": [
+          "Android",
+          "Kasatha",
+          "Lashunta",
+          "Pahtra",
+          "Shirren",
+          "Skittermander",
+          "Vesk",
+          "Ysoki"
+        ]
+      },
+      {
+        "title": "Pathfinder",
+        "items": [
+          "Android",
+          "Anadi",
+          "Automaton",
+          "Awakened Animal",
+          "Catfolk",
+          "Conrasu",
+          "Fetchling",
+          "Ghoran",
+          "Goblin",
+          "Goloma",
+          "Kashrishi",
+          "Kitsune",
+          "Leshy",
+          "Merfolk",
+          "Poppet",
+          "Ratfolk",
+          "Shoony",
+          "Skeleton",
+          "Sprite",
+          "Strix",
+          "Surki",
+          "Tanuki",
+          "Tengu",
+          "Vanara",
+          "Yaksha",
+          "Yaoguai"
+        ]
+      },
+      {
+        "title": "World of Warcraft",
+        "items": [
+          "Human",
+          "Dwarf",
+          "Night Elf",
+          "Gnome",
+          "Draenei",
+          "Worgen",
+          "Pandaren",
+          "Dracthyr",
+          "Orc",
+          "Undead",
+          "Tauren",
+          "Troll",
+          "Blood Elf",
+          "Goblin",
+          "Void Elf",
+          "Lightforged Draenei",
+          "Dark Iron Dwarf",
+          "Kul Tiran",
+          "Mechagnome",
+          "Earthen",
+          "Haranir",
+          "Nightborne",
+          "Highmountain Tauren",
+          "Mag'har Orc",
+          "Zandalari Troll",
+          "Vulpera"
+        ]
+      },
+      {
+        "title": "Animals and imagined forms",
+        "items": [
+          "Worm",
+          "Cat",
+          "Dog",
+          "Fox",
+          "Rabbit",
+          "Raven",
+          "Owl",
+          "Bear",
+          "Shark",
+          "Octopus",
+          "Spider",
+          "Moth",
+          "Dragon",
+          "Dinosaur",
+          "Mushroom",
+          "Tree",
+          "Flower",
+          "Slime",
+          "Living book",
+          "Toy",
+          "Puppet",
+          "Suit of armour",
+          "Robot",
+          "Cyborg",
+          "Alien",
+          "Ghost",
+          "Spirit",
+          "Elemental",
+          "Fairy",
+          "Giant",
+          "Vampire",
+          "Werewolf",
+          "Shapeshifter",
+          "Living shadow",
+          "Cloud",
+          "Constellation",
+          "Sentient spell",
+          "A creature nobody has named yet"
+        ]
+      }
+    ],
+    "traits": [
+      "Bold",
+      "Careful",
+      "Kind",
+      "Sharp",
+      "Restless",
+      "Stubborn",
+      "Gentle",
+      "Sneaky",
+      "Loud",
+      "Quiet",
+      "Generous",
+      "Suspicious",
+      "Hopeful",
+      "Tired",
+      "Funny",
+      "Serious",
+      "Fierce",
+      "Dreamy",
+      "Practical",
+      "Strange",
+      "Brave",
+      "Anxious",
+      "Warm",
+      "Cold",
+      "Patient",
+      "Impulsive",
+      "Loyal",
+      "Free",
+      "Calm",
+      "Intense",
+      "Reckless",
+      "Anchored"
+    ]
   }
 }

@@ -1,0 +1,60 @@
+{
+  "scope": "/tmp/ss_qr_20261130/revised",
+  "pdf_occurrences": 2,
+  "distinct_pdf_bytes": 2,
+  "render_dpi": 150,
+  "physical_print_scan_verified": false,
+  "counts": {
+    "verified-digital": 2,
+    "failed": 0,
+    "inaccessible": 0
+  },
+  "items": [
+    {
+      "path": "older-grammar/English_Grammar_in_Context.pdf",
+      "expected_destination": "https://seminarschools.com/grammarlogic/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "a071f704cac912e293962b3c839cc4b3f9868157ae926682058aab1cb104d75c",
+      "pages": 117,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/grammarlogic/",
+          "rect": [
+            545.76,
+            579.36,
+            588.48,
+            622.56
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "older-grammar/The_Grammar_Logic_2.pdf",
+      "expected_destination": "https://seminarschools.com/grammarlogic/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "28c836f39262f70f97f3add725d8f1c1edcb00b3fc5d441ce2878cdfcdfb0c08",
+      "pages": 44,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/grammarlogic/",
+          "rect": [
+            545.76,
+            675.36,
+            588.48,
+            718.56
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    }
+  ]
+}

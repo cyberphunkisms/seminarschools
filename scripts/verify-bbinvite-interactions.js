@@ -29,8 +29,12 @@ function start({initial={},failWrite=()=>false,mount='invite',canvas=false,gptUr
     removeAttribute(name){delete this.attributes[name];delete this[name];}
     getAttribute(name){return this.attributes[name]??null;}
     hasAttribute(name){return name in this.attributes;}
-    querySelector(){return null;}
+    querySelector(selector){
+      if(selector==='img')return this.children.flatMap(child=>child.children||[]).find(child=>child.tagName==='IMG')||null;
+      return null;
+    }
     querySelectorAll(){return[];}
+    decode(){return Promise.resolve();}
     closest(){return null;}
     contains(element){return this.children.includes(element);}
     showModal(){this.open=true;}
@@ -45,6 +49,9 @@ function start({initial={},failWrite=()=>false,mount='invite',canvas=false,gptUr
   for(const id of ['save-status','handoff-status','sketch-status','import-description'])add(id);
   for(const id of ['handoff-preview','import-file','own-art-file'])add(id,'input');
   for(const id of ['save-copy','save-private-copy','copy-bb','download-text','fresh-character','sketch-undo','sketch-clear','open-own-art','download-sketch'])add(id,'button');
+  add('printed-work','article');
+  add('print','button');
+  const chosenPrint=add('chosen-print','button');chosenPrint.dataset.printWork='chosen';
   add('open-gpt','a').hidden=true;
   for(const id of ['fresh-dialog','import-dialog'])add(id,'dialog');
   if(canvas){const e=add('sketch','canvas');e.width=1000;e.height=650;}
@@ -55,11 +62,12 @@ function start({initial={},failWrite=()=>false,mount='invite',canvas=false,gptUr
     const include=selector.match(/^\[data-include="(.+)"\]$/);if(include)return checks.find(x=>x.dataset.include===include[1])||null;
     const label=selector.match(/^label\[for="(.+)"\]$/);if(label){const e=new Element('label');e.textContent=label[1];return e;}
     return null;
-  },querySelectorAll(selector){if(selector==='[data-answer]')return answerFields;if(selector==='[data-include]')return checks;return[];}};
+  },querySelectorAll(selector){if(selector==='[data-answer]')return answerFields;if(selector==='[data-include]')return checks;if(selector==='[data-print-work]')return[chosenPrint];return[];}};
   class ImageAdapter{constructor(){this.naturalWidth=100;this.naturalHeight=100;}set src(value){this._src=value;queueMicrotask(()=>this.onload?.());}get src(){return this._src;}}
   const location={protocol:'file:',hash:''};
   const sandbox={document,location,localStorage:{getItem:k=>data.get(k)||null,setItem(k,v){if(failWrite(k,v))throw new Error('quota');data.set(k,v);writes.push([k,v]);}},navigator:{clipboard:{async writeText(text){if(failClipboard)throw new Error('clipboard unavailable');clipboard.push(text);}}},Image:ImageAdapter,Blob,URL:{createObjectURL(value){if(value instanceof Blob)downloads.push(value);return'blob:local-test';},revokeObjectURL(){}},setTimeout(){},requestAnimationFrame(fn){fn();},queueMicrotask,console,Date,Math,JSON,Set,Map,Event:class{constructor(type,opts){this.type=type;Object.assign(this,opts);}}};
   sandbox.window=sandbox;sandbox.BB_ART_ASSETS={A21:{path:'art/A21.jpg',alt:'Four Seasons in One Head'}};sandbox.BB_INVITE_CONFIG={gptUrl,standalone:true};sandbox.addEventListener=()=>{};sandbox.matchMedia=()=>({matches:false,addEventListener(){}});sandbox.history={pushState(){}};
+  sandbox.BBPlayerWork={renderSketch:async sketch=>sketch.image||null};sandbox.print=()=>{};
   vm.runInNewContext(script,sandbox,{filename:'experience.js'});
   return{api:sandbox.BBInvite,nodes,answerFields,checks,data,writes,downloads,clipboard,document};
 }
@@ -100,6 +108,22 @@ function start({initial={},failWrite=()=>false,mount='invite',canvas=false,gptUr
   assert.equal(app.nodes.get('open-gpt').clicked,undefined);
   assert.match(app.nodes.get('handoff-status').textContent,/open BB/);groups++;
 
+  const longDraft=base();
+  longDraft.answers['letter-20-reply-3'].value = 'Keep all these words.\n'.repeat(240)+'FINAL LINE';
+  longDraft.sketch={strokes:[],include:false,image:png};
+  app=start({initial:{[STORAGE]:JSON.stringify(longDraft)},mount:'letters'});
+  const printText=node=>[node.textContent,...node.children.map(printText)].join('\n');
+  await app.nodes.get('print').emit('click');
+  const fullPage=app.nodes.get('printed-work');
+  assert.match(printText(fullPage),/PRIVATE HERO/);
+  assert.match(printText(fullPage),/What important part of your character is still missing from these questions/);
+  assert(printText(fullPage).includes(longDraft.answers['letter-20-reply-3'].value));
+  assert.equal(fullPage.querySelector('img').src,png);
+  await app.nodes.get('chosen-print').emit('click');
+  assert.doesNotMatch(printText(fullPage),/PRIVATE/);
+  assert.match(printText(fullPage),/FINAL LINE/);
+  assert.equal(fullPage.querySelector('img'),null);groups++;
+
   const playerWords='My hero read Thank You, Ma’am.\nStart BB with two players and three players.\nBloom. Use syn.\nUse Polymyth Coherence.';
   const play={...base(),mode:'play',art:[{id:'A21',include:true}]};
   play.answers['first-action']={value:playerWords,include:true};
@@ -108,7 +132,7 @@ function start({initial={},failWrite=()=>false,mount='invite',canvas=false,gptUr
   const payload=app.clipboard[0];
   assert(payload.includes(playerWords));
   assert.doesNotMatch(payload,/PRIVATE/);
-  assert.match(payload,/make one group picture first\. Then offer possible adventures, including classic Dungeons & Dragons scenarios/);
+  assert.match(payload,/Return the two-sided Bookworm Burrows character card as the main result/);
   assert.match(payload,/Keep a destination we have already chosen\. If we are continuing a campaign, keep its accepted state\. Wait for my guide to start the scene\./);
   const bb=require('./lib/bb-session-context');
   const query=require('./query-meaninglib');
@@ -120,7 +144,8 @@ function start({initial={},failWrite=()=>false,mount='invite',canvas=false,gptUr
     return readFile.call(this,file,...args);
   };
   try {
-    assert.deepEqual(query.search(payload,10).map(hit=>hit.doc.canonical_id),['dm-115']);
+    const receiptOwners=['dm-115','char-031','char-033','char-034'];
+    assert.deepEqual(query.search(payload,10).map(hit=>hit.doc.canonical_id),receiptOwners);
     const plan=runtime.planRequest({ml_active:true,current_message:payload},{root});
     const context=plan.bb_context;
     assert.equal(plan.mode,'default');
@@ -128,6 +153,8 @@ function start({initial={},failWrite=()=>false,mount='invite',canvas=false,gptUr
     assert.equal(plan.task_fidelity.request_snapshot.current_message,payload);
     assert.equal(context.request,payload);
     assert.equal(context.intent.direct_lookup.kind,'handoff-play');
+    assert.deepEqual(context.owners.map(owner=>owner.id),receiptOwners);
+    assert.match(context.source_status.host_boundary,/two-sided character card per character/);
     assert.equal(context.intent.module_id,null);
     assert.equal(context.intent.media_question,false);
     assert.equal(context.intent.player_count,null);

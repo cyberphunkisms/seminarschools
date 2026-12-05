@@ -1,0 +1,98 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> seminar-schools-leizu-pipeline@1.0.7 verify:qr-all
+> python3 scripts/test-pdf-qrs.py && node scripts/verify-bb-qr-placement.js && python3 scripts/verify-bookwormcard-pdfs.py && python3 scripts/verify-print-qr-assets.py --report scripts/reports/print-qr-assets.json && npm run verify:pdf-qrs && python3 scripts/verify_print_qr.py . --policy scripts/print-qr-policy.json --embedded-manifest PDF_QR_RELEASE_MANIFEST.json --measure-quiet --report scripts/reports/print-qr-current.json
+
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 2.500s
+
+OK
+BB QR PLACEMENT CHECK PASSED - five routes preserve the canonical destination and image in static navigation/header flow.
+verified-digital bookwormcard/pdf/bookwormcard.pdf
+verified-digital bookwormcard/pdf/bookwormcard-more.pdf
+{"verified-digital": 2, "failed": 0, "inaccessible": 0}
+{"pdfs": [{"file": "bookwormcard.pdf", "pages": 22, "fields": 56, "widgets": 56, "field_widget_parity": true}, {"file": "bookwormcard-more.pdf", "pages": 22, "fields": 56, "widgets": 56, "field_widget_parity": true}], "checks": ["PDF alias bytes match after normalizing generated incremental trailer IDs", "bookwormcard.pdf lined response space on every page, logical fields, geometry, copyable URLs and two-parser links", "bookwormcard-more.pdf lined response space on every page, logical fields, geometry, copyable URLs and two-parser links", "bookwormcard.pdf filled AcroForm fixture reopened with field/widget values and appearances", "bookwormcard-more.pdf filled AcroForm fixture reopened with field/widget values and appearances", "Both download aliases decode to the Bookwormcard destination without text or widget overlap"]}
+{'verified-digital': 17, 'failed': 0, 'inaccessible': 0}
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> seminar-schools-leizu-pipeline@1.0.7 verify:pdf-qrs
+> python3 scripts/verify-pdf-qrs.py --root public --routes-root public --report scripts/reports/pdf-qr-current.json
+
+verified-digital Archipelagos/Archipelagos_Complete_Game.pdf
+verified-digital Archipelagos/editions/2026-11-05-archipelagos-14/Archipelagos_Complete_Game.pdf
+verified-digital bookwormcard/pdf/archive/bookwormcard-more-v24.pdf
+verified-digital bookwormcard/pdf/archive/bookwormcard-more-v25.pdf
+verified-digital bookwormcard/pdf/archive/bookwormcard-v21.pdf
+verified-digital bookwormcard/pdf/archive/bookwormcard-v24.pdf
+verified-digital bookwormcard/pdf/archive/bookwormcard-v25.pdf
+verified-digital bookwormcard/pdf/books/character-class-workbook.pdf
+verified-digital bookwormcard/pdf/books/collage-map.pdf
+verified-digital bookwormcard/pdf/books/diceless-character-kit.pdf
+verified-digital bookwormcard/pdf/books/first-letters-v10.pdf
+verified-digital bookwormcard/pdf/books/first-letters-writing-edition.pdf
+verified-digital bookwormcard/pdf/books/illustrated-character-book-v26.pdf
+verified-digital bookwormcard/pdf/books/kids-character-booklet.pdf
+verified-digital bookwormcard/pdf/books/modular-adventure-book.pdf
+verified-digital bookwormcard/pdf/books/opening-preview.pdf
+verified-digital bookwormcard/pdf/books/quick-character-sheet.pdf
+verified-digital bookwormcard/pdf/bookwormcard-more.pdf
+verified-digital bookwormcard/pdf/bookwormcard.pdf
+verified-digital bookwormcard/return/card-back.pdf
+verified-digital bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf
+verified-digital grammarlogic/books/English_Grammar_and_Vocabulary_Answer_Key.pdf
+verified-digital grammarlogic/books/English_Grammar_and_Vocabulary_Workbook.pdf
+verified-digital grammarlogic/books/English_Grammar_in_Context.pdf
+verified-digital grammarlogic/books/The_Grammar_Logic.pdf
+verified-digital grammarlogic/books/The_Grammar_Logic_2.pdf
+verified-digital polymyth/archive/pre-meaninglib/contentinternet-idiomary-source.pdf
+verified-digital polymyth/archive/pre-meaninglib/year-of-the-snakes-source.pdf
+verified-digital polymyth/notebook/the-burrow-notebook-supplement_v0-1.pdf
+verified-digital polymyth/notebook/the-burrow-notebook_v2-0.pdf
+verified-digital polymyth/notebook/the-burrow-notebook_v2-1.pdf
+verified-digital polymyth/notebook/your-teammate-page_v0-1.pdf
+verified-digital projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf
+verified-digital projects/assets/assessment/seminar-schools-comprehensive-rubric.pdf
+verified-digital projects/assets/teaching/drama-improv-ages-6-8.pdf
+verified-digital projects/assets/teaching/english-grammar-in-context.pdf
+verified-digital projects/assets/teaching/public-speaking-classroom-practice.pdf
+verified-digital projects/assets/teaching/rhetorical-devices-for-modern-speeches.pdf
+verified-digital projects/assets/teaching/rikki-tikki-tavi-graphic-reading.pdf
+verified-digital projects/assets/teaching/student-grammar-practice.pdf
+verified-digital projects/assets/teaching/the-grammar-logic-2.pdf
+verified-digital projects/assets/teaching/writing-contest-prompt-directory-2026-27.pdf
+verified-digital saul/cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-arts-culture-cv-ats.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-arts-culture-cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-community-cv-ats.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-community-cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-complete-career-archive-cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-customer-education-cv-ats.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-customer-education-cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-education-cv-ats.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-education-cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-general-cv-ats.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-general-cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-hospitality-cv-ats.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-hospitality-cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-performance-cv-ats.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-performance-cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-portfolio-cv-ats.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-portfolio-cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-programs-cv-ats.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-programs-cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-research-cv-ats.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-research-cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-teaching-cv-ats.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-teaching-cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-volunteer-events-cv-ats.pdf
+verified-digital saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-volunteer-events-cv.pdf
+verified-digital saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-protonmail.pdf
+verified-digital teacherresources/ENG3U_ENG2D_ENG4U_General_Course_Outline.pdf
+verified-digital teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Answer_Key.pdf
+verified-digital teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Workbook.pdf
+verified-digital teacherresources/files/Pigeon_Monologues_Modular_Color_and_BW.pdf
+verified-digital teacherresources/ieltsrubric/ielts-band-guide-and-assessment-rubric.pdf
+{"verified-digital": 102, "failed": 0, "inaccessible": 0}
+77 files, 27 packed aliases, 0 failed, 0 with legacy DPI advisories

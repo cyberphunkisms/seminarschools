@@ -15,6 +15,9 @@ required=['id','identity_key','record_kind','date','date_precision','time_precis
 for i,e in enumerate(events):
   label=f"event[{i}] {e.get('title','(untitled)')!r}"
   for k in required:
+    if k == 'timezone' and e.get(k) == '' and e.get('time_precision') == 'not-applicable' and re.fullmatch(r'\d{4}-\d{2}-\d{2}', e.get('date', '')):
+      # A floating calendar date has no clock or time zone to validate.
+      continue
     if k not in e or e[k] in (None,''): errors.append(f'{label}: missing {k}')
   if e.get('id') in ids: errors.append(f'{label}: duplicate id {e.get("id")}')
   ids.add(e.get('id'))

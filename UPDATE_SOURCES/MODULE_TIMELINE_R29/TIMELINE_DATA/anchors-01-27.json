@@ -1,0 +1,744 @@
+[
+  {
+    "id": 1,
+    "subject": "english",
+    "slug": "ran",
+    "title": "Ran",
+    "subjects": [
+      "media"
+    ],
+    "anchors": [
+      {
+        "start": 1501,
+        "label": "Feudal Japan as depicted in Ran",
+        "kind": "setting",
+        "source": {
+          "title": "Criterion film notes",
+          "url": "https://www.criterion.com/films/754-ran"
+        },
+        "end": 1600,
+        "precision": "century",
+        "display": "16th century",
+        "primary": true
+      },
+      {
+        "start": 1985,
+        "label": "Release of Ran",
+        "kind": "publication",
+        "source": {
+          "title": "Criterion film notes",
+          "url": "https://www.criterion.com/films/754-ran"
+        }
+      }
+    ],
+    "description": "Follow the arrow through the scene and explain how movement changes its meaning."
+  },
+  {
+    "id": 2,
+    "subject": "english",
+    "slug": "mad-men-its-toasted",
+    "title": "Mad Men · It’s Toasted",
+    "subjects": [
+      "media"
+    ],
+    "anchors": [
+      {
+        "start": 1917,
+        "label": "Lucky Strike newspaper advertisement uses “It’s Toasted”",
+        "kind": "artifact",
+        "source": {
+          "title": "Red Bank Register, June 6, 1917",
+          "url": "https://www.njhistorical.org/uploads/Red_Bank/Newspapers/Red_Bank_Register/1910s/1917/1917-06-06.pdf#page=6"
+        },
+        "display": "6 June 1917",
+        "primary": true
+      },
+      {
+        "start": 1960,
+        "label": "Madison Avenue setting of the fictional pitch",
+        "kind": "setting",
+        "source": {
+          "title": "AMC production announcement",
+          "url": "https://www.amcglobalmedia.com/2006/04/20/amc-starts-production-of-original-pilot-mad-men-in-new-york-city-and-announces-casting/"
+        },
+        "precision": "approximate",
+        "display": "c. 1960"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "subject": "english",
+    "slug": "children-of-heaven-finish-line",
+    "title": "Children of Heaven · The finish line",
+    "subjects": [
+      "media"
+    ],
+    "anchors": [
+      {
+        "start": 1997,
+        "label": "Release of Children of Heaven",
+        "kind": "publication",
+        "source": {
+          "title": "Miramax film record",
+          "url": "https://www.miramax.com/movie/children-of-heaven/"
+        },
+        "primary": true
+      }
+    ],
+    "description": "Read a school race through the crowd’s point of view and the runner’s. The scene does not specify a year."
+  },
+  {
+    "id": 4,
+    "subject": "english",
+    "slug": "derry-girls-blackboard",
+    "title": "Derry Girls · What gets written on the board",
+    "subjects": [
+      "politics",
+      "sociology"
+    ],
+    "anchors": [
+      {
+        "start": 1989,
+        "label": "Northern Ireland’s integrated education framework",
+        "kind": "event",
+        "source": {
+          "title": "Department of Education, Vision 2030, p. 5",
+          "url": "https://www.education-ni.gov.uk/sites/default/files/2025-06/Vision%202030%20A%20Strategy%20for%20Integrated%20Education%202025%20to%202030.PDF#page=5"
+        }
+      },
+      {
+        "start": 1990,
+        "label": "Northern Ireland setting of the fictional school workshop",
+        "kind": "setting",
+        "source": {
+          "title": "Sky programme listing, Channel 4",
+          "url": "https://www.sky.com/watch/series/d90f9e4d-586b-4ab0-bb34-5637949bcb41/season-2"
+        },
+        "end": 1999,
+        "precision": "decade",
+        "display": "1990s",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "subject": "english",
+    "slug": "spider-man-2-train",
+    "title": "Spider-Man 2 · Who saves whom?",
+    "subjects": [
+      "art",
+      "media"
+    ],
+    "anchors": [
+      {
+        "start": 1475,
+        "label": "Antonello da Messina’s Christ Crucified, the painting used for comparison",
+        "kind": "artifact",
+        "source": {
+          "title": "National Gallery collection record",
+          "url": "https://www.nationalgallery.org.uk/paintings/antonello-da-messina-christ-crucified"
+        },
+        "precision": "approximate",
+        "display": "c. 1475",
+        "primary": true
+      },
+      {
+        "start": 2004,
+        "label": "Release of Spider-Man 2",
+        "kind": "publication",
+        "source": {
+          "title": "Sony Pictures film record",
+          "url": "https://www.sonypictures.com/movies/spiderman2"
+        }
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "subject": "history",
+    "slug": "vikings-encounter-on-the-shore",
+    "title": "Vikings · An encounter on the shore",
+    "subjects": [
+      "english",
+      "media"
+    ],
+    "anchors": [
+      {
+        "start": 789,
+        "label": "Early Northmen encounter recorded in Wessex",
+        "kind": "event",
+        "source": {
+          "title": "English Heritage, the Viking raid",
+          "url": "https://www.english-heritage.org.uk/visit/places/lindisfarne-priory/History/viking-raid/"
+        },
+        "precision": "approximate",
+        "display": "c. 789",
+        "primary": true
+      },
+      {
+        "start": 793,
+        "label": "Lindisfarne raid, a separate historical comparison",
+        "kind": "event",
+        "source": {
+          "title": "English Heritage, the Viking raid",
+          "url": "https://www.english-heritage.org.uk/visit/places/lindisfarne-priory/History/viking-raid/"
+        }
+      }
+    ],
+    "description": "Compare what each side hears in a dramatized Northumbrian encounter with surviving accounts. Neither historical marker dates the episode’s fictional conversation."
+  },
+  {
+    "id": 7,
+    "subject": "philosophy",
+    "slug": "moses-and-the-tablets",
+    "title": "Moses and the tablets",
+    "subjects": [
+      "english",
+      "law"
+    ],
+    "anchors": [
+      {
+        "start": -400,
+        "label": "Plato’s Laws, the philosophical text used in the module",
+        "kind": "artifact",
+        "source": {
+          "title": "Stanford Encyclopedia of Philosophy, Plato’s late dialogues",
+          "url": "https://plato.stanford.edu/archives/spr2026/entries/plato/index.html"
+        },
+        "end": -301,
+        "precision": "century",
+        "display": "4th century BCE",
+        "primary": true
+      },
+      {
+        "start": 1956,
+        "label": "Film adaptation The Ten Commandments",
+        "kind": "publication",
+        "source": {
+          "title": "AFI Catalog film record",
+          "url": "https://catalog.afi.com/Catalog/moviedetails/52028"
+        }
+      },
+      {
+        "start": 1981,
+        "label": "Film parody in History of the World, Part I",
+        "kind": "publication",
+        "source": {
+          "title": "American Film Institute film record",
+          "url": "https://watch.afi.com/movie/history-of-the-world-part-i"
+        }
+      }
+    ],
+    "description": "Compare how a text and two films handle rules and authority. The Exodus narrative is shown without a claimed historical year."
+  },
+  {
+    "id": 8,
+    "subject": "history",
+    "slug": "black-panther-museum",
+    "title": "Black Panther · What the label can’t tell you",
+    "subjects": [
+      "politics",
+      "art"
+    ],
+    "anchors": [
+      {
+        "start": 1897,
+        "label": "British forces take the objects identified in the museum’s account",
+        "kind": "event",
+        "source": {
+          "title": "Horniman Museum return statement",
+          "url": "https://www.horniman.ac.uk/story/six-objects-to-return-to-nigeria-as-horniman-formally-transfers-ownership-of-benin-bronzes/"
+        },
+        "primary": true
+      },
+      {
+        "start": 2022,
+        "label": "Horniman Museum transfers ownership of 72 objects to Nigeria",
+        "kind": "event",
+        "source": {
+          "title": "Horniman Museum return statement",
+          "url": "https://www.horniman.ac.uk/story/six-objects-to-return-to-nigeria-as-horniman-formally-transfers-ownership-of-benin-bronzes/"
+        }
+      }
+    ],
+    "description": "Use a fictional museum exchange to examine the provenance of actual objects."
+  },
+  {
+    "id": 9,
+    "subject": "law",
+    "slug": "the-castle-courtroom",
+    "title": "The Castle · From a feeling to an argument",
+    "subjects": [
+      "philosophy",
+      "english"
+    ],
+    "anchors": [
+      {
+        "start": 1901,
+        "label": "Australian Constitution comes into force",
+        "kind": "event",
+        "source": {
+          "title": "Australian Federal Register of Legislation",
+          "url": "https://www.legislation.gov.au/constitution"
+        },
+        "display": "1 January 1901",
+        "primary": true
+      },
+      {
+        "start": 1992,
+        "label": "Mabo (No 2), a decision invoked by the fictional lawyer",
+        "kind": "event",
+        "source": {
+          "title": "High Court of Australia, Chief Justice French’s account of native title",
+          "url": "https://www.hcourt.gov.au/sites/default/files/assets/publications/speeches/former-justices/frenchcj/frenchcj100ct08.pdf#page=12"
+        }
+      },
+      {
+        "start": 1997,
+        "label": "Release of The Castle",
+        "kind": "publication",
+        "source": {
+          "title": "Australian Centre for the Moving Image collection",
+          "url": "https://www.acmi.net.au/works/86581--the-castle/"
+        }
+      }
+    ],
+    "description": "Turn the fictional lawyer’s sense of fairness into an argument a judge can assess."
+  },
+  {
+    "id": 10,
+    "subject": "history",
+    "slug": "battle-of-the-milvian-bridge",
+    "title": "The Battle of the Milvian Bridge",
+    "subjects": [
+      "english",
+      "philosophy"
+    ],
+    "anchors": [
+      {
+        "start": 312,
+        "label": "Battle between Constantine and Maxentius",
+        "kind": "event",
+        "source": {
+          "title": "Getty historical event record",
+          "url": "https://www.getty.edu/cona/CONAIconographyRecord.aspx?iconid=901000914"
+        },
+        "display": "28 October 312",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "subject": "history",
+    "slug": "history-of-writing",
+    "title": "The history of writing",
+    "subjects": [
+      "english",
+      "anthropology"
+    ],
+    "anchors": [
+      {
+        "start": -3100,
+        "label": "Mesopotamian tablet recording grain",
+        "kind": "artifact",
+        "source": {
+          "title": "Metropolitan Museum of Art, administrative tablet",
+          "url": "https://www.metmuseum.org/art/collection/search/327385"
+        },
+        "end": -2900,
+        "precision": "approximate range",
+        "display": "c. 3100 to 2900 BCE",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "subject": "history",
+    "slug": "atlantic-slave-trade",
+    "title": "The Atlantic slave trade",
+    "subjects": [
+      "sociology",
+      "economics",
+      "english"
+    ],
+    "anchors": [
+      {
+        "start": 1500,
+        "label": "Historical span used in the voyage records overview",
+        "kind": "event",
+        "source": {
+          "title": "National Endowment for the Humanities, Slave Voyages overview",
+          "url": "https://www.neh.gov/explore/voyages-the-trans-atlantic-slave-trade-database"
+        },
+        "end": 1900,
+        "precision": "record span",
+        "display": "1500 to 1900",
+        "primary": true
+      },
+      {
+        "start": 1789,
+        "label": "Publication of Equiano’s Interesting Narrative, the source read in the lesson",
+        "kind": "publication",
+        "source": {
+          "title": "Equiano’s World, first edition from University of London",
+          "url": "https://www.equianosworld.org/Narrative.php?ID=2"
+        }
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "subject": "english",
+    "slug": "12-angry-men-one-knife-two-explanations",
+    "title": "12 Angry Men · One knife, two explanations",
+    "subjects": [
+      "law",
+      "media"
+    ],
+    "anchors": [
+      {
+        "start": 1957,
+        "label": "Release of the selected film version of 12 Angry Men",
+        "kind": "publication",
+        "source": {
+          "title": "Criterion film record",
+          "url": "https://www.criterion.com/films/27871-12-angry-men"
+        },
+        "primary": true
+      }
+    ],
+    "description": "Compare two explanations for the same prop. The assigned jury scene gives no calendar date."
+  },
+  {
+    "id": 14,
+    "subject": "english",
+    "slug": "fences-father-and-son",
+    "title": "Fences · What does a father owe?",
+    "subjects": [
+      "sociology",
+      "media"
+    ],
+    "anchors": [
+      {
+        "start": 1957,
+        "label": "Setting of Troy and Cory’s exchange in the play’s first act",
+        "kind": "setting",
+        "source": {
+          "title": "Smithsonian National Museum of African American History and Culture, original playbill",
+          "url": "https://transcription.si.edu/projects/nmaahc/8528/NMAAHC-2011_45_27_015/view"
+        },
+        "precision": "year",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "subject": "history",
+    "slug": "bones-of-crows-family-choice",
+    "title": "Bones of Crows · What choice did the family have?",
+    "subjects": [
+      "sociology",
+      "law",
+      "english"
+    ],
+    "anchors": [
+      {
+        "start": 1920,
+        "label": "Indian Act amendment expands the power to compel attendance",
+        "kind": "event",
+        "source": {
+          "title": "Truth and Reconciliation Commission, What We Have Learned, p. 32",
+          "url": "https://nctr.ca/wp-content/uploads/2021/01/Principles_English_Web.pdf#page=37"
+        },
+        "primary": true
+      }
+    ],
+    "description": "Compare what happens to one fictional family with the documented legal power behind the residential school system."
+  },
+  {
+    "id": 16,
+    "subject": "sociology",
+    "slug": "pride-who-is-on-your-side",
+    "title": "Pride · Who is on your side?",
+    "subjects": [
+      "history",
+      "politics"
+    ],
+    "anchors": [
+      {
+        "start": 1984,
+        "label": "LGSM forms in London and builds an alliance with South Wales mining communities",
+        "kind": "event",
+        "source": {
+          "title": "Mike Jackson, organizer’s account",
+          "url": "https://lgsm.org/our-history/228-lesbians-and-gays-support-the-miners"
+        },
+        "end": 1985,
+        "display": "1984 to 1985",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "subject": "english",
+    "slug": "kims-convenience-costume",
+    "title": "Kim’s Convenience · Who gets to wear the costume?",
+    "subjects": [
+      "sociology",
+      "anthropology"
+    ],
+    "anchors": [],
+    "description": "Compare the characters’ analogies with the National Folk Museum of Korea’s explanation of hanbok. The costume issue and the museum’s overview do not require a single historical year."
+  },
+  {
+    "id": 18,
+    "subject": "english",
+    "slug": "mad-men-kodak-carousel",
+    "title": "Mad Men · The Kodak Carousel",
+    "subjects": [
+      "media",
+      "art"
+    ],
+    "anchors": [
+      {
+        "start": 1961,
+        "label": "Kodak Carousel projector in the museum collection",
+        "kind": "artifact",
+        "source": {
+          "title": "Science Museum Group, Kodak Carousel 550R",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co205500/kodak-carousel-projector-model-550r"
+        },
+        "primary": true
+      }
+    ],
+    "description": "Compare what a projector can demonstrate with what the photos make the buyer imagine."
+  },
+  {
+    "id": 19,
+    "subject": "english",
+    "slug": "mad-men-burger-chef",
+    "title": "Mad Men · Family Supper at Burger Chef",
+    "subjects": [
+      "media",
+      "history",
+      "science"
+    ],
+    "anchors": [
+      {
+        "start": 1969,
+        "label": "Apollo 11 moonwalk broadcast",
+        "kind": "event",
+        "source": {
+          "title": "NASA, Apollo 11 Telemetry Data Recordings, p. 2",
+          "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/Apollo_11_TV_Tapes_Report.pdf#page=2"
+        },
+        "display": "July 1969",
+        "primary": true
+      }
+    ],
+    "description": "Test how a shared television event becomes a fictional pitch about eating together."
+  },
+  {
+    "id": 20,
+    "subject": "english",
+    "slug": "mad-men-life-cereal",
+    "title": "Mad Men · The Life Cereal pitch",
+    "subjects": [
+      "media"
+    ],
+    "anchors": [
+      {
+        "start": 2010,
+        "label": "Broadcast of “Waldorf Stories,” the episode that contains the fictional pitch",
+        "kind": "publication",
+        "source": {
+          "title": "Fresh Air interview accompanying a scene from the episode",
+          "url": "https://freshairarchive.org/segments/jon-hamm-mad-mens-don-draper-redefines-himself"
+        },
+        "primary": true
+      }
+    ],
+    "description": "Compare slogans and trace their authorship in the scene. This entry dates the episode, with no precise date assigned to the pitch."
+  },
+  {
+    "id": 21,
+    "subject": "english",
+    "slug": "mad-men-money-is-for",
+    "title": "Mad Men · That’s What the Money Is For",
+    "subjects": [
+      "media",
+      "sociology"
+    ],
+    "anchors": [
+      {
+        "start": 1965,
+        "label": "New York agency setting, against the backdrop of the Clay–Liston rematch",
+        "kind": "setting",
+        "source": {
+          "title": "Time, History as Seen on Mad Men",
+          "url": "https://time.com/3858844/mad-men-historical-events/"
+        },
+        "display": "May 1965",
+        "primary": true
+      }
+    ],
+    "description": "Work out what two people believe they owe each other when one develops the other’s idea."
+  },
+  {
+    "id": 22,
+    "subject": "history",
+    "slug": "beans-kanehsatake",
+    "title": "Beans · Who stands between the crowd and the children?",
+    "subjects": [
+      "politics",
+      "english",
+      "sociology"
+    ],
+    "anchors": [
+      {
+        "start": 1990,
+        "label": "Kanien’kehá:ka resistance at Kanehsatà:ke",
+        "kind": "event",
+        "source": {
+          "title": "National Film Board, Kanehsatake: 270 Years of Resistance",
+          "url": "https://www.nfb.ca/film/kanehsatake_270_years_of_resistance/"
+        },
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "subject": "politics",
+    "slug": "pride-when-the-donors-walk-in",
+    "title": "Pride · When the donors walk in",
+    "subjects": [
+      "history",
+      "sociology"
+    ],
+    "anchors": [
+      {
+        "start": 1984,
+        "label": "Coalition building during the British miners’ strike",
+        "kind": "event",
+        "source": {
+          "title": "Mike Jackson, organizer’s account",
+          "url": "https://lgsm.org/our-history/228-lesbians-and-gays-support-the-miners"
+        },
+        "end": 1985,
+        "display": "1984 to 1985",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "subject": "english",
+    "slug": "playtime-the-door-is-gone",
+    "title": "PlayTime · The door is gone",
+    "subjects": [
+      "media",
+      "art"
+    ],
+    "anchors": [
+      {
+        "start": 1967,
+        "label": "Release of PlayTime",
+        "kind": "publication",
+        "source": {
+          "title": "Criterion film record",
+          "url": "https://www.criterion.com/films/651-playtime"
+        },
+        "primary": true
+      }
+    ],
+    "description": "Read the graphic action that turns a door handle into a joke. The location is a stylized Paris without a dated incident."
+  },
+  {
+    "id": 25,
+    "subject": "philosophy",
+    "slug": "official-secrets-betrayal",
+    "title": "Official Secrets · Who calls it betrayal?",
+    "subjects": [
+      "politics",
+      "law",
+      "history"
+    ],
+    "anchors": [
+      {
+        "start": 2003,
+        "label": "Katharine Gun discloses the memo during the run-up to the Iraq War",
+        "kind": "event",
+        "source": {
+          "title": "Katharine Gun’s first-person account",
+          "url": "https://www.theguardian.com/commentisfree/2016/jul/08/chilcot-iraq-war-gchq-inquiry"
+        },
+        "primary": true
+      },
+      {
+        "start": 2004,
+        "label": "UK Solicitor-General explains why the prosecution did not proceed",
+        "kind": "event",
+        "source": {
+          "title": "UK Parliament, Hansard written answer",
+          "url": "https://api.parliament.uk/historic-hansard/written-answers/2004/mar/18/katharine-gun"
+        },
+        "display": "18 March 2004"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "subject": "english",
+    "slug": "schitts-creek-wine-label",
+    "title": "Schitt’s Creek · What the wine label stands for",
+    "subjects": [
+      "media",
+      "sociology"
+    ],
+    "anchors": [
+      {
+        "start": 2015,
+        "label": "Broadcast of “Honeymoon,” the episode containing the wine-label conversation",
+        "kind": "publication",
+        "source": {
+          "title": "Apple TV episode record",
+          "url": "https://tv.apple.com/ca/episode/honeymoon/umc.cmc.3yvlclfayj48b8xidtc55p6ax?showId=umc.cmc.4wmdnooozmx5359lhao15ns16"
+        },
+        "display": "10 March 2015",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "subject": "philosophy",
+    "slug": "october-sky-what-distance-rules-out",
+    "title": "October Sky · What the distance rules out",
+    "subjects": [
+      "science",
+      "english"
+    ],
+    "anchors": [
+      {
+        "start": 1957,
+        "label": "Hickam’s student rocketry begins in the Sputnik era",
+        "kind": "event",
+        "source": {
+          "title": "West Virginia Encyclopedia, Rocket Boys",
+          "url": "https://wvencyclopedia.org/entries/101"
+        },
+        "end": 1960,
+        "display": "1957 to 1960",
+        "primary": true
+      }
+    ],
+    "description": "Study the film’s classroom argument against the documented background of Hickam’s rocketry. The historical span does not date the dramatized classroom exchange."
+  }
+]

@@ -82,7 +82,8 @@ PLATFORM_HOSTS = (
 
 DETAIL_PATH_RE = re.compile(
     r"/(?:event|events|action|actions|campaign|campaigns|rally|march|protest|"
-    r"calendar|take-action|news|press-release|media)(?:/|$)",
+    r"calendar|take-action|news|press-release|media)(?:/|$)"
+    r"|/news-events/20\d{2}/\d{2}/[^/]+",
     re.I,
 )
 PAGINATION_RE = re.compile(r"(?:[?&](?:page|paged)=\d+|/page/\d+/?$)", re.I)

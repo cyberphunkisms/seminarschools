@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-30",
+  "scope": "Bookworm Burrows Character Creator, Story Workshop and linked print captions",
+  "authority": "User requested a workable preview, clear creator choice and tablet access, a workshop revision and automatic play cards. User then explicitly rejected Matrix Plus as a display name.",
+  "critique": {
+    "first_visit": "The entry used an internal name, styled all choices alike and placed the long materials list before the form.",
+    "player": "The story arrived after six optional date and place questions and the animal carousel had no full list.",
+    "interaction": "Review preserved an unfinished answer in the browser but did not show how to return to it. Creator links did not identify the chosen creator in the URL.",
+    "guide": "The tablet is linked before the creator choices, and the exported card and guide review retain the accepted assessment rules.",
+    "print": "The older QR destination is stable. The visible name is revised at the link and the short PDF caption fits the starter page margins."
+  },
+  "exact_qr_url": "https://seminarschools.com/bookwormcard/",
+  "qr_sha256": "5f35754e4cb1f5e862dc894fb2d4e92be882458673e1e6f5af880fa69c68554b",
+  "updated_pdf_captions": {
+    "files": 24,
+    "stamps": 26,
+    "page_indexes_by_file": {
+      "public/bookwormcard/pdf/archive/bookwormcard-more-v24.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/archive/bookwormcard-more-v25.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/archive/bookwormcard-v21.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/archive/bookwormcard-v24.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/archive/bookwormcard-v25.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/books/character-class-workbook.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/books/collage-map.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/books/diceless-character-kit.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/books/first-letters-v10.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/books/first-letters-writing-edition.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/books/illustrated-character-book-v26.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/books/kids-character-booklet.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/books/modular-adventure-book.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/books/opening-preview.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/books/quick-character-sheet.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/bookwormcard-more.pdf": [
+        0
+      ],
+      "public/bookwormcard/pdf/bookwormcard.pdf": [
+        0
+      ],
+      "public/bookwormcard/return/card-back.pdf": [
+        0
+      ],
+      "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf": [
+        0,
+        1
+      ],
+      "public/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf": [
+        0,
+        1
+      ],
+      "public/polymyth/notebook/the-burrow-notebook-supplement_v0-1.pdf": [
+        0
+      ],
+      "public/polymyth/notebook/the-burrow-notebook_v2-0.pdf": [
+        0
+      ],
+      "public/polymyth/notebook/the-burrow-notebook_v2-1.pdf": [
+        0
+      ],
+      "public/polymyth/notebook/your-teammate-page_v0-1.pdf": [
+        0
+      ]
+    },
+    "codes_decoded_and_structure_verified": true
+  },
+  "browser_checks": [
+    "Four creator choices, rubric and saved-card entry on a 390 px test frame with no horizontal overflow.",
+    "Keyboard activation, whole-area pointer activation, focus near the first question and grouped optional details.",
+    "Quick and Workbook share the same draft. An explicit creator URL can reload the saved optional page.",
+    "First Letters, printable materials disclosure and saved-card control are reachable.",
+    "Workshop name accepts spaces and accents. Animal list, previous and next, Continue, fictional calendar entry and exit, draft recovery and Ctrl+Enter work.",
+    "The Quick Sheet and Workshop both create a two-sided PDF. The Workshop hands the character name to tablet review."
+  ],
+  "automated_checks": {
+    "modular_dom_checks_passed": 25,
+    "starter_pdf": {
+      "pages": 22,
+      "fields": 56,
+      "widgets": 56
+    },
+    "card_back_fields": 41,
+    "pdf_roundtrip_checks_passed": 9,
+    "canonical_qr_navigation_routes": 5
+  },
+  "website_predecessor": {
+    "name": "SeminarSchools_Mephistodata_2026-11-30_R18.zip",
+    "sha256": "80f4a4759677a56a7cb2de6754c3b67f7425c5ddf46f4876aa7f8371e95223df"
+  },
+  "editable_master_predecessor": {
+    "version": "165",
+    "manifest_sha256": "8eb8092d739aa5f59264928ec9600872876bdaf1da5dae47c03d91451c487e98"
+  },
+  "public_seminar_schools_deployment_performed": false,
+  "campaign_advanced": false,
+  "limitations": "Verification covers scoped interactions, package integrity and print structure. No classroom trial or learning outcome is claimed."
+}

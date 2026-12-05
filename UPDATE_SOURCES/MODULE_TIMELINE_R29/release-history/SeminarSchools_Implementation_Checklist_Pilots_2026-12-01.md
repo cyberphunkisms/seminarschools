@@ -1,0 +1,40 @@
+# Seminar Schools module checklist
+
+December 1, 2026
+
+The R27 website release and private module package version 11 were the source baseline. The pilot package preserves the 42 existing route numbers and uses Module 43 for *The Gleaners* in local review. Omnipedagogical Alignment remains the working name. `Catalogue_Checklist.md` preserves the earlier release and historical QR record.
+
+## Completed or advanced in this pass
+
+1. **Screen the attachment.** Reviewed all 42 lessons. Twenty-nine move to source verification or development, 11 need a stronger task, *Ran* is already covered, and one is held out as a standalone lesson. The screen records a reason for every entry.
+2. **Verify the first sources.** Checked seven shortlisted resource sets. Three are ready for development and four have a specific playback, timing, or fallback condition. The archived reproduction for *The Gleaners* was separately recovered from the project archive and checked against its original SHA-256. See `RESEARCH/`.
+3. **Expand the worldwide scene bank.** Researched 33 distinct works beyond the earlier 42-module catalogue, with 25 ready for question design and eight leads that still need a source or playback check. The materials span countries, languages, and types of evidence. The bank distinguishes source evidence from playback observations.
+4. **Start the TED-Ed census.** Verified 204 distinct official animations and video IDs through 23 selected collection pages. Five designs compare TED-Ed’s existing work with a new independent task. Full catalogue coverage remains open.
+5. **Build two pilots for question-level alignment.** *Ran* has 14 numbered questions and two optional activities. *The Gleaners* has five questions. All 21 have a collapsed hint, observable success criteria and a cited rationale, with 52 mappings across curriculum expectations, assessment criteria and teaching methods.
+6. **Preserve the learner’s discovery.** *Ran* has separate controls for the first clip to 0:58 and the continuation to 1:04. The video essay retains its own pause at 0:28. The five-examples external link starts at 1:16. *Vikings* now cues the embedded stop at the sheriff’s appeal around 3:38. Actual playback testing remains open.
+7. **Keep the learner’s first judgment.** The *Gleaners* pilot opens with an image and neutral title. The museum context is behind the Question 3 stopping point. Question 4 brings the student’s own earlier answer into view, and Question 5 asks whether context should matter when judging art.
+8. **Add printable versions.** The package has 43 student lesson PDFs, 43 teacher guide PDFs and 43 saved blank worksheets. Four PDFs are new and tagged. The older 125 PDFs retain their prior bytes. A readable lesson URL accompanies the website QR on the new PDFs. All four passed 216 rendered QR checks across 18 pages.
+9. **Keep teacher links private.** The learner catalogue omits teacher-guide links. All guides remain available through their existing direct teacher routes with a separate teacher session. The 43-module access check uses the packaged application and temporary local test credentials.
+10. **Check the first export flow.** *The Gleaners* saves notes on the same browser and provides PDF, Word, and Copy for Google Docs. Students can clear their work on a shared device after downloading it. The draft, comparison, counter and export generators passed local functional checks. Direct Google Docs document creation remains open.
+
+## Content and curriculum
+
+11. Build the highest-value approved PDF lessons after their source and independent-use checks. Take *The Story of an Hour*, *Challenger* and *American Gothic* into item design. Recheck scene boundaries for *Points of View*, *The Black Hole* and *Snack Attack*. Stage the music independently of its revealing upload title for *Wavin’ Flag*. Resolve the exact Holt edition for Poe.
+12. Compare the original *Barbarians* tribute and submission sources against the archived cuts. Develop the village confrontation as a separate standalone lesson when the teaching excerpt and fallback are settled.
+13. Continue worldwide acquisition beyond these collections. Keep both films and television, search across languages and countries, and use native-language or official collection sources wherever possible. Track distinct selections, alternative cuts and title duplicates separately.
+14. Finish checking the 33 scene records for actual viewing, exact stop and resume cues, accessible captions, embedding, image or audio quality, fallback and suitability for independent student work. Build the strongest scenes first.
+15. Reconcile every official TED-Ed collection and channel entry. Follow every page, deduplicate by underlying work and video ID where appropriate, and keep translations, reposts and compilations linked to their base records. Record blocked or incomplete catalogue runs explicitly.
+16. Review the original TED-Ed task for each animation, record what the learner can already do there, and write an additional independent task with a tangible gain. Treat each pilot card as a design until the module and verification exist.
+17. Record the exact expected evidence for every question in the 41 existing modules that still need the question-level pass. Use curriculum and teaching sources to revise the question itself. Distinguish direct coverage, practice toward a broader target, teaching influence and open gaps.
+18. Grow the source catalogue across more jurisdictions, age bands and teaching traditions. Store the edition, course, public locator, exact outcome or criterion, and a reason the item elicits that performance. Add variant tasks when curricula genuinely demand different evidence.
+19. Give every activity an optional hint and a success check that leaves the learner’s inference to them. Audit titles, thumbnail frames, text descriptions, feedback, navigation and PDF pagination for premature reveals. Provide a staged accessible alternative using the same evidence where feasible.
+20. Build coverage views by complete course and distinguish a completed activity from mastery. Let students select independently produced work, record revisions and show unfamiliar transfer. Identify course outcomes that still need extended writing, oral interaction, independent research or another form of work before any credit case.
+
+## Publishing and evidence
+
+21. Preserve the worksheet and note-export distinctions in the next modules. Add direct optional Google Docs creation only when an authorized account integration is available. Keep local PDF, Word and copy usable regardless of account access.
+22. Keep the QR checks separate. Audit current modules, historical site PDFs and new exports against their intended Seminar Schools project or lesson destinations. Preserve working aliases and originals. Verify scannability after actual printing and routing on the deployed site.
+23. Run classroom trials with actual students using only the student-facing module. Record which prompts needed intervention, whether students found the evidence, what their revisions showed, and whether they could reason on a new example. Check playback, captions, notes and printing on their devices.
+24. Once the bank has grown, choose organization, collections and URL conventions with the user. Keep existing permanent addresses and teacher routes compatible, and provide any new teacher browsing tools behind the existing teacher access boundary.
+25. Verify the protected custom-domain release only when authorized access is available. Recheck anonymous, class and teacher access, actual lesson routes, and all affected public download and QR targets after release. The current code and PDFs are staged for local review.
+26. Decide the permanent ML* name and wording through the existing project owner. Preserve links to ModuleCanon’s concept-first map, the Bookworm Burrows Tablet’s cited criteria and *The Gleaners*’ independent sequence as provenance. This packet uses the working name in project notes.

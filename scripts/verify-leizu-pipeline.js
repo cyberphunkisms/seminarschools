@@ -61,7 +61,24 @@ assert(netlify.includes('[functions]'), 'Netlify functions directory is not conf
 const canonicalBuild = `${packageDoc.scripts?.build || ''}\n${packageDoc.scripts?.['build:locked'] || ''}`;
 const requiredNetlifyBuild = 'python3 -m pip install --disable-pip-version-check --no-input '
   + '--require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock && npm run build';
-assert(netlify.includes('publish = "public"') && (/build-public-deploy\.js/.test(netlify) || (netlify.includes(`command = "${requiredNetlifyBuild}"`) && /build-public-deploy\.js/.test(canonicalBuild))), 'Netlify publish directory must be generated /public through the canonical build so the full zip root remains archival and safe.');
+const netlifyBuildCommand = (netlify.match(/^\s*command\s*=\s*"([^"]+)"/m) || [])[1] || '';
+const rebuildsPublic = netlifyBuildCommand === 'node scripts/build-public-deploy.js'
+  || (netlifyBuildCommand === requiredNetlifyBuild && /build-public-deploy\.js/.test(canonicalBuild));
+const verifiedPrebuiltSteps = [
+  'node scripts/restore-upload-source.cjs',
+  'node scripts/verify-prebuilt-site.cjs',
+  'python3 -m pip install --disable-pip-version-check -r scripts/requirements-pdf-qr.txt',
+  'npm run verify:qr-all'
+];
+const verifiedLearningSteps = [
+  ...verifiedPrebuiltSteps.slice(0, 2),
+  'node scripts/prepare-protected-learning.mjs',
+  ...verifiedPrebuiltSteps.slice(2)
+];
+const checksPrebuiltPublic = [verifiedPrebuiltSteps, verifiedLearningSteps].some(
+  steps => netlifyBuildCommand === steps.join(' && ')
+);
+assert(netlify.includes('publish = "public"') && (rebuildsPublic || checksPrebuiltPublic), 'Netlify must publish only public/ and build or verify that directory before publishing.');
 assert(env.includes('STRIPE_WEBHOOK_SECRET='), 'Environment example is missing STRIPE_WEBHOOK_SECRET.');
 assert(setup.includes('/api/stripe-payment-webhook'), 'Setup guide is missing the Stripe webhook step.');
 assert(setup.includes('same email as Stripe Checkout'), 'Setup guide does not document attendee-email matching.');

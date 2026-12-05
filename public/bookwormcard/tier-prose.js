@@ -43,145 +43,145 @@
 
     backstory: {
       easy: [
-        'three sentences about where you came from. where you grew up. what mattered there. what got you here.',
-        'three sentences. your hometown. the thing that shaped you. how you ended up in this room.',
-        'three sentences. opening of your story. the city or the kitchen or the road. then the turn.'
+        "Where did your character grow up, and what brought them here?",
+        "What happened in your character’s hometown that led them here?",
+        "Where does your character’s story begin, and what sends them somewhere new?"
       ],
       middle: [
-        'backstory in three sentences. where you are from. the shaping event. what brought you here.',
-        'compress your origin into three sentences. place. event. arrival.',
-        'three sentences. the place. the moment that bent the line. the path to now.'
+        "Where is your character from, and what event set them on this path?",
+        "In up to three sentences, tell where your character began and how they reached this point.",
+        "What happened in the place your character came from that changed their plans?"
       ],
       deep: [
-        'three sentences for the part of your life before you were the one telling the story. place. rupture. consequence.',
-        'origin in three sentences. resist the obvious one. pick the one that still shapes how you read rooms.',
-        'three sentences that name what made you the kind of person who would build a card like this.'
+        "Think of a break in your character’s early life. What did they do after it?",
+        "What early experience still affects how your character reads a room?",
+        "What experience made your character someone who would take this adventure?"
       ]
     },
 
     motivation: {
       easy: [
-        'what do you want?',
-        'what is the thing you want most. just one.',
-        'what do you want more than other things you also want?'
+        "What does your character want?",
+        "What does your character want most?",
+        "If your character could get one thing they want, what would they choose?"
       ],
       middle: [
-        'what do you want most?',
-        'name the want that organizes your life.',
-        'one thing. you would burn the rest for it. what is it.'
+        "What does your character want more than anything else?",
+        "What goal shapes the choices your character makes each day?",
+        "What would your character give up other goals to achieve?"
       ],
       deep: [
-        'name the want you have stopped admitting out loud.',
-        'the want that survives you saying it is silly.',
-        'what you reach for in the moment before you remember to be reasonable.'
+        "What does your character want that they no longer admit aloud?",
+        "What wish does your character still have even though it seems silly to them?",
+        "What does your character reach for before they talk themselves out of it?"
       ]
     },
 
     fear: {
       easy: [
-        'what scares you?',
-        'name something you avoid.',
-        'what do you not want to think about right now?'
+        "What scares your character?",
+        "What does your character try to avoid?",
+        "What is your character afraid to think about right now?"
       ],
       middle: [
-        'what do you fear most?',
-        'the shape of what you flee.',
-        'what would you not want to find at the end of the hallway.'
+        "What does your character fear most?",
+        "What would make your character turn and run?",
+        "What would your character dread finding at the end of a dark hallway?"
       ],
       deep: [
-        'the fear that makes you small in front of yourself.',
-        'the fear you hide by performing competence.',
-        'the one you suspect you carry but cannot quite name.'
+        "Which fear makes your character doubt what they can do?",
+        "What fear does your character hide by acting confident?",
+        "What fear might your character have trouble naming?"
       ]
     },
 
     flaw: {
       easy: [
-        'name something you do that gets you in trouble.',
-        'what is a thing you keep doing wrong?',
-        'one habit you wish you did not have.'
+        "What does your character do that tends to get them into trouble?",
+        "What mistake does your character keep making?",
+        "What habit would your character like to change?"
       ],
       middle: [
-        'your fatal flaw.',
-        'the trait that has cost you.',
-        'the thing other people see in you that you wish they did not.'
+        "What habit could undo your character’s plans?",
+        "What trait has cost your character something they cared about?",
+        "What do other people notice about your character that they wish they could hide?"
       ],
       deep: [
-        'the flaw you have stopped trying to fix.',
-        'the one you are now defending as a feature.',
-        'the part of you that is going to keep showing up no matter what you do about it.'
+        "Which flaw has your character stopped trying to change?",
+        "What habit causes trouble even though your character insists it helps?",
+        "What part of your character keeps showing up despite their efforts to change it?"
       ]
     },
 
     bond: {
       easy: [
-        'name a person, place, or thing you would protect first.',
-        'what would you protect before yourself?',
-        'who or what comes before you in your own life?'
+        "Who or what would your character protect first?",
+        "Which person, place or thing would your character protect at their own risk?",
+        "Who or what matters more to your character than their own comfort?"
       ],
       middle: [
-        'a person place or thing you would die for.',
-        'the anchor. what stays when everything else moves.',
-        'name the bond that does not negotiate.'
+        "Who or what would your character risk their life to protect?",
+        "What relationship or place does your character rely on when everything changes?",
+        "Which bond would your character refuse to bargain away?"
       ],
       deep: [
-        'name the bond you have not told anyone is the load-bearing one.',
-        'the bond you measure other bonds against without admitting it.',
-        'what you would step in front of without thinking.'
+        "What bond matters deeply to your character even though they keep it quiet?",
+        "Which bond sets the standard your character holds other relationships to?",
+        "Who or what would your character step in front of to keep safe?"
       ]
     },
 
     ideal: {
       easy: [
-        'name a principle you try to live by.',
-        'what is one rule you give yourself?',
-        'a value you put above the others.'
+        "What principle does your character try to live by?",
+        "What rule has your character given themselves?",
+        "Which value does your character put first?"
       ],
       middle: [
-        'the principle you organize your life around.',
-        'one ideal that organizes the rest. just one.',
-        'the rule you self-impose. honesty. craft. mercy. kindness. name it. just one.'
+        "What principle guides your character’s decisions?",
+        "Which ideal matters most when your character has to decide?",
+        "What rule does your character try to follow, such as telling the truth or offering mercy?"
       ],
       deep: [
-        'the ideal you protect even when it costs you the room.',
-        'the principle you suspect is wrong but cannot let go of.',
-        'the value that survived your last attempt to abandon it.'
+        "Which ideal would your character stand by even if the group pushed them away?",
+        "What principle does your character still follow even though they doubt it?",
+        "Which value did your character stick with after trying to give it up?"
       ]
     },
 
     secret: {
       easy: [
-        'name something you have not told someone close to you.',
-        'a small thing you keep to yourself.',
-        'something you would leave out of an autobiography.'
+        "What has your character kept from someone close to them?",
+        "What small thing would your character keep to themselves?",
+        "What would your character leave out if they wrote their own story?"
       ],
       middle: [
-        'a secret you carry.',
-        'something you protect by not saying.',
-        'a thing about you that nobody around you currently knows.'
+        "What secret does your character carry?",
+        "What does your character protect by keeping it a secret?",
+        "What does nobody in your character’s circle know about them?"
       ],
       deep: [
-        'the secret that, if revealed, would change how you are read.',
-        'the one you have stopped being sure should stay secret.',
-        'the load you carry whose weight is the hiding itself.'
+        "What secret, if shared, would change how others see your character?",
+        "Which secret is your character beginning to think they should share?",
+        "What takes more effort for your character to hide than it would to tell?"
       ]
     },
 
     pivotalEvent: {
       easy: [
-        'the moment your life changed. before and after.',
-        'name a turning point. one specific moment.',
-        'when did your story bend?'
+        "What happened at a turning point in your character’s life, and what changed afterward?",
+        "What one moment changed your character’s direction?",
+        "When did your character’s plans take an unexpected turn?"
       ],
       middle: [
-        'the pivotal event of your life so far.',
-        'the moment after which you were a different person.',
-        'name the discontinuity in your line.'
+        "What event has changed your character the most so far?",
+        "What happened just before your character began acting differently?",
+        "What event divided your character’s story into a before and after?"
       ],
       deep: [
-        'the pivot you only saw in retrospect.',
-        'the one nobody around you noticed but you did.',
-        'the moment that did not look like the moment until much later.'
+        "Which turning point did your character recognize only later?",
+        "What change in your character’s life did they notice while others carried on?",
+        "What ordinary-looking moment took years for your character to understand?"
       ]
     },
 

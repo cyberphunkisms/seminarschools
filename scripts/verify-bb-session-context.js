@@ -9,8 +9,12 @@ const checks=[];
 function check(name,fn){fn();checks.push({name,status:'pass'});}
 function rejects(name,fn,code){check(name,()=>assert.throws(fn,error=>error.code===code,`Expected ${code}`));}
 const context=bb.buildBBContext(fixtures.original_start,{root});
+const namedContext=bb.buildBBContext(fixtures.original_start,{root,party_name:'Lantern Readers'});
 const players=[['p1','Alex'],['p2','Sam'],['p3','Jordan']].map(([id,name])=>({id,name,source_kind:'fictional-demo',wormcard_ref:'fictional-demo:'+id,translation:'A fictional boarding-house resident compatible with this module'}));
-const valid={context_sha256:context.integrity_sha256,module_id:bb.MODULE_ID,players,state_kind:'fresh-demonstration',resumed_party_id:null,
+const namingTurn={context_sha256:context.integrity_sha256,module_id:bb.MODULE_ID,players,state_kind:'fresh-demonstration',resumed_party_id:null,
+  origin_owner:'dm-115',story_relation:'on-rainbow-ship',crossing:'awaiting-party-name',choice_format:'open'};
+const valid={context_sha256:namedContext.integrity_sha256,module_id:bb.MODULE_ID,players,state_kind:'fresh-demonstration',resumed_party_id:null,
+  origin_owner:'dm-115',party_name:'Lantern Readers',
   opening_owner:'cc-cmp001-landing-after',story_relation:'after',module_day:'Sunday',crossing:'first-entry-rainbow-magic',choice_format:'open',forced_choices:[],
   threshold_source_record:'cc-cmp001-emergence-point',page_engagement:'page-as-threshold',character_claims:players.map(player=>player.id)};
 const copy=value=>structuredClone(value);
@@ -47,13 +51,35 @@ check('quoted commands and analytical questions do not authorize play',()=>{
   assert.equal(bb.requestIntent('Why did you start the BB game that way?').action,'lookup');
 });
 rejects('conflicting player counts are not guessed',()=>bb.buildBBContext('Start BB with three players and four players in Thank You Mam',{root}),'BB_AMBIGUOUS_PLAYER_COUNT');
-check('valid prepared demo trace passes the structural guard',()=>assert(bb.assertBBTurn(context,valid,root).ok));
+check('the unnamed party can stop on the ship with its original identities',()=>{
+  const preCrossing = copy(namingTurn);
+  preCrossing.players.forEach(player=>{delete player.translation;});
+  assert(bb.assertBBTurn(context,preCrossing,root).ok);
+});
+rejects('no crossing or invented name before the players make the choice',()=>{
+  bb.assertBBTurn(context,{...valid,context_sha256:context.integrity_sha256},root);
+},'BB_PARTY_NAME_REQUIRED');
+rejects('a confirmed party name does not replace the ship opening',()=>{
+  bb.assertBBTurn(namedContext,{...valid,origin_owner:undefined},root);
+},'BB_SHIP_OPENING');
+rejects('the crossing must use the supplied party name',()=>{
+  bb.assertBBTurn(namedContext,{...valid,party_name:'Another Party'},root);
+},'BB_PARTY_NAME_REQUIRED');
+check('valid named demo crossing passes the structural guard',()=>assert(bb.assertBBTurn(namedContext,valid,root).ok));
+check('the Harlem packet binds the current SS-0 card alongside its distinct ship, teaching and landing owners',()=>{
+  const card=context.preparation.find(entry=>entry.id==='cc-cmp001-ss-0');
+  assert(card.body.includes('End the turn aboard the ship if they have not named it.'));
+  assert.equal(context.startup.current_startup_card,card.id);
+  assert.equal(context.startup.crossing_owner,'dm-115');
+  assert.equal(context.startup.ritual_owner,'dm-011');
+  assert(context.startup.opening_scope.includes('around 9 AM on Sunday, September 21, 1958'));
+});
 check('the required first-entry dependency includes the actual two-layer burrow ritual',()=>{
   const ritual=context.owners.find(entry=>entry.id==='dm-011');assert(ritual);assert(ritual.body.includes('LAYER 1. PAGE-AS-THRESHOLD.'));assert(ritual.body.includes('LAYER 2. CHARACTER-CLAIM.'));
   assert(context.preparation.some(entry=>entry.id==='cc-cmp001-emergence-point'));assert(context.startup.ritual_precedence.includes('later landing-after'));
 });
 check('a player may independently have the same first name as a source NPC',()=>{
-  const t=copy(valid);t.players[0].name='Roger';assert(bb.assertBBTurn(context,t,root).ok);
+  const t=copy(valid);t.players[0].name='Roger';assert(bb.assertBBTurn(namedContext,t,root).ok);
 });
 for(const [name,change,code] of [
   ['wrong player count',t=>t.players.pop(),'BB_TURN_PLAYER_COUNT'],
@@ -68,8 +94,36 @@ for(const [name,change,code] of [
   ['one character claim omitted',t=>{t.character_claims.pop();},'BB_CHARACTER_CLAIM'],
   ['compulsory multiple-choice opening',t=>{t.choice_format='menu';t.forced_choices=['Apologize','Escape'];},'BB_FORCED_MENU'],
   ['another context substituted',t=>{t.context_sha256='0'.repeat(64);},'BB_TURN_CONTEXT'],
-]) rejects(name,()=>{const t=copy(valid);change(t);bb.assertBBTurn(context,t,root);},code);
+]) rejects(name,()=>{const t=copy(valid);change(t);bb.assertBBTurn(namedContext,t,root);},code);
 const saved={module_id:bb.MODULE_ID,party_id:'demo-party-a',players,location:'outside the boarding house',time:'Monday 1958-09-22 08:15',accepted_events:[{id:'e1',action:'The party spoke with a neighbour'}]};
+check('conversational BB restart resumes only the selected party and does not start another game',()=>{
+  const request='alright so lets restart where we are at with BB* "Cyberpunk warriors" -';
+  const c=bb.buildBBContext(request,{root,party_id:saved.party_id,session:saved});
+  assert.equal(c.intent.action,'resume');
+  assert.equal(c.intent.explicit_start,false);
+  assert.equal(c.context_status,'loaded');
+  assert.deepEqual(c.startup.saved_state,saved);
+  assert.equal(c.startup.journey,null);
+  assert(bb.assertBBContext(c,root));
+  for(const options of [{},{party_id:'different-fixture',session:saved},{session:saved}]){
+    const blocked=bb.buildBBContext(request,{root,...options});
+    assert.equal(blocked.context_status,'blocked');
+    assert.equal(blocked.startup.saved_state,null);
+  }
+});
+check('conversational spelling also works with an apostrophe and a selected party',()=>{
+  assert.equal(bb.requestIntent("Okay, let's pick up where we left off with Bookworm Burrows",{party_id:saved.party_id,session:saved}).module_id,bb.MODULE_ID);
+});
+check('quoted, conditional and technical uses of restart stay lookups',()=>{
+  const prior_query='Resume the BB game in Thank You Mam';
+  for(const q of [
+    '"restart where we are at with BB" is the test sentence',
+    'what if we just continue it from this conversation',
+    'do not restart where we are at with BB',
+    'restart where we are at with BB archive packaging',
+    'restart where we are at with a BB router review',
+  ]) assert.equal(bb.requestIntent(q,{prior_query}).action,'lookup',q);
+});
 const resumed=bb.buildBBContext('Resume the BB game in Thank You Mam',{root,party_id:saved.party_id,session:saved});
 const resumeTurn={context_sha256:resumed.integrity_sha256,module_id:bb.MODULE_ID,players,resumed_party_id:saved.party_id,location:saved.location,time:saved.time,crossing:'saved-reentry',prior_events_sha256:sha(JSON.stringify(saved.accepted_events))};
 check('resume preserves the identified party, its later time, location and event record',()=>assert(bb.assertBBTurn(resumed,resumeTurn,root).ok));
@@ -80,6 +134,16 @@ check('resume without identified CC state remains blocked',()=>assert.equal(bb.b
 check('resume requires the selected party rather than accepting any supplied state',()=>{
   assert.equal(bb.buildBBContext('Resume BB Thank You Mam',{root,session:saved}).context_status,'blocked');
   assert.equal(bb.buildBBContext('Resume BB Thank You Mam',{root,session:saved,party_id:'different-party'}).context_status,'blocked');
+});
+check('a blocked Harlem pickup exposes no other party or foreign module state',()=>{
+  for (const [party_id,session] of [['other',saved],[saved.party_id,{...saved,module_id:'other'}]]) {
+    const c=bb.buildBBContext('Resume BB Thank You Mam',{root,session,party_id});
+    assert.equal(c.context_status,'blocked');
+    assert.equal(c.startup.saved_state,null);
+    assert(!JSON.stringify(c).includes(saved.location));
+    assert(!JSON.stringify(c).includes(saved.accepted_events[0].action));
+    assert.throws(()=>bb.assertBBTurn(c,null,root),e=>e.code==='BB_STARTUP_BLOCKED');
+  }
 });
 check('an explicitly named different entry does not inherit the earlier module',()=>{
   const c=bb.buildBBContext('Start BB with three players entering Macbeth',{root,prior_query:fixtures.original_start});assert.equal(c.context_status,'blocked');assert.equal(c.intent.module_id,null);
@@ -123,9 +187,9 @@ check('actual embedded source evidence supports its own bounded category',()=>{
 });
 const fixture=fs.mkdtempSync(path.join(os.tmpdir(),'bb-context-'));
 try{
-  const manifest=JSON.parse(fs.readFileSync(path.join(root,'PACKAGE_CONTENTS_SHA256.json'),'utf8'));
   function write(rel,content){const target=path.join(fixture,rel);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,content);}
   const originals=new Map(context.sources.map(x=>[x.path,fs.readFileSync(path.join(root,x.path))]));
+  const manifest={files:context.sources.map(source=>({...source}))};
   function reset(){for(const [rel,bytes]of originals)write(rel,bytes);write('PACKAGE_CONTENTS_SHA256.json',JSON.stringify(manifest));}
   function rebind(rel,content){write(rel,content);const m=copy(manifest),r=m.files.find(x=>x.path===rel);r.bytes=Buffer.byteLength(content);r.sha256=sha(content);write('PACKAGE_CONTENTS_SHA256.json',JSON.stringify(m));}
   reset();
@@ -183,8 +247,8 @@ check('direct BB lookup uses the normal search entry without opening the index o
   };
   try {
     for (const [question, ids] of [
-      ['Are we ready to play BB?', ['dm-115', 'dm-119', 'dm-047']],
-      ['After I give you three BB characters, what is your next step?', ['dm-115']],
+      ['Are we ready to play BB?', ['dm-115', 'dm-119', 'dm-047', 'mlx-954', 'char-006', 'dim-034']],
+      ['After I give you three BB characters, what is your next step?', ['dm-115', 'char-031', 'char-033', 'char-034']],
       ['dm-115', ['dm-115']],
     ]) {
       const hits = query.search(question, 10);
@@ -262,12 +326,12 @@ check('continuing a BB review is not misclassified as resuming play',()=>{
 });
 rejects('runtime planning blocks an unidentified re-entry',()=>g.planRequest({ml_active:true,current_message:'Resume BB Thank You Mam'},{root,owner_records:owners}),'BB_STARTUP_BLOCKED');
 rejects('runtime delivery rejects the original NPC-assignment defect before delivery',()=>{
-  const plan=g.planRequest({ml_active:true,current_message:fixtures.original_start},{root,owner_records:owners});const bad=copy(valid);bad.players[0].source_kind='source-npc';
+  const plan=g.planRequest({ml_active:true,current_message:fixtures.original_start},{root,owner_records:owners});const bad=copy(namingTurn);bad.players[0].source_kind='source-npc';
   g.assertDeliverable(plan,'Mephistodata would say: '+fixtures.original_bad_role_assignment,{bb_turn:bad});
 },'BB_NPC_AS_PLAYER');
 check('a correct structural trace still requires the existing trusted semantic reviewers',()=>{
   const plan=g.planRequest({ml_active:true,current_message:fixtures.original_start},{root,owner_records:owners});
-  assert.throws(()=>g.assertDeliverable(plan,'Mephistodata would say: The hallway opens onto the Sunday morning street.',{bb_turn:valid}),error=>error.code==='UNRESOLVED_DRAFT_WORK_STATUS_SCAN');
+  assert.throws(()=>g.assertDeliverable(plan,'Mephistodata would say: The group gathers beside the chambers of the Rainbow ship.',{bb_turn:namingTurn}),error=>error.code==='UNRESOLVED_DRAFT_WORK_STATUS_SCAN');
 });
 // Exact recovered failures and one bounded corrected fixture. The trusted
 // review checks actual draft bytes as well as the structural trace. This is
@@ -275,7 +339,7 @@ check('a correct structural trace still requires the existing trusted semantic r
 const {SCHEMA:TASK_SCHEMA,CHECKS}=require('./lib/task-fidelity');
 const legacyHost=require('./fixtures/ml-execution-gates/legacy-concept-fixture-host');
 const fixtureRequest={ml_active:true,current_message:fixtures.original_start};
-const goodBody='In this fictional trial, Alex, Sam and Jordan each have a starter wormcard and its translated boarding-house character. They have read the story and engage with the module’s kitchenette study page as the threshold. Each names their own translated character. The guide confirms their arrival at the boarding-house stoop and hallway on Sunday morning after Roger’s encounter with Mrs. Jones. Roger and Mrs. Jones remain story characters. Morning light reaches the stairs, a door opens farther down the hall and church bells sound outside. What does each player do?';
+const goodBody='In this fictional trial, Alex, Sam and Jordan step out of their chambers aboard the Rainbow ship and see their own chosen forms taking shape in the holographic beam. The Rainbow Spirit formed them to fight the Mindflayer, who planted an earworm in each of them. The Spirit explains that an easy win can feed both the Mindflayer and the earworm inside whoever takes it. What name do the three of you choose for your party?';
 const goodDraft=g.DEFAULT_OPENER+' '+goodBody;
 const semanticHost={...legacyHost('bb-exact-source-fixtures'),
   taskFidelityVerifierId:'bb-exact-draft-review.v1',draftVerifierId:'bb-exact-draft-scan.v1',
@@ -291,7 +355,7 @@ const semanticHost={...legacyHost('bb-exact-source-fixtures'),
       basis:'Exact curated source comparison against dm-115 and cc-cmp001-landing-after. No general semantic or external-host certification.'};
   }};
 const integratedGate=g.createRuntimeGate(semanticHost),integratedPlan=integratedGate.planRequest(fixtureRequest,{root,owner_records:owners});
-function fixtureEvidence(bodyText){return {bb_turn:copy(valid),task_answer:bodyText,evidence_status:'source-grounded',data_basis:context.sources,
+function fixtureEvidence(bodyText){return {bb_turn:copy(namingTurn),task_answer:bodyText,evidence_status:'source-grounded',data_basis:context.sources,
   mephisto_status:'no-defect',no_defect_basis:bodyText};}
 check('configured runtime permits the corrected bounded draft through existing semantic review',()=>assert(integratedGate.assertDeliverable(integratedPlan,goodDraft,fixtureEvidence(goodBody)).ok));
 rejects('correct metadata cannot hide the original wrong roles in the actual draft',()=>{
@@ -300,19 +364,61 @@ rejects('correct metadata cannot hide the original wrong roles in the actual dra
 rejects('correct metadata cannot hide the original wrong opening in the actual draft',()=>{
   integratedGate.assertDeliverable(integratedPlan,g.DEFAULT_OPENER+' '+fixtures.original_bad_opening,fixtureEvidence(fixtures.original_bad_opening));
 },'TASK_FIDELITY_FAILURE');
-check('First Letters opens only as the requested Burrows draft and keeps later modules separate',()=>{
+check('First Letters binds the current invitation and opens through the named-party gate',()=>{
   const q='Start a new Bookworm Burrows game with First Letters for 1 player.';
   const c=bb.buildBBContext(q,{root});
   assert.equal(c.context_status,'loaded');
   assert.equal(c.intent.player_count,1);
   assert.equal(c.intent.module_id,'bb-first-letters');
-  assert.equal(c.source_status.draft,true);
-  assert.match(c.startup.opening_trial.prompt,/WAIT/);
-  assert.deepEqual(c.owners.map(row=>row.id),['dm-115','dm-119','dm-047']);
+  assert.equal(c.startup.opening_owner,'dm-115');
+  assert.equal(c.startup.handoff_owner,'dm-119');
+  assert.match(c.startup.opening_scope,/cryochambers/);
+  assert.equal(c.startup.opening_trial,undefined);
+  assert.equal(c.startup.draft_path,undefined);
+  assert.deepEqual(c.sources.map(x=>x.path),['polymyth/bookwormburrows/index.html',
+    'public/bbinvite/index.html','public/bbinvite/guide/index.html','public/bookwormcard/pdf/books/first-letters-writing-edition.pdf']);
+  assert.deepEqual(c.owners.map(row=>row.id),['dm-115','dm-119','dm-047','mlx-954','char-006','dim-034']);
   assert.equal(c.preparation.length,0);
   assert(bb.assertBBTurn(c,{context_sha256:c.integrity_sha256,module_id:c.intent.module_id,players:[{id:'reader'}],
-    state_kind:'fresh-playthrough',resumed_party_id:null,opening_owner:'dm-119',story_relation:'in-burrows',choice_format:'open'},root).ok);
+    state_kind:'fresh-playthrough',resumed_party_id:null,origin_owner:'dm-115',story_relation:'on-rainbow-ship',
+    crossing:'awaiting-party-name',choice_format:'open'},root).ok);
+  assert.throws(()=>bb.assertBBTurn(c,{context_sha256:c.integrity_sha256,module_id:c.intent.module_id,players:[{id:'reader'}],
+    state_kind:'fresh-playthrough',resumed_party_id:null,origin_owner:'dm-115',story_relation:'in-burrows',
+    crossing:'first-entry-rainbow-magic',choice_format:'open'},root),e=>e.code==='BB_PARTY_NAME_REQUIRED');
+  const named = bb.buildBBContext(q,{root,party_name:'Lantern Reader'});
+  assert(bb.assertBBTurn(named,{context_sha256:named.integrity_sha256,module_id:named.intent.module_id,players:[{id:'reader'}],
+    state_kind:'fresh-playthrough',resumed_party_id:null,origin_owner:'dm-115',party_name:'Lantern Reader',
+    opening_owner:'dm-115',story_relation:'in-burrows',crossing:'first-entry-rainbow-magic',choice_format:'open'},root).ok);
   assert.equal(bb.buildBBContext('Start a new Dominium Mundi game with 2 players.',{root}),null);
+});
+check('First Letters resume retains the accepted party position and prior events without a new opening',()=>{
+  const q='Resume Bookworm Burrows First Letters.';
+  const session={party_id:'test-party',module_id:'bb-first-letters',location:'Test burrow nook',time:'After the paper fold',
+    players:[{id:'test-reader'}],accepted_events:[{id:'test-event'}]};
+  const c=bb.buildBBContext(q,{root,party_id:session.party_id,session});
+  assert.equal(c.context_status,'loaded');
+  assert.deepEqual(c.startup.saved_state,session);
+  assert.equal(c.startup.journey,null);
+  assert.equal(c.startup.opening_scope,null);
+  assert.equal(c.startup.new_game_state,null);
+  const turn={context_sha256:c.integrity_sha256,module_id:session.module_id,resumed_party_id:session.party_id,
+    location:session.location,time:session.time,players:session.players,crossing:'saved-reentry',
+    prior_events_sha256:sha(JSON.stringify(session.accepted_events))};
+  assert(bb.assertBBTurn(c,turn,root).ok);
+  assert.throws(()=>bb.assertBBTurn(c,{...turn,crossing:'first-entry-rainbow-magic'},root),e=>e.code==='BB_REPEATED_CROSSING');
+  const wrongParty=bb.buildBBContext(q,{root,party_id:'other-test-party',session});
+  assert.equal(wrongParty.context_status,'blocked');
+  assert.equal(wrongParty.startup.saved_state,null);
+  assert(!JSON.stringify(wrongParty).includes(session.location));
+});
+check('First Letters access pack and Meaning Library lookup bind the same current sources',()=>{
+  const q='Start a new Bookworm Burrows game with First Letters for 1 player.';
+  const results=require('./query-meaninglib').search('Bookworm Burrows First Letters',8);
+  const pack=require('./build-ai-access-pack').renderPack(q,results,{root});
+  const owners=pack.bb_context.owners.map(row=>row.id);
+  assert.deepEqual(results.map(row=>row.doc.canonical_id),owners);
+  for(const result of results) assert.deepEqual(result.doc.source_bindings,pack.bb_context.sources);
+  assert(!pack.markdown.includes('BB_FIRST_LETTERS_2026-11-03/source.json'));
 });
 const report={schema:'bb-session-context-verification.v1.2026-10-27',checks,passed:checks.length,
   source_bindings:context.sources,scope:'Current-source retrieval, packet generation, explicit state and structural runtime failure tests',

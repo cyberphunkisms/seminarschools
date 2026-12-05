@@ -89,7 +89,7 @@ function scoreAbility(record, evidence, allowed){
  for(const r of rows){
   const route=ROUTES[r.code];if(!route || !route.some(x=>x==='ALL'||x==='TARGET'||x===record.attribute))throw Error('Criterion is not eligible for this ability');
   if(!r.evidence_ids?.length || r.evidence_ids.some(id=>!byId.has(id)) || !r.rationale)throw Error('Criterion evidence and reason required');
-  if(r.evidence_ids.some(id=>byId.get(id).kind!=='student_text'))throw Error('Writing bands require student-authored text evidence');
+  if(r.rating>0 && r.evidence_ids.some(id=>byId.get(id).kind!=='student_text'))throw Error('Writing bands require student-authored text evidence');
  }
  const f=form(rows.map(r=>r.code),Object.fromEntries(rows.map(r=>[r.code,r.rating])),allowed);
  if(record.potential>10 && (!record.potential_calibration?.benchmark || !record.potential_calibration?.reason))throw Error('Above-reference potential requires a calibration benchmark and reason');

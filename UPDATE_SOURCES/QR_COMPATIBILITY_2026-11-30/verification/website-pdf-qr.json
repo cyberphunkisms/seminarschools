@@ -1,0 +1,2382 @@
+{
+  "scope": "public",
+  "pdf_occurrences": 102,
+  "distinct_pdf_bytes": 75,
+  "render_dpi": 150,
+  "physical_print_scan_verified": false,
+  "counts": {
+    "verified-digital": 102,
+    "failed": 0,
+    "inaccessible": 0
+  },
+  "items": [
+    {
+      "path": "Archipelagos/Archipelagos_Complete_Game.pdf",
+      "expected_destination": "https://seminarschools.com/Archipelagos/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "a56f31f05c2798e285f90b49ff59fc79b70d0dd6febced80c7e999e3dcc1d7c2",
+      "pages": 208,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/Archipelagos/",
+          "rect": [
+            449.28,
+            605.76,
+            492.0,
+            648.48
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "Archipelagos/editions/2026-11-05-archipelagos-14/Archipelagos_Complete_Game.pdf",
+      "expected_destination": "https://seminarschools.com/Archipelagos/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "254695f718f674252c064882e047b144c2106d60302be63e735ae0c3633392ac",
+      "pages": 73,
+      "codes": [
+        {
+          "page": 73,
+          "value": "https://seminarschools.com/Archipelagos/",
+          "rect": [
+            38.4,
+            620.16,
+            81.6,
+            662.88
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/archive/bookwormcard-more-v24.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "1f26fef97f6a900234211ae40b64fea90bcd07e2755365d16a85d651f3600027",
+      "pages": 8,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            525.6,
+            36.48,
+            588.0,
+            98.88
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/archive/bookwormcard-more-v25.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "4c6c79effa87089b6f66686ee0f072416ba60e83006ef9b96fd98a7caa2a1e09",
+      "pages": 8,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            525.6,
+            36.48,
+            588.0,
+            98.88
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/archive/bookwormcard-v21.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "5991bc198a9066283733b5f7f13641295a61cc42ca5c42793ad8db5401dc530b",
+      "pages": 12,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            38.4,
+            647.52,
+            81.6,
+            690.24
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/archive/bookwormcard-v24.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "98f67b80e6be010e00b680d27fcac36356a6564f2e5cda0dc1dae2cab5e285c5",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            525.6,
+            36.48,
+            588.0,
+            98.88
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/archive/bookwormcard-v25.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "d623497fa16cf1d33f07eb271568d992a23f58b42815ef583711dc184b8481c1",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            525.6,
+            36.48,
+            588.0,
+            98.88
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/books/character-class-workbook.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "6f3aa19a950d5ced6b40c20f0292269385b2863d234028da32175dbee90a5bab",
+      "pages": 6,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            525.6,
+            453.6,
+            588.0,
+            516.48
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/books/collage-map.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "e560b66324a9cb62d690ea30d097c2619e04ed77945a34243b19bb7db51b8c96",
+      "pages": 31,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            963.36,
+            21.6,
+            1026.24,
+            84.48
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/books/diceless-character-kit.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "a53d372b84cb53a7cdb2952871eb20e9c8e8bd1a4c4168b01a254fe823635282",
+      "pages": 8,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            390.72,
+            144.48,
+            453.6,
+            206.88
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/books/first-letters-v10.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "646ed55ec32eedbbe09f85c210def2ce1feab0886da90df65132a53555b55d46",
+      "pages": 77,
+      "codes": [
+        {
+          "page": 77,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            512.64,
+            634.08,
+            555.36,
+            676.8
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/books/first-letters-writing-edition.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "111f37d396c9e845583713076789df70f2ff6b40d21368419e09e6ccbfed3c34",
+      "pages": 20,
+      "codes": [
+        {
+          "page": 6,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            404.16,
+            670.08,
+            447.36,
+            713.28
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/books/illustrated-character-book-v26.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "295ddb864aa8c8270b13f6156f4b44207b0c3ad5ff74b4ed92e4896b8189eb17",
+      "pages": 124,
+      "codes": [
+        {
+          "page": 124,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            128.64,
+            670.08,
+            171.36,
+            713.28
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/books/kids-character-booklet.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "a21f8ea3077170ebddd668b61c1ff2960100748a8148a125cfb181db0554e63a",
+      "pages": 8,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            390.72,
+            144.48,
+            453.6,
+            206.88
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/books/modular-adventure-book.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "02feec8c54d2c6971a04f5c2e1ac3ec90a6ba785632cbb521ffa8f923a2fc121",
+      "pages": 69,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            29.76,
+            754.08,
+            63.36,
+            787.68
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/books/opening-preview.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "2ddd4b58e33dcc58ce11151ff9cba04410fa3829395e6535cee109e34c758cf5",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            440.64,
+            762.72,
+            483.36,
+            805.44
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/books/quick-character-sheet.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "b4f0cbecda6c2aa20e06cb74a289b5193886639e9286c7e542885c83873417f4",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            525.6,
+            453.6,
+            588.0,
+            516.48
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/bookwormcard-more.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "cd678a8617aefbb1346bbc0f580a1cc770b8fa6a77be1cc80924c95dbb25934e",
+      "pages": 22,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            525.6,
+            36.48,
+            588.0,
+            98.88
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/pdf/bookwormcard.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "1a7bbd69daf23d1c47ef6f0ef86b833939206a6124e1d17fbd58f1ac8aef1c3d",
+      "pages": 22,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            525.6,
+            36.48,
+            588.0,
+            98.88
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/return/card-back.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "4ca215a24ad3068c482d5e565920241b63e0824498335dd15a46c25fdf3b39a3",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            440.64,
+            748.32,
+            483.36,
+            791.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "9ccfe513435c679fae2e47342c345d1f0f05ffb7a1b0e169a3df94c76170b816",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            743.76,
+            1103.52,
+            800.16,
+            1159.68
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            743.76,
+            1103.52,
+            800.16,
+            1159.68
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 300,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "grammarlogic/books/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "expected_destination": "https://seminarschools.com/grammarlogic/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "59ddd46e8d62382d2037df9e8693e9dcf73f4f69748ee74f01c61b68aff73f22",
+      "pages": 44,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/grammarlogic/",
+          "rect": [
+            530.88,
+            609.12,
+            573.6,
+            651.84
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "grammarlogic/books/English_Grammar_and_Vocabulary_Workbook.pdf",
+      "expected_destination": "https://seminarschools.com/grammarlogic/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "0718738f27f8232caf7af465cec402f782f8013730e1d26367003fe66ab75550",
+      "pages": 84,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/grammarlogic/",
+          "rect": [
+            451.68,
+            607.68,
+            484.8,
+            641.28
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "grammarlogic/books/English_Grammar_in_Context.pdf",
+      "expected_destination": "https://seminarschools.com/grammarlogic/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "53f6de4181e353c9af330404825651ceab4bc540fc1a684915fc9aa8f7205313",
+      "pages": 117,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/grammarlogic/",
+          "rect": [
+            530.88,
+            54.24,
+            573.6,
+            97.44
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "grammarlogic/books/The_Grammar_Logic.pdf",
+      "expected_destination": "https://seminarschools.com/grammarlogic/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "8b8e79a809d857649cd07fcdb64a6fa86305281f311a97c3690a1c76dd1ac398",
+      "pages": 100,
+      "codes": [
+        {
+          "page": 6,
+          "value": "https://seminarschools.com/grammarlogic/",
+          "rect": [
+            530.88,
+            265.92,
+            573.6,
+            308.64
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "grammarlogic/books/The_Grammar_Logic_2.pdf",
+      "expected_destination": "https://seminarschools.com/grammarlogic/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "f453a49d5cbb95a49de61a7a24f6f7d2abdc386cab1ed91e88da02f3aa6e9128",
+      "pages": 108,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/grammarlogic/",
+          "rect": [
+            530.88,
+            609.12,
+            573.6,
+            651.84
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "polymyth/archive/pre-meaninglib/contentinternet-idiomary-source.pdf",
+      "expected_destination": "https://seminarschools.com/polymyth/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "fcb2586eb0c19bcf16798916b0b490e086744641c6f7ad00e6f8d5c3847253a6",
+      "pages": 61,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/polymyth/",
+          "rect": [
+            451.68,
+            619.2,
+            484.8,
+            652.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "polymyth/archive/pre-meaninglib/year-of-the-snakes-source.pdf",
+      "expected_destination": "https://seminarschools.com/polymyth/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "76e24141c226f06f79c44f19fdc97ee22467ed0649b95c3761b3f670d80eea7c",
+      "pages": 28,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/polymyth/",
+          "rect": [
+            451.68,
+            619.2,
+            484.8,
+            652.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "polymyth/notebook/the-burrow-notebook-supplement_v0-1.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "c6c13d7062b44a1d48dc6b705809d2a987defb08b8358efa10d97fcda47d8f73",
+      "pages": 6,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            525.6,
+            21.6,
+            588.0,
+            84.48
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "polymyth/notebook/the-burrow-notebook_v2-0.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "b9b5f3b5f08f918b66a0d8b1a304a0f176a7ca16e112ea4aab10ce414e1c4d78",
+      "pages": 32,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            309.6,
+            21.6,
+            372.0,
+            84.0
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "polymyth/notebook/the-burrow-notebook_v2-1.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "911646f19f1781b270e1d37656cd4a5e4cd87804a89b84418158741d4f9704a5",
+      "pages": 32,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            309.6,
+            21.6,
+            372.0,
+            84.0
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "polymyth/notebook/your-teammate-page_v0-1.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "731ea1a2da56f4653a3d691d6f5ee40a377a2af29e5848cb3c82d596718438ef",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            525.6,
+            21.6,
+            588.0,
+            84.48
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf",
+      "expected_destination": "https://seminarschools.com/bookwormcard/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "b90660ade69586e7565322136dbed514230a641f4cd69577c51e1b2a66630db7",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            743.76,
+            1103.52,
+            800.16,
+            1159.68
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/bookwormcard/",
+          "rect": [
+            743.76,
+            1103.52,
+            800.16,
+            1159.68
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 300,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "projects/assets/assessment/seminar-schools-comprehensive-rubric.pdf",
+      "expected_destination": "https://seminarschools.com/teacherresources/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "2937ba81f8d7455a030a4827b891e381259b2fb27153e8c0a2f719371b364f74",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/teacherresources/",
+          "rect": [
+            758.88,
+            30.24,
+            803.04,
+            73.92
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "projects/assets/teaching/drama-improv-ages-6-8.pdf",
+      "expected_destination": "https://seminarschools.com/teacherresources/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "17eaf9b7f1125e1fe7d8a949258cfcbfba571d0ef67514fa08a45aee01ac1aa0",
+      "pages": 51,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/teacherresources/",
+          "rect": [
+            451.2,
+            618.72,
+            485.28,
+            652.8
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "projects/assets/teaching/english-grammar-in-context.pdf",
+      "expected_destination": "https://seminarschools.com/grammarlogic/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "805a363e07a8abb7a453b773894498d11f3ba0932566c8cb3696cec8f34dc427",
+      "pages": 117,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/grammarlogic/",
+          "rect": [
+            530.88,
+            54.24,
+            573.6,
+            97.44
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "projects/assets/teaching/public-speaking-classroom-practice.pdf",
+      "expected_destination": "https://seminarschools.com/teacherresources/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "6b23bcbff34fe4a2ad137800589eae4eaa22052d87fe9478fe17dc9abf0c6d8e",
+      "pages": 9,
+      "codes": [
+        {
+          "page": 9,
+          "value": "https://seminarschools.com/teacherresources/",
+          "rect": [
+            545.28,
+            648.96,
+            588.96,
+            693.12
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "projects/assets/teaching/rhetorical-devices-for-modern-speeches.pdf",
+      "expected_destination": "https://seminarschools.com/teacherresources/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "6130be054921870f80a2d4efd6f00a227fd7d73a060dd9f8b4816762f1465487",
+      "pages": 16,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/teacherresources/",
+          "rect": [
+            530.4,
+            608.64,
+            574.08,
+            652.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "projects/assets/teaching/rikki-tikki-tavi-graphic-reading.pdf",
+      "expected_destination": "https://seminarschools.com/teacherresources/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "697902a02189071f1c7d7d02f9a68cfd3ab6128bdd41186b8a69013d3d0c6225",
+      "pages": 79,
+      "codes": [
+        {
+          "page": 79,
+          "value": "https://seminarschools.com/teacherresources/",
+          "rect": [
+            630.72,
+            430.08,
+            664.8,
+            464.16
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "projects/assets/teaching/student-grammar-practice.pdf",
+      "expected_destination": "https://seminarschools.com/grammarlogic/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "8e4757f32fdb98b68854541a01996dac5d4382dfc8f9fab32ae805fc1a1b5477",
+      "pages": 10,
+      "codes": [
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/grammarlogic/",
+          "rect": [
+            545.76,
+            137.76,
+            588.48,
+            180.48
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "projects/assets/teaching/the-grammar-logic-2.pdf",
+      "expected_destination": "https://seminarschools.com/grammarlogic/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "0fa94c9e7a88638237bb0b1136cf34799f3bd9cae0863f9898dbb8538dc7761e",
+      "pages": 44,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/grammarlogic/",
+          "rect": [
+            530.88,
+            609.12,
+            573.6,
+            651.84
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "projects/assets/teaching/writing-contest-prompt-directory-2026-27.pdf",
+      "expected_destination": "https://seminarschools.com/projects/teaching/writing-contest-prompt-directory/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "5259f206c970ec22b92ad7af47b01a16adfc4383532cd2a146eeb505b2646be5",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/projects/teaching/writing-contest-prompt-directory/",
+          "rect": [
+            642.72,
+            17.76,
+            677.28,
+            52.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "87ef9757e85ec555a220bf45e26db4a06c26f2e98ca02bdf5f7501594d7da3dc",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            545.28,
+            14.88,
+            585.12,
+            54.72
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-ultimate-school-cv-2026-protonmail.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "87ef9757e85ec555a220bf45e26db4a06c26f2e98ca02bdf5f7501594d7da3dc",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            545.28,
+            14.88,
+            585.12,
+            54.72
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-arts-culture-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "d3805e8e69a391b101e404d5e565b9b0473250d293daf3436028d577b8d8943e",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-arts-culture-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "d3805e8e69a391b101e404d5e565b9b0473250d293daf3436028d577b8d8943e",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-arts-culture-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "16a963e8fc1bedc0eabca39f225abeeb7759c9f3205bdfd13ae201bb41ad54f7",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-arts-culture-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "16a963e8fc1bedc0eabca39f225abeeb7759c9f3205bdfd13ae201bb41ad54f7",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-community-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "13c9983935ef1b8d94b67dc88eabd8fd9520b3aa7b3792ca9a1fb206632f3a37",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-community-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "13c9983935ef1b8d94b67dc88eabd8fd9520b3aa7b3792ca9a1fb206632f3a37",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-community-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "fe655d0889ada95b963e67c84d1ac89cd37264f0b030d675eb9a969e70c66fdb",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-community-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "fe655d0889ada95b963e67c84d1ac89cd37264f0b030d675eb9a969e70c66fdb",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-complete-career-archive-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "4e15733735eff6b46aed95addd09f5908e554d8b600631f3316eef13a19c23eb",
+      "pages": 5,
+      "codes": [
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            38.4,
+            483.36,
+            81.6
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-complete-career-archive-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "4e15733735eff6b46aed95addd09f5908e554d8b600631f3316eef13a19c23eb",
+      "pages": 5,
+      "codes": [
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            38.4,
+            483.36,
+            81.6
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-customer-education-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "f49e07abde5adf2558c9e1bcea0f2a5b7f68808a0baac270c45b6466ed7c9460",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-customer-education-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "f49e07abde5adf2558c9e1bcea0f2a5b7f68808a0baac270c45b6466ed7c9460",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-customer-education-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "e4e96aef062194b3bf7e37ba6bf50fb866b8de5a4401fda6d0b169fece7e3322",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-customer-education-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "e4e96aef062194b3bf7e37ba6bf50fb866b8de5a4401fda6d0b169fece7e3322",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-education-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "c78f3c37e0f0b7b505e24498c3f358374bbbbc2469cf714bf1fd06adae548bb7",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-education-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "c78f3c37e0f0b7b505e24498c3f358374bbbbc2469cf714bf1fd06adae548bb7",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-education-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "2f6ee898362fd7bd4219d654f10bc214e676570291c239eaff8f07fe7426a278",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-education-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "2f6ee898362fd7bd4219d654f10bc214e676570291c239eaff8f07fe7426a278",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-general-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "095aea4f949c2a0ae6dc3aaacb7283f092da8871360a60942a39338fbcc3a927",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            468.0,
+            631.68,
+            511.2,
+            674.4
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-general-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "095aea4f949c2a0ae6dc3aaacb7283f092da8871360a60942a39338fbcc3a927",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            468.0,
+            631.68,
+            511.2,
+            674.4
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-general-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "a35113535f702c8e7b241ff13bf34e57924b2ac17a5f8e81cef8a9ef080fec4b",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            468.0,
+            631.68,
+            511.2,
+            674.4
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-general-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "a35113535f702c8e7b241ff13bf34e57924b2ac17a5f8e81cef8a9ef080fec4b",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            468.0,
+            631.68,
+            511.2,
+            674.4
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-hospitality-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "ca5de305d6059fc314091a9cf5fafa60a700bc7b89c38b64c22910309f0ac343",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-hospitality-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "ca5de305d6059fc314091a9cf5fafa60a700bc7b89c38b64c22910309f0ac343",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-hospitality-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "157e906b6b6acc5b76d8ad6aca60fdcbcc4c33e219d294ea1a5613b4094648a5",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-hospitality-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "157e906b6b6acc5b76d8ad6aca60fdcbcc4c33e219d294ea1a5613b4094648a5",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-performance-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "e43c273191c932f7ab66d351e39ab6dae3d94b26c4b319ce68f80ed0364d41f7",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-performance-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "e43c273191c932f7ab66d351e39ab6dae3d94b26c4b319ce68f80ed0364d41f7",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-performance-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "b3e3d32603e8d7a9ce688041a8cc4ba8b79767f373bbf1b690283f40e0ed09d0",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-performance-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "b3e3d32603e8d7a9ce688041a8cc4ba8b79767f373bbf1b690283f40e0ed09d0",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-portfolio-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "8ad5d56bc29b71ff0adc4b42a302ae30e492c7692a516321e533303502e8350f",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            468.0,
+            631.68,
+            511.2,
+            674.4
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-portfolio-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "8ad5d56bc29b71ff0adc4b42a302ae30e492c7692a516321e533303502e8350f",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            468.0,
+            631.68,
+            511.2,
+            674.4
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-portfolio-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "c31ab2de37aa65ae851e35df2c64b176866713f80b0ac19843497646d167cc65",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            468.0,
+            631.68,
+            511.2,
+            674.4
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-portfolio-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "c31ab2de37aa65ae851e35df2c64b176866713f80b0ac19843497646d167cc65",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            468.0,
+            631.68,
+            511.2,
+            674.4
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-programs-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "ca58dcfae6f2a2bf5df0986251c94ad9a806d25afe76fd0960713896b0b62c4b",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-programs-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "ca58dcfae6f2a2bf5df0986251c94ad9a806d25afe76fd0960713896b0b62c4b",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-programs-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "e50c29893351b9a6b8d0cd2efcbbe7f1c80acd743805abc84adcd2df49309d48",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-programs-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "e50c29893351b9a6b8d0cd2efcbbe7f1c80acd743805abc84adcd2df49309d48",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-research-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "fcad1ddfe4bafe1f81aa9d65867f37f0acd3e2f67b8674ffa19a2f1139f8b7d8",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-research-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "fcad1ddfe4bafe1f81aa9d65867f37f0acd3e2f67b8674ffa19a2f1139f8b7d8",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-research-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "2564bc74d86c657979725412b815a2fbe4539a1b90243e6ce9efc0f733febc6c",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-research-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "2564bc74d86c657979725412b815a2fbe4539a1b90243e6ce9efc0f733febc6c",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-teaching-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "0d7e242c640fd177e60c1bd60ba7ee7963c6cc17e7d0b9aa0e1312883334677c",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-teaching-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "0d7e242c640fd177e60c1bd60ba7ee7963c6cc17e7d0b9aa0e1312883334677c",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-teaching-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "1c260832a7dcf7535f67d533dd04fe3b4592e338a74c2c61d5fb56216ae2823f",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-teaching-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "1c260832a7dcf7535f67d533dd04fe3b4592e338a74c2c61d5fb56216ae2823f",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "a6b834e935804dddee6431368d4cb15bd700220b18176c1499e22df7e1cb61c9",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            545.28,
+            14.88,
+            585.12,
+            54.72
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-gmail.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "a6b834e935804dddee6431368d4cb15bd700220b18176c1499e22df7e1cb61c9",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            545.28,
+            14.88,
+            585.12,
+            54.72
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-volunteer-events-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "9e4e8246ca6cfd34424cb472525ab5b44daf960aac7291e01bcd7f64ed78bba3",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-volunteer-events-cv-ats.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "9e4e8246ca6cfd34424cb472525ab5b44daf960aac7291e01bcd7f64ed78bba3",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-all-cv-outputs.zip!saul-karim-nassau-volunteer-events-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "07e5f77ae59c2c807caf3b844276c30a2c12d0e2f03359b1c60b458b26f80585",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-volunteer-events-cv.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "07e5f77ae59c2c807caf3b844276c30a2c12d0e2f03359b1c60b458b26f80585",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            440.64,
+            604.32,
+            483.84,
+            647.52
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "saul/downloads/saul-karim-nassau-ultimate-school-cv-2026-protonmail.pdf",
+      "expected_destination": "https://seminarschools.com/saul/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "1624ce786eb92a480f79913715eb7a07ee23787ead177c8e653a9d163fb6fa07",
+      "pages": 1,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/saul/",
+          "rect": [
+            545.28,
+            14.88,
+            585.12,
+            54.72
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "teacherresources/ENG3U_ENG2D_ENG4U_General_Course_Outline.pdf",
+      "expected_destination": "https://seminarschools.com/teacherresources/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "bbd5e6c528801c41883b905ffb7cb4a348c425071b5b88054703c49c5868f58e",
+      "pages": 5,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/teacherresources/",
+          "rect": [
+            839.52,
+            195.84,
+            874.08,
+            230.4
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "expected_destination": "https://seminarschools.com/grammarlogic/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "55f05c487f8fce4a9d2f0dbd1c0de7075ec87d93be5f3ab96ef1da033b88f574",
+      "pages": 44,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/grammarlogic/",
+          "rect": [
+            530.88,
+            609.12,
+            573.6,
+            651.84
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Workbook.pdf",
+      "expected_destination": "https://seminarschools.com/grammarlogic/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "01b850f3289f0d14ed94daf45595aa8294c3c08f71190cc6365c8b8a4cff0663",
+      "pages": 84,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/grammarlogic/",
+          "rect": [
+            451.68,
+            607.68,
+            484.8,
+            641.28
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "teacherresources/files/Pigeon_Monologues_Modular_Color_and_BW.pdf",
+      "expected_destination": "https://seminarschools.com/teacherresources/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "747046aed023535cbdf7f7a7b29f378730ddc1a6d1def67e3bf89b1f64d38b6e",
+      "pages": 8,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/teacherresources/",
+          "rect": [
+            545.28,
+            482.88,
+            588.96,
+            527.04
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    },
+    {
+      "path": "teacherresources/ieltsrubric/ielts-band-guide-and-assessment-rubric.pdf",
+      "expected_destination": "https://seminarschools.com/teacherresources/ieltsrubric/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "059bb88bb006c9d0cf282b9e2ad05626647a07f9ef9825effa3a609b1efdf4c6",
+      "pages": 35,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/teacherresources/ieltsrubric/",
+          "rect": [
+            440.16,
+            619.68,
+            484.32,
+            663.84
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150,
+      "destination_route": "verified-local"
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+[
+  {
+    "id": "teacher-resources",
+    "title": "Teacher Resources",
+    "summary": "Browse classroom resources by subject, grade and format.",
+    "status": "available",
+    "path": "/teacherresources/"
+  },
+  {
+    "id": "ai-teacher-resources",
+    "parentId": "teacher-resources",
+    "title": "AI Teacher Resources",
+    "summary": "Find original classroom activities, games and projects that use AI with teacher guidance.",
+    "status": "available",
+    "path": "/aitr/"
+  },
+  {
+    "id": "learning-modules",
+    "title": "Learning Modules",
+    "summary": "Open classroom lessons by subject and print a lesson or worksheet. Student materials require a class password.",
+    "status": "available",
+    "path": "/modules/"
+  },
+  {
+    "id": "module-timeline",
+    "parentId": "learning-modules",
+    "title": "Module Timeline",
+    "summary": "Find a lesson by historical period or subject. The timeline uses the same class password as the lessons.",
+    "status": "available",
+    "path": "/moduletimeline/"
+  },
+  {
+    "id": "seminar-schools-comprehensive-rubric",
+    "title": "Seminar Schools’ Comprehensive Rubric",
+    "summary": "A two-page A3 chart for selecting skills, marking evidence and planning a next step.",
+    "status": "available",
+    "details": [
+      "The educator page contains 47 skills, four performance descriptions per skill and source links across eight groups. Agree which rows the task assesses before the work begins. Highlight evidence and circle a rating for each chosen skill.",
+      "The student page retains all 47 rows. Each row gives a plain-language action, a question for checking the work and four ratings to circle. The student and educator use the same skill codes to compare evidence.",
+      "This general version uses a coloured chart. Its two-page format works alongside the expanded reference and uses a local assessment scale."
+    ],
+    "links": [
+      {
+        "label": "Download both pages as an A3 PDF",
+        "href": "/projects/assets/assessment/seminar-schools-comprehensive-rubric.pdf"
+      },
+      {
+        "label": "Open page 1, educator rubric",
+        "href": "/projects/assets/assessment/seminar-schools-comprehensive-rubric.pdf#page=1"
+      },
+      {
+        "label": "Open page 2, student skill bank",
+        "href": "/projects/assets/assessment/seminar-schools-comprehensive-rubric.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "id": "bookworm-burrows-pedagogical-rubric",
+    "title": "Bookworm Burrows Pedagogical Rubric*",
+    "summary": "A clay-tablet-style A3 rubric with Bookworm Burrows examples and a student skill bank.",
+    "status": "available",
+    "details": [
+      "Page 1 gives the guide 47 skills and 188 performance descriptions. Page 2 gives students a plain-language action, a check question and four ratings for every skill.",
+      "For a technique challenge, the guide and player choose two skills. At least one must show the player’s own writing. Match the student’s skill codes to the educator chart and use the four lines to record evidence.",
+      "The player’s early numbers show what they want to emphasize. A ratio of 3 to 2 expresses the same priorities as 30 to 20. The guide rates the evidence the player shows and explains. Character abilities and the situation determine what can happen in play.",
+      "Use the current Expanded Guide for preference numbers, fictional capacity and technique ratings. The separate student and educator pages use matching skill codes."
+    ],
+    "links": [
+      {
+        "label": "Download both pages as an A3 PDF",
+        "href": "/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf"
+      },
+      {
+        "label": "Open page 1, educator rubric",
+        "href": "/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf#page=1"
+      },
+      {
+        "label": "Open page 2, student skill bank",
+        "href": "/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf#page=2"
+      },
+      {
+        "label": "Explore Bookworm Burrows",
+        "href": "/bb/"
+      },
+      {
+        "label": "Read the current Expanded Guide",
+        "href": "/bookwormcard/tablet/04_Guide.html"
+      }
+    ]
+  },
+  {
+    "id": "the-grammar-logic",
+    "title": "The Grammar Logic",
+    "summary": "Find a grammar pattern in a piece of writing, work through its worksheets page by page, or combine activities into a printable pack.",
+    "status": "available",
+    "path": "/grammarlogic/",
+    "links": [
+      {
+        "label": "Start with a simple sentence",
+        "href": "/grammarlogic/pages/CLAUSE-SUBJECT-VERB/001.html"
+      }
+    ]
+  },
+  {
+    "id": "english-grammar-vocabulary",
+    "title": "English Grammar and Vocabulary",
+    "summary": "Study grammar alongside word families with an 84-page student workbook and a separate educator answer key.",
+    "status": "available",
+    "path": "/teacherresources/english-grammar-vocabulary/"
+  },
+  {
+    "id": "english-grammar-in-context",
+    "title": "English Grammar in Context",
+    "summary": "A 117-page learner book with 38 units and 548 numbered tasks for intermediate and advanced Chinese learners of English.",
+    "status": "available",
+    "details": [
+      "The student edition moves through grammar explanations, guided tasks, error correction and writing in context. Teachers can choose a unit around a recurring problem and return to it when the same pattern appears in new work.",
+      "The current student book is a distinct work from English Grammar and Vocabulary and the collected worksheet progression."
+    ],
+    "links": [
+      {
+        "label": "Browse and print individual pages",
+        "href": "/grammarlogic/pages/egc/"
+      },
+      {
+        "label": "Download the learner edition PDF",
+        "href": "/projects/assets/teaching/english-grammar-in-context.pdf"
+      },
+      {
+        "label": "Browse grammar and ESL resources",
+        "href": "/teacherresources/ela/ela-inst-esl/"
+      }
+    ]
+  },
+  {
+    "id": "the-grammar-logic-2",
+    "title": "The Grammar Logic 2",
+    "summary": "A grammar reference that develops explanations of English forms and how they work in sentences.",
+    "status": "available",
+    "details": [
+      "The expanded edition includes grammar explanations, numbered practices and writing tasks. Read individual pages online or download the complete book.",
+      "The earlier 44-page classroom edition combines short explanations with practice and editing tasks. Its foundations show how subjects and finite verbs work across coordinated actions and clauses. Practice includes applying a pattern in the learner’s own writing."
+    ],
+    "links": [
+      {
+        "label": "Read The Grammar Logic 2 page by page",
+        "href": "/grammarlogic/pages/gl2/index.html"
+      },
+      {
+        "label": "Download the complete book (PDF)",
+        "href": "/grammarlogic/books/The_Grammar_Logic_2.pdf"
+      },
+      {
+        "label": "Browse the Grammar Logic catalogue",
+        "href": "/grammarlogic/"
+      },
+      {
+        "label": "Download the earlier 44-page classroom edition (PDF)",
+        "href": "/projects/assets/teaching/the-grammar-logic-2.pdf"
+      },
+      {
+        "label": "Browse grammar and ESL resources",
+        "href": "/teacherresources/ela/ela-inst-esl/"
+      }
+    ]
+  },
+  {
+    "id": "esl-grammar-worksheet-progression",
+    "title": "Grammar Pack and Beginner–C2 Worksheet Progression",
+    "summary": "A selection guide that orders grammar practice from beginner foundations to advanced exam tasks.",
+    "status": "reference",
+    "details": [
+      "Start with a pattern that is causing trouble, such as agreement or tense, and choose a worksheet that lets students explain their choices. The selected topics progress to open cloze, word formation and transformations at advanced levels.",
+      "The compilation brings together publisher worksheets and accompanying answer pages. Use the resource directory to find related materials and check each source’s terms."
+    ],
+    "links": [
+      {
+        "label": "Browse grammar and ESL resources",
+        "href": "/teacherresources/ela/ela-inst-esl/"
+      }
+    ]
+  },
+  {
+    "id": "student-grammar-practice",
+    "title": "Student Grammar Practice",
+    "summary": "Practise editing sentences and explaining why a grammatical change is needed.",
+    "status": "available",
+    "details": [
+      "The ten-page Grammar Through Revision practice asks students to compare sentences, locate what the verb agrees with and write their own contrasting examples. The aim is to give a grammatical reason for an edit and carry it into fresh writing."
+    ],
+    "links": [
+      {
+        "label": "Download Grammar Through Revision (PDF)",
+        "href": "/projects/assets/teaching/student-grammar-practice.pdf"
+      }
+    ]
+  },
+  {
+    "id": "esl-worksheet-collection",
+    "title": "ESL Worksheet Collection",
+    "summary": "A classroom selection of proofreading and language practice with distinct student and educator packets.",
+    "status": "reference",
+    "details": [
+      "Students edit spelling, capitalization, punctuation and word forms. The separate educator key records the intended corrections. The archived packets include materials from external worksheet publishers."
+    ],
+    "links": [
+      {
+        "label": "Browse grammar and ESL resources",
+        "href": "/teacherresources/ela/ela-inst-esl/"
+      }
+    ]
+  },
+  {
+    "id": "english-language-arts-grades-2-3",
+    "title": "English Language Arts Grades 2 and 3",
+    "summary": "A fifteen-week modular syllabus for reading, discussion, writing and performance.",
+    "status": "available",
+    "details": [
+      "Retelling and questioning support close reading. Students investigate words and write for real or imagined readers through stories, poems, scripts, reports and letters. The grade descriptions show how the same task can ask for greater independence."
+    ],
+    "links": [
+      {
+        "label": "Download the editable Grades 2 and 3 syllabus (DOCX)",
+        "href": "/projects/assets/teaching/ela-grades-2-3-syllabus.docx"
+      }
+    ]
+  },
+  {
+    "id": "english-language-arts-grades-4-6",
+    "title": "English Language Arts Grades 4 to 6",
+    "summary": "A fifteen-week modular syllabus that connects close reading and evidence to increasingly independent writing.",
+    "status": "available",
+    "details": [
+      "Students compare interpretations, investigate questions and write stories, poetry, analysis, reports and arguments. Grade-specific goals help teachers raise the demand while preserving a shared class text."
+    ],
+    "links": [
+      {
+        "label": "Download the editable Grades 4 to 6 syllabus (DOCX)",
+        "href": "/projects/assets/teaching/ela-grades-4-6-syllabus.docx"
+      }
+    ]
+  },
+  {
+    "id": "rikki-tikki-tavi",
+    "title": "Rikki-Tikki-Tavi",
+    "summary": "A graphic reading workbook and a separate independent study built around Kipling’s story.",
+    "status": "available",
+    "details": [
+      "The graphic workbook presents 324 optional activities across words, grammar, story and craft, context and inquiry, and writing and reflection. Students choose questions by activity code and return to the passage for evidence.",
+      "The independent-study edition pairs the original story and poems with passage-specific questions. It can be used as a separate route for readers working at their own pace."
+    ],
+    "links": [
+      {
+        "label": "Download the graphic reading workbook (PDF)",
+        "href": "/projects/assets/teaching/rikki-tikki-tavi-graphic-reading.pdf"
+      },
+      {
+        "label": "Download the independent study (Word)",
+        "href": "/projects/assets/teaching/rikki-tikki-tavi-independent-study.docx"
+      }
+    ]
+  },
+  {
+    "id": "great-speeches-in-the-seminar",
+    "title": "Great Speeches in the Seminar",
+    "summary": "A 348-entry speech catalogue with worked seminar chapters and a four-volume collection of analyses.",
+    "status": "in-development",
+    "details": [
+      "Begin with Brutus and Antony in Julius Caesar. Compare what each speaker asks the crowd to believe, which details support the request and how the crowd responds. Use those observations to plan a seminar discussion or a short performance.",
+      "Volume 1 covers entries 1 to 103. Volume 2 continues with entries 104 to 199. Both volumes contain passage-based analyses and classroom applications.",
+      "Volume 3 covers entries 200 to 283. Entries 200 to 240 have expanded discussion. Entries 241 to 283 remain preliminary. The Desmond Tutu entry separates the available lecture analysis from an acceptance transcript awaiting verification.",
+      "Volume 4 covers entries 284 to 348. It considers dramatic speeches from plays, films, television and games. Keep the version of a text or performance visible when drawing conclusions from it.",
+      "The four preserved analysis volumes cover candidates 1–348. Entries 241–283 remain preliminary. Catalogue numbers are not rankings."
+    ],
+    "links": [
+      {
+        "label": "Find Julius Caesar in Teacher Resources",
+        "href": "/teacherresources/ela/ela-pd-british/julius-caesar-6b99399b/"
+      },
+      {
+        "label": "Use the rhetorical devices classroom guide",
+        "href": "/projects/teaching/rhetorical-devices-modern-speeches/"
+      },
+      {
+        "label": "Read Volume 1 · entries 1–103",
+        "href": "/projects/teaching/great-speeches-in-the-seminar/volume-1/"
+      },
+      {
+        "label": "Read Volume 2 · entries 104–199",
+        "href": "/projects/teaching/great-speeches-in-the-seminar/volume-2/"
+      },
+      {
+        "label": "Read Volume 3 · entries 200–283",
+        "href": "/projects/teaching/great-speeches-in-the-seminar/volume-3/"
+      },
+      {
+        "label": "Read Volume 4 · entries 284–348",
+        "href": "/projects/teaching/great-speeches-in-the-seminar/volume-4/"
+      }
+    ]
+  },
+  {
+    "id": "rhetorical-devices-modern-speeches",
+    "title": "Rhetorical Devices for Modern Speeches",
+    "summary": "A classroom guide to recognizing patterns in speeches and testing what they do for listeners.",
+    "status": "available",
+    "details": [
+      "Read excerpts aloud, mark their patterns and compare them with a plain restatement. Use the comparisons to revise wording and delivery in a speech of your own."
+    ],
+    "links": [
+      {
+        "label": "Download the classroom guide (PDF)",
+        "href": "/projects/assets/teaching/rhetorical-devices-for-modern-speeches.pdf"
+      }
+    ]
+  },
+  {
+    "id": "public-speaking-ted-style",
+    "title": "Public Speaking and TED-Style Course",
+    "summary": "A modular speaking course and an exercise guide organized around 80 practices.",
+    "status": "available",
+    "details": [
+      "Begin with a short baseline talk. Then practise voice, structure, audience awareness and revision. The classroom exercise guide gives each practice a specific task and a success check."
+    ],
+    "links": [
+      {
+        "label": "Download the classroom practice guide (PDF)",
+        "href": "/projects/assets/teaching/public-speaking-classroom-practice.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ielts-band-guide",
+    "title": "IELTS Evidence Guide and Assessment Rubric",
+    "summary": "A teacher and student reference for the four IELTS skills, with sources and preparation targets.",
+    "status": "available",
+    "path": "/teacherresources/ieltsrubric/"
+  },
+  {
+    "id": "mindset-ielts-2",
+    "title": "Mindset IELTS Level 2 Study Sequence",
+    "summary": "A planning reference for moving from easier tasks to harder tasks in the Mindset IELTS Level 2 materials.",
+    "status": "reference",
+    "details": [
+      "The ranking workbook and shorter selection are separate planning resources. Use the sequencing ideas with a copy of the publisher’s materials and combine them with the evidence targets in the IELTS guide."
+    ],
+    "links": [
+      {
+        "label": "Read the IELTS evidence guide",
+        "href": "/teacherresources/ieltsrubric/"
+      }
+    ]
+  },
+  {
+    "id": "drama-improv-ages-6-8",
+    "title": "Drama and Improv for Ages 6 to 8",
+    "summary": "A play-based curriculum with 45 modular classes that develop movement, voice, focus and imagination.",
+    "status": "available",
+    "details": [
+      "Each warm-up leads into a related class challenge. The second edition organizes 405 exercises so a facilitator can choose sessions or run the complete sequence."
+    ],
+    "links": [
+      {
+        "label": "Download the Version 2 curriculum (PDF)",
+        "href": "/projects/assets/teaching/drama-improv-ages-6-8.pdf"
+      }
+    ]
+  },
+  {
+    "id": "pigeon-monologues",
+    "title": "Pigeon Monologues",
+    "summary": "Modular performance scripts with movement and attention cues for solo or partner reading.",
+    "status": "reference",
+    "path": "/teacherresources/ela/ela-inst-guides/pigeon-monologues-modular-color-and-black-and-white-performance-scripts-9f3fceea/"
+  },
+  {
+    "id": "writing-contest-prompt-directory",
+    "title": "Writing Contest Prompt Directory",
+    "summary": "A classroom planning reference for choosing authentic audiences and forms for student writing.",
+    "status": "available",
+    "details": [
+      "The 2026–27 directory offers prompts for essay, speech, poetry and creative writing practice. Use the organizer’s current entry requirements and closing date when preparing a submission. The prompts can also support classroom writing after a contest closes."
+    ],
+    "links": [
+      {
+        "label": "Find opportunities in Polymythcal",
+        "href": "/polymythseminars/"
+      },
+      {
+        "label": "Download the 2026–27 prompt directory (PDF)",
+        "href": "/projects/assets/teaching/writing-contest-prompt-directory-2026-27.pdf"
+      },
+      {
+        "label": "All writing opportunities",
+        "href": "/writingclub/"
+      },
+      {
+        "label": "Writing opportunities for kids",
+        "href": "/writingkids/"
+      },
+      {
+        "label": "Writing opportunities for juniors",
+        "href": "/writingjuniors/"
+      },
+      {
+        "label": "Writing opportunities for teens",
+        "href": "/writingteens/"
+      },
+      {
+        "label": "Writing opportunities for Grades 11 and 12",
+        "href": "/writinggrads/"
+      }
+    ]
+  },
+  {
+    "id": "jamie-oliver-media-literacy",
+    "title": "Jamie Oliver Media Literacy Sequence",
+    "summary": "A developing classroom sequence on what a demonstration shows and what viewers infer from it.",
+    "status": "in-development",
+    "details": [
+      "Students describe the evidence in a clip, compare possible explanations and trace the roles of participants in the food supply chain. The sequence culminates in an Oliver example."
+    ]
+  },
+  {
+    "id": "teaching-with-games",
+    "title": "Teaching with Games",
+    "summary": "Find facilitator guides, classroom choices and assessment resources for games and simulations.",
+    "status": "available",
+    "details": [
+      "Start with an outcome that students can demonstrate. Record which source a student consulted, what they decided and what they revised after seeing the result.",
+      "Bookworm Burrows uses reading, decisions and writing. Select a relevant skill with the player, then discuss the evidence using the matching student and educator rows.",
+      "Archipelagos uses maps, letters, council notices and accounts. Its guide lets teachers select an inquiry and the individual evidence required, while keeping the group’s shared records available across rounds.",
+      "Dominus Mundi is in development. Its proposed setup and scenarios support discussion of governance and historical decisions. Classroom trials will help determine which evidence can be gathered consistently."
+    ],
+    "links": [
+      {
+        "label": "Browse the games",
+        "href": "/games/"
+      },
+      {
+        "label": "Read the Bookworm Burrows guide",
+        "href": "/bbinvite/guide/"
+      },
+      {
+        "label": "Open the Bookworm Burrows assessment rubric",
+        "href": "/projects/teaching/bookworm-burrows-pedagogical-rubric/"
+      },
+      {
+        "label": "Read the Archipelagos educator guidance",
+        "href": "/Archipelagos/#educators-title"
+      },
+      {
+        "label": "See Dominus Mundi development",
+        "href": "/dominusmundi/"
+      },
+      {
+        "label": "Browse AI Teacher Resources",
+        "href": "/aitr/"
+      },
+      {
+        "label": "Enter Bookworm Burrows",
+        "href": "/bb/"
+      },
+      {
+        "label": "Open Archipelagos",
+        "href": "/Archipelagos/"
+      }
+    ]
+  }
+]

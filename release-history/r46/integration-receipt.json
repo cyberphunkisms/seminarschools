@@ -1,0 +1,90 @@
+{
+  "calendar": [
+    {
+      "id": "bennett-bovey-visual-storytelling-2027",
+      "source_url": "https://pims.ca/event/bennett-lecture-bovey-visual-storytelling/"
+    },
+    {
+      "id": "gilson-pini-warp-weft-2027",
+      "source_url": "https://pims.ca/event/gilson-lecture-pini-warp-weft/"
+    },
+    {
+      "id": "pims-sobecki-hoccleve-2027",
+      "source_url": "https://pims.ca/event/fotl-sobecki-hoccleve/"
+    },
+    {
+      "id": "trrc-digital-editions-craig-kuling-2027",
+      "source_url": "https://www.trrc.ca/programme/"
+    },
+    {
+      "id": "chateau-thierry-fables-2027",
+      "source_url": "https://www.chateau-thierry.fr/node/2257"
+    },
+    {
+      "id": "iseb-time-to-write-sound-2027",
+      "source_url": "https://write.iseb.co.uk/"
+    }
+  ],
+  "public_added": [
+    "public/polymythseminars/events/bennett-bovey-visual-storytelling-2027/index.html",
+    "public/polymythseminars/events/chateau-thierry-fables-2027/index.html",
+    "public/polymythseminars/events/gilson-pini-warp-weft-2027/index.html",
+    "public/polymythseminars/events/iseb-time-to-write-sound-2027/index.html",
+    "public/polymythseminars/events/pims-sobecki-hoccleve-2027/index.html",
+    "public/polymythseminars/events/trrc-digital-editions-craig-kuling-2027/index.html",
+    "public/polymythseminars/ics/bennett-bovey-visual-storytelling-2027.ics",
+    "public/polymythseminars/ics/chateau-thierry-fables-2027.ics",
+    "public/polymythseminars/ics/gilson-pini-warp-weft-2027.ics",
+    "public/polymythseminars/ics/iseb-time-to-write-sound-2027.ics",
+    "public/polymythseminars/ics/pims-sobecki-hoccleve-2027.ics",
+    "public/polymythseminars/ics/trrc-digital-editions-craig-kuling-2027.ics"
+  ],
+  "public_changed": [
+    "public/ohm-dome/index.html",
+    "public/polymythseminars/browse.json",
+    "public/polymythseminars/featured.json",
+    "public/polymythseminars/feed.xml",
+    "public/polymythseminars/feeds/all.ics",
+    "public/polymythseminars/feeds/arts.xml",
+    "public/polymythseminars/feeds/civic.xml",
+    "public/polymythseminars/feeds/confirmed.ics",
+    "public/polymythseminars/feeds/confirmed.xml",
+    "public/polymythseminars/feeds/corridor.xml",
+    "public/polymythseminars/feeds/deadlines.ics",
+    "public/polymythseminars/feeds/deadlines.xml",
+    "public/polymythseminars/feeds/fr.ics",
+    "public/polymythseminars/feeds/fr.xml",
+    "public/polymythseminars/feeds/index.json",
+    "public/polymythseminars/feeds/learning.ics",
+    "public/polymythseminars/feeds/learning.xml",
+    "public/polymythseminars/feeds/montreal.xml",
+    "public/polymythseminars/feeds/opportunities.ics",
+    "public/polymythseminars/feeds/opportunities.xml",
+    "public/polymythseminars/feeds/toronto.ics",
+    "public/polymythseminars/feeds/toronto.xml",
+    "public/polymythseminars/feeds/unconfirmed.xml",
+    "public/polymythseminars/fr/index.html",
+    "public/polymythseminars/fr/monitoring/index.html",
+    "public/polymythseminars/fr/research/index.html",
+    "public/polymythseminars/index.html",
+    "public/polymythseminars/monitoring/index.html",
+    "public/polymythseminars/research.json",
+    "public/polymythseminars/research/index.html",
+    "public/polymythseminars/subscribe/index.html",
+    "public/polymythseminars/watchlist.json",
+    "public/site-release.json"
+  ],
+  "prior_sha256": "3c4315e7ecb6545fb6d6035ac62af79f02230fd055c5c8b6709b8e9615de802b",
+  "source_release": "R45",
+  "production_deployed": false,
+  "protected_runtime_updated": false,
+  "new_numbered_modules": 68,
+  "bb_canon_merged": false,
+  "bb_redraw_fix": {
+    "prior_sha256": "c27a6d10d5770f310756296ba9ab929cb7cd9eefd7ce02388c7d9afbfc68c8d1",
+    "current_sha256": "cd0213df2fc4248dd7f82f1391c469339bbbebda81791bb7d857ff68057e1952",
+    "synthetic_cases": 22,
+    "current_source_session_checks": 85,
+    "live_latency_measured": false
+  }
+}

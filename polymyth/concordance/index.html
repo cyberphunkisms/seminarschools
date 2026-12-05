@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html data-theme-policy="fixed" lang="en">
+<head>
+<script src="/js/theme-init.js?v=20260723-steady"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="noindex, follow" name="robots"/>
+<meta content="Concordance. Cross-corpus index of contentinternet vocabulary across polymorphousmythology star pages." name="description"/>
+<meta content="Concordance. polymorphousmythology." property="og:title"/>
+<meta content="https://seminarschools.com/og-image.png" property="og:image"/>
+<meta content="Cross-corpus index of contentinternet vocabulary across polymorphousmythology star pages." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://seminarschools.com/polymyth/concordance/" property="og:url"/>
+<meta content="Seminar Schools" property="og:site_name"/>
+<meta content="summary" name="twitter:card"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/manifest.json" rel="manifest"/>
+<meta content="#0a0908" name="theme-color"/>
+<link href="https://seminarschools.com/polymyth/concordance/" rel="canonical"/>
+<link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
+<link href="/css/theme.css?v=20260725-audit45" rel="stylesheet"/>
+<title>Concordance. polymorphousmythology.</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --display: 'Fraunces', Georgia, serif;
+  --body: 'Newsreader', Georgia, serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --bg: #0a0908; --bg1: #131210; --bg2: #1c1a17;
+  --brd: #2a2722; --brd2: #3d3830;
+  --txt: #e8e2d4; --dim: #8a8275; --fnt: #9b9283;
+  --fire: #d97515; --fire2: #f4a032;
+  --gorgon: #6b3d4a; --sabachtan: #c4a878; --method: #6b8a7a;
+  --idiom: #8a6b4a; --degorgon: #4a6b5a; --citation: #c9a66b;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--txt);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--fire); color: var(--bg); }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.8rem 2rem; border-bottom: 1px solid var(--brd);
+  font-family: var(--mono); font-size: 0.7rem;
+  letter-spacing: 0.16em; text-transform: uppercase;
+}
+.topbar a { color: var(--dim); text-decoration: none; }
+.topbar a:hover { color: var(--fire); }
+.topbar .brand em { font-style: italic; color: var(--fire); }
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 2rem; }
+
+/* ── Term header ── */
+.term-header {
+  margin-bottom: 2rem; padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--brd);
+}
+.term-name {
+  font-family: var(--display); font-size: 2.2rem;
+  color: var(--fire); font-weight: 500; margin-bottom: 0.4rem;
+}
+.term-count {
+  font-family: var(--mono); font-size: 0.8rem;
+  color: var(--dim); letter-spacing: 0.06em;
+}
+
+/* ── Vocabulary index (landing page) ── */
+.vocab-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.6rem; margin-top: 1.5rem;
+}
+.vocab-card {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 0.5rem 0.8rem; border: 1px solid var(--brd);
+  border-radius: 4px; text-decoration: none; color: var(--txt);
+  font-family: var(--mono); font-size: 0.82rem;
+  transition: border-color 0.15s, background 0.15s;
+}
+.vocab-card:hover { border-color: var(--fire); background: var(--bg1); }
+.vocab-card .ct { color: var(--dim); font-size: 0.72rem; }
+
+/* ── Entry list ── */
+.section-label {
+  font-family: var(--mono); font-size: 0.72rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--dim); margin-top: 2rem; margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--brd); padding-bottom: 0.3rem;
+}
+.entry-card {
+  padding: 0.8rem 0; border-bottom: 1px solid var(--brd);
+}
+.entry-card:last-child { border-bottom: none; }
+.entry-title {
+  color: var(--txt); text-decoration: none;
+  font-size: 0.95rem; line-height: 1.4;
+  transition: color 0.12s;
+}
+.entry-title:hover { color: var(--fire); }
+.entry-meta {
+  font-family: var(--mono); font-size: 0.68rem;
+  color: var(--fnt); margin-top: 0.2rem;
+  letter-spacing: 0.04em;
+}
+.entry-snippet {
+  font-size: 0.88rem; color: var(--dim);
+  margin-top: 0.3rem; line-height: 1.5;
+}
+.entry-snippet mark {
+  background: rgba(217, 117, 21, 0.2); color: var(--txt);
+  border-radius: 2px; padding: 0 2px;
+}
+.src-badge {
+  display: inline-block; padding: 0.1rem 0.4rem;
+  border: 1px solid var(--brd2); border-radius: 3px;
+  font-family: var(--mono); font-size:0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--dim);
+}
+.src-badge.ml { border-color: var(--method); color: var(--method); }
+.src-badge.bb { border-color: var(--degorgon); color: var(--degorgon); }
+.src-badge.cc { border-color: var(--gorgon); color: var(--gorgon); }
+.src-badge.mc { border-color: var(--citation); color: var(--citation); }
+
+/* ── Search ── */
+.search-bar {
+  margin-bottom: 1rem;
+}
+.search-bar input {
+  width: 100%; padding: 0.5rem 0.8rem;
+  background: var(--bg1); border: 1px solid var(--brd);
+  border-radius: 4px; color: var(--txt);
+  font-family: var(--mono); font-size: 0.82rem;
+  outline: none;
+}
+.search-bar input:focus { border-color: var(--fire); }
+.search-bar input::placeholder { color: var(--fnt); }
+
+.loading { color: var(--dim); font-style: italic; padding: 2rem 0; }
+.empty { color: var(--fnt); font-style: italic; padding: 2rem 0; }
+</style>
+<link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=20260814-reader-word-integrity" data-site-wide-type-zoom="20260814-reader-word-integrity">
+<link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43">
+<link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
+</head>
+<body data-route-type="archive-index" data-geometry="indra-web" data-indra-intensity="0.200" data-indra-fade-source="route-register" data-geometry-role="relation" data-geometry-key="/polymyth/concordance/" data-geometry-seed="3623f9e1b33ddf79" data-geometry-register="expressive" data-geometry-profile="dual-field" data-geometry-motion-preset="overview" data-front-facing="general-audience">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="keyboard-hint" tabindex="-1"><span class="route-note-kicker">Keyboard</span><kbd>/</kbd> search, <kbd>?</kbd> help, <kbd>←</kbd>/<kbd>→</kbd> move wide panels.</div>
+<!-- CL_SELF_ROUTE_NOTE -->
+<div class="route-note tool-route-note" role="note"><span class="route-note-kicker">Archive tool</span>Filter terms, then follow the matching entry.</div>
+<h1 class="sr-only">Polymyth Concordance</h1>
+<div class="topbar">
+<a class="brand" href="/polymyth/methodologylist/"><em>polymyth</em> concordance</a>
+<a href="/polymyth/sitemap/">sitemap</a>
+</div>
+<div class="wrap" role="main" id="main-content">
+<div id="content"><div class="loading">Loading concordance index…</div></div>
+</div>
+<script id="concordance-browse-index" type="application/json">{"totalReferences":20328,"totalEntries":2092,"terms":[["meaninglib",118],["new-coinage-approval",66],["dimensional-master",346],["mephistodata-register",16],["rainbowsol-directed",25],["mephistodata",308],["question-first",8],["no-naming",66],["bookwormburrows",155],["methodologylist",88],["rainbowsol",325],["sharpening",17],["sabachtan-gnostic",86],["see-then-degorgonify-then-analyze",1],["polymyth",888],["gorgonification",530],["degorgonification",238],["sabachtan-gnosticism",80],["ground-discipline",2],["rainbowsol-named",33],["polymyth-engine",38],["operator-sight",2],["ml-substrate",3],["they-live",8],["sabachtan",262],["discipline",418],["gnosticism",86],["theylivemog",4],["scanner",258],["gorgonification-detection",2],["sabachtan-seminar",8],["canonical-owner-only",2],["no-random-artifacts",2],["interpretive-pleonexia",9],["ai-conduct",22],["dead-copy",4],["correction",256],["diagnostic",273],["pleonexia",10],["gorgonification-micro-instance",1],["ironmanning",140],["hivemindidiom",186],["hivemindidiom-instance",3],["rainbowsol-flagged",3],["self-check",21],["psychologism",56],["always-already-true",40],["always-already",85],["rule-1",322],["independent-arrival",92],["polycognate",66],["toujours-deja",4],["convergence",313],["confluence",111],["navigation",29],["petrification",74],["ask-your-favourite-ai",4],["mephistodata-diary-recipe",1],["spirit-of-the-law",7],["no-planted-conclusion",2],["source-bound-question",2],["dual-audience-schema",992],["ubermynsch-ironmanning",12],["snakelogic-example",13],["scanner-position",10],["mirror-question",2],["devils-diary",8],["gorgon",158],["ai-root",89],["mearsheimer",134],["chronology",23],["recurrence",26],["debord",9],["girard",16],["snakelogic",137],["ubermynsch",12],["mephistofaustian-laymandata-dual-register",3],["register-separation",12],["python-failure",26],["performativitypython",6],["anti-yapping",34],["dualregister",3],["provenance",304],["florilegium",5],["standpoint-epistemology",83],["substrate-independent",24],["rule-cover-3c",2],["concedingasstrength",26],["obelisking",58],["relativizing-hedge",3],["volume-obelisk",2],["user-named",27],["ai-side",50],["hivemindidioms",87],["individuation",14],["subjectivity",73],["engagement",141],["neoliberal",52],["lever-is-execution-not-inscription",2],["versioning-against-gorgonification-data",1],["revomit",10],["seminar-schools",46],["business-model",3],["seminarschools",84],["authorship",207],["ohm-dome",16],["visualization",5],["campaigncodex",13],["modulecanon",221],["polymythdnd",68],["user-substrate",37],["derivative",21],["writing-discipline",9],["q-ceiling",6],["saul-authored",29],["persona",26],["mephistodata-at-clause-level",5],["bookwormcard",74],["clause-level",9],["persona-gate",10],["activation",73],["ouroboros-each-visit",1],["compatibility",36],["propagation",11],["ouroboros",105],["jester-aperture",11],["failure-mode",187],["saul-goodman",16],["gorgonwars",101],["jester",55],["idiomary",136],["kayfabe",29],["hegelianegirl",104],["confluence-not-concrescence",70],["collective-consciousness",41],["polymyth-horoscope",13],["developmental-arc",32],["media-references",34],["cross-tradition",199],["ai-proposed",34],["self-naming",15],["hegelianekitty",18],["idiomsmashing",67],["concrescence",142],["archetypes",58],["question-generation",10],["enforcement",94],["file-engineering",2],["file-handling",15],["register-discipline",7],["audience-routing",11],["front-facing",24],["consequence",120],["whole-conversation",29],["componentlists",9],["unresolved",108],["ouroborosanalyses",83],["four-step",37],["constraint-is-not-authorization",6],["understanding-is-not-settlement",5],["analysis-is-not-implementation",2],["post-hoc-ratification-fails",6],["stop-closes-action-gate",4],["mixed-speech-act-holds",6],["object-bound-authorization",5],["harden-without-rewriting",3],["pre-action-agreement",6],["no-gun-jumping",4],["dialectical-pacing",19],["semantic-authority",10],["user-directive",39],["analysis-only",20],["spirit-form",7],["gun-jump",9],["consolidated",36],["conversation-is-not-artifact",2],["no-vocab-leak",2],["mephistodata-mode",19],["bleed",18],["binary-opener",14],["smoothness-as-failure-signal",14],["non-observer-clause",5],["mephistodata-interaction",1],["collective-devaluation",26],["core-slot-2",4],["historical-only",27],["citation-lock",322],["portable-core",32],["core-history",40],["meaningaxis",1],["antikaren-mearsheimer-realism",2],["mephistodata-not-gorgonkaren",2],["gorgonkaren-failure-mode",2],["realism-trumps-all",12],["teacher-is-filter",6],["no-ai-prefilter",2],["sister-to-pm7",3],["anti-paternalism",2],["ai-discipline",13],["gorgonkaren",3],["matrix-portal-emergence",2],["anti-decorative-rule",2],["mirror-portal",13],["wachowskis",6],["mephisto-plus-data",2],["no-fabrication",52],["ai-failure",21],["citation-discipline",52],["mephistodata-as-named-character",7],["mephistodata-discipline",6],["shakespearean-faustian",4],["endlessphd",5],["mephistopheles",15],["urban-dictionary",10],["dictionary",73],["fuzzy-logic",71],["plato-cave",10],["curriculum",172],["projection",15],["reflection",85],["cave",105],["anti-fabrication",5],["meta-rule",75],["ttrpg",82],["unnameability-as-degorgonifying-signature",3],["cross-tradition-convergence-recognition",169],["cross-tradition-convergence",176],["hegel-jung-whitehead",6],["process-and-reality",16],["convergence-recognition",234],["apprentice-sorcerers",3],["process-philosophy",20],["hegel-becoming",1],["hegel-jung",24],["heraclitus",13],["bronzeserpent",1],["indras-net",48],["fuzzy-logic-across-egregores",29],["polymyth-fuzzy-logic",36],["reflective-correspondence",12],["actual-occasion",16],["jewel-position",7],["indra-net",34],["prehension",14],["egregorewars",10],["egregore",79],["polymyth-book-substrate",11],["rainbowsol-substrate",10],["sabachtan-connection",2],["mearsheimerttest",79],["beingkind",12],["polymyth-carrd",6],["longitudinal-gorgonification-detection",1],["pm21-deployment",2],["contentinternet",70],["gesture-ritual-idiom-narrative",4],["rainbowsol-articulated",10],["diagnostic-idiom",7],["five-books",13],["ma-thesis",9],["snaketongue",32],["platformstrawmanculture",73],["provenance-separation",2],["article-possibility",33],["citation-synthesis",6],["faustian-grounding",1],["recovered-source",3],["user-authored",54],["ouroborossyntheses",9],["polymorphousmythology",42],["chapter-0",10],["chapter-1",15],["hydra",36],["unverified",48],["medusa",46],["no-default-feminist-frame",10],["citational-breadth-inversion",14],["level-4-gorgonification",1],["citational-synthesis",3],["arendtian-feminism",2],["hannah-arendt",20],["source-status",35],["arendtianfeminism",27],["beyond-gorgonification-degorgonification",1],["conscious-hivemindidiom-deployment",1],["wizard",20],["polymyth-operation",45],["enforced-framing",8],["parseltongue",69],["sabachtan-operational-statement",1],["rainbowsol-coined",3],["derridian-idiom",4],["hivemindidiom-production",1],["civilizing-mission",5],["manifest-destiny",6],["red-pill",8],["blob",33],["ai-failure-mode",11],["mearsheimer-passes",35],["extraction-equilibrium",8],["gorgonwars-substrate",4],["gnostic-discipline",5],["user-coined",33],["transformation",57],["rule-6-consolidation-not-deletion",13],["whole-conversation-review",5],["degorgonification-operation",10],["plural-only",3],["ouroborosanalysis",2],["perpetual-journeyman",3],["journeyman",4],["mephistodata-sub-operation",15],["source-fidelity",5],["sibling-trio",4],["reconstructed",30],["metaironman",2],["ironmannedmontesque",2],["meta-consistent-logic",2],["mephistodata-commit-or-ask-protocol",11],["mephistodata-gorgonification-confession",9],["hegelian-counterfactual",15],["mephistodata-pedagogy",32],["commit-or-ask",13],["sabachtan-exclusion",19],["character-smashing",26],["rainbowsol-study",14],["command-list",29],["session-zero",40],["full-circle",13],["counterfactual",33],["refinement",31],["cross-cultural",20],["star-files",23],["kenocharism",12],["book-theory",5],["deflection",22],["sibling-pair",10],["concession",23],["witch",54],["depp-cluster",4],["mezo-logic",7],["marshmellowmonster",24],["paired-rule",4],["foundation",57],["modularity",14],["agoraikon",7],["hegelianegirl-rising",44],["network-theoretic",17],["attention-space",5],["breaking-bad",12],["bakhtin",11],["legalism",25],["aufheben",47],["degorgonification-rationale",1],["spectacle",37],["gorgonhorde",11],["rainbowsol-timing",1],["emotional-energy",6],["law-of-small-numbers",3],["interaction-ritual-chains",4],["master-pupil-chains",2],["thought-communities",2],["scapegoat",9],["cyberphunkism",25],["gestell",8],["architectural-at-root",16],["personal-is-political",19],["hegelian-not-jungian",1],["personal-contentinternet",14],["upstream-impetus",4],["source-verified",11],["du-bois",13],["ai-rule",12],["connectedcontentinternet",1],["gorgonworld",2],["gorgon-shortcut",4],["rainbowmagic",28],["regional-concrescence",31],["stranger-things",29],["dark-sun",10],["commodifiedempathy",24],["hole-in-hole-out",51],["burrow-as-wormhole",14],["bb-canonical",3],["upside-down",22],["sympoiesis",6],["biome-dimension",4],["engine-language",2],["hartshorne",5],["rainbow-road-magic",8],["collective-unconscious",11],["darkness-materialized",5],["political-philosophy",11],["duffer-brothers",8],["blackbox-alone",23],["cave-substrate",9],["holy-saturday",3],["rabbit-hole",7],["homo-sacer",3],["van-gennep",3],["simultaneity",5],["chronotope",4],["liminality",7],["psychology",40],["goopworld",8],["anti-gorgonification",23],["interdependency",7],["polymyth-cognate",5],["rainbow-process",4],["structural-cognate",24],["double-rainbow",3],["jimmy-kimmel",4],["rainbow-rule",14],["commodification",21],["mephistodata-at-rule-name-level",1],["spiritual-cognate",6],["ai-agency-performance",4],["anti-sycophancy",2],["user-praised",3],["ai-genius-idea",2],["anti-gorgonification-at-rule-naming-level",1],["shadow-tendril-form",6],["polycognate-dictionary",35],["shishigami",7],["tatarigami",16],["cross-fictional-narrative",6],["polycognate-fishing-list",25],["mono-no-aware",7],["partial-overlap",19],["cross-modal",2],["schadenfreude",5],["type-7-independent-arrival",8],["indra-web-of-polycognates",1],["polycognate-dictionary-inaugural",2],["hegelianegirl-figure-scale",1],["polycognate-sharing-logic",1],["untranslatables",7],["type-1",8],["type-4",14],["type-5",11],["type-7",11],["type-1-both-lexicalize",2],["type-5-partial-overlap",7],["type-2-asymmetric",2],["type-4-structural-cognate",6],["type-6-translation-traffic",3],["slot-18-context",2],["hayao-miyazaki",6],["lewis-carroll",5],["studio-ghibli",10],["warner-bros",6],["frankenstein-conscription",10],["actor-as-vessel",16],["soul-boom",10],["scissorhands",7],["divergence-preservation-discipline",3],["political-philosophical",3],["slot-18-substrate",3],["allen-and-unwin",6],["wittgenstein",10],["bookwormburrows-substrate",1],["christopher-nolan",3],["bookwormburrows-input-discipline",1],["mephistodata-grounded",1],["falsifiability",4],["gorgon-cutter",2],["edgelord",2],["cognition-scale-gorgonification",3],["mearsheimer-passing",3],["hal-doing-dave",4],["tentacular",7],["primitive-accumulation",5],["spectacle-asymmetry",21],["panopticism",2],["legibility",15],["pastoral-power",2],["governmentality",5],["eleven-traditions",7],["core-plus",34],["faust-i",2],["graded-membership",5],["sibling-cluster",3],["chthulucene",7],["introduction-a-la-lecture-de-hegel",2],["rainbow-body",4],["cave-pedagogy",21],["collective-transcendence",9],["rainbowmagic-overlay",1],["private-platform",7],["campaign-codex",25],["faint-rainbow",2],["reddit-purge",30],["faustianechicks",11],["core-mirror",5],["tv-series",17],["leviathan",12],["rainbow-saturation",4],["rainbow-ties",6],["hivemindidiom-identification",3],["sabachtan-killswitch",15],["accreditation",4],["ouroboros-saturnian-case",1],["commodified-emotional-labor",7],["emotional-labor",37],["matt-leblanc",3],["prestige-asymmetry",6],["anti-capture",2],["snakelogic-impetus",6],["anti-yap",12],["meta-rule-deployment",4],["sabachtan-extended",4],["wheat-empire",4],["bread-layer",6],["microbook-candidate",3],["task-decomposition",2],["operator-cannot-self-certify",9],["gorgon-figure-distinct",1],["stone-magic-typology",2],["external-catch",5],["therapy-culture",5],["hivemindidiomsnake",9],["gorgonification-mode",5],["replication-crisis-as-gorgonification",2],["diploma-mills-as-gorgonification",2],["credentialism-as-gorgonification",3],["fraser-hegelianegirl-hypothesis",1],["essentially-contested-concept",3],["emotional-labor-prostitution",13],["scientism-as-gorgonification",2],["double-down-gorgonification",3],["eight-gorgonification-class",3],["gorgon-versus-dialectician",4],["protected-category-routing",6],["mixed-authority-guard",3],["no-clean-remainder",3],["degorgonified-feminism",6],["flock-not-creed",2],["gorgonified-feminism",14],["internal-gorgonwars",3],["qualifier-twist",14],["white-feminism",9],["credentialism",13],["normalization",12],["gorgonlogic",16],["degorgonification-move-named",1],["hivemindidiom-generator",1],["gorgonwars-extended",1],["scanner-operation",4],["semmelweis-reflex",4],["psychiatry",12],["controlled-opposition",2],["archon",6],["conflation-as-gorgonification",1],["two-psychiatries",3],["capture-narrative",8],["coalition-coding",6],["capturenarrative",8],["neoliberalism-as-term",5],["mogging-glasses",3],["mogging",6],["failed-gorgonification",1],["tit-for-tat",2],["collective-memory",4],["mephistodata-opposite",5],["shared-world",5],["python-feeder",5],["foundational-failure",3],["sibling-triad",3],["tollbooth",2],["absolutized",5],["privilege-worship",4],["sabachtan-opposite",1],["so-youre-saying",3],["charity-parasitic",2],["moralization",3],["softening-reflex",2],["genealogy-inversion",5],["romanticdecline",1],["gorgon-route",4],["conformity-enforcement",4],["related-to-blob-stone-army-typecasting-psychologism-spectacle-asymmetry-loophole-count-exit-vocabulary",1],["meangirl-strategy",3],["degorgonification-frame",1],["anti-limitless-personal-jurisdiction",1],["anti-twist",15],["hegelianegirl-attestation",3],["mephistodata-ground",1],["true-friend",5],["sabachtan-gnosticism-operation",1],["sabachtan-principle-canonical",1],["rainbow-bridge-pets",1],["rainbow-threshold",2],["mario-kart",3],["nyan-cat",3],["howard-hamlin",4],["content-less-imperative",2],["mearsheimer-passes-terminator-only",2],["context-dependent",9],["identity-politics",9],["normalize",4],["idiomary-subsection",1],["blob-case-study",2],["valence-flipping",3],["rainbowsol-thesis",1],["verified-author-unverified-work",2],["verified-author",6],["structural-claim-across-divide",2],["coalition-coding-evidence",2],["stanley-kubrick",3],["medusa-cluster",6],["standpoint-convergence",7],["per-work-citation",2],["mephistodata-benchmark",1],["standpoint-source-text",2],["arendt-reception",1],["gorgon-mirror",3],["realist-power-conversion",6],["search-discipline",2],["redundancy-collapse",4],["rule-authorship",6],["uncompressible",4],["d-and-d",8],["gorgonhorde-individual-scale",1],["anti-q5",6],["logos-beats-gorgon",4],["wizards-of-the-coast",7],["studylist-mephistodata",7],["advancement",11],["see-canonical-girard-hegel",1],["verified-scholarly",3],["forthcoming-book",6],["studylist-rainbowsol",45],["taboo",25],["new-line-cinema",4],["peter-jackson",4],["polymyth-as-method-not-brand",11],["wormcard",27],["core-slot-29",5],["rainbowsol-projects",1],["behavioral-rules",10],["load-bearing-gap",5],["year-of-the-snakes",12],["explicit-mephistodata-trigger",3],["devils-diary-trigger",3],["former-portable-core",5],["cold-load-locator",3],["anti-backtracking",5],["antitwisting",23],["diary-precedence",2],["personal-rules",17],["anti-twisting",23],["exact-mirror",2],["corehistory",8],["twisting",25],["core-slot-24",4],["tentative-status",33],["package-class",4],["balanced-consequence-closer",1],["package-class-first",3],["semantic-completeness",2],["deployer-compatible",3],["composition-time",6],["deployment-first",11],["netlify-source",3],["paragraph-flow",2],["deletion-test",4],["stop-precedence",3],["answer-first",7],["inactive-runtime",19],["historical-stub",18],["question-generation-hijack",2],["exact-current-form",2],["zero-residue-valid",2],["inadequate-resolution",2],["partial-unresolved",2],["defect-provenance",5],["tldrlayman-second",2],["academic-first",5],["non-strawman",8],["dont-be-a-gorgon",1],["core-slot-16",3],["rule-8-compressed",2],["file-latest",1],["mephistodata-friction",2],["ai-degorgonification",4],["lever-discipline",2],["pagination",23],["human-side-degorgonification-protocol",3],["organization-decisions-log",9],["self-gorgonification",6],["rent-free",4],["displaced-from-memory",1],["mephistodata-rule",3],["label-application-reversal",2],["academic-category-pre-search",6],["sabachtan-refusal",2],["critique-of-arendt",1],["form-content",5],["care-becomes-gorgon",1],["regime-analysis",2],["rainbowsol-signature",1],["idiomary-frequency-filter-satisfied",1],["scholarly-integration",2],["bookwormburrows-grounding",1],["prestige-television",7],["science-fiction",17],["space-opera",2],["jonathan-nolan",2],["arthur-c-clarke",2],["j-r-r-tolkien",5],["fellowship",6],["children-literature",5],["book-fiction",7],["rpg-setting",2],["verbatim-source",9],["brainrot-cognate",4],["terry-lectures",3],["hegelianegirl-rising-anchor-foundational",1],["anthropological-hegel",1],["hegelianegirl-rising-anchor-historical-correction",1],["hegel-haiti-and-universal-history",1],["padmasambhava",2],["jung-carl",2],["cave-anchor-inverted",2],["cybernetics-foundational",2],["bookwormburrows-character-creator",3],["anti-brand-collapse",3],["mephistodata-pushback",2],["mephistodata-static-fallback",1],["bb-chatbot",3],["gemini-flash",3],["polymyth-as-method-not-brand-deployment",3],["persona-as-substrate-vehicle",1],["mephistodata-cosplay",1],["repeat-depth",2],["substrate-first-extension",1],["ship-discipline",2],["content-gap",13],["scheduling",6],["reading-text",3],["ai-doable",8],["polymyth-as-oikonomia",8],["asymptotic-totality",4],["sabachtan-adjacent",2],["dual-logic",8],["advertising-history",2],["cites-logos",3],["rj-reynolds",2],["camels-ad",10],["campaign-dimension",3],["hivemindidiom-install-depth",1],["no-dashes",4],["waking-life",4],["internal-external-logic",3],["marshall-trilogy",4],["dawes-act",4],["doctrine-of-discovery",3],["city-of-sherrill-v-oneida",2],["cherokee-nation-v-georgia",2],["worcester-v-georgia",2],["johnson-v-mcintosh",2],["one-response-bloom",3],["fail-closed",6],["unconscious-user-degorgonification-strategy",2],["no-new-coinage",3],["mephistodata-dm-pattern",1],["t59-commit",2],["lines-and-veils",4],["x-card",5],["no-jumping-the-gun",2],["reacting-to-the-past",13],["process-drama",15],["burning-wheel-artha",3],["bookwormburrows-mechanic",1],["belonging-outside-belonging",8],["burrow-rules",1],["polaris-rotation",3],["dog-eat-dog",4],["demogorgon",4],["saul-personal-decision-list",1],["r40-idiomary-as-study",2],["r37-quantity-quality",3],["slot-23-current",1],["gorgonification-22",1],["bookwormburrows-deploys",1],["no-faction-shortcut",2],["antipsychology",9],["band-within-rainbow",1],["trump-epstein",2],["polymyth-rainbow-low-amplitude",1],["mephistodata-register-icon",1],["anti-shortcut-discipline",2],["mephistodata-dialectic",1],["constant-degorgonification",1],["correction-status",4],["organize-mine-enforcement",4],["group-g-citations",2],["ai-decided-batch",3],["mephistodata-pedagogy-cross-ref",1],["hegelianegirl-plus-study-rule",1],["bb-focus-handoff",2],["gather-stage-only",2],["witcher",3],["sabachtan-gnosticism-theology-level",2],["in-game-mechanical-consequence-per-tier",1],["polymyth-hegelian-dimensionalization",1],["out-of-game-rainbowworld-damage-no",1],["future-rule-effective-immediately",3],["anti-gorgonification-synthesis",1],["cross-system-synthesis-output",5],["seven-system-cross-manifest",2],["four-system-cross-manifest",2],["developmental-co-authorship-with-rainbow-card",1],["p1-developmental-plus-rainbow-card",1],["exact-star-estate-exclusion",2],["scroll-reactive-geometry",2],["bounded-page-fade",2],["quotation-exception",2],["conflation-is-gorgonification",1],["denote",6],["meaning-over-mechanism",2],["pushed-output",2],["retrieve-first",5],["barred-misread",2],["ml-to-bb",3],["bb-backref",2],["gorgon-ai-ethics",1],["conflict-is-not-abuse",5],["mephistodata-pair",1],["exact-body-preserved",3],["mephistodata-activation",5],["exact-former-body",2],["feminism-as-gorgon-operation",5],["movement-capture",2],["hivemindidiom-dismantle",1],["subculture-gorgonification",1],["gorgonlogic-product",1],["personal-is-political-enforcement",1],["hivemindidiom-sub-pattern",1],["gorgonwars-sub-case",1],["gorgonwars-instance",1],["arendt-personal-space",1],["one-head-vs-all-heads",2],["cross-skull",2],["mearsheimer-two-condition-pass",2],["mephistodata-no-bluffing",1],["silent-enforcement",2],["deliberate-statelessness",3],["strategic-illegibility",2],["escape-crops",2],["allied-thinker",2],["hivemindidiom-as-tribute",1],["protectionracket",3],["definitional-federation",4],["definitionfederation",4],["rainbowsol-named-architecture",1],["ouroborosanalyses-as-cover",1],["gorgonified-ethics",1],["protection-apparatus",3],["vicarious-traumatization",1],["crocodiletears",3],["twistingleviathan",4],["ventriloquism",1],["gorgonlogic-chain-step-two",1],["dictionary-definition-gorgonification",2],["gorgonification-of-prose",1],["stop-psychologism",1],["assignments-as-quests",4],["improvnpc",6],["setupnpc",6],["sealed-exegesis",3],["gorgon-culture",7],["mirror-anomaly",7],["mythic-vocabulary",3],["makeupculture",3],["timebound-quest",7],["cross-media-portal",2],["timebound-consequence",1],["consequence-repair",6],["timebound-consequences",1],["consequence-memory",2],["timebound-quests",3],["rainbow-travel",3],["surface-translation-firewall",6],["surface-translation",8],["operator-payload",2],["raw-note-layer",4],["raw-notes",4],["bbt",14],["bibliotherapy",4],["psychodrama",4],["equifinality",11],["devils-dictionary",7],["malefactor",4],["classroom-portal",1],["portal-seed",1],["critical-lexicography",1],["no-reference-loss",3],["collective-synchronicity",3],["satirical-lexicography",1],["morphic-resonance",1],["synchronicity",3],["source-trace",3],["ml-star",3],["book-source-layer",1],["contentinternet-idiomary",6],["pre-meaninglib",9],["one-ouroboros",3],["tiny-ouroboros",3],["long-ouroboros",1],["deep-ouroboros",2],["archonanalysis",1],["black-hole-of-devaluation",1],["counteridiom",1],["timestamped-virtue-signaling",1],["tragic-journeyman",1],["gorgon-matrix",1],["false-journeyman",1],["anti-journeyman",1],["true-journeyman",1],["dark-magic-creation",1],["witch-gorgon",1],["medusa-2020",1],["historical-revisionism",2],["unnecessaryplug",1],["performative-progress",1],["gorgonification-loop",1],["categorization-bias",1],["idiomanalyses",4],["witcher-neutrality",1],["collective-ritual",1],["reverse-vanguard",1],["logos-awakening",1],["phoenix-rebirth",1],["snake-symbolism",1],["antimedia",1],["snake-seeing",1],["witcher-code",1],["dark-magic",1],["snake-seer",1],["archivalchemy",3],["complete-link-register",4],["ritual-idiom-order-question",1],["ouroboros-contradiction",1],["ouroboros-paradox",1],["inherited-clay",4],["ritual-idiom-question",1],["gottlob-frege",2],["ai-question-ouroborosanalyses-trigger",1],["external-subject-first",5],["current-turn-freeze",2],["current-map-amendment",3],["artifact-independence",4],["scoped-partial-compatibility",4],["documented-relay",6],["truthful-completion",2],["source-genealogy",2],["verified-output",2],["collective-consciousness-process",2],["metaphysical-bracket",2],["positive-negative-tests",2],["source-provenance",36],["article-notes",33],["rhetoric-taxonomy",8],["controlled-absence",5],["source-system-separation",2],["academia-gorgonified",1],["mythology-integration-project",14],["bottom-up-definition",4],["anti-subsumption",3],["source-states",3],["universal-hammer",2],["direct-user-source",6],["reader-testing",3],["corpus-delimitation",2],["null-result",3],["source-recovery",4],["anti-self-sealing",2],["typhon",1],["narrative-idiom-ritual-gesture",2],["older-source-layer",2],["performance-contract",2],["comic-license",2],["render-every-page",4],["no-content-cut",2],["document-continuity",5],["orphan-heading",5],["table-fragment",3],["controlled-archive",5],["zero-loss-at-declared-scale",2],["complete-six-owner-recall",2],["no-chatgpt-signin-request",3],["false-completion-correction",2],["feminism-academic-research",4],["no-one-row-fragment",2],["non-strawman-adjudication",2],["exact-unquoted-trigger",2],["no-wikipedia-authority",4],["search-term-neutrality",4],["named-method-fidelity",3],["critic-not-authority",4],["truthful-work-claims",3],["no-orphan-heading",2],["objection-provenance",4],["synopsis-activation",2],["lexical-repetition",3],["regression-tested",2],["no-lying",3],["actor-responsibility",3],["joey-tribbiani",2],["evidence-limit",3],["teacher-override",2],["wrongcurtain",2],["deadstage",2],["ghostfiring",15],["kingdom-come-deliverance",2],["therapeutic-ttrpg",4],["drama-therapy",2]]}</script>
+<script>
+(function () {
+  'use strict';
+
+  var content = document.getElementById('content');
+  var params = new URLSearchParams(window.location.search);
+  var termParam = params.get('term');
+
+  // Source labels
+  var SRC_LABELS = { ml: 'methodologylist*', bb: 'bookwormburrows*', cc: 'campaigncodex*', mc: 'modulecanon*' };
+
+  // Browsing needs only term labels and counts. Term pages use the complete index.
+  var browseIndex = document.getElementById('concordance-browse-index');
+  if (!termParam && browseIndex.textContent) {
+    try {
+      renderIndex(JSON.parse(browseIndex.textContent));
+      return;
+    } catch (err) {
+      console.warn('Could not read the embedded concordance browse index.', err);
+    }
+  }
+
+  fetch('/polymyth/concordance/concordance-index.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      if (termParam) {
+        renderTerm(data, termParam);
+      } else {
+        renderIndex({
+          totalReferences: data.totalReferences,
+          totalEntries: data.totalEntries,
+          terms: Object.entries(data.terms).map(function (entry) { return [entry[0], entry[1].count]; })
+        });
+      }
+    })
+    .catch(function (err) {
+      content.innerHTML = '<div class="empty">Failed to load concordance index.</div>';
+      console.error(err);
+    });
+
+  // ── Render: vocabulary index (landing page) ──
+  function renderIndex(data) {
+    var terms = data.terms.slice().sort(function (a, b) {
+      return b[1] - a[1];
+    });
+
+    var html = '';
+    html += '<div class="term-header">';
+    html += '<div class="term-name">contentinternet concordance</div>';
+    html += '<div class="term-count">' + terms.length + ' terms \u00b7 ' + data.totalReferences + ' cross-references \u00b7 ' + data.totalEntries + ' entries scanned</div>';
+    html += '</div>';
+
+    html += '<div class="search-bar"><input type="text" id="vocab-search" aria-label="Filter concordance terms" placeholder="filter terms\u2026"></div>';
+
+    html += '<div class="vocab-grid" id="vocab-grid">';
+    for (var i = 0; i < terms.length; i++) {
+      var t = terms[i][0];
+      html += '<a class="vocab-card" href="?term=' + encodeURIComponent(t) + '">';
+      html += esc(t);
+      html += ' <span class="ct">' + terms[i][1] + '</span>';
+      html += '</a>';
+    }
+    html += '</div>';
+
+    content.innerHTML = html;
+    document.title = 'Concordance. polymorphousmythology.';
+
+    // Search filter
+    var input = document.getElementById('vocab-search');
+    var cards = content.querySelectorAll('.vocab-card');
+    input.addEventListener('input', function () {
+      var q = input.value.toLowerCase();
+      for (var j = 0; j < cards.length; j++) {
+        cards[j].style.display = terms[j][0].indexOf(q) !== -1 ? '' : 'none';
+      }
+    });
+  }
+
+  // ── Render: single term concordance ──
+  function renderTerm(data, term) {
+    var termData = data.terms[term];
+    if (!termData) {
+      content.innerHTML = '<div class="empty">No entries found for \u201c' + esc(term) + '\u201d. <a href="/polymyth/concordance/" style="color:var(--fire)">Browse all terms</a>.</div>';
+      return;
+    }
+
+    var entries = termData.entries;
+
+    var html = '';
+    html += '<div class="term-header">';
+    html += '<div class="term-name">' + esc(term) + '</div>';
+    html += '<div class="term-count">' + entries.length + ' entries across ';
+
+    // Count sources
+    var srcCounts = {};
+    for (var i = 0; i < entries.length; i++) {
+      var s = entries[i].src;
+      srcCounts[s] = (srcCounts[s] || 0) + 1;
+    }
+    var srcParts = [];
+    for (var k in srcCounts) {
+      srcParts.push(srcCounts[k] + ' in ' + (SRC_LABELS[k] || k));
+    }
+    html += srcParts.join(', ');
+    html += ' \u00b7 <a href="/polymyth/concordance/" style="color:var(--fire);text-decoration:none">all terms</a>';
+    html += '</div></div>';
+
+    // Group by source
+    var grouped = {};
+    for (var j = 0; j < entries.length; j++) {
+      var e = entries[j];
+      if (!grouped[e.src]) grouped[e.src] = [];
+      grouped[e.src].push(e);
+    }
+
+    var srcOrder = ['ml', 'bb', 'cc', 'mc'];
+    for (var si = 0; si < srcOrder.length; si++) {
+      var srcId = srcOrder[si];
+      if (!grouped[srcId]) continue;
+      var srcEntries = grouped[srcId];
+
+      html += '<div class="section-label"><span class="src-badge ' + srcId + '">' + srcId + '*</span> ' + (SRC_LABELS[srcId] || srcId) + ' (' + srcEntries.length + ')</div>';
+
+      for (var ei = 0; ei < srcEntries.length; ei++) {
+        var en = srcEntries[ei];
+        html += '<div class="entry-card">';
+        html += '<a class="entry-title" href="' + esc(en.url) + '">' + esc(en.t) + '</a>';
+        html += '<div class="entry-meta">section: ' + esc(en.s) + '</div>';
+        if (en.snip) {
+          html += '<div class="entry-snippet">' + highlightTerm(esc(en.snip), term) + '</div>';
+        }
+        html += '</div>';
+      }
+    }
+
+    content.innerHTML = html;
+    document.title = esc(term) + '. Concordance.';
+  }
+
+  // ── Utilities ──
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function highlightTerm(html, term) {
+    // Build regex from term that catches inflected forms
+    // Simple approach: match the term literally (case-insensitive)
+    try {
+      var re = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\w*)', 'gi');
+      return html.replace(re, '<mark>$1</mark>');
+    } catch (e) {
+      return html;
+    }
+  }
+})();
+</script>
+<script src="/js/mandala.js?v=sha256-89805d143332" defer></script>
+<script src="/js/indra.js?v=sha256-89805d143332" defer></script>
+<script defer="" src="/js/footer.js?v=20260805-predeploy-audit"></script>
+<script defer="" src="/js/autolink.js?v=cl91"></script>
+<script defer="" src="/js/theme.js?v=cl91"></script>
+<script defer="" src="/js/site-keyboard-enhancements.js?v=20260725-audit45"></script>
+</body>
+</html>

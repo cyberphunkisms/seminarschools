@@ -2,22 +2,22 @@ Polymyth Methodologylist — AI discovery manifest
 Source canon: https://seminarschools.com/polymyth/methodologylist/
 Full text mirror: https://seminarschools.com/polymyth/methodologylist.txt
 Concordance index: https://seminarschools.com/polymyth/concordance/concordance-index.json
-Last build: 2026-11-18
+Last build: 2026-12-05
 
-Full file: 4,590,674 bytes, 1279 entries across 16 sections.
-Concordance index: 12,547,849 bytes.
+Full file: 4,612,286 bytes, 1288 entries across 16 sections.
+Concordance index: 12,583,738 bytes.
 
 Sections
-- analysis: 31 entries; text: https://seminarschools.com/polymyth/methodologylist-analysis.txt (111,382 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=analysis
-- citation: 346 entries; text: https://seminarschools.com/polymyth/methodologylist-citation.txt (537,627 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=citation
+- analysis: 32 entries; text: https://seminarschools.com/polymyth/methodologylist-analysis.txt (113,650 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=analysis
+- citation: 347 entries; text: https://seminarschools.com/polymyth/methodologylist-citation.txt (539,254 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=citation
 - corehistory: 33 entries; text: https://seminarschools.com/polymyth/methodologylist-corehistory.txt (123,864 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=corehistory
-- coreplus: 55 entries; text: https://seminarschools.com/polymyth/methodologylist-coreplus.txt (432,468 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=coreplus
-- degorgonification: 54 entries; text: https://seminarschools.com/polymyth/methodologylist-degorgonification.txt (197,070 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=degorgonification
+- coreplus: 55 entries; text: https://seminarschools.com/polymyth/methodologylist-coreplus.txt (432,995 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=coreplus
+- degorgonification: 55 entries; text: https://seminarschools.com/polymyth/methodologylist-degorgonification.txt (198,392 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=degorgonification
 - framework-core: 1 entries; text mirror: full-file only; HTML: https://seminarschools.com/polymyth/methodologylist/?section=framework-core
-- gorgonification: 135 entries; text: https://seminarschools.com/polymyth/methodologylist-gorgonification.txt (439,532 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=gorgonification
+- gorgonification: 137 entries; text: https://seminarschools.com/polymyth/methodologylist-gorgonification.txt (446,027 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=gorgonification
 - idiomary: 44 entries; text: https://seminarschools.com/polymyth/methodologylist-idiomary.txt (141,676 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=idiomary
-- learnings: 29 entries; text: https://seminarschools.com/polymyth/methodologylist-learnings.txt (76,191 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=learnings
-- methodology: 397 entries; text: https://seminarschools.com/polymyth/methodologylist-methodology.txt (1,955,347 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=methodology
+- learnings: 29 entries; text: https://seminarschools.com/polymyth/methodologylist-learnings.txt (76,197 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=learnings
+- methodology: 401 entries; text: https://seminarschools.com/polymyth/methodologylist-methodology.txt (1,965,239 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=methodology
 - pending: 18 entries; text: https://seminarschools.com/polymyth/methodologylist-pending.txt (106,273 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=pending
 - pending-user-authorship: 2 entries; text: https://seminarschools.com/polymyth/methodologylist-pending-user-authorship.txt (26,351 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=pending-user-authorship
 - polycognate: 24 entries; text: https://seminarschools.com/polymyth/methodologylist-polycognate.txt (120,772 bytes); HTML: https://seminarschools.com/polymyth/methodologylist/?section=polycognate
@@ -29,9 +29,9 @@ Source lineage archive
 - Pre-Meaninglib source archive: https://seminarschools.com/polymyth/archive/pre-meaninglib/ — verbatim PDFs, text mirrors, legacy lexicon inventory, Carrd snapshot, and complete link register.
 
 Sibling star files
-- modulecanon: https://seminarschools.com/polymyth/modulecanon.txt (336,103 bytes) — Curriculum and module architecture
-- bookwormburrows: https://seminarschools.com/polymyth/bookwormburrows.txt (1,191,067 bytes) — Game and classroom operations
-- campaigncodex: https://seminarschools.com/polymyth/campaigncodex.txt (1,034,489 bytes) — Campaign rulings and continuity
+- modulecanon: https://seminarschools.com/polymyth/modulecanon.txt (337,572 bytes) — Curriculum and module architecture
+- bookwormburrows: https://seminarschools.com/polymyth/bookwormburrows.txt (1,221,087 bytes) — Game and classroom operations
+- campaigncodex: https://seminarschools.com/polymyth/campaigncodex.txt (1,036,591 bytes) — Campaign rulings and continuity
 
 Release gate
 Run npm run regen:all-txt and npm run verify:all before shipping a zip. Every command inside verify-all-runner.js is a release blocker.

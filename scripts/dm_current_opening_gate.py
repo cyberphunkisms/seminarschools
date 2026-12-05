@@ -4,23 +4,40 @@ import argparse,copy,hashlib,json,sys
 from lxml import html
 from dm_choice_relations import validate as relations
 ROOT=Path(__file__).resolve().parents[1]
-SRC='UPDATE_SOURCES/DM_STRATEGY_OPENING_2026-11-18'
+SRC='UPDATE_SOURCES/DM_TIME_AND_WORLD_2026-11-21'
 INPUTS={'rules':'data/dominusmundi/dm-star.json','checkpoint':'EDITABLE_MASTERS/DOMINIUM_MUNDI/campaigns/solo-camp/DM_Solo_Camp_Current.json','presentation':'data/dominusmundi/origin-presentation.json','ledger':'data/dominusmundi/option-grounding.json','origin_input':'data/dominusmundi/origin-interaction.json','food_input':'data/dominusmundi/setup-interaction.json','relations':'data/dominusmundi/question-relations.json','scene':SRC+'/current-game-fragment.html','checks':SRC+'/checks/acceptance.json'}
 CHECKS={'current_rules','phase_and_state','period_voice','audience_separation','player_and_governance','citations_and_support','distinct_choices','open_responses','decision_information','causal_resolution','color_rationale','font_delivery','keyboard_relations','rule_continuity'}
 def sha(b):return hashlib.sha256(b).hexdigest()
 def require(x,msg):
  if not x:raise ValueError(msg)
+def validate_world(w):
+ require(w['clock']['elapsed_minutes']==0 and w['clock']['world_paused'], 'Pregame world is not paused')
+ require(w['historical_anchor']['approximate_year_bce']==12000 and w['historical_anchor']['fictional_site'], 'Missing referee chronology or fictional status')
+ c=w['community'];require(c['field_workers_available_after_care_rest_and_camp_work']*c['per_field_worker_hours']==c['field_work_budget_person_hours_per_day'],'Invalid net labour budget')
+ for key,v in w['residence_variants'].items():
+  require(sum(v['households'].values())==c['households'],'Residence duplicates households')
+  require(sum(v['people'].values())==c['people'],'Residence duplicates people')
+  require(sum(v['field_workers'].values())==c['field_workers_available_after_care_rest_and_camp_work'],'Residence duplicates workers')
+  require(sum(v['food_person_days'].values())==w['stocks']['ready_food_person_days'],'Residence duplicates food')
+ require(w['stocks']['ready_food_person_days']/w['stocks']['consumption_person_days_per_day']==w['stocks']['reserve_days_at_current_consumption'],'Reserve duration differs')
+ require(w['residence_variants']['A']['households']=={'river-camp':6} and w['residence_variants']['B']['households']=={'river-camp':3,'marsh-camp':3},'Prepared variant differs from visible choice')
+ require(w['routes'][0]['walk_minutes_one_way']==60,'Changed route estimate requires a new passage review')
+ require(w['unresolved_before_live_orders'] and w['evidence_status'],'Live gates or fiction/calibration limits removed')
+ return {'status':'passed','scope':'Prepared starting totals, location variants and accounting; no live outcome.'}
+
 def validate(blobs,review):
  require(set(review['input_sha256'])==set(INPUTS),'Incomplete exact input binding')
  for k in INPUTS:require(sha(blobs[k])==review['input_sha256'][k],'Stale '+k)
  r,s,p,g=(json.loads(blobs[k]) for k in ['rules','checkpoint','presentation','ledger'])
- require(r['version']==s['rules']['edition']==p['edition']==g['edition']==review['rules_version']=='0.3.33','Edition mismatch')
+ require(r['version']==s['rules']['edition']==p['edition']==g['edition']==review['rules_version']=='0.3.34','Edition mismatch')
  require(s['rules']['sha256']==sha(blobs['rules']),'Checkpoint owner mismatch')
  require(s['pregame']['stage']=='origin_legend' and s['pregame']['answers']==[] and s['pregame']['residential_pattern']=={} and s['pregame']['established_history']=={},'Setup already answered')
  require(s['clock']['day']==0 and not s['world_advanced'] and not s['campaign_adopted'] and s['human_turns_completed']==0,'World or campaign advanced')
- require(s['conversation_mode']=='god_mode' and s['restart_count']==14,'Wrong trial')
+ require(s['conversation_mode']=='god_mode' and s['restart_count']==15,'Wrong trial')
  require(s['national_color']['selection_history']==[] and s['national_color']['aggregate'] is None,'Reset palette is not empty')
  require(s['current_player_scene_translations']==p['current_player_scene_translations'],'Scene and checkpoint differ')
+ validate_world(p['prepared_world'])
+ require(s['scenario_preparation']['prepared_local_world']==p['prepared_world'],'Checkpoint world differs')
  relations(p)
  root=html.fromstring(blobs['scene'].decode('utf-8'));labels=root.xpath('.//*[@aria-label]/@aria-label');rows=root.findall('article')
  sc=p['current_player_scene'];choices=sc['choices']+sc['residence_choices'];lookup={x['id']:x for x in g['options']}
@@ -58,6 +75,11 @@ def main():
    try:validate(blobs,bad)
    except ValueError:rejected+=1
    else:raise ValueError('Missing rule review accepted')
+   for field in ['people','field_workers','food_person_days']:
+    bad=copy.deepcopy(json.loads(blobs['presentation'])['prepared_world']);bad['residence_variants']['B'][field]['marsh-camp']+=1
+    try:validate_world(bad)
+    except ValueError:rejected+=1
+    else:raise ValueError('Duplicated starting capacity accepted: '+field)
    result['negative_cases_rejected']=rejected
   if args.verify or args.self_test:print(json.dumps(result))
   elif args.preview:sys.stdout.write(blobs['scene'].decode())

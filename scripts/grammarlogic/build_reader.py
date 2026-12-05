@@ -22,7 +22,7 @@ def mast():return '<header class="mast"><div><a class="brand" href="../../">The 
 def head(title,rel):
     return ('<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>'+e(bare(title))+' | The Grammar Logic</title><link rel="canonical" href="'+URL+e(rel,quote=True)+'">'
-            '<link rel="stylesheet" href="../../reader/reader.css"></head><body>'+mast())
+            '<link rel="stylesheet" href="../../reader/reader.css"><link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=20260814-reader-word-integrity" data-site-wide-type-zoom="20260814-reader-word-integrity"></head><body data-front-facing="general-audience">'+mast())
 def tail():return '<footer class="browse-footer"><a href="../../#course">All grammar modules</a></footer></body></html>'
 def href(id,num):return 'pages/'+id+'/'+str(num).zfill(3)+'.html'
 def short_link(doc,tar,p):

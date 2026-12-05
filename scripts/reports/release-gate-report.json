@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-11-02T03:39:20.330937+00:00",
+  "generated_at": "2026-11-23T23:31:06.277824+00:00",
   "status": "failed",
   "total_checks": 208,
-  "passed_checks": 21,
+  "passed_checks": 13,
   "failed_checks": [
     {
-      "cmd": "node scripts/verify-teacher-search-20260927.js",
+      "cmd": "node scripts/run-python.js scripts/verify-audit45-translations.py",
       "code": 1,
-      "ms": 349
+      "ms": 29402
     }
   ],
   "duration_ms": null,
   "duration_note": "Runtime duration is printed to the console and intentionally omitted from committed evidence.",
-  "command_timeout_ms": 900000,
-  "execution_mode": "reuse-build-complete-handoff",
+  "command_timeout_ms": 35000,
+  "execution_mode": "reuse-build-site-only",
   "preparation_covered_checks": [
     "node scripts/verify-release-asset-identity.js",
     "node scripts/verify-polymythcal-discovery-v2.js",
@@ -23,8 +23,7 @@
     "node scripts/verify-geometry-route-variation.js",
     "node scripts/test-polymythcal-comprehensive-flows.js",
     "node scripts/test-comprehensive-runtime.cjs",
-    "node scripts/run-python.js scripts/verify-polymyth-coherence-workbook.py",
-    "node scripts/verify-polymyth-entry-points.js",
+    "node scripts/verify-polymyth-entry-points.js --site-only",
     "node scripts/run-python.js scripts/verify-audit45-translations.py",
     "node scripts/verify-audit49-metadata-surface.js",
     "node scripts/verify-audit49-runtime-efficiency.js",

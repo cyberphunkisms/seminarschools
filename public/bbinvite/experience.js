@@ -9,21 +9,25 @@ window.BB_INVITE_CONFIG = window.BB_INVITE_CONFIG || {gptUrl:null};
   const LEGACY = 'seminarschools.bbinvite.character.v1';
   const LEGACY_HISTORY = 'seminarschools.bbinvite.earlier.v1';
   const SCHEMA = 'seminarschools-bbinvite-v2';
+  const PROMPT_EDITION = '2026-11-26';
   const target = window.BB_INVITE_CONFIG.gptUrl;
   const hasChat = typeof target === 'string' && /^https:\/\/(?:chatgpt\.com|chat\.openai\.com)\/g\/[a-zA-Z0-9-]+\/?$/.test(target);
   const letters = JSON.parse($('#letter-data')?.textContent || '[]');
   const answerElements = $$('[data-answer]');
   // Both child pages share one character, including answers off this page.
   const labels = {'character-name':letters[0]?.prompts?.[0]||'My Bookworm’s name','combined-character':letters[0]?.prompts?.[2]||'My Bookworm','first-action':letters[0]?.prompts?.[3]||'What I would like to do first'};
+  const earlierLabels = {'character-name':letters[0]?.previousPrompts?.[0],'combined-character':letters[0]?.previousPrompts?.[2],'first-action':letters[0]?.previousPrompts?.[3]};
   for(const letter of letters.slice(1))letter.prompts.forEach((prompt,index)=>{labels[`${letter.id}-reply-${index+1}`]=prompt;});
+  for(const letter of letters.slice(1))letter.previousPrompts?.forEach((prompt,index)=>{earlierLabels[`${letter.id}-reply-${index+1}`]=prompt;});
   for(const element of answerElements)labels[element.dataset.answer]=$(`label[for="${element.id}"]`)?.textContent.trim()||labels[element.dataset.answer]||element.id;
   const answerIds = new Set(Object.keys(labels));
+  const promptFor = (id, answer) => (!answer.promptEdition && earlierLabels[id]) || labels[id] || id;
   const assetMap = window.BB_ART_ASSETS || {};
   const artTitle=id=>($(`#source-${id} h3`)?.textContent||assetMap[id]?.alt||id).replace(/^[A-Z]\d{2}\s*[·:-]\s*/, '');
   const makeId = () => globalThis.crypto?.randomUUID?.() || `bookworm-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const words = v => typeof v === 'string' && v.trim().length > 0;
   const clone = v => JSON.parse(JSON.stringify(v));
-  const blank = () => ({schema:SCHEMA,characterId:makeId(),updatedAt:new Date().toISOString(),answers:{},heroes:[{id:makeId(),name:'',why:'',part:'',include:true},{id:makeId(),name:'',why:'',part:'',include:true}],mode:'create',sketch:{strokes:[],include:false,image:null},art:[]});
+  const blank = () => ({schema:SCHEMA,characterId:makeId(),updatedAt:new Date().toISOString(),answers:{},heroes:Array.from({length:3},()=>({id:makeId(),name:'',why:'',part:'',include:true})),mode:'play',sketch:{strokes:[],include:false,image:null},art:[]});
   let state=blank(), earlier = [], pendingImport = null, storageWorks = true, historyWorks = true, unreadHistory = null, currentArt = null, artOpener = null;
   function status(text) { if($('#save-status')) $('#save-status').textContent = text; }
   function validate(value) {
@@ -37,6 +41,7 @@ window.BB_INVITE_CONFIG = window.BB_INVITE_CONFIG || {gptUrl:null};
       if(!answerIds.has(id)) throw new Error('This copy contains a question this version cannot open. Keep the file and open it in its matching version.');
       if(!a || typeof a !== 'object' || typeof a.value !== 'string' || typeof a.include !== 'boolean') throw new Error('An answer has an unreadable format. The current character has been kept.');
       next.answers[id] = {value:a.value,include:a.include};
+      if(a.promptEdition === PROMPT_EDITION) next.answers[id].promptEdition=PROMPT_EDITION;
     }
     const heroIds = new Set();
     next.heroes = value.heroes.map(h => {
@@ -136,9 +141,9 @@ window.BB_INVITE_CONFIG = window.BB_INVITE_CONFIG || {gptUrl:null};
   function heroElement(hero,index) {
     const el=document.createElement('fieldset');el.className='hero';el.dataset.heroId=hero.id;
     const legend=document.createElement('legend');legend.textContent=`Someone I admire · ${index+1}`;el.append(legend);
-    labelField(el,'Their name','input','name',hero.name);
-    labelField(el,'Why do you admire them?','textarea','why',hero.why);
-    labelField(el,'What part of your Bookworm could show that, and how would it work?','textarea','part',hero.part);
+    labelField(el,'What is this person or character called?','input','name',hero.name);
+    labelField(el,'What do they do that makes you admire them? Describe one action or moment.','textarea','why',hero.why);
+    labelField(el,'What will your Bookworm borrow from them? Give a feature, skill or habit that shows your reason.','textarea','part',hero.part);
     const label=document.createElement('label');label.className='include';
     const check=document.createElement('input');check.type='checkbox';check.dataset.heroKey='include';check.checked=hero.include;
     label.append(check,document.createTextNode(' Include this person and my answers when I share'));el.append(label);
@@ -164,10 +169,10 @@ window.BB_INVITE_CONFIG = window.BB_INVITE_CONFIG || {gptUrl:null};
   function handoff() {
     const copy=selected();
     const request=copy.mode==='play'
-      ? 'I would like to take this Bookworm into a BB story with my human guide. Use the answers already given. For a new group, once you have the group’s characters, make one group picture first. Then offer possible adventures, including classic Dungeons & Dragons scenarios, or recommend a book or story to enter. Keep a destination we have already chosen. If we are continuing a campaign, keep its accepted state. Wait for my guide to start the scene.'
+      ? 'I would like to take this Bookworm into a BB story with my human guide. Return the two-sided Bookworm Burrows character card as the main result. Use the wording and evidence I supplied, review with my guide and keep the original work. Put my current abilities and limits on the front and my belongings, play notes and future changes on the back. Keep a destination we have already chosen. If we are continuing a campaign, keep its accepted state. Wait for my guide to start the scene.'
       : 'Help me keep making this same Bookworm through the Rainbow Spirit’s letters. Respond to the answers already given and invite a relevant next choice. I am still creating my character.';
     const lines=['BOOKWORM BURROWS',request,'','These are the player’s own answers. Preserve their wording and their links between each admired person, reason and chosen part. Leave unanswered details open. Keep any AI proposal separate from the player’s answers.',''];
-    const add=id=>{if(copy.answers[id])lines.push(labels[id] || id,copy.answers[id].value,'');};
+    const add=id=>{if(copy.answers[id])lines.push(promptFor(id,copy.answers[id]),copy.answers[id].value,'');};
     add('character-name');
     if(copy.heroes.length) {
       lines.push('People and characters I admire');
@@ -225,8 +230,8 @@ window.BB_INVITE_CONFIG = window.BB_INVITE_CONFIG || {gptUrl:null};
     if($('#include-sketch'))$('#include-sketch').checked=state.sketch.include;
     renderEarlier();renderCharacter();updatePreview();drawSketch();
   }
-  answerElements.forEach(el=>el.addEventListener('input',()=>{state.answers[el.dataset.answer]={value:el.value,include:$(`[data-include="${el.dataset.answer}"]`)?.checked!==false};persist();}));
-  $$('[data-include]').forEach(el=>el.addEventListener('change',()=>{const id=el.dataset.include;state.answers[id]={value:document.getElementById(id)?.value||'',include:el.checked};persist();}));
+  answerElements.forEach(el=>el.addEventListener('input',()=>{state.answers[el.dataset.answer]={value:el.value,include:$(`[data-include="${el.dataset.answer}"]`)?.checked!==false,promptEdition:PROMPT_EDITION};persist();}));
+  $$('[data-include]').forEach(el=>el.addEventListener('change',()=>{const id=el.dataset.include;state.answers[id]={...(state.answers[id]||{value:'',promptEdition:PROMPT_EDITION}),include:el.checked};persist();}));
   $('#heroes')?.addEventListener('input',event=>{
     const field=event.target;const hero=state.heroes.find(h=>h.id===field.closest('[data-hero-id]')?.dataset.heroId);
     if(hero&&field.dataset.heroKey){hero[field.dataset.heroKey]=field.type==='checkbox'?field.checked:field.value;persist();}
@@ -423,12 +428,89 @@ window.BB_INVITE_CONFIG = window.BB_INVITE_CONFIG || {gptUrl:null};
   function updateScroll(){scrollPending=false;for(const scene of scenes){const rect=scene.getBoundingClientRect();const progress=motionAllowed()?Math.max(-1,Math.min(1,(window.innerHeight/2-(rect.top+rect.height/2))/(window.innerHeight/2+rect.height/2))):0;scene.style.setProperty('--scene-progress',String(progress));}}
   window.addEventListener('scroll',()=>{if(!scrollPending){scrollPending=true;requestAnimationFrame(updateScroll);}},{passive:true});window.addEventListener('resize',updateScroll);
   if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){$$('#contents-panel a').forEach(link=>{const active=link.getAttribute('href')===`#${entry.target.id}`;if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});$$('[data-current-letter]').forEach(el=>el.textContent=entry.target.querySelector('h2')?.textContent||'The first letters');}},{rootMargin:'-10% 0px -60% 0px',threshold:0});$$('.paper-letter[id^="letter-"]').forEach(el=>observer.observe(el));}
-  $('#print')?.addEventListener('click',()=>window.print());
+  const printRoot = $('#printed-work');
+  const printAnswers = $('#printed-answers') || printRoot;
+  function fillPrint(copy, scope, drawing, drawingProblem = false) {
+    if (!printRoot) return;
+    const add = (parent, tag, value, className) => {
+      const element = document.createElement(tag);
+      element.textContent = value;
+      if (className) element.className = className;
+      parent.append(element);
+      return element;
+    };
+    printAnswers.replaceChildren();
+    const stamp = $('#letter-matrix-stamp');
+    if (stamp) printAnswers.append(stamp.content.cloneNode(true));
+    add(printAnswers, 'p', scope === 'chosen' ? 'The First Letters · Chosen answers' : 'The First Letters · All my work', 'work-kicker');
+    add(printAnswers, 'h1', titleOf(copy));
+    if (drawing) {
+      const figure = add(printAnswers, 'figure', '');
+      const pic = document.createElement('img');
+      pic.src = drawing;
+      pic.alt = 'The player’s drawing';
+      figure.append(pic);
+      add(figure, 'figcaption', 'My drawing');
+    }
+    if (drawingProblem) add(printAnswers, 'p', 'The drawing could not be printed here. Open the first letter to save the drawing separately.');
+    const write = (prompt, value) => {
+      add(printAnswers, 'h3', prompt);
+      add(printAnswers, 'p', value, 'work-value');
+    };
+    const answer = id => {
+      const reply = copy.answers[id];
+      if (words(reply?.value)) write(promptFor(id, reply), reply.value);
+    };
+    const heroes = copy.heroes.filter(hero => [hero.name, hero.why, hero.part].some(words));
+    if (heroes.length || ['character-name', 'combined-character', 'first-action'].some(id => words(copy.answers[id]?.value))) {
+      add(printAnswers, 'h2', letters[0]?.title || 'The first letter');
+      answer('character-name');
+      for (const hero of heroes) {
+        add(printAnswers, 'h3', words(hero.name) ? hero.name : 'Someone I admire');
+        if (words(hero.why)) add(printAnswers, 'p', 'Why I chose them\n' + hero.why, 'work-value');
+        if (words(hero.part)) add(printAnswers, 'p', 'What I borrowed\n' + hero.part, 'work-value');
+      }
+      answer('combined-character');
+      answer('first-action');
+    }
+    for (const letter of letters.slice(1)) {
+      const ids = letter.prompts.map((_, index) => `${letter.id}-reply-${index+1}`).filter(id => words(copy.answers[id]?.value));
+      if (!ids.length) continue;
+      add(printAnswers, 'h2', letter.title);
+      ids.forEach(answer);
+    }
+    if (copy.art.length) {
+      add(printAnswers, 'h2', 'Pictures I chose');
+      const list = add(printAnswers, 'ul', '');
+      copy.art.forEach(piece => add(list, 'li', artTitle(piece.id)));
+    }
+    document.body.classList.add('bb-print-answers');
+  }
+  let workPrintReady = false;
+  async function printWork(scope) {
+    const copy = scope === 'chosen' ? selected() : clone(state);
+    let drawing = null, drawingProblem = false;
+    try { drawing = await window.BBPlayerWork.renderSketch(copy.sketch); }
+    catch (_) { drawingProblem = Boolean(copy.sketch.image || copy.sketch.strokes.length); }
+    fillPrint(copy, scope, drawing, drawingProblem);
+    await Promise.allSettled([...printRoot.querySelectorAll('img')].map(image => image.decode()));
+    workPrintReady = true;
+    window.print();
+  }
+  $('#print')?.addEventListener('click',()=>printWork('all'));
+  $$('[data-print-work]').forEach(button=>button.addEventListener('click',()=>printWork(button.dataset.printWork)));
   window.addEventListener('beforeprint',()=>{
-    $$('textarea:not(#handoff-preview),input[type="text"]').forEach(field=>{const value=document.createElement('div');value.className='print-value';value.textContent=field.value;field.after(value);field.classList.add('printing-field');});
-    $$('#reference-desk details').forEach(el=>{el.dataset.printOpen=String(el.open);el.open=true;});
+    if (!workPrintReady && printRoot) {
+      const hasDrawing = Boolean(state.sketch.image || state.sketch.strokes.length);
+      const useCanvas = hasDrawing && canvas && (!state.sketch.image || sketchImage);
+      fillPrint(state, 'all', useCanvas ? canvas.toDataURL('image/png') : null, hasDrawing && !useCanvas);
+    }
   });
-  window.addEventListener('afterprint',()=>{$$('.print-value').forEach(el=>el.remove());$$('.printing-field').forEach(el=>el.classList.remove('printing-field'));$$('#reference-desk details').forEach(el=>{el.open=el.dataset.printOpen==='true';delete el.dataset.printOpen;});});
+  window.addEventListener('afterprint',()=>{
+    workPrintReady = false;
+    document.body.classList.remove('bb-print-answers');
+    printAnswers?.replaceChildren();
+  });
   const chatLink = $('#open-gpt');
   if (chatLink) {
     chatLink.hidden = !hasChat;

@@ -74,6 +74,14 @@ function routeTypeFor(r, html) {
   if (r === 'campaigns/index.html') return 'campaign';
   if (/^campaigns\//.test(r)) return 'campaign-tool';
   if (r === 'dashboard/index.html') return 'tool';
+  if (r === 'polymythpersonalitytest/index.html') return 'project';
+  if (r === 'polymythpersonalitytest/pilot/index.html') return 'tool';
+  // Generated Grammar Logic pages may enter through a source restore or the
+  // stand-alone course builder. Classify only its known generated routes.
+  if (/^grammarlogic\/games\/GL-G\d+\.html$/.test(r)) return 'game-tool';
+  if (/^grammarlogic\/practice\/(?:[A-Z0-9-]+\.\d+|GL[12]-\d+-[A-Z])\.html$/.test(r)) return 'tool';
+  if (/^grammarlogic\/pages\/[A-Za-z0-9.-]+\/index\.html$/.test(r)) return 'resource-catalog';
+  if (/^grammarlogic\/pages\/[A-Za-z0-9.-]+\/\d+\.html$/.test(r)) return 'publication';
   if (/^leizu\/(?:[^/]+\/)?booking-success\/index\.html$/.test(r)) return 'form-success';
   if (/^leizu\/(?:[^/]+\/)?intake\/index\.html$/.test(r)) return 'service-form';
   if (/^polymyth\/(?:devils-notebook|devilsdiary)\//.test(r)) return 'publication';
@@ -319,4 +327,19 @@ module.exports = {
   isStarPageRelativeHtmlPath: r => isStarPageRelativeHtmlPath(GEOMETRY_CONTRACTS, r),
 };
 
-if (require.main === module) applyAllSourcePages();
+if (require.main === module) {
+  const [mode, directory] = process.argv.slice(2);
+  if (mode === '--grammarlogic' && directory && process.argv.length === 4) {
+    const root = path.resolve(directory);
+    for (const file of walk(root)) {
+      const route = `grammarlogic/${path.relative(root, file).split(path.sep).join('/')}`;
+      const original = fs.readFileSync(file, 'utf8');
+      const revised = applyGeometryToHtml(original, route);
+      if (revised !== original) fs.writeFileSync(file, revised, 'utf8');
+    }
+  } else if (process.argv.length === 2) {
+    applyAllSourcePages();
+  } else {
+    throw new Error('Use apply-visible-geometry.js or apply-visible-geometry.js --grammarlogic <directory>');
+  }
+}

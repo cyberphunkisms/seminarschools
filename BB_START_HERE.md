@@ -10,11 +10,13 @@ Read the complete current records before answering a BB ownership question or ru
 
 The reusable Thank You, Ma’am dossier is `polymyth/modulecanon/thank-you-maam.json`. Its preserved `cc-cmp001-*` identifiers locate original records. The current MC routing governs their ownership. The historical boundary assigning all reusable campaign material to CC remains preserved under its explicit superseded status. Actual saved party records remain in CC.
 
+A fresh journey starts aboard the Rainbow ship with the characters leaving their chambers and the holographic beam showing their creation. Use `dm-115` for the sequence and `mlx-954` for the Mindflayer’s temptations and the earworms. The players choose their party name before the room carries them into the selected world. Pass their chosen name with `--bb-party-name` when preparing the crossing. If the party has a saved session, use its recorded position and pending action.
+
 ## Writing the parchment correspondence
 
 For private authorial work on the spirit, use the current BB* brief at `EDITABLE_MASTERS/BOOKWORM/private-authorial-brief.json`. Keep that brief out of game-facing material.
 
-Read the complete current BookwormBurrows record at `polymyth/bookwormburrows.txt` before drafting. Start with `dm-113` for the writing and review check and `dm-115` for the parchment path. Follow the owners named there for character development, source constraints, teacher-developed quests, seminar, collective XP, items and the continuing threat. A prepared character card is the handoff for the separate Session Zero route. Parchment play starts with the book and the character can take shape during the adventure.
+Read the complete current BookwormBurrows record at `polymyth/bookwormburrows.txt` before drafting. Start with `dm-113` for the writing and review check and `dm-115` for the parchment path. Follow the owners named there for character development, source constraints, teacher-developed quests, seminar, collective XP, items and the continuing threat. A prepared character card is the handoff for the separate Session Zero route. In the parchment route the character can keep taking shape after the ship opening.
 
 Read `UPDATE_SOURCES/BB_PARCHMENT_CHARACTER_CONTINUATION_2026-11-02/source.json` and `EDITABLE_MASTERS/BOOKWORM/Bookworm_Burrows_Writing_Draft.docx` before revising. Check each parchment for an event that earns the prompt, a reply that can change the traveller and a way the actual reply can affect what happens next. Test the first parchment, a set of pages and the whole sequence. Keep pedagogical sources in their proper layer.
 

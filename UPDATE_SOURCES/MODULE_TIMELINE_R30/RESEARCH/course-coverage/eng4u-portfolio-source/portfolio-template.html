@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ENG4U evidence portfolio | Seminar Schools</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f9f8f1;
+      --ink: #22251f;
+      --secondary: #455449;
+      --green: #1b513e;
+      --line: #b8c2b0;
+      --wash: #eaf0e8;
+      font: 110%/1.55 system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: var(--green); text-underline-offset: .2em; text-decoration-thickness: .08em; }
+    a:hover { text-decoration-thickness: .14em; }
+    a:focus-visible, summary:focus-visible { outline: .18rem solid var(--green); outline-offset: .22rem; }
+    main, .top, .footer { width: min(100% - 2rem, 64rem); margin-inline: auto; }
+    .top { border-bottom: 1px solid var(--line); padding-block: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .top a:first-child { font-weight: 700; }
+    h1, h2 { color: var(--green); font-family: Georgia, serif; font-weight: 600; line-height: 1.12; text-wrap: balance; }
+    h1 { font-size: clamp(2.25rem, 6vw, 4rem); margin: 1.8rem 0 1rem; letter-spacing: -.04em; }
+    h2 { font-size: clamp(1.75rem, 3.7vw, 2.7rem); margin: .15rem 0 1rem; }
+    h3 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+    h3 span { color: var(--green); border: 1px solid var(--line); border-radius: .25rem; padding: .08rem .3rem; margin-right: .35rem; font: .75em/1.3 ui-monospace, monospace; }
+    p { margin-block: .8rem; max-width: 67ch; }
+    section { border-top: 1px solid var(--line); padding: 1.8rem 0 .3rem; margin-top: 1.7rem; }
+    article { border-bottom: 1px solid var(--line); padding: 1rem .65rem; scroll-margin-top: 1rem; }
+    article:target { background: var(--wash); }
+    table { border-collapse: collapse; font-size: .9rem; margin-block: 1.2rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: .48rem .68rem; text-align: left; }
+    thead { background: var(--wash); }
+    td { text-align: center; }
+    details { max-width: 68ch; padding: .13rem .5rem; margin-top: .42rem; background: var(--wash); }
+    details > p { margin: .45rem .6rem .7rem 1rem; }
+    summary { cursor: pointer; font-weight: 600; min-height: 2rem; padding: .3rem 0; }
+    li { margin-bottom: .5rem; }
+    .source { color: var(--secondary); font-size: .87rem; }
+    .skip { position: absolute; z-index: 2; padding: .5rem; background: var(--paper); transform: translateY(-180%); }
+    .skip:focus { transform: none; }
+    .footer { border-top: 1px solid var(--line); padding-block: 1rem 2rem; color: var(--secondary); }
+    @media (max-width: 34rem) {
+      .top a { flex-basis: auto; }
+      th, td { padding-inline: .42rem; }
+      article { padding-inline: 0; }
+    }
+    @media print {
+      :root { font-size: 92%; }
+      body { color: #000; background: #fff; }
+      .skip, .top, .footer, .data { display: none; }
+      main { width: 100%; }
+      h1, h2, a { color: #000; }
+      article, tr { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+      a { text-decoration: underline; }
+      details { color: #000; background: #fff; }
+      details::details-content { content-visibility: visible; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a href="/moduletimeline/">Seminar Schools</a>
+    <a href="/modules/english">English modules</a>
+    <a href="#existing">Existing module links</a>
+    <a href="#practice">Other curriculum practice</a>
+  </header>
+  <main id="content">
+    <h1>ENG4U evidence portfolio</h1>
+    <p>Choose a task that lets you show a skill you have not yet demonstrated. The starting modules give you examples to work from. You can use a different text when the task calls for fresh evidence.</p>
+    <p>Keep your first attempt, the sources you used, any feedback and your revision. Cite times for oral and visual evidence and pages or lines for written evidence. Use a recording with consent, or give a live performance and keep observer notes. For tasks that assess delivery, use a format that keeps its audible or visible evidence.</p>
+    <p>These 54 tasks fill gaps in the previous 16-expectation module map. All 70 Ontario specific expectations now link to a task or an existing module item. This is a map of opportunities to gather evidence. Your work still needs to be reviewed against the expectation.</p>
+    <table>
+      <caption>Find a strand</caption>
+      <thead><tr><th scope="col">Strand</th><th scope="col">Existing links</th><th scope="col">New tasks</th></tr></thead>
+      <tbody>@@STAT_ROWS@@</tbody>
+    </table>
+    <p class="data"><a href="./coverage.csv" download>Download the 70-row map as CSV</a> · <a href="./coverage.json" download>Download the tasks and practice mappings as JSON</a></p>
+    <p class="source"><a href="https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=93">Ontario curriculum document, ENG4U section</a>.</p>
+    @@ACTIVITY_SECTIONS@@
+    <section id="existing">
+      <h2>Existing module links</h2>
+      <p>These 16 expectations already had links in the module bank. A practice item may cover one part of an expectation. Use the official expectation and your work together to see what evidence remains to collect.</p>
+      <ul>@@EXISTING_ITEMS@@</ul>
+    </section>
+    <section id="practice">
+      <h2>IB, BC and NCEA practice</h2>
+      <p>These practice mappings adapt selected tasks for specific expectations in other systems. Use the linked official documents for assessment requirements and the current syllabus.</p>
+      @@PARALLEL_ITEMS@@
+    </section>
+  </main>
+  <footer class="footer"><a href="/moduletimeline/">Back to the module timeline</a></footer>
+</body>
+</html>

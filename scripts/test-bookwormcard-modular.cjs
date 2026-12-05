@@ -22,7 +22,23 @@ const plain=x=>JSON.parse(JSON.stringify(x));
 (async()=>{
  await check('the default opens directly on the complete starting page',async()=>{const p=await page();assert.equal(p.document.body.dataset.workView,'pages');assert.equal(p.document.body.dataset.workPage,'start');assert(!p.el('module-start').hidden);assert(p.el('module-details').hidden);assert.equal(p.el('module-start').querySelectorAll('input,textarea').length,7);assert.equal(p.el('field-species').closest('.module-panel').id,'module-details');});
  await check('a blank or brief card can be reviewed and saved without completing optional questions',async()=>{const p=await page();p.click('module-save');assert(!p.el('review-panel').hidden);assert(!p.el('save-controls').hidden);assert(!p.el('save-pdf').disabled);assert(!p.document.querySelector('[required]'));});
- await check('every existing answer field remains present exactly once',async()=>{const p=await page();const ids=[...content.core,...content.identity,...content.groups.flatMap(g=>g.fields.map(f=>({id:f[0]})))].map(f=>f.id);assert.equal(new Set(ids).size,44);for(const id of ids)assert.equal(p.document.querySelectorAll('#field-'+id).length,1,id);const all=[...p.document.querySelectorAll('[id]')].map(n=>n.id);assert.equal(all.length,new Set(all).size);});
+ await check('every existing answer field remains present exactly once',async()=>{const p=await page();const ids=[...content.core,...content.identity,...content.groups.flatMap(g=>g.fields.map(f=>({id:f[0]})))].map(f=>f.id);assert.equal(new Set(ids).size,45);ids.push('workbookTraits');for(const id of ids)assert.equal(p.document.querySelectorAll('#field-'+id).length,1,id);const all=[...p.document.querySelectorAll('[id]')].map(n=>n.id);assert.equal(all.length,new Set(all).size);});
+ await check('Matrix+ workbook choices share the same saved character',async()=>{
+  const p=await page(storage(),'?matrix=workbook');
+  assert.equal(p.document.body.dataset.workView,'workbook');
+  const choices=p.el('matrix-choices');
+  assert.equal(choices.querySelectorAll('button').length,340);
+  const wizard=[...choices.querySelectorAll('button')].find(button=>button.textContent==='Wizard');
+  wizard.click();
+  assert.equal(wizard.getAttribute('aria-pressed'),'true');
+  assert.equal(p.el('field-characterClass').value,'Wizard');
+  p.input('characterName','Mira');
+  p.click('page-start');
+  assert.equal(p.el('field-characterName').value,'Mira');
+  const restored=await page(p.saved,'?matrix=workbook');
+  assert.equal(restored.el('field-characterClass').value,'Wizard');
+  assert.equal(restored.el('field-characterName').value,'Mira');
+ });
  await check('modules can be visited in any order without changing earlier answers',async()=>{const p=await page();p.input('characterName','Mira');p.input('motivation','Find my sister.');for(const id of ['choices','play','past','details','influences','start'])p.click('page-'+id);assert.equal(p.el('field-characterName').value,'Mira');assert.equal(p.el('field-motivation').value,'Find my sister.');});
  await check('the exact modular page and answers resume from the saved draft',async()=>{let p=await page();p.input('characterName','Mira');p.click('page-past');p.input('backstory','Worked on a ferry.');p=await page(p.saved);assert.equal(p.document.body.dataset.workPage,'past');assert.equal(p.el('field-backstory').value,'Worked on a ferry.');});
  await check('the guided interview remains available with the same answers',async()=>{const p=await page();p.input('characterName','Mira');p.click('view-guided');assert.equal(p.document.body.dataset.workView,'guided');assert(!p.el('core-fields').hidden);assert.equal(p.el('question-position').textContent,'Question 1 of 7');assert.equal(p.el('field-characterName').value,'Mira');p.click('next-question');assert.equal(p.el('question-position').textContent,'Question 2 of 7');p.input('abilities','Reads maps.');p.click('page-start');assert.equal(p.el('field-abilities').value,'Reads maps.');});

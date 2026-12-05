@@ -1,0 +1,10 @@
+.project-shell { max-width: 52rem; margin: 3.5rem auto 0; padding: 0 1.4rem 2.8rem; }
+.project-shell h1 { font: 400 clamp(3rem, 8vw, 5rem)/.95 var(--serif); letter-spacing: -.04em; margin: .4rem 0 .8rem; }
+.project-subject { color: var(--subject); font-weight: 700; }
+.project-description { font-size: 1.22rem; color: var(--muted); }
+.project-action { display: inline-block; padding: .7rem 1.1rem; border-radius: .45rem; background: var(--teal); color: var(--ink); font-weight: 750; }
+.project-shell section { margin: 2rem 0 1.4rem; padding: 1rem 1.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: .6rem; }
+.project-shell h2 { margin-top: 0; font: 400 1.7rem/1.3 var(--serif); }
+.project-shell ol { padding-left: 1.4rem; }
+.project-shell li { margin: .65rem 0; }
+.project-source { border-top: 1px solid var(--line); padding-top: 1rem; }

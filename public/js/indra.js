@@ -341,8 +341,11 @@
     var lastAngle = (baseRotation + 0.5 * rotationTravel) * Math.PI / 180;
     var firstZoom = first.zoom * zoomFactor * drawingFit;
     var lastZoom = last.zoom * zoomFactor * drawingFit;
-    var firstBaseY = -(first.x * firstZoom * Math.sin(firstAngle) + first.y * firstZoom * Math.cos(firstAngle));
-    var lastBaseY = -(last.x * lastZoom * Math.sin(lastAngle) + last.y * lastZoom * Math.cos(lastAngle));
+    /* Choose the travel direction using the same seeded focus offsets as the rendered endpoints. */
+    var firstBaseY = -((first.x + variation.focusX) * firstZoom * Math.sin(firstAngle)
+      + (first.y + variation.focusY) * firstZoom * Math.cos(firstAngle));
+    var lastBaseY = -((last.x + variation.focusX) * lastZoom * Math.sin(lastAngle)
+      + (last.y + variation.focusY) * lastZoom * Math.cos(lastAngle));
     var flowSign = lastBaseY - firstBaseY < 0 ? -1 : 1;
     var routeOffsetX = ((detailSeed & 65535) / 65535 - 0.5) * 48;
     var routeOffsetY = (((detailSeed >>> 16) & 65535) / 65535 - 0.5) * 48;

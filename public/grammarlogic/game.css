@@ -1,6 +1,3 @@
-.game-sample { margin: .48rem 0 .3rem; color: var(--navy); }
-.game-sample summary { cursor: pointer; width: fit-content; text-decoration: underline; text-underline-offset: .18em; font-size: .92rem; }
-.game-sample p { margin: .4rem 0; padding: .3rem .65rem; border-left: 2px solid var(--line); }
 .game-issues { margin: 1rem 0 .6rem; color: var(--muted); }
 .game-issues h2 { margin: 0 0 .32rem; font-size: 1rem; color: var(--navy); }
 .game-issues ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .23rem .9rem; }
@@ -11,7 +8,6 @@
 .domino .cut { border-left: 1px dashed #586976; line-height: 1; align-self: stretch; margin-left: .2rem; }
 .domino .cut span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media print {
-  .game-sample { display: none !important; }
   .game-issues { margin: 4pt 0 9pt; flex: none; }
   .game-issues h2 { display: inline; font-size: 8.7pt; }
   .game-issues ul { display: inline; }

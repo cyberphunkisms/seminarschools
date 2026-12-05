@@ -1,0 +1,996 @@
+{
+  "schema": "website-public-assets-2026-11-06-v1",
+  "predecessor_archive_sha256": "ae2c125478efe3f2ba75faae4ced560fcd7f7e6e82b8f667352a50c5a68c3395",
+  "original_ceilings_changed": false,
+  "original_aggregate_ceiling_bytes": 171000000,
+  "unchanged_budgets": [
+    {
+      "path": "scripts/reports/asset-weight-budget.json",
+      "sha256": "9e1fd31b6f66ac20d3a0bc19cbb1ed7f06d9829ab38b2d4bb84149a830b11f96"
+    },
+    {
+      "path": "scripts/reports/page-size-budget.json",
+      "sha256": "8b64cc45ec6fdfb629392feb623564901fc2cbb609ee7ce023dbcd397eed8560"
+    }
+  ],
+  "before": {
+    "bytes": 224133973,
+    "files": 10230,
+    "tree_sha256": "ecca27573ab0bec047d4c32a505ae670a73e32d05cb3f08e557fa212e87c591f"
+  },
+  "after": {
+    "bytes": 231262580,
+    "files": 10241,
+    "tree_sha256": "8163478ed039f569fe2b09fa3055ce61e35fd908b6e5b3e6518b0965a8c17338"
+  },
+  "changes": [
+    {
+      "path": "Archipelagos/Archipelagos_AI_Briefing.txt",
+      "before": {
+        "path": "Archipelagos/Archipelagos_AI_Briefing.txt",
+        "bytes": 159366,
+        "sha256": "aa1c5204d3405a48dc77e7da130dbec591c994fdfc5aeaf06f228b9b438dd9a3"
+      },
+      "after": {
+        "path": "Archipelagos/Archipelagos_AI_Briefing.txt",
+        "bytes": 470995,
+        "sha256": "96b8324da1affa2dc41412605b2674153b77db36e44ef76dbdbdc34052301405"
+      }
+    },
+    {
+      "path": "Archipelagos/Archipelagos_Complete_Game.docx",
+      "before": {
+        "path": "Archipelagos/Archipelagos_Complete_Game.docx",
+        "bytes": 749687,
+        "sha256": "88525b33a0f40bc473b54ababc394db69474aa4c14af1f236d11e75709a031ca"
+      },
+      "after": {
+        "path": "Archipelagos/Archipelagos_Complete_Game.docx",
+        "bytes": 865716,
+        "sha256": "c0d9947df1565f24cf8e83b75cf1fac283f116fa8a9340d31619bce00aad0f7f"
+      }
+    },
+    {
+      "path": "Archipelagos/Archipelagos_Complete_Game.pdf",
+      "before": {
+        "path": "Archipelagos/Archipelagos_Complete_Game.pdf",
+        "bytes": 1731561,
+        "sha256": "921a21efe1518a4a10c4ec7fe944e8b77f93154d37579b8e291ff610faa51c54"
+      },
+      "after": {
+        "path": "Archipelagos/Archipelagos_Complete_Game.pdf",
+        "bytes": 3143014,
+        "sha256": "93d13a70481216c8809f5eb7de3f8b702079fb61dfdd13f60d46c65c8e115eae"
+      }
+    },
+    {
+      "path": "Archipelagos/ai-instructions.txt",
+      "before": {
+        "path": "Archipelagos/ai-instructions.txt",
+        "bytes": 12727,
+        "sha256": "163c9eae82c8d70bbf1e73baf2440b6e02e8c0f1fb0d8d296f5b4412c74b55a9"
+      },
+      "after": {
+        "path": "Archipelagos/ai-instructions.txt",
+        "bytes": 12727,
+        "sha256": "8111452c93e757baa97a05fdc96e6cc2f004b76c2f1599b69101fe7ae66275fb"
+      }
+    },
+    {
+      "path": "Archipelagos/archipelagos-star.json",
+      "before": {
+        "path": "Archipelagos/archipelagos-star.json",
+        "bytes": 324719,
+        "sha256": "2d884de0772b2e3ffa3dd87229728f4ca2e18a30ee1fe2c84bd120b67311f4b8"
+      },
+      "after": {
+        "path": "Archipelagos/archipelagos-star.json",
+        "bytes": 957449,
+        "sha256": "e42eaa1b32e2ac114ae9ace02c900b06e4a17ea6bdde3256e49045e15a4212ca"
+      }
+    },
+    {
+      "path": "Archipelagos/archipelagos-star.txt",
+      "before": {
+        "path": "Archipelagos/archipelagos-star.txt",
+        "bytes": 159366,
+        "sha256": "aa1c5204d3405a48dc77e7da130dbec591c994fdfc5aeaf06f228b9b438dd9a3"
+      },
+      "after": {
+        "path": "Archipelagos/archipelagos-star.txt",
+        "bytes": 470995,
+        "sha256": "96b8324da1affa2dc41412605b2674153b77db36e44ef76dbdbdc34052301405"
+      }
+    },
+    {
+      "path": "Archipelagos/editions/2026-11-05-archipelagos-14/Archipelagos_AI_Briefing.txt",
+      "before": null,
+      "after": {
+        "path": "Archipelagos/editions/2026-11-05-archipelagos-14/Archipelagos_AI_Briefing.txt",
+        "bytes": 159366,
+        "sha256": "aa1c5204d3405a48dc77e7da130dbec591c994fdfc5aeaf06f228b9b438dd9a3"
+      }
+    },
+    {
+      "path": "Archipelagos/editions/2026-11-05-archipelagos-14/Archipelagos_Complete_Game.docx",
+      "before": null,
+      "after": {
+        "path": "Archipelagos/editions/2026-11-05-archipelagos-14/Archipelagos_Complete_Game.docx",
+        "bytes": 749687,
+        "sha256": "88525b33a0f40bc473b54ababc394db69474aa4c14af1f236d11e75709a031ca"
+      }
+    },
+    {
+      "path": "Archipelagos/editions/2026-11-05-archipelagos-14/Archipelagos_Complete_Game.pdf",
+      "before": null,
+      "after": {
+        "path": "Archipelagos/editions/2026-11-05-archipelagos-14/Archipelagos_Complete_Game.pdf",
+        "bytes": 1731561,
+        "sha256": "921a21efe1518a4a10c4ec7fe944e8b77f93154d37579b8e291ff610faa51c54"
+      }
+    },
+    {
+      "path": "Archipelagos/editions/2026-11-05-archipelagos-14/ai-instructions.txt",
+      "before": null,
+      "after": {
+        "path": "Archipelagos/editions/2026-11-05-archipelagos-14/ai-instructions.txt",
+        "bytes": 12727,
+        "sha256": "163c9eae82c8d70bbf1e73baf2440b6e02e8c0f1fb0d8d296f5b4412c74b55a9"
+      }
+    },
+    {
+      "path": "Archipelagos/editions/2026-11-05-archipelagos-14/archipelagos-star.json",
+      "before": null,
+      "after": {
+        "path": "Archipelagos/editions/2026-11-05-archipelagos-14/archipelagos-star.json",
+        "bytes": 324719,
+        "sha256": "2d884de0772b2e3ffa3dd87229728f4ca2e18a30ee1fe2c84bd120b67311f4b8"
+      }
+    },
+    {
+      "path": "Archipelagos/editions/2026-11-05-archipelagos-14/archipelagos-star.txt",
+      "before": null,
+      "after": {
+        "path": "Archipelagos/editions/2026-11-05-archipelagos-14/archipelagos-star.txt",
+        "bytes": 159366,
+        "sha256": "aa1c5204d3405a48dc77e7da130dbec591c994fdfc5aeaf06f228b9b438dd9a3"
+      }
+    },
+    {
+      "path": "Archipelagos/editions/2026-11-05-archipelagos-14/guide.txt",
+      "before": null,
+      "after": {
+        "path": "Archipelagos/editions/2026-11-05-archipelagos-14/guide.txt",
+        "bytes": 139460,
+        "sha256": "1d24d5bacb1bd092c96b841c0e8afca9b36c53c55c6f14c97f4ed6d9105da132"
+      }
+    },
+    {
+      "path": "Archipelagos/guide.txt",
+      "before": {
+        "path": "Archipelagos/guide.txt",
+        "bytes": 139460,
+        "sha256": "1d24d5bacb1bd092c96b841c0e8afca9b36c53c55c6f14c97f4ed6d9105da132"
+      },
+      "after": {
+        "path": "Archipelagos/guide.txt",
+        "bytes": 451089,
+        "sha256": "b0f90a9e47ffd4f5ece2bc8ced3f1a1367831f55783237e43dfa17c0d7376398"
+      }
+    },
+    {
+      "path": "Archipelagos/index.html",
+      "before": {
+        "path": "Archipelagos/index.html",
+        "bytes": 12317,
+        "sha256": "fdf8c2afacc41d6334b23222ead965b5a651a2f17dcab7bd8d76da3733f6cfa6"
+      },
+      "after": {
+        "path": "Archipelagos/index.html",
+        "bytes": 12590,
+        "sha256": "162e4489af73a9914b4c357caf943dfd34afb3263953ed730a65739d85bd5361"
+      }
+    },
+    {
+      "path": "_headers",
+      "before": {
+        "path": "_headers",
+        "bytes": 5846,
+        "sha256": "2c088db10b21cfd97947d06e84e7b49fd07bb7c58391c3d69ebc562813ecb852"
+      },
+      "after": {
+        "path": "_headers",
+        "bytes": 6599,
+        "sha256": "f47df7d7f797aa1e460aa533741950ac817a2bdd7b28545f60b28aa1e1389d18"
+      }
+    },
+    {
+      "path": "_redirects",
+      "before": {
+        "path": "_redirects",
+        "bytes": 17199,
+        "sha256": "96cc562a4b6c16d65adddaeaf97b22a7ea2f1c90371da43cc1b2ed99d5724dfa"
+      },
+      "after": {
+        "path": "_redirects",
+        "bytes": 17169,
+        "sha256": "847b5683ac052021c95e89eacd84f8a24da9808085087a84387488bcad0c6dcd"
+      }
+    },
+    {
+      "path": "bbinvite/experience.js",
+      "before": {
+        "path": "bbinvite/experience.js",
+        "bytes": 40801,
+        "sha256": "04e62ea451e5cad3c5084079b859c16e3d3cb0499a3fbc9f3a6090137aeedaf1"
+      },
+      "after": {
+        "path": "bbinvite/experience.js",
+        "bytes": 41872,
+        "sha256": "0f06c167b375af40297f515cdfae43a781f3bd8dfc6527415022dd0f2d2c83a5"
+      }
+    },
+    {
+      "path": "bbinvite/guide/index.html",
+      "before": {
+        "path": "bbinvite/guide/index.html",
+        "bytes": 293981,
+        "sha256": "5ecac7392c0734340d408663e71084aa66e57538d8f5984cf495ac9322389810"
+      },
+      "after": {
+        "path": "bbinvite/guide/index.html",
+        "bytes": 294064,
+        "sha256": "1718452d842e504478e10aaa944de4e72dda9e885501109cd19dab3a9b607135"
+      }
+    },
+    {
+      "path": "bbinvite/index.html",
+      "before": {
+        "path": "bbinvite/index.html",
+        "bytes": 35311,
+        "sha256": "2e38b044602e220abb0193d1ddd1ea4551df0b9747f1806cd81d247b4f92fe34"
+      },
+      "after": {
+        "path": "bbinvite/index.html",
+        "bytes": 35450,
+        "sha256": "433f1995b13db0c59e322d04d5658e8b0fb82c0fd37033783b21b1970a0f0d76"
+      }
+    },
+    {
+      "path": "bbinvite/letters/index.html",
+      "before": {
+        "path": "bbinvite/letters/index.html",
+        "bytes": 106292,
+        "sha256": "fe91ee4916dfc102820632a10e38c4fde27bed7aa55972985bd5f89e23855e5e"
+      },
+      "after": {
+        "path": "bbinvite/letters/index.html",
+        "bytes": 106431,
+        "sha256": "178fab2469738dc0d7cebc36e9a0c904e13d3ec72d2b3fb1be0969b9dd4d659c"
+      }
+    },
+    {
+      "path": "bbinvite/sw.js",
+      "before": {
+        "path": "bbinvite/sw.js",
+        "bytes": 5617,
+        "sha256": "bf1310f04cb4beac50c3354b1c7ff684782d6e89369b3ab59fae5bab1f4e3867"
+      },
+      "after": {
+        "path": "bbinvite/sw.js",
+        "bytes": 6127,
+        "sha256": "09a521bbc698c5496e14a3d957793ae6102ea084f798d83f3ba853edab65bed7"
+      }
+    },
+    {
+      "path": "bookwormcard/about/index.html",
+      "before": {
+        "path": "bookwormcard/about/index.html",
+        "bytes": 9493,
+        "sha256": "2521511a87090cf28bb4f8fb29babcb14cb88eb67949c57f8c2bc6d78eab4783"
+      },
+      "after": {
+        "path": "bookwormcard/about/index.html",
+        "bytes": 9576,
+        "sha256": "78b665e7183c4503bb672c1d80d30d2a281bb66193c3342dd351a073e8cee621"
+      }
+    },
+    {
+      "path": "bookwormcard/guide/index.html",
+      "before": {
+        "path": "bookwormcard/guide/index.html",
+        "bytes": 19403,
+        "sha256": "5c7c913917c288eddef5c1b617d2ed4ebdd6514c2674fbdcd35d4e8b898cb4b9"
+      },
+      "after": {
+        "path": "bookwormcard/guide/index.html",
+        "bytes": 19486,
+        "sha256": "ffdbc0d2b773d19e6134a85f734b5fefa93a90514247f8b0d91429a0b0b8c786"
+      }
+    },
+    {
+      "path": "bookwormcard/index.html",
+      "before": {
+        "path": "bookwormcard/index.html",
+        "bytes": 12170,
+        "sha256": "97c16268236d0443e5e8b0a51289fc93af79cedaa1e047cf2204a39c199514b1"
+      },
+      "after": {
+        "path": "bookwormcard/index.html",
+        "bytes": 12253,
+        "sha256": "498505e540571f5ed379c787d351dc5627120cb8741fc18ecece6cd35d5261e0"
+      }
+    },
+    {
+      "path": "bookwormcard/pdf/index.html",
+      "before": {
+        "path": "bookwormcard/pdf/index.html",
+        "bytes": 3575,
+        "sha256": "314be00a67f1f658f58de2432eddfa554f2cc3d75d9942e9396d8d4f90af4e19"
+      },
+      "after": {
+        "path": "bookwormcard/pdf/index.html",
+        "bytes": 3658,
+        "sha256": "0f1b8134abf0fea57095c28f7d84e167e41b3e751cf515734497ad5cf842d9a6"
+      }
+    },
+    {
+      "path": "bookwormcard/print/index.html",
+      "before": {
+        "path": "bookwormcard/print/index.html",
+        "bytes": 3776,
+        "sha256": "a136a7e1ae27ae7bee3296ebab8424a40366bdc9a6c296bbbe22c50071ca60a2"
+      },
+      "after": {
+        "path": "bookwormcard/print/index.html",
+        "bytes": 3859,
+        "sha256": "d8f95f4b4fb7e27d8cc6414e4767ff60c25693a1814f57821013583ba1f45850"
+      }
+    },
+    {
+      "path": "dominusmundi/index.html",
+      "before": {
+        "path": "dominusmundi/index.html",
+        "bytes": 2988,
+        "sha256": "cba4d3173c60bf05b6ac0bfd1bb23c09b1fb92c9b682a7f118a1e1563dc2072b"
+      },
+      "after": {
+        "path": "dominusmundi/index.html",
+        "bytes": 3071,
+        "sha256": "3b954eaedb4e020fa329f4cf6328ffc12331849efe3927162485815f9f2e8a3e"
+      }
+    },
+    {
+      "path": "dominusmundi/mindmap/index.html",
+      "before": {
+        "path": "dominusmundi/mindmap/index.html",
+        "bytes": 12653,
+        "sha256": "99759f10d21fcfa065ffecfe1b6baeb8924a3bd34696b6cbc879a186f99b5a67"
+      },
+      "after": {
+        "path": "dominusmundi/mindmap/index.html",
+        "bytes": 12736,
+        "sha256": "1261135b23f302d6ab352be6d6689c33f7d3ee3eec07e620dbe9f7a5e0ebeb05"
+      }
+    },
+    {
+      "path": "games/catalog.json",
+      "before": {
+        "path": "games/catalog.json",
+        "bytes": 7705,
+        "sha256": "eee33987530b2391734cf65a201532c3c0e19deef6104095a9dbc1d26b5901b0"
+      },
+      "after": {
+        "path": "games/catalog.json",
+        "bytes": 7722,
+        "sha256": "14a40731195b676f1599ec4d96b31087edfc81693a124abccff22d814d74b08c"
+      }
+    },
+    {
+      "path": "games/index.html",
+      "before": {
+        "path": "games/index.html",
+        "bytes": 6975,
+        "sha256": "a9e5acf5902b2c117135252b7b3a006a1dabd5727ff099ff8855eb056e0edf1f"
+      },
+      "after": {
+        "path": "games/index.html",
+        "bytes": 7075,
+        "sha256": "9c4417ce53a04e5d21763d156a91fa558c79a63b3dc3c6115ecee7bf2f7051e9"
+      }
+    },
+    {
+      "path": "games/scramble-for-africa/index.html",
+      "before": {
+        "path": "games/scramble-for-africa/index.html",
+        "bytes": 2513,
+        "sha256": "3e768b006b1c12956999b847097b4824a320696df4dde276d6e81305f6e36f3e"
+      },
+      "after": {
+        "path": "games/scramble-for-africa/index.html",
+        "bytes": 2596,
+        "sha256": "e380df0adaa97d354b5c2631a5258c7cbd7b47006275249554ed66d67ffb8e79"
+      }
+    },
+    {
+      "path": "leizu/booking-button.js",
+      "before": {
+        "path": "leizu/booking-button.js",
+        "bytes": 6042,
+        "sha256": "4c0c481f045b7b96ae37c1467188b33805a10c13cdc0b0aeed9c3f8bbb3eb17c"
+      },
+      "after": {
+        "path": "leizu/booking-button.js",
+        "bytes": 7548,
+        "sha256": "255a2246fd97dc76ac50c25ef41a5db2a506ab10431d39084ff7b2aa72c227d4"
+      }
+    },
+    {
+      "path": "leizu/fa/index.html",
+      "before": {
+        "path": "leizu/fa/index.html",
+        "bytes": 391940,
+        "sha256": "d49758c282bbeb1af4254f4a9a83bd2ad7602f4d3ada18240c122d86a224e19d"
+      },
+      "after": {
+        "path": "leizu/fa/index.html",
+        "bytes": 394333,
+        "sha256": "514c192ce2a775e712bfc5f550488c5cd1b6dd059e56161c2445707f0bbc409f"
+      }
+    },
+    {
+      "path": "leizu/fa/intake/index.html",
+      "before": {
+        "path": "leizu/fa/intake/index.html",
+        "bytes": 44772,
+        "sha256": "be75b4fde4fcc13a2f5aa50d0542a8381450eb1a68b5ee207801c09e958010ed"
+      },
+      "after": {
+        "path": "leizu/fa/intake/index.html",
+        "bytes": 47032,
+        "sha256": "28983cc19ecf2bea9aaf1d13d532332f1906295d49a457e92fc2f0d46ee2aebe"
+      }
+    },
+    {
+      "path": "leizu/fa/policies/index.html",
+      "before": {
+        "path": "leizu/fa/policies/index.html",
+        "bytes": 26401,
+        "sha256": "a225ac770a0e2be655e954f579a7b7f7cf66afc81272ebdbbb53e8fffe119dc8"
+      },
+      "after": {
+        "path": "leizu/fa/policies/index.html",
+        "bytes": 26429,
+        "sha256": "2cc35fc1107bb6a6aa32500365894b4e58da760a28e4ebdeac3e330b98afbd35"
+      }
+    },
+    {
+      "path": "leizu/fr/index.html",
+      "before": {
+        "path": "leizu/fr/index.html",
+        "bytes": 385394,
+        "sha256": "4f5fe5d8d59d511d4beed99ca13640724a9a7d1d74e82c59c4f057e43d64e792"
+      },
+      "after": {
+        "path": "leizu/fr/index.html",
+        "bytes": 387787,
+        "sha256": "051afd9cbdc9ba27b05c49bd2eeca551a87716d9b4ff76ecd4fa3cd082e64a27"
+      }
+    },
+    {
+      "path": "leizu/fr/intake/index.html",
+      "before": {
+        "path": "leizu/fr/intake/index.html",
+        "bytes": 44244,
+        "sha256": "d31e9c52072be105fb190570f1174c078710cdeb2ba8f03e4baeaf5fbe8c7eaf"
+      },
+      "after": {
+        "path": "leizu/fr/intake/index.html",
+        "bytes": 46504,
+        "sha256": "ec1352e7c6352873bcebdbc22358cbbf08a4b33caf648bf3dae9bb7cafc01a7c"
+      }
+    },
+    {
+      "path": "leizu/fr/policies/index.html",
+      "before": {
+        "path": "leizu/fr/policies/index.html",
+        "bytes": 25526,
+        "sha256": "a18d86400d4bfc4f70858e04b1296965a9f22f406d3e18b9852c6df75cd67999"
+      },
+      "after": {
+        "path": "leizu/fr/policies/index.html",
+        "bytes": 25554,
+        "sha256": "d03529ce5593bdce1f3d72ce1930a05aabb54e46b2afb6a34d7493fb5037b544"
+      }
+    },
+    {
+      "path": "leizu/index.html",
+      "before": {
+        "path": "leizu/index.html",
+        "bytes": 382295,
+        "sha256": "149da930db07f62f3743eabbda4da19bd2e3f786fb4be059c0bdd0d646d9236e"
+      },
+      "after": {
+        "path": "leizu/index.html",
+        "bytes": 384688,
+        "sha256": "41d7d217996b1f8948ad3322f17e7983131bfd55b71366cc932093db60911cd1"
+      }
+    },
+    {
+      "path": "leizu/intake/index.html",
+      "before": {
+        "path": "leizu/intake/index.html",
+        "bytes": 41690,
+        "sha256": "9c2b57c8d156f63abf0f2bb9c0ae9893d96e2e6c6587a9b509f9be8a50c054e8"
+      },
+      "after": {
+        "path": "leizu/intake/index.html",
+        "bytes": 43950,
+        "sha256": "73edf62daf8a8a936f72e3515d0daddc2bd99f3e8ed034c5695d12d8252db55f"
+      }
+    },
+    {
+      "path": "leizu/policies/index.html",
+      "before": {
+        "path": "leizu/policies/index.html",
+        "bytes": 22175,
+        "sha256": "24abd52e4a7e94c2e4d86e35e9953e3d65747c2d0fbd7a944fb6b00f914ab0bd"
+      },
+      "after": {
+        "path": "leizu/policies/index.html",
+        "bytes": 22203,
+        "sha256": "d176d4a5f778f1563d7a6269e2d43fe7eb2f8baaee10192dfbd9fc4625a7434b"
+      }
+    },
+    {
+      "path": "leizu/zh-hans/index.html",
+      "before": {
+        "path": "leizu/zh-hans/index.html",
+        "bytes": 382330,
+        "sha256": "0bbfc2824ac689823785b153ff090f6b599d9cf4ed7a9476de98f950d3bc1be8"
+      },
+      "after": {
+        "path": "leizu/zh-hans/index.html",
+        "bytes": 384723,
+        "sha256": "b8b7e39fe94254a10ab53302182079ccbccb12741acfd82a7ff6d511f0c28e1a"
+      }
+    },
+    {
+      "path": "leizu/zh-hans/intake/index.html",
+      "before": {
+        "path": "leizu/zh-hans/intake/index.html",
+        "bytes": 44182,
+        "sha256": "f50cb97fbeb0720638491b8efe5ae696d268a5730f52a7905f864c774602a665"
+      },
+      "after": {
+        "path": "leizu/zh-hans/intake/index.html",
+        "bytes": 46442,
+        "sha256": "c35c5a2adae7c392aaacb0c95dd6dd6eaef8f9741506f8b849c6641e6309b8e9"
+      }
+    },
+    {
+      "path": "leizu/zh-hans/policies/index.html",
+      "before": {
+        "path": "leizu/zh-hans/policies/index.html",
+        "bytes": 24929,
+        "sha256": "63faac1eead353f9c7a615c12b138a2ba2a4d88d652c7a3af23716e6aba0e754"
+      },
+      "after": {
+        "path": "leizu/zh-hans/policies/index.html",
+        "bytes": 24957,
+        "sha256": "f2722dfcc30f61185169bb690ef932f05e2bd2f13c3a7e59fe1841bf92fc1513"
+      }
+    },
+    {
+      "path": "leizu/zh-hant/index.html",
+      "before": {
+        "path": "leizu/zh-hant/index.html",
+        "bytes": 382320,
+        "sha256": "f8f8dad71799b564839277c36a0ab519e804f031ed88e5c682f334b8baa43a04"
+      },
+      "after": {
+        "path": "leizu/zh-hant/index.html",
+        "bytes": 384713,
+        "sha256": "d7cf0af7fcf830f2a12d22c69d8946ecc6c268d73cdae407a96dd19d6c2e54d5"
+      }
+    },
+    {
+      "path": "leizu/zh-hant/intake/index.html",
+      "before": {
+        "path": "leizu/zh-hant/intake/index.html",
+        "bytes": 44182,
+        "sha256": "30c26369ebe46b45bf9923f5e9185356e1e01c88111a4d8e1664a4b20ed84f63"
+      },
+      "after": {
+        "path": "leizu/zh-hant/intake/index.html",
+        "bytes": 46442,
+        "sha256": "f7720ac79600bd4ce5f57810278fd84e02993e21163068af2075b4726cb11241"
+      }
+    },
+    {
+      "path": "leizu/zh-hant/policies/index.html",
+      "before": {
+        "path": "leizu/zh-hant/policies/index.html",
+        "bytes": 24929,
+        "sha256": "89a1ed2652da446b4afa9e64a2e8b1cb879f8f1536241ba0ca6ef36c27cccb21"
+      },
+      "after": {
+        "path": "leizu/zh-hant/policies/index.html",
+        "bytes": 24957,
+        "sha256": "546cccfc384e6aa42132c9c89f72d698e491acaeeac86b05e6a211f117c63cbd"
+      }
+    },
+    {
+      "path": "polymyth/bookwormburrows/index.html",
+      "before": {
+        "path": "polymyth/bookwormburrows/index.html",
+        "bytes": 668345,
+        "sha256": "e41fb9d405323e27f0598d076b80eb6d52587b5cd5055ebc88e717620390ef4a"
+      },
+      "after": {
+        "path": "polymyth/bookwormburrows/index.html",
+        "bytes": 670158,
+        "sha256": "19a0cc6414d80738be6cb19ea5a86c66380c1decb893a0461522d615b46346b9"
+      }
+    },
+    {
+      "path": "polymyth/bookwormburrows.txt",
+      "before": {
+        "path": "polymyth/bookwormburrows.txt",
+        "bytes": 783264,
+        "sha256": "e4d575c72e06e0753bb278acbf7c8543e510af3d00e4a5f9eb1987e3dfa79234"
+      },
+      "after": {
+        "path": "polymyth/bookwormburrows.txt",
+        "bytes": 785071,
+        "sha256": "20d9b5b9e1cf5818318a634c07899f8365ed9b507245f9bda2b8dc29902ced11"
+      }
+    },
+    {
+      "path": "polymyth/modulecanon/thank-you-maam/index.html",
+      "before": {
+        "path": "polymyth/modulecanon/thank-you-maam/index.html",
+        "bytes": 767631,
+        "sha256": "2c93b32e6f9bdfa14dee8904aabe50b211e83e25d4d62fe9b95ab6ca56d207c5"
+      },
+      "after": {
+        "path": "polymyth/modulecanon/thank-you-maam/index.html",
+        "bytes": 767714,
+        "sha256": "9940cf98a37c7064fd7ba23fcec07088a28664575e42608a70b8e78b76e7fab9"
+      }
+    },
+    {
+      "path": "polymythseminars/fr/method/index.html",
+      "before": {
+        "path": "polymythseminars/fr/method/index.html",
+        "bytes": 6191,
+        "sha256": "d964456e3e5f9a753c1a9fe7783b90f861b835c68767d5c5fbf2291edb1c850b"
+      },
+      "after": {
+        "path": "polymythseminars/fr/method/index.html",
+        "bytes": 6188,
+        "sha256": "0f579717ff06e47e063eb5e95ef14e90d3022fc25b4542fe423457545bfef5da"
+      }
+    },
+    {
+      "path": "polymythseminars/method/index.html",
+      "before": {
+        "path": "polymythseminars/method/index.html",
+        "bytes": 5766,
+        "sha256": "17586c5da63ce87890e6d101944b8fb273f7a0b9328911a16f86eea980465dfa"
+      },
+      "after": {
+        "path": "polymythseminars/method/index.html",
+        "bytes": 5763,
+        "sha256": "4770c451cf4513a1c46dd0bddf70ef0b75a526aa2d531df724c76a8128a97ee2"
+      }
+    },
+    {
+      "path": "reviews/index.html",
+      "before": {
+        "path": "reviews/index.html",
+        "bytes": 8802,
+        "sha256": "54d350ac934abcb438e0f00a82990da7ea4d8a581fd2355905b14bc5eb370892"
+      },
+      "after": {
+        "path": "reviews/index.html",
+        "bytes": 8885,
+        "sha256": "0fba17ca7c94466e40b982878afab159618d8a6feb6327908b38bc379c7ddbe8"
+      }
+    },
+    {
+      "path": "robots.txt",
+      "before": {
+        "path": "robots.txt",
+        "bytes": 1771,
+        "sha256": "35f3ae68907529338f4ef59550c2ca88cedafb830191852c968e8d5ab33511b9"
+      },
+      "after": {
+        "path": "robots.txt",
+        "bytes": 1783,
+        "sha256": "10d0114dfe5f4c0a21bcd1cb9bd88a8377f0003a825058348beb3c145bb84297"
+      }
+    },
+    {
+      "path": "site-release.json",
+      "before": {
+        "path": "site-release.json",
+        "bytes": 3809,
+        "sha256": "d91bf8c094e429c82a379c3acb63f936b4be53ccc3bc800c9534feee35298d67"
+      },
+      "after": {
+        "path": "site-release.json",
+        "bytes": 3882,
+        "sha256": "2910e50dea9e78eb921cb5bf257e93f83fc9ae02b19be1d94d8120c3118d7993"
+      }
+    },
+    {
+      "path": "sitemap.xml",
+      "before": {
+        "path": "sitemap.xml",
+        "bytes": 221368,
+        "sha256": "63b652ffcb2f03ea5aeb42db2e1bf65349dd295d73e6e52c9b6185574108bce4"
+      },
+      "after": {
+        "path": "sitemap.xml",
+        "bytes": 221657,
+        "sha256": "849b8c6f5488e0af5c1afc9e5e04c7c30261084edc846bc3fd60754c139f4305"
+      }
+    },
+    {
+      "path": "teacherresources/ela/ela-inst-esl/denote-92453e09/index.html",
+      "before": {
+        "path": "teacherresources/ela/ela-inst-esl/denote-92453e09/index.html",
+        "bytes": 8008,
+        "sha256": "8246a458e8d59e746664d827c7baaebac2bf31723677fbd09eafacd9fe4bbc0c"
+      },
+      "after": {
+        "path": "teacherresources/ela/ela-inst-esl/denote-92453e09/index.html",
+        "bytes": 8268,
+        "sha256": "24083d1625ffc0fca8a41432ff98d9d567c13d558b9fff72b9b2213808fc9203"
+      }
+    },
+    {
+      "path": "teacherresources/ela/ela-inst-esl/english-grammar-and-vocabulary-workbook-e838bcba/index.html",
+      "before": null,
+      "after": {
+        "path": "teacherresources/ela/ela-inst-esl/english-grammar-and-vocabulary-workbook-e838bcba/index.html",
+        "bytes": 9418,
+        "sha256": "7d834aef0c520d28e8112de2afe5ce1fc11e77ab1957e8cf0681453cdac46b66"
+      }
+    },
+    {
+      "path": "teacherresources/ela/ela-inst-esl/index.html",
+      "before": {
+        "path": "teacherresources/ela/ela-inst-esl/index.html",
+        "bytes": 6744,
+        "sha256": "2cdb2f33c6e15a6de8cef07dc731fdfcbf274a397e46511cd02f793ed08ceec6"
+      },
+      "after": {
+        "path": "teacherresources/ela/ela-inst-esl/index.html",
+        "bytes": 7775,
+        "sha256": "31f2c98fd7eab9535b0ffa7457c139b1043f8f5d17ec95a1b6896b70d56c9a97"
+      }
+    },
+    {
+      "path": "teacherresources/ela/ela-inst-esl/monster-battle-73b3b982/index.html",
+      "before": {
+        "path": "teacherresources/ela/ela-inst-esl/monster-battle-73b3b982/index.html",
+        "bytes": 8284,
+        "sha256": "9adfde32f6cf981157e68b03e53f698e47fa2ad7e8818d10195b0c8a445a08b2"
+      },
+      "after": {
+        "path": "teacherresources/ela/ela-inst-esl/monster-battle-73b3b982/index.html",
+        "bytes": 8544,
+        "sha256": "4b5360a81a941319919577a2bf7afac31b1dd4d193e3a71079488a596b67e1aa"
+      }
+    },
+    {
+      "path": "teacherresources/ela/index.html",
+      "before": {
+        "path": "teacherresources/ela/index.html",
+        "bytes": 7118,
+        "sha256": "d7ae32ea3c24136f55a8456fe095199b7fe7fd458d2bbdf13e252f645c45d42c"
+      },
+      "after": {
+        "path": "teacherresources/ela/index.html",
+        "bytes": 7118,
+        "sha256": "a3058b298dc4ebc3a5205ff849b33934d68ffd309ccb341ea9031dd3e69a5cbc"
+      }
+    },
+    {
+      "path": "teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+      "before": null,
+      "after": {
+        "path": "teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Answer_Key.pdf",
+        "bytes": 268829,
+        "sha256": "271d08c8d421f86b404d8b76e6e8e7ffb82940b6afe1035ce499db83c88a1f32"
+      }
+    },
+    {
+      "path": "teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Workbook.pdf",
+      "before": null,
+      "after": {
+        "path": "teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Workbook.pdf",
+        "bytes": 436689,
+        "sha256": "a204d52a73dfea240c1431901f4d0daecefcf17bf35c31f103a7f00e2b008c66"
+      }
+    },
+    {
+      "path": "teacherresources/english-grammar-vocabulary/index.html",
+      "before": null,
+      "after": {
+        "path": "teacherresources/english-grammar-vocabulary/index.html",
+        "bytes": 4728,
+        "sha256": "71b7bfd7dc91a7e4d9707e8069fbc8e3b3d615af337be0efefdb30b44a105f66"
+      }
+    },
+    {
+      "path": "teacherresources/feed.xml",
+      "before": {
+        "path": "teacherresources/feed.xml",
+        "bytes": 307494,
+        "sha256": "be3e6bc2412509f5d2b31d290a2d01963b42a5abef837d3e3cb4f65786c50cea"
+      },
+      "after": {
+        "path": "teacherresources/feed.xml",
+        "bytes": 308826,
+        "sha256": "ddce2b62b3358d9e412ca843d3fc2a81a4fa5b368b91ac699cbb13eba092fbbc"
+      }
+    },
+    {
+      "path": "teacherresources/index.html",
+      "before": {
+        "path": "teacherresources/index.html",
+        "bytes": 726340,
+        "sha256": "d5b7be429c5a092107bc47b7f2a04374d1c0079c031a02e42c19f03bba148032"
+      },
+      "after": {
+        "path": "teacherresources/index.html",
+        "bytes": 727631,
+        "sha256": "522d2e8ed62cf5950b3958a2054a15775730f6affa3a5a9465552912fb395886"
+      }
+    }
+  ],
+  "removed_paths": [],
+  "approved_oversized_assets": [
+    {
+      "path": "Archipelagos/Archipelagos_Complete_Game.pdf",
+      "bytes": 3143014,
+      "sha256": "93d13a70481216c8809f5eb7de3f8b702079fb61dfdd13f60d46c65c8e115eae",
+      "provenance": "Current approved source update; bound by this exact receipt"
+    },
+    {
+      "path": "bbinvite/art/CormorantGaramond-Regular.ttf",
+      "bytes": 774016,
+      "sha256": "1299f5e19340920a077abb29ac284de1cbc2226c959914ffbf25f0bdf3209d9d",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "bbinvite/art/J02-173.jpg",
+      "bytes": 589975,
+      "sha256": "cf9da643cacb78c9d757724063368f484791779b84b46668238534686e360a5e",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "bbinvite/art/N07-280.jpg",
+      "bytes": 573970,
+      "sha256": "372fae2e5bfa9400d7103a85971fe9cd37564ff903dc13286c9f04be7b085610",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "bbinvite/art/S06-229.jpg",
+      "bytes": 605581,
+      "sha256": "8602f6e4bd609faf891adc24670ea42fc47c08f90e12a084a994b066d5196a3a",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "bbinvite/art/form-117.png",
+      "bytes": 641284,
+      "sha256": "e5f907db84c4cdfa41aae1024c614840eafa7a1fd4a446760afdab7afd604961",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "bbinvite/art/form-178.png",
+      "bytes": 545460,
+      "sha256": "147a4d1de70396027c3049930aa6cf8ae879969999f561af01e3d05e4ab70227",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "bbinvite/art/form-232.png",
+      "bytes": 1625957,
+      "sha256": "f3279eeb5572234e0ea2c9b864ec819dd48a6d2693471a7f8b19e8c96c383a54",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "bbinvite/art/form-324.png",
+      "bytes": 1091943,
+      "sha256": "9f224243939deb45c51993c58315642ec4b264c633e50709180e0271355ee170",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "bbinvite/art/parchment.png",
+      "bytes": 3438431,
+      "sha256": "7a35e5630e2d01f6a8fa6d1b49d1a01aa3ce60719d3c122adf0e328f95c1bf4a",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "bookwormcard/vendor/fonts/DejaVuSans-Bold.ttf",
+      "bytes": 708920,
+      "sha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "bookwormcard/vendor/fonts/DejaVuSans.ttf",
+      "bytes": 759720,
+      "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "bookwormcard/vendor/pdf-lib.min.js",
+      "bytes": 525099,
+      "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "dominusmundi/mindmap/graph/model.json",
+      "bytes": 2593144,
+      "sha256": "b43994599b4bf16c0767e95b6981191775b8fdfec5a753a72ae9fb9fdf6673bd",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "js/polymythcal-discovery.js",
+      "bytes": 105124,
+      "sha256": "f2cc4ed395451fbb9a0b4cd8bd1a4a93463263d9c705cefcbb31b0de8fd793b4",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "js/vendor/d3-7.9.0.min.js",
+      "bytes": 279706,
+      "sha256": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "polymyth/alwaysalready/img/2026-09-06_youtube_matt-leblanc-joey-actor-as-vessel.png",
+      "bytes": 875659,
+      "sha256": "7e5dac48e66054e423a07469a7be68e3e4611a6ca0528ebf8269e67dbf48eef6",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "polymyth/archive/pre-meaninglib/contentinternet-idiomary-source.pdf",
+      "bytes": 16428085,
+      "sha256": "1eb4ce47bcf35d25834f83f4c5d3728a1222ac60443fa40f93678d2659132f7f",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "polymyth/archive/pre-meaninglib/year-of-the-snakes-source.pdf",
+      "bytes": 19159263,
+      "sha256": "d16f4abfa8e24ce7bcd57b2542a3dc09a5bab5ac353148b56d06024712855093",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "polymyth/concordance/concordance-index.json",
+      "bytes": 11515737,
+      "sha256": "2252ce77c610daeba12aa11674d778892e3a35d5c467012fb2d1a2aa5de7b9a2",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "polymyth/methodologylist/mephistodata-rule-hardening-addendum.js",
+      "bytes": 272933,
+      "sha256": "252ce8a8c4d4fcd4214ff47a7c225d06603a1422cd7139922c87891b8564e3aa",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "polymyth/methodologylist.txt",
+      "bytes": 4531462,
+      "sha256": "f39d557179ffdfa9fd90b8ca9c51238dcb159bff95fd8701b61037e25aad65a2",
+      "provenance": "Byte-identical supplied archive asset"
+    },
+    {
+      "path": "polymythseminars/browse.json",
+      "bytes": 3146144,
+      "sha256": "09d9159b5d41beda823d1fa5fbc50e336e84b75245177eac1c52850705b03fac",
+      "provenance": "Byte-identical supplied archive asset"
+    }
+  ]
+}

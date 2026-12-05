@@ -1,0 +1,512 @@
+{
+  "sources": {
+    "eng4u-media-1.2": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 1.2",
+      "locator": "Printed p. 105 · Interpreting Messages",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=106"
+    },
+    "eng4u-media-2.2": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 2.2",
+      "locator": "Printed p. 106 · Conventions and Techniques",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=107"
+    },
+    "ib-dp-b": {
+      "title": "International Baccalaureate Examiner Instructions 2026",
+      "framework": "IB DP Language A: Language and Literature",
+      "code": "Paper 1 Criterion B",
+      "locator": "Paper 1 · Analysis and evaluation",
+      "url": "https://ibpublishing.ibo.org/exinst/apps/exinst/index.html?chapter=1&doc=EX_instructions_2026_e&part=8"
+    },
+    "ncea-91107": {
+      "title": "NZQA Achievement Standard 91107",
+      "framework": "New Zealand NCEA Level 2 English",
+      "code": "AS 91107",
+      "locator": "Close viewing or listening supported by evidence",
+      "url": "https://www.nzqa.govt.nz/ncea/assessment/view-detailed.do?standardNumber=91107"
+    },
+    "ontario-application": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario English achievement chart",
+      "code": "Application",
+      "locator": "Printed p. 25 · Transfer to new contexts",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=26"
+    },
+    "pz-claim-support-question": {
+      "title": "Claim, Support, Question",
+      "framework": "Harvard Project Zero",
+      "code": "Thinking routine",
+      "locator": "Purpose · Reasoning with evidence",
+      "url": "https://pz.harvard.edu/resources/claim-support-question"
+    },
+    "eng4u-writing-2.6": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Writing 2.6",
+      "locator": "Printed p. 102 · Revision",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=103"
+    },
+    "eng4u-style": {
+      "title": "The Ontario Curriculum: English, 2007 Revised",
+      "framework": "Ontario ENG4U",
+      "code": "Reading and Literature Studies 2.3",
+      "locator": "Printed p. 98 · Elements of Style",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=99"
+    },
+    "eng4u-evaluation": {
+      "title": "The Ontario Curriculum: English, 2007 Revised",
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 1.3",
+      "locator": "Printed p. 105 · Evaluating Texts",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=106"
+    },
+    "chw3m-evidence": {
+      "title": "The Ontario Curriculum: Canadian and World Studies, 2015",
+      "framework": "Ontario CHW3M",
+      "code": "A1.4",
+      "locator": "Printed p. 320 · Interpret and analyse evidence and information",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/2015cws11and12.pdf#page=322"
+    }
+  },
+  "lessons": [
+    {
+      "id": 47,
+      "title": "Which comparison fits the evidence?",
+      "work": "A school clock",
+      "description": "Test a metaphor against an observation log, find its limit and revise it.",
+      "opening": "Read the fictional log and the two possible descriptions. Work through Questions 1 to 3 before opening the next day’s log.",
+      "beforeText": [
+        "A student checks the school wall clock against a correctly set phone. At 8:00, 8:20 and 8:40 they agree. At 9:00, the wall clock reads 9:07. At 9:20 it reads 9:15. At 9:40 the two agree again.",
+        "A reporter suggests two metaphors. A: The school clock is a weather forecast. B: The school clock is a tired runner."
+      ],
+      "revealTitle": "The next day’s log",
+      "revealText": [
+        "At 8:00 the clock is five minutes slow. At 8:20 it is five minutes fast. At 8:40 it is five minutes slow again. The caretaker says someone adjusted it between these readings, but the reporter has not seen anyone do that.",
+        "A second report says a cafeteria line is an escalator. Its own log shows the line moving quickly for five minutes, halting for two, then moving quickly again."
+      ],
+      "revealSources": [],
+      "teacherSources": [
+        {
+          "label": "TED-Ed design lineage: Jane Hirshfield, The art of the metaphor",
+          "url": "https://ed.ted.com/lessons/jane-hirshfield-the-art-of-the-metaphor"
+        },
+        {
+          "label": "TED-Ed terms for sharing animations and lesson pages",
+          "url": "https://help.ted.com/hc/en-us/articles/360005308974-General-TED-Ed-lessons-FAQ"
+        }
+      ],
+      "teacherNote": "The TED-Ed lesson uses metaphor to explain abstract meaning. This extension gives students an original fictional observation log and asks them to derive and test a prediction, then repair a misleading inference. It needs no animation or account. Look for a genuine limit rather than a fixed preference for either phrase.",
+      "searchTags": [
+        "Metaphor",
+        "Evidence",
+        "Revision"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Describe what changes in the wall clock and what stays the same in the first log. Identify at least two readings.",
+          "hint": "Keep the phone time and the face of the wall clock in separate columns.",
+          "successCriteria": [
+            "Compare at least two pairs of readings accurately.",
+            "Separate an observation from a proposed cause."
+          ],
+          "citations": [
+            {
+              "source": "pz-claim-support-question",
+              "fit": "Influence",
+              "rationale": "Specific observations become support the learner can test against a later interpretation."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": "What different behaviour does each metaphor lead a reader to expect? State one expectation per metaphor.",
+          "hint": "Imagine each object or person in an ordinary situation. Then state the narrowest pattern you are transferring to the clock.",
+          "successCriteria": [
+            "Separate the meanings implied by A and B.",
+            "Make a concrete prediction that could be checked against the log."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-style",
+              "fit": "Practice",
+              "rationale": "The learner explains how the choice of metaphor affects the meaning readers construct."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": "Which metaphor fits the first log better, if either? Use one observation for your choice and identify one misleading inference it could invite.",
+          "hint": "Look for a detail that distinguishes the two possible predictions.",
+          "successCriteria": [
+            "Make a qualified judgment supported by one reading.",
+            "Identify a specific implication the log leaves unsupported."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-style",
+              "fit": "Practice",
+              "rationale": "The comparison links wording to its effect and evaluates where it stops being a useful explanation."
+            },
+            {
+              "source": "pz-claim-support-question",
+              "fit": "Influence",
+              "rationale": "The first judgment includes evidence and an explicit remaining question."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "prompt": "Return to your first judgment and read the new log. Rewrite or qualify your original comparison and explain why. What remains uncertain about the caretaker’s account?",
+          "hint": "One part of the new account is a reading. Another part is a person’s explanation of it.",
+          "successCriteria": [
+            "Change the wording or defend keeping it with a new reading.",
+            "Distinguish the caretaker’s explanation from a directly checked cause."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-writing-2.6",
+              "fit": "Practice",
+              "rationale": "Revising the sentence tests how a wording change improves precision."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "prompt": "Test the escalator comparison against the cafeteria log. Keep it, qualify it or replace it. Explain the strongest prediction your choice makes.",
+          "hint": "Identify one match and one potential mismatch before deciding.",
+          "successCriteria": [
+            "Ground the judgment in the new log.",
+            "Specify what a reader could reasonably predict from the chosen version."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Practice",
+              "rationale": "The same checking method is transferred from the clock to a new text and evidence set."
+            }
+          ]
+        },
+        {
+          "id": "response",
+          "prompt": "In at least six complete sentences, use the clock and cafeteria examples to explain when a metaphor clarifies a claim and when it can mislead.",
+          "hint": "Give each example a detail, a plausible inference and a limit.",
+          "successCriteria": [
+            "Explain the useful implication and its limit in both cases.",
+            "Use evidence from both logs to defend a general principle."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-style",
+              "fit": "Practice",
+              "rationale": "The response connects comparisons across texts to their contribution to meaning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "title": "Does public compliance show agreement?",
+      "work": "Barbarians",
+      "description": "Compare two dramatized encounters and ask what publicly visible behaviour can show.",
+      "opening": "Use the first account as evidence about how a drama represents an encounter. Answer Questions 1 to 3, then open the later scene.",
+      "beforeText": [
+        "A Roman officer addresses a village in Latin. Members of the village ask what he is saying. Segestes translates key parts of the message. The officer announces a new governor and demands a payment valued in cattle or grain. He says the village has three days.",
+        "A villager questions whether the Romans can see how little there is to take. After the deadline is translated, another voice objects that the demand changes the terms of the earlier peace agreement."
+      ],
+      "primarySource": {
+        "label": "First encounter clip, tribute announcement",
+        "url": "https://www.youtube.com/watch?v=ojC-zTXSAsY"
+      },
+      "primarySourceAfterReveal": true,
+      "revealTitle": "The Romans return",
+      "revealText": [
+        "In a later encounter, the Romans have their eagle standard brought forward. The Roman demand includes a public gesture of submission. The village leader is told, through an interpreter, to kiss the eagle. People in the crowd kneel and are heard praising Rome.",
+        "These are separate encounters in the same television episode. This close reading can establish what the dramatization shows. Historical claims about the communities would need other evidence."
+      ],
+      "revealSources": [
+        {
+          "label": "Second encounter clip, return and submission",
+          "url": "https://www.youtube.com/watch?v=Hy2Rsk6HtJg"
+        },
+        {
+          "label": "Episode identification, Netflix",
+          "url": "https://www.netflix.com/title/81024039"
+        }
+      ],
+      "teacherSources": [
+        {
+          "label": "Episode caption record for verifying the sequence",
+          "url": "https://www.subtitlecat.com/subs/395/Barbarians.2020.S01E01.WEBRip.x264-ION10.html"
+        }
+      ],
+      "teacherNote": "Start with the first reading and reveal the second account after the first judgment. The prior media record identifies the tribute around 1:00–1:04 in the first upload, and the kneeling around 2:40 in the other. Browser playback of either upload is unverified. Keep a character’s reported agreement distinct from corroborated historical fact.",
+      "searchTags": [
+        "Power",
+        "Historical drama",
+        "Interpretation"
+      ],
+      "courses": [
+        "ENG4U",
+        "CHW3M",
+        "IB English A"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Who announces the demands, who relays the message and who challenges it? Give one detail for each role.",
+          "hint": "Label each line by its job in the encounter.",
+          "successCriteria": [
+            "Distinguish the officer, interpreter and one objector.",
+            "Support each role with a detail from the first account."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Practice",
+              "rationale": "Attributing messages establishes who voices each explicit claim in the dramatization."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": "How does the need for an interpreter change who can respond and when?",
+          "hint": "Track what the villagers hear before and after the translation.",
+          "successCriteria": [
+            "Identify one piece of information that reaches villagers through translation.",
+            "Explain one consequence for their ability to respond."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-2.2",
+              "fit": "Practice",
+              "rationale": "Explain how the sequence of speech and translation shapes the scene’s meaning."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": "What does the first encounter let you say about the villagers’ willingness to accept the demand? State what you would still need to know.",
+          "hint": "Separate what the officer can require from what a villager is heard saying.",
+          "successCriteria": [
+            "Use one attributed statement to support a qualified judgment.",
+            "Identify one fact that would strengthen or challenge that judgment."
+          ],
+          "citations": [
+            {
+              "source": "pz-claim-support-question",
+              "fit": "Influence",
+              "rationale": "Claim, evidence and an open question give the learner a testable first position."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "prompt": "Does the later display change your judgment? Use a detail from each encounter to compare allegiance with public compliance.",
+          "hint": "Compare who requested the public actions with what the actions looked like.",
+          "successCriteria": [
+            "Use evidence from both encounters.",
+            "Explain why a public act can support different claims about private motives."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Practice",
+              "rationale": "The learner interprets a spoken and a nonverbal message together."
+            },
+            {
+              "source": "chw3m-evidence",
+              "fit": "Practice",
+              "rationale": "Compare the evidence available in the two accounts and limit the resulting inference."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "prompt": "At a school assembly, everyone recites a pledge after being told recitation is compulsory. What further evidence could show how many agree with it?",
+          "hint": "Choose evidence whose answer can differ from what people say in the assembly.",
+          "successCriteria": [
+            "Identify one form of evidence about views beyond the public action.",
+            "Explain a limitation of the proposed evidence."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Practice",
+              "rationale": "The learner transfers the distinction between visible conduct and belief to a different setting."
+            }
+          ]
+        },
+        {
+          "id": "response",
+          "prompt": "In at least six complete sentences, argue what the two encounters do and do not establish about consent, and name one independent historical source that could test a related claim about Rome.",
+          "hint": "Organize the paragraph around the demand, the response and the missing evidence.",
+          "successCriteria": [
+            "Use a precise detail from each scene.",
+            "Keep the fictional evidence and the proposed historical evidence distinct."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-evaluation",
+              "fit": "Practice",
+              "rationale": "The learner evaluates the scope of two media passages as evidence for a claim."
+            },
+            {
+              "source": "chw3m-evidence",
+              "fit": "Practice",
+              "rationale": "The response proposes another type of inquiry evidence and states the present source limit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "title": "What changes when the circle stays the same?",
+      "work": "The Black Hole",
+      "description": "Infer the rule of an unusual object, then test how its meaning changes across a silent short.",
+      "opening": "Read the first two events in a silent short about an office worker. Write a provisional rule and interpretation before opening the ending.",
+      "beforeText": [
+        "At night, a tired worker uses a copier. It produces a sheet with a solid black circle. He puts a paper cup down on the circle and the cup drops through. The sheet still looks like flat paper.",
+        "At a vending machine he holds the sheet against the front, reaches through the circle and takes a snack. The circle looks the same as it did at the copier."
+      ],
+      "primarySource": {
+        "label": "The complete short, posted by co-director Phil Sansom",
+        "url": "https://vimeo.com/70751621"
+      },
+      "primarySourceAfterReveal": true,
+      "revealTitle": "The last use of the sheet",
+      "revealText": [
+        "The worker finds a safe. He fixes the paper to its door and takes out bundles of money. He pushes farther through the opening. The sheet falls to the floor while he is inside, leaving the safe closed.",
+        "The film repeats the same object through different situations. Use the three events to decide which difference matters for your interpretation."
+      ],
+      "teacherSources": [
+        {
+          "label": "FILTA teaching pack, sequence reference",
+          "url": "https://www.filta.org.uk/filta_resources/EFL/StudyPack_BlackHole.pdf#page=6"
+        }
+      ],
+      "teacherNote": "Use the two-stage text route or pause the film after the vending machine, before the safe. The co-director’s upload verifies the exact source but playback and timing remain untested in the school browser. Look for a testable rule, a reasoned reading of the repeated object and a distinction between cause and theme.",
+      "searchTags": [
+        "Film",
+        "Symbolism",
+        "Inference"
+      ],
+      "courses": [
+        "ENG4U",
+        "IB English A"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Give one observation from each of the first two events. Leave the reason for the events open.",
+          "hint": "Describe the object, the movement and what is visible afterward.",
+          "successCriteria": [
+            "Record a specific observable detail from each event.",
+            "Keep description distinct from an explanation of the circle."
+          ],
+          "citations": [
+            {
+              "source": "ncea-91107",
+              "fit": "Practice",
+              "rationale": "The two observations prepare an evidence-based reading of visual events."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": "Propose a rule that explains why both actions work. Give one prediction for a third test.",
+          "hint": "Notice what the two events have in common before looking at the result.",
+          "successCriteria": [
+            "State a single rule consistent with the cup and vending machine.",
+            "Make a concrete prediction the third test could contradict."
+          ],
+          "citations": [
+            {
+              "source": "pz-claim-support-question",
+              "fit": "Influence",
+              "rationale": "A provisional explanation is supported with two observations and opened to another test."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": "How does the worker’s relationship with the circle change from the first event to the second? Use one action in each.",
+          "hint": "Decide whether the circle changes, the worker’s use of it changes, or both.",
+          "successCriteria": [
+            "Use an action from both events to explain the shift.",
+            "Distinguish the object’s appearance or behaviour from the character’s intention."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-2.2",
+              "fit": "Practice",
+              "rationale": "The repeated image lets a learner explain how a film convention creates a shift in meaning."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "prompt": "Read the final event. Which part of your first explanation still holds? How does the ending change what the repeated circle might represent?",
+          "hint": "Test your rule in the moments before and after the sheet falls.",
+          "successCriteria": [
+            "Check the first rule against one specific final event.",
+            "Explain the change in interpretation while identifying what stays stable."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Practice",
+              "rationale": "Connect visible action to a qualified implied message."
+            },
+            {
+              "source": "ib-dp-b",
+              "fit": "Practice",
+              "rationale": "Trace how a recurring image shapes meaning as the context changes."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "prompt": "Imagine a version in which the worker leaves after the vending machine. Explain one reading that gains force and one that loses force.",
+          "hint": "Identify the exact information the shorter version would leave out.",
+          "successCriteria": [
+            "Connect the removed scene to two defensible effects on interpretation.",
+            "Keep the comparison grounded in footage that would remain or disappear."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Practice",
+              "rationale": "Apply the interpretation to a new edit and check which claim survives the change."
+            }
+          ]
+        },
+        {
+          "id": "response",
+          "prompt": "In at least six complete sentences, explain how one unchanging object can change meaning. Use observations from the copier, vending machine and safe, then say what the final event would leave unexplained by itself.",
+          "hint": "Give each event a job in your explanation instead of retelling them all.",
+          "successCriteria": [
+            "Build a single claim with all three linked details.",
+            "Separate the claim about the circle’s behaviour from the interpretation of its role."
+          ],
+          "citations": [
+            {
+              "source": "ib-dp-b",
+              "fit": "Practice",
+              "rationale": "An evidence-based reading explains how the repeated visual choice and its changing placement affect the whole film."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

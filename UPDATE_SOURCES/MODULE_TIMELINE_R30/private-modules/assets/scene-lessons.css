@@ -1,0 +1,9 @@
++.scene-actions { margin-block: 1rem 1.4rem; }
+.scene-prompt { margin-block: 0.9rem 1.35rem; }
+.scene-prompt > label { display: block; margin-bottom: 0.45rem; }
+.scene-prompt textarea { width: 100%; box-sizing: border-box; }
+.scene-url { overflow-wrap: anywhere; font-size: 0.85em; }
+.scene-teacher-access:not(:target) { display: none; }
+.scene-assessment { list-style-position: outside; }
+.scene-assessment > li { margin-block: 1rem; }
+.scene-assessment > li::marker { content: ""; }

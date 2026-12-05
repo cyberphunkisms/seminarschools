@@ -1,0 +1,1763 @@
+{
+  "scope": "/tmp/ss_qr_20261130/private-builder-check",
+  "pdf_occurrences": 48,
+  "distinct_pdf_bytes": 48,
+  "render_dpi": 150,
+  "physical_print_scan_verified": false,
+  "counts": {
+    "verified-digital": 48,
+    "failed": 0,
+    "inaccessible": 0
+  },
+  "items": [
+    {
+      "path": "10/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/10/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "67579a49c046bb68c66ac38af088a28e4b5c1f734f630b040a5f355eea47ff4c",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/10/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/10/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "10/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/10/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "af5f1c03acf292edc0dbd68adcade1b0facc78ce8a0b94f1d6014f9691b770f0",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/10/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/10/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "10/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/10/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "0880ea927de21c9f112b3f62b544616555d54c3d95b85f80c24a1749c59287dc",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/10/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/10/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/10/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "11/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/11/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "6dcb7fb6e6be913882717f5f3e82d839360c93c13cce9a5fcd1183d88eb70440",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/11/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/11/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "11/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/11/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "7a12e108e5da1f81d0fa93f7f0fdc182d9388017051e9aac47ca6834d9810d8a",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/11/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/11/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "11/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/11/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "d2c2bd9fa59d4f19a893186172f6238466643ef08d037e471fd4a1d390388a85",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/11/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/11/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/11/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "12/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/12/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "bc4d5ec27efd3a4d89b91a49e78f939fff51d4bc31aeac4c084e8c4beb9f1b02",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/12/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/12/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "12/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/12/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "12a9e60737921dfbae637cd926eec34f1bf1bf1e38acb1c2ec054e930c46a213",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/12/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/12/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "12/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/12/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "84166d9e8710e8c6eb39994472b109b57f23af104f6a9a7bfdd3e24ec5737d15",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/12/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/12/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/12/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "13/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/13/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "cf8112dae5befe97ac6cd4d954d74abe425e789ad3343916bc4239432c0babe9",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/13/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/13/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "13/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/13/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "ccba55837103016e750e2ab23eedf4480777b8ad035cdb00f90f58f817df342a",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/13/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/13/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "13/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/13/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "1beb315cf598b81039d3f0f8b352e6af781b6095e7bac0ec80ccd1856b01f71d",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/13/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/13/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "14/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/14/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "4aa8544a22b2f84ddd8ad33d7a10ec5a74c861c908524a45ba7e76c994facb11",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/14/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/14/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "14/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/14/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "e295906118c00a7b16dc73ecec2c24f87904c1c8e7b52ed576ea9e2db4a102df",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/14/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/14/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "14/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/14/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "183e88850463aaf919a526f2dceaffa4cfd198eb8b53dd947b06d7d51fd0ab57",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/14/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/14/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "15/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/15/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "440a1060b33f480533e792b93f9b5de982f72ac50029997022104cc3afcf5b99",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/15/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/15/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "15/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/15/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "4895942b58c1af783bcc85c0321eaea3440f95eacad07b426ddb32a47587cac6",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/15/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/15/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "15/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/15/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "027d47f5766b25e7c0b734343378452de9fb456f0635fc1332663bcb26ec0087",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/15/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/15/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/15/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "16/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/16/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "3fa8ce6df1def6a083b005bf55ad8b9a39b3885ee51fead083b7c9e1b8571ff5",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/16/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/16/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "16/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/16/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "09ed063eb7feb3d15093ac9dfe9317a1c825d4176eb693c14a3679e2e4764d71",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/16/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/16/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "16/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/16/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "d04535985f7416ca9ece6649b7921aa515b480de1853470ca2db87f002017268",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/16/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/16/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/16/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "17/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/17/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "e3b3f713cf6075977ab79e491bc1b5150b2fb47991a53a8db04769f3f2f11cbd",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/17/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/17/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "17/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/17/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "8054e82676d6270293cad73daee2ed79a2cdaeb8b7a038eea1aaea2b7fdd23a6",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/17/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/17/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "17/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/17/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "18385f12dab047a415f299a95e0d0e9d34c967943b3dc03caec2b7cf44ee4e5b",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/17/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/17/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/17/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "2/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/2/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "8bb29b6ab6e2978f20d116c4de7f04d90b33bde078abf32893bd93918808a8ba",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/2/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/2/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "2/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/2/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "fc6a1ca3beffedf1021f5a91cc6509fe3cbfea91a3072bd678867794bba36024",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/2/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/2/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "2/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/2/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "623b7263f2caebbf0c4d32916aeb6f3788b622f6df4844852a579222c2f396b3",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/2/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/2/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "3/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/3/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "283f4aa7001d01673efe426f5a6c6d1d23b9b6673877c4f2a0980e1790de9112",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/3/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/3/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "3/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/3/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "f169c4c2c32e67c1516f282af315823697b9916eb85aff27e24512e17194dfae",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/3/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/3/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "3/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/3/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "2afe2851d8c45b93f569e15b6b12736d12371ca2e38f16b06f2e467518eb386b",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/3/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/3/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "4/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/4/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "09974a9837e87fd233bf7e321463cb9e16e4b1c1b7a51d093d2ec4b0e2bb2590",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/4/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/4/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "4/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/4/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "c23f0ad88f717bc4423881a742c46078e36f0614f0841f7c03050069c0b9a45c",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/4/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/4/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "4/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/4/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "f7712c28be726e0dcaaa6f276c5a6841e558505554e5896b67308b19931767bc",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/4/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/4/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "5/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/5/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "405d986a775bd454f06fd05b2c3bf3a9488e0bd0edd1f2f4c02b8d8384635440",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/5/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/5/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "5/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/5/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "4ea95cf24435a59eef2e1930b8e6bb0fc65699a4bfa75d9d9d78f380d64adc55",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/5/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/5/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "5/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/5/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "07d8a14f5f8da9bbe5b976513a44008059ed6681ccd242272b91c43b4373ed9d",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/5/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/5/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "6/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/6/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "f0bb18f6f32c4b912931c56c7279339bc76be2c55beb8d3d958c784265d51b5a",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/6/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/6/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "6/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/6/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "f23554d65fcf03f795d9a442b54a70005a74b93392795cb872d1c2f7177c30a9",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/6/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/6/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/6/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "6/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/6/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "ee1346050249e269f474eaaffb3f7cd9725a9cecff6877daf62862b0ce513857",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/6/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/6/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/6/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "7/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/7/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "9af5c66e9a518e7b8e2699ce19b7b525399d993eddd14318ddb36c9c28c4ba48",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/7/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/7/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/7/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "7/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/7/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "8e844c2a0accfc658c8341a7ace525cb976400a2e55ae92da8e405c377879654",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/7/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/7/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/7/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "7/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/7/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "febb08ab51d6842d739bf836a4c2db844a0332c8eab65835c6a69a2e7936763c",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/7/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/7/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/7/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "8/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/8/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "514c179539e9751b44c7bb1aa38ba1af9e31274f5e68fbd14a86e6b95550ffb6",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/8/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/8/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "8/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/8/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "fbd668917a9a7d9f24028cbfe12fdf3b3eab7b98dffe39613503136816c574c2",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/8/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/8/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/8/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "8/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/8/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "9bd5dd4c5c55f6ce4206f90d53512ff2a1e4b96ee8ac044330ad3e57aef7a63d",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/8/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/8/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/8/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "9/lesson.pdf",
+      "expected_destination": "https://seminarschools.com/modules/9/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "2dcddcc04244183deebf2aa58d246514429699e5878ce2041507e633a8d529dd",
+      "pages": 2,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/9/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/9/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "9/teacher.pdf",
+      "expected_destination": "https://seminarschools.com/modules/9/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "d8780c5b54b10554d40ad7bef16f44ff19dd9f842dd6548169cf5958c928f71d",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/9/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/9/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/9/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    },
+    {
+      "path": "9/worksheet.pdf",
+      "expected_destination": "https://seminarschools.com/modules/9/",
+      "status": "verified-digital",
+      "errors": [],
+      "sha256": "06502ad333f78ef26475b77fb41dbfe288f25f07099fb0e5040728e3ad9afd70",
+      "pages": 3,
+      "codes": [
+        {
+          "page": 1,
+          "value": "https://seminarschools.com/modules/9/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 2,
+          "value": "https://seminarschools.com/modules/9/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        },
+        {
+          "page": 3,
+          "value": "https://seminarschools.com/modules/9/",
+          "rect": [
+            519.36,
+            717.6,
+            562.56,
+            760.32
+          ],
+          "role": "project"
+        }
+      ],
+      "render_dpi": 150
+    }
+  ]
+}

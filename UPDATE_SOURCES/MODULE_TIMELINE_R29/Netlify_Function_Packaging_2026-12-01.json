@@ -1,0 +1,15 @@
+{
+  "function_runtime": "nodejs24.x",
+  "function_api_version": 2,
+  "bundler": "nft",
+  "route_patterns": [
+    "/modules",
+    "/modules/*"
+  ],
+  "encrypted_bundle_present": true,
+  "private_plaintext_in_function_bundle": false,
+  "encrypted_bytes": 18067749,
+  "packaged_handler_assets_matched": 251,
+  "local_function_zip_sha256": "1e14dfa7c8a61178e5d0ad399ddc5e1cbed66d4cce0430bf0d23641061cae4ca",
+  "production_deployed": false
+}

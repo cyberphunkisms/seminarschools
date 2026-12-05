@@ -1,0 +1,756 @@
+{
+  "release": "seminar-schools-r45-2026-12-03",
+  "count": 105,
+  "categories": {
+    "teaching": 26,
+    "games": 14,
+    "research": 30,
+    "books": 23,
+    "tools": 5,
+    "programmes": 5,
+    "about": 2
+  },
+  "status": {
+    "available": 35,
+    "reference": 30,
+    "in-development": 38,
+    "trial": 2
+  },
+  "projects": [
+    {
+      "id": "teacher-resources",
+      "category": "teaching",
+      "title": "Teacher Resources",
+      "status": "available",
+      "route": "/teacherresources/"
+    },
+    {
+      "id": "ai-teacher-resources",
+      "category": "teaching",
+      "title": "AI Teacher Resources",
+      "status": "available",
+      "route": "/aitr/"
+    },
+    {
+      "id": "learning-modules",
+      "category": "teaching",
+      "title": "Learning Modules",
+      "status": "available",
+      "route": "/modules/"
+    },
+    {
+      "id": "module-timeline",
+      "category": "teaching",
+      "title": "Module Timeline",
+      "status": "available",
+      "route": "/moduletimeline/"
+    },
+    {
+      "id": "seminar-schools-comprehensive-rubric",
+      "category": "teaching",
+      "title": "Seminar Schools’ Comprehensive Rubric",
+      "status": "available",
+      "route": "/projects/teaching/seminar-schools-comprehensive-rubric/"
+    },
+    {
+      "id": "bookworm-burrows-pedagogical-rubric",
+      "category": "teaching",
+      "title": "Bookworm Burrows Pedagogical Rubric*",
+      "status": "available",
+      "route": "/projects/teaching/bookworm-burrows-pedagogical-rubric/"
+    },
+    {
+      "id": "the-grammar-logic",
+      "category": "teaching",
+      "title": "The Grammar Logic",
+      "status": "available",
+      "route": "/grammarlogic/"
+    },
+    {
+      "id": "english-grammar-vocabulary",
+      "category": "teaching",
+      "title": "English Grammar and Vocabulary",
+      "status": "available",
+      "route": "/teacherresources/english-grammar-vocabulary/"
+    },
+    {
+      "id": "english-grammar-in-context",
+      "category": "teaching",
+      "title": "English Grammar in Context",
+      "status": "available",
+      "route": "/projects/teaching/english-grammar-in-context/"
+    },
+    {
+      "id": "the-grammar-logic-2",
+      "category": "teaching",
+      "title": "The Grammar Logic 2",
+      "status": "available",
+      "route": "/projects/teaching/the-grammar-logic-2/"
+    },
+    {
+      "id": "esl-grammar-worksheet-progression",
+      "category": "teaching",
+      "title": "Grammar Pack and Beginner–C2 Worksheet Progression",
+      "status": "reference",
+      "route": "/projects/teaching/esl-grammar-worksheet-progression/"
+    },
+    {
+      "id": "student-grammar-practice",
+      "category": "teaching",
+      "title": "Student Grammar Practice",
+      "status": "available",
+      "route": "/projects/teaching/student-grammar-practice/"
+    },
+    {
+      "id": "esl-worksheet-collection",
+      "category": "teaching",
+      "title": "ESL Worksheet Collection",
+      "status": "reference",
+      "route": "/projects/teaching/esl-worksheet-collection/"
+    },
+    {
+      "id": "english-language-arts-grades-2-3",
+      "category": "teaching",
+      "title": "English Language Arts Grades 2 and 3",
+      "status": "available",
+      "route": "/projects/teaching/english-language-arts-grades-2-3/"
+    },
+    {
+      "id": "english-language-arts-grades-4-6",
+      "category": "teaching",
+      "title": "English Language Arts Grades 4 to 6",
+      "status": "available",
+      "route": "/projects/teaching/english-language-arts-grades-4-6/"
+    },
+    {
+      "id": "rikki-tikki-tavi",
+      "category": "teaching",
+      "title": "Rikki-Tikki-Tavi",
+      "status": "available",
+      "route": "/projects/teaching/rikki-tikki-tavi/"
+    },
+    {
+      "id": "great-speeches-in-the-seminar",
+      "category": "teaching",
+      "title": "Great Speeches in the Seminar",
+      "status": "in-development",
+      "route": "/projects/teaching/great-speeches-in-the-seminar/"
+    },
+    {
+      "id": "rhetorical-devices-modern-speeches",
+      "category": "teaching",
+      "title": "Rhetorical Devices for Modern Speeches",
+      "status": "available",
+      "route": "/projects/teaching/rhetorical-devices-modern-speeches/"
+    },
+    {
+      "id": "public-speaking-ted-style",
+      "category": "teaching",
+      "title": "Public Speaking and TED-Style Course",
+      "status": "available",
+      "route": "/projects/teaching/public-speaking-ted-style/"
+    },
+    {
+      "id": "ielts-band-guide",
+      "category": "teaching",
+      "title": "IELTS Evidence Guide and Assessment Rubric",
+      "status": "available",
+      "route": "/teacherresources/ieltsrubric/"
+    },
+    {
+      "id": "mindset-ielts-2",
+      "category": "teaching",
+      "title": "Mindset IELTS Level 2 Study Sequence",
+      "status": "reference",
+      "route": "/projects/teaching/mindset-ielts-2/"
+    },
+    {
+      "id": "drama-improv-ages-6-8",
+      "category": "teaching",
+      "title": "Drama and Improv for Ages 6 to 8",
+      "status": "available",
+      "route": "/projects/teaching/drama-improv-ages-6-8/"
+    },
+    {
+      "id": "pigeon-monologues",
+      "category": "teaching",
+      "title": "Pigeon Monologues",
+      "status": "reference",
+      "route": "/teacherresources/ela/ela-inst-guides/pigeon-monologues-modular-color-and-black-and-white-performance-scripts-9f3fceea/"
+    },
+    {
+      "id": "writing-contest-prompt-directory",
+      "category": "teaching",
+      "title": "Writing Contest Prompt Directory",
+      "status": "available",
+      "route": "/projects/teaching/writing-contest-prompt-directory/"
+    },
+    {
+      "id": "jamie-oliver-media-literacy",
+      "category": "teaching",
+      "title": "Jamie Oliver Media Literacy Sequence",
+      "status": "in-development",
+      "route": "/projects/teaching/jamie-oliver-media-literacy/"
+    },
+    {
+      "id": "teaching-with-games",
+      "category": "teaching",
+      "title": "Teaching with Games",
+      "status": "available",
+      "route": "/projects/teaching/teaching-with-games/"
+    },
+    {
+      "id": "bookworm-burrows",
+      "category": "games",
+      "title": "Bookworm Burrows",
+      "status": "available",
+      "route": "/bb/"
+    },
+    {
+      "id": "polymythdnd",
+      "category": "games",
+      "title": "Polymythdnd",
+      "status": "reference",
+      "route": "/polymyth/polymythdnd/"
+    },
+    {
+      "id": "studio-qibla",
+      "category": "games",
+      "title": "Studio Qibla",
+      "status": "available",
+      "route": "/campaigns/studio-qibla/"
+    },
+    {
+      "id": "archipelagos",
+      "category": "games",
+      "title": "Archipelagos",
+      "status": "available",
+      "route": "/Archipelagos/"
+    },
+    {
+      "id": "dominus-mundi",
+      "category": "games",
+      "title": "Dominium Mundi",
+      "status": "trial",
+      "route": "/dominusmundi/"
+    },
+    {
+      "id": "scramble-for-africa",
+      "category": "games",
+      "title": "Scramble for Africa",
+      "status": "in-development",
+      "route": "/games/scramble-for-africa/"
+    },
+    {
+      "id": "denote",
+      "category": "games",
+      "title": "DENOTE",
+      "status": "available",
+      "route": "/aitr/#denote"
+    },
+    {
+      "id": "monster-battle",
+      "category": "games",
+      "title": "Monster Battle",
+      "status": "available",
+      "route": "/aitr/#monster-battle"
+    },
+    {
+      "id": "kingdom-builders",
+      "category": "games",
+      "title": "Kingdom Builders",
+      "status": "in-development",
+      "route": "/projects/games/kingdom-builders/"
+    },
+    {
+      "id": "word-tennis",
+      "category": "games",
+      "title": "Word Tennis",
+      "status": "in-development",
+      "route": "/projects/games/word-tennis/"
+    },
+    {
+      "id": "word-flooding",
+      "category": "games",
+      "title": "Word Flooding",
+      "status": "in-development",
+      "route": "/projects/games/word-flooding/"
+    },
+    {
+      "id": "paraphrase-battle",
+      "category": "games",
+      "title": "Paraphrase Battle / Challenge",
+      "status": "in-development",
+      "route": "/projects/games/paraphrase-battle/"
+    },
+    {
+      "id": "value-auction",
+      "category": "games",
+      "title": "Value Auction",
+      "status": "in-development",
+      "route": "/projects/games/value-auction/"
+    },
+    {
+      "id": "mun-with-ai",
+      "category": "games",
+      "title": "Model United Nations with AI",
+      "status": "in-development",
+      "route": "/projects/games/mun-with-ai/"
+    },
+    {
+      "id": "research-reading-guide",
+      "category": "research",
+      "title": "Find a research starting point",
+      "status": "reference",
+      "route": "/projects/research/research-reading-guide/"
+    },
+    {
+      "id": "polymorphousmythology",
+      "category": "research",
+      "title": "Polymorphousmythology",
+      "status": "reference",
+      "route": "/polymyth/"
+    },
+    {
+      "id": "polymythpersonalitytest",
+      "category": "research",
+      "title": "Polymythpersonalitytest",
+      "status": "trial",
+      "route": "/polymythpersonalitytest/"
+    },
+    {
+      "id": "methodologylist",
+      "category": "research",
+      "title": "Methodologylist",
+      "status": "reference",
+      "route": "/polymyth/methodologylist/"
+    },
+    {
+      "id": "polymyth-concordance",
+      "category": "research",
+      "title": "Polymyth Concordance",
+      "status": "reference",
+      "route": "/polymyth/concordance/"
+    },
+    {
+      "id": "gorgonification",
+      "category": "research",
+      "title": "Gorgonification",
+      "status": "reference",
+      "route": "/polymyth/methodologylist/gorgonification/"
+    },
+    {
+      "id": "degorgonification",
+      "category": "research",
+      "title": "Degorgonification",
+      "status": "reference",
+      "route": "/polymyth/methodologylist/degorgonification/"
+    },
+    {
+      "id": "idiomary",
+      "category": "research",
+      "title": "Idiomary",
+      "status": "reference",
+      "route": "/polymyth/methodologylist/idiomary/"
+    },
+    {
+      "id": "polycognate",
+      "category": "research",
+      "title": "Polycognate",
+      "status": "reference",
+      "route": "/polymyth/methodologylist/polycognate/"
+    },
+    {
+      "id": "sabachtan-gnosticism",
+      "category": "research",
+      "title": "Sabachtan Gnosticism",
+      "status": "reference",
+      "route": "/polymyth/methodologylist/sabachtan/"
+    },
+    {
+      "id": "rainbowsol",
+      "category": "research",
+      "title": "Rainbowsol",
+      "status": "reference",
+      "route": "/polymyth/methodologylist/rainbowsol/"
+    },
+    {
+      "id": "contentinternet",
+      "category": "research",
+      "title": "Contentinternet",
+      "status": "in-development",
+      "route": "/projects/research/contentinternet/"
+    },
+    {
+      "id": "mephistodata-method",
+      "category": "research",
+      "title": "Mephistodata",
+      "status": "reference",
+      "route": "/projects/research/mephistodata-method/"
+    },
+    {
+      "id": "polymyth-coherence",
+      "category": "research",
+      "title": "Polymyth Coherence",
+      "status": "available",
+      "route": "/polymyth/coherence/"
+    },
+    {
+      "id": "coherence-development",
+      "category": "research",
+      "title": "Polymyth Coherence development",
+      "status": "reference",
+      "route": "/projects/research/coherence-development/"
+    },
+    {
+      "id": "integrated-methodological-synthesis",
+      "category": "research",
+      "title": "Integrated Methodological Synthesis",
+      "status": "in-development",
+      "route": "/projects/research/integrated-methodological-synthesis/"
+    },
+    {
+      "id": "synopsis",
+      "category": "research",
+      "title": "Synopsis",
+      "status": "reference",
+      "route": "/projects/research/synopsis/"
+    },
+    {
+      "id": "aa",
+      "category": "research",
+      "title": "AA*",
+      "status": "reference",
+      "route": "/aa/"
+    },
+    {
+      "id": "polymyth-commons",
+      "category": "research",
+      "title": "Polymyth Commons",
+      "status": "reference",
+      "route": "/polymythcommons/"
+    },
+    {
+      "id": "polymythlib",
+      "category": "research",
+      "title": "Polymythlib",
+      "status": "reference",
+      "route": "/polymythlib/"
+    },
+    {
+      "id": "jesus-research",
+      "category": "research",
+      "title": "Jesus research",
+      "status": "in-development",
+      "route": "/projects/research/jesus-research/"
+    },
+    {
+      "id": "medusa-research",
+      "category": "research",
+      "title": "Medusa and Gorgon Wars research",
+      "status": "in-development",
+      "route": "/projects/research/medusa-research/"
+    },
+    {
+      "id": "language-and-comparison",
+      "category": "research",
+      "title": "Language and comparison",
+      "status": "in-development",
+      "route": "/projects/research/language-and-comparison/"
+    },
+    {
+      "id": "human-bottlenecks",
+      "category": "research",
+      "title": "Human Bottlenecks",
+      "status": "in-development",
+      "route": "/projects/research/human-bottlenecks/"
+    },
+    {
+      "id": "historical-research",
+      "category": "research",
+      "title": "Historical research and interactives",
+      "status": "in-development",
+      "route": "/projects/research/historical-research/"
+    },
+    {
+      "id": "polymyth-in-the-wild",
+      "category": "research",
+      "title": "Polymyth in the Wild",
+      "status": "reference",
+      "route": "/polymyth/alwaysalready/"
+    },
+    {
+      "id": "film-and-case-research",
+      "category": "research",
+      "title": "Film and case research",
+      "status": "in-development",
+      "route": "/projects/research/film-and-case-research/"
+    },
+    {
+      "id": "nutrition",
+      "category": "research",
+      "title": "Nutrition",
+      "status": "reference",
+      "route": "/nutrition/"
+    },
+    {
+      "id": "critical-research-archives",
+      "category": "research",
+      "title": "Critical research archives",
+      "status": "reference",
+      "route": "/projects/research/critical-research-archives/"
+    },
+    {
+      "id": "research-in-development",
+      "category": "research",
+      "title": "Research in development",
+      "status": "in-development",
+      "route": "/projects/research/research-in-development/"
+    },
+    {
+      "id": "public-reading",
+      "category": "books",
+      "title": "Read the public collections",
+      "status": "reference",
+      "route": "/projects/books/public-reading/"
+    },
+    {
+      "id": "devils-notebook",
+      "category": "books",
+      "title": "The Devil’s Notebook",
+      "status": "reference",
+      "route": "/polymyth/devils-notebook/"
+    },
+    {
+      "id": "carrying-over-the-burdens-of-trace",
+      "category": "books",
+      "title": "Carrying Over the Burdens of Trace",
+      "status": "reference",
+      "route": "/polymyth/trace/"
+    },
+    {
+      "id": "philosophers-stone",
+      "category": "books",
+      "title": "The Philosopher’s Stone as an Apeirogonal Ouroboros",
+      "status": "in-development",
+      "route": "/projects/books/philosophers-stone/"
+    },
+    {
+      "id": "stone-studies",
+      "category": "books",
+      "title": "Studies for the Philosopher’s Stone",
+      "status": "in-development",
+      "route": "/projects/books/stone-studies/"
+    },
+    {
+      "id": "why-medusa-cannot-be-reclaimed",
+      "category": "books",
+      "title": "Why Medusa Cannot Be Reclaimed",
+      "status": "in-development",
+      "route": "/projects/books/why-medusa-cannot-be-reclaimed/"
+    },
+    {
+      "id": "knowledge-without-conditions",
+      "category": "books",
+      "title": "Knowledge Without Conditions",
+      "status": "in-development",
+      "route": "/projects/books/knowledge-without-conditions/"
+    },
+    {
+      "id": "hivemindidioms-book",
+      "category": "books",
+      "title": "Hivemindidioms",
+      "status": "in-development",
+      "route": "/projects/books/hivemindidioms-book/"
+    },
+    {
+      "id": "diploma-mill-book",
+      "category": "books",
+      "title": "Diploma-mill book",
+      "status": "in-development",
+      "route": "/projects/books/diploma-mill-book/"
+    },
+    {
+      "id": "jesters-clowns-comedians",
+      "category": "books",
+      "title": "Jesters / Clowns / Comedians",
+      "status": "in-development",
+      "route": "/projects/books/jesters-clowns-comedians/"
+    },
+    {
+      "id": "towers",
+      "category": "books",
+      "title": "Towers",
+      "status": "in-development",
+      "route": "/projects/books/towers/"
+    },
+    {
+      "id": "canons",
+      "category": "books",
+      "title": "Canons",
+      "status": "in-development",
+      "route": "/projects/books/canons/"
+    },
+    {
+      "id": "worms-snakes-dragons",
+      "category": "books",
+      "title": "Worms / Snakes / Dragons",
+      "status": "in-development",
+      "route": "/projects/books/worms-snakes-dragons/"
+    },
+    {
+      "id": "rainbows",
+      "category": "books",
+      "title": "Rainbows",
+      "status": "in-development",
+      "route": "/projects/books/rainbows/"
+    },
+    {
+      "id": "gorgons-first-subject",
+      "category": "books",
+      "title": "The Gorgon’s First Subject",
+      "status": "in-development",
+      "route": "/projects/books/gorgons-first-subject/"
+    },
+    {
+      "id": "be-kind-while-we-exploit-you",
+      "category": "books",
+      "title": "Be Kind While We Exploit You",
+      "status": "in-development",
+      "route": "/projects/books/be-kind-while-we-exploit-you/"
+    },
+    {
+      "id": "struggle-to-control-ai",
+      "category": "books",
+      "title": "The Struggle to Control AI",
+      "status": "in-development",
+      "route": "/projects/books/struggle-to-control-ai/"
+    },
+    {
+      "id": "canada-wildfire-crisis",
+      "category": "books",
+      "title": "We Are Responsible for Canada’s Wildfire Crisis",
+      "status": "in-development",
+      "route": "/projects/books/canada-wildfire-crisis/"
+    },
+    {
+      "id": "carried-across-spoken-forth",
+      "category": "books",
+      "title": "Carried Across, Spoken Forth",
+      "status": "in-development",
+      "route": "/projects/books/carried-across-spoken-forth/"
+    },
+    {
+      "id": "writing-in-development",
+      "category": "books",
+      "title": "Writing in development",
+      "status": "in-development",
+      "route": "/projects/books/writing-in-development/"
+    },
+    {
+      "id": "devils-diary",
+      "category": "books",
+      "title": "Devil’s Diary",
+      "status": "available",
+      "route": "/polymyth/devilsdiary/"
+    },
+    {
+      "id": "florilegium",
+      "category": "books",
+      "title": "Florilegium",
+      "status": "available",
+      "route": "/florilegium/"
+    },
+    {
+      "id": "marginalia",
+      "category": "books",
+      "title": "Marginalia",
+      "status": "available",
+      "route": "/marginalia/"
+    },
+    {
+      "id": "etymological-fallacy-ironmanner",
+      "category": "tools",
+      "title": "Etymological Fallacy Ironmanner",
+      "status": "in-development",
+      "route": "/projects/tools/etymological-fallacy-ironmanner/"
+    },
+    {
+      "id": "rune-photo-scraper",
+      "category": "tools",
+      "title": "Rune Photo Scraper",
+      "status": "reference",
+      "route": "/projects/tools/rune-photo-scraper/"
+    },
+    {
+      "id": "rune-photo-gallery",
+      "category": "tools",
+      "title": "Rune Photo Gallery",
+      "status": "available",
+      "route": "/projects/tools/rune-photo-gallery/"
+    },
+    {
+      "id": "book-collector",
+      "category": "tools",
+      "title": "Book Collector",
+      "status": "reference",
+      "route": "/projects/tools/book-collector/"
+    },
+    {
+      "id": "ultimate-safe-cleaner",
+      "category": "tools",
+      "title": "Ultimate Safe Cleaner",
+      "status": "reference",
+      "route": "/projects/tools/ultimate-safe-cleaner/"
+    },
+    {
+      "id": "leizu-academy",
+      "category": "programmes",
+      "title": "Leizu Academy",
+      "status": "available",
+      "route": "/leizu/"
+    },
+    {
+      "id": "the-agora",
+      "category": "programmes",
+      "title": "The Agora",
+      "status": "available",
+      "route": "/agora/"
+    },
+    {
+      "id": "sabachtan-seminar",
+      "category": "programmes",
+      "title": "Sabachtan Seminar",
+      "status": "in-development",
+      "route": "/agora/#sabachtan"
+    },
+    {
+      "id": "ohm-dome",
+      "category": "programmes",
+      "title": "Ohm Dome",
+      "status": "in-development",
+      "route": "/ohm-dome/"
+    },
+    {
+      "id": "polymythcal",
+      "category": "programmes",
+      "title": "Polymythcal",
+      "status": "available",
+      "route": "/polymythseminars/"
+    },
+    {
+      "id": "about-seminar-schools",
+      "category": "about",
+      "title": "About Seminar Schools",
+      "status": "available",
+      "route": "/about/"
+    },
+    {
+      "id": "saul-nassau-cv",
+      "category": "about",
+      "title": "Saul Karim Nassau’s CV and teaching portfolio",
+      "status": "available",
+      "route": "/saul/"
+    }
+  ]
+}

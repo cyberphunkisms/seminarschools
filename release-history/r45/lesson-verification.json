@@ -1,0 +1,68 @@
+{
+  "revamp": {
+    "source_sha256": "26d489ead37a60b1b4961e847ae69cb9d416b8395934857e78dd1c470036744a",
+    "package_files_verified_excluding_own_manifest": 710,
+    "R42_install_records": 661,
+    "revision_install_records": 672,
+    "new_install_paths": 11,
+    "missing_install_paths": 0,
+    "original_install_hash_exceptions_explained": [
+      "CONTENT_SHA256.json",
+      "private-modules/1/index.html",
+      "private-modules/1/teacher.html",
+      "private-modules/index.html"
+    ],
+    "protected_files_after_targeted_fix": 470,
+    "active_pdf_changes_since_revamp": [
+      "private-modules/43/teacher.pdf"
+    ]
+  },
+  "numbered_lessons": 67,
+  "numbered_PDFs": 201,
+  "numbered_PDF_pages": 1380,
+  "subject_indexes": 13,
+  "named_routes": 85,
+  "gleaners_teacher_pdf": {
+    "pages": 6,
+    "source_and_current_tag_graph_and_links_agree": true,
+    "changed_decoded_content_streams": [
+      29
+    ],
+    "changed_raster_region_at_144dpi": {
+      "5": [
+        123,
+        608,
+        1131,
+        658
+      ]
+    },
+    "scannable_profiles_per_page": 3,
+    "destination": "https://seminarschools.com/modules/43/",
+    "student_lesson_and_worksheet_identical_to_revamp": true
+  },
+  "active_content_checksums_verified": 833,
+  "local_rehearsal": [
+    "Sealed 470 private files (22837874 encrypted bytes).",
+    "Verified 67 numbered modules with separate anonymous, class and teacher sessions.",
+    "Verified 85 semantic routes, 13 subject indexes, 67 numeric targets, teacher access, the timeline, the TED playlist and original export QR destinations.",
+    "Verified deferred context for 24 timeline anchors; Ran and Denote retained.",
+    "All nine companion assets and the corrected Gleaners teacher PDF passed three-role access and exact-content checks."
+  ],
+  "source_changes_within_module": {
+    "ALIGNED_PILOTS/print/43-teacher.html": "a46f8d18e6932d2840771f6c74938dfba75f52046b61050bd3222150fda9af7a",
+    "CONTENT_SHA256.json": "3cae327f10e9560f1203a3da79c00373626b8baa309cb5c07bffd909e53b3c27",
+    "RESEARCH/course-coverage/R30_Curriculum_and_Lesson_Audit.md": "0fa8407f55cda3b72dbdfd872dfe8c7590dbd23d6970cb6bf2f81d0ef8f0f483",
+    "RESEARCH/course-coverage/r30-audit-summary.json": "8b0f19e5672530d5a1205041ac74fc53f5119c32c995d4ce7d615c42f8205e1c",
+    "RESEARCH/course-coverage/r30-item-crosswalk.csv": "cfb0551577681fe2b5633572e62d5950fadda11d680f32d2f7eafa95a178dd84",
+    "RESEARCH/course-coverage/r30-item-evidence.json": "e7759b65184bbd9afd314a7e901d7b95e23a14c62e0d112424bcf864b16cbba1",
+    "private-modules/43/index.html": "74a97458c55b8fb97529c23fa9a260daa8cd5db4f33ffd571fbdcb66b6a809f8",
+    "private-modules/43/teacher.html": "795dfbe9db81fdf3ca2a7ef80e24b67bcf6ca1d32edc52dec58ecd4f0392de18",
+    "private-modules/43/teacher.pdf": "6b91bd6467678e7fc136cc59699edf0d9016547d1df861e81732a48cc6c04c64"
+  },
+  "teaching_paths": [
+    "Who gets to speak for others?",
+    "What makes a claim stronger?",
+    "What does the cut let you see?",
+    "How does a pitch make its case?"
+  ]
+}

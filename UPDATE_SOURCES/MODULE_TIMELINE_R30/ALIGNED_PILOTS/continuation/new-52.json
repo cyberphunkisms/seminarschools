@@ -1,0 +1,223 @@
+{
+  "sources": {
+    "eng4u-media-1.2": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 1.2",
+      "locator": "Printed p. 105 · Interpreting Messages",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=106"
+    },
+    "eng4u-media-2.2": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Media Studies 2.2",
+      "locator": "Printed p. 106 · Conventions and Techniques",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=107"
+    },
+    "eng4u-writing-2.6": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario ENG4U",
+      "code": "Writing 2.6",
+      "locator": "Printed p. 102 · Revision",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=103"
+    },
+    "ontario-thinking": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario English achievement chart",
+      "code": "Thinking",
+      "locator": "Printed p. 24 · Critical and creative thinking processes",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=25"
+    },
+    "ontario-application": {
+      "title": "The Ontario Curriculum, Grades 11 and 12: English (2007 Revised)",
+      "framework": "Ontario English achievement chart",
+      "code": "Application",
+      "locator": "Printed p. 25 · Transfer to new contexts",
+      "url": "https://www.edu.gov.on.ca/eng/curriculum/secondary/english1112currb.pdf#page=26"
+    },
+    "ib-dp-a": {
+      "title": "International Baccalaureate Examiner Instructions 2026",
+      "framework": "IB DP Language A: Language and Literature",
+      "code": "Paper 1 Criterion A",
+      "locator": "Paper 1 · Understanding and interpretation",
+      "url": "https://ibpublishing.ibo.org/exinst/apps/exinst/index.html?chapter=1&doc=EX_instructions_2026_e&part=8"
+    },
+    "ib-dp-b": {
+      "title": "International Baccalaureate Examiner Instructions 2026",
+      "framework": "IB DP Language A: Language and Literature",
+      "code": "Paper 1 Criterion B",
+      "locator": "Paper 1 · Analysis and evaluation",
+      "url": "https://ibpublishing.ibo.org/exinst/apps/exinst/index.html?chapter=1&doc=EX_instructions_2026_e&part=8"
+    },
+    "pz-claim-support-question": {
+      "title": "Claim, Support, Question",
+      "framework": "Harvard Project Zero",
+      "code": "Thinking routine",
+      "locator": "Purpose · Reasoning with evidence",
+      "url": "https://pz.harvard.edu/resources/claim-support-question"
+    }
+  },
+  "lessons": [
+    {
+      "id": 52,
+      "title": "Whose cookie is it?",
+      "work": "Snack Attack",
+      "description": "Read a train station encounter and test how one word can turn what you see into an accusation.",
+      "opening": "Read the first account and answer questions 1–3. Open the second account for the remaining questions. Both accounts give you what you need. The short film is optional.",
+      "beforeText": [
+        "At a train station, an older woman buys a packet of cookies from a vending machine. She goes to a bench and sits beside a young man wearing earphones.",
+        "The woman and the young man take turns reaching for cookies from an open packet. She glares at him. When one cookie remains, he breaks it into two pieces and gives her one. She crushes her piece and then boards the train."
+      ],
+      "primarySource": {
+        "label": "Watch Snack Attack",
+        "url": "https://www.youtube.com/watch?v=38y_1EWIE9I"
+      },
+      "primarySourceAfterReveal": true,
+      "revealTitle": "On the train",
+      "revealText": [
+        "A ticket inspector approaches. The woman opens her bag and finds the packet she bought. It is still sealed. The open packet at the bench was a different one. The film presents it as the young man’s.",
+        "You now have one detail the film held back during the bench scene. Revisit the same actions with that detail in view."
+      ],
+      "revealSources": [
+        {
+          "label": "New York International Children’s Film Festival, Snack Attack film entry",
+          "url": "https://nyicff.org/films/snack-attack/"
+        },
+        {
+          "label": "FilmClique, Snack Attack screening guide, pp. 56–58",
+          "url": "https://www.classroomfilms.de/Handbuch_FilmClique-9-13-Jahre.pdf#page=56"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Compare “He took a cookie” and “He took her cookie.” What claim does “her” add? What detail makes that claim seem plausible so far?",
+          "hint": "Underline the only word that changes. Ask what you would need to see to verify the added claim.",
+          "successCriteria": [
+            "Identify the claim introduced by “her.”",
+            "Use one detail from the first account and explain what it supports."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-1.2",
+              "fit": "Practice",
+              "rationale": "Students distinguish an implied claim about ownership from an observed action in a media narrative."
+            },
+            {
+              "source": "pz-claim-support-question",
+              "fit": "Teaching influence",
+              "rationale": "Students identify the claim, find possible support and consider what would verify it."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": "What does the woman appear to believe when she glares? Say what you know about the packet at this point and what you still have to infer.",
+          "hint": "Separate what you could see from what you would have to guess about each person.",
+          "successCriteria": [
+            "Use the glare or another action to infer the woman’s belief.",
+            "Separate a visible action from an unsettled claim about the packet."
+          ],
+          "citations": [
+            {
+              "source": "ib-dp-a",
+              "fit": "Practice",
+              "rationale": "Students support an interpretation of perspective with a specific reference and qualify the inference."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "prompt": "Give two plausible readings of the young man splitting the last cookie. Then write one sentence describing what he does without deciding why.",
+          "hint": "Try the same action with two different intentions. For your final sentence, choose a verb someone at the bench could verify.",
+          "successCriteria": [
+            "Offer two distinct motives that could fit the same action.",
+            "Describe what his hands do without assigning a motive or ownership."
+          ],
+          "citations": [
+            {
+              "source": "ontario-thinking",
+              "fit": "Practice",
+              "rationale": "Students generate competing interpretations and test their fit against observable behaviour."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "prompt": "What changes when she opens her bag? Start a corrected sentence with “She realized she had already…” to show which action happened earlier. Then name one judgment of the young man she had enough evidence to make at the bench and one she should have held back, or explain why she had enough evidence for neither.",
+          "hint": "Mark where each action belongs on a timeline. For the judgment, go back to what she could see at the bench.",
+          "successCriteria": [
+            "Identify the new evidence and explain its effect on an earlier ownership claim.",
+            "Use “had” plus a past participle to put an earlier action before the discovery.",
+            "Judge what she could fairly conclude at the time using a specific detail or gap."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-writing-2.6",
+              "fit": "Practice",
+              "rationale": "The learner revises a statement to make its sequence and meaning precise after receiving new evidence."
+            },
+            {
+              "source": "ontario-thinking",
+              "fit": "Practice",
+              "rationale": "The learner separates evidence available at the time from later information when evaluating a judgment."
+            }
+          ]
+        },
+        {
+          "id": "q5",
+          "prompt": "Two identical blue markers lie on a shared table. Mina sees Leo put one in his pocket and says he took hers. She then turns over the marker still on the table and sees her own name on it. Write what Mina could report before seeing the name and how she should revise it afterward. State one claim the name cannot prove.",
+          "hint": "Write one sentence per moment. Look carefully at which marker the name is on.",
+          "successCriteria": [
+            "Base the first report on what Mina saw Leo do.",
+            "Revise the ownership claim using the mark on the second marker.",
+            "Identify one conclusion about Leo or the marker he took that the name leaves open."
+          ],
+          "citations": [
+            {
+              "source": "ontario-application",
+              "fit": "Practice",
+              "rationale": "The learner transfers the distinction between observation, inference and revision to a fresh incident."
+            }
+          ]
+        },
+        {
+          "id": "response",
+          "prompt": "After reading both accounts, write two one-sentence captions for the bench scene. Write one from the woman’s point of view at the time and one limited to observable actions. Then explain where you would place the new detail from the second account if your goal were to make readers notice themselves jump to a conclusion. Use details from both accounts. Write at least six complete sentences, including the captions.",
+          "hint": "Put the most important change in information on a timeline. Compare what readers could believe if they receive it in different orders.",
+          "successCriteria": [
+            "Distinguish the woman’s viewpoint from an observable account in two captions about the same action.",
+            "Specify where the new detail goes and explain how the order shapes the reader’s first judgment.",
+            "Use one concrete detail from each account to support or test the explanation."
+          ],
+          "citations": [
+            {
+              "source": "eng4u-media-2.2",
+              "fit": "Practice",
+              "rationale": "The learner explains how the sequence of information shapes audience interpretation."
+            },
+            {
+              "source": "ib-dp-b",
+              "fit": "Practice",
+              "rationale": "The learner evaluates how an editorial choice affects the meaning an audience constructs."
+            }
+          ]
+        }
+      ],
+      "teacherNote": "Keep the optional film and source links with the second account so the written sequence works for independent learners. The screening guide places the bench encounter in 0:40–3:15 and the concluding sequence in 3:15–4:41. The guide supplies the instructional split. The descriptions are original paraphrases. Assess the reasoning and support for a judgment about what the woman could know at the time. Accept plausible readings of the young man’s intention when students support them with observed evidence.",
+      "searchTags": [
+        "film",
+        "inference",
+        "perspective",
+        "ownership",
+        "editing",
+        "evidence",
+        "past perfect",
+        "short film"
+      ],
+      "courses": [
+        "ENG4U"
+      ]
+    }
+  ]
+}

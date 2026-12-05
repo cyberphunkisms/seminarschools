@@ -12,7 +12,7 @@ const HTML_ROUTE_ROOTS = [
   '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bbinvite', 'bookwormcard', 'campaigns',
   'cfps', 'fellowships', 'florilegium', 'grammarlogic', 'humanities', 'lectures', 'leizu',
   'about', 'main', 'marginalia', 'nutrition', 'ohm-dome', 'philosophy',
-  'polymyth', 'polymythcal', 'polymythcommons', 'polymythlib',
+  'polymyth', 'polymythcal', 'polymythpersonalitytest', 'polymythcommons', 'polymythlib',
   'polymythseminars', 'reviews', 'saul', 'seminars', 'sitemap',
   'teacherresources', 'university', 'writingclub', 'writinggrads',
   'writingjuniors', 'writingkids', 'writingteens',

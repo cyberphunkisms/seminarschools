@@ -1,0 +1,46 @@
+{
+  "files": [
+    "aitr/index.html",
+    "data/project-catalogue/teaching.json",
+    "index.html",
+    "llms.txt",
+    "polymyth/sitemap/graph/index.html",
+    "polymyth/sitemap/index.html",
+    "projects/teaching/english-grammar-in-context/index.html",
+    "public/aitr/index.html",
+    "public/index.html",
+    "public/llms.txt",
+    "public/polymyth/sitemap/graph/index.html",
+    "public/polymyth/sitemap/index.html",
+    "public/projects/teaching/english-grammar-in-context/index.html",
+    "public/teacherresources/english-grammar-vocabulary/index.html",
+    "scripts/update-polymyth-coherence-sitemap-graph.js",
+    "teacherresources/english-grammar-vocabulary/index.html"
+  ],
+  "homepage_trial": "Request opens the trial intake and preserves the separate Agora schedule and nine-class offer.",
+  "reader_pages": {
+    "egc": 117,
+    "egv": 84,
+    "egv-key": 44
+  },
+  "tree_primary_routes": 70,
+  "graph_nodes": 69,
+  "graph_edges": 583,
+  "old_graph_edges_preserved": 258,
+  "degree_mismatches": 0,
+  "bundled_d3": {
+    "nodes": 69,
+    "edges": 583
+  },
+  "graph_maintenance_repeat": true,
+  "retained_geometry_and_links": true,
+  "student_pdfs_or_protected_source_added": false,
+  "payment_checks": {
+    "verify-main-leizu-funnel.js": "Main to Leizu portfolio funnel passed: 24 offline route and receipt cases, no submissions.",
+    "verify-payments.js": "=== verify-payments ===\n  · payment plans: 6 (starter_block, term, forest_year_upfront, forest_year_two, forest_year_term, forest_year_monthly)\n  · static CTAs: 6 (starter_block, term, forest_year_upfront, forest_year_two, forest_year_term, forest_year_monthly)\n\nPASS — static payment and booking contract is intact.",
+    "verify-leizu-pipeline.js": "=== verify-leizu-pipeline ===\nPASS — Leizu code-level payment, booking, and confirmation safeguards are wired.",
+    "verify-leizu-experience.js": "=== verify-leizu-experience ===\nPASS — Leizu public choices, intake context, payment handoff, and booking confirmation safeguards are wired.",
+    "test-leizu-selection-handoff.js": "PASS selection handoff preserves plan, courses, ESL, venue, paper, goals, pathway and language, with invalid combinations excluded.\nPASS intake remains a native link and refreshes its tier and courses without leaving a stale Forest tier."
+  },
+  "existing_payment_links": 6
+}

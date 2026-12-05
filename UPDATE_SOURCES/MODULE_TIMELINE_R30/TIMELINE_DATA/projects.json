@@ -1,0 +1,260 @@
+[
+  {
+    "id": "denote",
+    "subject": "esl",
+    "subjects": ["english", "philosophy"],
+    "slug": "denote",
+    "title": "Denote",
+    "description": "Two teams race down chains of definitions. Practise circumlocution, challenge a circular definition, and ask where defining can stop.",
+    "existing": "/aitr/#denote",
+    "readiness": "ready",
+    "anchors": [],
+    "source": { "title": "Denote original classroom game in AI Teacher Resources", "url": "/aitr/#denote" },
+    "instructions": [
+      "Form two teams. The AI referee gives each team its own starting concept, tuned to the learners’ level.",
+      "On go, define your starting concept in other words. Leave out the word itself and any form that reuses its root.",
+      "Choose a word from your definition and define that word by the same rule. Repeat to build your chain.",
+      "Your chain can finish at the floor, where the word cannot be defined more simply, or at a full circle, where the chain returns to a word it already used.",
+      "Either team can challenge a move that smuggles in the word, reuses its root or loops too early. A valid challenge stops the other team. A failed challenge costs the challenger the round.",
+      "The AI judges both chains as they happen, calls valid floors and loops, and awards the round to the first clean finish.",
+      "After the round, compare the two chains. Ask whether giving a word a definition is the same act as saying what it denotes."
+    ]
+  },
+  {
+    "id": "monster-battle",
+    "subject": "esl",
+    "subjects": ["english"],
+    "slug": "monster-battle",
+    "title": "Monster Battle",
+    "description": "Invent a monster and describe its actions in an oral duel. Reactions and sensory details decide the outcome. The original activity is for ages 6 to 10.",
+    "existing": "/aitr/#monster-battle",
+    "readiness": "ready",
+    "anchors": [],
+    "source": { "title": "Monster Battle original classroom game in AI Teacher Resources", "url": "/aitr/#monster-battle" }
+  },
+  {
+    "id": "grammar-logic",
+    "subject": "esl",
+    "subjects": ["english"],
+    "slug": "grammar-logic",
+    "title": "The Grammar Logic",
+    "description": "Find a difficulty in a learner’s sentence, then match it to an exercise using the pattern, example or permanent resource code.",
+    "existing": "/grammarlogic/",
+    "readiness": "reference",
+    "anchors": [],
+    "source": { "title": "The Grammar Logic lookup and resource catalogue", "url": "/grammarlogic/" }
+  },
+  {
+    "id": "english-grammar-in-context",
+    "subject": "esl",
+    "subjects": ["english"],
+    "slug": "english-grammar-in-context",
+    "title": "English Grammar in Context",
+    "description": "A learner book for intermediate and advanced Chinese speakers of English. Its 38 units and 548 numbered tasks let teachers assign practice by issue and level.",
+    "existing": "/projects/teaching/english-grammar-in-context/",
+    "readiness": "ready",
+    "anchors": [],
+    "source": { "title": "English Grammar in Context project and learner book", "url": "/projects/teaching/english-grammar-in-context/" }
+  },
+  {
+    "id": "english-grammar-vocabulary",
+    "subject": "esl",
+    "subjects": ["english"],
+    "slug": "grammar-and-vocabulary",
+    "title": "English Grammar and Vocabulary",
+    "description": "Practise grammar alongside word families in a student workbook, with a separate answer key for educators.",
+    "existing": "/teacherresources/english-grammar-vocabulary/",
+    "readiness": "ready",
+    "anchors": [],
+    "source": { "title": "English Grammar and Vocabulary workbook collection", "url": "/teacherresources/english-grammar-vocabulary/" }
+  },
+  {
+    "id": "student-grammar-practice",
+    "subject": "esl",
+    "subjects": ["english"],
+    "slug": "student-grammar-practice",
+    "title": "Student Grammar Practice",
+    "description": "Edit sentences and explain why each grammatical change is needed.",
+    "existing": "/projects/teaching/student-grammar-practice/",
+    "readiness": "ready",
+    "anchors": [],
+    "source": { "title": "Student Grammar Practice project and PDF", "url": "/projects/teaching/student-grammar-practice/" }
+  },
+  {
+    "id": "grammar-worksheet-progression",
+    "subject": "esl",
+    "subjects": ["english"],
+    "slug": "grammar-worksheet-progression",
+    "title": "Grammar Pack and Beginner to C2 Worksheet Progression",
+    "description": "Select practice from beginner foundations through advanced exam tasks. Use the progression to match practice to what the learner is ready to do.",
+    "existing": "/projects/teaching/esl-grammar-worksheet-progression/",
+    "readiness": "reference",
+    "anchors": [],
+    "source": { "title": "Grammar Pack and worksheet progression project", "url": "/projects/teaching/esl-grammar-worksheet-progression/" }
+  },
+  {
+    "id": "ielts-evidence",
+    "subject": "esl",
+    "slug": "ielts",
+    "title": "IELTS Evidence Guide and Assessment Rubric",
+    "description": "Use the four IELTS skills, preparation targets and sources to identify evidence of a learner’s current performance.",
+    "existing": "/teacherresources/ieltsrubric/",
+    "readiness": "reference",
+    "anchors": [],
+    "source": { "title": "IELTS Evidence Guide and Assessment Rubric", "url": "/teacherresources/ieltsrubric/" }
+  },
+  {
+    "id": "mindset-ielts-2",
+    "subject": "esl",
+    "slug": "mindset-ielts-2",
+    "title": "Mindset IELTS Level 2 Study Sequence",
+    "description": "Plan a sequence from easier to harder tasks in the named IELTS preparation materials.",
+    "existing": "/projects/teaching/mindset-ielts-2/",
+    "readiness": "reference",
+    "anchors": [],
+    "source": { "title": "Mindset IELTS Level 2 Study Sequence project", "url": "/projects/teaching/mindset-ielts-2/" }
+  },
+  {
+    "id": "rikki-tikki-tavi",
+    "subject": "english",
+    "slug": "rikki-tikki-tavi",
+    "title": "Rikki-Tikki-Tavi",
+    "description": "Read Kipling’s story with a graphic workbook or the separate independent study. Use the activity codes to pick questions and return to the text for evidence.",
+    "existing": "/projects/teaching/rikki-tikki-tavi/",
+    "readiness": "ready",
+    "anchors": [
+      {
+        "start": 1893, "display": "November 1893", "label": "First publication in St Nicholas Magazine", "kind": "publication", "primary": true,
+        "source": { "title": "The Kipling Society publication history", "url": "https://www.kiplingsociety.co.uk/readers-guide/rg_rikkitikki1.htm" }
+      },
+      {
+        "start": 1894, "label": "Collected in The Jungle Book", "kind": "publication",
+        "source": { "title": "Library of Congress first-edition record", "url": "https://www.loc.gov/item/50042653/" }
+      }
+    ],
+    "source": { "title": "Rikki-Tikki-Tavi graphic workbook and independent study", "url": "/projects/teaching/rikki-tikki-tavi/" }
+  },
+  {
+    "id": "thank-you-maam",
+    "subject": "english",
+    "subjects": ["history", "sociology"],
+    "slug": "thank-you-maam",
+    "title": "Thank You, Ma’am",
+    "description": "Read Hughes’s short story and use the Bookworm Burrows module to follow the consequences of choices in a researched Harlem setting.",
+    "existing": "/campaigns/thank-you-mam/",
+    "readiness": "ready",
+    "anchors": [
+      {
+        "start": 1958, "display": "September 1958", "label": "Harlem setting of the Bookworm Burrows adaptation", "kind": "setting", "primary": true,
+        "source": { "title": "ModuleCanon campaign setting and four-day window", "url": "/polymyth/modulecanon/thank-you-maam/#cc-cmp001-canon" }
+      },
+      {
+        "start": 1958, "label": "Publication of the short story", "kind": "publication",
+        "source": { "title": "ModuleCanon source and textual witnesses", "url": "/polymyth/modulecanon/thank-you-maam/#cc-cmp001-canon" }
+      }
+    ],
+    "source": { "title": "ModuleCanon teacher preparation and source dossier", "url": "/polymyth/modulecanon/thank-you-maam/" }
+  },
+  {
+    "id": "rhetorical-devices-modern-speeches",
+    "subject": "english",
+    "subjects": ["history", "politics"],
+    "slug": "rhetorical-devices",
+    "title": "Rhetorical Devices for Modern Speeches",
+    "description": "Hear a rhetorical pattern, explain its effect on a particular audience, and use it while developing and rehearsing an original speech.",
+    "existing": "/projects/teaching/rhetorical-devices-modern-speeches/",
+    "readiness": "ready",
+    "anchors": [
+      {
+        "start": 1852, "display": "5 July 1852", "label": "Frederick Douglass gives a Fourth of July oration in Rochester", "kind": "event",
+        "source": { "title": "Digital Library of Georgia, 1852 printing of the oration", "url": "https://dlg.usg.edu/record/geusc_afamlit_b689t" }
+      },
+      {
+        "start": 1940, "display": "4 June 1940", "label": "Churchill reports on Dunkirk and addresses Parliament", "kind": "event",
+        "source": { "title": "International Churchill Society transcript", "url": "https://winstonchurchill.org/resources/speeches/1940-the-finest-hour/we-shall-fight-on-the-beaches/" }
+      },
+      {
+        "start": 1995, "display": "5 September 1995", "label": "Clinton’s Beijing conference address opens the guide", "kind": "event", "primary": true,
+        "source": { "title": "White House archive transcript", "url": "https://clintonwhitehouse3.archives.gov/WH/EOP/First_Lady/html/9-5-95.html" }
+      }
+    ],
+    "source": { "title": "Rhetorical Devices for Modern Speeches project and guide", "url": "/projects/teaching/rhetorical-devices-modern-speeches/" }
+  },
+  {
+    "id": "public-speaking-ted-style",
+    "subject": "english",
+    "subjects": ["media"],
+    "slug": "public-speaking",
+    "title": "Public Speaking and TED-Style Course",
+    "description": "Build and rehearse a speech through a modular course and an exercise guide organized around 80 public-speaking practices.",
+    "existing": "/projects/teaching/public-speaking-ted-style/",
+    "readiness": "ready",
+    "anchors": [],
+    "source": { "title": "Public Speaking and TED-Style Course project", "url": "/projects/teaching/public-speaking-ted-style/" }
+  },
+  {
+    "id": "archipelagos",
+    "subject": "politics",
+    "subjects": ["law", "economics", "sociology"],
+    "slug": "archipelagos",
+    "title": "Archipelagos",
+    "description": "Found an island country, write its charter, and negotiate responses to pressures facing the new society.",
+    "existing": "/Archipelagos/",
+    "readiness": "ready",
+    "anchors": [],
+    "source": { "title": "Archipelagos published rules and classroom materials", "url": "/Archipelagos/" }
+  },
+  {
+    "id": "scramble-for-africa",
+    "subject": "history",
+    "subjects": ["politics", "law", "economics"],
+    "slug": "scramble-for-africa",
+    "title": "Scramble for Africa",
+    "description": "Investigate a recovered classroom simulation about the Berlin Conference and negotiation over colonial territorial claims. Its Dominium Mundi campaign setup remains in development.",
+    "existing": "/games/scramble-for-africa/",
+    "readiness": "in-development",
+    "anchors": [
+      {
+        "start": 1884, "end": 1885, "display": "15 November 1884 to 26 February 1885", "label": "Berlin West Africa Conference", "kind": "event", "primary": true,
+        "source": { "title": "German Federal Foreign Office archive, General Act of the Berlin Conference", "url": "https://archiv.diplo.de/arc-en/the-political-archive/general-act-2684414" }
+      }
+    ],
+    "source": { "title": "Scramble for Africa existing scenario and classroom simulation inventory", "url": "/games/scramble-for-africa/" }
+  },
+  {
+    "id": "dominium-mundi",
+    "subject": "history",
+    "subjects": ["politics", "economics", "sociology"],
+    "slug": "dominium-mundi",
+    "title": "Dominium Mundi",
+    "description": "Explore an open civilization game through decisions about government, resources and relationships. The existing atlas documents proposed rules and test scenarios.",
+    "existing": "/dominusmundi/",
+    "readiness": "in-development",
+    "anchors": [],
+    "source": { "title": "Dominium Mundi project and civilization game atlas", "url": "/dominusmundi/" }
+  },
+  {
+    "id": "studio-qibla",
+    "subject": "media",
+    "subjects": ["history", "english", "anthropology"],
+    "slug": "studio-qibla",
+    "title": "Studio Qibla",
+    "description": "Choose a Studio Ghibli film, place and year for a teacher-led campaign. The entry is ready for table play and its homework materials are in development.",
+    "existing": "/campaigns/studio-qibla/",
+    "readiness": "ready",
+    "anchors": [],
+    "source": { "title": "Studio Qibla campaign entry and teaching preparation", "url": "/campaigns/studio-qibla/" }
+  },
+  {
+    "id": "jamie-oliver-media-literacy",
+    "subject": "media",
+    "subjects": ["sociology", "economics"],
+    "slug": "jamie-oliver",
+    "title": "Jamie Oliver Media Literacy Sequence",
+    "description": "A classroom sequence in development which compares possible explanations of what a demonstration shows and follows roles in the food supply chain.",
+    "existing": "/projects/teaching/jamie-oliver-media-literacy/",
+    "readiness": "in-development",
+    "anchors": [],
+    "source": { "title": "Jamie Oliver Media Literacy Sequence project", "url": "/projects/teaching/jamie-oliver-media-literacy/" }
+  }
+]

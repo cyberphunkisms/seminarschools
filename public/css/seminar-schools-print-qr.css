@@ -1,0 +1,38 @@
+.ss-print-brand-link { display: none !important; }
+.ss-print-brand-pair { display: contents; }
+
+@media print {
+  .ss-print-brand-link {
+    display: block !important;
+    flex: 0 0 auto;
+    width: 19mm;
+    height: 19mm;
+    break-inside: avoid;
+    background: #fff;
+    print-color-adjust: exact;
+  }
+
+  .ss-print-brand-link::after { content: none !important; }
+  .ss-print-brand-link img.ss-print-brand { display: block; width: 100%; height: 100%; }
+  .ss-print-brand-float { float: inline-end; margin: 0 0 2mm 0; margin-inline-start: 5mm; }
+  .ss-print-brand-flyer { margin-inline: auto 4mm; }
+  .ss-print-brand-flyer-localized { position: absolute; z-index: 4; right: 14mm; top: 36mm; }
+
+  .ss-print-brand-pair {
+    display: flex;
+    float: inline-end;
+    align-items: flex-start;
+    gap: 3mm;
+    margin: 0 0 2mm 0;
+    margin-inline-start: 5mm;
+    break-inside: avoid;
+  }
+
+  .ss-print-brand-pair .matrix-print-stamp { float: none; margin: 0; }
+  .ss-return-pair { float: none; margin: 0; align-items: flex-end; }
+  .ss-return-pair .ss-print-brand-link { position: absolute; top: 2.2mm; right: 33mm; width: 26.5mm; height: 26.5mm; }
+  .card-preview-qr .card-header > div:first-child { padding-inline-end: 42mm; }
+  .ss-workshop-pair { float: none; margin: 0; justify-content: flex-end; }
+  .ss-workshop-pair .qr-img { flex: 0 0 .7in; width: .7in; height: .7in; align-self: center; }
+  .ss-workshop-header .qr-cell { width: 31%; }
+}

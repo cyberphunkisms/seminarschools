@@ -70,7 +70,7 @@ const PUBLIC_DIRS = [
   '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bbinvite', 'bookwormcard', 'campaigns',
   'cfps', 'css', 'fellowships', 'florilegium', 'grammarlogic', 'humanities',
   'img', 'js', 'lectures', 'leizu', 'about', 'main', 'marginalia', 'nutrition',
-  'ohm-dome', 'philosophy', 'polymyth', 'polymythcal', 'polymythseminars', 'reviews', 'saul',
+  'ohm-dome', 'philosophy', 'polymyth', 'polymythcal', 'polymythpersonalitytest', 'polymythseminars', 'reviews', 'saul',
   'polymythcommons', 'polymythlib',
   'seminars', 'sitemap', 'teacherresources', 'university', 'writingclub',
   'writinggrads', 'writingjuniors', 'writingkids', 'writingteens'
@@ -208,6 +208,18 @@ function publicationPathBlocked(rel){
   const match = rel.match(/^polymythseminars\/ics\/([^/]+)\.ics$/);
   return Boolean(match && PUBLICATION_BLOCKLISTS.icsIds.has(match[1]));
 }
+// Legacy URLs may serve an exact empty calendar while an event is undated.
+const EMPTY_UNDATED_FEED = Buffer.from('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Seminar Schools//Polymythcal//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Date not yet announced\r\nEND:VCALENDAR\r\n');
+const emptyLegacyFeeds = new Set();
+for (const row of PRESERVED_DOWNLOADS.values()) {
+  if (row.kind !== 'undated-feed-placeholder') continue;
+  if (!/^polymythseminars\/ics\/[A-Za-z0-9_-]+\.ics$/.test(row.path) ||
+      !publicationPathBlocked(row.path) ||
+      !fs.readFileSync(path.join(ROOT, row.source)).equals(EMPTY_UNDATED_FEED)) {
+    throw new Error('Review the date-unannounced calendar preservation rule for ' + row.path);
+  }
+  emptyLegacyFeeds.add(row.path);
+}
 function posix(p){ return p.replace(/\\/g, '/'); }
 function ensureDir(p){ fs.mkdirSync(p, { recursive: true }); }
 function copyFile(src, dst){ ensureDir(path.dirname(dst)); fs.copyFileSync(src, dst); }
@@ -310,7 +322,7 @@ function pruneBlockedArtifactsAfterCommit(){
   for (const entry of fs.readdirSync(icsDir, { withFileTypes: true })) {
     if (!entry.isFile() && !entry.isSymbolicLink()) continue;
     const rel = posix(path.join('polymythseminars', 'ics', entry.name));
-    if (publicationPathBlocked(rel)) removeBlockedFile(rel);
+    if (publicationPathBlocked(rel) && !emptyLegacyFeeds.has(rel)) removeBlockedFile(rel);
   }
 }
 function shouldSkip(rel, name){
@@ -410,6 +422,14 @@ function walkCheck(dir){
       if (OPERATOR_RE.test(ent.name) && /\.(?:md|json|txt|log|csv)$/i.test(ent.name)) failures.push(`public/${rel}`);
     }
   }
+}
+const epigraphs = spawnSync(
+  process.execPath,
+  [path.join(ROOT, 'scripts', 'apply-page-epigraphs.mjs'), BUILD_OUT],
+  { cwd: ROOT, stdio: 'inherit', windowsHide: true },
+);
+if (epigraphs.error || epigraphs.status !== 0) {
+  throw epigraphs.error ?? new Error('Page quotation generation failed');
 }
 walkCheck(BUILD_OUT);
 if (failures.length) {

@@ -1,0 +1,54 @@
+{
+  "schema": "coherence-public-change-receipt-v1",
+  "input_version": 33,
+  "predecessor_sha256": "645bb1837cf692f7f395e8c29296d5c0fd0d613f81a8002fa236c3a8f3f9de2f",
+  "canonical_records_changed": 0,
+  "unknown_public_changes": 0,
+  "original_asset_ceilings_changed": false,
+  "changes": [
+    {
+      "path": "polymyth/coherence/index.html",
+      "before": {
+        "bytes": 20354,
+        "path": "public/polymyth/coherence/index.html",
+        "sha256": "c2e836edcd622774a089903d5705a509cfa97343f43c9007084ccecefaee57d4"
+      },
+      "after": {
+        "path": "public/polymyth/coherence/index.html",
+        "sha256": "b507eafc513a37095e3c28e0a1ee3c6f8e68745888315599f02f6c6b4d1abc67",
+        "bytes": 22781
+      }
+    },
+    {
+      "path": "polymyth/coherence/version-history.json",
+      "before": null,
+      "after": {
+        "path": "public/polymyth/coherence/version-history.json",
+        "sha256": "64ace64cf9732a1c4f920f77ac190077aaad84b66f4b14e1d41edaa52472f19d",
+        "bytes": 2809
+      }
+    },
+    {
+      "path": "polymyth/mephistodata-activation.md",
+      "before": {
+        "bytes": 20940,
+        "path": "public/polymyth/mephistodata-activation.md",
+        "sha256": "47184b54b19d99ac311d838787a66deceee0016a6e95e25338bbd19db807ba13"
+      },
+      "after": {
+        "path": "public/polymyth/mephistodata-activation.md",
+        "sha256": "bbc0ac46f492d20d488bb23e655457afad3c5979159a58589e4ac1877c8a5cc9",
+        "bytes": 21503
+      }
+    }
+  ],
+  "before": {
+    "bytes": 181450341,
+    "tree_sha256": "6115c0ace19bc522b38ed56e162a1dbcdf286c45c873b6a5ae9054c8b655db2e"
+  },
+  "after": {
+    "bytes": 181456140,
+    "tree_sha256": "73b1120a2aa7414d3ca4beafd64907aaea14b819c0c5121be513fdc5aa7c28e2"
+  },
+  "limit": "The inherited size exceedance remains debt. Only the enumerated Coherence page, status and source-loading instruction changes are added."
+}

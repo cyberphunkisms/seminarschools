@@ -1,0 +1,894 @@
+{
+  "patch_only": true,
+  "physical_print_scan": false,
+  "project_route": "https://seminarschools.com/bookwormcard/",
+  "r26_candidates": [
+    {
+      "path": "public/bookwormcard/pdf/bookwormcard.pdf",
+      "input_sha256": "1a7bbd69daf23d1c47ef6f0ef86b833939206a6124e1d17fbd58f1ac8aef1c3d",
+      "candidate": "cl-next/qr/bookworm-low-dpi/active-dots5.pdf",
+      "candidate_sha256": "6b3bbb1db72109675ef962a26a611ddbe53cfeecb37b9b287a83ce9209229340",
+      "candidate_bytes": 392584,
+      "pages": 22,
+      "form_fields": 56,
+      "exact_integrity_preserved": true,
+      "positions": {
+        "1": [
+          [
+            519.0,
+            30.0,
+            595.0,
+            106.0
+          ]
+        ]
+      },
+      "authoring_restore_aliases": [
+        {
+          "path": "bookwormcard/pdf/bookwormcard-more.pdf",
+          "bytes": 302740,
+          "sha256": "1a7bbd69daf23d1c47ef6f0ef86b833939206a6124e1d17fbd58f1ac8aef1c3d",
+          "from": "public/bookwormcard/pdf/bookwormcard.pdf"
+        },
+        {
+          "path": "bookwormcard/pdf/bookwormcard.pdf",
+          "bytes": 302740,
+          "sha256": "1a7bbd69daf23d1c47ef6f0ef86b833939206a6124e1d17fbd58f1ac8aef1c3d",
+          "from": "public/bookwormcard/pdf/bookwormcard.pdf"
+        }
+      ],
+      "checks": [
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        }
+      ],
+      "passes": 12
+    },
+    {
+      "path": "public/bookwormcard/pdf/bookwormcard-more.pdf",
+      "input_sha256": "cd678a8617aefbb1346bbc0f580a1cc770b8fa6a77be1cc80924c95dbb25934e",
+      "candidate": "cl-next/qr/bookworm-low-dpi/active-alias-dots5.pdf",
+      "candidate_sha256": "33c2ae87415a4802f758e618c7e1f6b8bcae059b29c445f739896f2c1002b408",
+      "candidate_bytes": 392584,
+      "pages": 22,
+      "form_fields": 56,
+      "exact_integrity_preserved": true,
+      "positions": {
+        "1": [
+          [
+            519.0,
+            30.0,
+            595.0,
+            106.0
+          ]
+        ]
+      },
+      "authoring_restore_aliases": [
+        {
+          "path": "bookwormcard/pdf/bookwormcard-more.pdf",
+          "bytes": 302740,
+          "sha256": "1a7bbd69daf23d1c47ef6f0ef86b833939206a6124e1d17fbd58f1ac8aef1c3d",
+          "from": "public/bookwormcard/pdf/bookwormcard.pdf"
+        }
+      ],
+      "checks": [
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        }
+      ],
+      "passes": 12
+    },
+    {
+      "path": "public/bookwormcard/pdf/archive/bookwormcard-v25.pdf",
+      "input_sha256": "d623497fa16cf1d33f07eb271568d992a23f58b42815ef583711dc184b8481c1",
+      "candidate": "cl-next/qr/bookworm-low-dpi/archive-dots5.pdf",
+      "candidate_sha256": "f025a4578e45fd9a0283bf8caea299cad91bd45ad14c6e6d597ca88cac597574",
+      "candidate_bytes": 281856,
+      "pages": 2,
+      "form_fields": 13,
+      "exact_integrity_preserved": true,
+      "positions": {
+        "1": [
+          [
+            519.0,
+            30.0,
+            595.0,
+            106.0
+          ]
+        ]
+      },
+      "authoring_restore_aliases": [
+        {
+          "path": "bookwormcard/pdf/archive/bookwormcard-v25.pdf",
+          "bytes": 192015,
+          "sha256": "d623497fa16cf1d33f07eb271568d992a23f58b42815ef583711dc184b8481c1",
+          "from": "public/bookwormcard/pdf/archive/bookwormcard-v25.pdf"
+        }
+      ],
+      "checks": [
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        }
+      ],
+      "passes": 12
+    },
+    {
+      "path": "public/bookwormcard/pdf/archive/bookwormcard-more-v25.pdf",
+      "input_sha256": "4c6c79effa87089b6f66686ee0f072416ba60e83006ef9b96fd98a7caa2a1e09",
+      "candidate": "cl-next/qr/bookworm-low-dpi/archive-more-dots5.pdf",
+      "candidate_sha256": "524c898b66229ad50500af46851dc22d18f845789c016040df36727937c064d9",
+      "candidate_bytes": 304656,
+      "pages": 8,
+      "form_fields": 31,
+      "exact_integrity_preserved": true,
+      "positions": {
+        "1": [
+          [
+            519.0,
+            30.0,
+            595.0,
+            106.0
+          ]
+        ]
+      },
+      "authoring_restore_aliases": [
+        {
+          "path": "bookwormcard/pdf/archive/bookwormcard-more-v25.pdf",
+          "bytes": 214810,
+          "sha256": "4c6c79effa87089b6f66686ee0f072416ba60e83006ef9b96fd98a7caa2a1e09",
+          "from": "public/bookwormcard/pdf/archive/bookwormcard-more-v25.pdf"
+        }
+      ],
+      "checks": [
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        }
+      ],
+      "passes": 12
+    },
+    {
+      "path": "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf",
+      "input_sha256": "9ccfe513435c679fae2e47342c345d1f0f05ffb7a1b0e169a3df94c76170b816",
+      "candidate": "cl-next/qr/bookworm-low-dpi/rubric-dots7.pdf",
+      "candidate_sha256": "47b699b79b7604e787718228e7eb667f5253f73f36442dbf5356a5d3db4a325d",
+      "candidate_bytes": 5727086,
+      "pages": 2,
+      "form_fields": 0,
+      "exact_integrity_preserved": true,
+      "positions": {
+        "1": [
+          [
+            737.9468994140625,
+            1097.551025390625,
+            805.9468994140625,
+            1165.551025390625
+          ]
+        ],
+        "2": [
+          [
+            737.9468994140625,
+            1097.551025390625,
+            805.9468994140625,
+            1165.551025390625
+          ]
+        ]
+      },
+      "authoring_restore_aliases": [
+        {
+          "path": "bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf",
+          "bytes": 5662144,
+          "sha256": "9ccfe513435c679fae2e47342c345d1f0f05ffb7a1b0e169a3df94c76170b816",
+          "from": "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf"
+        },
+        {
+          "path": "projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf",
+          "bytes": 5662144,
+          "sha256": "9ccfe513435c679fae2e47342c345d1f0f05ffb7a1b0e169a3df94c76170b816",
+          "from": "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf"
+        }
+      ],
+      "checks": [
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "path": "public/projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf",
+      "input_sha256": "b90660ade69586e7565322136dbed514230a641f4cd69577c51e1b2a66630db7",
+      "candidate": "cl-next/qr/bookworm-low-dpi/rubric-alias-dots7.pdf",
+      "candidate_sha256": "e2a4d81014372b462ab46a84cb23c07d6bfb70e1ca6fbbe2e5621e5748ff9b5d",
+      "candidate_bytes": 5727086,
+      "pages": 2,
+      "form_fields": 0,
+      "exact_integrity_preserved": true,
+      "positions": {
+        "1": [
+          [
+            737.9468994140625,
+            1097.551025390625,
+            805.9468994140625,
+            1165.551025390625
+          ]
+        ],
+        "2": [
+          [
+            737.9468994140625,
+            1097.551025390625,
+            805.9468994140625,
+            1165.551025390625
+          ]
+        ]
+      },
+      "authoring_restore_aliases": [
+        {
+          "path": "projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf",
+          "bytes": 5662144,
+          "sha256": "9ccfe513435c679fae2e47342c345d1f0f05ffb7a1b0e169a3df94c76170b816",
+          "from": "public/bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf"
+        }
+      ],
+      "checks": [
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 1,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "actual",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "actual",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "letter-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "letter-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "a4-fit",
+          "dpi": 150,
+          "engine": "poppler_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "mupdf_codes",
+          "pass": true
+        },
+        {
+          "page": 2,
+          "layout": "a4-fit",
+          "dpi": 300,
+          "engine": "poppler_codes",
+          "pass": true
+        }
+      ],
+      "passes": 24
+    }
+  ],
+  "all_decoded": true
+}

@@ -7,8 +7,8 @@ from pathlib import Path
 
 def validate(presentation):
     sc=presentation['current_player_scene']
-    numbers=sc['choices']
-    letters=sc.get('residence_choices',sc.get('party_choices',[]))
+    numbers=sc['choices']+sc.get('provision_choices',[])
+    letters=sc.get('commitment_choices',sc.get('residence_choices',sc.get('party_choices',[])))
     if len(numbers)<2 or len(letters)<2:
         raise ValueError('Every player question requires both combinable numbers and a separate exclusive letter group.')
     labels=[x['label'] for x in numbers+letters]
@@ -31,8 +31,8 @@ def validate(presentation):
         if not e['source_ids'] or any(i not in sources for i in e['source_ids']):
             raise ValueError('Every current option needs a resolved evidence record.')
     for locale,c in presentation['current_player_scene_translations'].items():
-        ls=c.get('residence_choices',c.get('party_choices',[]))
-        if [(x['id'],x['label']) for x in c['choices']+ls]!=list(zip(ids,labels)):
+        ls=c.get('commitment_choices',c.get('residence_choices',c.get('party_choices',[])))
+        if [(x['id'],x['label']) for x in c['choices']+c.get('provision_choices',[])+ls]!=list(zip(ids,labels)):
             raise ValueError('Translations must preserve choice identifiers, handles and order.')
     return {'status':'passed','numbers':len(numbers),'letters':len(letters),'scope':'Structural relation, translation and source binding; semantic review remains required.'}
 

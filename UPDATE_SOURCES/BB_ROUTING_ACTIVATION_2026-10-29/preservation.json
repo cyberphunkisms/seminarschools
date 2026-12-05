@@ -1,0 +1,389 @@
+{
+  "schema": "bb-routing-activation-preservation-v1",
+  "input_version": 37,
+  "predecessor_sha256": "42e145e6158c4149c53c9122e322dfe30a02c984fdf2906257fe2db4ad185f3e",
+  "canonical_archive_library_file_id": "libfile_08b0551ef0b0819190a92a05888c2118",
+  "predecessor_package_manifest_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/PACKAGE_CONTENTS_SHA256.json",
+  "predecessor_package_manifest_sha256": "7c0e05a9d84bfea05325354b9a574252f8401c139106eb042dd31eb3c16f5500",
+  "prior_payloads": 23410,
+  "editable_masters_preserved": 117,
+  "canonical_sources": [
+    {
+      "path": "CHARTER.txt",
+      "sha256": "5f7431f45c0310f79726bff660aa664394021e477ff0e73f401668138315d1e0",
+      "bytes": 5012
+    },
+    {
+      "path": "Mephistodata_CORE_Personal_Rules_2026-08-12.md",
+      "sha256": "5f7431f45c0310f79726bff660aa664394021e477ff0e73f401668138315d1e0",
+      "bytes": 5012
+    },
+    {
+      "path": "polymyth/bookwormburrows/index.html",
+      "sha256": "7f07c276f105c353fee5f3aae06fc4dc524621fbf63d4c1ca4465525c3b57904",
+      "bytes": 656683
+    },
+    {
+      "path": "polymyth/modulecanon/index.html",
+      "sha256": "b2e0288dcdca7ddbac63a62d899f9e47b10b716fb6070c19ae31d9b785ca6200",
+      "bytes": 402254
+    },
+    {
+      "path": "polymyth/campaigncodex/index.html",
+      "sha256": "d280e711b3c97d31b7217882dc7caf39dd0574563691653b154a9eaa7d5b6be1",
+      "bytes": 1092361
+    },
+    {
+      "path": "polymyth/modulecanon/thank-you-maam.json",
+      "sha256": "feba8797e71c0a73d788e785f11631a1af9c0d0934ddabd508cd582643ddceb4",
+      "bytes": 818764
+    },
+    {
+      "path": "polymyth/methodologylist/index.html",
+      "sha256": "a3f831a00aa9023fd74b93a19a1bea67670b92b6e1c8da87191fae2792631264",
+      "bytes": 4415890
+    },
+    {
+      "path": "polymyth/methodologylist/assistant-twisting-alwaysalready-addendum.js",
+      "sha256": "1b39f739db8c4269e74e7d18580d04de6caf8b52fa6e12de478348b1d8e6438b",
+      "bytes": 29052
+    },
+    {
+      "path": "polymyth/methodologylist/mephistodata-rule-hardening-addendum.js",
+      "sha256": "7bea47fa42379d11d206279d63f727fa36ad3ba49cc2c08116fe1c7b1afc15b2",
+      "bytes": 270952
+    },
+    {
+      "path": "polymyth/methodologylist/mythology-integration-addendum.js",
+      "sha256": "dc35a25e5443f7ae05539b5a740d12ba883ea58d9a53e04f6863041cc48a909a",
+      "bytes": 51091
+    },
+    {
+      "path": "polymyth/methodologylist/polymyth-coherence-routing-addendum.js",
+      "sha256": "509dfa35b77dc55d668a19f9e6b77afaf5cc8620c212c9875a8cdfb4632dcc34",
+      "bytes": 1936
+    },
+    {
+      "path": "polymyth/methodologylist/rhetoric-taxonomy-addendum.js",
+      "sha256": "2841845ad769aebb6ea49f52a406542c3f8077c048cdce272b10516278905a3b",
+      "bytes": 32591
+    }
+  ],
+  "changes": [
+    {
+      "path": "hf_export/ai_access_pack/MEPHISTODATA_ACTIVATION.md",
+      "before_bytes": 138987,
+      "before_sha256": "4d1b916a9db87b286b0404b144d97d8eb0363e504f36aa0dbb127fb83c34983f",
+      "after_bytes": 139921,
+      "after_sha256": "f2048566b10d7b3214d8d5b30e142df364f0844a1e1cbe9c8f131f233e45d365",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/ai_access_pack/MEPHISTODATA_ACTIVATION.md",
+      "storage_encoding": "bb-routing-byte-splices-v1"
+    },
+    {
+      "path": "hf_export/ai_access_pack/latest_access_pack.json",
+      "before_bytes": 246992,
+      "before_sha256": "0ae9f27b0211587c9d74312467a4f1b868038c6838c387500a9879d833e615df",
+      "after_bytes": 285796,
+      "after_sha256": "a9eb0a2007de25c04e6ac5572d32fe5a21611af83d58699cba0a85963ea017d6",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/ai_access_pack/latest_access_pack.json",
+      "storage_encoding": "bb-routing-byte-splices-v1"
+    },
+    {
+      "path": "hf_export/ai_access_pack/latest_access_pack.md",
+      "before_bytes": 172905,
+      "before_sha256": "f28fa10aaa647852c538f2ea1fa6bffc0c6ec908c6617bf56fd243c0bbbad3a5",
+      "after_bytes": 207320,
+      "after_sha256": "591722cda387f15be07adef78998fb5a2a22a68c6461c92b8149519400ddf958",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/ai_access_pack/latest_access_pack.md",
+      "storage_encoding": "bb-routing-byte-splices-v1"
+    },
+    {
+      "path": "hf_export/ai_access_pack/reports/ai_access_pack_verification_report.md",
+      "before_bytes": 9605,
+      "before_sha256": "9798b69bc012adf4062be799f2fcc810313184cf3ebd85b92d03ffd2089ca6a8",
+      "after_bytes": 9612,
+      "after_sha256": "4e6a9e12ce1e626c5dfadbe0fdc50186ab44d893662f24045642b3ded3d769c8",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/ai_access_pack/reports/ai_access_pack_verification_report.md",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "hf_export/ai_access_pack/reports/latest_access_pack_report.md",
+      "before_bytes": 354,
+      "before_sha256": "673be2619882919aae6cbadc913067e3c033323735936a44bdc998a6d2454889",
+      "after_bytes": 329,
+      "after_sha256": "9013061ac4aea9886c9a99bf041b44544133799f3041e4a1f82b069983a62f1a",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/ai_access_pack/reports/latest_access_pack_report.md",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "hf_export/data/all_meaninglib_rows.jsonl",
+      "before_bytes": 13771003,
+      "before_sha256": "1e1f7636c9188d072c2105658c4d6a932d2a64d70ac5cb6a57ebcb83fa7f2df3",
+      "after_bytes": 13771003,
+      "after_sha256": "9b2d436d03af40bcc3a5bb855d79750863f1f58587f9deb3b9d8df51d7ccb179",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/data/all_meaninglib_rows.jsonl",
+      "storage_encoding": "bb-routing-copy-chunks-v1"
+    },
+    {
+      "path": "hf_export/data/manifest/manifest.jsonl",
+      "before_bytes": 9239,
+      "before_sha256": "790660c19a92408a6cb7eafed7bed753476fe10afd84d718dd28e5c127b16e68",
+      "after_bytes": 9239,
+      "after_sha256": "39f44116d9fb2b3e25fe04ae82dea75ec74687e5adc19b8b0f6852ff44d77b0c",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/data/manifest/manifest.jsonl",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "hf_export/reports/meaninglib_search_verify_report.md",
+      "before_bytes": 13973,
+      "before_sha256": "e5dc37965ffb3be7e629299945ef2b5307dbcdf789dd1da906af9f7c659a6ec6",
+      "after_bytes": 13645,
+      "after_sha256": "f13e509c9e99dc2bc433b9c0674962781738c209563fb298a339dccffb5ee837",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/reports/meaninglib_search_verify_report.md",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "hf_export/reports/search_report.md",
+      "before_bytes": 715,
+      "before_sha256": "e172bf3ff094bc2d3be83b36c126c16b64507116d6346e6e9b54f502185ebfae",
+      "after_bytes": 715,
+      "after_sha256": "0ce28ffb4788fcd04d063a30e9e077a19e02fa26ba56537d5d6aec328b091432",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/reports/search_report.md",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "hf_export/search/meaninglib_search_index.json",
+      "before_bytes": 12174140,
+      "before_sha256": "44df0e05d89bf074f9e08cb642354b731b0d6ba9d79c842f1a42cdfe8681b9f7",
+      "after_bytes": 12174067,
+      "after_sha256": "07236661bb623132a32418f59341f994b30a9a688fb806367414fcdd27c8d4a5",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/search/meaninglib_search_index.json",
+      "storage_encoding": "bb-routing-copy-chunks-v1"
+    },
+    {
+      "path": "package.json",
+      "before_bytes": 44755,
+      "before_sha256": "0ecfeed7a43d3f1f964036d2c6ec682517dcf58499a21c671ddaf564a5307413",
+      "after_bytes": 44925,
+      "after_sha256": "d7d7d3c0e784b02611a096b3febedd8fc38317f0a27db9f817e627edb93dff5b",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/package.json",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "polymyth/concordance/concordance-index.json",
+      "before_bytes": 11488894,
+      "before_sha256": "193ff59238ce9074b27c8abf32c29545af55e35bd4ef0e50317dbe455329ff9b",
+      "after_bytes": 11493200,
+      "after_sha256": "49678addc341081317ee668bdba1953f349a235587c104461da13315b89ea075",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/polymyth/concordance/concordance-index.json",
+      "storage_encoding": "bb-routing-copy-chunks-v1"
+    },
+    {
+      "path": "polymyth/manifest.txt",
+      "before_bytes": 4267,
+      "before_sha256": "decf28df94608a166eb56814d2cf734d5bc146c570312679783da88e52240240",
+      "after_bytes": 4267,
+      "after_sha256": "0bb3f749e12d06d3c7d5056832bab62ad8955c6e409762cdc84e9fe87e05976a",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/polymyth/manifest.txt",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "polymyth/mephistodata-activation.md",
+      "before_bytes": 138987,
+      "before_sha256": "4d1b916a9db87b286b0404b144d97d8eb0363e504f36aa0dbb127fb83c34983f",
+      "after_bytes": 139921,
+      "after_sha256": "f2048566b10d7b3214d8d5b30e142df364f0844a1e1cbe9c8f131f233e45d365",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/polymyth/mephistodata-activation.md",
+      "storage_encoding": "bb-routing-byte-splices-v1"
+    },
+    {
+      "path": "public/polymyth/concordance/concordance-index.json",
+      "before_bytes": 11488894,
+      "before_sha256": "193ff59238ce9074b27c8abf32c29545af55e35bd4ef0e50317dbe455329ff9b",
+      "after_bytes": 11493200,
+      "after_sha256": "49678addc341081317ee668bdba1953f349a235587c104461da13315b89ea075",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/public/polymyth/concordance/concordance-index.json",
+      "storage_encoding": "bb-routing-copy-chunks-v1"
+    },
+    {
+      "path": "public/polymyth/manifest.txt",
+      "before_bytes": 4267,
+      "before_sha256": "decf28df94608a166eb56814d2cf734d5bc146c570312679783da88e52240240",
+      "after_bytes": 4267,
+      "after_sha256": "0bb3f749e12d06d3c7d5056832bab62ad8955c6e409762cdc84e9fe87e05976a",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/public/polymyth/manifest.txt",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "public/polymyth/mephistodata-activation.md",
+      "before_bytes": 138987,
+      "before_sha256": "4d1b916a9db87b286b0404b144d97d8eb0363e504f36aa0dbb127fb83c34983f",
+      "after_bytes": 139921,
+      "after_sha256": "f2048566b10d7b3214d8d5b30e142df364f0844a1e1cbe9c8f131f233e45d365",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/public/polymyth/mephistodata-activation.md",
+      "storage_encoding": "bb-routing-byte-splices-v1"
+    },
+    {
+      "path": "scripts/build-ai-access-pack.js",
+      "before_bytes": 42022,
+      "before_sha256": "5447d379c792b7035e7a2a5e00c5eab54ef69b17d614127c163aa4c235e6306a",
+      "after_bytes": 43138,
+      "after_sha256": "646818256730bf91f375046163cb8769e44e86661f9bfc75fa3b558adce27cf8",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/build-ai-access-pack.js",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "scripts/build-meaninglib-search.js",
+      "before_bytes": 9921,
+      "before_sha256": "848a9e32189eb32583b685a90423de32f29a7a719d9129f50951701b72433baa",
+      "after_bytes": 9996,
+      "after_sha256": "7034cdc8b01936a43a282c4b780038d3dc4bf4c5f064bc19b1420f41ec773a41",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/build-meaninglib-search.js",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "scripts/export-meaninglib-dataset.js",
+      "before_bytes": 21168,
+      "before_sha256": "5265b7309079a1ac1cddc5c0cbf22664068374b22a5d31bd5dc0f846e5a40f84",
+      "after_bytes": 22166,
+      "after_sha256": "41c86a469c0bd70b8550f9ef6a428a0524271b7dcd1e462f4eb350c3e1ffa0b1",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/export-meaninglib-dataset.js",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "scripts/lib/audit-repair-release-binding.js",
+      "before_bytes": 3152,
+      "before_sha256": "542b92e7375c64fdc1e3b847203547b73a088ae05cdac994cce707bfe32897b1",
+      "after_bytes": 3148,
+      "after_sha256": "80ee4fd8a49e24b106061d840cbfb3ba5c51f52479d7b8be47aa7e2ae66c2ea9",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/lib/audit-repair-release-binding.js",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "scripts/lib/bb-session-context.js",
+      "before_bytes": 27301,
+      "before_sha256": "b9dfdabdba612b549b19506bc050ad911f7e8623f016afe95a39b4bcf6309fac",
+      "after_bytes": 29115,
+      "after_sha256": "345e5693a5941c40df2f6d7460e3f66613d525ccd813ab06a60fa23db81a493d",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/lib/bb-session-context.js",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "scripts/reports/asset-weight-report.json",
+      "before_bytes": 17996,
+      "before_sha256": "2634f291bd56b4963fb482689f34fbaf047dfb57a1e24d952a2880b2a541f465",
+      "after_bytes": 17996,
+      "after_sha256": "357fb412368a4e37df87f7dcb71063bd5a55671a2200c57912ce1b8ee5352baf",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/reports/asset-weight-report.json",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "scripts/verify-all-runner.js",
+      "before_bytes": 27418,
+      "before_sha256": "8a3e77282931bcbe47c3f11c812ac627658f11a9260a83e3c3eecfed82ecde58",
+      "after_bytes": 27519,
+      "after_sha256": "877e8fa507438ed37894f051190e945facbca02c8b7d2f3cdf5b6b0b17b684b8",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/verify-all-runner.js",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "scripts/verify-bb-session-context.js",
+      "before_bytes": 24809,
+      "before_sha256": "fe14a441aac8bd32db905c18554e0d0b330900409f73bd2b3f7a6a30c4decc6c",
+      "after_bytes": 25155,
+      "after_sha256": "c31724bde0ef5639131b0475b65d6d6597aacfbcba2495b7d744ebe06a09cac2",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/verify-bb-session-context.js",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "scripts/verify-bb-session-preservation.js",
+      "before_bytes": 4341,
+      "before_sha256": "22e2b3176f8d8d553b2d409274464637ca84bf9a52a413b0969e4c3c55fcf1d9",
+      "after_bytes": 4343,
+      "after_sha256": "2ee38412d798a971bb5f9d5ba183f2a912dd107c835300169d06a4ad4671ca4e",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/verify-bb-session-preservation.js",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "scripts/lib/bookwormcard-combined-release-binding.js",
+      "before_bytes": 4438,
+      "before_sha256": "0a2ea537cfb8d38286622489154209b94e32fe2c5ffa2b7859e08a772813db4f",
+      "after_bytes": 4670,
+      "after_sha256": "d8fc80cba13db2b474099a4f0432ff88345893c7dec2d536d27e8c8c28d96eec",
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/lib/bookwormcard-combined-release-binding.js",
+      "storage_encoding": "raw"
+    },
+    {
+      "path": "RELEASE_MANIFEST.json",
+      "before_bytes": 14445603,
+      "before_sha256": "d383a1c09115c80eb56914e4e4848783bcb82b56d25e45bffeed83e64512cce3",
+      "after_bytes": null,
+      "after_sha256": null,
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/RELEASE_MANIFEST.json",
+      "storage_encoding": "bb-routing-manifest-prefix-v1"
+    },
+    {
+      "path": "PACKAGE_CONTENTS_SHA256.json",
+      "before_bytes": 4876934,
+      "before_sha256": "7c0e05a9d84bfea05325354b9a574252f8401c139106eb042dd31eb3c16f5500",
+      "after_bytes": null,
+      "after_sha256": null,
+      "storage_path": "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/PACKAGE_CONTENTS_SHA256.json",
+      "storage_encoding": "raw"
+    }
+  ],
+  "new_paths": [
+    "BB_START_HERE.md",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/PACKAGE_CONTENTS_SHA256.json",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/RELEASE_MANIFEST.json",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/ai_access_pack/MEPHISTODATA_ACTIVATION.md",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/ai_access_pack/latest_access_pack.json",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/ai_access_pack/latest_access_pack.md",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/ai_access_pack/reports/ai_access_pack_verification_report.md",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/ai_access_pack/reports/latest_access_pack_report.md",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/data/all_meaninglib_rows.jsonl",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/data/manifest/manifest.jsonl",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/reports/meaninglib_search_verify_report.md",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/reports/search_report.md",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/hf_export/search/meaninglib_search_index.json",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/package.json",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/polymyth/concordance/concordance-index.json",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/polymyth/manifest.txt",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/polymyth/mephistodata-activation.md",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/public/polymyth/concordance/concordance-index.json",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/public/polymyth/manifest.txt",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/public/polymyth/mephistodata-activation.md",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/build-ai-access-pack.js",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/build-meaninglib-search.js",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/export-meaninglib-dataset.js",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/lib/audit-repair-release-binding.js",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/lib/bb-session-context.js",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/lib/bookwormcard-combined-release-binding.js",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/reports/asset-weight-report.json",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/verify-all-runner.js",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/verify-bb-session-context.js",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/predecessor/scripts/verify-bb-session-preservation.js",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/preservation.json",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/source.json",
+    "UPDATE_SOURCES/BB_ROUTING_ACTIVATION_2026-10-29/source.png",
+    "scripts/lib/bb-routing-activation-release-binding.js",
+    "scripts/reports/bb-ownership-routing-2026-10-29.json",
+    "scripts/verify-bb-ownership-routing.js",
+    "scripts/verify-bb-routing-preservation.js"
+  ],
+  "public_after": {
+    "tree_sha256": "fff5942e9de58327fa86351bbb04255e7b42fda0971175ccf51557655ad05e0a",
+    "bytes": 181987899,
+    "files": 10065
+  },
+  "verification": {
+    "bb_startup_checks": 72,
+    "bb_ownership_checks": 22,
+    "canonical_owner_bodies_changed": 0,
+    "external_chat_host_invocation_verified": false,
+    "live_model_playthrough_executed": false,
+    "deployment_performed": false,
+    "full_site_browser_suite_rerun": false
+  },
+  "snapshot_note": "Raw predecessors or exact reversible byte recipes preserve changed payloads. RELEASE_MANIFEST is recovered from its unchanged prefix after the sole appended update record is removed. Current hashes are recorded by PACKAGE_CONTENTS_SHA256.json."
+}

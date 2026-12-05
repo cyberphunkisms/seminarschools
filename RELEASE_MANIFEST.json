@@ -255,32 +255,32 @@
   "asset_digests": {
     "css/alive.css": "315ec3180618de265a80fbe662959374c92d868b2156981cf79fae8bd79afde8",
     "css/calm-ux.css": "9604e563bf9d2110dc5031f75c651a68d5b7cfd07f9a220aaec0300e740f9f94",
-    "css/polymythcal-discovery.css": "135f2a28d64cc25eb30a4edadd66bbb1d0b7dca66742a76ceca75fe785b0c42d",
     "css/site-wide-type-zoom.css": "acf9276e3a82ac32c16be32fc760f5330b48e84aa507bae771bc2f4e81521da3",
-    "data/geometry-route-contracts.json": "0d034476669fdc631386688eb7261f6e4d5764820bacea22483c864532fe4bd3",
-    "data/polymyth-seminar-events.json": "a54f50d36eef2ff9fbd798e16286e67def6d9bfa268899e58c4636cfa9671e9a",
-    "data/polymythcal-event-schema-v2.json": "a85d04c4ca1bdb17948befd29b7ebacb8929ecccac76190be9905113fe2d5114",
-    "data/polymythcal-publication-surfaces.json": "2380225ba9ade2700716b5d035291e3734d356457b771978e7896d9f69cf65fb",
-    "index.html": "4c312ab1fc3bb7b46b38e91c59910349a63d806ca09c9cc7a59164865edade5a",
-    "js/indra.js": "22d1122c8adbbeb90a1c5066b1518ba94f720b6e9b1d07e3dfde86a012f1fb73",
     "js/mandala.js": "385644d98014c11f3b63d8bda8b25f981a6b4f44476592907a74b0cb0e1d1e13",
+    "js/indra.js": "ce2bef36250d292a176f31d03fbc6658b9d1fc510ce8d2210a62fc5e10cdfd2f",
+    "data/geometry-route-contracts.json": "0d034476669fdc631386688eb7261f6e4d5764820bacea22483c864532fe4bd3",
+    "index.html": "112f9cc7c9bc7268512ba493baf274592754bb9cad95ff87dbd843bcbcc8e9d8",
+    "teacherresources/finder.css": "bf6942feb1450b86d66df71db295ef5b07a865b3a84674e64aa569e3f1bfac6b",
+    "teacherresources/finder.js": "d961e4c9b26f085af4dd03c2563ff1e2c17d5d8a9bfc4e47ee3343adca979be9",
+    "teacherresources/search-engine.js": "c39a229601636da6690b2482a1da1410b6a2458745290b3ad5fd515e4b5a15f8",
+    "teacherresources/return-to-search.js": "5fd6409cfe01853ec14f4d2fe5371046e883cafa17268575def7420310887215",
+    "teacherresources/index.html": "05b427c7b65d9ac5838655e615c2a1da27788eff52aaa6b304291a2167114554",
+    "data/polymyth-seminar-events.json": "543b62b80fc16f29e53b3b63412bfc73293e5faacbf193bbeda2b9f38597bd5f",
+    "data/polymythcal-event-schema-v2.json": "a85d04c4ca1bdb17948befd29b7ebacb8929ecccac76190be9905113fe2d5114",
+    "data/polymythcal-publication-surfaces.json": "3f348f9529e824d51153d41176ad59378567b80413be7c774d4cb7076b104649",
+    "css/polymythcal-discovery.css": "135f2a28d64cc25eb30a4edadd66bbb1d0b7dca66742a76ceca75fe785b0c42d",
     "js/polymythcal-discovery-core.js": "c418137fd8862dcca5eb1b5d9d7a68f5784a209dff0532d750d4163855fe0eb7",
     "js/polymythcal-discovery.js": "431a8f1ad77d976a99f55d779d728a7f6457343cd7c77b1d4b8933aded8bc438",
     "js/polymythcal-revamp.js": "b94357b1158058742e38cd241e0ed3944cb012da34e3b34357a0d43ad71ed2f9",
-    "polymythseminars/browse.json": "b1b095f1bf53da11b72cca947b77a59287e3236a6baa5d567f91ca1727036556",
-    "polymythseminars/fr/index.html": "d59374b32c6e5ecec6f4093d86e81ff9ef493ef6450ba3c32399f00362319654",
-    "polymythseminars/fr/monitoring/index.html": "0b653f806119b6e08b64f0ac2307d0830abcf68c6998ca5a6c61e95e3a611813",
-    "polymythseminars/fr/research/index.html": "a1c7a0b21971e731e930c25511b67d9fb3720a2438b87687b5e0e786622565af",
-    "polymythseminars/index.html": "009aaaef46879f5b3bbd524b6a6c235d0c5d36a533f0aeeb7a843b928ff37b2f",
-    "polymythseminars/monitoring/index.html": "ca25ee4b97e0a710d83d0b2c0a6a10efb147996f999d21bbec78a745f2004508",
-    "polymythseminars/research.json": "c3576be9cc36da3437786b4700def1dbec644239aaefccd71dc388828e00e49d",
-    "polymythseminars/research/index.html": "454e7c237f98954c9acdf2f15357a14aad09a5c2d1b457e9a3e00330015cfd7f",
-    "polymythseminars/watchlist.json": "f9485b40de092457284a34a56e74103a4b330106b96598d09c6cfbbfb1172422",
-    "teacherresources/finder.css": "bf6942feb1450b86d66df71db295ef5b07a865b3a84674e64aa569e3f1bfac6b",
-    "teacherresources/finder.js": "d961e4c9b26f085af4dd03c2563ff1e2c17d5d8a9bfc4e47ee3343adca979be9",
-    "teacherresources/index.html": "522d2e8ed62cf5950b3958a2054a15775730f6affa3a5a9465552912fb395886",
-    "teacherresources/return-to-search.js": "5fd6409cfe01853ec14f4d2fe5371046e883cafa17268575def7420310887215",
-    "teacherresources/search-engine.js": "c39a229601636da6690b2482a1da1410b6a2458745290b3ad5fd515e4b5a15f8"
+    "polymythseminars/browse.json": "22655dac99e7da2f44f2e7458c0bf066629f1c02adff64ef2ed2966386f39dfd",
+    "polymythseminars/watchlist.json": "c4c9ff3e9836b5b7e76237ae5e2d3e2da31f5cb968e238fbb9bf7c7f31b2d6cf",
+    "polymythseminars/research.json": "434c6f25ad2ca94fd3332f3b5691b9e8aaa279846f07ccbe16941ac07de89439",
+    "polymythseminars/index.html": "293752706f8f0ffee88813034f359fe9d80e316d97c569cf548b826b1c6ba963",
+    "polymythseminars/fr/index.html": "9c72f89f0a1f4c6f132c6a95ecd3924e5b09f0439294f376a68de2d37b4f1694",
+    "polymythseminars/research/index.html": "500157460bb039e6cc5f8061a2909f33d7e689db099e88f1756fb347b7533dba",
+    "polymythseminars/fr/research/index.html": "5c4df571d6e9b80f596df7b2f6a4ee46600471e74db3ff4753fc7f90f7b2a611",
+    "polymythseminars/monitoring/index.html": "3773d9f662ae5768087ad01421b4d3d184da377840e451b2382cbf44b7b5ad36",
+    "polymythseminars/fr/monitoring/index.html": "ddc7febc42294b0aef6308ffcbcb87518a4a8934c6d91fc9b8ba60e897170c69"
   },
   "assistant_twisting_alwaysalready_update": {
     "addendum": "polymyth/methodologylist/assistant-twisting-alwaysalready-addendum.js",
@@ -103220,7 +103220,7 @@
       ]
     }
   },
-  "current_scope_release_id": "dm-strategy-opening-2026-11-18",
+  "current_scope_release_id": "dm-opening-voice-2026-11-23",
   "devils_diary_mearsheimer_comparison_update_2026_10_15": {
     "after_sha256": "4490302a80ee649d133c4dcf3fc7e9e9a9ee1c6532c9413576971c170bc16f19",
     "article_path": "polymyth/devilsdiary/2/index.html",
@@ -103893,8 +103893,8 @@
     "source_sha256": "5d6f0ddc0a895f99d847497896c9b7ef6d4769a430e0912d3014303a39aa5a87",
     "updated_on": "2026-09-06"
   },
-  "generated_at": "2026-11-19T04:00:07.404702+00:00",
-  "geometry_asset_version": "sha256-b2b5c4a61b06",
+  "generated_at": "2026-12-05T02:33:01-05:00",
+  "geometry_asset_version": "sha256-89805d143332",
   "geometry_motion_update": {
     "canonical_drawing_and_palette_changed": false,
     "canonical_id": "polymyth-mandala-main-v32",
@@ -110339,8 +110339,8 @@
   ],
   "polymythcal_asset_version": "20261118-minimal-polymythcal",
   "polymythcal_discovery_asset_version": "20261118-minimal-polymythcal",
-  "polymythcal_discovery_built_at": "2026-10-28T21:26:38.000Z",
-  "polymythcal_discovery_release_id": "2026-10-29-polymythcal-evidence-action-repairs",
+  "polymythcal_discovery_built_at": "2026-12-04T21:00:00.000Z",
+  "polymythcal_discovery_release_id": "2026-12-03-polymythcal-toronto-2027",
   "polymythcal_harvest_repair_2026_11_14": {
     "adapter_source_url_and_protest_tests_passed": 77,
     "base_library_version": 104,
@@ -110411,11 +110411,11 @@
     "scope": "Website follow-up: 18 primary-source corrections and explicit projected-watch classification; no deployment and no claim of whole-project completion."
   },
   "polymythcal_repair_as_of": "2026-10-28T21:30:42+00:00",
-  "previous_scope_release_id": "dm-dual-question-2026-11-18",
+  "previous_scope_release_id": "dm-landscape-2026-11-23",
   "publish_dir": "public",
-  "release_id": "2026-11-01-archipelagos-chronicle-7",
+  "release_id": "seminar-schools-complete-2026-12-05",
   "release_type": "Polymythcal Sets 1-15 synthesis with sitewide canonical Indra geometry, Teacher Resources state/layout repair, and stable home project preview with the scoped ML guide-writing amendment of 30 October 2026 and the scoped BB moth-stage visual continuation",
-  "scope_release_id": "dm-strategy-opening-2026-11-18",
+  "scope_release_id": "dm-opening-voice-2026-11-23",
   "seminarschools_archive_portability_audit_2026_10_16": {
     "CORE_bundled": true,
     "CORE_changed": false,
@@ -147148,8 +147148,8 @@
   "teacherresources_asset_versions": {
     "finder_css": "sha256-bf6942feb145",
     "finder_js": "sha256-d961e4c9b26f",
-    "return_to_search_js": "sha256-5fd6409cfe01",
-    "search_engine_js": "sha256-c39a22960163"
+    "search_engine_js": "sha256-c39a22960163",
+    "return_to_search_js": "sha256-5fd6409cfe01"
   },
   "technical_repairs_2026_11_15": {
     "decisions": "UPDATE_SOURCES/TECHNICAL_REPAIRS_2026-11-15/decisions.json",
@@ -147238,5 +147238,423 @@
     "full_site_release_certified": false,
     "deployed": false,
     "external_host_automatic_invocation_verified": false
+  },
+  "bbinvite_questions_2026_11_19": {
+    "scope": "Clarify the twenty First Letters and nested hero prompts while preserving the invitation design, saved answers and state; restore structured-handoff routing precedence.",
+    "source_paths": [
+      "bbinvite/letters.json",
+      "bbinvite/index.html",
+      "bbinvite/letters/index.html",
+      "bbinvite/experience.js"
+    ],
+    "handoff_fix": "scripts/lib/bb-session-context.js",
+    "input_versions": {
+      "master": 144,
+      "continuation": 9,
+      "website": 20
+    },
+    "result_versions": {
+      "master": 145,
+      "continuation": 10,
+      "website": 21
+    },
+    "checks": "scripts/reports/bb-illustration-context-2026-11-19.json",
+    "private_review": "UPDATE_SOURCES/BBINVITE_QUESTIONS_2026-11-19/REVISION.md",
+    "accepted_campaign_state_changed": false,
+    "full_site_release_certified": false,
+    "deployed": false,
+    "external_host_automatic_invocation_verified": false
+  },
+  "teacher_resources_organization_2026_11_20": {
+    "scope": "Place AI Teacher Resources within Teacher Resources; preserve project descriptions and all prior content.",
+    "source_paths": [
+      "index.html",
+      "teacherresources/index.html",
+      "aitr/index.html",
+      "js/footer.js",
+      "data/project-catalogue/teaching.json",
+      "scripts/build-project-catalogue.js",
+      "css/project-catalogue.css",
+      "projects/index.html",
+      "projects/teaching/index.html",
+      "scripts/verify-home-map.js",
+      "scripts/verify-home-map-browser.js"
+    ],
+    "input_versions": {
+      "master": 145,
+      "continuation": 10,
+      "website": 21
+    },
+    "result_versions": {
+      "master": 146,
+      "continuation": 11,
+      "website": 22
+    },
+    "project_descriptions_rewritten": false,
+    "campaign_state_changed": false,
+    "deployed": false,
+    "full_site_release_certified": false
+  },
+  "homepage_web_hierarchy_2026_11_20": {
+    "scope": "Add nested categories and project families to the first-page web, generated from the current catalogue; preserve all project destinations and prior content.",
+    "source_paths": [
+      "index.html",
+      "css/seminar-schools-home.css",
+      "js/homepage-web.js",
+      "scripts/lib/homepage-web-data.js",
+      "scripts/build-project-catalogue.js",
+      "scripts/verify-home-map.js",
+      "scripts/verify-home-map-browser.js"
+    ],
+    "input_versions": {
+      "master": 146,
+      "continuation": 11,
+      "website": 22
+    },
+    "result_versions": {
+      "master": 147,
+      "continuation": 12,
+      "website": 23
+    },
+    "catalogue_summaries_rewritten": false,
+    "campaign_state_changed": false,
+    "deployed": false,
+    "full_site_release_certified": false
+  },
+  "ml_star_cl_completion_2026_11_21": {
+    "scope": "Define completion and continuation of numbered Componentlist assignments in Methodologylist PM6 and synchronize its current mirrors and indexes.",
+    "authority": "UPDATE_SOURCES/ML_STAR_CL_COMPLETION_2026-11-21.md",
+    "canonical_owner": "polymyth/methodologylist/index.html#methodology-pm6-componentlists-t1-t5-tier-ranking-the-non-cl-vs-cl-half-of-the-build-cyc-ef2907bf",
+    "input_versions": {
+      "canonical_source": 147,
+      "continuation_2": 12
+    },
+    "result_versions": {
+      "canonical_source": 148,
+      "continuation_2": 13
+    },
+    "input_package_manifest_sha256": "914eca4896b7ffc52d6d0e1b8998ba5e72e1c10d4f87b904557c550be0a2f7bd",
+    "source_paths": [
+      "UPDATE_SOURCES/ML_STAR_CL_COMPLETION_2026-11-21.md",
+      "hf_export/data/all_meaninglib_rows.jsonl",
+      "hf_export/data/manifest/manifest.jsonl",
+      "hf_export/data/ml/methodologylist.jsonl",
+      "hf_export/data/ml/sections/methodology.jsonl",
+      "hf_export/reports/meaninglib_search_verify_report.md",
+      "hf_export/reports/search_report.md",
+      "hf_export/reports/verification_report.md",
+      "hf_export/search/meaninglib_search_index.json",
+      "polymyth/concordance/concordance-index.json",
+      "polymyth/manifest.txt",
+      "polymyth/methodologylist-methodology.txt",
+      "polymyth/methodologylist.txt",
+      "polymyth/methodologylist/index.html",
+      "polymyth/methodologylist/methodology/index.html",
+      "public/polymyth/concordance/concordance-index.json",
+      "public/polymyth/manifest.txt",
+      "public/polymyth/methodologylist-methodology.txt",
+      "public/polymyth/methodologylist.txt",
+      "public/polymyth/methodologylist/index.html",
+      "public/polymyth/methodologylist/methodology/index.html"
+    ],
+    "deployed": false,
+    "full_release_certified": false,
+    "account_memory_changed": false
+  },
+  "dm_time_and_world_2026_11_21": {
+    "id": "dm-time-and-world-2026-11-21",
+    "base_source_library_version": 148,
+    "result_source_library_version": 149,
+    "continuation_version": 14,
+    "checkpoint_version": 21,
+    "rules_edition": "0.3.34",
+    "mode": "god_mode",
+    "restart": "first origin and residence setup, no accepted choices",
+    "source_record": "UPDATE_SOURCES/DM_TIME_AND_WORLD_2026-11-21/source-and-decisions.json",
+    "validation": "UPDATE_SOURCES/DM_TIME_AND_WORLD_2026-11-21/checks/acceptance.json",
+    "operating_amendments": 26,
+    "research_lessons_covered": 72,
+    "short_lessons_covered": 8,
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped canonical DM update; unrelated project bytes and archive layers preserved. Full project restoration and balance are not recertified."
+  },
+  "dm_resume_metadata_correction_2026_11_21": {
+    "id": "dm-resume-metadata-correction-2026-11-21",
+    "base_source_library_version": 149,
+    "result_source_library_version": 150,
+    "continuation_version": 15,
+    "checkpoint_version": 22,
+    "rules_edition": "0.3.34",
+    "record": "UPDATE_SOURCES/DM_TIME_AND_WORLD_2026-11-21/resume-metadata-correction/record.json",
+    "scope": "Resume metadata and exact opening hash binding only; rule and scene bytes unchanged."
+  },
+  "dm_founding_decisions_2026_11_21": {
+    "id": "dm-founding-decisions-2026-11-21",
+    "base_source_library_version": 150,
+    "result_source_library_version": 151,
+    "continuation_version": 16,
+    "checkpoint_version": 23,
+    "rules_edition": "0.3.35",
+    "mode": "god_mode",
+    "restart": "Unanswered first founding episode, solo; no accepted choices",
+    "source_record": "UPDATE_SOURCES/DM_FOUNDING_DECISIONS_2026-11-21/critique-and-revision.json",
+    "validation": "UPDATE_SOURCES/DM_FOUNDING_DECISIONS_2026-11-21/checks/acceptance.json",
+    "operating_amendments_added": 7,
+    "prior_research_rules_preserved": 26,
+    "scene_recipe_paragraphs_reconciled": 10,
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped canonical DM rule, current scene, bounded resolver and checkpoint update; unrelated work and earlier source paths preserved. Full project restoration and campaign balance are not recertified."
+  },
+  "dm_causal_review_2026_11_21": {
+    "id": "dm-causal-review-2026-11-21",
+    "base_source_library_version": 151,
+    "result_source_library_version": 152,
+    "continuation_version": 17,
+    "checkpoint_version": 24,
+    "rules_edition": "0.3.36",
+    "mode": "god_mode",
+    "restart": "Unanswered first founding episode, solo; no accepted choices",
+    "source_record": "UPDATE_SOURCES/DM_CAUSAL_REVIEW_2026-11-21/critique-and-revision.json",
+    "validation": "UPDATE_SOURCES/DM_CAUSAL_REVIEW_2026-11-21/checks/acceptance.json",
+    "operating_amendments_added": 5,
+    "prior_research_rules_preserved": 26,
+    "scene_recipe_paragraphs_reconciled": 1,
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped canonical DM rule, current scene, bounded resolver and checkpoint update; unrelated work and earlier source paths preserved. Full project restoration and campaign balance are not recertified."
+  },
+  "dm_clear_opening_2026_11_21": {
+    "id": "dm-clear-opening-2026-11-21",
+    "base_source_library_version": 152,
+    "result_source_library_version": 153,
+    "continuation_version": 18,
+    "checkpoint_version": 25,
+    "rules_edition": "0.3.37",
+    "mode": "god_mode",
+    "restart": "Unanswered first founding episode, solo; no accepted choices",
+    "source_record": "UPDATE_SOURCES/DM_CLEAR_OPENING_2026-11-21/critique-and-revision.json",
+    "validation": "UPDATE_SOURCES/DM_CLEAR_OPENING_2026-11-21/checks/acceptance.json",
+    "operating_amendments_added": 1,
+    "prior_research_rules_preserved": 26,
+    "owner_paragraphs_reconciled": 6,
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped canonical DM rule, English scene, source-binding checks and checkpoint update; resolver mechanics unchanged; unrelated work and earlier source paths preserved. Full project restoration and campaign balance are not recertified."
+  },
+  "dm_sprite_plus_2026_11_23": {
+    "id": "dm-sprite-plus-2026-11-23",
+    "base_source_library_version": 153,
+    "result_source_library_version": 154,
+    "continuation_version": 19,
+    "checkpoint_version": 26,
+    "rules_edition": "0.3.38",
+    "mode": "god_mode",
+    "restart": "Unanswered solo founding episode, restart 19",
+    "source_record": "UPDATE_SOURCES/DM_SPRITE_PLUS_2026-11-23/critique-and-revision.json",
+    "validation": "UPDATE_SOURCES/DM_SPRITE_PLUS_2026-11-23/checks/acceptance.json",
+    "opening_sha256": "71cbba55e301ccf96f3367d7333588ac6f6e654b2d5e374845157c98ffb2d926",
+    "operating_amendments_added": 3,
+    "active_languages": [
+      "en"
+    ],
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped DM rules, setting, staffing, provisions and English GOD MODE opening. The cases exercise the prepared opening and do not constitute a full campaign trial, website release or deployment."
+  },
+  "dm_landscape_2026_11_23": {
+    "id": "dm-landscape-2026-11-23",
+    "base_source_library_version": 154,
+    "result_source_library_version": 155,
+    "continuation_version": 20,
+    "checkpoint_version": 27,
+    "rules_edition": "0.3.39",
+    "mode": "god_mode",
+    "restart": "Unanswered solo founding episode, restart 20",
+    "source_record": "UPDATE_SOURCES/DM_LANDSCAPE_2026-11-23/critique-and-revision.json",
+    "validation": "UPDATE_SOURCES/DM_LANDSCAPE_2026-11-23/checks/acceptance.json",
+    "opening_sha256": "6dd980f501c6181b9928918a0bf45504c0397614c424ccd3c896e3b6f0f3a232",
+    "operating_amendments_added": 3,
+    "active_languages": [
+      "en"
+    ],
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped DM rules and English GOD MODE opening. Terrain is conveyed orally, work proceeds before the provisional dawn plan, and what people actually learn is reviewed before departure. Verification covers the prepared opening and its bounded decisions."
+  },
+  "dm_opening_voice_2026_11_23": {
+    "id": "dm-opening-voice-2026-11-23",
+    "base_source_library_version": 155,
+    "result_source_library_version": 156,
+    "continuation_version": 21,
+    "checkpoint_version": 28,
+    "rules_edition": "0.3.40",
+    "mode": "god_mode",
+    "restart": "Unanswered solo founding episode, restart 21",
+    "source_record": "UPDATE_SOURCES/DM_OPENING_VOICE_2026-11-23/critique-and-revision.json",
+    "validation": "UPDATE_SOURCES/DM_OPENING_VOICE_2026-11-23/checks/acceptance.json",
+    "opening_sha256": "46d06e8edb7790c39cb9f3dbaf910934cfbf8cf2bd29b73669880e14fed9c157",
+    "operating_amendments_added": 1,
+    "active_languages": [
+      "en"
+    ],
+    "world_advanced": false,
+    "deployment_performed": false,
+    "website_bundle_regenerated": false,
+    "full_site_release_certified": false,
+    "scope_limit": "Scoped DM rules and English GOD MODE opening. Players enter through the spoken scene before any technical preview. The dusk report and review before departure carry forward. Verification covers the prepared opening and its bounded decisions."
+  },
+  "bb_character_work_and_card_2026_11_26": {
+    "predecessor_archive_sha256": "99ef0054b8e4f5d4940134ee518483a4180856a34a2a7c4c3cacafec58c6ead0",
+    "character_creation_pdfs": [
+      "bookwormcard/pdf/books/quick-character-sheet.pdf",
+      "bookwormcard/pdf/books/character-class-workbook.pdf",
+      "bookwormcard/pdf/books/first-letters-writing-edition.pdf"
+    ],
+    "online_creation": "/bbinvite/",
+    "card_return": "/bookwormcard/return/",
+    "owners": [
+      "dm-115",
+      "char-031"
+    ],
+    "audit": "UPDATE_SOURCES/BB_CHARACTER_WORK_AND_CARD_2026-11-26/audit.md",
+    "input_library_version": 25,
+    "public_files": 10500,
+    "public_bytes": 604074493,
+    "changed_public_members": {
+      "public/bb/index.html": "31c26e43f8b00c13ee2b712b14ef388b2c7dbba9079de41aa82978b9d0df8a44",
+      "public/bbinvite/experience.js": "0cc22266d0dd85f79a2f62a09961ea33e1007eba6268b8059af79798223c2210",
+      "public/bbinvite/guide/index.html": "109bdbd8b373e641b16bd1ac61b980b5c05d489e863ba55b6c15db3269e003ef",
+      "public/bbinvite/index.html": "f2e2f60bb614335aa07cf3929a109e783d6283c51b52c93d8769c6ea78e2c007",
+      "public/bbinvite/letters.json": "bd4c4f774ac767b52143715beb1f5270ab5482d430155dfc9c710369bc70fbc8",
+      "public/bbinvite/letters/index.html": "78d2e8bd0daaf4ad0462642cf6748bf46ea008ecbe5bb1772c2039560003c4c1",
+      "public/bbinvite/player-work.js": "31072b5cdf9d67466043dee700c538c4d3c27640d2542b971c381eb34df4ffab",
+      "public/bbinvite/sw.js": "205068540d868bf187285ea0167f5ce3ca118d052b246fec52751bc2db3a8c82",
+      "public/bbinvite/work-print.css": "626ea911982fb0f3ded50cf9a3d5e9cbf3f21e830cadeb6ff5caf3f77b2ef9ff",
+      "public/bookwormcard/creation-content.json": "700c2fe857495881ecae135eaaf7d89f1c2cc277fcee2c952c2880af1298b157",
+      "public/bookwormcard/creation.js": "d236e4f5b7f9862086d06c2bd252d3c98427ec836375113a85f9ad789b681f7d",
+      "public/bookwormcard/guide/index.html": "6766e5622c3a38c12290c6e0a66a643232e02f4af92b6f5be2cd8aa44361fd8c",
+      "public/bookwormcard/pdf/books/character-class-workbook.pdf": "b9ec919c7aa32c86fba6ca3750be0275684491cc18d7dd09f61fb01e1cc6fb5e",
+      "public/bookwormcard/pdf/books/first-letters-writing-edition.pdf": "0d673c167172732a4f7c4d6976050593d6fe369330d28d3b7f6056a772b8a526",
+      "public/bookwormcard/pdf/books/quick-character-sheet.pdf": "5389547d2d2723b7dc315356a187783dda59de2d8b754a88189fc50cbeea5f0b",
+      "public/bookwormcard/pdf/index.html": "d960681ad52fd2d5320e9e48467f1271403dd12289ba279eef19c4ea65562a32",
+      "public/bookwormcard/return/append-card-back.js": "8906e1c13ead4c87e0568d85ea32b4588f3bd5a44e1b8e5310b00bb8fd029e08",
+      "public/bookwormcard/return/card-back.pdf": "a375b40ffc4f994e8769d686aa62a8195f03368aab72f6d75607874126236716",
+      "public/bookwormcard/return/index.html": "1e9a5fc5001c903e5ed809f4e2e298d55ccc1ebe322d236fe1d79c29fd90f7b9",
+      "public/bookwormcard/return/intake-fields.json": "806d9d3edc855755edbb94222c2cf91b2cae6cc0b1dda3923ff51032fe402427",
+      "public/bookwormcard/return/return-card.css": "46d2f442e9d90c2f16d114614a5f36fae459b1ba7cb73a5c1a3f3f7cc0d0067b",
+      "public/bookwormcard/return/return-card.js": "7dddcd8f82cd1c516dfa465819d36ba7526e546981ef60a768febbd532ed1f51",
+      "public/bookwormcard/tablet/card-display-policy.txt": "d6841d8042af824fd9fcc0992a23c76203d8d261a51666e55c72ef89abbbaf73",
+      "public/index.html": "9efec622fc2f229e4192e363fba0ab9af279f505a620d1f7d153cb689cfabf6c",
+      "public/polymyth/bookwormburrows.txt": "e0321865bc680374e33ebbae7d7552c204ba660c03e04d009384a6cf521856cc",
+      "public/polymyth/bookwormburrows/index.html": "07f7d8dca39c0f7c9071aa827d5db5986988d88cadda53efad6272c71470f554",
+      "public/polymyth/dmboard/index.html": "463cc0425c9eff918334b92ce668f22e700ea1a7081f1c74d3331d62b1c3cb9a",
+      "public/sitemap.xml": "04067c975c3ef4f9ad3d94fad5c4f95e58e43719ce7099f951be2a4591234485"
+    },
+    "audit_sha256": "51580f35fd5f15325ce82811a5450c19f41a515a53dc5894197232bb334ab484",
+    "question_evidence_sha256": "7ac1efa2462f9ddb7098bb211e1da2d3354962944210307315400b07aee26074"
+  },
+  "bb_rainbow_ship_first_journey_2026_11_26": {
+    "date": "2026-11-26",
+    "scope": "Reusable Bookworm Burrows first-journey sequence, choice-based Mindflayer feeding, visual continuity, and campaign handoff.",
+    "rules": [
+      "dm-115",
+      "mlx-954",
+      "dim-034",
+      "dm-011",
+      "char-006",
+      "dm-119"
+    ],
+    "authority_record": "UPDATE_SOURCES/BB_RAINBOW_SHIP_FIRST_JOURNEY_2026-11-26/source-and-decisions.json",
+    "source_predecessor_version": 162,
+    "source_successor_version": 163,
+    "website_predecessor_version": 26,
+    "target_website_version": 27,
+    "source_archive_verified": true,
+    "accepted_campaign_changes": 0,
+    "deployment_performed": false,
+    "full_release_certified": false,
+    "complete_account_wide_conversation_inventory_verified": false
+  },
+  "qr_destination_revision_2026_11_30": {
+    "scope": "PDF QR destination and preservation correction",
+    "pdf_occurrences": 280,
+    "digital_verification": "passed",
+    "deployment_performed": false,
+    "full_site_release_certified": false,
+    "report": "PRINT_QR_CHECKS.md",
+    "encrypted_private_bundle": "retained; existing key required for resealing",
+    "fresh_bookworm_field_contract": "57 source fields versus preserved 56-field download contract"
+  },
+  "polymythcal_toronto_2027": {
+    "calendar_year": 2027,
+    "december_2026_backfill": true,
+    "checked_at": "2026-12-03T19:21:26Z",
+    "predecessor_website_sha256": "35cceccffdd73f6efd4d07ae49ee3113da5460c1fbed7245d4c567907e090bcc"
+  },
+  "mephistodata_r42": {
+    "rollback_sha256": "27f2d6dadb2054a2d07cf02ee3ea8db9bfbdd9883d96c05e395eefe09283a0de",
+    "scope": "Standalone Polymythcal static discovery, only",
+    "live_deployment": false
+  },
+  "mephistodata_r43": {
+    "predecessor_release_id": "seminar-schools-r42-2026-12-03",
+    "predecessor_archive_sha256": "bf4db515135de78ec22da941c316dcdf50695beb63e0579b39059c27efc13b3a",
+    "scope": "Consolidated full website, protected learning revision, and shared page layout repair",
+    "live_deployment": false
+  },
+  "mephistodata_r44": {
+    "scope": "Active Leizu tutoring terms and website release packaging",
+    "class_minutes": 80,
+    "trial_class_minutes": 80,
+    "class_timing_minutes": [
+      35,
+      10,
+      35
+    ],
+    "starter_paid_classes": 9,
+    "starter_price_cad": 480,
+    "starter_paid_hours": 12,
+    "starter_price_per_paid_hour_cad": 40,
+    "predecessor_working_release": "seminar-schools-r43-2026-12-03",
+    "published": false
+  },
+  "mephistodata_r45": {
+    "predecessor_release_id": "seminar-schools-r44-2026-12-03",
+    "predecessor_package_manifest_sha256": "53bf23f069aa4587318c3d1880a6a305ec60bcce8b22497aa337ee3f207b94c3",
+    "catalogue_projects": 105,
+    "source_ledger": "release-history/r45/sources.json",
+    "production_deployed": false
+  },
+  "source_release_id": "seminar-schools-r48-2026-12-04",
+  "conversation_audit_2026_12_05": {
+    "receipt": "UPDATE_SOURCES/CONVERSATION_AUDIT_2026-12-05/synthesis.json",
+    "page_epigraphs": {
+      "page": 8015,
+      "star": 29,
+      "redirect": 2304,
+      "verification": 1,
+      "fragment": 0,
+      "distinctStaticPassages": 37,
+      "catalogue_passages": 41,
+      "citation_source_format": "Author, primary work, precise locator, translator where applicable, linked edition.",
+      "protected_modules": "The authenticated handler adds the footer to HTML. The configured build was tested sealing all 135 lessons and 405 PDFs while keeping the current handler. The archive retains its packaged preview bundle.",
+      "galaxy_404_source_version": 5,
+      "galaxy_404_source_sha256": "4fc14d03580f8aaea93ee51a90f4f66889524e638c719b20b776681c53c32a7f",
+      "galaxy_404_public_sha256": "62db5f4dc2de1ee2cc3de73d8ec179f26ebde3b7355f9714c8c5433db6e1ed1d"
+    }
   }
 }

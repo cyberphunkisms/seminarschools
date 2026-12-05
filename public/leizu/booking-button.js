@@ -38,7 +38,7 @@
     var params = new URLSearchParams();
     if(productFor(options.tier)) params.set('tier', options.tier);
     var source = String(options.source || '').toLowerCase();
-    if(['seminar','mulberry','contact'].indexOf(source) !== -1) params.set('source', source);
+    if(['seminar','mulberry','contact','trial'].indexOf(source) !== -1) params.set('source', source);
     var courses = sanitizeIds(options.courseIds);
     var esl = sanitizeIds(options.eslCourseIds);
     var path = String(options.path || '').toLowerCase();

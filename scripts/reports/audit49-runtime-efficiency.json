@@ -1,10 +1,10 @@
 {
   "schema": "seminar-schools-audit49-runtime-efficiency-v1",
-  "release_id": "2026-11-01-archipelagos-chronicle-7",
-  "generated_at": "2026-11-02T03:39:20.330937+00:00",
+  "release_id": "seminar-schools-r43-2026-12-03",
+  "generated_at": "2026-11-23T23:31:06.277824+00:00",
   "status": "passed",
   "metrics": {
-    "active_runtime_files": 7403,
+    "active_runtime_files": 7677,
     "files_with_intervals": 10,
     "interval_calls": 10,
     "bounded_leaf_routes": 10,
@@ -12,7 +12,7 @@
     "public_runtime_mirrors_identical": 10,
     "forced_public_data_revalidation_fetches": 0,
     "bounded_public_data_assets": 25,
-    "bounded_public_data_bytes": 12005552
+    "bounded_public_data_bytes": 12136560
   },
   "interval_files": {
     "leizu/fa/index.html": 1,
