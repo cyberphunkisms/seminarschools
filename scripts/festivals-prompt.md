@@ -133,6 +133,12 @@ Do not read `/data/manual-events.json` and do not include its entries in your ou
 
 You have only `WebFetch`. The host supplies the roster and schema. The runner caps spend at MAX_BUDGET_USD. Prioritize the every-run anchors and assigned shard, and reserve enough turns and budget to return the complete structured output. Mark sources actually left unfinished as `budget-exhausted`. Verification and exact source accounting remain required even for an empty harvest.
 
+## Canonical calendar fields
+
+The legacy feed schema is only the first check. For each listing also provide these canonical fields:
+`record_kind`, `date_precision`, `time_precision`, `source_quality`, `confirmation_status`, `qualification_reasons`, `lifecycle_status`, `last_checked_at`, `city`, `corridor_zone`, and `timezone`.
+For an official current edition use `source_quality: "official-or-institutional"`, `lifecycle_status: "active"`, and the actual UTC review timestamp for `last_checked_at`. A parent festival uses `record_kind: "festival"`; a dated child generally uses `record_kind: "event"` (or `"exhibition"` for an exhibition). Use `date_precision: "date"` for a single known day, `"range"` for a confirmed multi-day date range, or `"exact"` for a named occurrence with a verified exact clock time. Use `time_precision: "exact"` only for a verified clock time, `"not-applicable"` for a whole festival date range, or `"unknown"` if a timed occurrence has no confirmed start time. An unknown time requires `confirmation_status: "unconfirmed"` and `"time-unconfirmed"` in `qualification_reasons`; a confirmed entry uses an empty reason list. Use the verified city, its IANA timezone, and the source's corridor zone rather than assuming Toronto. Do not make up midnight, an end time, or a qualification. The host derives a stable identity key if omitted.
+
 ## Output destination
 
 Return the final JSON object as your response. The host parses and writes it, then validates source accounting before publication.

@@ -19,13 +19,19 @@ function stableMinutes(iso) {
   const m = String(iso || '').match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})(?::\d{2}(?:\.\d+)?)?([+-]\d{2}:\d{2}|Z)?$/);
   return m ? `${m[1]}${m[2] || ''}` : String(iso || '');
 }
+// Keep an explicitly reported nonzero second without changing minute-based IDs.
+function publishedTime(iso) {
+  const value = String(iso || '');
+  const seconds = value.match(/T\d{2}:\d{2}:(\d{2})(\.\d+)?/);
+  return seconds && (Number(seconds[1]) || Number(seconds[2])) ? value : stableMinutes(value);
+}
 function makeId(sourceUrl, iso, title) {
   return crypto.createHash('sha1').update(`${sourceUrl}::${stableMinutes(iso)}::${title}`, 'utf8').digest('hex').slice(0, 12);
 }
 function key(e) { return `${String(e.title || '').trim().toLowerCase()}|${String(e.date || '').slice(0,10)}`; }
 function asRecord(entry, now) {
   const sourceUrl = entry.source_url || 'https://seminarschools.com/polymythseminars/';
-  const iso = stableMinutes(entry.date);
+  const iso = publishedTime(entry.date);
   const hasExactTime = entry.time_precision === 'exact' || !/T00:00(?:[+-]|Z|$)/.test(iso);
   const venueKnown = Boolean(entry.venue && !/unconfirmed/i.test(entry.venue));
   const explicitStatus = String(entry.confirmation_status || '').trim();
@@ -38,7 +44,7 @@ function asRecord(entry, now) {
     id: entry.id || makeId(sourceUrl, iso, entry.title),
     identity_key: entry.identity_key || crypto.createHash('sha256').update(`${sourceUrl}::${entry.title}::${iso.slice(0,10)}`, 'utf8').digest('hex').slice(0, 20),
     date: iso,
-    end_date: entry.end_date ? stableMinutes(entry.end_date) : null,
+    end_date: entry.end_date ? publishedTime(entry.end_date) : null,
     title: entry.title,
     venue: entry.venue || 'Location unconfirmed · Lieu non confirmé',
     source_url: sourceUrl,
@@ -84,7 +90,7 @@ function asRecord(entry, now) {
     if (field !== 'replace_secondary_types' && value !== undefined) rec[field] = value;
   }
   rec.date = iso;
-  rec.end_date = entry.end_date ? stableMinutes(entry.end_date) : null;
+  rec.end_date = entry.end_date ? publishedTime(entry.end_date) : null;
   rec.qualification_reasons = qualificationReasons;
   rec.confirmation_status = explicitStatus || (qualificationReasons.length ? 'unconfirmed' : 'confirmed');
   return rec;

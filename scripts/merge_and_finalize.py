@@ -238,18 +238,21 @@ def load_manual():
             dt = datetime.fromisoformat(entry["date"])
         except Exception:
             continue
-        iso = dt.isoformat(timespec="minutes")
-        record_id = entry.get("id") or make_id(entry.get("source_url", entry["title"]), iso, entry["title"])
+        iso = dt.isoformat(timespec="auto" if dt.second or dt.microsecond else "minutes")
+        record_id = entry.get("id") or make_id(entry.get("source_url", entry["title"]), dt.isoformat(timespec="minutes"), entry["title"])
         # Optional end_date
         end_iso = None
         if entry.get("end_date"):
             try:
-                end_iso = datetime.fromisoformat(entry["end_date"]).isoformat(timespec="minutes")
+                end = datetime.fromisoformat(entry["end_date"])
+                end_iso = (entry["end_date"] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", entry["end_date"])
+                           else end.isoformat(timespec="auto" if end.second or end.microsecond else "minutes"))
             except Exception:
                 end_iso = None
         record = {
             "id": record_id,
-            "date": iso,
+            # A date-only source does not assert midnight.
+            "date": entry["date"] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", entry["date"]) else iso,
             "end_date": end_iso,
             "title": entry["title"],
             "venue": entry.get("venue", "Toronto"),
@@ -287,7 +290,7 @@ def load_manual():
             "tags", "source_name", "source_languages",
             "source_language_method", "source_language_review",
             "lifecycle_notes", "recurrence_note", "previous_dates",
-            "date_change_reason",
+            "date_change_reason", "last_checked_at",
         ):
             if entry.get(field) is not None:
                 record[field] = entry[field]
