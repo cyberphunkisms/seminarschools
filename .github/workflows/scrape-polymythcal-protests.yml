@@ -11,7 +11,8 @@ permissions:
   pull-requests: write
 jobs:
   harvest:
-    runs-on: ubuntu-latest
+    # The pinned Playwright version supports Ubuntu 24.04, not the current latest image.
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
