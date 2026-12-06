@@ -1,0 +1,95 @@
+{
+  "schema": "seminarschools-star-directory-v1",
+  "canonical_index": "https://seminarschools.com/polymyth/ai/index.json",
+  "revision": "6406b4ceeb135da8936b1aac5fca4b866106b8340235591c8c3be173857ede49",
+  "use": "Open the relevant edition first. Its links identify the public rules, source material and existing versions.",
+  "domains": {
+    "core": {
+      "name": "CORE and CORE+",
+      "edition": {
+        "url": "core.json",
+        "sha256": "d0534cbd002437600437cc7d992a8376c06376e0db3911b4576096569c0a0fc9",
+        "bytes": 565
+      }
+    },
+    "ml": {
+      "name": "Methodologylist",
+      "edition": {
+        "url": "ml.json",
+        "sha256": "647168af95064684a6dbd2a9429413f48fef9a68676e5b2a32210b58426473ca",
+        "bytes": 553
+      }
+    },
+    "bb": {
+      "name": "Bookworm Burrows",
+      "edition": {
+        "url": "bb.json",
+        "sha256": "5be857cea3d97aabe758c4d1a80684c286d1cb07fb1c090ab5e1c5a4038b91a5",
+        "bytes": 518
+      }
+    },
+    "mc": {
+      "name": "Modulecanon",
+      "edition": {
+        "url": "mc.json",
+        "sha256": "0ad90af25a090ea41826a29c3b85a97f0561589208cd72203a1ec6c752353afe",
+        "bytes": 551
+      }
+    },
+    "cc": {
+      "name": "Campaign Codex",
+      "edition": {
+        "url": "cc.json",
+        "sha256": "ca983f82756799792702adc5c78d9dc074ef5723c7f39b3c025b0bfffac8b796",
+        "bytes": 374
+      }
+    },
+    "aa": {
+      "name": "Archetype Archive",
+      "edition": {
+        "url": "aa.json",
+        "sha256": "2fae716d4ca326ff3d371f911fdbe594a44be2ac29ad119bd6ff8a77247303a6",
+        "bytes": 373
+      }
+    },
+    "aitr": {
+      "name": "AI Teacher Resources",
+      "edition": {
+        "url": "aitr.json",
+        "sha256": "6399977ed8d85db8a6e19edfc6c0cbd1f7ae04ab305eee7b0e39f70f09962d3e",
+        "bytes": 228
+      }
+    },
+    "dm": {
+      "name": "Dominium Mundi",
+      "edition": {
+        "url": "dm.json",
+        "sha256": "34b7e86c163686145e880c6b64cae4ee7673208b6673f1ad1c00daf80ea033fd",
+        "bytes": 412
+      }
+    },
+    "arch": {
+      "name": "Archipelagos",
+      "edition": {
+        "url": "arch.json",
+        "sha256": "b4d24d0ed5f52519f58b815faf6224219d34a32af42ff5a7f4dce2ef44af0df5",
+        "bytes": 515
+      }
+    },
+    "coherence": {
+      "name": "Polymyth Coherence",
+      "edition": {
+        "url": "coherence.json",
+        "sha256": "eef069b513687ac057d7f5c030bcb19f535505f14e014d9ddcc71914ead8d80b",
+        "bytes": 583
+      }
+    }
+  },
+  "bookworm_burrows": {
+    "play_rules": "bb.json",
+    "reusable_module": "mc.json",
+    "campaign_record": "cc.json",
+    "thank_you_maam": "../modulecanon/thank-you-maam.json",
+    "september_1958_new_york": "../modulecanon/nyc-september-1958.json"
+  }
+}

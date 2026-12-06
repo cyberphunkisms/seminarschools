@@ -1,0 +1,16 @@
+{
+  "schema": "seminarschools-star-directory-edition-v1",
+  "star": "ml",
+  "name": "Methodologylist",
+  "purpose": "Methods, citations and project rules",
+  "canonical": "https://seminarschools.com/polymyth/methodologylist/",
+  "sources": {
+    "plain_text": "https://seminarschools.com/polymyth/methodologylist.txt",
+    "file_map": "https://seminarschools.com/polymyth-file-map.txt"
+  },
+  "read_order": [
+    "canonical",
+    "plain_text"
+  ],
+  "use": "Look up the relevant method by title or section. Cite the published entry when applying it."
+}

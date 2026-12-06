@@ -1,0 +1,13 @@
+{
+  "schema": "seminarschools-star-directory-edition-v1",
+  "star": "mc",
+  "name": "Modulecanon",
+  "purpose": "Reusable modules and their evidence",
+  "canonical": "https://seminarschools.com/polymyth/modulecanon/",
+  "sources": {
+    "module_catalogue": "https://seminarschools.com/polymyth/modulecanon.txt",
+    "thank_you_maam": "https://seminarschools.com/polymyth/modulecanon/thank-you-maam.json"
+  },
+  "use": "Load the selected reusable module and its source material.",
+  "september_1958_setting": "../modulecanon/nyc-september-1958.json"
+}

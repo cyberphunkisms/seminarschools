@@ -1,0 +1,16 @@
+{
+  "schema": "seminarschools-star-directory-edition-v1",
+  "star": "core",
+  "name": "CORE and CORE+",
+  "purpose": "Portable rules and current dispatch",
+  "canonical": "https://seminarschools.com/polymyth/methodologylist/framework-core/",
+  "sources": {
+    "expanded_rules": "https://seminarschools.com/polymyth/methodologylist/coreplus/",
+    "plain_text": "https://seminarschools.com/polymyth/methodologylist-coreplus.txt"
+  },
+  "read_order": [
+    "canonical",
+    "expanded_rules"
+  ],
+  "use": "Read the applicable published rule and follow its scope."
+}

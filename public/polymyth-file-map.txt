@@ -192,7 +192,11 @@ The .html files are human-rendering surfaces. Each renders entries via
 JavaScript from an embedded SEED array. AI fetchers that do not execute
 JavaScript will see only page chrome and report zero entries.
 
-For AI ingestion, fetch the .txt mirror at the URL pair listed above.
+For current AI retrieval start at https://seminarschools.com/polymyth/ai/index.json.
+Follow the applicable CORE and requested owner. The existing editions remain
+available for full reading, source evidence and prior-version comparison.
+
+Earlier ingestion instruction. For AI ingestion, fetch the .txt mirror at the URL pair listed above.
 
 The historical .html SEED plus its dated addenda are the editable canonical
 ML* source. The .txt is the read-only output of regeneration scripts
