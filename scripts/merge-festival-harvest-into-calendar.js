@@ -184,6 +184,9 @@ for (const incomingRaw of ordered) {
         id: canonicalId,
         identity_key: old.identity_key || incoming.identity_key,
         identity_aliases: [...new Set([...storedAliases(old), ...storedAliases(incoming)])],
+        ...((old.legacy_ids || incoming.legacy_ids) ? {
+          legacy_ids: [...new Set([...(old.legacy_ids || []), ...(incoming.legacy_ids || [])])],
+        } : {}),
         previous_dates: [...new Set(previousDates)].slice(-12),
         lifecycle_status: rescheduled
           ? 'rescheduled'
