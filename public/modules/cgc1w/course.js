@@ -15,6 +15,7 @@
   const filter = root.querySelector('#find-lesson');
 
   if (filter) {
+    const levelFilter = root.querySelector('#lesson-level');
     filter.closest("form").hidden = false;
     const groups = [...root.querySelectorAll('[data-level]')];
     const filterStatus = root.querySelector('#found-lessons');
@@ -24,12 +25,13 @@
       for (const group of groups) {
         let groupCount = 0;
         for (const item of group.querySelectorAll('[data-course-row]')) {
-          const match = words.every(word => item.dataset.courseRow.includes(word));
+          const match = (!levelFilter.value || levelFilter.value === group.dataset.level)
+            && words.every(word => item.dataset.courseRow.includes(word));
           item.hidden = !match;
           if (match) groupCount++;
           const info = get(item.dataset.lesson);
           const flag = item.querySelector('[data-complete]');
-          if (flag && info.finished === Number(item.dataset.steps)) flag.hidden = false;
+          if (flag) flag.hidden = info?.finished !== Number(item.dataset.steps);
         }
         group.hidden = !groupCount;
         count += groupCount;
@@ -38,6 +40,7 @@
     };
     filter.closest('form').addEventListener('submit', event => event.preventDefault());
     filter.addEventListener('input', update);
+    levelFilter.addEventListener('change', update);
     window.addEventListener('pageshow', update);
     update();
   }
@@ -48,7 +51,7 @@
   const sections = [...lesson.querySelectorAll('[data-step]')];
   const outline = root.querySelector('.step-outline');
   if (outline && matchMedia('(max-width: 700px)').matches) outline.open = false;
-  const saved = get(lessonId);
+  const saved = get(lessonId) || {};
   const state = {
     responses: saved.responses || {},
     completed: saved.completed || {},
@@ -68,6 +71,24 @@
     const organizer = [...section.querySelectorAll('[data-organizer]')];
     const done = section.querySelector('[data-mark]');
     const recordStatus = section.querySelector('[data-save-status]');
+    for (const prior of section.querySelectorAll('[data-step-alias]')) {
+      const notes = [];
+      const previousResponse = state.responses[prior.id];
+      if (previousResponse && previousResponse !== state.responses[section.id]) notes.push(previousResponse);
+      for (const field of organizer) {
+        const priorField = field.id.replace(section.id, prior.id);
+        const value = state.organizers[priorField];
+        if (value && !state.organizers[field.id]) state.organizers[field.id] = value;
+        else if (value && value !== state.organizers[field.id]) notes.push(value);
+        delete state.organizers[priorField];
+      }
+      if (notes.length) state.responses[section.id] = [
+        state.responses[section.id], prior.dataset.oldTitle, ...notes,
+      ].filter(Boolean).join('\n\n');
+      if (state.completed[prior.id]) state.completed[section.id] = true;
+      delete state.responses[prior.id];
+      delete state.completed[prior.id];
+    }
     response.value = state.responses[section.id] || '';
     for (const field of organizer) field.value = state.organizers[field.id] || '';
     done.hidden = false;
@@ -95,8 +116,9 @@
   }
   announce();
   const showActive = () => {
+    const target = document.getElementById(location.hash.slice(1))?.closest('[data-step]');
     for (const link of root.querySelectorAll('[data-step-link]')) {
-      if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      if (target && link.hash === '#' + target.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
   };

@@ -10,7 +10,7 @@ module.exports = function assertReviewedCgc1w(site) {
   const listing = JSON.parse(fs.readFileSync(path.join(site,'data','public-cgc1w.json'),'utf8'));
   assert.equal(listing.course, 'modules/cgc1w');
   assert.equal(listing.version, 1);
-  assert.equal(listing.files.length, 85);
+  assert.equal(listing.files.length, 164);
   for (const name of fs.readdirSync(publicRoot)) {
     assert(!['private-modules','moduletimeline'].includes(name.toLowerCase()),
       'Private learning files must remain outside the public directory.');
@@ -19,7 +19,7 @@ module.exports = function assertReviewedCgc1w(site) {
   assert(fs.lstatSync(modules).isDirectory(), 'The public modules directory must be a real directory.');
   const expected = new Map();
   for (const row of listing.files) {
-    assert(/^public\/modules\/cgc1w\/(?:course\.(?:css|js)|index\.html|sitemap\.xml|sources\/index\.html|(?:lessons|sustainability-lens)\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?index\.html)$/.test(row.path),
+    assert(/^public\/modules\/cgc1w\/(?:course\.(?:css|js)|cgc1w-printable-worksheets\.zip|0(?:0[1-9]|[1-6][0-9]|7[0-8])\/index\.html|index\.html|sitemap\.xml|sources\/index\.html|(?:lessons|sustainability-lens)\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?index\.html)$/.test(row.path),
       'A reviewed course path must stay within CGC1W.');
     assert(!expected.has(row.path), 'Duplicate reviewed course path.');
     expected.set(row.path,row);

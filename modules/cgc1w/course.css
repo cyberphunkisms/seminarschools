@@ -117,3 +117,52 @@ a:hover { color: #ffddae; }
 }
 .pdf-entry {max-width: 64rem}
 .source-steps a, .step-source a {display: inline-block; margin: 0 .65rem .25rem 0}
+
+/* Course access and source material stay with the work they support. */
+.cgc-nav .pack-link {
+  padding: .35rem .7rem;
+  border: 1px solid var(--link);
+  border-radius: .2rem;
+  background: var(--surface);
+  text-underline-offset: .2rem;
+}
+.course-filter { align-items: end; gap: .65rem .9rem; margin: 0 0 1.25rem; }
+.course-filter > div { display: grid; gap: .2rem; min-inline-size: 0; }
+.course-filter > div:first-child { flex: 1 1 17rem; max-inline-size: 25rem; }
+.course-filter label { color: var(--muted); font-size: .84rem; }
+.course-filter input { width: 100%; }
+.course-filter select {
+  min-height: 2.65rem;
+  padding: .4rem .7rem;
+  border-radius: .3rem;
+  border: 1px solid #9a795e;
+  background: #1d1512;
+  color: var(--ink);
+  font: inherit;
+}
+.course-filter output { font-family: var(--mono); font-size: .82rem; color: var(--muted); }
+.cgc-list li a { grid-template-columns: minmax(6.2rem, auto) minmax(0, 1fr) auto; }
+.cgc-list .ordinal { font-size: .78rem; }
+.worksheet {
+  border-inline-start: .18rem solid var(--link);
+  background: var(--surface);
+  margin: .8rem 0;
+  padding: .55rem .8rem;
+  font-size: .86rem;
+}
+.worksheet p { margin-bottom: 0; }
+.worksheet strong { font-family: var(--serif); font-size: 1.02rem; }
+[data-step-alias] { display: block; scroll-margin-top: 1rem; }
+
+@media (max-width: 700px) {
+  .course-filter > div:first-child { flex-basis: 100%; }
+  .cgc-list li a { grid-template-columns: minmax(5.6rem, auto) minmax(0, 1fr); }
+  .cgc-list .ordinal { font-size: .71rem; }
+  .cgc-nav { align-items: center; }
+  .worksheet { padding-inline: .56rem; }
+}
+
+@media print {
+  .course-filter { display: none !important; }
+  .worksheet, .cgc-nav .pack-link { background: transparent; color: black; }
+}
