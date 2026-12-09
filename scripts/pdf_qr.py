@@ -18,6 +18,10 @@ def sha(data): return hashlib.sha256(data).hexdigest()
 def destination(path):
     """Specific project routes precede generic resource routes. Unknowns fail closed."""
     p='/'+str(path).lower().replace('_','-').lstrip('/')
+    geography=re.fullmatch(
+        r'/modules/cgc1w/cgc1w-printable-worksheets[.]zip!worksheets/cgc1w-(0(?:0[1-9]|[1-6][0-9]|7[0-8]))-[a-z0-9-]+[.]pdf',
+        p.removeprefix('/public'))
+    if geography:return HOME+'modules/cgc1w/'+geography[1]+'/'
     m=re.search(r'(?:private-modules|modules)/(\d+)(?:/|$)',p)
     if m:return HOME+'modules/'+m[1]+'/'
     if Path(p).name in ['ran-complete-teaching-module.pdf','ran-student-lesson.pdf']:return HOME+'modules/1/'
