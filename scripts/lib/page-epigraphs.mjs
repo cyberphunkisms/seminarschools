@@ -73,6 +73,14 @@ export function withPageEpigraph(html, page) {
   if (!html.includes(stylesheet)) {
     html = html.replace(/<\/head\s*>/i, match => stylesheet + '\n' + match);
   }
+  // Viewport applications may place the quotation inside their reading panel.
+  const slot = '<!-- page-epigraph-slot -->';
+  const slotStart = html.indexOf(slot);
+  if (slotStart >= 0) {
+    if (html.indexOf(slot, slotStart + slot.length) >= 0) throw new Error('Multiple quotation slots in ' + page);
+    const insert = slotStart + slot.length;
+    return html.slice(0, insert) + '\n' + markup + html.slice(insert).replace(/^\n?/, '\n');
+  }
   // Insert at the last closing body tag because scripts may contain HTML templates.
   const matches = Array.from(html.matchAll(/<\/body\s*>/ig));
   const close = matches.at(-1).index;

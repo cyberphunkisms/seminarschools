@@ -100,7 +100,7 @@
     }
     var prototypeMark = '<span class="prototype-mark" aria-label="' + copy.prototype + '" title="' + copy.prototype + '">P</span>';
     var cols = [
-      [copy.learn, [['Leizu Academy', localPath('leizu', '/leizu/')], [copy.teacher, '/teacherresources/'], ['Games', '/games/'], ['The Agora', '/agora/']]],
+      [copy.learn, [['Leizu Academy', localPath('leizu', '/leizu/')], [copy.teacher, '/teacherresources/'], ['CGC1W Canadian Geography', '/modules/cgc1w/'], ['Games', '/games/'], ['The Agora', '/agora/']]],
       [copy.whatsOn, [['Polymythcal', localPath('polymythcal', '/polymythseminars/')], ['Polymyth Commons', '/polymythcommons/'], ['Polymythlib', '/polymythlib/']]],
       [copy.work, [['Project catalogue', '/projects/'], ['Marginalia', '/marginalia/'], ['Florilegium', '/florilegium/'], ['polymorphousmythology', '/polymyth/'], ['AA*', '/aa/'], ['bookwormburrows', '/bb/'], ['Bookworm invitation', '/bbinvite/'], ['First Letters guide', '/bbinvite/guide/']]],
       [copy.projects, [['Ohm Dome ' + prototypeMark, '/ohm-dome/'], ['Sabachtan Seminar ' + prototypeMark, '/agora/#sabachtan'], [copy.nutrition, '/nutrition/']]],

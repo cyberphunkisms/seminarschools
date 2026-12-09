@@ -1,3 +1,4 @@
+import assertReviewedCgc1w from './lib/verify-public-cgc1w.cjs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFile, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm } from 'node:fs/promises';
@@ -12,25 +13,28 @@ const missing = required.filter(name => !process.env[name]?.trim());
 const runtime = 'tutoring-modules.mjs';
 const encrypted = 'tutoring-modules.enc';
 
-async function prepare() {
-  const publicEntries = await readdir(join(site, 'public'));
-  if (publicEntries.some(name => ['private-modules', 'modules', 'moduletimeline'].includes(name.toLowerCase()))) {
-    throw new Error('The public directory contains a module route outside the protected function.');
-  }
+async function verifyReleasedResources() {
+  const reviewed = assertReviewedCgc1w(site);
   const functions = join(site, 'netlify', 'functions');
   if (await realpath(functions) !== functions) {
     throw new Error('The tutoring functions directory must be inside the website.');
   }
-  const target = join(functions, encrypted);
   const manifest = JSON.parse(await readFile(join(site, 'PACKAGE_CONTENTS_SHA256.json'), 'utf8'));
-  const handlerPin = manifest.files.find(file => file.path === 'netlify/functions/' + runtime);
-  const handler = await readFile(join(functions, runtime));
-  if (!(await lstat(join(functions, runtime))).isFile() || !(await lstat(target)).isFile() ||
-      !handlerPin || handlerPin.bytes !== handler.length ||
-      handlerPin.sha256 !== createHash('sha256').update(handler).digest('hex')) {
-    throw new Error('The current protected handler must match the release manifest.');
+  for (const name of [runtime, encrypted]) {
+    const p = join(functions, name);
+    const file = await readFile(p);
+    const record = name === runtime ? reviewed.routing_handler
+      : manifest.files.find(row => row.path === 'netlify/functions/' + name);
+    if (!(await lstat(p)).isFile() || record?.bytes !== file.length ||
+        record.sha256 !== createHash('sha256').update(file).digest('hex')) {
+      throw new Error('Packaged tutoring resources must match the release manifest.');
+    }
   }
+  return functions;
+}
 
+async function prepare(functions) {
+  const target = join(functions, encrypted);
   // Run the original source verifier and sealer with its own pinned handler.
   // Commit only the sealed lesson data, leaving the current runtime in place.
   const stage = await mkdtemp(join(functions, '.tutoring-release-'));
@@ -50,11 +54,10 @@ async function prepare() {
   }
 }
 
-if (missing.length === required.length && process.env.CONTEXT !== 'production') {
-  console.log('No protected lesson settings supplied for this preview. Keeping the packaged encrypted lesson bundle.');
-} else if (missing.length) {
-  console.error(`The protected lesson update requires these host settings: ${missing.join(', ')}. The packaged bundle is intact.`);
-  process.exitCode = 1;
+
+const functions = await verifyReleasedResources();
+if (missing.length) {
+  console.log('Publishing reviewed CGC1W pages with the existing encrypted tutoring bundle.');
 } else {
-  await prepare();
+  await prepare(functions);
 }

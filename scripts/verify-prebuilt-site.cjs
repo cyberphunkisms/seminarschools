@@ -2,7 +2,24 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
-const m=JSON.parse(fs.readFileSync(path.join(root,'PUBLIC_FILES_SHA256.json'),'utf8'));
+const baseline=JSON.parse(fs.readFileSync(path.join(root,'PUBLIC_FILES_SHA256.json'),'utf8'));
+const reviewed=require('./lib/verify-public-cgc1w.cjs')(root);
+const allowedAssets=new Set(['public/robots.txt','public/js/footer.js','public/campaigns/thank-you-mam/dm-board/index.html']);
+assert.equal(reviewed.updated_public_assets.length,allowedAssets.size,'Scoped public update count differs');
+assert.equal(baseline.files.length,baseline.count,'Baseline inventory count differs');
+assert.equal(baseline.files.reduce((sum,row)=>sum+row.bytes,0),baseline.total_bytes,'Baseline public byte count differs');
+const rows=new Map(baseline.files.map(row=>[row.path,row]));
+assert.equal(rows.size,baseline.count,'Baseline public inventory has duplicate paths');
+for(const row of reviewed.updated_public_assets){
+ assert(allowedAssets.delete(row.path) && rows.has(row.path),'Unexpected scoped public update');
+ rows.set(row.path,row);
+}
+assert.equal(allowedAssets.size,0,'A scoped public update is missing');
+for(const row of reviewed.files){
+ assert(!rows.has(row.path),'A scoped course path shadows the baseline');
+ rows.set(row.path,row);
+}
+const m={files:[...rows.values()],count:rows.size,total_bytes:[...rows.values()].reduce((sum,row)=>sum+row.bytes,0)};
 assert(Array.isArray(m.files)&&m.files.length===m.count,'Public inventory count differs');
 assert.deepEqual(require('./lib/preserved-public-downloads').verifyPreservedDownloads(root,path.join(root,'public')),[], 'Preserved downloads must remain available');
 const expected=new Set();let bytes=0;

@@ -3,7 +3,10 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import { withPageEpigraph } from '../../scripts/lib/page-epigraphs.mjs';
 
-export const config = { path: ['/modules', '/modules/*'] };
+export const config = {
+  path: ['/modules', '/modules/*'],
+  excludedPath: ['/modules/cgc1w', '/modules/cgc1w/*'],
+};
 
 const directory = '/modules/';
 const classCookie = 'seminar_modules_session';
