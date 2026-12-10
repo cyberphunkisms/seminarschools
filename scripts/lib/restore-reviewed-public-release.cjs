@@ -78,7 +78,7 @@ function restoreReviewedPublicRelease(root, successorHashes = new Map()) {
     }
     const filename = path.join(root,row.path);
     const current = fs.existsSync(filename)?digest(readRegular(filename)):null;
-    if (current === row.sha256 || (current && current === successorHashes.get(row.path))) continue;
+    if (current === row.sha256 || (current && successorHashes.get(row.path)?.has(current))) continue;
     assert.equal(current,row.previous,'Reviewed release base file differs: '+row.path);
     changed.push({filename,bytes});
   }

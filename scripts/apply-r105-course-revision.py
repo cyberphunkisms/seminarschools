@@ -77,6 +77,9 @@ def main():
     if digest(payload) != manifest['payload_sha256']:
         raise ValueError('Expanded course patch differs')
     patch = json.loads(payload)
+    successor = ROOT / 'release/r105-subject-library/manifest.json'
+    successor_hashes = {entry['path']: entry['sha256'] for entry in json.loads(successor.read_bytes())['files']} if successor.is_file() else {}
+
     staged = []
     seen = set()
     for row in manifest['files']:
@@ -88,7 +91,7 @@ def main():
         seen.add(name)
         current = target.read_bytes()
         before = digest(current)
-        if before == row['sha256']:
+        if before in (row['sha256'], successor_hashes.get(name)):
             continue
         if before != row['before']:
             raise ValueError('Course revision base differs: ' + name)

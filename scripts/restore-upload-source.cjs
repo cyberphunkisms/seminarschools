@@ -5,10 +5,18 @@ const crypto = require('node:crypto');
 const zlib = require('node:zlib');
 
 const root = path.resolve(__dirname, '..');
-const courseRevisionPath = path.join(root, 'release/r105-course-revision/manifest.json');
-const courseRevision = fs.existsSync(courseRevisionPath)
-  ? JSON.parse(fs.readFileSync(courseRevisionPath, 'utf8')) : null;
-const successorHashes = new Map(courseRevision?.files.map(file => [file.path, file.sha256]) || []);
+const revisions = [
+  ['r105-course-revision', 'scripts/apply-r105-course-revision.py'],
+  ['r105-subject-library', 'scripts/apply-r105-subject-library.py'],
+].filter(([name]) => fs.existsSync(path.join(root, 'release', name, 'manifest.json')));
+const successorHashes = new Map();
+for (const [name] of revisions) {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'release', name, 'manifest.json'), 'utf8'));
+  for (const file of manifest.files) {
+    if (!successorHashes.has(file.path)) successorHashes.set(file.path, new Set());
+    successorHashes.get(file.path).add(file.sha256);
+  }
+}
 const restoredPublic = require('./lib/restore-reviewed-public-release.cjs')(root, successorHashes);
 if (restoredPublic) console.log('Restored '+restoredPublic+' reviewed public release files.');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'SOURCE_RESTORE_MANIFEST.json'), 'utf8'));
@@ -80,11 +88,11 @@ while (pending.length) {
 }
 console.log(`Restored ${restored} source files; existing local edits were retained.`);
 
-if (courseRevision) {
+for (const [name, runner] of revisions) {
   const { spawnSync } = require('node:child_process');
-  const run = spawnSync(process.execPath, [
-    path.join(__dirname, 'run-python.js'), 'scripts/apply-r105-course-revision.py',
-  ], { cwd: root, stdio: 'inherit' });
+  const run = spawnSync(process.execPath, [path.join(__dirname, 'run-python.js'), runner], {
+    cwd: root, stdio: 'inherit',
+  });
   if (run.error) throw run.error;
-  if (run.status !== 0) throw new Error('The reviewed course revision could not be restored');
+  if (run.status !== 0) throw new Error('Could not restore the reviewed ' + name + ' release');
 }

@@ -22,6 +22,9 @@ const approvedRanNames = new Set([
   'english/ran/index.html','english/ran/lesson.pdf','english/ran/worksheet.pdf',
 ]);
 function approvedRole(name, modules, aliases) {
+  if (/^(?:english|esl|media|geography|history|art|economics|law|philosophy|politics|science|sociology)\/index\.html$/.test(name)) return true;
+  if (/^assets\/(?:learning-library-[0-9a-f]{12}\.(?:css|js)|study-layout-[0-9a-f]{12}\.css)$/.test(name)) return true;
+  if (name==='225/index.html' || name==='geography/physical-geography/index.html') return true;
   if (approvedSharedNames.has(name) || name==='cgc1w/sitemap.xml' || name==='cgc1w/sources/index.html') return true;
   if (/^cgc1w\/(?:course\.(?:css|js)|cgc1w-printable-worksheets\.zip|CGC1W_Explore_Canada_Workbook\.pdf|photos\/[a-z0-9-]+\.jpg|0(?:0[1-9]|[1-6][0-9]|7[0-8])\/index\.html|index\.html|(?:lessons|sustainability-lens)\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?index\.html)$/.test(name)) return true;
   if (modules.includes(1) && approvedRanNames.has(name)) return true;

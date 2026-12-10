@@ -9,7 +9,20 @@ export const config = {
   excludedPath: ['/modules', '/modules/', '/modules/index.html', '/modules/cgc1w', '/modules/cgc1w/*'],
 };
 
+import tutoringRoutes from './_lib/tutoring-route-list.json' with { type: 'json' };
+
 const directory = '/modules/';
+const tutoringPaths = new Set(tutoringRoutes);
+function missingLesson(request) {
+  const html = '<!doctype html><html lang="en-CA"><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>Lesson not found | Seminar Schools</title><main><h1>Lesson not found</h1>' +
+    '<p><a href="/modules/">Browse all subjects</a></p></main></html>';
+  return new Response(request.method === 'HEAD' ? null : html, {
+    status: 404,
+    headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' },
+  });
+}
 const classCookie = 'seminar_modules_session';
 const teacherCookie = 'seminar_modules_teacher_session';
 const sessionDuration = 8 * 60 * 60;
@@ -163,6 +176,7 @@ export default async function tutoringModules(request) {
   }
   const relativePath = pathname.slice(directory.length);
   const resource = relativePath.replace(/\/$/, '');
+  if (!tutoringPaths.has(resource)) return missingLesson(request);
   if (relativePath && !filePath.test(resource)) return plain(request, 404, 'Page not found.');
   const indexPath = resource ? `${resource}/index.html` : 'index.html';
   const teacherGuide = teacherGuidePath.test(resource);

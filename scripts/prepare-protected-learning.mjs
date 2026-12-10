@@ -30,6 +30,13 @@ async function verifyReleasedResources() {
       throw new Error('Packaged tutoring resources must match the release manifest.');
     }
   }
+  const routing = reviewed.routing_handler.routes;
+  if (routing) {
+    const file = await readFile(join(site, routing.path));
+    if (file.length !== routing.bytes || createHash('sha256').update(file).digest('hex') !== routing.sha256) {
+      throw new Error('Tutoring route list differs from its build record.');
+    }
+  }
   return functions;
 }
 
