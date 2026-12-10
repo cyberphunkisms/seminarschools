@@ -1,0 +1,510 @@
+{
+  "version": 1,
+  "label": "R105 public website and student lessons",
+  "base_commit": "0b0a02a10ffb7ed9ae39fe12afdcfb18ed18e466",
+  "files": 11295,
+  "bytes": 228247614,
+  "sha256": "cc1cf08d324771323c839c1e49d36a6482f2c03c3c75043e684ebdc1be8e7298",
+  "parts": [
+    {
+      "path": "release/r105-student/000.zst.part",
+      "bytes": 600000,
+      "sha256": "7b7a8f631396dc9f609c778ae804e9f05610982de8e4f2039a71fe19f2ffa69c"
+    },
+    {
+      "path": "release/r105-student/001.zst.part",
+      "bytes": 600000,
+      "sha256": "72b12c1bc3e170a11e921b3c508961a3012d820e607103f3e597a2d968f1f547"
+    },
+    {
+      "path": "release/r105-student/002.zst.part",
+      "bytes": 600000,
+      "sha256": "0fb1c9dcd9e62e38ec531753aa56cd691c355ba5f05668d25a8b86a9e8cc9f2a"
+    },
+    {
+      "path": "release/r105-student/003.zst.part",
+      "bytes": 600000,
+      "sha256": "2c5fdb6dc21da0c2ab84b28cbdb0740e5d80349465ace0c016b9e0e36b0cfeed"
+    },
+    {
+      "path": "release/r105-student/004.zst.part",
+      "bytes": 600000,
+      "sha256": "e6e242f113a89826e4d28e32939d611560cacfe8352e5e51b26399a345625242"
+    },
+    {
+      "path": "release/r105-student/005.zst.part",
+      "bytes": 600000,
+      "sha256": "6e2fab71db46ae464fccc2fe77fcf8e9ada05995b73054658d2352d618a35054"
+    },
+    {
+      "path": "release/r105-student/006.zst.part",
+      "bytes": 600000,
+      "sha256": "d49778266a581869758af89889de98d2fdac7ddb6f33fc1eabe82474ab46ca99"
+    },
+    {
+      "path": "release/r105-student/007.zst.part",
+      "bytes": 600000,
+      "sha256": "babac1ececd7284e0fdc3f596dfb0717c504d73990278d8f1ba03bfd97612781"
+    },
+    {
+      "path": "release/r105-student/008.zst.part",
+      "bytes": 600000,
+      "sha256": "f5c8f37f520fae1777a3242bbe44ffb57371c114e84ecab592378fd518f5954b"
+    },
+    {
+      "path": "release/r105-student/009.zst.part",
+      "bytes": 600000,
+      "sha256": "ebd3c66ce383f7bc1a45c424f72143bc3343524a998dc2b29a83e373ce27b56c"
+    },
+    {
+      "path": "release/r105-student/010.zst.part",
+      "bytes": 600000,
+      "sha256": "67c2e4a2696d93dc96d0569f57e5c09c0ed46be66f6ea0e015aa683a2924f8f9"
+    },
+    {
+      "path": "release/r105-student/011.zst.part",
+      "bytes": 600000,
+      "sha256": "9766511eedc8f06184a8594a4f19c5632425db022f316885f19725db852ffdcc"
+    },
+    {
+      "path": "release/r105-student/012.zst.part",
+      "bytes": 600000,
+      "sha256": "4b382330f57404b889aedd608c7e6f910b941fabc502fc50b743a23bd14bd74f"
+    },
+    {
+      "path": "release/r105-student/013.zst.part",
+      "bytes": 600000,
+      "sha256": "084e09978619aba7c0bfdef4b33440fec79f27782085db6677136dc105307dfd"
+    },
+    {
+      "path": "release/r105-student/014.zst.part",
+      "bytes": 600000,
+      "sha256": "69eacc185c6c456cc6fb6b4417a947040ffd896030dc156be38088451af48124"
+    },
+    {
+      "path": "release/r105-student/015.zst.part",
+      "bytes": 600000,
+      "sha256": "62e84fcf9120e212be4f747a24de0bf59dc88c0f31dc2e30aad298951956d055"
+    },
+    {
+      "path": "release/r105-student/016.zst.part",
+      "bytes": 600000,
+      "sha256": "72191e568b9a72e426b27b35da15f00cf6dc66cd8bc7d619aaf41b0d4e75a851"
+    },
+    {
+      "path": "release/r105-student/017.zst.part",
+      "bytes": 600000,
+      "sha256": "41b464284d28c8e4b44753a1f7731c16a10f3fba3297760dbffc60bf336bff25"
+    },
+    {
+      "path": "release/r105-student/018.zst.part",
+      "bytes": 600000,
+      "sha256": "336892916ade159392e07727436de2f1d702ecf3e29cb6ad98349e50cad9a3a4"
+    },
+    {
+      "path": "release/r105-student/019.zst.part",
+      "bytes": 600000,
+      "sha256": "3833c633b24eb67e815892faf031855fb2df1fc3e6c18dbdccfa4c8826371028"
+    },
+    {
+      "path": "release/r105-student/020.zst.part",
+      "bytes": 600000,
+      "sha256": "5d727c43278f985fbe12a6a99b80bf638211da685f0b1731c4b70bfc6b63be93"
+    },
+    {
+      "path": "release/r105-student/021.zst.part",
+      "bytes": 600000,
+      "sha256": "a98f81bd539d7d5812b05fde834a561242abac65a20639ead30eb9fc2df0d3c6"
+    },
+    {
+      "path": "release/r105-student/022.zst.part",
+      "bytes": 600000,
+      "sha256": "b531bd4b104bc5062f1a071a95ee12777d8c6f5d5b8b8b206a5d0116153d4e18"
+    },
+    {
+      "path": "release/r105-student/023.zst.part",
+      "bytes": 600000,
+      "sha256": "23d3840e98e50eaff19ecacc42980b642b6f99ee167d3f367588391af775d4d5"
+    },
+    {
+      "path": "release/r105-student/024.zst.part",
+      "bytes": 600000,
+      "sha256": "1cc79b66ed9b91959e33766cbd37b03d0a38f073e811d3a5f4925bcdf16f4aac"
+    },
+    {
+      "path": "release/r105-student/025.zst.part",
+      "bytes": 600000,
+      "sha256": "bba724fec21780cd3f1b9c13aee57b5cb04a1dbf788fb5fdfed46df8142433fe"
+    },
+    {
+      "path": "release/r105-student/026.zst.part",
+      "bytes": 600000,
+      "sha256": "d1487fd3affe7587c3ce948821d5e913b45ce5e72e2c6ca661050541d2b272f6"
+    },
+    {
+      "path": "release/r105-student/027.zst.part",
+      "bytes": 600000,
+      "sha256": "47470f14340f8c86ebb11c59be1927368ea9d96e5ae808dfc68ea2ba41e87c22"
+    },
+    {
+      "path": "release/r105-student/028.zst.part",
+      "bytes": 600000,
+      "sha256": "70ab69466fe777d3f2b891c16c60796b015684bd635d1f899d75e0b02482d5c0"
+    },
+    {
+      "path": "release/r105-student/029.zst.part",
+      "bytes": 600000,
+      "sha256": "517aeb190110e1a59db2c830876db81ea28eaf2fd8e556d84ccac1adb5ddc9df"
+    },
+    {
+      "path": "release/r105-student/030.zst.part",
+      "bytes": 600000,
+      "sha256": "a9265b7a23b0b7a6adccde68d05f9eb5c2e6bdbf10eaf2f60579429619233108"
+    },
+    {
+      "path": "release/r105-student/031.zst.part",
+      "bytes": 600000,
+      "sha256": "801bf3d853c73c6a8df27b683d105511d2f8d9e1efa9fac89a77dc7a6c8d92e5"
+    },
+    {
+      "path": "release/r105-student/032.zst.part",
+      "bytes": 600000,
+      "sha256": "17b08c78d72fc80ffc729385119d451fdd7cf3cafa6823e11ab52bd28da4e343"
+    },
+    {
+      "path": "release/r105-student/033.zst.part",
+      "bytes": 600000,
+      "sha256": "e2601d8c0eaf17d2392cc2518dcca701c18bc9d19c34e507b8be5ee49ec92b2a"
+    },
+    {
+      "path": "release/r105-student/034.zst.part",
+      "bytes": 600000,
+      "sha256": "e08b297d967773d59436b17761bd9c7abcc5b7cc2c171deb02c96f6ef3a7f876"
+    },
+    {
+      "path": "release/r105-student/035.zst.part",
+      "bytes": 600000,
+      "sha256": "098abfd085074adde648a3d5851b90aa708eea7b83370ea0bcdcd5b13156ec1a"
+    },
+    {
+      "path": "release/r105-student/036.zst.part",
+      "bytes": 600000,
+      "sha256": "bd07cd683c9ede0da358c15412ae98e4960549e08350d4bb80accc4735b3d563"
+    },
+    {
+      "path": "release/r105-student/037.zst.part",
+      "bytes": 600000,
+      "sha256": "e531108adc3e75fc5b66c1ebf2cf7e78b6d102154b8fbe15996bee2dadcb5939"
+    },
+    {
+      "path": "release/r105-student/038.zst.part",
+      "bytes": 600000,
+      "sha256": "2a231c33774ca2d163d2579698ee9f139da4e37199e6959c65582932a92691ab"
+    },
+    {
+      "path": "release/r105-student/039.zst.part",
+      "bytes": 600000,
+      "sha256": "6a6523c073859d7066dab09ff42cdb7d664471a3c59e01af18dcb0c4079fcfc2"
+    },
+    {
+      "path": "release/r105-student/040.zst.part",
+      "bytes": 600000,
+      "sha256": "0a82e7bd987a1e031aa39f8df65fdecbff2eede81ea88b0bb345e969e661d4ed"
+    },
+    {
+      "path": "release/r105-student/041.zst.part",
+      "bytes": 600000,
+      "sha256": "8580d957590926811d09ba49a43c9d4690241906c33f0dd87f354ac21251147a"
+    },
+    {
+      "path": "release/r105-student/042.zst.part",
+      "bytes": 600000,
+      "sha256": "ed543016183c203326ce88229d2fedf1a389cd069b3c06c7a15adce46b6b08ce"
+    },
+    {
+      "path": "release/r105-student/043.zst.part",
+      "bytes": 600000,
+      "sha256": "e4e05fdca75f38ce885d8baf3ce3f476a4a601d5c0f4f5a363b2137bbefb3df9"
+    },
+    {
+      "path": "release/r105-student/044.zst.part",
+      "bytes": 600000,
+      "sha256": "17a0aadc0a0199b938fe03831ce272673c6a44eabac196e1a2e664bf2c2322d6"
+    },
+    {
+      "path": "release/r105-student/045.zst.part",
+      "bytes": 600000,
+      "sha256": "7b2798c44121d624be4f6edff22260e77896a9996214f07f91fc576e95bde8c6"
+    },
+    {
+      "path": "release/r105-student/046.zst.part",
+      "bytes": 600000,
+      "sha256": "144b60da252e6808b2a8278616fcd2e40d4930e925787131415f55b014310f0d"
+    },
+    {
+      "path": "release/r105-student/047.zst.part",
+      "bytes": 600000,
+      "sha256": "d6b364ee2d2c25abd8ce1b6e6f695b70a3fbd7beba10df8b224853278aa15acc"
+    },
+    {
+      "path": "release/r105-student/048.zst.part",
+      "bytes": 600000,
+      "sha256": "b7d10abb5b93771225da21566f19da5472c2a0442d2b3b14379e7b63c489480a"
+    },
+    {
+      "path": "release/r105-student/049.zst.part",
+      "bytes": 600000,
+      "sha256": "6aeb8d82279de123144f3dd534c60f9767251083bb12ae346c9dd299fcf46e35"
+    },
+    {
+      "path": "release/r105-student/050.zst.part",
+      "bytes": 600000,
+      "sha256": "93819ef15ab2d88841298e936da154637fe96e78a412dd0ccbbba260312f6507"
+    },
+    {
+      "path": "release/r105-student/051.zst.part",
+      "bytes": 600000,
+      "sha256": "c00c35589866c28ec43919c7b0bce9434bcc6e2f9c44507bf0405a68920aadf7"
+    },
+    {
+      "path": "release/r105-student/052.zst.part",
+      "bytes": 600000,
+      "sha256": "48061742e8f55d6a251ff719ee9265df359c8d8545e755ec107ad134bab72622"
+    },
+    {
+      "path": "release/r105-student/053.zst.part",
+      "bytes": 600000,
+      "sha256": "96457b00451a798388a5b8895ff2b4dbf09610a756575f3a0d65011c50ad2090"
+    },
+    {
+      "path": "release/r105-student/054.zst.part",
+      "bytes": 600000,
+      "sha256": "8d58344b1684c0d29a0786aa7ce271c0ed5b915c0c103f8dc07bc46ce86bcdcb"
+    },
+    {
+      "path": "release/r105-student/055.zst.part",
+      "bytes": 600000,
+      "sha256": "84cf452658dfb29a14420ebb7ef4dd27cc61a59e31541903beffbda2f5bb918c"
+    },
+    {
+      "path": "release/r105-student/056.zst.part",
+      "bytes": 600000,
+      "sha256": "69bc534efd6caa0cc07071395a628eb144f44f507edc72f89c300e7cccd43c3a"
+    },
+    {
+      "path": "release/r105-student/057.zst.part",
+      "bytes": 600000,
+      "sha256": "bc64633faa918b142e89e64f6e0cf38d64ef09c622b6a3b1755382e0ff34fcc6"
+    },
+    {
+      "path": "release/r105-student/058.zst.part",
+      "bytes": 600000,
+      "sha256": "728297ba35bf2a733d2bd3bc28c4596bbc0f467b186b342a7b596a343b90c648"
+    },
+    {
+      "path": "release/r105-student/059.zst.part",
+      "bytes": 600000,
+      "sha256": "a9a6d6b9f2cf117154304ed19763c0a63fa4af4860914266fb048ede08772caa"
+    },
+    {
+      "path": "release/r105-student/060.zst.part",
+      "bytes": 600000,
+      "sha256": "76368f4069a494a5853fbb53ed78665794adbac44e0bfe0c41a9fe4104c5bbf1"
+    },
+    {
+      "path": "release/r105-student/061.zst.part",
+      "bytes": 600000,
+      "sha256": "cc074ea050d0e0512caae9ff8a95c05af5bc0bc28ed9504a1fb3428789599e5b"
+    },
+    {
+      "path": "release/r105-student/062.zst.part",
+      "bytes": 600000,
+      "sha256": "8f6a0ed5a75b7b0f49ae415a52d78d1d8796969b29301d6614fecae1c0cdd216"
+    },
+    {
+      "path": "release/r105-student/063.zst.part",
+      "bytes": 600000,
+      "sha256": "2c2fdce395a579bdbb3e93d84b55f8d16d42c3e70622087ae121d13c84222861"
+    },
+    {
+      "path": "release/r105-student/064.zst.part",
+      "bytes": 600000,
+      "sha256": "fc1b275c86703e72f44d337c4db2be4cce443a3d3838c8f9e3085d8326634d79"
+    },
+    {
+      "path": "release/r105-student/065.zst.part",
+      "bytes": 600000,
+      "sha256": "f69af62c433e351405e789eff955cfe7a3d6ae51cc6f3bcecb6a2a0edc541c8c"
+    },
+    {
+      "path": "release/r105-student/066.zst.part",
+      "bytes": 600000,
+      "sha256": "7cde4508d43fdf03415bb415a439dfd1e361eb4bf41bd2f325a00972def302a8"
+    },
+    {
+      "path": "release/r105-student/067.zst.part",
+      "bytes": 600000,
+      "sha256": "b9488f730a7ab9903ffed2f62840f750a60e6827045075b684c3db87d5e62d11"
+    },
+    {
+      "path": "release/r105-student/068.zst.part",
+      "bytes": 600000,
+      "sha256": "492b2b03c7e69a6f634395ec92351c521cb27eccc2d0121f1b02f8075a00ac42"
+    },
+    {
+      "path": "release/r105-student/069.zst.part",
+      "bytes": 600000,
+      "sha256": "22bf519ed9dbfaeb713fe297f71d568f73d0a9b5d3de7975ca571c572d641727"
+    },
+    {
+      "path": "release/r105-student/070.zst.part",
+      "bytes": 600000,
+      "sha256": "6b41ad753671332ec7298e7c8b0d6b13d83ae70b0c814f541be95ac0744ac1c8"
+    },
+    {
+      "path": "release/r105-student/071.zst.part",
+      "bytes": 600000,
+      "sha256": "3dda4c2ee2633e5de37931e439837f813577748586bd11b75bb390f50634f6e7"
+    },
+    {
+      "path": "release/r105-student/072.zst.part",
+      "bytes": 600000,
+      "sha256": "9824f884227b943115605fb3e4588a1a26ce397771a5b9740fe9552c1dc48734"
+    },
+    {
+      "path": "release/r105-student/073.zst.part",
+      "bytes": 600000,
+      "sha256": "16b0610d5d15033681ede32d304206e1800806474f4a131016965ed4194d0cf4"
+    },
+    {
+      "path": "release/r105-student/074.zst.part",
+      "bytes": 600000,
+      "sha256": "815439c030b8f2d05ee84d9d0d180233d9f0086e2fcee9d4fe93c2c37f904f5c"
+    },
+    {
+      "path": "release/r105-student/075.zst.part",
+      "bytes": 600000,
+      "sha256": "ba57b5f7cd011d36261e75f634b6098dd9923adf78075bac5e4a2ea92c535215"
+    },
+    {
+      "path": "release/r105-student/076.zst.part",
+      "bytes": 600000,
+      "sha256": "36e5757a2d3b8122f54fddf2c8a7b222a7fccb430e8267f39d6b2fb5f52393a8"
+    },
+    {
+      "path": "release/r105-student/077.zst.part",
+      "bytes": 600000,
+      "sha256": "5705de3a4259c4e842015438b6b09d9f8fa455dbfe3d6b1df9453a796f3cb6da"
+    },
+    {
+      "path": "release/r105-student/078.zst.part",
+      "bytes": 600000,
+      "sha256": "346b04abf1ec734b6a381aed490d4c00231a2889625f49a4125d9473fc828439"
+    },
+    {
+      "path": "release/r105-student/079.zst.part",
+      "bytes": 600000,
+      "sha256": "b80d1d4966b175c3743058227696df62863bfc8cc8571d280078d6952f30fa4b"
+    },
+    {
+      "path": "release/r105-student/080.zst.part",
+      "bytes": 600000,
+      "sha256": "e048ec26eb2d789d0064a615358920efc5df03b83878a51d187efa3940e4b25c"
+    },
+    {
+      "path": "release/r105-student/081.zst.part",
+      "bytes": 600000,
+      "sha256": "2b812aa900671e4522255d1f28a2c46289d03df4e26a208f4eb07a97557ab64b"
+    },
+    {
+      "path": "release/r105-student/082.zst.part",
+      "bytes": 600000,
+      "sha256": "e0102fc34b9b257e4f5d0513ce71d32132682668dc0466b1b9d1cdcd5d933b06"
+    },
+    {
+      "path": "release/r105-student/083.zst.part",
+      "bytes": 600000,
+      "sha256": "948e6ad731b5a265eb1dedd49004b5472b391a322466ea51090c01887f71534d"
+    },
+    {
+      "path": "release/r105-student/084.zst.part",
+      "bytes": 600000,
+      "sha256": "3eb3190eec4f767225e1c9fdda567e0bf49a8417d0d3a496dbe35ea17430a4dd"
+    },
+    {
+      "path": "release/r105-student/085.zst.part",
+      "bytes": 600000,
+      "sha256": "c3ecafd5d8362336df2536512bfd4cb0cca7687b915e918e96b164c51470ab1d"
+    },
+    {
+      "path": "release/r105-student/086.zst.part",
+      "bytes": 600000,
+      "sha256": "51f505b786ee37b7c696d72a4d479c0353b93faf0b96ec063b2ae64a2ffe1296"
+    },
+    {
+      "path": "release/r105-student/087.zst.part",
+      "bytes": 600000,
+      "sha256": "af6b1ddbbee5833026767bc3da86a191bd6817fc7a05de03ba007535992a41f4"
+    },
+    {
+      "path": "release/r105-student/088.zst.part",
+      "bytes": 600000,
+      "sha256": "561610a68f64943dad8ea0c4d8b63b52d620abb1e25c5afa6028e06257d6b1db"
+    },
+    {
+      "path": "release/r105-student/089.zst.part",
+      "bytes": 600000,
+      "sha256": "a96de40e51d3a9160b5bf45ea5740671a88e33cffeebdac6ac62a0fce300e772"
+    },
+    {
+      "path": "release/r105-student/090.zst.part",
+      "bytes": 600000,
+      "sha256": "1433b731cb89d68fcba3d1eacab1657088379c355cbe980467332ebbddd8f735"
+    },
+    {
+      "path": "release/r105-student/091.zst.part",
+      "bytes": 600000,
+      "sha256": "243e4bad6dcd87e19b3659509b01070571cee0af22037c59632ce2bacb3a99c4"
+    },
+    {
+      "path": "release/r105-student/092.zst.part",
+      "bytes": 600000,
+      "sha256": "db49b863f326b95905d4832feb3564b66fe0549014c5ac694063eb987b511fcd"
+    },
+    {
+      "path": "release/r105-student/093.zst.part",
+      "bytes": 600000,
+      "sha256": "9b242f5ceebf0173836d8721cfbb1702532c3c49c9ce384a62fa88ee87658c34"
+    },
+    {
+      "path": "release/r105-student/094.zst.part",
+      "bytes": 600000,
+      "sha256": "56c7c06ab4fab6d29c60726f98fb274358d1ba735189888727f6f9305955a9b1"
+    },
+    {
+      "path": "release/r105-student/095.zst.part",
+      "bytes": 600000,
+      "sha256": "5f52dd381a67a523395ba582bb86bc2112e766a9f9f63bdf7034cb45a2f51987"
+    },
+    {
+      "path": "release/r105-student/096.zst.part",
+      "bytes": 600000,
+      "sha256": "43ebfd1de261d8c60a71fd4e76de4c727736f8eb9e7ec133d342fad8f1bc7f08"
+    },
+    {
+      "path": "release/r105-student/097.zst.part",
+      "bytes": 600000,
+      "sha256": "bb3794b8bdd3ff20eed7a03e806c18d2ea7912843b60d9b7a9b4cf92899b3154"
+    },
+    {
+      "path": "release/r105-student/098.zst.part",
+      "bytes": 600000,
+      "sha256": "d9c5ecf10343d90d244c2f142db3d3547928853f7d4668a1ea70ea88d61a011e"
+    },
+    {
+      "path": "release/r105-student/099.zst.part",
+      "bytes": 412513,
+      "sha256": "ebfa9559efde60707eaf384ee7227a106a58d3aa5eaf93da1277ccf0172c74bc"
+    }
+  ]
+}

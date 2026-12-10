@@ -22,6 +22,8 @@ def destination(path):
         r'/modules/cgc1w/cgc1w-printable-worksheets[.]zip!worksheets/cgc1w-(0(?:0[1-9]|[1-6][0-9]|7[0-8]))-[a-z0-9-]+[.]pdf',
         p.removeprefix('/public'))
     if geography:return HOME+'modules/cgc1w/'+geography[1]+'/'
+    if p.removeprefix('/public')=='/modules/cgc1w/cgc1w-explore-canada-workbook.pdf':return HOME+'modules/cgc1w/'
+    if re.search(r'/modules/english/ran/(?:lesson|worksheet)\.pdf$',p):return HOME+'modules/1/'
     m=re.search(r'(?:private-modules|modules)/(\d+)(?:/|$)',p)
     if m:return HOME+'modules/'+m[1]+'/'
     if Path(p).name in ['ran-complete-teaching-module.pdf','ran-student-lesson.pdf']:return HOME+'modules/1/'

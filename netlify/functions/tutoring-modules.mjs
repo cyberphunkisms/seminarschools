@@ -5,7 +5,8 @@ import { withPageEpigraph } from '../../scripts/lib/page-epigraphs.mjs';
 
 export const config = {
   path: ['/modules', '/modules/*'],
-  excludedPath: ['/modules/cgc1w', '/modules/cgc1w/*'],
+  preferStatic: true,
+  excludedPath: ['/modules', '/modules/', '/modules/index.html', '/modules/cgc1w', '/modules/cgc1w/*'],
 };
 
 const directory = '/modules/';

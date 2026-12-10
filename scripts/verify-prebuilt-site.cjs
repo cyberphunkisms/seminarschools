@@ -19,6 +19,22 @@ for(const row of reviewed.files){
  assert(!rows.has(row.path),'A scoped course path shadows the baseline');
  rows.set(row.path,row);
 }
+const studentManifest = path.join(root,'data/public-student-modules.json');
+if (fs.existsSync(studentManifest)) {
+ const publicRoot = path.join(root,'public');
+ const {verifyPublicStudentModules} = require('./lib/public-student-modules.cjs');
+ const studentNames = verifyPublicStudentModules(root,publicRoot);
+ const {public_files: hashes} = JSON.parse(fs.readFileSync(studentManifest,'utf8'));
+ for (const name of studentNames) {
+  const relative = 'public/modules/'+name;
+  if (name.startsWith('cgc1w/')) {
+   assert.equal(rows.get(relative)?.sha256,hashes[name],'Student and geography manifests disagree: '+name);
+   continue;
+  }
+  assert(!rows.has(relative),'A reviewed student path shadows the baseline: '+name);
+  rows.set(relative,{path:relative,bytes:fs.statSync(path.join(root,relative)).size,sha256:hashes[name]});
+ }
+}
 const m={files:[...rows.values()],count:rows.size,total_bytes:[...rows.values()].reduce((sum,row)=>sum+row.bytes,0)};
 assert(Array.isArray(m.files)&&m.files.length===m.count,'Public inventory count differs');
 assert.deepEqual(require('./lib/preserved-public-downloads').verifyPreservedDownloads(root,path.join(root,'public')),[], 'Preserved downloads must remain available');

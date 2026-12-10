@@ -5,6 +5,8 @@ const crypto = require('node:crypto');
 const zlib = require('node:zlib');
 
 const root = path.resolve(__dirname, '..');
+const restoredPublic = require('./lib/restore-reviewed-public-release.cjs')(root);
+if (restoredPublic) console.log('Restored '+restoredPublic+' reviewed public release files.');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'SOURCE_RESTORE_MANIFEST.json'), 'utf8'));
 const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 

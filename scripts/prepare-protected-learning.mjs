@@ -57,7 +57,7 @@ async function prepare(functions) {
 
 const functions = await verifyReleasedResources();
 if (missing.length) {
-  console.log('Publishing reviewed CGC1W pages with the existing encrypted tutoring bundle.');
+  console.log('Publishing reviewed student lessons with the existing encrypted tutoring bundle.');
 } else {
   await prepare(functions);
 }

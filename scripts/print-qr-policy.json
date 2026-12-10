@@ -697,6 +697,4516 @@
       "allowed": [
         "https://seminarschools.com/teacherresources/ieltsrubric/"
       ]
+    },
+    {
+      "glob": "public/modules/1/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/1/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/1/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/english/ran/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/1/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/1/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/1/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/1/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/1/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/english/ran/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/1/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/1/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/10/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/10/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/10/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/10/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/10/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/10/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/100/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/100/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/100/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/100/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/100/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/100/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/101/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/101/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/101/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/101/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/101/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/101/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/102/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/102/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/102/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/102/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/102/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/102/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/103/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/103/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/103/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/103/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/103/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/103/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/104/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/104/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/104/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/104/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/104/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/104/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/105/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/105/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/105/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/105/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/105/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/105/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/106/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/106/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/106/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/106/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/106/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/106/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/107/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/107/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/107/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/107/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/107/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/107/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/108/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/108/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/108/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/108/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/108/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/108/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/109/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/109/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/109/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/109/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/109/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/109/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/11/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/11/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/11/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/11/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/11/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/11/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/110/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/110/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/110/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/110/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/110/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/110/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/111/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/111/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/111/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/111/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/111/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/111/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/112/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/112/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/112/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/112/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/112/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/112/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/113/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/113/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/113/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/113/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/113/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/113/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/114/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/114/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/114/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/114/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/114/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/114/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/115/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/115/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/115/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/115/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/115/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/115/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/116/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/116/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/116/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/116/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/116/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/116/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/117/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/117/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/117/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/117/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/117/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/117/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/118/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/118/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/118/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/118/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/118/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/118/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/119/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/119/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/119/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/119/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/119/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/119/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/12/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/12/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/12/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/12/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/12/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/12/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/120/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/120/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/120/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/120/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/120/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/120/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/121/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/121/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/121/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/121/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/121/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/121/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/122/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/122/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/122/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/122/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/122/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/122/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/123/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/123/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/123/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/123/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/123/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/123/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/124/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/124/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/124/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/124/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/124/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/124/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/125/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/125/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/125/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/125/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/125/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/125/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/126/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/126/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/126/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/126/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/126/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/126/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/127/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/127/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/127/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/127/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/127/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/127/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/128/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/128/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/128/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/128/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/128/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/128/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/129/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/129/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/129/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/129/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/129/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/129/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/13/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/13/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/13/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/13/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/13/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/13/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/130/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/130/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/130/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/130/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/130/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/130/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/131/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/131/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/131/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/131/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/131/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/131/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/132/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/132/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/132/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/132/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/132/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/132/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/133/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/133/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/133/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/133/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/133/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/133/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/134/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/134/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/134/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/134/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/134/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/134/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/135/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/135/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/135/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/135/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/135/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/135/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/136/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/136/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/136/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/136/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/136/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/136/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/137/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/137/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/137/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/137/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/137/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/137/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/138/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/138/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/138/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/138/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/138/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/138/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/139/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/139/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/139/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/139/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/139/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/139/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/14/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/14/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/14/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/14/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/14/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/14/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/140/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/140/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/140/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/140/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/140/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/140/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/141/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/141/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/141/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/141/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/141/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/141/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/142/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/142/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/142/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/142/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/142/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/142/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/143/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/143/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/143/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/143/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/143/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/143/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/144/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/144/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/144/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/144/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/144/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/144/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/145/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/145/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/145/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/145/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/145/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/145/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/146/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/146/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/146/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/146/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/146/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/146/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/147/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/147/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/147/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/147/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/147/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/147/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/148/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/148/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/148/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/148/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/148/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/148/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/149/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/149/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/149/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/149/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/149/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/149/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/15/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/15/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/15/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/15/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/15/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/15/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/150/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/150/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/150/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/150/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/150/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/150/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/151/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/151/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/151/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/151/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/151/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/151/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/152/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/152/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/152/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/152/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/152/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/152/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/153/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/153/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/153/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/153/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/153/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/153/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/154/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/154/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/154/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/154/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/154/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/154/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/155/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/155/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/155/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/155/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/155/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/155/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/156/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/156/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/156/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/156/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/156/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/156/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/157/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/157/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/157/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/157/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/157/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/157/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/158/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/158/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/158/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/158/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/158/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/158/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/159/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/159/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/159/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/159/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/159/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/159/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/16/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/16/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/16/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/16/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/16/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/16/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/160/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/160/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/160/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/160/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/160/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/160/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/161/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/161/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/161/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/161/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/161/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/161/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/162/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/162/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/162/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/162/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/162/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/162/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/163/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/163/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/163/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/163/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/163/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/163/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/164/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/164/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/164/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/164/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/164/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/164/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/165/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/165/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/165/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/165/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/165/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/165/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/166/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/166/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/166/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/166/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/166/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/166/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/167/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/167/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/167/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/167/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/167/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/167/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/168/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/168/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/168/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/168/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/168/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/168/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/169/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/169/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/169/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/169/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/169/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/169/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/17/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/17/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/17/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/17/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/17/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/17/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/170/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/170/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/170/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/170/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/170/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/170/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/171/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/171/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/171/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/171/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/171/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/171/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/172/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/172/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/172/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/172/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/172/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/172/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/173/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/173/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/173/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/173/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/173/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/173/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/174/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/174/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/174/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/174/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/174/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/174/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/175/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/175/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/175/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/175/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/175/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/175/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/176/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/176/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/176/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/176/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/176/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/176/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/177/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/177/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/177/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/177/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/177/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/177/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/178/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/178/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/178/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/178/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/178/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/178/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/179/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/179/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/179/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/179/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/179/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/179/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/18/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/18/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/18/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/18/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/18/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/18/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/180/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/180/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/180/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/180/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/180/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/180/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/181/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/181/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/181/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/181/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/181/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/181/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/182/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/182/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/182/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/182/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/182/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/182/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/183/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/183/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/183/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/183/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/183/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/183/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/184/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/184/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/184/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/184/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/184/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/184/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/185/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/185/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/185/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/185/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/185/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/185/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/186/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/186/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/186/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/186/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/186/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/186/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/187/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/187/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/187/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/187/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/187/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/187/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/188/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/188/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/188/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/188/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/188/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/188/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/189/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/189/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/189/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/189/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/189/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/189/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/19/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/19/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/19/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/19/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/19/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/19/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/190/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/190/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/190/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/190/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/190/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/190/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/191/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/191/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/191/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/191/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/191/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/191/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/192/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/192/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/192/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/192/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/192/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/192/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/193/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/193/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/193/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/193/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/193/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/193/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/194/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/194/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/194/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/194/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/194/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/194/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/195/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/195/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/195/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/195/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/195/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/195/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/196/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/196/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/196/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/196/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/196/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/196/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/197/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/197/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/197/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/197/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/197/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/197/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/198/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/198/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/198/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/198/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/198/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/198/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/199/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/199/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/199/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/199/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/199/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/199/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/2/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/2/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/2/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/2/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/2/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/2/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/20/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/20/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/20/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/20/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/20/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/20/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/200/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/200/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/200/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/200/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/200/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/200/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/201/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/201/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/201/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/201/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/201/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/201/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/202/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/202/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/202/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/202/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/202/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/202/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/203/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/203/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/203/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/203/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/203/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/203/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/204/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/204/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/204/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/204/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/204/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/204/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/205/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/205/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/205/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/205/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/205/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/205/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/206/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/206/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/206/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/206/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/206/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/206/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/207/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/207/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/207/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/207/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/207/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/207/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/208/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/208/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/208/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/208/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/208/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/208/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/209/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/209/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/209/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/209/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/209/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/209/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/21/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/21/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/21/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/21/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/21/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/21/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/210/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/210/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/210/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/210/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/210/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/210/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/211/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/211/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/211/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/211/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/211/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/211/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/212/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/212/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/212/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/212/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/212/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/212/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/213/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/213/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/213/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/213/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/213/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/213/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/214/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/214/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/214/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/214/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/214/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/214/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/215/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/215/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/215/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/215/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/215/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/215/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/216/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/216/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/216/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/216/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/216/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/216/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/217/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/217/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/217/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/217/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/217/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/217/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/218/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/218/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/218/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/218/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/218/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/218/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/219/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/219/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/219/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/219/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/219/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/219/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/22/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/22/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/22/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/22/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/22/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/22/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/220/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/220/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/220/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/220/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/220/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/220/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/221/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/221/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/221/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/221/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/221/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/221/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/222/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/222/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/222/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/222/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/222/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/222/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/223/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/223/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/223/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/223/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/223/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/223/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/224/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/224/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/224/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/224/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/224/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/224/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/23/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/23/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/23/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/23/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/23/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/23/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/24/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/24/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/24/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/24/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/24/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/24/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/25/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/25/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/25/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/25/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/25/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/25/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/26/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/26/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/26/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/26/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/26/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/26/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/27/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/27/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/27/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/27/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/27/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/27/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/28/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/28/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/28/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/28/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/28/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/28/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/29/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/29/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/29/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/29/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/29/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/29/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/3/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/3/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/3/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/3/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/3/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/3/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/30/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/30/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/30/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/30/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/30/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/30/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/31/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/31/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/31/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/31/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/31/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/31/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/32/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/32/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/32/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/32/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/32/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/32/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/33/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/33/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/33/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/33/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/33/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/33/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/34/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/34/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/34/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/34/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/34/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/34/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/35/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/35/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/35/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/35/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/35/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/35/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/36/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/36/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/36/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/36/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/36/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/36/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/37/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/37/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/37/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/37/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/37/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/37/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/38/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/38/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/38/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/38/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/38/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/38/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/39/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/39/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/39/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/39/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/39/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/39/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/4/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/4/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/4/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/4/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/4/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/4/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/40/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/40/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/40/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/40/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/40/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/40/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/41/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/41/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/41/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/41/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/41/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/41/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/42/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/42/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/42/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/42/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/42/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/42/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/43/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/43/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/43/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/43/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/43/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/43/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/44/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/44/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/44/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/44/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/44/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/44/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/45/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/45/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/45/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/45/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/45/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/45/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/46/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/46/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/46/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/46/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/46/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/46/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/47/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/47/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/47/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/47/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/47/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/47/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/48/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/48/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/48/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/48/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/48/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/48/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/49/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/49/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/49/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/49/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/49/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/49/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/5/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/5/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/5/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/5/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/5/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/5/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/50/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/50/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/50/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/50/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/50/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/50/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/51/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/51/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/51/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/51/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/51/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/51/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/52/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/52/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/52/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/52/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/52/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/52/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/53/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/53/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/53/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/53/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/53/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/53/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/54/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/54/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/54/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/54/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/54/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/54/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/55/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/55/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/55/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/55/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/55/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/55/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/56/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/56/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/56/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/56/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/56/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/56/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/57/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/57/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/57/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/57/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/57/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/57/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/58/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/58/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/58/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/58/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/58/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/58/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/59/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/59/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/59/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/59/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/59/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/59/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/6/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/6/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/6/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/6/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/6/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/6/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/60/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/60/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/60/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/60/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/60/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/60/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/61/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/61/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/61/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/61/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/61/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/61/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/62/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/62/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/62/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/62/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/62/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/62/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/63/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/63/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/63/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/63/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/63/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/63/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/64/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/64/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/64/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/64/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/64/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/64/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/65/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/65/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/65/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/65/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/65/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/65/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/66/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/66/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/66/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/66/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/66/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/66/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/67/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/67/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/67/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/67/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/67/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/67/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/68/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/68/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/68/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/68/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/68/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/68/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/69/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/69/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/69/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/69/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/69/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/69/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/7/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/7/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/7/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/7/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/7/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/7/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/70/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/70/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/70/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/70/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/70/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/70/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/71/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/71/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/71/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/71/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/71/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/71/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/72/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/72/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/72/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/72/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/72/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/72/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/73/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/73/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/73/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/73/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/73/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/73/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/74/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/74/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/74/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/74/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/74/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/74/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/75/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/75/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/75/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/75/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/75/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/75/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/76/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/76/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/76/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/76/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/76/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/76/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/77/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/77/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/77/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/77/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/77/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/77/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/78/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/78/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/78/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/78/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/78/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/78/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/79/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/79/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/79/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/79/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/79/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/79/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/8/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/8/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/8/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/8/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/8/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/8/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/80/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/80/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/80/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/80/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/80/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/80/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/81/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/81/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/81/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/81/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/81/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/81/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/82/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/82/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/82/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/82/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/82/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/82/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/83/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/83/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/83/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/83/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/83/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/83/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/84/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/84/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/84/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/84/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/84/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/84/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/85/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/85/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/85/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/85/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/85/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/85/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/86/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/86/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/86/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/86/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/86/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/86/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/87/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/87/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/87/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/87/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/87/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/87/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/88/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/88/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/88/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/88/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/88/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/88/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/89/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/89/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/89/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/89/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/89/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/89/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/9/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/9/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/9/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/9/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/9/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/9/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/90/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/90/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/90/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/90/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/90/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/90/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/91/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/91/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/91/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/91/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/91/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/91/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/92/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/92/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/92/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/92/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/92/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/92/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/93/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/93/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/93/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/93/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/93/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/93/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/94/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/94/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/94/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/94/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/94/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/94/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/95/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/95/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/95/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/95/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/95/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/95/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/96/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/96/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/96/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/96/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/96/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/96/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/97/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/97/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/97/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/97/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/97/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/97/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/98/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/98/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/98/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/98/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/98/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/98/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/99/lesson.pdf",
+      "required": [
+        "https://seminarschools.com/modules/99/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/99/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/99/worksheet.pdf",
+      "required": [
+        "https://seminarschools.com/modules/99/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/99/"
+      ],
+      "all_pages_required": true
+    },
+    {
+      "glob": "public/modules/cgc1w/CGC1W_Explore_Canada_Workbook.pdf",
+      "required": [
+        "https://seminarschools.com/modules/cgc1w/"
+      ],
+      "allowed": [
+        "https://seminarschools.com/modules/cgc1w/"
+      ],
+      "all_pages_required": true
     }
   ],
   "expect": [
