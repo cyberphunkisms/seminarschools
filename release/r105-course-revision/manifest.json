@@ -1,0 +1,2715 @@
+{
+  "version": 1,
+  "release": "seminar-schools-r105-course-revision-2026-12-10",
+  "parts": [
+    {
+      "file": "payload-01.base64",
+      "sha256": "3333740bc598fd02bb4fa6c89f629a606d5b7b48aaf4d96677dc5a54be2a5954",
+      "bytes": 360000
+    },
+    {
+      "file": "payload-02.base64",
+      "sha256": "91a2abc5577d9dc708e5932e4fa9abe987eeb214ce991c45646b6d2df955e5e7",
+      "bytes": 360000
+    },
+    {
+      "file": "payload-03.base64",
+      "sha256": "d2fab8ea68a4c3674f121f9eadcdaf6d03642157d4df25b4b21781e66d4b5470",
+      "bytes": 360000
+    },
+    {
+      "file": "payload-04.base64",
+      "sha256": "f32a4a7bd185502fabb56f05d71d34182740e671773808cb7b2f9f13305d8878",
+      "bytes": 360000
+    },
+    {
+      "file": "payload-05.base64",
+      "sha256": "c486536f10d95103b7c13a259eba6bb06af9c23398983481c920f7641b747b02",
+      "bytes": 76104
+    }
+  ],
+  "payload_bytes": 2825471,
+  "payload_sha256": "b2b18c021d09466357af87a179da6ac40eee93bcc461d9a305d13ac823bfbcef",
+  "files": [
+    {
+      "path": "PDF_QR_RELEASE_MANIFEST.json",
+      "before": "24d18cd1cef4a555855e383d56812f24abeb78a255fd955bc555d07cc38feae4",
+      "sha256": "2ce780e8b3117ec3e9c317af808543f0f5327b877c4744b078bdd4123e5d2f8f",
+      "bytes": 619370,
+      "kind": "bytes",
+      "patch": "24d18cd1cef4a555855e383d56812f24abeb78a255fd955bc555d07cc38feae4-2ce780e8b3117ec3e9c317af808543f0f5327b877c4744b078bdd4123e5d2f8f"
+    },
+    {
+      "path": "PUBLIC_FILES_SHA256.json",
+      "before": "e66becaeff95d29dd9cd0fc219c988cd28408c9b01293879c4ec1898aeddf0df",
+      "sha256": "72d10d2bb97177d33db0aa186b28cc4031a9597b6b67e6390bf5d55186a31482",
+      "bytes": 2918151,
+      "kind": "bytes",
+      "patch": "e66becaeff95d29dd9cd0fc219c988cd28408c9b01293879c4ec1898aeddf0df-72d10d2bb97177d33db0aa186b28cc4031a9597b6b67e6390bf5d55186a31482"
+    },
+    {
+      "path": "data/public-cgc1w.json",
+      "before": "806456c5af86cd6081e067b0e0d08170514cdc9f684131999b7300747e1b7488",
+      "sha256": "bce74933c9c052defe1c88222044c1ef01da30c831ae63a144e444b66e070e8c",
+      "bytes": 39651,
+      "kind": "bytes",
+      "patch": "806456c5af86cd6081e067b0e0d08170514cdc9f684131999b7300747e1b7488-bce74933c9c052defe1c88222044c1ef01da30c831ae63a144e444b66e070e8c"
+    },
+    {
+      "path": "data/public-student-modules.json",
+      "before": "d60be15abc6f8d8744a99a07bc5e568bfb7392d40af090514b67866003c12015",
+      "sha256": "644d2c81107cb5f808d31ed95fb842366af02f179e75e58ac056425a6e775b67",
+      "bytes": 296612,
+      "kind": "bytes",
+      "patch": "d60be15abc6f8d8744a99a07bc5e568bfb7392d40af090514b67866003c12015-644d2c81107cb5f808d31ed95fb842366af02f179e75e58ac056425a6e775b67"
+    },
+    {
+      "path": "modules/cgc1w/001/index.html",
+      "before": "1caa43849bf139b0d2f5c01729f8fc8e0435709ca33ced0d3227213964e74ef6",
+      "sha256": "6e0ee62f5b0bd4288da2382887bdbdffa144f152f933585e0ac076695e044c5b",
+      "bytes": 1896,
+      "kind": "bytes",
+      "patch": "1caa43849bf139b0d2f5c01729f8fc8e0435709ca33ced0d3227213964e74ef6-6e0ee62f5b0bd4288da2382887bdbdffa144f152f933585e0ac076695e044c5b"
+    },
+    {
+      "path": "modules/cgc1w/002/index.html",
+      "before": "34c16f4650217a3fd3046ebfc46ac27e551d2f1f0893d408ee57404cfddf20b0",
+      "sha256": "264cb84b6e148a44f719476f361b98589f7b57ac4d4796f089ed7ca0a1248d10",
+      "bytes": 1910,
+      "kind": "bytes",
+      "patch": "34c16f4650217a3fd3046ebfc46ac27e551d2f1f0893d408ee57404cfddf20b0-264cb84b6e148a44f719476f361b98589f7b57ac4d4796f089ed7ca0a1248d10"
+    },
+    {
+      "path": "modules/cgc1w/003/index.html",
+      "before": "fff50e8a1ee2c7804f092bd5e2aed22e320b73d1244dcbf13f1d7ba8cc89f5fc",
+      "sha256": "9592eea46c9ffdd41bdbf48a13d68a4572f5032de1cf231ab5985f308e86df65",
+      "bytes": 1949,
+      "kind": "bytes",
+      "patch": "fff50e8a1ee2c7804f092bd5e2aed22e320b73d1244dcbf13f1d7ba8cc89f5fc-9592eea46c9ffdd41bdbf48a13d68a4572f5032de1cf231ab5985f308e86df65"
+    },
+    {
+      "path": "modules/cgc1w/004/index.html",
+      "before": "b735356fc5f86ed0f08555ad2b2639b3aefd7ce1253f659646ac258493628e6a",
+      "sha256": "84fea02f191a89932fbcc041428715f0ccacccfa9afc1ada9f793c098a6b6ee9",
+      "bytes": 1946,
+      "kind": "bytes",
+      "patch": "b735356fc5f86ed0f08555ad2b2639b3aefd7ce1253f659646ac258493628e6a-84fea02f191a89932fbcc041428715f0ccacccfa9afc1ada9f793c098a6b6ee9"
+    },
+    {
+      "path": "modules/cgc1w/005/index.html",
+      "before": "09af46e5f58862abb130d466d602a73b7f1eba8bdbed3712a4f07d167818903d",
+      "sha256": "a54c9c9593016574bd88f099cb20c395fef005afb512ecb74ad1994e05ee648f",
+      "bytes": 1948,
+      "kind": "bytes",
+      "patch": "09af46e5f58862abb130d466d602a73b7f1eba8bdbed3712a4f07d167818903d-a54c9c9593016574bd88f099cb20c395fef005afb512ecb74ad1994e05ee648f"
+    },
+    {
+      "path": "modules/cgc1w/006/index.html",
+      "before": "0806788eb7d29bc02b9abf860865c1811d08f2dec319e8c88ef4da410ec1d0a5",
+      "sha256": "d5861c55287791bffcbac26eb87a8d9230d194c2f9f957cee595a9df15936bff",
+      "bytes": 1921,
+      "kind": "bytes",
+      "patch": "0806788eb7d29bc02b9abf860865c1811d08f2dec319e8c88ef4da410ec1d0a5-d5861c55287791bffcbac26eb87a8d9230d194c2f9f957cee595a9df15936bff"
+    },
+    {
+      "path": "modules/cgc1w/007/index.html",
+      "before": "9aa4d01f7382ed46ef25d0d9ae4354dcdeb14b19c4fe89e74ff08d741c7b2e81",
+      "sha256": "1f8c7abb61111abab4f43c68f2e35c9c07393556a4581cdac0ff4df9be31ed5e",
+      "bytes": 1916,
+      "kind": "bytes",
+      "patch": "9aa4d01f7382ed46ef25d0d9ae4354dcdeb14b19c4fe89e74ff08d741c7b2e81-1f8c7abb61111abab4f43c68f2e35c9c07393556a4581cdac0ff4df9be31ed5e"
+    },
+    {
+      "path": "modules/cgc1w/008/index.html",
+      "before": "c4f09f15b1f7b66fdd931402432bec15511cb63af5883c8b20ad914028fe2cba",
+      "sha256": "747b60bf94cf4440e4874538e7ec713f48dc50e2105a41bb20539ad765904e6f",
+      "bytes": 2006,
+      "kind": "bytes",
+      "patch": "c4f09f15b1f7b66fdd931402432bec15511cb63af5883c8b20ad914028fe2cba-747b60bf94cf4440e4874538e7ec713f48dc50e2105a41bb20539ad765904e6f"
+    },
+    {
+      "path": "modules/cgc1w/009/index.html",
+      "before": "a2da2fc5f05b25701fa802b95374a2eb16c03432cf78dccac44f556bc6885fc5",
+      "sha256": "0e01779fe39b658ab06effb83af63e8427ba7be44962588ccddb7b2b32a91073",
+      "bytes": 1928,
+      "kind": "bytes",
+      "patch": "a2da2fc5f05b25701fa802b95374a2eb16c03432cf78dccac44f556bc6885fc5-0e01779fe39b658ab06effb83af63e8427ba7be44962588ccddb7b2b32a91073"
+    },
+    {
+      "path": "modules/cgc1w/010/index.html",
+      "before": "b2cacefed74381d8275dac9d3419d4897731493efe7eeab6140a0c156cafbea1",
+      "sha256": "978f1fa52651c7f228444a7f2054b5c3473eedf256bde91129493951c002d5c8",
+      "bytes": 1990,
+      "kind": "bytes",
+      "patch": "b2cacefed74381d8275dac9d3419d4897731493efe7eeab6140a0c156cafbea1-978f1fa52651c7f228444a7f2054b5c3473eedf256bde91129493951c002d5c8"
+    },
+    {
+      "path": "modules/cgc1w/011/index.html",
+      "before": "49cabab7fd1e741b6b8ea3807063815ba4a1d3ab3eca24c57eb8517a97d893b1",
+      "sha256": "f9ac99a8e85274bdfbcbb182f699e013fcca1a21c02fe8f141e0bdccf4221c75",
+      "bytes": 2017,
+      "kind": "bytes",
+      "patch": "49cabab7fd1e741b6b8ea3807063815ba4a1d3ab3eca24c57eb8517a97d893b1-f9ac99a8e85274bdfbcbb182f699e013fcca1a21c02fe8f141e0bdccf4221c75"
+    },
+    {
+      "path": "modules/cgc1w/012/index.html",
+      "before": "c6641f912db5777b2789dc1e96d28d3e4290955ee81fb6ecc7753867ec65c481",
+      "sha256": "034828511b4d93516772bc6e79c25c5a52e2a8b400bb10e60cb2f98bc9f2f214",
+      "bytes": 1891,
+      "kind": "bytes",
+      "patch": "c6641f912db5777b2789dc1e96d28d3e4290955ee81fb6ecc7753867ec65c481-034828511b4d93516772bc6e79c25c5a52e2a8b400bb10e60cb2f98bc9f2f214"
+    },
+    {
+      "path": "modules/cgc1w/013/index.html",
+      "before": "8ac7d5247b4445aa3da39ffff9f4f8628293226f7fc18a142bb483aedc718920",
+      "sha256": "48176a2b89897474a41a66d472a827606da376b1ccf45d330f4cda7299d0a56b",
+      "bytes": 1952,
+      "kind": "bytes",
+      "patch": "8ac7d5247b4445aa3da39ffff9f4f8628293226f7fc18a142bb483aedc718920-48176a2b89897474a41a66d472a827606da376b1ccf45d330f4cda7299d0a56b"
+    },
+    {
+      "path": "modules/cgc1w/014/index.html",
+      "before": "9c5c947a068c2344a0e313d82ff6d0dfcbd30ece8000e7e70893fdf8540c81c9",
+      "sha256": "c9fac64cd65b96ba53a34b6ad0bb6f28d206ec78ecdc8fda93c3abe7bb67bad5",
+      "bytes": 1947,
+      "kind": "bytes",
+      "patch": "9c5c947a068c2344a0e313d82ff6d0dfcbd30ece8000e7e70893fdf8540c81c9-c9fac64cd65b96ba53a34b6ad0bb6f28d206ec78ecdc8fda93c3abe7bb67bad5"
+    },
+    {
+      "path": "modules/cgc1w/015/index.html",
+      "before": "24420e545d30a4bd0463ae80b9c7c81561c4f5c74a3359d3aa4ba7c64458171c",
+      "sha256": "b541750af58c9d88f39c31e14fa3551c31196a0f0b72299bfaf8e497a3320287",
+      "bytes": 1914,
+      "kind": "bytes",
+      "patch": "24420e545d30a4bd0463ae80b9c7c81561c4f5c74a3359d3aa4ba7c64458171c-b541750af58c9d88f39c31e14fa3551c31196a0f0b72299bfaf8e497a3320287"
+    },
+    {
+      "path": "modules/cgc1w/016/index.html",
+      "before": "6b0d0868507b701cdf23596e86e148aeebb4f6069632686d8a6a09e136a38c11",
+      "sha256": "842f2ddcf2b7dc98212f304008558649214514296fbfc0784ba8a82d8018f3da",
+      "bytes": 1937,
+      "kind": "bytes",
+      "patch": "6b0d0868507b701cdf23596e86e148aeebb4f6069632686d8a6a09e136a38c11-842f2ddcf2b7dc98212f304008558649214514296fbfc0784ba8a82d8018f3da"
+    },
+    {
+      "path": "modules/cgc1w/017/index.html",
+      "before": "a4ffef17c5c3b39d6024ae96b25e9feaf84b7a49f0b64e7ce25b1b10062a38e9",
+      "sha256": "40bbfbdc5ab613b5ee735f397ce3b71c1ddac103a479ea0c422680998fc0ca73",
+      "bytes": 1947,
+      "kind": "bytes",
+      "patch": "a4ffef17c5c3b39d6024ae96b25e9feaf84b7a49f0b64e7ce25b1b10062a38e9-40bbfbdc5ab613b5ee735f397ce3b71c1ddac103a479ea0c422680998fc0ca73"
+    },
+    {
+      "path": "modules/cgc1w/018/index.html",
+      "before": "5d3b23476a150939c79ea9dd77980ddcae3c45a55860f9a3a6b0732f3d683c3c",
+      "sha256": "d99182ced0b4e7774fe09f41933c7efb7055e0dca8775abe681d05a6ce393fc7",
+      "bytes": 1953,
+      "kind": "bytes",
+      "patch": "5d3b23476a150939c79ea9dd77980ddcae3c45a55860f9a3a6b0732f3d683c3c-d99182ced0b4e7774fe09f41933c7efb7055e0dca8775abe681d05a6ce393fc7"
+    },
+    {
+      "path": "modules/cgc1w/019/index.html",
+      "before": "1ebee95c1d7264f71a6c339182283cc326d9539956a8cc357b10e75ecb1d97d5",
+      "sha256": "7e13008efadff063ed320911920bf64f28ff02b73875137e314c2413c7d55e67",
+      "bytes": 1973,
+      "kind": "bytes",
+      "patch": "1ebee95c1d7264f71a6c339182283cc326d9539956a8cc357b10e75ecb1d97d5-7e13008efadff063ed320911920bf64f28ff02b73875137e314c2413c7d55e67"
+    },
+    {
+      "path": "modules/cgc1w/020/index.html",
+      "before": "0560f97f80df43cfda82ffeb8b5fc35c41a35f0b6e99972d4809ff65e66ca3e7",
+      "sha256": "8f03fc238ba2585e660c04554197441918c7c32eca0c0b3104f3cf93ab2d8d37",
+      "bytes": 1991,
+      "kind": "bytes",
+      "patch": "0560f97f80df43cfda82ffeb8b5fc35c41a35f0b6e99972d4809ff65e66ca3e7-8f03fc238ba2585e660c04554197441918c7c32eca0c0b3104f3cf93ab2d8d37"
+    },
+    {
+      "path": "modules/cgc1w/021/index.html",
+      "before": "d12ffd8e37e8eeda866cb45a35552dfd83b713a763a7a12ce7498ea675e3f461",
+      "sha256": "265f25f9a6276c677eb264b439085b801cd04d09b0fa2c1beaf910051e724cc5",
+      "bytes": 1947,
+      "kind": "bytes",
+      "patch": "d12ffd8e37e8eeda866cb45a35552dfd83b713a763a7a12ce7498ea675e3f461-265f25f9a6276c677eb264b439085b801cd04d09b0fa2c1beaf910051e724cc5"
+    },
+    {
+      "path": "modules/cgc1w/022/index.html",
+      "before": "1c6ec020c77aa8694ed26d3e589a3e2f32d68fdea252c5e66f1613ef2207ccd6",
+      "sha256": "4298b89a7de4a6a2ccf23b6c3fb650815660b0c803ea5f39d8b639aa1ce70b5e",
+      "bytes": 1986,
+      "kind": "bytes",
+      "patch": "1c6ec020c77aa8694ed26d3e589a3e2f32d68fdea252c5e66f1613ef2207ccd6-4298b89a7de4a6a2ccf23b6c3fb650815660b0c803ea5f39d8b639aa1ce70b5e"
+    },
+    {
+      "path": "modules/cgc1w/023/index.html",
+      "before": "60717eecf841ce7cd4df4c6d5c6763429a8ee3b2a1375822d9a30d2644b3ab07",
+      "sha256": "a046d61b1845b3943e29dc1070d4b7a2dcd69619e335bc97f6b224351edf2a90",
+      "bytes": 1956,
+      "kind": "bytes",
+      "patch": "60717eecf841ce7cd4df4c6d5c6763429a8ee3b2a1375822d9a30d2644b3ab07-a046d61b1845b3943e29dc1070d4b7a2dcd69619e335bc97f6b224351edf2a90"
+    },
+    {
+      "path": "modules/cgc1w/024/index.html",
+      "before": "33688f66b7f29daefbd956817cf4c426db39d4eb5f1a0a5072e3fe1e0cbdb5a5",
+      "sha256": "b2bb2b3c184bde30716d97b04666521e3dd0db599d38dae082f0af98b26a0086",
+      "bytes": 2017,
+      "kind": "bytes",
+      "patch": "33688f66b7f29daefbd956817cf4c426db39d4eb5f1a0a5072e3fe1e0cbdb5a5-b2bb2b3c184bde30716d97b04666521e3dd0db599d38dae082f0af98b26a0086"
+    },
+    {
+      "path": "modules/cgc1w/025/index.html",
+      "before": "7da0911246329047a8d3adc1d8cd163d71f870ab0d5fb7b83dbcba832102e263",
+      "sha256": "9691548a430170e5a8510e24419d855e46c21314e5049bbaf65acc5b74016a2e",
+      "bytes": 1976,
+      "kind": "bytes",
+      "patch": "7da0911246329047a8d3adc1d8cd163d71f870ab0d5fb7b83dbcba832102e263-9691548a430170e5a8510e24419d855e46c21314e5049bbaf65acc5b74016a2e"
+    },
+    {
+      "path": "modules/cgc1w/026/index.html",
+      "before": "1743ebb83b87a86b7851b1099f00bd785b870e3901ede1bf0dc6dc8bbbdff44a",
+      "sha256": "75189036abe90d1ddd226fc4a16d71c8733d3692bba547f97cffffdca3c49899",
+      "bytes": 1945,
+      "kind": "bytes",
+      "patch": "1743ebb83b87a86b7851b1099f00bd785b870e3901ede1bf0dc6dc8bbbdff44a-75189036abe90d1ddd226fc4a16d71c8733d3692bba547f97cffffdca3c49899"
+    },
+    {
+      "path": "modules/cgc1w/027/index.html",
+      "before": "91f7940532b2724b264df4e3c3b999c9b9f70f82e8932b5e81002bccfb3bce58",
+      "sha256": "c60aa84b72ad70abe394874a815f42a2383e4fb0912310e506d983a3477c40af",
+      "bytes": 2012,
+      "kind": "bytes",
+      "patch": "91f7940532b2724b264df4e3c3b999c9b9f70f82e8932b5e81002bccfb3bce58-c60aa84b72ad70abe394874a815f42a2383e4fb0912310e506d983a3477c40af"
+    },
+    {
+      "path": "modules/cgc1w/028/index.html",
+      "before": "7d217d72188ee77dc6de1d1ee67221f5de4b2867f3755042bf87bfe94078a508",
+      "sha256": "c38928a64615b38e2a71b15b8e3fc9db6c62d568b5c3ba21bdb9bd80e68bcc81",
+      "bytes": 1933,
+      "kind": "bytes",
+      "patch": "7d217d72188ee77dc6de1d1ee67221f5de4b2867f3755042bf87bfe94078a508-c38928a64615b38e2a71b15b8e3fc9db6c62d568b5c3ba21bdb9bd80e68bcc81"
+    },
+    {
+      "path": "modules/cgc1w/029/index.html",
+      "before": "7a07cdd0da226eff9dbdb0cae3276be480c88cc54fb19ac453689342fc599ab0",
+      "sha256": "8fc602982b8d236dd5a71b0a935e3c5b894552e9d522b8b7f5ea1ffd7bcb6db6",
+      "bytes": 1952,
+      "kind": "bytes",
+      "patch": "7a07cdd0da226eff9dbdb0cae3276be480c88cc54fb19ac453689342fc599ab0-8fc602982b8d236dd5a71b0a935e3c5b894552e9d522b8b7f5ea1ffd7bcb6db6"
+    },
+    {
+      "path": "modules/cgc1w/030/index.html",
+      "before": "360fb71761a616965159f987207f18fe77263a1b73d72986e4ed1d4555657d7f",
+      "sha256": "07b0a017d1338da1e169385066917060c81b81c16977cb779fd54215e965efc4",
+      "bytes": 1961,
+      "kind": "bytes",
+      "patch": "360fb71761a616965159f987207f18fe77263a1b73d72986e4ed1d4555657d7f-07b0a017d1338da1e169385066917060c81b81c16977cb779fd54215e965efc4"
+    },
+    {
+      "path": "modules/cgc1w/031/index.html",
+      "before": "dd5e94c81e55fbb4d1467e01b6ed8cde75bf5b16a441dac316d9ff4c16c51d3a",
+      "sha256": "ea2a6c8552c93d6d21c551bf5fa49bf657eab51cbff8e90579ce4a935c033009",
+      "bytes": 2005,
+      "kind": "bytes",
+      "patch": "dd5e94c81e55fbb4d1467e01b6ed8cde75bf5b16a441dac316d9ff4c16c51d3a-ea2a6c8552c93d6d21c551bf5fa49bf657eab51cbff8e90579ce4a935c033009"
+    },
+    {
+      "path": "modules/cgc1w/032/index.html",
+      "before": "8bbf05d67534118d1e20bab6ebb78bd60a0fd8d16b1fae86a68bf4cdd6994258",
+      "sha256": "e7256f158b3364b9d57ee1ec4906716127d44d19a6bccea1b212400a716d297e",
+      "bytes": 1935,
+      "kind": "bytes",
+      "patch": "8bbf05d67534118d1e20bab6ebb78bd60a0fd8d16b1fae86a68bf4cdd6994258-e7256f158b3364b9d57ee1ec4906716127d44d19a6bccea1b212400a716d297e"
+    },
+    {
+      "path": "modules/cgc1w/033/index.html",
+      "before": "446206c1de42669a8e9050d10cb8cabbe6aab16fb3d5563dc9431c93b0c694da",
+      "sha256": "135dcf2fcd967a1e4ab360c8e95edd7e7e779403b78fe6b093ab0056f8690211",
+      "bytes": 1947,
+      "kind": "bytes",
+      "patch": "446206c1de42669a8e9050d10cb8cabbe6aab16fb3d5563dc9431c93b0c694da-135dcf2fcd967a1e4ab360c8e95edd7e7e779403b78fe6b093ab0056f8690211"
+    },
+    {
+      "path": "modules/cgc1w/034/index.html",
+      "before": "52513e5a698f7fa0806c9addda5ee5d5e85480ba4539d622cb5a7a7a592c51a0",
+      "sha256": "b2e2dcc4670dec5c4d898feb8e7c62b38ae493fea071c211f32b7977d2a96475",
+      "bytes": 1951,
+      "kind": "bytes",
+      "patch": "52513e5a698f7fa0806c9addda5ee5d5e85480ba4539d622cb5a7a7a592c51a0-b2e2dcc4670dec5c4d898feb8e7c62b38ae493fea071c211f32b7977d2a96475"
+    },
+    {
+      "path": "modules/cgc1w/035/index.html",
+      "before": "c5f08d5624d8c863a9cc83c4a71eb56771db663ef025caddf568b0de2f5c8409",
+      "sha256": "4addc25797e27d1a1fc730a3479da5ecdcb96b0acf212ac62c046b65c4ee2198",
+      "bytes": 1892,
+      "kind": "bytes",
+      "patch": "c5f08d5624d8c863a9cc83c4a71eb56771db663ef025caddf568b0de2f5c8409-4addc25797e27d1a1fc730a3479da5ecdcb96b0acf212ac62c046b65c4ee2198"
+    },
+    {
+      "path": "modules/cgc1w/036/index.html",
+      "before": "bef907ec8bd8f358b8fef63b03520e1ff7c26cd12bcbbcb23d8686002c642d1e",
+      "sha256": "0df2bf830c69653917b85b2d7b568f244d982ff46617a95bcf8063bdd4b87967",
+      "bytes": 2005,
+      "kind": "bytes",
+      "patch": "bef907ec8bd8f358b8fef63b03520e1ff7c26cd12bcbbcb23d8686002c642d1e-0df2bf830c69653917b85b2d7b568f244d982ff46617a95bcf8063bdd4b87967"
+    },
+    {
+      "path": "modules/cgc1w/037/index.html",
+      "before": "183a91eedc27d0738635e77d062ade15bd3ddcc9189262a40899db8bec3d9f4e",
+      "sha256": "e634ea1b1c7adfce2b44f81f96ca538068ed624a608771da2ecda6bf047e9824",
+      "bytes": 2025,
+      "kind": "bytes",
+      "patch": "183a91eedc27d0738635e77d062ade15bd3ddcc9189262a40899db8bec3d9f4e-e634ea1b1c7adfce2b44f81f96ca538068ed624a608771da2ecda6bf047e9824"
+    },
+    {
+      "path": "modules/cgc1w/038/index.html",
+      "before": "8c3b4ff20dbb87b135c97fea0e356d80b1e3cc8b65ab1c93fbb5bf20a1706a2d",
+      "sha256": "b361fac014b2f61dfaee60610a0b3f71bdda9301e64d93258491a11c92379dff",
+      "bytes": 1995,
+      "kind": "bytes",
+      "patch": "8c3b4ff20dbb87b135c97fea0e356d80b1e3cc8b65ab1c93fbb5bf20a1706a2d-b361fac014b2f61dfaee60610a0b3f71bdda9301e64d93258491a11c92379dff"
+    },
+    {
+      "path": "modules/cgc1w/039/index.html",
+      "before": "d0eddf371904cdbd66e757ce179274dc6e0b2699f8e6d9307f671f92deb74c6a",
+      "sha256": "34abb926e0427f477822396ac574c67a99918798c27e31868d8f263b8478f03d",
+      "bytes": 1994,
+      "kind": "bytes",
+      "patch": "d0eddf371904cdbd66e757ce179274dc6e0b2699f8e6d9307f671f92deb74c6a-34abb926e0427f477822396ac574c67a99918798c27e31868d8f263b8478f03d"
+    },
+    {
+      "path": "modules/cgc1w/040/index.html",
+      "before": "2e829c417936ca81f6bba0d7430c2bda7e0ed17d46bc5898c2a9271a8a885dca",
+      "sha256": "4202f6f9b0916fc3d35c83b846b880ab8dac71804d04a132412e388daf000a2a",
+      "bytes": 2001,
+      "kind": "bytes",
+      "patch": "2e829c417936ca81f6bba0d7430c2bda7e0ed17d46bc5898c2a9271a8a885dca-4202f6f9b0916fc3d35c83b846b880ab8dac71804d04a132412e388daf000a2a"
+    },
+    {
+      "path": "modules/cgc1w/041/index.html",
+      "before": "23bd7e007c60b288fefb9e8d600072101405dbca7b1d5fcc347e60f6cc425708",
+      "sha256": "ed24d29d9ff0c9256ae87ef2b996e055b44cea28ec94b5c2a3102f628d533fcd",
+      "bytes": 1943,
+      "kind": "bytes",
+      "patch": "23bd7e007c60b288fefb9e8d600072101405dbca7b1d5fcc347e60f6cc425708-ed24d29d9ff0c9256ae87ef2b996e055b44cea28ec94b5c2a3102f628d533fcd"
+    },
+    {
+      "path": "modules/cgc1w/042/index.html",
+      "before": "49d6df910fdc9e1cacf24f2f4683c0328621cae732bf211cc9eaa4cc34489b05",
+      "sha256": "635c0f4e5b97304a94e00eec70093305eaaff2d299039dd1923f3b436f0c2d56",
+      "bytes": 2003,
+      "kind": "bytes",
+      "patch": "49d6df910fdc9e1cacf24f2f4683c0328621cae732bf211cc9eaa4cc34489b05-635c0f4e5b97304a94e00eec70093305eaaff2d299039dd1923f3b436f0c2d56"
+    },
+    {
+      "path": "modules/cgc1w/043/index.html",
+      "before": "6e8eb8e5d246161681c53fc4fb80313046c6637c8206314812c61303ab522186",
+      "sha256": "4669031b7e02eb458eaf27710a54557b9fe5d8155c5ede0b2563bb4c5c901da0",
+      "bytes": 1979,
+      "kind": "bytes",
+      "patch": "6e8eb8e5d246161681c53fc4fb80313046c6637c8206314812c61303ab522186-4669031b7e02eb458eaf27710a54557b9fe5d8155c5ede0b2563bb4c5c901da0"
+    },
+    {
+      "path": "modules/cgc1w/044/index.html",
+      "before": "01cbaa85bbeadb1862f49ed627c63b7d6fec3a9105df20b52505f06fabe0d14f",
+      "sha256": "2723e71d5c23b562af6a0e815e50aa173bfacfd82597b9671f45e89141d740c8",
+      "bytes": 1920,
+      "kind": "bytes",
+      "patch": "01cbaa85bbeadb1862f49ed627c63b7d6fec3a9105df20b52505f06fabe0d14f-2723e71d5c23b562af6a0e815e50aa173bfacfd82597b9671f45e89141d740c8"
+    },
+    {
+      "path": "modules/cgc1w/045/index.html",
+      "before": "a603afcff7614e455cbe5aa9578d7e75b460703f9a7a06701003249fba946487",
+      "sha256": "6022062782d57ea44cf41e4b5791430bc454e04f03c40cd7eabe72d5a8d2beab",
+      "bytes": 2012,
+      "kind": "bytes",
+      "patch": "a603afcff7614e455cbe5aa9578d7e75b460703f9a7a06701003249fba946487-6022062782d57ea44cf41e4b5791430bc454e04f03c40cd7eabe72d5a8d2beab"
+    },
+    {
+      "path": "modules/cgc1w/046/index.html",
+      "before": "15be474d5714c7c9ed0efd2253ce48fbdd6ca331f1c3bbcd64e218a2142513e5",
+      "sha256": "ebed0f870c702eca1945786c2735f32920d19a311fcdceb724e69639858db1f5",
+      "bytes": 1993,
+      "kind": "bytes",
+      "patch": "15be474d5714c7c9ed0efd2253ce48fbdd6ca331f1c3bbcd64e218a2142513e5-ebed0f870c702eca1945786c2735f32920d19a311fcdceb724e69639858db1f5"
+    },
+    {
+      "path": "modules/cgc1w/047/index.html",
+      "before": "2139209c80a538946295530ffcdc186cb7b2eef07992557e2bb6a90a601e9d52",
+      "sha256": "460206a6b5d5f3e75b935960b9ba0cb35666dc2c256d90841a7352d6dd05ea17",
+      "bytes": 1938,
+      "kind": "bytes",
+      "patch": "2139209c80a538946295530ffcdc186cb7b2eef07992557e2bb6a90a601e9d52-460206a6b5d5f3e75b935960b9ba0cb35666dc2c256d90841a7352d6dd05ea17"
+    },
+    {
+      "path": "modules/cgc1w/048/index.html",
+      "before": "44709d0d6ac47ffdba950d81a47f7c03a55054f76fdd3e71ae507b51fa32b0e3",
+      "sha256": "730b88629851886116a7e3dda572ec3be1bc6afe98a1b4b1e809dad5d989af8f",
+      "bytes": 1938,
+      "kind": "bytes",
+      "patch": "44709d0d6ac47ffdba950d81a47f7c03a55054f76fdd3e71ae507b51fa32b0e3-730b88629851886116a7e3dda572ec3be1bc6afe98a1b4b1e809dad5d989af8f"
+    },
+    {
+      "path": "modules/cgc1w/049/index.html",
+      "before": "95602d736406f6d7cd781144d11f96f5cb077913fd07d10fb9f48bfa100b7ca5",
+      "sha256": "8905aeffc4a15a67ef16da6da9559999fb419e636506f03bf137639085386721",
+      "bytes": 1987,
+      "kind": "bytes",
+      "patch": "95602d736406f6d7cd781144d11f96f5cb077913fd07d10fb9f48bfa100b7ca5-8905aeffc4a15a67ef16da6da9559999fb419e636506f03bf137639085386721"
+    },
+    {
+      "path": "modules/cgc1w/050/index.html",
+      "before": "12f53ac21cf89a7dda1a09d6c73ccb6baa53eff7f06c7a258103ece459185024",
+      "sha256": "d77b9443d0e0da6ffeb2e6425f1656d851ae6bdf0131b17ec7f83fe261a8c386",
+      "bytes": 2005,
+      "kind": "bytes",
+      "patch": "12f53ac21cf89a7dda1a09d6c73ccb6baa53eff7f06c7a258103ece459185024-d77b9443d0e0da6ffeb2e6425f1656d851ae6bdf0131b17ec7f83fe261a8c386"
+    },
+    {
+      "path": "modules/cgc1w/051/index.html",
+      "before": "affa094d67fe15850b9de455ba587cec36728350b782eb4cc326a3ea6493b903",
+      "sha256": "10b1c6217ae452df800bf45985ad4b53a8c58c58eaf595d133c257967c6d7099",
+      "bytes": 2000,
+      "kind": "bytes",
+      "patch": "affa094d67fe15850b9de455ba587cec36728350b782eb4cc326a3ea6493b903-10b1c6217ae452df800bf45985ad4b53a8c58c58eaf595d133c257967c6d7099"
+    },
+    {
+      "path": "modules/cgc1w/052/index.html",
+      "before": "fc2966db52fdb652417a909bc1e8ac697d1993e78d5acbd80480ab57b4ca09f8",
+      "sha256": "07f47501c12b5003a1e85a9a2ad2866e814ce301c18a5e73c19f1c4f5e214820",
+      "bytes": 2004,
+      "kind": "bytes",
+      "patch": "fc2966db52fdb652417a909bc1e8ac697d1993e78d5acbd80480ab57b4ca09f8-07f47501c12b5003a1e85a9a2ad2866e814ce301c18a5e73c19f1c4f5e214820"
+    },
+    {
+      "path": "modules/cgc1w/053/index.html",
+      "before": "5a9245dfda9f61abbfd0a0d139a3691176d5dad9f69ed65b51c93aa49fc44a7d",
+      "sha256": "39f769784acc0bfc8efb2ecf50c522c95f3e7f39c04d1e0f49dc2dd809b2b2a4",
+      "bytes": 1961,
+      "kind": "bytes",
+      "patch": "5a9245dfda9f61abbfd0a0d139a3691176d5dad9f69ed65b51c93aa49fc44a7d-39f769784acc0bfc8efb2ecf50c522c95f3e7f39c04d1e0f49dc2dd809b2b2a4"
+    },
+    {
+      "path": "modules/cgc1w/054/index.html",
+      "before": "03dc58a75fb2735a02a75575442215a4fe556b03d3d7dfb488398116af06ba90",
+      "sha256": "73affb03104639dff9963a4ee6405db6f79283ad6402ef2c0a4ba6b57ec9490e",
+      "bytes": 1965,
+      "kind": "bytes",
+      "patch": "03dc58a75fb2735a02a75575442215a4fe556b03d3d7dfb488398116af06ba90-73affb03104639dff9963a4ee6405db6f79283ad6402ef2c0a4ba6b57ec9490e"
+    },
+    {
+      "path": "modules/cgc1w/055/index.html",
+      "before": "edad7e6ff09b3027b00034855bdde554733c69dd799270b33847545e181e1bfc",
+      "sha256": "d471b7820922e8a08dd03a9a2929343cf2cff45482a68e4c1a1f2f8c2147ebcb",
+      "bytes": 1922,
+      "kind": "bytes",
+      "patch": "edad7e6ff09b3027b00034855bdde554733c69dd799270b33847545e181e1bfc-d471b7820922e8a08dd03a9a2929343cf2cff45482a68e4c1a1f2f8c2147ebcb"
+    },
+    {
+      "path": "modules/cgc1w/056/index.html",
+      "before": "e4ee003c3e640c8fdb35f7fc325b608ec070d925c0f6d129d134ddb211e3231d",
+      "sha256": "769e5e4a1bee27030b7b30feed7a913308409badfe62bc453f0dce47b65bcec7",
+      "bytes": 1954,
+      "kind": "bytes",
+      "patch": "e4ee003c3e640c8fdb35f7fc325b608ec070d925c0f6d129d134ddb211e3231d-769e5e4a1bee27030b7b30feed7a913308409badfe62bc453f0dce47b65bcec7"
+    },
+    {
+      "path": "modules/cgc1w/057/index.html",
+      "before": "6a684f5cda4ae683ab97ebded8eeb93dafecbcf91874135476dd70944590a66b",
+      "sha256": "3b392eb6e17753b362217b5c3340ac8f32700d548a81e0aa28e1e1a2dd4f3a5b",
+      "bytes": 2039,
+      "kind": "bytes",
+      "patch": "6a684f5cda4ae683ab97ebded8eeb93dafecbcf91874135476dd70944590a66b-3b392eb6e17753b362217b5c3340ac8f32700d548a81e0aa28e1e1a2dd4f3a5b"
+    },
+    {
+      "path": "modules/cgc1w/058/index.html",
+      "before": "a5a955a25fc32fa1135412da0dbf77b73fc91185ee61501642ecb3982610dc54",
+      "sha256": "f2dc910e73304b220b571dbac3913e02b49513954ac142a89b91d384ebf16f45",
+      "bytes": 2031,
+      "kind": "bytes",
+      "patch": "a5a955a25fc32fa1135412da0dbf77b73fc91185ee61501642ecb3982610dc54-f2dc910e73304b220b571dbac3913e02b49513954ac142a89b91d384ebf16f45"
+    },
+    {
+      "path": "modules/cgc1w/059/index.html",
+      "before": "6f434b297081252dafe00bf2850f1c90d6189fd5c08d37b3ce60b4331d011739",
+      "sha256": "3f0815eedabb7353b0ff0eea50d5f670885046aa9d03cf9d7444fd2b3b37458b",
+      "bytes": 2025,
+      "kind": "bytes",
+      "patch": "6f434b297081252dafe00bf2850f1c90d6189fd5c08d37b3ce60b4331d011739-3f0815eedabb7353b0ff0eea50d5f670885046aa9d03cf9d7444fd2b3b37458b"
+    },
+    {
+      "path": "modules/cgc1w/060/index.html",
+      "before": "77aceb1e0144f821c1c8c545098e5e1de1d9039a50f6c1de6d3dbfbc732a3468",
+      "sha256": "4bb22d2b5042dcbf19e5c650eb9919e7be8e7f191066501e28f28f156c17191f",
+      "bytes": 1984,
+      "kind": "bytes",
+      "patch": "77aceb1e0144f821c1c8c545098e5e1de1d9039a50f6c1de6d3dbfbc732a3468-4bb22d2b5042dcbf19e5c650eb9919e7be8e7f191066501e28f28f156c17191f"
+    },
+    {
+      "path": "modules/cgc1w/061/index.html",
+      "before": "b20eda11444de844a1ce5a0eb7f78404595dfce7ab6e53a617da0eed57214a29",
+      "sha256": "d6253bfa855c414c818e5f50da02f34cb4da440ca2e7644eaf18e322099b1734",
+      "bytes": 1996,
+      "kind": "bytes",
+      "patch": "b20eda11444de844a1ce5a0eb7f78404595dfce7ab6e53a617da0eed57214a29-d6253bfa855c414c818e5f50da02f34cb4da440ca2e7644eaf18e322099b1734"
+    },
+    {
+      "path": "modules/cgc1w/062/index.html",
+      "before": "3f05ded69a33ed2564d706955b784bbfd2ba47e17e7066ba94207badb7045cca",
+      "sha256": "5e03bb0bb1ddf8b004d3d85391a460826878e22a939ec2d3848327a5e1cf192d",
+      "bytes": 1925,
+      "kind": "bytes",
+      "patch": "3f05ded69a33ed2564d706955b784bbfd2ba47e17e7066ba94207badb7045cca-5e03bb0bb1ddf8b004d3d85391a460826878e22a939ec2d3848327a5e1cf192d"
+    },
+    {
+      "path": "modules/cgc1w/063/index.html",
+      "before": "e2ee784328079610b902fb13c06631c877c60102db32963228035791c59fc72b",
+      "sha256": "53459285babb88292fa7500fde09530b1eefbd9f45a731bd1e005b83e239368a",
+      "bytes": 1997,
+      "kind": "bytes",
+      "patch": "e2ee784328079610b902fb13c06631c877c60102db32963228035791c59fc72b-53459285babb88292fa7500fde09530b1eefbd9f45a731bd1e005b83e239368a"
+    },
+    {
+      "path": "modules/cgc1w/064/index.html",
+      "before": "04d641cc962c6e93f49a75382df800507fa31796940e6bbc8997b535422b6d26",
+      "sha256": "44a29e57b69ccb876bf79081e032de57f0589675e85b74911c2fbe4e22d242d7",
+      "bytes": 1950,
+      "kind": "bytes",
+      "patch": "04d641cc962c6e93f49a75382df800507fa31796940e6bbc8997b535422b6d26-44a29e57b69ccb876bf79081e032de57f0589675e85b74911c2fbe4e22d242d7"
+    },
+    {
+      "path": "modules/cgc1w/065/index.html",
+      "before": "e69295311efbfd068e8b95c42fdb1f3d65b841cfdf013b4c45e436e6125c3955",
+      "sha256": "aaf54c078263adf36727d7df38cd685c76d8c66ca408467a46632eba0717ff00",
+      "bytes": 1956,
+      "kind": "bytes",
+      "patch": "e69295311efbfd068e8b95c42fdb1f3d65b841cfdf013b4c45e436e6125c3955-aaf54c078263adf36727d7df38cd685c76d8c66ca408467a46632eba0717ff00"
+    },
+    {
+      "path": "modules/cgc1w/066/index.html",
+      "before": "0127a9b6379dd578b8d64967731453f302296f510d66699d6368fa46558a761e",
+      "sha256": "6dfc5a8be2bb2f01a8f41190b7019d933ff469832efaa989338f9d6a2744a232",
+      "bytes": 1975,
+      "kind": "bytes",
+      "patch": "0127a9b6379dd578b8d64967731453f302296f510d66699d6368fa46558a761e-6dfc5a8be2bb2f01a8f41190b7019d933ff469832efaa989338f9d6a2744a232"
+    },
+    {
+      "path": "modules/cgc1w/067/index.html",
+      "before": "81e0b65ad7dbbfa3283335b287e45a1822eb04cf36807523fa127baea94e523c",
+      "sha256": "b580e249f017d70adae198b65b141c40b7d28433a74f45a6ca0a2972515defe6",
+      "bytes": 1994,
+      "kind": "bytes",
+      "patch": "81e0b65ad7dbbfa3283335b287e45a1822eb04cf36807523fa127baea94e523c-b580e249f017d70adae198b65b141c40b7d28433a74f45a6ca0a2972515defe6"
+    },
+    {
+      "path": "modules/cgc1w/068/index.html",
+      "before": "8a974896049bd403a7013e4691ef1cc271f04816e9cf4c1fcfea534298698997",
+      "sha256": "e9b7e7799ea8546524b44a463f68e54be7a5da8820c23b5523369366237b2f7e",
+      "bytes": 2031,
+      "kind": "bytes",
+      "patch": "8a974896049bd403a7013e4691ef1cc271f04816e9cf4c1fcfea534298698997-e9b7e7799ea8546524b44a463f68e54be7a5da8820c23b5523369366237b2f7e"
+    },
+    {
+      "path": "modules/cgc1w/069/index.html",
+      "before": "e7bac158048995034e3fe15a89e588910cecec25847e2b76b915ddf7e58d62fc",
+      "sha256": "42efe8425c7c15cebab643a4222a5ab7256666ade5fd3b78a3b5827b6060f9a9",
+      "bytes": 1995,
+      "kind": "bytes",
+      "patch": "e7bac158048995034e3fe15a89e588910cecec25847e2b76b915ddf7e58d62fc-42efe8425c7c15cebab643a4222a5ab7256666ade5fd3b78a3b5827b6060f9a9"
+    },
+    {
+      "path": "modules/cgc1w/070/index.html",
+      "before": "8de7a184a77f6c1d9e36aa4b85d7c503ff6d090ffad5b776d78bc1f7d23957d6",
+      "sha256": "26395581d3df3db682d912ce8ed5c835fb75c2e3e2217dbf0444c9b811931da0",
+      "bytes": 1967,
+      "kind": "bytes",
+      "patch": "8de7a184a77f6c1d9e36aa4b85d7c503ff6d090ffad5b776d78bc1f7d23957d6-26395581d3df3db682d912ce8ed5c835fb75c2e3e2217dbf0444c9b811931da0"
+    },
+    {
+      "path": "modules/cgc1w/071/index.html",
+      "before": "a2d35e93fe2053ff0ee083947d19bc179f6389255586ec791d6a6e67654bec35",
+      "sha256": "0e5b4f334dfe4be6585f79acf289a4167614975efa7960cfb0eb48e5b8792824",
+      "bytes": 1981,
+      "kind": "bytes",
+      "patch": "a2d35e93fe2053ff0ee083947d19bc179f6389255586ec791d6a6e67654bec35-0e5b4f334dfe4be6585f79acf289a4167614975efa7960cfb0eb48e5b8792824"
+    },
+    {
+      "path": "modules/cgc1w/072/index.html",
+      "before": "8c18b9e9b37231dcc271da0119bfff9f604c17358c40b3c58bf17834c9b8d3dd",
+      "sha256": "77ac4dec276498d169d6c52b6ebc3ae4ed322b1951d338fc4999cdbed6515b32",
+      "bytes": 1982,
+      "kind": "bytes",
+      "patch": "8c18b9e9b37231dcc271da0119bfff9f604c17358c40b3c58bf17834c9b8d3dd-77ac4dec276498d169d6c52b6ebc3ae4ed322b1951d338fc4999cdbed6515b32"
+    },
+    {
+      "path": "modules/cgc1w/073/index.html",
+      "before": "582c32f00cdc03650561e48317f5c84a8b03233f0e740972f21ef2c84aeae9d8",
+      "sha256": "5b6240fa7c11182e78bbb42db6e67f59ec7f94b40fbd10c909a0be222b193321",
+      "bytes": 2002,
+      "kind": "bytes",
+      "patch": "582c32f00cdc03650561e48317f5c84a8b03233f0e740972f21ef2c84aeae9d8-5b6240fa7c11182e78bbb42db6e67f59ec7f94b40fbd10c909a0be222b193321"
+    },
+    {
+      "path": "modules/cgc1w/074/index.html",
+      "before": "9d36b6177e0656f8afcdb57c51913fb9a977afed21bd9c87393d8c6f466cf91b",
+      "sha256": "cd8509297f92944c5c7f21dc37259f8feb49b8908cce5fd5f0b30e29e38bb2ba",
+      "bytes": 1982,
+      "kind": "bytes",
+      "patch": "9d36b6177e0656f8afcdb57c51913fb9a977afed21bd9c87393d8c6f466cf91b-cd8509297f92944c5c7f21dc37259f8feb49b8908cce5fd5f0b30e29e38bb2ba"
+    },
+    {
+      "path": "modules/cgc1w/075/index.html",
+      "before": "816c62b6e804624bc9a930a24a25ffb77aa4b17e1d153cb98a220a1ba5572a33",
+      "sha256": "b23301a455f498e8851be8fc86d5d7c43d2533af109384a6430487f11cc90c72",
+      "bytes": 2049,
+      "kind": "bytes",
+      "patch": "816c62b6e804624bc9a930a24a25ffb77aa4b17e1d153cb98a220a1ba5572a33-b23301a455f498e8851be8fc86d5d7c43d2533af109384a6430487f11cc90c72"
+    },
+    {
+      "path": "modules/cgc1w/076/index.html",
+      "before": "6267b2f94804600c652c2d1677240a5ed8f6b333c812045e386fc713197dd5be",
+      "sha256": "d3c72f422a4d4d3fe6351f6796c8f8e9cc97b7bca408530b80dc5188e33262e0",
+      "bytes": 1976,
+      "kind": "bytes",
+      "patch": "6267b2f94804600c652c2d1677240a5ed8f6b333c812045e386fc713197dd5be-d3c72f422a4d4d3fe6351f6796c8f8e9cc97b7bca408530b80dc5188e33262e0"
+    },
+    {
+      "path": "modules/cgc1w/077/index.html",
+      "before": "86e33250491a9d703e76afb35bfae3a6e644f979c41f66e8b595c7985986864f",
+      "sha256": "2af4fb375c25adf4575e37c78067f5e4f76bcb6e9c5c487280a8d06f556a6033",
+      "bytes": 1965,
+      "kind": "bytes",
+      "patch": "86e33250491a9d703e76afb35bfae3a6e644f979c41f66e8b595c7985986864f-2af4fb375c25adf4575e37c78067f5e4f76bcb6e9c5c487280a8d06f556a6033"
+    },
+    {
+      "path": "modules/cgc1w/078/index.html",
+      "before": "504e1875c19907e0ccddb504bd12264813dd2356bc2a55ed73db6087c6ff315e",
+      "sha256": "408f26636b3c049f8ebbb187148f6b0e0e16cef780a468d7a814e7a248bb2762",
+      "bytes": 1994,
+      "kind": "bytes",
+      "patch": "504e1875c19907e0ccddb504bd12264813dd2356bc2a55ed73db6087c6ff315e-408f26636b3c049f8ebbb187148f6b0e0e16cef780a468d7a814e7a248bb2762"
+    },
+    {
+      "path": "modules/cgc1w/CGC1W_Explore_Canada_Workbook.pdf",
+      "before": "d25fc422bebd7c71a5a192dea62876f46687b9a498d2fb18fc208fc7e5954416",
+      "sha256": "bf828ebfadfdafd3058b5ba9b9004cb53e4758555adad45de4adf58785f12b4c",
+      "bytes": 10091970,
+      "kind": "bytes",
+      "patch": "d25fc422bebd7c71a5a192dea62876f46687b9a498d2fb18fc208fc7e5954416-bf828ebfadfdafd3058b5ba9b9004cb53e4758555adad45de4adf58785f12b4c"
+    },
+    {
+      "path": "modules/cgc1w/cgc1w-printable-worksheets.zip",
+      "before": "29e65ee10dcd29d3335d04a06feb115627225616eccc284e4eddd8daa9c9ae96",
+      "sha256": "bdb1acb81567bbda620d2dd852f6c1182707a904484a9188f63773f5ec9c36f3",
+      "bytes": 21086769,
+      "kind": "zip",
+      "patch": "29e65ee10dcd29d3335d04a06feb115627225616eccc284e4eddd8daa9c9ae96-bdb1acb81567bbda620d2dd852f6c1182707a904484a9188f63773f5ec9c36f3"
+    },
+    {
+      "path": "modules/cgc1w/index.html",
+      "before": "decff34e00bce0ace19170be73cf0d02959ed055e4470f4f6d1353e83dd689d7",
+      "sha256": "d09fad2d407439477babb92d7499994078be664626966a09b6146135536ff932",
+      "bytes": 41709,
+      "kind": "bytes",
+      "patch": "decff34e00bce0ace19170be73cf0d02959ed055e4470f4f6d1353e83dd689d7-d09fad2d407439477babb92d7499994078be664626966a09b6146135536ff932"
+    },
+    {
+      "path": "modules/cgc1w/lessons/asylum-and-international-protection/index.html",
+      "before": "aa5bb99a315e7b37ebe8bb12f6392fa0b19b7512f15f1ea4140c2a0b7bc2184d",
+      "sha256": "0c88f47cced9611eb30caacfc452ad6bad5e74d8a6309f7c944b31f05c8bcb2d",
+      "bytes": 7394,
+      "kind": "bytes",
+      "patch": "aa5bb99a315e7b37ebe8bb12f6392fa0b19b7512f15f1ea4140c2a0b7bc2184d-0c88f47cced9611eb30caacfc452ad6bad5e74d8a6309f7c944b31f05c8bcb2d"
+    },
+    {
+      "path": "modules/cgc1w/lessons/black-nova-scotia-and-geographic-place/index.html",
+      "before": "65e93e03f173ab809ebabc40b290bbcc9217dec0fb14318914861461b675289f",
+      "sha256": "32c179e9fb3afc0b262127fba14b522d4842f6411dca48e91da14f7452b280d7",
+      "bytes": 8924,
+      "kind": "bytes",
+      "patch": "65e93e03f173ab809ebabc40b290bbcc9217dec0fb14318914861461b675289f-32c179e9fb3afc0b262127fba14b522d4842f6411dca48e91da14f7452b280d7"
+    },
+    {
+      "path": "modules/cgc1w/lessons/build-a-community-model/index.html",
+      "before": "a7f40d1bf2086e484825aa9286e8d3861c9179eeeca4a30956c9125e4351f28d",
+      "sha256": "e002b7fe79901238cf9388801261e3391f8464b5a89a3662e86b3c68a48e4b3f",
+      "bytes": 9325,
+      "kind": "bytes",
+      "patch": "a7f40d1bf2086e484825aa9286e8d3861c9179eeeca4a30956c9125e4351f28d-e002b7fe79901238cf9388801261e3391f8464b5a89a3662e86b3c68a48e4b3f"
+    },
+    {
+      "path": "modules/cgc1w/lessons/canada-time-zones/index.html",
+      "before": "35c480583c45e420d6721ea884ae7180c2aff5ef512d7461254f836f0cedd84d",
+      "sha256": "a30055113a0902bfb0031d6ad90c52604005a0831eb3023b7543afefd14cd5a3",
+      "bytes": 10438,
+      "kind": "bytes",
+      "patch": "35c480583c45e420d6721ea884ae7180c2aff5ef512d7461254f836f0cedd84d-a30055113a0902bfb0031d6ad90c52604005a0831eb3023b7543afefd14cd5a3"
+    },
+    {
+      "path": "modules/cgc1w/lessons/census-question-design/index.html",
+      "before": "a9ff336281924eb19cb047d23280a4bcd642f293dbc1ab904d3c6fa823a80f1d",
+      "sha256": "72813bbc2c542419625bdf6d79f535f2cc714902466a3f19cfe4d85919340fb9",
+      "bytes": 12907,
+      "kind": "bytes",
+      "patch": "a9ff336281924eb19cb047d23280a4bcd642f293dbc1ab904d3c6fa823a80f1d-72813bbc2c542419625bdf6d79f535f2cc714902466a3f19cfe4d85919340fb9"
+    },
+    {
+      "path": "modules/cgc1w/lessons/chinese-migration-railway-and-community/index.html",
+      "before": "6f63f1bfaa4dbad6abdf4340fc1db103a1a50f61bf4fd3b9875882eb0787c73d",
+      "sha256": "3b2269fc50a1583d376c4f0ee5c25fa00490716a3ca5cfeac13daf605ef5b389",
+      "bytes": 9087,
+      "kind": "bytes",
+      "patch": "6f63f1bfaa4dbad6abdf4340fc1db103a1a50f61bf4fd3b9875882eb0787c73d-3b2269fc50a1583d376c4f0ee5c25fa00490716a3ca5cfeac13daf605ef5b389"
+    },
+    {
+      "path": "modules/cgc1w/lessons/class-water-footprint-survey/index.html",
+      "before": "0fbf014382a53db79d303b6bea1a28de1e3468ade60cdba41a849e56a663ee19",
+      "sha256": "f6974294a0812525e661a0fe4e11d84caa1930dc8ca96114df0d8e1bced59312",
+      "bytes": 10766,
+      "kind": "bytes",
+      "patch": "0fbf014382a53db79d303b6bea1a28de1e3468ade60cdba41a849e56a663ee19-f6974294a0812525e661a0fe4e11d84caa1930dc8ca96114df0d8e1bced59312"
+    },
+    {
+      "path": "modules/cgc1w/lessons/climate-controls/index.html",
+      "before": "778e4b0682f3dcc7b90396a7ac45230d181e75d8ce78cea066b551a987bdc022",
+      "sha256": "dbb254d17b6db0994a5e220976f645a8a2d270b7c1f8576d6821e39fc68575c1",
+      "bytes": 8808,
+      "kind": "bytes",
+      "patch": "778e4b0682f3dcc7b90396a7ac45230d181e75d8ce78cea066b551a987bdc022-dbb254d17b6db0994a5e220976f645a8a2d270b7c1f8576d6821e39fc68575c1"
+    },
+    {
+      "path": "modules/cgc1w/lessons/climate-graphs/index.html",
+      "before": "16e641a915a3f6375ae2acc2c5f00ba72388961538da0cba7a8cc7321f2a3aa0",
+      "sha256": "cb80a00056f472d920a1200436cb66156fa9facbd9ae99c4babebfd9709d3a13",
+      "bytes": 11002,
+      "kind": "bytes",
+      "patch": "16e641a915a3f6375ae2acc2c5f00ba72388961538da0cba7a8cc7321f2a3aa0-cb80a00056f472d920a1200436cb66156fa9facbd9ae99c4babebfd9709d3a13"
+    },
+    {
+      "path": "modules/cgc1w/lessons/communities-and-land-use/index.html",
+      "before": "12820223de1f8799e5e50811ddeac08924a03d0ac938fcef761c8bde7a732fb4",
+      "sha256": "4fd55dafb490f67506dede00b39ee61216d6685aa399007743d9841313b7fbdc",
+      "bytes": 9436,
+      "kind": "bytes",
+      "patch": "12820223de1f8799e5e50811ddeac08924a03d0ac938fcef761c8bde7a732fb4-4fd55dafb490f67506dede00b39ee61216d6685aa399007743d9841313b7fbdc"
+    },
+    {
+      "path": "modules/cgc1w/lessons/community-zoning/index.html",
+      "before": "ea463cd42402707716d052ecd4355062bbd4529782c6dd0b3b6ebf7d1a5508f7",
+      "sha256": "06e555b503c0ca981b388df9581292ab305044832b247c8e10c4ddf4dc440ebf",
+      "bytes": 11490,
+      "kind": "bytes",
+      "patch": "ea463cd42402707716d052ecd4355062bbd4529782c6dd0b3b6ebf7d1a5508f7-06e555b503c0ca981b388df9581292ab305044832b247c8e10c4ddf4dc440ebf"
+    },
+    {
+      "path": "modules/cgc1w/lessons/compare-six-population-pyramids/index.html",
+      "before": "cf6eccde44aea71e8a4f1ebe20366a0e25c4d683aa664fe3ceedf30eec860186",
+      "sha256": "714f64d53387397ba361129611a758d3055be3f560cd9d559712d617b308b85f",
+      "bytes": 11448,
+      "kind": "bytes",
+      "patch": "cf6eccde44aea71e8a4f1ebe20366a0e25c4d683aa664fe3ceedf30eec860186-714f64d53387397ba361129611a758d3055be3f560cd9d559712d617b308b85f"
+    },
+    {
+      "path": "modules/cgc1w/lessons/compass-directions/index.html",
+      "before": "88d7b2a9d55f0593b75db97c2d210f5e5fc1b721c85ed2646c6e651681c4a50a",
+      "sha256": "899b2043ce8415ba616c63af5e1262eb4fb74ef0cc8b999d36329c29cad417fa",
+      "bytes": 10861,
+      "kind": "bytes",
+      "patch": "88d7b2a9d55f0593b75db97c2d210f5e5fc1b721c85ed2646c6e651681c4a50a-899b2043ce8415ba616c63af5e1262eb4fb74ef0cc8b999d36329c29cad417fa"
+    },
+    {
+      "path": "modules/cgc1w/lessons/deeply-rooted-film-inquiry/index.html",
+      "before": "68e7649d715e91d0bcaf264edf88e9011cd9667586247c23b9c5ecd952e26be4",
+      "sha256": "1673bc3bd238c7ff2d59d4f765c8c06d09c108dd65b8e2e8bf1a6d5fb160b57a",
+      "bytes": 8863,
+      "kind": "bytes",
+      "patch": "68e7649d715e91d0bcaf264edf88e9011cd9667586247c23b9c5ecd952e26be4-1673bc3bd238c7ff2d59d4f765c8c06d09c108dd65b8e2e8bf1a6d5fb160b57a"
+    },
+    {
+      "path": "modules/cgc1w/lessons/design-a-planning-engagement-event/index.html",
+      "before": "6b8212b418141e2dd95d359c419b03cbb33f4cd1c1a60bf5be6e6652cf8ab43c",
+      "sha256": "ab4df2e39c4ab52945a6bda105d3f1bbea8a94ae24714ce1639508e07fbf65f9",
+      "bytes": 9006,
+      "kind": "bytes",
+      "patch": "6b8212b418141e2dd95d359c419b03cbb33f4cd1c1a60bf5be6e6652cf8ab43c-ab4df2e39c4ab52945a6bda105d3f1bbea8a94ae24714ce1639508e07fbf65f9"
+    },
+    {
+      "path": "modules/cgc1w/lessons/diverse-connections-turtle-island/index.html",
+      "before": "7da60c8ff505ca1d363639caea24f49f9200fbbad25fa88897e9a28e9b0195f8",
+      "sha256": "904b42fe2d11dfab03d5e65316b55963fac4673c3163a391e64676b988045a3e",
+      "bytes": 10367,
+      "kind": "bytes",
+      "patch": "7da60c8ff505ca1d363639caea24f49f9200fbbad25fa88897e9a28e9b0195f8-904b42fe2d11dfab03d5e65316b55963fac4673c3163a391e64676b988045a3e"
+    },
+    {
+      "path": "modules/cgc1w/lessons/effects-of-migration/index.html",
+      "before": "762ad1e99db650cf61c0a5eb8ef8d2506db5115ccd0af05b8a7f45091501a643",
+      "sha256": "790f63186e9a26d07b486b27ef5c5e1caa0f963c6c711d80b35be7866f05c213",
+      "bytes": 10352,
+      "kind": "bytes",
+      "patch": "762ad1e99db650cf61c0a5eb8ef8d2506db5115ccd0af05b8a7f45091501a643-790f63186e9a26d07b486b27ef5c5e1caa0f963c6c711d80b35be7866f05c213"
+    },
+    {
+      "path": "modules/cgc1w/lessons/electricity-sources/index.html",
+      "before": "2e54897053448f611fa4e9f8e273f368ddad53b5f776abaa9dd02f7e2e511a37",
+      "sha256": "0538f892f4b4586ba0069a0ccaa971907f34d12e99b697d57095f45efb2cc458",
+      "bytes": 12268,
+      "kind": "bytes",
+      "patch": "2e54897053448f611fa4e9f8e273f368ddad53b5f776abaa9dd02f7e2e511a37-0538f892f4b4586ba0069a0ccaa971907f34d12e99b697d57095f45efb2cc458"
+    },
+    {
+      "path": "modules/cgc1w/lessons/food-feed-function/index.html",
+      "before": "52bf2d3b611e9f32ef08d10aad9a41e73f6500108f1d2e9ac882b7f52f3e3973",
+      "sha256": "ebe7cdfb63ed4aa9c7ca339905a78ac007fb57382b6865c157d8cd9717724594",
+      "bytes": 12953,
+      "kind": "bytes",
+      "patch": "52bf2d3b611e9f32ef08d10aad9a41e73f6500108f1d2e9ac882b7f52f3e3973-ebe7cdfb63ed4aa9c7ca339905a78ac007fb57382b6865c157d8cd9717724594"
+    },
+    {
+      "path": "modules/cgc1w/lessons/historical-causes-of-asian-migration/index.html",
+      "before": "4a4f7f661a8117b89b1dab4d0d5f67526f670036d5f734ba6f4e3b21e2d781b8",
+      "sha256": "4d1032929b0a548ba6f7fe624d475290607dfc22e21d610e1b0c26f09f25bc9f",
+      "bytes": 10746,
+      "kind": "bytes",
+      "patch": "4a4f7f661a8117b89b1dab4d0d5f67526f670036d5f734ba6f4e3b21e2d781b8-4d1032929b0a548ba6f7fe624d475290607dfc22e21d610e1b0c26f09f25bc9f"
+    },
+    {
+      "path": "modules/cgc1w/lessons/ice-storm-1998/index.html",
+      "before": "d8fd8d14933e31b8d36f97a538027ed74ed31234c3ac89e3f1b54d5c058f2d8c",
+      "sha256": "f8538feca1dbb3c736249be3d9450a2033dd04a25ac3b5306f4da79b26f02168",
+      "bytes": 11866,
+      "kind": "bytes",
+      "patch": "d8fd8d14933e31b8d36f97a538027ed74ed31234c3ac89e3f1b54d5c058f2d8c-f8538feca1dbb3c736249be3d9450a2033dd04a25ac3b5306f4da79b26f02168"
+    },
+    {
+      "path": "modules/cgc1w/lessons/ice-storm-impact-and-recovery/index.html",
+      "before": "dfa95a3e012648ffb13b948e7383fc80621c3d6c9143ff0c84df1c7f9005371e",
+      "sha256": "62bf868f03d3b3da1cc0cee7d961116bcae911e6b62fe6b9c32a6fc0e2a55e00",
+      "bytes": 8774,
+      "kind": "bytes",
+      "patch": "dfa95a3e012648ffb13b948e7383fc80621c3d6c9143ff0c84df1c7f9005371e-62bf868f03d3b3da1cc0cee7d961116bcae911e6b62fe6b9c32a6fc0e2a55e00"
+    },
+    {
+      "path": "modules/cgc1w/lessons/immigration-and-citizenship/index.html",
+      "before": "0e2c55a5ac4425f68c514344791c7d4cd2f51583c80fe36a21e3f02623a79e9d",
+      "sha256": "1b7f0af50b5f8174dd3b8c352b2d6575ba9c69a231965915856480abdc5f729d",
+      "bytes": 9992,
+      "kind": "bytes",
+      "patch": "0e2c55a5ac4425f68c514344791c7d4cd2f51583c80fe36a21e3f02623a79e9d-1b7f0af50b5f8174dd3b8c352b2d6575ba9c69a231965915856480abdc5f729d"
+    },
+    {
+      "path": "modules/cgc1w/lessons/index.html",
+      "before": "c52dc86113b45a0ecc07135a289e084670394a99b5788413a4841a48e24c491d",
+      "sha256": "dee49549da788d2ca2c941917989c128a28d3c439ce3afb372c33e65d3b3848c",
+      "bytes": 16240,
+      "kind": "bytes",
+      "patch": "c52dc86113b45a0ecc07135a289e084670394a99b5788413a4841a48e24c491d-dee49549da788d2ca2c941917989c128a28d3c439ce3afb372c33e65d3b3848c"
+    },
+    {
+      "path": "modules/cgc1w/lessons/india-china-and-malaya-migration/index.html",
+      "before": "46b30e4a2155032507ef0815a62288ad258b450fdcfa672daa23a832bcbc0994",
+      "sha256": "30ef86d5d82cd34c5427e3fdd1bc10ccee93131034f695bb734d97b6307300c4",
+      "bytes": 12776,
+      "kind": "bytes",
+      "patch": "46b30e4a2155032507ef0815a62288ad258b450fdcfa672daa23a832bcbc0994-30ef86d5d82cd34c5427e3fdd1bc10ccee93131034f695bb734d97b6307300c4"
+    },
+    {
+      "path": "modules/cgc1w/lessons/interview-a-planner/index.html",
+      "before": "7c7c6812afb071aade68d4e2157e377ef8411854ae9f7886e848cb31bdca049d",
+      "sha256": "341251ce1a76331fcadf46a5c06ca2e1fabdf6b6ca2adea61943467c051f3f83",
+      "bytes": 7443,
+      "kind": "bytes",
+      "patch": "7c7c6812afb071aade68d4e2157e377ef8411854ae9f7886e848cb31bdca049d-341251ce1a76331fcadf46a5c06ca2e1fabdf6b6ca2adea61943467c051f3f83"
+    },
+    {
+      "path": "modules/cgc1w/lessons/japanese-migration-work-and-community/index.html",
+      "before": "5415f2719e6e1ad53c6c13c3ffd8463045ef518623fb23d64dd77e0d68107588",
+      "sha256": "6561203d9f32ac0981149eff0454ba53b3ae71264f2bbfe9ffb511d8ec233a0f",
+      "bytes": 8389,
+      "kind": "bytes",
+      "patch": "5415f2719e6e1ad53c6c13c3ffd8463045ef518623fb23d64dd77e0d68107588-6561203d9f32ac0981149eff0454ba53b3ae71264f2bbfe9ffb511d8ec233a0f"
+    },
+    {
+      "path": "modules/cgc1w/lessons/labels-legends-and-map-review/index.html",
+      "before": "9b30da51795fff611b3fd50623c4bd2fd9a45d419ba0c9826abb67df9628507f",
+      "sha256": "555afcf3d5aed0ccaa64fb9b6423b07cfbac9168dbfe1c7bb1b2e707d69b3cb1",
+      "bytes": 8020,
+      "kind": "bytes",
+      "patch": "9b30da51795fff611b3fd50623c4bd2fd9a45d419ba0c9826abb67df9628507f-555afcf3d5aed0ccaa64fb9b6423b07cfbac9168dbfe1c7bb1b2e707d69b3cb1"
+    },
+    {
+      "path": "modules/cgc1w/lessons/latitude-longitude/index.html",
+      "before": "db49068bff29894c55b9903a498db68b1084952dd57b2e8dd40cede27b29f767",
+      "sha256": "32d7393fe69aafb7b650b678bf24122c4912f085c6601f810767a035a36542fb",
+      "bytes": 8723,
+      "kind": "bytes",
+      "patch": "db49068bff29894c55b9903a498db68b1084952dd57b2e8dd40cede27b29f767-32d7393fe69aafb7b650b678bf24122c4912f085c6601f810767a035a36542fb"
+    },
+    {
+      "path": "modules/cgc1w/lessons/local-planning-proposal/index.html",
+      "before": "2a5e4c2655b36269e4b4c8418a664909b7be72647cafefee19bca6dc23fb4224",
+      "sha256": "9ed7596ade69b9fa52ec3835b4c78d0bc3b15b6d38eeb52b6e6e35329c26eb3d",
+      "bytes": 10406,
+      "kind": "bytes",
+      "patch": "2a5e4c2655b36269e4b4c8418a664909b7be72647cafefee19bca6dc23fb4224-9ed7596ade69b9fa52ec3835b4c78d0bc3b15b6d38eeb52b6e6e35329c26eb3d"
+    },
+    {
+      "path": "modules/cgc1w/lessons/making-a-protection-decision/index.html",
+      "before": "c7d70f3db3d6d0655d38ffc994d5bd12e2792aada2d272e36ec1573cd97349d5",
+      "sha256": "fb8fb5f497b05b3eb9d99458d1b8157a03d4b4b073dd26e799aba95a5535fd2e",
+      "bytes": 8674,
+      "kind": "bytes",
+      "patch": "c7d70f3db3d6d0655d38ffc994d5bd12e2792aada2d272e36ec1573cd97349d5-fb8fb5f497b05b3eb9d99458d1b8157a03d4b4b073dd26e799aba95a5535fd2e"
+    },
+    {
+      "path": "modules/cgc1w/lessons/map-of-canada/index.html",
+      "before": "214d11ea673b25250d48137a2d487dea88f530badb97e33db63cb4a37ac56921",
+      "sha256": "cb2655a9b849134c2cb7a6b781d69ca999c864eb2bb4a7868c762516b46a3696",
+      "bytes": 11297,
+      "kind": "bytes",
+      "patch": "214d11ea673b25250d48137a2d487dea88f530badb97e33db63cb4a37ac56921-cb2655a9b849134c2cb7a6b781d69ca999c864eb2bb4a7868c762516b46a3696"
+    },
+    {
+      "path": "modules/cgc1w/lessons/map-scale/index.html",
+      "before": "6851e3e3c3da1da1b569f76f445da149f0b21581496fc8d3ce53d009c908bbe0",
+      "sha256": "97f897eea6cf2155196aab09ffcecd33d77feac4c26e66ff73fd29a9c510b993",
+      "bytes": 12081,
+      "kind": "bytes",
+      "patch": "6851e3e3c3da1da1b569f76f445da149f0b21581496fc8d3ce53d009c908bbe0-97f897eea6cf2155196aab09ffcecd33d77feac4c26e66ff73fd29a9c510b993"
+    },
+    {
+      "path": "modules/cgc1w/lessons/mapping-hazards/index.html",
+      "before": "dad088eb244d38dc33a655f71327f292548ba6ac46a256705f670abc0e785e9c",
+      "sha256": "eefa27d038bd9445d392c15966d8ced748c56bb640658c01d5b41df5a63a5268",
+      "bytes": 9809,
+      "kind": "bytes",
+      "patch": "dad088eb244d38dc33a655f71327f292548ba6ac46a256705f670abc0e785e9c-eefa27d038bd9445d392c15966d8ced748c56bb640658c01d5b41df5a63a5268"
+    },
+    {
+      "path": "modules/cgc1w/lessons/mental-map/index.html",
+      "before": "7b40a9bc5fccd01fc10ad12a7732ceff84d34b716eee60548bf895507737d657",
+      "sha256": "ee6d292d07846010e050bf4a77cf352f3d3285d2fc35a243d960f8707c0b7942",
+      "bytes": 8212,
+      "kind": "bytes",
+      "patch": "7b40a9bc5fccd01fc10ad12a7732ceff84d34b716eee60548bf895507737d657-ee6d292d07846010e050bf4a77cf352f3d3285d2fc35a243d960f8707c0b7942"
+    },
+    {
+      "path": "modules/cgc1w/lessons/new-home-settlement-barriers/index.html",
+      "before": "39277c2ad0f845e4941f2f5738a974eba60cdd918e4d0809fe8ca9406ac1101b",
+      "sha256": "e1db1d1a7c76640841a89ec07b8a2a120ba67635dd2127cd6865458055ac8fa5",
+      "bytes": 9393,
+      "kind": "bytes",
+      "patch": "39277c2ad0f845e4941f2f5738a974eba60cdd918e4d0809fe8ca9406ac1101b-e1db1d1a7c76640841a89ec07b8a2a120ba67635dd2127cd6865458055ac8fa5"
+    },
+    {
+      "path": "modules/cgc1w/lessons/ontario-planning-process/index.html",
+      "before": "dbb8a2b83c943c32dc2db644e92359160cd235ecbf4773ff440ebad724bfa471",
+      "sha256": "faf2db12668935d26a6ab70b2885e4f1bd045db5d1a552b08cef7bb01a54ec0a",
+      "bytes": 17860,
+      "kind": "bytes",
+      "patch": "dbb8a2b83c943c32dc2db644e92359160cd235ecbf4773ff440ebad724bfa471-faf2db12668935d26a6ab70b2885e4f1bd045db5d1a552b08cef7bb01a54ec0a"
+    },
+    {
+      "path": "modules/cgc1w/lessons/pear-island/index.html",
+      "before": "7c55e59773f76e1de6b72bf9cffbdb1c8a835974216d52a988630bf94aad9195",
+      "sha256": "a68e64ec7356b3b03cd77a57ca5363de53cc133e87dae315c2d27d12e714242c",
+      "bytes": 10025,
+      "kind": "bytes",
+      "patch": "7c55e59773f76e1de6b72bf9cffbdb1c8a835974216d52a988630bf94aad9195-a68e64ec7356b3b03cd77a57ca5363de53cc133e87dae315c2d27d12e714242c"
+    },
+    {
+      "path": "modules/cgc1w/lessons/plan-a-mock-council-hearing/index.html",
+      "before": "f04494d60211ee61907ddd66b638ed940b5d49cb7f214e6588b26d9efb18b077",
+      "sha256": "f071c3fa692dcbbda09d14b8e06ce1ea24868deeced6476c7bbd1df5324321e7",
+      "bytes": 9038,
+      "kind": "bytes",
+      "patch": "f04494d60211ee61907ddd66b638ed940b5d49cb7f214e6588b26d9efb18b077-f071c3fa692dcbbda09d14b8e06ce1ea24868deeced6476c7bbd1df5324321e7"
+    },
+    {
+      "path": "modules/cgc1w/lessons/planner-community-walkabout/index.html",
+      "before": "cd01677cacd9a1371824a942e7cb8c2a7d0280a056e4eea4403bc995993150b8",
+      "sha256": "905bf9a0b6293cff31217261b916b6cb75f8657951123f290a2dbea8bccc730a",
+      "bytes": 8803,
+      "kind": "bytes",
+      "patch": "cd01677cacd9a1371824a942e7cb8c2a7d0280a056e4eea4403bc995993150b8-905bf9a0b6293cff31217261b916b6cb75f8657951123f290a2dbea8bccc730a"
+    },
+    {
+      "path": "modules/cgc1w/lessons/planner-field-trip/index.html",
+      "before": "9048a3b4a87962b589d6f410bf156649f6bfde504dcccd4af518b9a372a62271",
+      "sha256": "9d62e23840e8114577a3f78ef477bf78ccb438d385d75d4610065fa288560525",
+      "bytes": 8337,
+      "kind": "bytes",
+      "patch": "9048a3b4a87962b589d6f410bf156649f6bfde504dcccd4af518b9a372a62271-9d62e23840e8114577a3f78ef477bf78ccb438d385d75d4610065fa288560525"
+    },
+    {
+      "path": "modules/cgc1w/lessons/planning-conflict-case-studies/index.html",
+      "before": "7ca2a4d18b334edf92a0822f9fce2dd521b464741297a99fb5580d9ed6158df3",
+      "sha256": "976b512a68703a14f987492e62d9ee9593ae0c632ddba50dfb0fb1a470a16230",
+      "bytes": 13525,
+      "kind": "bytes",
+      "patch": "7ca2a4d18b334edf92a0822f9fce2dd521b464741297a99fb5580d9ed6158df3-976b512a68703a14f987492e62d9ee9593ae0c632ddba50dfb0fb1a470a16230"
+    },
+    {
+      "path": "modules/cgc1w/lessons/planning-engagement-methods/index.html",
+      "before": "1e8feda5add0ea41ee24297343f6db2a70f27a2a4037a9f09ee6639593cd6200",
+      "sha256": "2f1f2482e0cc203424fbac4f35a90f64bc12bfa0b29bf446c0e96dcce1fa98cf",
+      "bytes": 9127,
+      "kind": "bytes",
+      "patch": "1e8feda5add0ea41ee24297343f6db2a70f27a2a4037a9f09ee6639593cd6200-2f1f2482e0cc203424fbac4f35a90f64bc12bfa0b29bf446c0e96dcce1fa98cf"
+    },
+    {
+      "path": "modules/cgc1w/lessons/planning-parties-and-rightsholders/index.html",
+      "before": "30feb15a0097a41e5d03ea7a9563f25041fe575dcab9e193ff0ff9d4b53f3305",
+      "sha256": "cc06d493feba8fb8a103ea4ebbdf0192637d16548416485976da2d7df8f7d69f",
+      "bytes": 9321,
+      "kind": "bytes",
+      "patch": "30feb15a0097a41e5d03ea7a9563f25041fe575dcab9e193ff0ff9d4b53f3305-cc06d493feba8fb8a103ea4ebbdf0192637d16548416485976da2d7df8f7d69f"
+    },
+    {
+      "path": "modules/cgc1w/lessons/population-calculations/index.html",
+      "before": "5675fd94573d1e1edd952f930e8b07eaa9ed2aea5480c72110ee7f48fa3af812",
+      "sha256": "7c5ffa3331e2e342d4d666de50a35037db923b571c6694ed439f42c7915ef35e",
+      "bytes": 12031,
+      "kind": "bytes",
+      "patch": "5675fd94573d1e1edd952f930e8b07eaa9ed2aea5480c72110ee7f48fa3af812-7c5ffa3331e2e342d4d666de50a35037db923b571c6694ed439f42c7915ef35e"
+    },
+    {
+      "path": "modules/cgc1w/lessons/population-pyramid/index.html",
+      "before": "25da67b8941f84b9e6d47b9867dfb70c0793f6639335106fd7ac5aff7ec69ffa",
+      "sha256": "e61fca1e40cbdd839468b28dc616a1409aaa546299ce3eb2558222071f41218d",
+      "bytes": 8807,
+      "kind": "bytes",
+      "patch": "25da67b8941f84b9e6d47b9867dfb70c0793f6639335106fd7ac5aff7ec69ffa-e61fca1e40cbdd839468b28dc616a1409aaa546299ce3eb2558222071f41218d"
+    },
+    {
+      "path": "modules/cgc1w/lessons/precipitation-types/index.html",
+      "before": "e806321996625d44b78c1581c2f53eaf135f598ed765c1d48bd2d727a2be77e6",
+      "sha256": "87234658797057cf502205dda258fb7ae6fc52fbd6c0740c9dc56339feea8079",
+      "bytes": 12831,
+      "kind": "bytes",
+      "patch": "e806321996625d44b78c1581c2f53eaf135f598ed765c1d48bd2d727a2be77e6-87234658797057cf502205dda258fb7ae6fc52fbd6c0740c9dc56339feea8079"
+    },
+    {
+      "path": "modules/cgc1w/lessons/reasons-for-moving/index.html",
+      "before": "f0adecaba6e14fbca511ef688dc6cb1a64e1b04d9d06107c30387cf122e5750d",
+      "sha256": "f101f7826b77748acc11642d0b2d08581c1431ee166ff3dc257d865808dc60c1",
+      "bytes": 8399,
+      "kind": "bytes",
+      "patch": "f0adecaba6e14fbca511ef688dc6cb1a64e1b04d9d06107c30387cf122e5750d-f101f7826b77748acc11642d0b2d08581c1431ee166ff3dc257d865808dc60c1"
+    },
+    {
+      "path": "modules/cgc1w/lessons/renewable-energy-sources/index.html",
+      "before": "189384e8da6d56685f61dc4ef70ce3d8ebddc13cbeaf4fd134a5624e7dcd0352",
+      "sha256": "f0be8c74c7ab7d6aa162d1758fd23e84e749cb8ba4a666ca67b53e2bff46a14e",
+      "bytes": 11914,
+      "kind": "bytes",
+      "patch": "189384e8da6d56685f61dc4ef70ce3d8ebddc13cbeaf4fd134a5624e7dcd0352-f0be8c74c7ab7d6aa162d1758fd23e84e749cb8ba4a666ca67b53e2bff46a14e"
+    },
+    {
+      "path": "modules/cgc1w/lessons/south-asian-migration-and-komagata-maru/index.html",
+      "before": "b6d45371d6c2ec3ba377a26c647ac5231cf6c9b9a3d2e9f2b9d272c885da78c3",
+      "sha256": "a2949f5dcf1bbc7c07f2c1a7972b06fdaea0ebe46b7894fd48946117202b625d",
+      "bytes": 9207,
+      "kind": "bytes",
+      "patch": "b6d45371d6c2ec3ba377a26c647ac5231cf6c9b9a3d2e9f2b9d272c885da78c3-a2949f5dcf1bbc7c07f2c1a7972b06fdaea0ebe46b7894fd48946117202b625d"
+    },
+    {
+      "path": "modules/cgc1w/lessons/supporting-refugees-in-school-and-community/index.html",
+      "before": "48a7ef2f7f0e89b9c21d5ed2088d94a365ee613b4443a5883c5a711efb78a07d",
+      "sha256": "b85d1bcb8413f2b398038216cf5f0baee2546a6cc1f399871263d4a8127fa45b",
+      "bytes": 7471,
+      "kind": "bytes",
+      "patch": "48a7ef2f7f0e89b9c21d5ed2088d94a365ee613b4443a5883c5a711efb78a07d-b85d1bcb8413f2b398038216cf5f0baee2546a6cc1f399871263d4a8127fa45b"
+    },
+    {
+      "path": "modules/cgc1w/lessons/water-footprint/index.html",
+      "before": "db18bcff4633a5213d651e6b9f5f994cf782f4c4c1b5a43cc3fab3e0d1312e30",
+      "sha256": "6e2bd2879e721a40f78eb4f1c4537529c85ae2d0c7d864ccdcef92829d4d715d",
+      "bytes": 9271,
+      "kind": "bytes",
+      "patch": "db18bcff4633a5213d651e6b9f5f994cf782f4c4c1b5a43cc3fab3e0d1312e30-6e2bd2879e721a40f78eb4f1c4537529c85ae2d0c7d864ccdcef92829d4d715d"
+    },
+    {
+      "path": "modules/cgc1w/sources/index.html",
+      "before": "555d5ea2b1062d803c6161d5b045d88d38dcb60957f38da630c9e20be21ccfac",
+      "sha256": "1c201e0a6cf5a8ae8c71137d07cfb6aa24c7c9582eb0ce898cdd5a318b865428",
+      "bytes": 51092,
+      "kind": "bytes",
+      "patch": "555d5ea2b1062d803c6161d5b045d88d38dcb60957f38da630c9e20be21ccfac-1c201e0a6cf5a8ae8c71137d07cfb6aa24c7c9582eb0ce898cdd5a318b865428"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/alternate-lenses/index.html",
+      "before": "53dcd5615cc383764aebfd1db74c07425277e91827644a866910c740b33aa96c",
+      "sha256": "ff39b092c61a8d10e123e0b9989db7982612a53aecc28cb264808b100b19f03d",
+      "bytes": 8698,
+      "kind": "bytes",
+      "patch": "53dcd5615cc383764aebfd1db74c07425277e91827644a866910c740b33aa96c-ff39b092c61a8d10e123e0b9989db7982612a53aecc28cb264808b100b19f03d"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/annotated-maps/index.html",
+      "before": "ae9249007634f87aad73dfc17babf7ff9232aa32e701e3d2da224543cade9075",
+      "sha256": "50d450ac6d4858e31aa4dc425cf712946425d6eb8f388b6122108360618b30cb",
+      "bytes": 8648,
+      "kind": "bytes",
+      "patch": "ae9249007634f87aad73dfc17babf7ff9232aa32e701e3d2da224543cade9075-50d450ac6d4858e31aa4dc425cf712946425d6eb8f388b6122108360618b30cb"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/debating-local-food/index.html",
+      "before": "f308e9c91a3b9d1c8166333668a3305a7a1812ae7f3e05a8cf89fd5fbb4b02f6",
+      "sha256": "abdecfc6692d079470eb8e357e1f4fe271a3abe16c5d8b9f2a9afb8fabf66c7f",
+      "bytes": 8529,
+      "kind": "bytes",
+      "patch": "f308e9c91a3b9d1c8166333668a3305a7a1812ae7f3e05a8cf89fd5fbb4b02f6-abdecfc6692d079470eb8e357e1f4fe271a3abe16c5d8b9f2a9afb8fabf66c7f"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/defining-place/index.html",
+      "before": "08e535f1888f57e901c03877cd3a79ba85b6b4116bba70179f7f2ee54b3c8701",
+      "sha256": "e5c7ac18eb612db74def7f1550d9acfd2eb7457a84c08b561c4d1e8611fffd71",
+      "bytes": 10495,
+      "kind": "bytes",
+      "patch": "08e535f1888f57e901c03877cd3a79ba85b6b4116bba70179f7f2ee54b3c8701-e5c7ac18eb612db74def7f1550d9acfd2eb7457a84c08b561c4d1e8611fffd71"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/food-origins/index.html",
+      "before": "df138d6fc4fe2ddd86f3d51d691906825e0db5a45f05d197c134116952bb566a",
+      "sha256": "c3c9ebf69bed21d9ffb275c54c52f9304cda0795ff23310af0b0d592b8978ea2",
+      "bytes": 8355,
+      "kind": "bytes",
+      "patch": "df138d6fc4fe2ddd86f3d51d691906825e0db5a45f05d197c134116952bb566a-c3c9ebf69bed21d9ffb275c54c52f9304cda0795ff23310af0b0d592b8978ea2"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/human-use-of-water/index.html",
+      "before": "e23d0b4220be63281ec34d9799c1a4e931460c0d8f3eb2bace407a2e3ea06fa7",
+      "sha256": "860963e944fec0dd8693735c7c9a80dfb2e9a15d0eeb1e13b4755eb4597d6905",
+      "bytes": 12264,
+      "kind": "bytes",
+      "patch": "e23d0b4220be63281ec34d9799c1a4e931460c0d8f3eb2bace407a2e3ea06fa7-860963e944fec0dd8693735c7c9a80dfb2e9a15d0eeb1e13b4755eb4597d6905"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/immigration-commercials/index.html",
+      "before": "f1eebde2ca67f674fb0bf59fe590df5f4673d0e5e6864d7531f5dbc7dd6e4a2c",
+      "sha256": "93816b6f39b597820dee676f93ec8e017cb748b534a66b76d27bd4fed3e63a5a",
+      "bytes": 10298,
+      "kind": "bytes",
+      "patch": "f1eebde2ca67f674fb0bf59fe590df5f4673d0e5e6864d7531f5dbc7dd6e4a2c-93816b6f39b597820dee676f93ec8e017cb748b534a66b76d27bd4fed3e63a5a"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/immigration-system-assessment/index.html",
+      "before": "a41328ab3770db42b63b2476af3c810104e8fbb6bf232f68da445f0473394937",
+      "sha256": "63fda7083d2c021cbf641db2084198896d6a83e96a6dd62a25a09af7e71885ee",
+      "bytes": 8676,
+      "kind": "bytes",
+      "patch": "a41328ab3770db42b63b2476af3c810104e8fbb6bf232f68da445f0473394937-63fda7083d2c021cbf641db2084198896d6a83e96a6dd62a25a09af7e71885ee"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/index.html",
+      "before": "8f7f70f3db61a3ea3500e8a919251a5ff332b395be8bb817b89d7f4c9a0e7ad1",
+      "sha256": "4d5a82d00c67b43df17fc4e9a0d8c4b95495c731022c49beb172148412736ade",
+      "bytes": 15941,
+      "kind": "bytes",
+      "patch": "8f7f70f3db61a3ea3500e8a919251a5ff332b395be8bb817b89d7f4c9a0e7ad1-4d5a82d00c67b43df17fc4e9a0d8c4b95495c731022c49beb172148412736ade"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/listening-and-facilitation/index.html",
+      "before": "866e74f1faa5a3ff4933cab98203c76ce6b503c34c793aba37fae19a06f5f0aa",
+      "sha256": "994b2769e9611624754d6da2d54d7f96d38669b6662a43f021006a047eff889a",
+      "bytes": 12947,
+      "kind": "bytes",
+      "patch": "866e74f1faa5a3ff4933cab98203c76ce6b503c34c793aba37fae19a06f5f0aa-994b2769e9611624754d6da2d54d7f96d38669b6662a43f021006a047eff889a"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/local-area-walk/index.html",
+      "before": "ec8db8b9ea680b5a3c4285ce9f18f4a59d3a89d4ae34818e255ac96702d85598",
+      "sha256": "890eddfb99603800d8edf0ec3f67d9bfb69ff4352aed79d5fdaa25e9bdead018",
+      "bytes": 8735,
+      "kind": "bytes",
+      "patch": "ec8db8b9ea680b5a3c4285ce9f18f4a59d3a89d4ae34818e255ac96702d85598-890eddfb99603800d8edf0ec3f67d9bfb69ff4352aed79d5fdaa25e9bdead018"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/lorax-resource-use/index.html",
+      "before": "da7802f8c7a5d2ca53b7afee8d72720288e13e068a01ca3b5948ad44e0055668",
+      "sha256": "57a5b718cad27d1d269a26016d1b8817c80865956abc3cc8e6da52975ca51b73",
+      "bytes": 8492,
+      "kind": "bytes",
+      "patch": "da7802f8c7a5d2ca53b7afee8d72720288e13e068a01ca3b5948ad44e0055668-57a5b718cad27d1d269a26016d1b8817c80865956abc3cc8e6da52975ca51b73"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/mapping-refugee-origins/index.html",
+      "before": "02289bbeda192acecfe0b6cf9a260cb3d3fd032f8c816ca0cf596454f25c97bd",
+      "sha256": "add4bf56394e1dd399e7bd58f992ccf3dc4c782b1a26c33a0a76170e440b0715",
+      "bytes": 9313,
+      "kind": "bytes",
+      "patch": "02289bbeda192acecfe0b6cf9a260cb3d3fd032f8c816ca0cf596454f25c97bd-add4bf56394e1dd399e7bd58f992ccf3dc4c782b1a26c33a0a76170e440b0715"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/meeting-newcomer-needs/index.html",
+      "before": "d13045a7cff15e09cb5d0c0d172164207c25fa4e45f5e494ca3b2f5d55f21638",
+      "sha256": "55bd42a5ef13a490ecc11a3d6b2c6df71aec6c88ebdf4ac953e54f18beabbb08",
+      "bytes": 8686,
+      "kind": "bytes",
+      "patch": "d13045a7cff15e09cb5d0c0d172164207c25fa4e45f5e494ca3b2f5d55f21638-55bd42a5ef13a490ecc11a3d6b2c6df71aec6c88ebdf4ac953e54f18beabbb08"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/national-parks-physical-regions/index.html",
+      "before": "c384fb1ce7e27f38a3c9f1adb7b2fdfb7ff5818df85f89d0f9ec8ab4b11b1078",
+      "sha256": "936def4a6ffe4d4aaa205420f22f3f1c988da9ec37d36c74fa1fb1679696ba53",
+      "bytes": 11381,
+      "kind": "bytes",
+      "patch": "c384fb1ce7e27f38a3c9f1adb7b2fdfb7ff5818df85f89d0f9ec8ab4b11b1078-936def4a6ffe4d4aaa205420f22f3f1c988da9ec37d36c74fa1fb1679696ba53"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/new-moves-testimonies/index.html",
+      "before": "3589301c05cbc2ab71026eea91c8d2510bb9422888963aa9f8548ead3b27631e",
+      "sha256": "519045702a3db436428fe12078db86c72f396bc2d9ee4428a3059b73c482b171",
+      "bytes": 10173,
+      "kind": "bytes",
+      "patch": "3589301c05cbc2ab71026eea91c8d2510bb9422888963aa9f8548ead3b27631e-519045702a3db436428fe12078db86c72f396bc2d9ee4428a3059b73c482b171"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/perspective-lens/index.html",
+      "before": "a5b49add4cf7cc32564ffc222dfd0464ea51c48a6f76dda59970a4142bb55a6c",
+      "sha256": "567967058763e4bbff3ee35f779eb6a989d2786d5fb943215f373d86f601804a",
+      "bytes": 8993,
+      "kind": "bytes",
+      "patch": "a5b49add4cf7cc32564ffc222dfd0464ea51c48a6f76dda59970a4142bb55a6c-567967058763e4bbff3ee35f779eb6a989d2786d5fb943215f373d86f601804a"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/physical-environment-mind-map/index.html",
+      "before": "b211156d2fbfa1efb1341adba91b29dd445e79935f86cb2146e71b63343204cb",
+      "sha256": "0743f0e3ac8ae9b3dc23cacb26e4b883a45b511612f9369477c2de2d08d9eb55",
+      "bytes": 8511,
+      "kind": "bytes",
+      "patch": "b211156d2fbfa1efb1341adba91b29dd445e79935f86cb2146e71b63343204cb-0743f0e3ac8ae9b3dc23cacb26e4b883a45b511612f9369477c2de2d08d9eb55"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/physical-geography-word-cloud/index.html",
+      "before": "73f37f07ffb906c06eb5693b610636eb3ef64c1145478519d46d3889a0f63e32",
+      "sha256": "4872f972d3768c442754755336a8f4874f46eed011eb3d3a9198a19e80e11f99",
+      "bytes": 8334,
+      "kind": "bytes",
+      "patch": "73f37f07ffb906c06eb5693b610636eb3ef64c1145478519d46d3889a0f63e32-4872f972d3768c442754755336a8f4874f46eed011eb3d3a9198a19e80e11f99"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/planning-a-move/index.html",
+      "before": "f0fe4fc3d4b8ecb83385a93079ff2bff18edb5dc3ae5fc47881a78e3b75f5310",
+      "sha256": "4dfe190516f392cb7c98a2a98cc8517d56e8cf8fe2a969293722dc6861d078fa",
+      "bytes": 8325,
+      "kind": "bytes",
+      "patch": "f0fe4fc3d4b8ecb83385a93079ff2bff18edb5dc3ae5fc47881a78e3b75f5310-4dfe190516f392cb7c98a2a98cc8517d56e8cf8fe2a969293722dc6861d078fa"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/refugee-needs-and-support/index.html",
+      "before": "63e891f16267facb647fbe28de2fca32c733099384982391ac89a3d4a7872ce9",
+      "sha256": "686081a1f816426a5902f9e12244c49db09947ff06206db202de37ee1785f60c",
+      "bytes": 11145,
+      "kind": "bytes",
+      "patch": "63e891f16267facb647fbe28de2fca32c733099384982391ac89a3d4a7872ce9-686081a1f816426a5902f9e12244c49db09947ff06206db202de37ee1785f60c"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/resource-graphic-novel/index.html",
+      "before": "64da14542b8dfee164820bab17d30e4658c9a3e14b2c28b3567ae208069d57ba",
+      "sha256": "1b84121ac2e96fd7b8fffb2bd83ee05cbfb4132df6e569ab64093af385fb2592",
+      "bytes": 8606,
+      "kind": "bytes",
+      "patch": "64da14542b8dfee164820bab17d30e4658c9a3e14b2c28b3567ae208069d57ba-1b84121ac2e96fd7b8fffb2bd83ee05cbfb4132df6e569ab64093af385fb2592"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/resources-and-inequality/index.html",
+      "before": "307bbc9b78cd9ca78b4fd02abd7aae5c717481f2785903566b1dbcdaa05a290f",
+      "sha256": "e81ac2957ef7a9c6dd6d2a982317ebfec36624b9800339a84a6548bd05741200",
+      "bytes": 10595,
+      "kind": "bytes",
+      "patch": "307bbc9b78cd9ca78b4fd02abd7aae5c717481f2785903566b1dbcdaa05a290f-e81ac2957ef7a9c6dd6d2a982317ebfec36624b9800339a84a6548bd05741200"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/sense-of-place-questions/index.html",
+      "before": "a8677d9bb4a59632ef9bfaec2631cccdae8741b08eb91d8522960a52676ef6bb",
+      "sha256": "a60e580106149b79ea9a7761f8e47e57d151d4c16273e1b6f2d0e23e0d2958a1",
+      "bytes": 8480,
+      "kind": "bytes",
+      "patch": "a8677d9bb4a59632ef9bfaec2631cccdae8741b08eb91d8522960a52676ef6bb-a60e580106149b79ea9a7761f8e47e57d151d4c16273e1b6f2d0e23e0d2958a1"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/sensory-scavenger-hunt/index.html",
+      "before": "7b9ed667e8806be654eb65aa66269401d1819a58f995bdd3d4f0d11b75709442",
+      "sha256": "0cf3636f31b6b19c25eb4eb5f724fea83e10747d199c357ec30af7aad521c776",
+      "bytes": 8719,
+      "kind": "bytes",
+      "patch": "7b9ed667e8806be654eb65aa66269401d1819a58f995bdd3d4f0d11b75709442-0cf3636f31b6b19c25eb4eb5f724fea83e10747d199c357ec30af7aad521c776"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/urban-sprawl-markham/index.html",
+      "before": "308f23cc3f618ca9e0af1bc0e0696821328a51937656a5156fa445145091043b",
+      "sha256": "6c0cd555fa261993568f19e7dfc74a284e592cc12b4d147f450290aedfff64f8",
+      "bytes": 12963,
+      "kind": "bytes",
+      "patch": "308f23cc3f618ca9e0af1bc0e0696821328a51937656a5156fa445145091043b-6c0cd555fa261993568f19e7dfc74a284e592cc12b4d147f450290aedfff64f8"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/water-as-commodity/index.html",
+      "before": "932040b847d3f4c6165b36957cdc1e8c4480f8c11def2d1bd6e4981f6a907839",
+      "sha256": "a8a7f80c4b2979934cd9f6e4f956b69668639a27bf508769cab70db078d2d05c",
+      "bytes": 9097,
+      "kind": "bytes",
+      "patch": "932040b847d3f4c6165b36957cdc1e8c4480f8c11def2d1bd6e4981f6a907839-a8a7f80c4b2979934cd9f6e4f956b69668639a27bf508769cab70db078d2d05c"
+    },
+    {
+      "path": "modules/cgc1w/sustainability-lens/what-is-fair/index.html",
+      "before": "b0bbc24fd1f6326b8e9a380ce0ad0be3f62cb564bd27d4236ba77e245d112703",
+      "sha256": "be7ed330a3a03d0de8e57fd343e5e493c24644abb06e5b547e58b7d24f31b094",
+      "bytes": 14561,
+      "kind": "bytes",
+      "patch": "b0bbc24fd1f6326b8e9a380ce0ad0be3f62cb564bd27d4236ba77e245d112703-be7ed330a3a03d0de8e57fd343e5e493c24644abb06e5b547e58b7d24f31b094"
+    },
+    {
+      "path": "modules/hub-search.js",
+      "before": "1b09d0fef83dc8febed5bc25411a3c3f818b8ffd1ffa5aeb02aeb0c1aaaba53a",
+      "sha256": "7497829457cf7c53e940f5ca2998d11aae0ef826eba83d9ba6320f4735ea00d9",
+      "bytes": 3966,
+      "kind": "bytes",
+      "patch": "1b09d0fef83dc8febed5bc25411a3c3f818b8ffd1ffa5aeb02aeb0c1aaaba53a-7497829457cf7c53e940f5ca2998d11aae0ef826eba83d9ba6320f4735ea00d9"
+    },
+    {
+      "path": "modules/hub.css",
+      "before": "e5a4caea172fa3b371823c92560d0a5b044934401a6869c7355b0072d6225328",
+      "sha256": "f7dac19db18961470865526659df77edc3a3442fb3794e2ca9711e1227a4596c",
+      "bytes": 9487,
+      "kind": "bytes",
+      "patch": "e5a4caea172fa3b371823c92560d0a5b044934401a6869c7355b0072d6225328-f7dac19db18961470865526659df77edc3a3442fb3794e2ca9711e1227a4596c"
+    },
+    {
+      "path": "modules/index.html",
+      "before": "d0e11d8f57303df26e17d12a3fc343abee49bb8060856f4e6005d68b73781469",
+      "sha256": "01eea3ca3789c5b4aed1d095e06a899bed8554337bcb51d764ccb9613b214e26",
+      "bytes": 211965,
+      "kind": "bytes",
+      "patch": "d0e11d8f57303df26e17d12a3fc343abee49bb8060856f4e6005d68b73781469-01eea3ca3789c5b4aed1d095e06a899bed8554337bcb51d764ccb9613b214e26"
+    },
+    {
+      "path": "public/modules/cgc1w/001/index.html",
+      "before": "1caa43849bf139b0d2f5c01729f8fc8e0435709ca33ced0d3227213964e74ef6",
+      "sha256": "6e0ee62f5b0bd4288da2382887bdbdffa144f152f933585e0ac076695e044c5b",
+      "bytes": 1896,
+      "kind": "bytes",
+      "patch": "1caa43849bf139b0d2f5c01729f8fc8e0435709ca33ced0d3227213964e74ef6-6e0ee62f5b0bd4288da2382887bdbdffa144f152f933585e0ac076695e044c5b"
+    },
+    {
+      "path": "public/modules/cgc1w/002/index.html",
+      "before": "34c16f4650217a3fd3046ebfc46ac27e551d2f1f0893d408ee57404cfddf20b0",
+      "sha256": "264cb84b6e148a44f719476f361b98589f7b57ac4d4796f089ed7ca0a1248d10",
+      "bytes": 1910,
+      "kind": "bytes",
+      "patch": "34c16f4650217a3fd3046ebfc46ac27e551d2f1f0893d408ee57404cfddf20b0-264cb84b6e148a44f719476f361b98589f7b57ac4d4796f089ed7ca0a1248d10"
+    },
+    {
+      "path": "public/modules/cgc1w/003/index.html",
+      "before": "fff50e8a1ee2c7804f092bd5e2aed22e320b73d1244dcbf13f1d7ba8cc89f5fc",
+      "sha256": "9592eea46c9ffdd41bdbf48a13d68a4572f5032de1cf231ab5985f308e86df65",
+      "bytes": 1949,
+      "kind": "bytes",
+      "patch": "fff50e8a1ee2c7804f092bd5e2aed22e320b73d1244dcbf13f1d7ba8cc89f5fc-9592eea46c9ffdd41bdbf48a13d68a4572f5032de1cf231ab5985f308e86df65"
+    },
+    {
+      "path": "public/modules/cgc1w/004/index.html",
+      "before": "b735356fc5f86ed0f08555ad2b2639b3aefd7ce1253f659646ac258493628e6a",
+      "sha256": "84fea02f191a89932fbcc041428715f0ccacccfa9afc1ada9f793c098a6b6ee9",
+      "bytes": 1946,
+      "kind": "bytes",
+      "patch": "b735356fc5f86ed0f08555ad2b2639b3aefd7ce1253f659646ac258493628e6a-84fea02f191a89932fbcc041428715f0ccacccfa9afc1ada9f793c098a6b6ee9"
+    },
+    {
+      "path": "public/modules/cgc1w/005/index.html",
+      "before": "09af46e5f58862abb130d466d602a73b7f1eba8bdbed3712a4f07d167818903d",
+      "sha256": "a54c9c9593016574bd88f099cb20c395fef005afb512ecb74ad1994e05ee648f",
+      "bytes": 1948,
+      "kind": "bytes",
+      "patch": "09af46e5f58862abb130d466d602a73b7f1eba8bdbed3712a4f07d167818903d-a54c9c9593016574bd88f099cb20c395fef005afb512ecb74ad1994e05ee648f"
+    },
+    {
+      "path": "public/modules/cgc1w/006/index.html",
+      "before": "0806788eb7d29bc02b9abf860865c1811d08f2dec319e8c88ef4da410ec1d0a5",
+      "sha256": "d5861c55287791bffcbac26eb87a8d9230d194c2f9f957cee595a9df15936bff",
+      "bytes": 1921,
+      "kind": "bytes",
+      "patch": "0806788eb7d29bc02b9abf860865c1811d08f2dec319e8c88ef4da410ec1d0a5-d5861c55287791bffcbac26eb87a8d9230d194c2f9f957cee595a9df15936bff"
+    },
+    {
+      "path": "public/modules/cgc1w/007/index.html",
+      "before": "9aa4d01f7382ed46ef25d0d9ae4354dcdeb14b19c4fe89e74ff08d741c7b2e81",
+      "sha256": "1f8c7abb61111abab4f43c68f2e35c9c07393556a4581cdac0ff4df9be31ed5e",
+      "bytes": 1916,
+      "kind": "bytes",
+      "patch": "9aa4d01f7382ed46ef25d0d9ae4354dcdeb14b19c4fe89e74ff08d741c7b2e81-1f8c7abb61111abab4f43c68f2e35c9c07393556a4581cdac0ff4df9be31ed5e"
+    },
+    {
+      "path": "public/modules/cgc1w/008/index.html",
+      "before": "c4f09f15b1f7b66fdd931402432bec15511cb63af5883c8b20ad914028fe2cba",
+      "sha256": "747b60bf94cf4440e4874538e7ec713f48dc50e2105a41bb20539ad765904e6f",
+      "bytes": 2006,
+      "kind": "bytes",
+      "patch": "c4f09f15b1f7b66fdd931402432bec15511cb63af5883c8b20ad914028fe2cba-747b60bf94cf4440e4874538e7ec713f48dc50e2105a41bb20539ad765904e6f"
+    },
+    {
+      "path": "public/modules/cgc1w/009/index.html",
+      "before": "a2da2fc5f05b25701fa802b95374a2eb16c03432cf78dccac44f556bc6885fc5",
+      "sha256": "0e01779fe39b658ab06effb83af63e8427ba7be44962588ccddb7b2b32a91073",
+      "bytes": 1928,
+      "kind": "bytes",
+      "patch": "a2da2fc5f05b25701fa802b95374a2eb16c03432cf78dccac44f556bc6885fc5-0e01779fe39b658ab06effb83af63e8427ba7be44962588ccddb7b2b32a91073"
+    },
+    {
+      "path": "public/modules/cgc1w/010/index.html",
+      "before": "b2cacefed74381d8275dac9d3419d4897731493efe7eeab6140a0c156cafbea1",
+      "sha256": "978f1fa52651c7f228444a7f2054b5c3473eedf256bde91129493951c002d5c8",
+      "bytes": 1990,
+      "kind": "bytes",
+      "patch": "b2cacefed74381d8275dac9d3419d4897731493efe7eeab6140a0c156cafbea1-978f1fa52651c7f228444a7f2054b5c3473eedf256bde91129493951c002d5c8"
+    },
+    {
+      "path": "public/modules/cgc1w/011/index.html",
+      "before": "49cabab7fd1e741b6b8ea3807063815ba4a1d3ab3eca24c57eb8517a97d893b1",
+      "sha256": "f9ac99a8e85274bdfbcbb182f699e013fcca1a21c02fe8f141e0bdccf4221c75",
+      "bytes": 2017,
+      "kind": "bytes",
+      "patch": "49cabab7fd1e741b6b8ea3807063815ba4a1d3ab3eca24c57eb8517a97d893b1-f9ac99a8e85274bdfbcbb182f699e013fcca1a21c02fe8f141e0bdccf4221c75"
+    },
+    {
+      "path": "public/modules/cgc1w/012/index.html",
+      "before": "c6641f912db5777b2789dc1e96d28d3e4290955ee81fb6ecc7753867ec65c481",
+      "sha256": "034828511b4d93516772bc6e79c25c5a52e2a8b400bb10e60cb2f98bc9f2f214",
+      "bytes": 1891,
+      "kind": "bytes",
+      "patch": "c6641f912db5777b2789dc1e96d28d3e4290955ee81fb6ecc7753867ec65c481-034828511b4d93516772bc6e79c25c5a52e2a8b400bb10e60cb2f98bc9f2f214"
+    },
+    {
+      "path": "public/modules/cgc1w/013/index.html",
+      "before": "8ac7d5247b4445aa3da39ffff9f4f8628293226f7fc18a142bb483aedc718920",
+      "sha256": "48176a2b89897474a41a66d472a827606da376b1ccf45d330f4cda7299d0a56b",
+      "bytes": 1952,
+      "kind": "bytes",
+      "patch": "8ac7d5247b4445aa3da39ffff9f4f8628293226f7fc18a142bb483aedc718920-48176a2b89897474a41a66d472a827606da376b1ccf45d330f4cda7299d0a56b"
+    },
+    {
+      "path": "public/modules/cgc1w/014/index.html",
+      "before": "9c5c947a068c2344a0e313d82ff6d0dfcbd30ece8000e7e70893fdf8540c81c9",
+      "sha256": "c9fac64cd65b96ba53a34b6ad0bb6f28d206ec78ecdc8fda93c3abe7bb67bad5",
+      "bytes": 1947,
+      "kind": "bytes",
+      "patch": "9c5c947a068c2344a0e313d82ff6d0dfcbd30ece8000e7e70893fdf8540c81c9-c9fac64cd65b96ba53a34b6ad0bb6f28d206ec78ecdc8fda93c3abe7bb67bad5"
+    },
+    {
+      "path": "public/modules/cgc1w/015/index.html",
+      "before": "24420e545d30a4bd0463ae80b9c7c81561c4f5c74a3359d3aa4ba7c64458171c",
+      "sha256": "b541750af58c9d88f39c31e14fa3551c31196a0f0b72299bfaf8e497a3320287",
+      "bytes": 1914,
+      "kind": "bytes",
+      "patch": "24420e545d30a4bd0463ae80b9c7c81561c4f5c74a3359d3aa4ba7c64458171c-b541750af58c9d88f39c31e14fa3551c31196a0f0b72299bfaf8e497a3320287"
+    },
+    {
+      "path": "public/modules/cgc1w/016/index.html",
+      "before": "6b0d0868507b701cdf23596e86e148aeebb4f6069632686d8a6a09e136a38c11",
+      "sha256": "842f2ddcf2b7dc98212f304008558649214514296fbfc0784ba8a82d8018f3da",
+      "bytes": 1937,
+      "kind": "bytes",
+      "patch": "6b0d0868507b701cdf23596e86e148aeebb4f6069632686d8a6a09e136a38c11-842f2ddcf2b7dc98212f304008558649214514296fbfc0784ba8a82d8018f3da"
+    },
+    {
+      "path": "public/modules/cgc1w/017/index.html",
+      "before": "a4ffef17c5c3b39d6024ae96b25e9feaf84b7a49f0b64e7ce25b1b10062a38e9",
+      "sha256": "40bbfbdc5ab613b5ee735f397ce3b71c1ddac103a479ea0c422680998fc0ca73",
+      "bytes": 1947,
+      "kind": "bytes",
+      "patch": "a4ffef17c5c3b39d6024ae96b25e9feaf84b7a49f0b64e7ce25b1b10062a38e9-40bbfbdc5ab613b5ee735f397ce3b71c1ddac103a479ea0c422680998fc0ca73"
+    },
+    {
+      "path": "public/modules/cgc1w/018/index.html",
+      "before": "5d3b23476a150939c79ea9dd77980ddcae3c45a55860f9a3a6b0732f3d683c3c",
+      "sha256": "d99182ced0b4e7774fe09f41933c7efb7055e0dca8775abe681d05a6ce393fc7",
+      "bytes": 1953,
+      "kind": "bytes",
+      "patch": "5d3b23476a150939c79ea9dd77980ddcae3c45a55860f9a3a6b0732f3d683c3c-d99182ced0b4e7774fe09f41933c7efb7055e0dca8775abe681d05a6ce393fc7"
+    },
+    {
+      "path": "public/modules/cgc1w/019/index.html",
+      "before": "1ebee95c1d7264f71a6c339182283cc326d9539956a8cc357b10e75ecb1d97d5",
+      "sha256": "7e13008efadff063ed320911920bf64f28ff02b73875137e314c2413c7d55e67",
+      "bytes": 1973,
+      "kind": "bytes",
+      "patch": "1ebee95c1d7264f71a6c339182283cc326d9539956a8cc357b10e75ecb1d97d5-7e13008efadff063ed320911920bf64f28ff02b73875137e314c2413c7d55e67"
+    },
+    {
+      "path": "public/modules/cgc1w/020/index.html",
+      "before": "0560f97f80df43cfda82ffeb8b5fc35c41a35f0b6e99972d4809ff65e66ca3e7",
+      "sha256": "8f03fc238ba2585e660c04554197441918c7c32eca0c0b3104f3cf93ab2d8d37",
+      "bytes": 1991,
+      "kind": "bytes",
+      "patch": "0560f97f80df43cfda82ffeb8b5fc35c41a35f0b6e99972d4809ff65e66ca3e7-8f03fc238ba2585e660c04554197441918c7c32eca0c0b3104f3cf93ab2d8d37"
+    },
+    {
+      "path": "public/modules/cgc1w/021/index.html",
+      "before": "d12ffd8e37e8eeda866cb45a35552dfd83b713a763a7a12ce7498ea675e3f461",
+      "sha256": "265f25f9a6276c677eb264b439085b801cd04d09b0fa2c1beaf910051e724cc5",
+      "bytes": 1947,
+      "kind": "bytes",
+      "patch": "d12ffd8e37e8eeda866cb45a35552dfd83b713a763a7a12ce7498ea675e3f461-265f25f9a6276c677eb264b439085b801cd04d09b0fa2c1beaf910051e724cc5"
+    },
+    {
+      "path": "public/modules/cgc1w/022/index.html",
+      "before": "1c6ec020c77aa8694ed26d3e589a3e2f32d68fdea252c5e66f1613ef2207ccd6",
+      "sha256": "4298b89a7de4a6a2ccf23b6c3fb650815660b0c803ea5f39d8b639aa1ce70b5e",
+      "bytes": 1986,
+      "kind": "bytes",
+      "patch": "1c6ec020c77aa8694ed26d3e589a3e2f32d68fdea252c5e66f1613ef2207ccd6-4298b89a7de4a6a2ccf23b6c3fb650815660b0c803ea5f39d8b639aa1ce70b5e"
+    },
+    {
+      "path": "public/modules/cgc1w/023/index.html",
+      "before": "60717eecf841ce7cd4df4c6d5c6763429a8ee3b2a1375822d9a30d2644b3ab07",
+      "sha256": "a046d61b1845b3943e29dc1070d4b7a2dcd69619e335bc97f6b224351edf2a90",
+      "bytes": 1956,
+      "kind": "bytes",
+      "patch": "60717eecf841ce7cd4df4c6d5c6763429a8ee3b2a1375822d9a30d2644b3ab07-a046d61b1845b3943e29dc1070d4b7a2dcd69619e335bc97f6b224351edf2a90"
+    },
+    {
+      "path": "public/modules/cgc1w/024/index.html",
+      "before": "33688f66b7f29daefbd956817cf4c426db39d4eb5f1a0a5072e3fe1e0cbdb5a5",
+      "sha256": "b2bb2b3c184bde30716d97b04666521e3dd0db599d38dae082f0af98b26a0086",
+      "bytes": 2017,
+      "kind": "bytes",
+      "patch": "33688f66b7f29daefbd956817cf4c426db39d4eb5f1a0a5072e3fe1e0cbdb5a5-b2bb2b3c184bde30716d97b04666521e3dd0db599d38dae082f0af98b26a0086"
+    },
+    {
+      "path": "public/modules/cgc1w/025/index.html",
+      "before": "7da0911246329047a8d3adc1d8cd163d71f870ab0d5fb7b83dbcba832102e263",
+      "sha256": "9691548a430170e5a8510e24419d855e46c21314e5049bbaf65acc5b74016a2e",
+      "bytes": 1976,
+      "kind": "bytes",
+      "patch": "7da0911246329047a8d3adc1d8cd163d71f870ab0d5fb7b83dbcba832102e263-9691548a430170e5a8510e24419d855e46c21314e5049bbaf65acc5b74016a2e"
+    },
+    {
+      "path": "public/modules/cgc1w/026/index.html",
+      "before": "1743ebb83b87a86b7851b1099f00bd785b870e3901ede1bf0dc6dc8bbbdff44a",
+      "sha256": "75189036abe90d1ddd226fc4a16d71c8733d3692bba547f97cffffdca3c49899",
+      "bytes": 1945,
+      "kind": "bytes",
+      "patch": "1743ebb83b87a86b7851b1099f00bd785b870e3901ede1bf0dc6dc8bbbdff44a-75189036abe90d1ddd226fc4a16d71c8733d3692bba547f97cffffdca3c49899"
+    },
+    {
+      "path": "public/modules/cgc1w/027/index.html",
+      "before": "91f7940532b2724b264df4e3c3b999c9b9f70f82e8932b5e81002bccfb3bce58",
+      "sha256": "c60aa84b72ad70abe394874a815f42a2383e4fb0912310e506d983a3477c40af",
+      "bytes": 2012,
+      "kind": "bytes",
+      "patch": "91f7940532b2724b264df4e3c3b999c9b9f70f82e8932b5e81002bccfb3bce58-c60aa84b72ad70abe394874a815f42a2383e4fb0912310e506d983a3477c40af"
+    },
+    {
+      "path": "public/modules/cgc1w/028/index.html",
+      "before": "7d217d72188ee77dc6de1d1ee67221f5de4b2867f3755042bf87bfe94078a508",
+      "sha256": "c38928a64615b38e2a71b15b8e3fc9db6c62d568b5c3ba21bdb9bd80e68bcc81",
+      "bytes": 1933,
+      "kind": "bytes",
+      "patch": "7d217d72188ee77dc6de1d1ee67221f5de4b2867f3755042bf87bfe94078a508-c38928a64615b38e2a71b15b8e3fc9db6c62d568b5c3ba21bdb9bd80e68bcc81"
+    },
+    {
+      "path": "public/modules/cgc1w/029/index.html",
+      "before": "7a07cdd0da226eff9dbdb0cae3276be480c88cc54fb19ac453689342fc599ab0",
+      "sha256": "8fc602982b8d236dd5a71b0a935e3c5b894552e9d522b8b7f5ea1ffd7bcb6db6",
+      "bytes": 1952,
+      "kind": "bytes",
+      "patch": "7a07cdd0da226eff9dbdb0cae3276be480c88cc54fb19ac453689342fc599ab0-8fc602982b8d236dd5a71b0a935e3c5b894552e9d522b8b7f5ea1ffd7bcb6db6"
+    },
+    {
+      "path": "public/modules/cgc1w/030/index.html",
+      "before": "360fb71761a616965159f987207f18fe77263a1b73d72986e4ed1d4555657d7f",
+      "sha256": "07b0a017d1338da1e169385066917060c81b81c16977cb779fd54215e965efc4",
+      "bytes": 1961,
+      "kind": "bytes",
+      "patch": "360fb71761a616965159f987207f18fe77263a1b73d72986e4ed1d4555657d7f-07b0a017d1338da1e169385066917060c81b81c16977cb779fd54215e965efc4"
+    },
+    {
+      "path": "public/modules/cgc1w/031/index.html",
+      "before": "dd5e94c81e55fbb4d1467e01b6ed8cde75bf5b16a441dac316d9ff4c16c51d3a",
+      "sha256": "ea2a6c8552c93d6d21c551bf5fa49bf657eab51cbff8e90579ce4a935c033009",
+      "bytes": 2005,
+      "kind": "bytes",
+      "patch": "dd5e94c81e55fbb4d1467e01b6ed8cde75bf5b16a441dac316d9ff4c16c51d3a-ea2a6c8552c93d6d21c551bf5fa49bf657eab51cbff8e90579ce4a935c033009"
+    },
+    {
+      "path": "public/modules/cgc1w/032/index.html",
+      "before": "8bbf05d67534118d1e20bab6ebb78bd60a0fd8d16b1fae86a68bf4cdd6994258",
+      "sha256": "e7256f158b3364b9d57ee1ec4906716127d44d19a6bccea1b212400a716d297e",
+      "bytes": 1935,
+      "kind": "bytes",
+      "patch": "8bbf05d67534118d1e20bab6ebb78bd60a0fd8d16b1fae86a68bf4cdd6994258-e7256f158b3364b9d57ee1ec4906716127d44d19a6bccea1b212400a716d297e"
+    },
+    {
+      "path": "public/modules/cgc1w/033/index.html",
+      "before": "446206c1de42669a8e9050d10cb8cabbe6aab16fb3d5563dc9431c93b0c694da",
+      "sha256": "135dcf2fcd967a1e4ab360c8e95edd7e7e779403b78fe6b093ab0056f8690211",
+      "bytes": 1947,
+      "kind": "bytes",
+      "patch": "446206c1de42669a8e9050d10cb8cabbe6aab16fb3d5563dc9431c93b0c694da-135dcf2fcd967a1e4ab360c8e95edd7e7e779403b78fe6b093ab0056f8690211"
+    },
+    {
+      "path": "public/modules/cgc1w/034/index.html",
+      "before": "52513e5a698f7fa0806c9addda5ee5d5e85480ba4539d622cb5a7a7a592c51a0",
+      "sha256": "b2e2dcc4670dec5c4d898feb8e7c62b38ae493fea071c211f32b7977d2a96475",
+      "bytes": 1951,
+      "kind": "bytes",
+      "patch": "52513e5a698f7fa0806c9addda5ee5d5e85480ba4539d622cb5a7a7a592c51a0-b2e2dcc4670dec5c4d898feb8e7c62b38ae493fea071c211f32b7977d2a96475"
+    },
+    {
+      "path": "public/modules/cgc1w/035/index.html",
+      "before": "c5f08d5624d8c863a9cc83c4a71eb56771db663ef025caddf568b0de2f5c8409",
+      "sha256": "4addc25797e27d1a1fc730a3479da5ecdcb96b0acf212ac62c046b65c4ee2198",
+      "bytes": 1892,
+      "kind": "bytes",
+      "patch": "c5f08d5624d8c863a9cc83c4a71eb56771db663ef025caddf568b0de2f5c8409-4addc25797e27d1a1fc730a3479da5ecdcb96b0acf212ac62c046b65c4ee2198"
+    },
+    {
+      "path": "public/modules/cgc1w/036/index.html",
+      "before": "bef907ec8bd8f358b8fef63b03520e1ff7c26cd12bcbbcb23d8686002c642d1e",
+      "sha256": "0df2bf830c69653917b85b2d7b568f244d982ff46617a95bcf8063bdd4b87967",
+      "bytes": 2005,
+      "kind": "bytes",
+      "patch": "bef907ec8bd8f358b8fef63b03520e1ff7c26cd12bcbbcb23d8686002c642d1e-0df2bf830c69653917b85b2d7b568f244d982ff46617a95bcf8063bdd4b87967"
+    },
+    {
+      "path": "public/modules/cgc1w/037/index.html",
+      "before": "183a91eedc27d0738635e77d062ade15bd3ddcc9189262a40899db8bec3d9f4e",
+      "sha256": "e634ea1b1c7adfce2b44f81f96ca538068ed624a608771da2ecda6bf047e9824",
+      "bytes": 2025,
+      "kind": "bytes",
+      "patch": "183a91eedc27d0738635e77d062ade15bd3ddcc9189262a40899db8bec3d9f4e-e634ea1b1c7adfce2b44f81f96ca538068ed624a608771da2ecda6bf047e9824"
+    },
+    {
+      "path": "public/modules/cgc1w/038/index.html",
+      "before": "8c3b4ff20dbb87b135c97fea0e356d80b1e3cc8b65ab1c93fbb5bf20a1706a2d",
+      "sha256": "b361fac014b2f61dfaee60610a0b3f71bdda9301e64d93258491a11c92379dff",
+      "bytes": 1995,
+      "kind": "bytes",
+      "patch": "8c3b4ff20dbb87b135c97fea0e356d80b1e3cc8b65ab1c93fbb5bf20a1706a2d-b361fac014b2f61dfaee60610a0b3f71bdda9301e64d93258491a11c92379dff"
+    },
+    {
+      "path": "public/modules/cgc1w/039/index.html",
+      "before": "d0eddf371904cdbd66e757ce179274dc6e0b2699f8e6d9307f671f92deb74c6a",
+      "sha256": "34abb926e0427f477822396ac574c67a99918798c27e31868d8f263b8478f03d",
+      "bytes": 1994,
+      "kind": "bytes",
+      "patch": "d0eddf371904cdbd66e757ce179274dc6e0b2699f8e6d9307f671f92deb74c6a-34abb926e0427f477822396ac574c67a99918798c27e31868d8f263b8478f03d"
+    },
+    {
+      "path": "public/modules/cgc1w/040/index.html",
+      "before": "2e829c417936ca81f6bba0d7430c2bda7e0ed17d46bc5898c2a9271a8a885dca",
+      "sha256": "4202f6f9b0916fc3d35c83b846b880ab8dac71804d04a132412e388daf000a2a",
+      "bytes": 2001,
+      "kind": "bytes",
+      "patch": "2e829c417936ca81f6bba0d7430c2bda7e0ed17d46bc5898c2a9271a8a885dca-4202f6f9b0916fc3d35c83b846b880ab8dac71804d04a132412e388daf000a2a"
+    },
+    {
+      "path": "public/modules/cgc1w/041/index.html",
+      "before": "23bd7e007c60b288fefb9e8d600072101405dbca7b1d5fcc347e60f6cc425708",
+      "sha256": "ed24d29d9ff0c9256ae87ef2b996e055b44cea28ec94b5c2a3102f628d533fcd",
+      "bytes": 1943,
+      "kind": "bytes",
+      "patch": "23bd7e007c60b288fefb9e8d600072101405dbca7b1d5fcc347e60f6cc425708-ed24d29d9ff0c9256ae87ef2b996e055b44cea28ec94b5c2a3102f628d533fcd"
+    },
+    {
+      "path": "public/modules/cgc1w/042/index.html",
+      "before": "49d6df910fdc9e1cacf24f2f4683c0328621cae732bf211cc9eaa4cc34489b05",
+      "sha256": "635c0f4e5b97304a94e00eec70093305eaaff2d299039dd1923f3b436f0c2d56",
+      "bytes": 2003,
+      "kind": "bytes",
+      "patch": "49d6df910fdc9e1cacf24f2f4683c0328621cae732bf211cc9eaa4cc34489b05-635c0f4e5b97304a94e00eec70093305eaaff2d299039dd1923f3b436f0c2d56"
+    },
+    {
+      "path": "public/modules/cgc1w/043/index.html",
+      "before": "6e8eb8e5d246161681c53fc4fb80313046c6637c8206314812c61303ab522186",
+      "sha256": "4669031b7e02eb458eaf27710a54557b9fe5d8155c5ede0b2563bb4c5c901da0",
+      "bytes": 1979,
+      "kind": "bytes",
+      "patch": "6e8eb8e5d246161681c53fc4fb80313046c6637c8206314812c61303ab522186-4669031b7e02eb458eaf27710a54557b9fe5d8155c5ede0b2563bb4c5c901da0"
+    },
+    {
+      "path": "public/modules/cgc1w/044/index.html",
+      "before": "01cbaa85bbeadb1862f49ed627c63b7d6fec3a9105df20b52505f06fabe0d14f",
+      "sha256": "2723e71d5c23b562af6a0e815e50aa173bfacfd82597b9671f45e89141d740c8",
+      "bytes": 1920,
+      "kind": "bytes",
+      "patch": "01cbaa85bbeadb1862f49ed627c63b7d6fec3a9105df20b52505f06fabe0d14f-2723e71d5c23b562af6a0e815e50aa173bfacfd82597b9671f45e89141d740c8"
+    },
+    {
+      "path": "public/modules/cgc1w/045/index.html",
+      "before": "a603afcff7614e455cbe5aa9578d7e75b460703f9a7a06701003249fba946487",
+      "sha256": "6022062782d57ea44cf41e4b5791430bc454e04f03c40cd7eabe72d5a8d2beab",
+      "bytes": 2012,
+      "kind": "bytes",
+      "patch": "a603afcff7614e455cbe5aa9578d7e75b460703f9a7a06701003249fba946487-6022062782d57ea44cf41e4b5791430bc454e04f03c40cd7eabe72d5a8d2beab"
+    },
+    {
+      "path": "public/modules/cgc1w/046/index.html",
+      "before": "15be474d5714c7c9ed0efd2253ce48fbdd6ca331f1c3bbcd64e218a2142513e5",
+      "sha256": "ebed0f870c702eca1945786c2735f32920d19a311fcdceb724e69639858db1f5",
+      "bytes": 1993,
+      "kind": "bytes",
+      "patch": "15be474d5714c7c9ed0efd2253ce48fbdd6ca331f1c3bbcd64e218a2142513e5-ebed0f870c702eca1945786c2735f32920d19a311fcdceb724e69639858db1f5"
+    },
+    {
+      "path": "public/modules/cgc1w/047/index.html",
+      "before": "2139209c80a538946295530ffcdc186cb7b2eef07992557e2bb6a90a601e9d52",
+      "sha256": "460206a6b5d5f3e75b935960b9ba0cb35666dc2c256d90841a7352d6dd05ea17",
+      "bytes": 1938,
+      "kind": "bytes",
+      "patch": "2139209c80a538946295530ffcdc186cb7b2eef07992557e2bb6a90a601e9d52-460206a6b5d5f3e75b935960b9ba0cb35666dc2c256d90841a7352d6dd05ea17"
+    },
+    {
+      "path": "public/modules/cgc1w/048/index.html",
+      "before": "44709d0d6ac47ffdba950d81a47f7c03a55054f76fdd3e71ae507b51fa32b0e3",
+      "sha256": "730b88629851886116a7e3dda572ec3be1bc6afe98a1b4b1e809dad5d989af8f",
+      "bytes": 1938,
+      "kind": "bytes",
+      "patch": "44709d0d6ac47ffdba950d81a47f7c03a55054f76fdd3e71ae507b51fa32b0e3-730b88629851886116a7e3dda572ec3be1bc6afe98a1b4b1e809dad5d989af8f"
+    },
+    {
+      "path": "public/modules/cgc1w/049/index.html",
+      "before": "95602d736406f6d7cd781144d11f96f5cb077913fd07d10fb9f48bfa100b7ca5",
+      "sha256": "8905aeffc4a15a67ef16da6da9559999fb419e636506f03bf137639085386721",
+      "bytes": 1987,
+      "kind": "bytes",
+      "patch": "95602d736406f6d7cd781144d11f96f5cb077913fd07d10fb9f48bfa100b7ca5-8905aeffc4a15a67ef16da6da9559999fb419e636506f03bf137639085386721"
+    },
+    {
+      "path": "public/modules/cgc1w/050/index.html",
+      "before": "12f53ac21cf89a7dda1a09d6c73ccb6baa53eff7f06c7a258103ece459185024",
+      "sha256": "d77b9443d0e0da6ffeb2e6425f1656d851ae6bdf0131b17ec7f83fe261a8c386",
+      "bytes": 2005,
+      "kind": "bytes",
+      "patch": "12f53ac21cf89a7dda1a09d6c73ccb6baa53eff7f06c7a258103ece459185024-d77b9443d0e0da6ffeb2e6425f1656d851ae6bdf0131b17ec7f83fe261a8c386"
+    },
+    {
+      "path": "public/modules/cgc1w/051/index.html",
+      "before": "affa094d67fe15850b9de455ba587cec36728350b782eb4cc326a3ea6493b903",
+      "sha256": "10b1c6217ae452df800bf45985ad4b53a8c58c58eaf595d133c257967c6d7099",
+      "bytes": 2000,
+      "kind": "bytes",
+      "patch": "affa094d67fe15850b9de455ba587cec36728350b782eb4cc326a3ea6493b903-10b1c6217ae452df800bf45985ad4b53a8c58c58eaf595d133c257967c6d7099"
+    },
+    {
+      "path": "public/modules/cgc1w/052/index.html",
+      "before": "fc2966db52fdb652417a909bc1e8ac697d1993e78d5acbd80480ab57b4ca09f8",
+      "sha256": "07f47501c12b5003a1e85a9a2ad2866e814ce301c18a5e73c19f1c4f5e214820",
+      "bytes": 2004,
+      "kind": "bytes",
+      "patch": "fc2966db52fdb652417a909bc1e8ac697d1993e78d5acbd80480ab57b4ca09f8-07f47501c12b5003a1e85a9a2ad2866e814ce301c18a5e73c19f1c4f5e214820"
+    },
+    {
+      "path": "public/modules/cgc1w/053/index.html",
+      "before": "5a9245dfda9f61abbfd0a0d139a3691176d5dad9f69ed65b51c93aa49fc44a7d",
+      "sha256": "39f769784acc0bfc8efb2ecf50c522c95f3e7f39c04d1e0f49dc2dd809b2b2a4",
+      "bytes": 1961,
+      "kind": "bytes",
+      "patch": "5a9245dfda9f61abbfd0a0d139a3691176d5dad9f69ed65b51c93aa49fc44a7d-39f769784acc0bfc8efb2ecf50c522c95f3e7f39c04d1e0f49dc2dd809b2b2a4"
+    },
+    {
+      "path": "public/modules/cgc1w/054/index.html",
+      "before": "03dc58a75fb2735a02a75575442215a4fe556b03d3d7dfb488398116af06ba90",
+      "sha256": "73affb03104639dff9963a4ee6405db6f79283ad6402ef2c0a4ba6b57ec9490e",
+      "bytes": 1965,
+      "kind": "bytes",
+      "patch": "03dc58a75fb2735a02a75575442215a4fe556b03d3d7dfb488398116af06ba90-73affb03104639dff9963a4ee6405db6f79283ad6402ef2c0a4ba6b57ec9490e"
+    },
+    {
+      "path": "public/modules/cgc1w/055/index.html",
+      "before": "edad7e6ff09b3027b00034855bdde554733c69dd799270b33847545e181e1bfc",
+      "sha256": "d471b7820922e8a08dd03a9a2929343cf2cff45482a68e4c1a1f2f8c2147ebcb",
+      "bytes": 1922,
+      "kind": "bytes",
+      "patch": "edad7e6ff09b3027b00034855bdde554733c69dd799270b33847545e181e1bfc-d471b7820922e8a08dd03a9a2929343cf2cff45482a68e4c1a1f2f8c2147ebcb"
+    },
+    {
+      "path": "public/modules/cgc1w/056/index.html",
+      "before": "e4ee003c3e640c8fdb35f7fc325b608ec070d925c0f6d129d134ddb211e3231d",
+      "sha256": "769e5e4a1bee27030b7b30feed7a913308409badfe62bc453f0dce47b65bcec7",
+      "bytes": 1954,
+      "kind": "bytes",
+      "patch": "e4ee003c3e640c8fdb35f7fc325b608ec070d925c0f6d129d134ddb211e3231d-769e5e4a1bee27030b7b30feed7a913308409badfe62bc453f0dce47b65bcec7"
+    },
+    {
+      "path": "public/modules/cgc1w/057/index.html",
+      "before": "6a684f5cda4ae683ab97ebded8eeb93dafecbcf91874135476dd70944590a66b",
+      "sha256": "3b392eb6e17753b362217b5c3340ac8f32700d548a81e0aa28e1e1a2dd4f3a5b",
+      "bytes": 2039,
+      "kind": "bytes",
+      "patch": "6a684f5cda4ae683ab97ebded8eeb93dafecbcf91874135476dd70944590a66b-3b392eb6e17753b362217b5c3340ac8f32700d548a81e0aa28e1e1a2dd4f3a5b"
+    },
+    {
+      "path": "public/modules/cgc1w/058/index.html",
+      "before": "a5a955a25fc32fa1135412da0dbf77b73fc91185ee61501642ecb3982610dc54",
+      "sha256": "f2dc910e73304b220b571dbac3913e02b49513954ac142a89b91d384ebf16f45",
+      "bytes": 2031,
+      "kind": "bytes",
+      "patch": "a5a955a25fc32fa1135412da0dbf77b73fc91185ee61501642ecb3982610dc54-f2dc910e73304b220b571dbac3913e02b49513954ac142a89b91d384ebf16f45"
+    },
+    {
+      "path": "public/modules/cgc1w/059/index.html",
+      "before": "6f434b297081252dafe00bf2850f1c90d6189fd5c08d37b3ce60b4331d011739",
+      "sha256": "3f0815eedabb7353b0ff0eea50d5f670885046aa9d03cf9d7444fd2b3b37458b",
+      "bytes": 2025,
+      "kind": "bytes",
+      "patch": "6f434b297081252dafe00bf2850f1c90d6189fd5c08d37b3ce60b4331d011739-3f0815eedabb7353b0ff0eea50d5f670885046aa9d03cf9d7444fd2b3b37458b"
+    },
+    {
+      "path": "public/modules/cgc1w/060/index.html",
+      "before": "77aceb1e0144f821c1c8c545098e5e1de1d9039a50f6c1de6d3dbfbc732a3468",
+      "sha256": "4bb22d2b5042dcbf19e5c650eb9919e7be8e7f191066501e28f28f156c17191f",
+      "bytes": 1984,
+      "kind": "bytes",
+      "patch": "77aceb1e0144f821c1c8c545098e5e1de1d9039a50f6c1de6d3dbfbc732a3468-4bb22d2b5042dcbf19e5c650eb9919e7be8e7f191066501e28f28f156c17191f"
+    },
+    {
+      "path": "public/modules/cgc1w/061/index.html",
+      "before": "b20eda11444de844a1ce5a0eb7f78404595dfce7ab6e53a617da0eed57214a29",
+      "sha256": "d6253bfa855c414c818e5f50da02f34cb4da440ca2e7644eaf18e322099b1734",
+      "bytes": 1996,
+      "kind": "bytes",
+      "patch": "b20eda11444de844a1ce5a0eb7f78404595dfce7ab6e53a617da0eed57214a29-d6253bfa855c414c818e5f50da02f34cb4da440ca2e7644eaf18e322099b1734"
+    },
+    {
+      "path": "public/modules/cgc1w/062/index.html",
+      "before": "3f05ded69a33ed2564d706955b784bbfd2ba47e17e7066ba94207badb7045cca",
+      "sha256": "5e03bb0bb1ddf8b004d3d85391a460826878e22a939ec2d3848327a5e1cf192d",
+      "bytes": 1925,
+      "kind": "bytes",
+      "patch": "3f05ded69a33ed2564d706955b784bbfd2ba47e17e7066ba94207badb7045cca-5e03bb0bb1ddf8b004d3d85391a460826878e22a939ec2d3848327a5e1cf192d"
+    },
+    {
+      "path": "public/modules/cgc1w/063/index.html",
+      "before": "e2ee784328079610b902fb13c06631c877c60102db32963228035791c59fc72b",
+      "sha256": "53459285babb88292fa7500fde09530b1eefbd9f45a731bd1e005b83e239368a",
+      "bytes": 1997,
+      "kind": "bytes",
+      "patch": "e2ee784328079610b902fb13c06631c877c60102db32963228035791c59fc72b-53459285babb88292fa7500fde09530b1eefbd9f45a731bd1e005b83e239368a"
+    },
+    {
+      "path": "public/modules/cgc1w/064/index.html",
+      "before": "04d641cc962c6e93f49a75382df800507fa31796940e6bbc8997b535422b6d26",
+      "sha256": "44a29e57b69ccb876bf79081e032de57f0589675e85b74911c2fbe4e22d242d7",
+      "bytes": 1950,
+      "kind": "bytes",
+      "patch": "04d641cc962c6e93f49a75382df800507fa31796940e6bbc8997b535422b6d26-44a29e57b69ccb876bf79081e032de57f0589675e85b74911c2fbe4e22d242d7"
+    },
+    {
+      "path": "public/modules/cgc1w/065/index.html",
+      "before": "e69295311efbfd068e8b95c42fdb1f3d65b841cfdf013b4c45e436e6125c3955",
+      "sha256": "aaf54c078263adf36727d7df38cd685c76d8c66ca408467a46632eba0717ff00",
+      "bytes": 1956,
+      "kind": "bytes",
+      "patch": "e69295311efbfd068e8b95c42fdb1f3d65b841cfdf013b4c45e436e6125c3955-aaf54c078263adf36727d7df38cd685c76d8c66ca408467a46632eba0717ff00"
+    },
+    {
+      "path": "public/modules/cgc1w/066/index.html",
+      "before": "0127a9b6379dd578b8d64967731453f302296f510d66699d6368fa46558a761e",
+      "sha256": "6dfc5a8be2bb2f01a8f41190b7019d933ff469832efaa989338f9d6a2744a232",
+      "bytes": 1975,
+      "kind": "bytes",
+      "patch": "0127a9b6379dd578b8d64967731453f302296f510d66699d6368fa46558a761e-6dfc5a8be2bb2f01a8f41190b7019d933ff469832efaa989338f9d6a2744a232"
+    },
+    {
+      "path": "public/modules/cgc1w/067/index.html",
+      "before": "81e0b65ad7dbbfa3283335b287e45a1822eb04cf36807523fa127baea94e523c",
+      "sha256": "b580e249f017d70adae198b65b141c40b7d28433a74f45a6ca0a2972515defe6",
+      "bytes": 1994,
+      "kind": "bytes",
+      "patch": "81e0b65ad7dbbfa3283335b287e45a1822eb04cf36807523fa127baea94e523c-b580e249f017d70adae198b65b141c40b7d28433a74f45a6ca0a2972515defe6"
+    },
+    {
+      "path": "public/modules/cgc1w/068/index.html",
+      "before": "8a974896049bd403a7013e4691ef1cc271f04816e9cf4c1fcfea534298698997",
+      "sha256": "e9b7e7799ea8546524b44a463f68e54be7a5da8820c23b5523369366237b2f7e",
+      "bytes": 2031,
+      "kind": "bytes",
+      "patch": "8a974896049bd403a7013e4691ef1cc271f04816e9cf4c1fcfea534298698997-e9b7e7799ea8546524b44a463f68e54be7a5da8820c23b5523369366237b2f7e"
+    },
+    {
+      "path": "public/modules/cgc1w/069/index.html",
+      "before": "e7bac158048995034e3fe15a89e588910cecec25847e2b76b915ddf7e58d62fc",
+      "sha256": "42efe8425c7c15cebab643a4222a5ab7256666ade5fd3b78a3b5827b6060f9a9",
+      "bytes": 1995,
+      "kind": "bytes",
+      "patch": "e7bac158048995034e3fe15a89e588910cecec25847e2b76b915ddf7e58d62fc-42efe8425c7c15cebab643a4222a5ab7256666ade5fd3b78a3b5827b6060f9a9"
+    },
+    {
+      "path": "public/modules/cgc1w/070/index.html",
+      "before": "8de7a184a77f6c1d9e36aa4b85d7c503ff6d090ffad5b776d78bc1f7d23957d6",
+      "sha256": "26395581d3df3db682d912ce8ed5c835fb75c2e3e2217dbf0444c9b811931da0",
+      "bytes": 1967,
+      "kind": "bytes",
+      "patch": "8de7a184a77f6c1d9e36aa4b85d7c503ff6d090ffad5b776d78bc1f7d23957d6-26395581d3df3db682d912ce8ed5c835fb75c2e3e2217dbf0444c9b811931da0"
+    },
+    {
+      "path": "public/modules/cgc1w/071/index.html",
+      "before": "a2d35e93fe2053ff0ee083947d19bc179f6389255586ec791d6a6e67654bec35",
+      "sha256": "0e5b4f334dfe4be6585f79acf289a4167614975efa7960cfb0eb48e5b8792824",
+      "bytes": 1981,
+      "kind": "bytes",
+      "patch": "a2d35e93fe2053ff0ee083947d19bc179f6389255586ec791d6a6e67654bec35-0e5b4f334dfe4be6585f79acf289a4167614975efa7960cfb0eb48e5b8792824"
+    },
+    {
+      "path": "public/modules/cgc1w/072/index.html",
+      "before": "8c18b9e9b37231dcc271da0119bfff9f604c17358c40b3c58bf17834c9b8d3dd",
+      "sha256": "77ac4dec276498d169d6c52b6ebc3ae4ed322b1951d338fc4999cdbed6515b32",
+      "bytes": 1982,
+      "kind": "bytes",
+      "patch": "8c18b9e9b37231dcc271da0119bfff9f604c17358c40b3c58bf17834c9b8d3dd-77ac4dec276498d169d6c52b6ebc3ae4ed322b1951d338fc4999cdbed6515b32"
+    },
+    {
+      "path": "public/modules/cgc1w/073/index.html",
+      "before": "582c32f00cdc03650561e48317f5c84a8b03233f0e740972f21ef2c84aeae9d8",
+      "sha256": "5b6240fa7c11182e78bbb42db6e67f59ec7f94b40fbd10c909a0be222b193321",
+      "bytes": 2002,
+      "kind": "bytes",
+      "patch": "582c32f00cdc03650561e48317f5c84a8b03233f0e740972f21ef2c84aeae9d8-5b6240fa7c11182e78bbb42db6e67f59ec7f94b40fbd10c909a0be222b193321"
+    },
+    {
+      "path": "public/modules/cgc1w/074/index.html",
+      "before": "9d36b6177e0656f8afcdb57c51913fb9a977afed21bd9c87393d8c6f466cf91b",
+      "sha256": "cd8509297f92944c5c7f21dc37259f8feb49b8908cce5fd5f0b30e29e38bb2ba",
+      "bytes": 1982,
+      "kind": "bytes",
+      "patch": "9d36b6177e0656f8afcdb57c51913fb9a977afed21bd9c87393d8c6f466cf91b-cd8509297f92944c5c7f21dc37259f8feb49b8908cce5fd5f0b30e29e38bb2ba"
+    },
+    {
+      "path": "public/modules/cgc1w/075/index.html",
+      "before": "816c62b6e804624bc9a930a24a25ffb77aa4b17e1d153cb98a220a1ba5572a33",
+      "sha256": "b23301a455f498e8851be8fc86d5d7c43d2533af109384a6430487f11cc90c72",
+      "bytes": 2049,
+      "kind": "bytes",
+      "patch": "816c62b6e804624bc9a930a24a25ffb77aa4b17e1d153cb98a220a1ba5572a33-b23301a455f498e8851be8fc86d5d7c43d2533af109384a6430487f11cc90c72"
+    },
+    {
+      "path": "public/modules/cgc1w/076/index.html",
+      "before": "6267b2f94804600c652c2d1677240a5ed8f6b333c812045e386fc713197dd5be",
+      "sha256": "d3c72f422a4d4d3fe6351f6796c8f8e9cc97b7bca408530b80dc5188e33262e0",
+      "bytes": 1976,
+      "kind": "bytes",
+      "patch": "6267b2f94804600c652c2d1677240a5ed8f6b333c812045e386fc713197dd5be-d3c72f422a4d4d3fe6351f6796c8f8e9cc97b7bca408530b80dc5188e33262e0"
+    },
+    {
+      "path": "public/modules/cgc1w/077/index.html",
+      "before": "86e33250491a9d703e76afb35bfae3a6e644f979c41f66e8b595c7985986864f",
+      "sha256": "2af4fb375c25adf4575e37c78067f5e4f76bcb6e9c5c487280a8d06f556a6033",
+      "bytes": 1965,
+      "kind": "bytes",
+      "patch": "86e33250491a9d703e76afb35bfae3a6e644f979c41f66e8b595c7985986864f-2af4fb375c25adf4575e37c78067f5e4f76bcb6e9c5c487280a8d06f556a6033"
+    },
+    {
+      "path": "public/modules/cgc1w/078/index.html",
+      "before": "504e1875c19907e0ccddb504bd12264813dd2356bc2a55ed73db6087c6ff315e",
+      "sha256": "408f26636b3c049f8ebbb187148f6b0e0e16cef780a468d7a814e7a248bb2762",
+      "bytes": 1994,
+      "kind": "bytes",
+      "patch": "504e1875c19907e0ccddb504bd12264813dd2356bc2a55ed73db6087c6ff315e-408f26636b3c049f8ebbb187148f6b0e0e16cef780a468d7a814e7a248bb2762"
+    },
+    {
+      "path": "public/modules/cgc1w/CGC1W_Explore_Canada_Workbook.pdf",
+      "before": "d25fc422bebd7c71a5a192dea62876f46687b9a498d2fb18fc208fc7e5954416",
+      "sha256": "bf828ebfadfdafd3058b5ba9b9004cb53e4758555adad45de4adf58785f12b4c",
+      "bytes": 10091970,
+      "kind": "bytes",
+      "patch": "d25fc422bebd7c71a5a192dea62876f46687b9a498d2fb18fc208fc7e5954416-bf828ebfadfdafd3058b5ba9b9004cb53e4758555adad45de4adf58785f12b4c"
+    },
+    {
+      "path": "public/modules/cgc1w/cgc1w-printable-worksheets.zip",
+      "before": "29e65ee10dcd29d3335d04a06feb115627225616eccc284e4eddd8daa9c9ae96",
+      "sha256": "bdb1acb81567bbda620d2dd852f6c1182707a904484a9188f63773f5ec9c36f3",
+      "bytes": 21086769,
+      "kind": "zip",
+      "patch": "29e65ee10dcd29d3335d04a06feb115627225616eccc284e4eddd8daa9c9ae96-bdb1acb81567bbda620d2dd852f6c1182707a904484a9188f63773f5ec9c36f3"
+    },
+    {
+      "path": "public/modules/cgc1w/index.html",
+      "before": "0b7be50c7fbf67456b6eba556713fb14527d24b0250eb0f28656620fcc8dda74",
+      "sha256": "18643ae61b21e3b84fb0d6ac7e44f55b6340fe791ecc4642ab7a769060530711",
+      "bytes": 42246,
+      "kind": "bytes",
+      "patch": "0b7be50c7fbf67456b6eba556713fb14527d24b0250eb0f28656620fcc8dda74-18643ae61b21e3b84fb0d6ac7e44f55b6340fe791ecc4642ab7a769060530711"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/asylum-and-international-protection/index.html",
+      "before": "e8f48dade8718281029fbe131ee93321a490e2c593522d225cba44ed505124ed",
+      "sha256": "2d621851db2676e9df6e167d46b0f3b649fe6762d018b44fdfe778fc28cd9baf",
+      "bytes": 7949,
+      "kind": "bytes",
+      "patch": "e8f48dade8718281029fbe131ee93321a490e2c593522d225cba44ed505124ed-2d621851db2676e9df6e167d46b0f3b649fe6762d018b44fdfe778fc28cd9baf"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/black-nova-scotia-and-geographic-place/index.html",
+      "before": "980f9299885d7ccb0b556db3857d8321db1f22ac9764324809c6b6712c880abe",
+      "sha256": "6287012239911e6533e774a7a0906936dcfbab69b0282c9d35c9dcfb2ff0d028",
+      "bytes": 9491,
+      "kind": "bytes",
+      "patch": "980f9299885d7ccb0b556db3857d8321db1f22ac9764324809c6b6712c880abe-6287012239911e6533e774a7a0906936dcfbab69b0282c9d35c9dcfb2ff0d028"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/build-a-community-model/index.html",
+      "before": "8d26f7e0ba4876a36a7fd48643e48c2f53a8aa73ee6ffc6890182b03816221c5",
+      "sha256": "932f20120d97fcddc672f003488648b882fff4750c029547995177a362deb8d0",
+      "bytes": 9887,
+      "kind": "bytes",
+      "patch": "8d26f7e0ba4876a36a7fd48643e48c2f53a8aa73ee6ffc6890182b03816221c5-932f20120d97fcddc672f003488648b882fff4750c029547995177a362deb8d0"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/canada-time-zones/index.html",
+      "before": "0b49acf559de1019a79637246b6f9567c00d96319c8aa189422545adaf740a3e",
+      "sha256": "685d7dbd6b600c52c897c125a59342fe286bfed3ed1fe45fe6080f6dd7093a5a",
+      "bytes": 10975,
+      "kind": "bytes",
+      "patch": "0b49acf559de1019a79637246b6f9567c00d96319c8aa189422545adaf740a3e-685d7dbd6b600c52c897c125a59342fe286bfed3ed1fe45fe6080f6dd7093a5a"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/census-question-design/index.html",
+      "before": "a1db6268ebf3a05418831a16d45983038e7a4704477dad9cedc3e3f8cdf4c7ce",
+      "sha256": "4886bfa100ff49ef2ab69ee3a840103752b87255a6247fe100fdc7348846dd57",
+      "bytes": 13469,
+      "kind": "bytes",
+      "patch": "a1db6268ebf3a05418831a16d45983038e7a4704477dad9cedc3e3f8cdf4c7ce-4886bfa100ff49ef2ab69ee3a840103752b87255a6247fe100fdc7348846dd57"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/chinese-migration-railway-and-community/index.html",
+      "before": "c0fc4529b0e7a02e1cb6cb3ffbfe3236d0d77b430c12c7d11e2aea7bff1def77",
+      "sha256": "562a71ff9db403c4081b12aa0cf94e4e41e429c9cf516c09fe1cb31cedc4d0a0",
+      "bytes": 9649,
+      "kind": "bytes",
+      "patch": "c0fc4529b0e7a02e1cb6cb3ffbfe3236d0d77b430c12c7d11e2aea7bff1def77-562a71ff9db403c4081b12aa0cf94e4e41e429c9cf516c09fe1cb31cedc4d0a0"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/class-water-footprint-survey/index.html",
+      "before": "f80f00b36e8a6dcdcd4d2a9f2b4d79c229269c475d286874b81f4e9c9a8e6774",
+      "sha256": "bfb17a908947e8bba7288c4fc058cd59abb3baf7f6963c4ffd33356071531914",
+      "bytes": 11320,
+      "kind": "bytes",
+      "patch": "f80f00b36e8a6dcdcd4d2a9f2b4d79c229269c475d286874b81f4e9c9a8e6774-bfb17a908947e8bba7288c4fc058cd59abb3baf7f6963c4ffd33356071531914"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/climate-controls/index.html",
+      "before": "e0b4cc4a59b863619245a94d6b1b930d07dacc01d9539f74ccffe0839e96c56b",
+      "sha256": "f9ee08d54ad3a28cc3314db2e55366ba613768254642f8c8908d5552cdfa11e6",
+      "bytes": 9370,
+      "kind": "bytes",
+      "patch": "e0b4cc4a59b863619245a94d6b1b930d07dacc01d9539f74ccffe0839e96c56b-f9ee08d54ad3a28cc3314db2e55366ba613768254642f8c8908d5552cdfa11e6"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/climate-graphs/index.html",
+      "before": "543601732e49e830647020343a8b3245af851fdba00a4b09ca9c2fab28e9ed1d",
+      "sha256": "5318ed1ebb8f90a07274cc8617fd90871a682b4a09204846b69539a871fb86fa",
+      "bytes": 11556,
+      "kind": "bytes",
+      "patch": "543601732e49e830647020343a8b3245af851fdba00a4b09ca9c2fab28e9ed1d-5318ed1ebb8f90a07274cc8617fd90871a682b4a09204846b69539a871fb86fa"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/communities-and-land-use/index.html",
+      "before": "ddf07a292b072edefb941085bac78329e450c3468c372302fa1524fabf5ba12c",
+      "sha256": "f69fcdfe121026d9360ae359c75aaa8fee61c226d2400369c56bd074632d1736",
+      "bytes": 9960,
+      "kind": "bytes",
+      "patch": "ddf07a292b072edefb941085bac78329e450c3468c372302fa1524fabf5ba12c-f69fcdfe121026d9360ae359c75aaa8fee61c226d2400369c56bd074632d1736"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/community-zoning/index.html",
+      "before": "9ec6a504de13bde3ca897367133e1fefd627fad9e0e0e1407328eab78ebc9335",
+      "sha256": "94d331833907b72cf3ce8044a560cf4d4a9fe9943840289b54222d5df4fcd1e9",
+      "bytes": 12014,
+      "kind": "bytes",
+      "patch": "9ec6a504de13bde3ca897367133e1fefd627fad9e0e0e1407328eab78ebc9335-94d331833907b72cf3ce8044a560cf4d4a9fe9943840289b54222d5df4fcd1e9"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/compare-six-population-pyramids/index.html",
+      "before": "56ed91bb853f0dd03fe6f1f57648f5e11efd6c5c9bdfec957d4fab78e885b15a",
+      "sha256": "0b7d5fbad2aae1b360e0cf1de2ed7787fa40c00fcfe136471eac22d97173fee1",
+      "bytes": 11985,
+      "kind": "bytes",
+      "patch": "56ed91bb853f0dd03fe6f1f57648f5e11efd6c5c9bdfec957d4fab78e885b15a-0b7d5fbad2aae1b360e0cf1de2ed7787fa40c00fcfe136471eac22d97173fee1"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/compass-directions/index.html",
+      "before": "48c5b6e562294f0a6623607f94bcfaa36a08a16b78797457235108e12caabf7f",
+      "sha256": "272361872f43bd8d020be85a308f886d669d846b44e114abce0eb8076dcbc976",
+      "bytes": 11385,
+      "kind": "bytes",
+      "patch": "48c5b6e562294f0a6623607f94bcfaa36a08a16b78797457235108e12caabf7f-272361872f43bd8d020be85a308f886d669d846b44e114abce0eb8076dcbc976"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/deeply-rooted-film-inquiry/index.html",
+      "before": "db40b7df165dd06c6baea51542c2981ed16b589506e33a034d59f2994f3c21ce",
+      "sha256": "c98f875daa651cbdfdc65ff444ec0ae0e3aa28325b3809d53ef3011113856865",
+      "bytes": 9360,
+      "kind": "bytes",
+      "patch": "db40b7df165dd06c6baea51542c2981ed16b589506e33a034d59f2994f3c21ce-c98f875daa651cbdfdc65ff444ec0ae0e3aa28325b3809d53ef3011113856865"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/design-a-planning-engagement-event/index.html",
+      "before": "0c063b321f9ee9bc1187f97c62ec3ceb025bf9fe91491476e766edf530918a77",
+      "sha256": "7e05f57c841b03ca525cefa6a66567933b39eaa2769f762083b881a3724d4380",
+      "bytes": 9558,
+      "kind": "bytes",
+      "patch": "0c063b321f9ee9bc1187f97c62ec3ceb025bf9fe91491476e766edf530918a77-7e05f57c841b03ca525cefa6a66567933b39eaa2769f762083b881a3724d4380"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/diverse-connections-turtle-island/index.html",
+      "before": "02c0e3a1a32d88b9a0238fb5c413cd9eb5c7671378c144ff25de3909c34b63ac",
+      "sha256": "27aa4fd604217e80b9df21df318403413cb77a431902c50865965d395ae988d4",
+      "bytes": 10919,
+      "kind": "bytes",
+      "patch": "02c0e3a1a32d88b9a0238fb5c413cd9eb5c7671378c144ff25de3909c34b63ac-27aa4fd604217e80b9df21df318403413cb77a431902c50865965d395ae988d4"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/effects-of-migration/index.html",
+      "before": "34b79d7d103c82bbad592f954b1a3ae883fd5edec3dc68a85bd70e3553e474ab",
+      "sha256": "88dd51ef677985816c05ff19e975c0cef25878ebd2d08ca58c5f41c6e8453e2c",
+      "bytes": 10903,
+      "kind": "bytes",
+      "patch": "34b79d7d103c82bbad592f954b1a3ae883fd5edec3dc68a85bd70e3553e474ab-88dd51ef677985816c05ff19e975c0cef25878ebd2d08ca58c5f41c6e8453e2c"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/electricity-sources/index.html",
+      "before": "434a359c235833b312f7552a046d14ab7d0f717c4ae6df488b516978cffa47e1",
+      "sha256": "16b3acfbda82b82d27556f473ba90e40910ff639ea8d308b8291528b4e666082",
+      "bytes": 12819,
+      "kind": "bytes",
+      "patch": "434a359c235833b312f7552a046d14ab7d0f717c4ae6df488b516978cffa47e1-16b3acfbda82b82d27556f473ba90e40910ff639ea8d308b8291528b4e666082"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/food-feed-function/index.html",
+      "before": "4c0b22c52256f7ee7ba209355c621274336c78171524dd0e858baa5145bf2a99",
+      "sha256": "f44e5cac7e2bb3d2861bb67e17dbf511a2b04567fad99102da1e8262aa59721f",
+      "bytes": 13505,
+      "kind": "bytes",
+      "patch": "4c0b22c52256f7ee7ba209355c621274336c78171524dd0e858baa5145bf2a99-f44e5cac7e2bb3d2861bb67e17dbf511a2b04567fad99102da1e8262aa59721f"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/historical-causes-of-asian-migration/index.html",
+      "before": "4d175596eddc32f0c5c2d4c607351c115201aeac17c9cab78de6b1064be7e661",
+      "sha256": "431d65a02775635c68d0d48466b74449031853ef4d47b02668c8f1a36f61953c",
+      "bytes": 11308,
+      "kind": "bytes",
+      "patch": "4d175596eddc32f0c5c2d4c607351c115201aeac17c9cab78de6b1064be7e661-431d65a02775635c68d0d48466b74449031853ef4d47b02668c8f1a36f61953c"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/ice-storm-1998/index.html",
+      "before": "540e27c5007ab41e06559dedb82af8ac3e75b56bf2b67f19f5e14b9be0f81b3d",
+      "sha256": "b14326d7d94b6e76e4642810b529d2a0af353735583826e3ffcc60a7d831db62",
+      "bytes": 12403,
+      "kind": "bytes",
+      "patch": "540e27c5007ab41e06559dedb82af8ac3e75b56bf2b67f19f5e14b9be0f81b3d-b14326d7d94b6e76e4642810b529d2a0af353735583826e3ffcc60a7d831db62"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/ice-storm-impact-and-recovery/index.html",
+      "before": "b024e77f70e568b18736fbb51e2c3cb983a47b225edd533a9c55af172aa29722",
+      "sha256": "6c2a1fde759802794a0edb6465daf1acf3cff25efa02f0c238c0096c15815101",
+      "bytes": 9336,
+      "kind": "bytes",
+      "patch": "b024e77f70e568b18736fbb51e2c3cb983a47b225edd533a9c55af172aa29722-6c2a1fde759802794a0edb6465daf1acf3cff25efa02f0c238c0096c15815101"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/immigration-and-citizenship/index.html",
+      "before": "ef9c4ca335fe6a3ced24dabbcf89168d288fe35d3eaa41ab0135b49c9b6b746d",
+      "sha256": "d53b82aee0e95d0bf781fc66ef40717c24247a2753c509783f0b8bc7bdbd59ad",
+      "bytes": 10547,
+      "kind": "bytes",
+      "patch": "ef9c4ca335fe6a3ced24dabbcf89168d288fe35d3eaa41ab0135b49c9b6b746d-d53b82aee0e95d0bf781fc66ef40717c24247a2753c509783f0b8bc7bdbd59ad"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/index.html",
+      "before": "901275329ec769a42faab8a1c4e4781e85702f5ff677abbe3e4ffecd6c6d364d",
+      "sha256": "849c76279bdd80f5e80d248232fe1cd3867f51e77e260c9c2468adf9026cef12",
+      "bytes": 16791,
+      "kind": "bytes",
+      "patch": "901275329ec769a42faab8a1c4e4781e85702f5ff677abbe3e4ffecd6c6d364d-849c76279bdd80f5e80d248232fe1cd3867f51e77e260c9c2468adf9026cef12"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/india-china-and-malaya-migration/index.html",
+      "before": "0202801fd971ae353e221e29d084672725c0e60407ee3983799d40e72dfb27be",
+      "sha256": "4cac107fc84fdddba6aef3adc81ab55aa35a602b595187436077769fbb0a9f41",
+      "bytes": 13300,
+      "kind": "bytes",
+      "patch": "0202801fd971ae353e221e29d084672725c0e60407ee3983799d40e72dfb27be-4cac107fc84fdddba6aef3adc81ab55aa35a602b595187436077769fbb0a9f41"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/interview-a-planner/index.html",
+      "before": "8c0229a8b9d56cbd0c4ed2cd65c546566b655987530e34af912275cb8a93ed00",
+      "sha256": "36250d6a1f9e19b54b1e5b292861ee8385c4cc6bfb93a7f20a792527e0360241",
+      "bytes": 7995,
+      "kind": "bytes",
+      "patch": "8c0229a8b9d56cbd0c4ed2cd65c546566b655987530e34af912275cb8a93ed00-36250d6a1f9e19b54b1e5b292861ee8385c4cc6bfb93a7f20a792527e0360241"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/japanese-migration-work-and-community/index.html",
+      "before": "cf98542e25da708aa1eeca19a7f55d447cf5c8ebd2a54091ee1f42bb240b706f",
+      "sha256": "4456289b529524744027395e2db3f91789e593b4860e4c70eb48f7e0ed3d6b78",
+      "bytes": 8913,
+      "kind": "bytes",
+      "patch": "cf98542e25da708aa1eeca19a7f55d447cf5c8ebd2a54091ee1f42bb240b706f-4456289b529524744027395e2db3f91789e593b4860e4c70eb48f7e0ed3d6b78"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/labels-legends-and-map-review/index.html",
+      "before": "3f445d97f15143b87adbdd8dd85dd3d3e02e57023b0b057b61ea21df6d1ac1f6",
+      "sha256": "59036762b03a664e1dabe298a6138bbdbb7257055233a4c902d133f21eb77968",
+      "bytes": 8557,
+      "kind": "bytes",
+      "patch": "3f445d97f15143b87adbdd8dd85dd3d3e02e57023b0b057b61ea21df6d1ac1f6-59036762b03a664e1dabe298a6138bbdbb7257055233a4c902d133f21eb77968"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/latitude-longitude/index.html",
+      "before": "68a6a166c51183de3480d3971826efea13f1de5aec958c87123ca15ad8a6834c",
+      "sha256": "23b933692a0ce25a611796df34760a2f2b1661368c35c7ecf14408e1bdb36b03",
+      "bytes": 9277,
+      "kind": "bytes",
+      "patch": "68a6a166c51183de3480d3971826efea13f1de5aec958c87123ca15ad8a6834c-23b933692a0ce25a611796df34760a2f2b1661368c35c7ecf14408e1bdb36b03"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/local-planning-proposal/index.html",
+      "before": "5068019ee8941d1d611e6f6b47d9e46c1351622d60f760c2c3e8d69556ad2a03",
+      "sha256": "e470a78c2b71129b5d6bc068f411c7cf72035be79184e99884a57d094b57298f",
+      "bytes": 10961,
+      "kind": "bytes",
+      "patch": "5068019ee8941d1d611e6f6b47d9e46c1351622d60f760c2c3e8d69556ad2a03-e470a78c2b71129b5d6bc068f411c7cf72035be79184e99884a57d094b57298f"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/making-a-protection-decision/index.html",
+      "before": "29914c5b514c7aacab516bd79feae15fcc30649a1156384240a2463aa492582a",
+      "sha256": "9e52294e5beb4841706553b4c8b5992bfa81bdc92902731bf92aef46795df772",
+      "bytes": 9228,
+      "kind": "bytes",
+      "patch": "29914c5b514c7aacab516bd79feae15fcc30649a1156384240a2463aa492582a-9e52294e5beb4841706553b4c8b5992bfa81bdc92902731bf92aef46795df772"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/map-of-canada/index.html",
+      "before": "fd902e2cd8a287e89448cc7531325a3c141cb8cae183a1198debb373fcb6d177",
+      "sha256": "7a9643575c9fd2420725b32fd37fd76d573c51a90cd95bed8bf8ba1d1a9802fb",
+      "bytes": 11859,
+      "kind": "bytes",
+      "patch": "fd902e2cd8a287e89448cc7531325a3c141cb8cae183a1198debb373fcb6d177-7a9643575c9fd2420725b32fd37fd76d573c51a90cd95bed8bf8ba1d1a9802fb"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/map-scale/index.html",
+      "before": "7fc8e6c094912f99553d6e050a203f1bb59bca2302d3b11526d030aa2887eb97",
+      "sha256": "d5bf19ed21068665a5129d005ad20434f4e80c1633d959a59498610556750434",
+      "bytes": 12633,
+      "kind": "bytes",
+      "patch": "7fc8e6c094912f99553d6e050a203f1bb59bca2302d3b11526d030aa2887eb97-d5bf19ed21068665a5129d005ad20434f4e80c1633d959a59498610556750434"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/mapping-hazards/index.html",
+      "before": "e0bfb174f057ed9f48a8fe3e7bb1f7d46c0c5bc93a6bca022c206197c12e1c87",
+      "sha256": "e8d5cbdfd9bea6bf1e867ea30450ab1ebe5d432dcca45b9e208cb9fac36631a2",
+      "bytes": 10371,
+      "kind": "bytes",
+      "patch": "e0bfb174f057ed9f48a8fe3e7bb1f7d46c0c5bc93a6bca022c206197c12e1c87-e8d5cbdfd9bea6bf1e867ea30450ab1ebe5d432dcca45b9e208cb9fac36631a2"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/mental-map/index.html",
+      "before": "9adbedc06d61bf9acaa8754fc972c63560a887f7aab0a614a9b5c084775f0d25",
+      "sha256": "70c2d9a7eaae0cfbce1c3ab8de22dad66622d4d926a77389eff55b2a62bfda20",
+      "bytes": 8774,
+      "kind": "bytes",
+      "patch": "9adbedc06d61bf9acaa8754fc972c63560a887f7aab0a614a9b5c084775f0d25-70c2d9a7eaae0cfbce1c3ab8de22dad66622d4d926a77389eff55b2a62bfda20"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/new-home-settlement-barriers/index.html",
+      "before": "834866899bda8396bb5272f9d885d3da40be9d8d694218bfe3926830c705fa01",
+      "sha256": "0a9a673bc81d218c2deeeda315660275103c7dc440163f16e9a70718227dfb9b",
+      "bytes": 9955,
+      "kind": "bytes",
+      "patch": "834866899bda8396bb5272f9d885d3da40be9d8d694218bfe3926830c705fa01-0a9a673bc81d218c2deeeda315660275103c7dc440163f16e9a70718227dfb9b"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/ontario-planning-process/index.html",
+      "before": "de45a4e5cc92f9f4c2a8128d8cd4c1c73ee12bf7b83e211ca945844e626f6751",
+      "sha256": "f8da5b99d33c23361633ba37a2bdac09aa942cbc9390b6343094b60ce3636e69",
+      "bytes": 18411,
+      "kind": "bytes",
+      "patch": "de45a4e5cc92f9f4c2a8128d8cd4c1c73ee12bf7b83e211ca945844e626f6751-f8da5b99d33c23361633ba37a2bdac09aa942cbc9390b6343094b60ce3636e69"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/pear-island/index.html",
+      "before": "aa6cd161b4b72ccc5cc8d505ed1704830a1d0be38928225ffd43df4eced6cfad",
+      "sha256": "31a28fcf31d3d832a65cc49d64dbfad64cb64427eefe9e90a32381d6659b03cc",
+      "bytes": 10580,
+      "kind": "bytes",
+      "patch": "aa6cd161b4b72ccc5cc8d505ed1704830a1d0be38928225ffd43df4eced6cfad-31a28fcf31d3d832a65cc49d64dbfad64cb64427eefe9e90a32381d6659b03cc"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/plan-a-mock-council-hearing/index.html",
+      "before": "881e3405dcd0fd71c06b0b2cbd02b78441ee78e35e19fa8e2b2378f69bd7e46f",
+      "sha256": "0012d973b3bc268357d8b8b422b88bc80b497c9f9ce3064b26cb420d962c9b65",
+      "bytes": 9592,
+      "kind": "bytes",
+      "patch": "881e3405dcd0fd71c06b0b2cbd02b78441ee78e35e19fa8e2b2378f69bd7e46f-0012d973b3bc268357d8b8b422b88bc80b497c9f9ce3064b26cb420d962c9b65"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/planner-community-walkabout/index.html",
+      "before": "0612c8c3947e049810b3f506229a561ca865ce23e816fdf7d3b2c0b21afcfa71",
+      "sha256": "5e030c562bd7d80513d025f3b1687b8a25da104919d1d83c9139111ab0bc8b1d",
+      "bytes": 9365,
+      "kind": "bytes",
+      "patch": "0612c8c3947e049810b3f506229a561ca865ce23e816fdf7d3b2c0b21afcfa71-5e030c562bd7d80513d025f3b1687b8a25da104919d1d83c9139111ab0bc8b1d"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/planner-field-trip/index.html",
+      "before": "0c5a5149c0822dad27c3158aefdebbb4559a3da4f8b98e43ace77fcf36a65e32",
+      "sha256": "7aa57c9c9c75018497b45d11fa533412fa64f9dbdfe8024da8b61c61cfab216d",
+      "bytes": 8899,
+      "kind": "bytes",
+      "patch": "0c5a5149c0822dad27c3158aefdebbb4559a3da4f8b98e43ace77fcf36a65e32-7aa57c9c9c75018497b45d11fa533412fa64f9dbdfe8024da8b61c61cfab216d"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/planning-conflict-case-studies/index.html",
+      "before": "c22223d650d9afd9cc3f2ae02d1052881a7954e6b272732634de29585d340b34",
+      "sha256": "4b83624bd42a363835cd52a7b7ccdad4d7c90903d2d8b143aa8e431fe45f72a0",
+      "bytes": 14087,
+      "kind": "bytes",
+      "patch": "c22223d650d9afd9cc3f2ae02d1052881a7954e6b272732634de29585d340b34-4b83624bd42a363835cd52a7b7ccdad4d7c90903d2d8b143aa8e431fe45f72a0"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/planning-engagement-methods/index.html",
+      "before": "4aac8fa3964a0955cb827dc7f5a1c8897acc3034cd640a26615c251bce7571c7",
+      "sha256": "2d3d89c99ad44147444e66a4778f3d56b69777789390c9ad15dd2638e06cc159",
+      "bytes": 9681,
+      "kind": "bytes",
+      "patch": "4aac8fa3964a0955cb827dc7f5a1c8897acc3034cd640a26615c251bce7571c7-2d3d89c99ad44147444e66a4778f3d56b69777789390c9ad15dd2638e06cc159"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/planning-parties-and-rightsholders/index.html",
+      "before": "cb59a183659e1cb2a01bb09b25e766d190b53712c86b3f11c9bbe8a37c91bc7d",
+      "sha256": "b944a722d60a760126a3561e044e2a917257b1a0ee1abf2298c2dd9c97c7091f",
+      "bytes": 9883,
+      "kind": "bytes",
+      "patch": "cb59a183659e1cb2a01bb09b25e766d190b53712c86b3f11c9bbe8a37c91bc7d-b944a722d60a760126a3561e044e2a917257b1a0ee1abf2298c2dd9c97c7091f"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/population-calculations/index.html",
+      "before": "cc9de309dfee41812447a1683f0a8afe267a25f3b594ff3f469bf5062f1c0fde",
+      "sha256": "6b4368bc7d9f3501a93b8c23b448d331d9d5945d57941073348c06ccb5ea780b",
+      "bytes": 12555,
+      "kind": "bytes",
+      "patch": "cc9de309dfee41812447a1683f0a8afe267a25f3b594ff3f469bf5062f1c0fde-6b4368bc7d9f3501a93b8c23b448d331d9d5945d57941073348c06ccb5ea780b"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/population-pyramid/index.html",
+      "before": "44377e70af12d2511506a8585c07e18094f0ef4b552715656083fe398b5dce9f",
+      "sha256": "bc687327b150470892f4e668581478772070938895181d493904fa8fb6eae4e0",
+      "bytes": 9361,
+      "kind": "bytes",
+      "patch": "44377e70af12d2511506a8585c07e18094f0ef4b552715656083fe398b5dce9f-bc687327b150470892f4e668581478772070938895181d493904fa8fb6eae4e0"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/precipitation-types/index.html",
+      "before": "0b7928a8c92d660b50474d32ee8148fe8782d259ae5d78c306cb3558e524647f",
+      "sha256": "3e485fc4127fb1db7b71b79a2e18f3b6347d4f442f4cb30f01f1f08c5dd945c0",
+      "bytes": 13382,
+      "kind": "bytes",
+      "patch": "0b7928a8c92d660b50474d32ee8148fe8782d259ae5d78c306cb3558e524647f-3e485fc4127fb1db7b71b79a2e18f3b6347d4f442f4cb30f01f1f08c5dd945c0"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/reasons-for-moving/index.html",
+      "before": "7bd6ca7a64733de1ff7859644477a9d600f1795dad5b9bbd713c67292cfcd8d4",
+      "sha256": "9931424dce470edf05fc661ca4af64da713fa8dfecafe62ed74d2588fa12d319",
+      "bytes": 8923,
+      "kind": "bytes",
+      "patch": "7bd6ca7a64733de1ff7859644477a9d600f1795dad5b9bbd713c67292cfcd8d4-9931424dce470edf05fc661ca4af64da713fa8dfecafe62ed74d2588fa12d319"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/renewable-energy-sources/index.html",
+      "before": "8e3cc18117330f0e80c757c228bc4d69a9edf8e7a891d1b010bf7e664a1a5b41",
+      "sha256": "478b3516097b969d0f9aa3de0a60f8ee9ac54aadf94b9b3fdd2d8238a0e38d63",
+      "bytes": 12438,
+      "kind": "bytes",
+      "patch": "8e3cc18117330f0e80c757c228bc4d69a9edf8e7a891d1b010bf7e664a1a5b41-478b3516097b969d0f9aa3de0a60f8ee9ac54aadf94b9b3fdd2d8238a0e38d63"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/south-asian-migration-and-komagata-maru/index.html",
+      "before": "a6164278a1184bf822be738f87d5ee77ff17c11bb4574999d7e9191a3aef09dc",
+      "sha256": "0f8bf0f2e1d16fa38052a0d62555c4a3b2fa023e2504048a937affb5a7b0c2af",
+      "bytes": 9761,
+      "kind": "bytes",
+      "patch": "a6164278a1184bf822be738f87d5ee77ff17c11bb4574999d7e9191a3aef09dc-0f8bf0f2e1d16fa38052a0d62555c4a3b2fa023e2504048a937affb5a7b0c2af"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/supporting-refugees-in-school-and-community/index.html",
+      "before": "40c2e4fb37c60a4d2413ee208409c2ce1b6e9f758537f3ed5d6103ac3cb89858",
+      "sha256": "130478024e52afd6e5f837040aacdfe2c57d7fa5a3eb5fca7bb1fb9225af9f3f",
+      "bytes": 8022,
+      "kind": "bytes",
+      "patch": "40c2e4fb37c60a4d2413ee208409c2ce1b6e9f758537f3ed5d6103ac3cb89858-130478024e52afd6e5f837040aacdfe2c57d7fa5a3eb5fca7bb1fb9225af9f3f"
+    },
+    {
+      "path": "public/modules/cgc1w/lessons/water-footprint/index.html",
+      "before": "6dfe32c68a96b5112ded999af1de0524db34a7c7dba14d34536096c964889a34",
+      "sha256": "bd0bf923ad2eec16191f41ff15dba4935be0ad3cf91822d2d9e54b74866f4c68",
+      "bytes": 9795,
+      "kind": "bytes",
+      "patch": "6dfe32c68a96b5112ded999af1de0524db34a7c7dba14d34536096c964889a34-bd0bf923ad2eec16191f41ff15dba4935be0ad3cf91822d2d9e54b74866f4c68"
+    },
+    {
+      "path": "public/modules/cgc1w/sources/index.html",
+      "before": "98689da24593461b16320a305fdaf9091d88ff788d3939576dd07dfa7c28d2ba",
+      "sha256": "856c39f8381f322cdf0ba93ce393943e6fd75969f33c065867877cc5e536769c",
+      "bytes": 51629,
+      "kind": "bytes",
+      "patch": "98689da24593461b16320a305fdaf9091d88ff788d3939576dd07dfa7c28d2ba-856c39f8381f322cdf0ba93ce393943e6fd75969f33c065867877cc5e536769c"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/alternate-lenses/index.html",
+      "before": "4e24be3471f8ffceabf3b77b2e6157ff080bbbc6595866835e0b2bdf77d79662",
+      "sha256": "e8c672f25287dc3627f8a8a5d5c87e5e1b3d0aa17f854e62c62e82f9ffc19bf5",
+      "bytes": 9252,
+      "kind": "bytes",
+      "patch": "4e24be3471f8ffceabf3b77b2e6157ff080bbbc6595866835e0b2bdf77d79662-e8c672f25287dc3627f8a8a5d5c87e5e1b3d0aa17f854e62c62e82f9ffc19bf5"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/annotated-maps/index.html",
+      "before": "11fa424fadc515611857b3e429383307dfa036184879db3e16a221c6a6eececc",
+      "sha256": "9ec88279584fff8f1f287a58a76be19991d386fdf2aff1bd7416bfaf5a034957",
+      "bytes": 9203,
+      "kind": "bytes",
+      "patch": "11fa424fadc515611857b3e429383307dfa036184879db3e16a221c6a6eececc-9ec88279584fff8f1f287a58a76be19991d386fdf2aff1bd7416bfaf5a034957"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/debating-local-food/index.html",
+      "before": "59035b9a09bc48abfa397a9336d1a982692ec8d039a23a49664d47051a51f6c9",
+      "sha256": "b95af8dd6154fefdd411b1713dc6082787b11f13744393ce92cb844fbc454b7b",
+      "bytes": 9053,
+      "kind": "bytes",
+      "patch": "59035b9a09bc48abfa397a9336d1a982692ec8d039a23a49664d47051a51f6c9-b95af8dd6154fefdd411b1713dc6082787b11f13744393ce92cb844fbc454b7b"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/defining-place/index.html",
+      "before": "a37e9c2b3645114f92c707637a83c73ad0994bce7e6b63681fa72ef5fa292053",
+      "sha256": "b70c0d77315974354e19688e81dcb5a8ad766816832ca4349ca5362b026f270c",
+      "bytes": 11047,
+      "kind": "bytes",
+      "patch": "a37e9c2b3645114f92c707637a83c73ad0994bce7e6b63681fa72ef5fa292053-b70c0d77315974354e19688e81dcb5a8ad766816832ca4349ca5362b026f270c"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/food-origins/index.html",
+      "before": "df219661525e7667ee9727a317ce4c8e128405e1387e596d8b737126f5754f06",
+      "sha256": "68390a3c2427835f3e6bb13b8962cc66dabb122b770220be0bd7f38ff70385c5",
+      "bytes": 8879,
+      "kind": "bytes",
+      "patch": "df219661525e7667ee9727a317ce4c8e128405e1387e596d8b737126f5754f06-68390a3c2427835f3e6bb13b8962cc66dabb122b770220be0bd7f38ff70385c5"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/human-use-of-water/index.html",
+      "before": "8e835f915b3bbb9853df45dca9618097ea852743efeee32c914ed09209c21d43",
+      "sha256": "e3bb57a2956a82b226c2755ff7ca5cf192d47ac7aa42d367f15908963c02b726",
+      "bytes": 12801,
+      "kind": "bytes",
+      "patch": "8e835f915b3bbb9853df45dca9618097ea852743efeee32c914ed09209c21d43-e3bb57a2956a82b226c2755ff7ca5cf192d47ac7aa42d367f15908963c02b726"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/immigration-commercials/index.html",
+      "before": "9fd045673811a59337bed59dd12e8851a170e7b5a155a1dae7c65a831081591b",
+      "sha256": "eded4b45e19a44cc1b9a7ffedf9dc859280f069a0ac1436312e7701f27752219",
+      "bytes": 10850,
+      "kind": "bytes",
+      "patch": "9fd045673811a59337bed59dd12e8851a170e7b5a155a1dae7c65a831081591b-eded4b45e19a44cc1b9a7ffedf9dc859280f069a0ac1436312e7701f27752219"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/immigration-system-assessment/index.html",
+      "before": "572e353c069765f5643850cb4db8d5d278d182b97854cbacfd1effa10a3976bf",
+      "sha256": "758b1fb09354fbb3f993513812518b8bf9fe3f5407cb5b666680407e78601c31",
+      "bytes": 9238,
+      "kind": "bytes",
+      "patch": "572e353c069765f5643850cb4db8d5d278d182b97854cbacfd1effa10a3976bf-758b1fb09354fbb3f993513812518b8bf9fe3f5407cb5b666680407e78601c31"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/index.html",
+      "before": "7b94225d3b934ae157ec97979693ef8ef32fe6b0bbdd436cb8954fbcd9ebab2e",
+      "sha256": "9d18bbf0e03ef2759e57e5eff6c339c36a23b78dd4884a6d8d16fae53bda9285",
+      "bytes": 16478,
+      "kind": "bytes",
+      "patch": "7b94225d3b934ae157ec97979693ef8ef32fe6b0bbdd436cb8954fbcd9ebab2e-9d18bbf0e03ef2759e57e5eff6c339c36a23b78dd4884a6d8d16fae53bda9285"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/listening-and-facilitation/index.html",
+      "before": "5f6749ae2be142f103f41b0c119035bee550de639126f57f52733866ad7c7307",
+      "sha256": "62c64ea1692fc4cb36551795d42926b7a81fae577f03662b2f585f6eaf7f1a0e",
+      "bytes": 13509,
+      "kind": "bytes",
+      "patch": "5f6749ae2be142f103f41b0c119035bee550de639126f57f52733866ad7c7307-62c64ea1692fc4cb36551795d42926b7a81fae577f03662b2f585f6eaf7f1a0e"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/local-area-walk/index.html",
+      "before": "3ed1e57a6de45b531709485402d2846d1dd3a1316cec47ef6b291d2cba7cd58f",
+      "sha256": "deb7d22a01122a9e3cf9b93fc84381a484986524302b8c5552b0c10bbb062841",
+      "bytes": 9289,
+      "kind": "bytes",
+      "patch": "3ed1e57a6de45b531709485402d2846d1dd3a1316cec47ef6b291d2cba7cd58f-deb7d22a01122a9e3cf9b93fc84381a484986524302b8c5552b0c10bbb062841"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/lorax-resource-use/index.html",
+      "before": "2ba21981daba6c8b0669dfa85280ec9eeec52f213d38f011d2064b08a9055ea9",
+      "sha256": "44997c5dc3b7648ac75e6b7878078949e93bf12fb96dc60e421d7ba14ba2bcd4",
+      "bytes": 9029,
+      "kind": "bytes",
+      "patch": "2ba21981daba6c8b0669dfa85280ec9eeec52f213d38f011d2064b08a9055ea9-44997c5dc3b7648ac75e6b7878078949e93bf12fb96dc60e421d7ba14ba2bcd4"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/mapping-refugee-origins/index.html",
+      "before": "af487dd1c4ca6e25929269a2bf2293058c11b9eac2fd817827b1a065e88b70d8",
+      "sha256": "a1880185b824e1da1c20ea533ab77c5d4fe01f21c84b4bd595f9327874f19bb5",
+      "bytes": 9865,
+      "kind": "bytes",
+      "patch": "af487dd1c4ca6e25929269a2bf2293058c11b9eac2fd817827b1a065e88b70d8-a1880185b824e1da1c20ea533ab77c5d4fe01f21c84b4bd595f9327874f19bb5"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/meeting-newcomer-needs/index.html",
+      "before": "7bf6438e0f11dea9bb54f69962067e905ecf28f54c42d85c22ab702e2f23e3ee",
+      "sha256": "1f26b6c9b74b0d0d0ecc04e5c99cffaeaf2104dc9cb872fa3402813aedbe5c15",
+      "bytes": 9248,
+      "kind": "bytes",
+      "patch": "7bf6438e0f11dea9bb54f69962067e905ecf28f54c42d85c22ab702e2f23e3ee-1f26b6c9b74b0d0d0ecc04e5c99cffaeaf2104dc9cb872fa3402813aedbe5c15"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/national-parks-physical-regions/index.html",
+      "before": "868497347b6016b2d738ac9ff481395b2e7f6f05ed70e0c88a1e144fcc436125",
+      "sha256": "d8750d61b6e4e4ea64d6caa55f2d03dd5bc7bf323de3c0eef32b003d378e9c63",
+      "bytes": 11918,
+      "kind": "bytes",
+      "patch": "868497347b6016b2d738ac9ff481395b2e7f6f05ed70e0c88a1e144fcc436125-d8750d61b6e4e4ea64d6caa55f2d03dd5bc7bf323de3c0eef32b003d378e9c63"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/new-moves-testimonies/index.html",
+      "before": "94208ee4743d21bd6e24f71516032015969636b7997f0deb0419f551e9c23f3f",
+      "sha256": "8f317ddd2f24cacea8432378bcae7317b6b423c4c39d0ffb32032adfa1e7123b",
+      "bytes": 10710,
+      "kind": "bytes",
+      "patch": "94208ee4743d21bd6e24f71516032015969636b7997f0deb0419f551e9c23f3f-8f317ddd2f24cacea8432378bcae7317b6b423c4c39d0ffb32032adfa1e7123b"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/perspective-lens/index.html",
+      "before": "21a9e2f7144b1f47a433e0e7d52c4f29be21c23f95607be2ec48bc6e33261184",
+      "sha256": "7af6ff04045507bfa89725283bc679d2f789888d965d85ea00650262bb40bea6",
+      "bytes": 9517,
+      "kind": "bytes",
+      "patch": "21a9e2f7144b1f47a433e0e7d52c4f29be21c23f95607be2ec48bc6e33261184-7af6ff04045507bfa89725283bc679d2f789888d965d85ea00650262bb40bea6"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/physical-environment-mind-map/index.html",
+      "before": "6d37775f27a0be12306d3b26102c41aa99610ef1ec5b299710f8471c4c5673f7",
+      "sha256": "192a56e95dc7eebb6f1592ac7eb58314087218a2bb9ca5784595f30a70b62128",
+      "bytes": 9062,
+      "kind": "bytes",
+      "patch": "6d37775f27a0be12306d3b26102c41aa99610ef1ec5b299710f8471c4c5673f7-192a56e95dc7eebb6f1592ac7eb58314087218a2bb9ca5784595f30a70b62128"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/physical-geography-word-cloud/index.html",
+      "before": "836e2d6cb256e2fa1da6ce2be58d94df1e63c393402752426406f129cb99d723",
+      "sha256": "c09082e48d297e3ff6a235cc467c9f52780edfe22872296e9e97e4fd57aaff8d",
+      "bytes": 8885,
+      "kind": "bytes",
+      "patch": "836e2d6cb256e2fa1da6ce2be58d94df1e63c393402752426406f129cb99d723-c09082e48d297e3ff6a235cc467c9f52780edfe22872296e9e97e4fd57aaff8d"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/planning-a-move/index.html",
+      "before": "65bb1422785c707e86af8a1c19e4eb8786cfeb1639341781a238ccf635528f7b",
+      "sha256": "a96038a09a40b192e94d0c235c6d4415a92ab5a6e4a344708fa4104aa4e285b4",
+      "bytes": 8862,
+      "kind": "bytes",
+      "patch": "65bb1422785c707e86af8a1c19e4eb8786cfeb1639341781a238ccf635528f7b-a96038a09a40b192e94d0c235c6d4415a92ab5a6e4a344708fa4104aa4e285b4"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/refugee-needs-and-support/index.html",
+      "before": "d6015611aadf592c77bea737935153c5e75c12621affb2fcee3032849ce9f887",
+      "sha256": "e94923ada7972a49d3e9c35ae988b96cd1cab98a09102feded5e6b78616d7b71",
+      "bytes": 11700,
+      "kind": "bytes",
+      "patch": "d6015611aadf592c77bea737935153c5e75c12621affb2fcee3032849ce9f887-e94923ada7972a49d3e9c35ae988b96cd1cab98a09102feded5e6b78616d7b71"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/resource-graphic-novel/index.html",
+      "before": "2193fc63226ff937e072803088a0cf34fcf245d6ef64b8f38afafc4cfc10f6b7",
+      "sha256": "222010272c3baed45e7c296d995c640cb09d5e48ae995e76e0657e00be76ed9b",
+      "bytes": 9160,
+      "kind": "bytes",
+      "patch": "2193fc63226ff937e072803088a0cf34fcf245d6ef64b8f38afafc4cfc10f6b7-222010272c3baed45e7c296d995c640cb09d5e48ae995e76e0657e00be76ed9b"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/resources-and-inequality/index.html",
+      "before": "073a1ccee9b60c51c3e0b47d57299ea14d5cc1b0abf3fbb76cd5e32cf7eb2717",
+      "sha256": "a98ea9a3ff871fd3b771112719e2b36db0201f9d9573ba9a3f344c921f2cb232",
+      "bytes": 11119,
+      "kind": "bytes",
+      "patch": "073a1ccee9b60c51c3e0b47d57299ea14d5cc1b0abf3fbb76cd5e32cf7eb2717-a98ea9a3ff871fd3b771112719e2b36db0201f9d9573ba9a3f344c921f2cb232"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/sense-of-place-questions/index.html",
+      "before": "e259425f1c003dd3ea674acb8a95b0f79931598412f961a250c18f0de3de2046",
+      "sha256": "3e1ffc4181d03be6c2704264bf29460263070d63bf96a04a0ab957afb75125d6",
+      "bytes": 9004,
+      "kind": "bytes",
+      "patch": "e259425f1c003dd3ea674acb8a95b0f79931598412f961a250c18f0de3de2046-3e1ffc4181d03be6c2704264bf29460263070d63bf96a04a0ab957afb75125d6"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/sensory-scavenger-hunt/index.html",
+      "before": "1633a287accdb2f4e126d096612b538d0a4de64e44f36c61cc3a4a9d02f522e1",
+      "sha256": "9acef844cb97c7e887727cf3e834456ccd754ea6bfbaa87d963f54dd1655c9e5",
+      "bytes": 9256,
+      "kind": "bytes",
+      "patch": "1633a287accdb2f4e126d096612b538d0a4de64e44f36c61cc3a4a9d02f522e1-9acef844cb97c7e887727cf3e834456ccd754ea6bfbaa87d963f54dd1655c9e5"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/urban-sprawl-markham/index.html",
+      "before": "0ead76c9576c58c3447f737af608491ba40d5a8094961b776cb68aba74ad0c54",
+      "sha256": "5e5b2e59397f97c0d7f978b70bc90f7ed7d31fa0534580703dc76dd56ce60e95",
+      "bytes": 13500,
+      "kind": "bytes",
+      "patch": "0ead76c9576c58c3447f737af608491ba40d5a8094961b776cb68aba74ad0c54-5e5b2e59397f97c0d7f978b70bc90f7ed7d31fa0534580703dc76dd56ce60e95"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/water-as-commodity/index.html",
+      "before": "88b56cb5c11cbb3f6f0ce1695957bcd3ee51187f9ba42d427bb187c712e639bc",
+      "sha256": "c3a25516946d17090fab1aa834a1a4eb1703d3e35e11c312d580d35defd71295",
+      "bytes": 9634,
+      "kind": "bytes",
+      "patch": "88b56cb5c11cbb3f6f0ce1695957bcd3ee51187f9ba42d427bb187c712e639bc-c3a25516946d17090fab1aa834a1a4eb1703d3e35e11c312d580d35defd71295"
+    },
+    {
+      "path": "public/modules/cgc1w/sustainability-lens/what-is-fair/index.html",
+      "before": "d7bd351b2cd497dd8899652503a9d4a8c358ecf9030d42c44214c13d9430b36b",
+      "sha256": "52301c1c14eb917e450db20a7a8b882f6aa5ae05d4a4d916ae838fe3b2686f6d",
+      "bytes": 15112,
+      "kind": "bytes",
+      "patch": "d7bd351b2cd497dd8899652503a9d4a8c358ecf9030d42c44214c13d9430b36b-52301c1c14eb917e450db20a7a8b882f6aa5ae05d4a4d916ae838fe3b2686f6d"
+    },
+    {
+      "path": "public/modules/hub-search.js",
+      "before": "1b09d0fef83dc8febed5bc25411a3c3f818b8ffd1ffa5aeb02aeb0c1aaaba53a",
+      "sha256": "7497829457cf7c53e940f5ca2998d11aae0ef826eba83d9ba6320f4735ea00d9",
+      "bytes": 3966,
+      "kind": "bytes",
+      "patch": "1b09d0fef83dc8febed5bc25411a3c3f818b8ffd1ffa5aeb02aeb0c1aaaba53a-7497829457cf7c53e940f5ca2998d11aae0ef826eba83d9ba6320f4735ea00d9"
+    },
+    {
+      "path": "public/modules/hub.css",
+      "before": "e5a4caea172fa3b371823c92560d0a5b044934401a6869c7355b0072d6225328",
+      "sha256": "f7dac19db18961470865526659df77edc3a3442fb3794e2ca9711e1227a4596c",
+      "bytes": 9487,
+      "kind": "bytes",
+      "patch": "e5a4caea172fa3b371823c92560d0a5b044934401a6869c7355b0072d6225328-f7dac19db18961470865526659df77edc3a3442fb3794e2ca9711e1227a4596c"
+    },
+    {
+      "path": "public/modules/index.html",
+      "before": "3dd63210b29c7f97fec788c93f250bd2c80b45b6fa0b80f1333031efc8320474",
+      "sha256": "d866956424e99dba9a6cc237103021dbc6b8a80c0c84edb01731a94983b86b67",
+      "bytes": 212507,
+      "kind": "bytes",
+      "patch": "3dd63210b29c7f97fec788c93f250bd2c80b45b6fa0b80f1333031efc8320474-d866956424e99dba9a6cc237103021dbc6b8a80c0c84edb01731a94983b86b67"
+    },
+    {
+      "path": "public/site-release.json",
+      "before": "67205c1ca2b88d7c06e07ae71abf435e1583cf2d58843cb396743e0a9f983911",
+      "sha256": "baa05890b32ed1548361edbbdddbce4ff145b986bd6418c5a5841303ee894da3",
+      "bytes": 4690,
+      "kind": "bytes",
+      "patch": "67205c1ca2b88d7c06e07ae71abf435e1583cf2d58843cb396743e0a9f983911-baa05890b32ed1548361edbbdddbce4ff145b986bd6418c5a5841303ee894da3"
+    }
+  ]
+}

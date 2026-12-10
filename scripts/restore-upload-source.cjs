@@ -5,7 +5,11 @@ const crypto = require('node:crypto');
 const zlib = require('node:zlib');
 
 const root = path.resolve(__dirname, '..');
-const restoredPublic = require('./lib/restore-reviewed-public-release.cjs')(root);
+const courseRevisionPath = path.join(root, 'release/r105-course-revision/manifest.json');
+const courseRevision = fs.existsSync(courseRevisionPath)
+  ? JSON.parse(fs.readFileSync(courseRevisionPath, 'utf8')) : null;
+const successorHashes = new Map(courseRevision?.files.map(file => [file.path, file.sha256]) || []);
+const restoredPublic = require('./lib/restore-reviewed-public-release.cjs')(root, successorHashes);
 if (restoredPublic) console.log('Restored '+restoredPublic+' reviewed public release files.');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'SOURCE_RESTORE_MANIFEST.json'), 'utf8'));
 const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -75,3 +79,12 @@ while (pending.length) {
   pending = unresolved;
 }
 console.log(`Restored ${restored} source files; existing local edits were retained.`);
+
+if (courseRevision) {
+  const { spawnSync } = require('node:child_process');
+  const run = spawnSync(process.execPath, [
+    path.join(__dirname, 'run-python.js'), 'scripts/apply-r105-course-revision.py',
+  ], { cwd: root, stdio: 'inherit' });
+  if (run.error) throw run.error;
+  if (run.status !== 0) throw new Error('The reviewed course revision could not be restored');
+}
