@@ -1,35 +1,35 @@
 {
   "version": 1,
-  "release": "seminar-schools-r105-course-revision-2026-12-10.1",
+  "release": "seminar-schools-r105-course-revision-2026-12-10.2",
   "parts": [
     {
       "file": "payload-01.base64",
-      "sha256": "5f5c0d80a00b274c26462b65139e47baf5470b91215c3e12699e737db5416dbc",
+      "sha256": "3583dbdb0264bf57ef9f3a455b6a3f14c13035a5d73c78ef52390c83d689a2d5",
       "bytes": 360000
     },
     {
       "file": "payload-02.base64",
-      "sha256": "763051389cd640b9a3db0bde779a8d27f7d7506a88478b46fa9b4899c0bdc546",
+      "sha256": "9b5895efc07d5ee3e573ca5f434a0bd0d1cc937ede916bf2c3cd6ccedfeb0d6a",
       "bytes": 360000
     },
     {
       "file": "payload-03.base64",
-      "sha256": "1f7d661e88c17477456157f5eadf373b94e4af0be718a27b8e3b10f28daa2f49",
+      "sha256": "11c58fd29df130db185b18b8c5951770eb5cc65b3cd35b79c8104c533649ac95",
       "bytes": 360000
     },
     {
       "file": "payload-04.base64",
-      "sha256": "9168a5468f8664681730deec9c6891a99e18134633b5ada9ff2306a225810aad",
+      "sha256": "77a4ef1d83827b4f792f93061bfdbdf123a5d4315233c92396413dbbb0b90f91",
       "bytes": 360000
     },
     {
       "file": "payload-05.base64",
-      "sha256": "88d74501c3e9522a7db7abb68259f30494b4dc680532a6ac5731965eb431339e",
-      "bytes": 76269
+      "sha256": "3976210c544e75681e1d5e6d032fabb8f91e0719fe382802aa3c975907b0d357",
+      "bytes": 76461
     }
   ],
-  "payload_bytes": 2825847,
-  "payload_sha256": "c94c7b0740b570862eb3b99cf2095c20ce12abb53c36a7c068022ebd5ff49171",
+  "payload_bytes": 2826011,
+  "payload_sha256": "690b0f3b082bb654b9a40e3b00bbce53a0fbeb0e3860775ba2497f558651b70a",
   "files": [
     {
       "path": "PDF_QR_RELEASE_MANIFEST.json",
@@ -42,26 +42,26 @@
     {
       "path": "PUBLIC_FILES_SHA256.json",
       "before": "e66becaeff95d29dd9cd0fc219c988cd28408c9b01293879c4ec1898aeddf0df",
-      "sha256": "4796fcfa14cfa1cd596960f2a7e7072289c43223e131b1b2b189ce0aede90ad0",
+      "sha256": "cc035a1f8058b8962a7cb1b0cee5c20401a26a99535e3e544a462499e92eafaf",
       "bytes": 2918151,
       "kind": "bytes",
-      "patch": "e66becaeff95d29dd9cd0fc219c988cd28408c9b01293879c4ec1898aeddf0df-4796fcfa14cfa1cd596960f2a7e7072289c43223e131b1b2b189ce0aede90ad0"
+      "patch": "e66becaeff95d29dd9cd0fc219c988cd28408c9b01293879c4ec1898aeddf0df-cc035a1f8058b8962a7cb1b0cee5c20401a26a99535e3e544a462499e92eafaf"
     },
     {
       "path": "data/public-cgc1w.json",
       "before": "806456c5af86cd6081e067b0e0d08170514cdc9f684131999b7300747e1b7488",
-      "sha256": "bce74933c9c052defe1c88222044c1ef01da30c831ae63a144e444b66e070e8c",
+      "sha256": "8cc18724baa27d80c65cb7d4d25ee142df58391bc59be6d35262753f1726a51c",
       "bytes": 39651,
       "kind": "bytes",
-      "patch": "806456c5af86cd6081e067b0e0d08170514cdc9f684131999b7300747e1b7488-bce74933c9c052defe1c88222044c1ef01da30c831ae63a144e444b66e070e8c"
+      "patch": "806456c5af86cd6081e067b0e0d08170514cdc9f684131999b7300747e1b7488-8cc18724baa27d80c65cb7d4d25ee142df58391bc59be6d35262753f1726a51c"
     },
     {
       "path": "data/public-student-modules.json",
       "before": "d60be15abc6f8d8744a99a07bc5e568bfb7392d40af090514b67866003c12015",
-      "sha256": "e0e95625ed1ce03997684f9d6410dfd2729a2438e1b7198b7aa6936bc7351dc9",
+      "sha256": "e0b2ba877317cbcf4ab325d33a3ecc5fe1a37646ec45c846aeab5aaa6411f9af",
       "bytes": 296612,
       "kind": "bytes",
-      "patch": "d60be15abc6f8d8744a99a07bc5e568bfb7392d40af090514b67866003c12015-e0e95625ed1ce03997684f9d6410dfd2729a2438e1b7198b7aa6936bc7351dc9"
+      "patch": "d60be15abc6f8d8744a99a07bc5e568bfb7392d40af090514b67866003c12015-e0b2ba877317cbcf4ab325d33a3ecc5fe1a37646ec45c846aeab5aaa6411f9af"
     },
     {
       "path": "modules/cgc1w/001/index.html",
@@ -706,10 +706,10 @@
     {
       "path": "modules/cgc1w/index.html",
       "before": "decff34e00bce0ace19170be73cf0d02959ed055e4470f4f6d1353e83dd689d7",
-      "sha256": "d09fad2d407439477babb92d7499994078be664626966a09b6146135536ff932",
-      "bytes": 41709,
+      "sha256": "d8c3b8ea9e10f16ff002ef3326b14a0fa48bd17ac6443a758b592ed683de4fcd",
+      "bytes": 41724,
       "kind": "bytes",
-      "patch": "decff34e00bce0ace19170be73cf0d02959ed055e4470f4f6d1353e83dd689d7-d09fad2d407439477babb92d7499994078be664626966a09b6146135536ff932"
+      "patch": "decff34e00bce0ace19170be73cf0d02959ed055e4470f4f6d1353e83dd689d7-d8c3b8ea9e10f16ff002ef3326b14a0fa48bd17ac6443a758b592ed683de4fcd"
     },
     {
       "path": "modules/cgc1w/lessons/asylum-and-international-protection/index.html",
@@ -898,10 +898,10 @@
     {
       "path": "modules/cgc1w/lessons/index.html",
       "before": "c52dc86113b45a0ecc07135a289e084670394a99b5788413a4841a48e24c491d",
-      "sha256": "dee49549da788d2ca2c941917989c128a28d3c439ce3afb372c33e65d3b3848c",
-      "bytes": 16240,
+      "sha256": "fe21464efcb2008e40d6684b6576cbb983c443c3667c885637ae47991a1f8752",
+      "bytes": 16255,
       "kind": "bytes",
-      "patch": "c52dc86113b45a0ecc07135a289e084670394a99b5788413a4841a48e24c491d-dee49549da788d2ca2c941917989c128a28d3c439ce3afb372c33e65d3b3848c"
+      "patch": "c52dc86113b45a0ecc07135a289e084670394a99b5788413a4841a48e24c491d-fe21464efcb2008e40d6684b6576cbb983c443c3667c885637ae47991a1f8752"
     },
     {
       "path": "modules/cgc1w/lessons/india-china-and-malaya-migration/index.html",
@@ -1202,10 +1202,10 @@
     {
       "path": "modules/cgc1w/sustainability-lens/index.html",
       "before": "8f7f70f3db61a3ea3500e8a919251a5ff332b395be8bb817b89d7f4c9a0e7ad1",
-      "sha256": "4d5a82d00c67b43df17fc4e9a0d8c4b95495c731022c49beb172148412736ade",
-      "bytes": 15941,
+      "sha256": "029b3a8ff8e7005ceef1389732b12b9f5909bd8b48c32c5bb83a415c05567401",
+      "bytes": 15956,
       "kind": "bytes",
-      "patch": "8f7f70f3db61a3ea3500e8a919251a5ff332b395be8bb817b89d7f4c9a0e7ad1-4d5a82d00c67b43df17fc4e9a0d8c4b95495c731022c49beb172148412736ade"
+      "patch": "8f7f70f3db61a3ea3500e8a919251a5ff332b395be8bb817b89d7f4c9a0e7ad1-029b3a8ff8e7005ceef1389732b12b9f5909bd8b48c32c5bb83a415c05567401"
     },
     {
       "path": "modules/cgc1w/sustainability-lens/listening-and-facilitation/index.html",
@@ -1378,10 +1378,10 @@
     {
       "path": "modules/index.html",
       "before": "d0e11d8f57303df26e17d12a3fc343abee49bb8060856f4e6005d68b73781469",
-      "sha256": "e3695299afaaa53e6db88e4752d531d1dacf8f35fdd128b40d184bfacead2f2f",
-      "bytes": 211985,
+      "sha256": "fbfe365261c9bcd5d5e468cbb082512c819d0b5820b488c0bf74cf7afb8d6012",
+      "bytes": 212000,
       "kind": "bytes",
-      "patch": "d0e11d8f57303df26e17d12a3fc343abee49bb8060856f4e6005d68b73781469-e3695299afaaa53e6db88e4752d531d1dacf8f35fdd128b40d184bfacead2f2f"
+      "patch": "d0e11d8f57303df26e17d12a3fc343abee49bb8060856f4e6005d68b73781469-fbfe365261c9bcd5d5e468cbb082512c819d0b5820b488c0bf74cf7afb8d6012"
     },
     {
       "path": "public/modules/cgc1w/001/index.html",
@@ -2026,10 +2026,10 @@
     {
       "path": "public/modules/cgc1w/index.html",
       "before": "0b7be50c7fbf67456b6eba556713fb14527d24b0250eb0f28656620fcc8dda74",
-      "sha256": "18643ae61b21e3b84fb0d6ac7e44f55b6340fe791ecc4642ab7a769060530711",
-      "bytes": 42246,
+      "sha256": "9500430266071d30d2deb5df96554f801a64c0d39bf28c209d0ca0783ab24765",
+      "bytes": 42261,
       "kind": "bytes",
-      "patch": "0b7be50c7fbf67456b6eba556713fb14527d24b0250eb0f28656620fcc8dda74-18643ae61b21e3b84fb0d6ac7e44f55b6340fe791ecc4642ab7a769060530711"
+      "patch": "0b7be50c7fbf67456b6eba556713fb14527d24b0250eb0f28656620fcc8dda74-9500430266071d30d2deb5df96554f801a64c0d39bf28c209d0ca0783ab24765"
     },
     {
       "path": "public/modules/cgc1w/lessons/asylum-and-international-protection/index.html",
@@ -2218,10 +2218,10 @@
     {
       "path": "public/modules/cgc1w/lessons/index.html",
       "before": "901275329ec769a42faab8a1c4e4781e85702f5ff677abbe3e4ffecd6c6d364d",
-      "sha256": "849c76279bdd80f5e80d248232fe1cd3867f51e77e260c9c2468adf9026cef12",
-      "bytes": 16791,
+      "sha256": "5d44e10ee209f5f7817215a4ff4ba79028bcfd1e3802d4e0e1776e0151bf7d30",
+      "bytes": 16806,
       "kind": "bytes",
-      "patch": "901275329ec769a42faab8a1c4e4781e85702f5ff677abbe3e4ffecd6c6d364d-849c76279bdd80f5e80d248232fe1cd3867f51e77e260c9c2468adf9026cef12"
+      "patch": "901275329ec769a42faab8a1c4e4781e85702f5ff677abbe3e4ffecd6c6d364d-5d44e10ee209f5f7817215a4ff4ba79028bcfd1e3802d4e0e1776e0151bf7d30"
     },
     {
       "path": "public/modules/cgc1w/lessons/india-china-and-malaya-migration/index.html",
@@ -2522,10 +2522,10 @@
     {
       "path": "public/modules/cgc1w/sustainability-lens/index.html",
       "before": "7b94225d3b934ae157ec97979693ef8ef32fe6b0bbdd436cb8954fbcd9ebab2e",
-      "sha256": "9d18bbf0e03ef2759e57e5eff6c339c36a23b78dd4884a6d8d16fae53bda9285",
-      "bytes": 16478,
+      "sha256": "c5ba7ad8a7736190c057897a9ebb97eedaf047abb21ed1df7915f7d94e11d0bc",
+      "bytes": 16493,
       "kind": "bytes",
-      "patch": "7b94225d3b934ae157ec97979693ef8ef32fe6b0bbdd436cb8954fbcd9ebab2e-9d18bbf0e03ef2759e57e5eff6c339c36a23b78dd4884a6d8d16fae53bda9285"
+      "patch": "7b94225d3b934ae157ec97979693ef8ef32fe6b0bbdd436cb8954fbcd9ebab2e-c5ba7ad8a7736190c057897a9ebb97eedaf047abb21ed1df7915f7d94e11d0bc"
     },
     {
       "path": "public/modules/cgc1w/sustainability-lens/listening-and-facilitation/index.html",
@@ -2698,18 +2698,18 @@
     {
       "path": "public/modules/index.html",
       "before": "3dd63210b29c7f97fec788c93f250bd2c80b45b6fa0b80f1333031efc8320474",
-      "sha256": "31d1624268ab46077cca65392e0ad2b530e0c801921f51c70c4e8d41cc0041f7",
-      "bytes": 212527,
+      "sha256": "95c0cd0e95ac4eb6a5a44033440130cebabb6ea8bc4aa7b06a507e4eff3a2b70",
+      "bytes": 212542,
       "kind": "bytes",
-      "patch": "3dd63210b29c7f97fec788c93f250bd2c80b45b6fa0b80f1333031efc8320474-31d1624268ab46077cca65392e0ad2b530e0c801921f51c70c4e8d41cc0041f7"
+      "patch": "3dd63210b29c7f97fec788c93f250bd2c80b45b6fa0b80f1333031efc8320474-95c0cd0e95ac4eb6a5a44033440130cebabb6ea8bc4aa7b06a507e4eff3a2b70"
     },
     {
       "path": "public/site-release.json",
       "before": "67205c1ca2b88d7c06e07ae71abf435e1583cf2d58843cb396743e0a9f983911",
-      "sha256": "f4e827f4553483a39d44ae4f65fe8154bc051212112bac2df406c872383870cd",
+      "sha256": "63528696724c5c656650245e4119c1203e8f4907248ab6a35de6516991f11fe4",
       "bytes": 4692,
       "kind": "bytes",
-      "patch": "67205c1ca2b88d7c06e07ae71abf435e1583cf2d58843cb396743e0a9f983911-f4e827f4553483a39d44ae4f65fe8154bc051212112bac2df406c872383870cd"
+      "patch": "67205c1ca2b88d7c06e07ae71abf435e1583cf2d58843cb396743e0a9f983911-63528696724c5c656650245e4119c1203e8f4907248ab6a35de6516991f11fe4"
     }
   ]
 }
