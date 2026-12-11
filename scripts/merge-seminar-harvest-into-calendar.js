@@ -188,6 +188,9 @@ for (const incomingRaw of preparedHarvest) {
         id: canonicalId,
         identity_key: old.identity_key || incoming.identity_key,
         identity_aliases: [...new Set([...storedAliases(old), ...storedAliases(incoming)])],
+        ...((old.legacy_ids || incoming.legacy_ids) ? {
+          legacy_ids: [...new Set([...(old.legacy_ids || []), ...(incoming.legacy_ids || [])])],
+        } : {}),
         previous_dates: [...new Set(previousDates)].slice(-12),
         lifecycle_status: rescheduled ? 'rescheduled' : (incoming.lifecycle_status || old.lifecycle_status || 'active'),
         secondary_types: [...new Set([...(old.secondary_types || []), ...(incoming.secondary_types || [])])]
