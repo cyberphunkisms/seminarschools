@@ -19,11 +19,18 @@ for(const row of reviewed.files){
  assert(!rows.has(row.path),'A scoped course path shadows the baseline');
  rows.set(row.path,row);
 }
+const releaseManifests = new Map();
+for (const name of ['r105-site-synthesis','r105-project-branches','r105-ap-study-activities']) {
+ const manifest = path.join(root,'release',name,'manifest.json');
+ if (fs.existsSync(manifest)) releaseManifests.set(name,JSON.parse(fs.readFileSync(manifest,'utf8')));
+}
 const studentManifest = path.join(root,'data/public-student-modules.json');
 if (fs.existsSync(studentManifest)) {
  const publicRoot = path.join(root,'public');
  const {verifyPublicStudentModules} = require('./lib/public-student-modules.cjs');
- const studentNames = verifyPublicStudentModules(root,publicRoot);
+ const galleryUpdates = releaseManifests.get('r105-ap-study-activities')?.files ?? [];
+ const updatedPaths = new Set(galleryUpdates.map(row=>row.path));
+ const studentNames = verifyPublicStudentModules(root,publicRoot,galleryUpdates);
  const {public_files: hashes} = JSON.parse(fs.readFileSync(studentManifest,'utf8'));
  for (const name of studentNames) {
   const relative = 'public/modules/'+name;
@@ -32,14 +39,13 @@ if (fs.existsSync(studentManifest)) {
    continue;
   }
   assert(!rows.has(relative),'A reviewed student path shadows the baseline: '+name);
+  // The release chain below carries the gallery's predecessor and current bytes.
+  if (updatedPaths.has(relative)) continue;
   rows.set(relative,{path:relative,bytes:fs.statSync(path.join(root,relative)).size,sha256:hashes[name]});
  }
 }
 const releaseFiles=new Map();
-for (const name of ['r105-site-synthesis','r105-project-branches', 'r105-ap-study-activities']) {
- const manifest=path.join(root,'release',name,'manifest.json');
- if (!fs.existsSync(manifest)) continue;
- const synthesis=JSON.parse(fs.readFileSync(manifest,'utf8'));
+for (const [name,synthesis] of releaseManifests) {
  assert.equal(synthesis.version,1,'Unknown release format: '+name);
  const reviewedPaths=new Set();
  for (const row of synthesis.files) {

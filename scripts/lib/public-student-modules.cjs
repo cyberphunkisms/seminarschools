@@ -7,6 +7,7 @@ const {withPageEpigraph,epigraphPageKind} = require('./page-epigraphs.mjs');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const safeName = name => /^(?:[a-z0-9][a-z0-9._-]*\/)*[a-z0-9][a-z0-9._-]*$/i.test(name);
 const privateName = /(?:^|\/)(?:teacher[^/]*|drafts?[^/]*|answer[-_]?keys?[^/]*|private[^/]*)($|\/)/i;
+const approvedGalleryName = /^aparthistory\/gallery\/(?:index\.html|gallery\.(?:css|js)|works\.js|additional-works\.js|learning\.js)$/;
 const approvedSharedNames = new Set([
   'index.html','hub.css','hub-search.js','pilot.css','pilot-notes.js','video-lessons/index.html',
   'assets/video-lessons.css','assets/video-lessons.js','assets/export-brand.js','assets/note-files.js','assets/google-docs.js',
@@ -22,7 +23,7 @@ const approvedRanNames = new Set([
   'english/ran/index.html','english/ran/lesson.pdf','english/ran/worksheet.pdf',
 ]);
 function approvedRole(name, modules, aliases) {
-  if (/^aparthistory\/gallery\/(?:index\.html|gallery\.(?:css|js)|works\.js|additional-works\.js)$/.test(name)) return true;
+  if (approvedGalleryName.test(name)) return true;
   if (/^(?:english|esl|media|geography|history|art|economics|law|philosophy|politics|science|sociology)\/index\.html$/.test(name)) return true;
   if (/^assets\/(?:learning-library-[0-9a-f]{12}\.(?:css|js)|study-layout-[0-9a-f]{12}\.css)$/.test(name)) return true;
   if (name==='225/index.html' || name==='geography/physical-geography/index.html') return true;
@@ -63,8 +64,18 @@ function verifyTree(moduleRoot, expected, bytesForPath) {
   visit(moduleRoot,'',parents);
   assert.equal(seen.size,Object.keys(expected).length,'A reviewed student module file is missing');
 }
-function verifyPublicStudentModules(root,publicRoot=null) {
+function verifyPublicStudentModules(root,publicRoot=null,galleryUpdates=[]) {
   const {version,modules,files,aliases,public_files: publicFiles} = listing(root);
+  for (const row of galleryUpdates) {
+    const match = /^(public\/)?modules\/(.+)$/.exec(row.path);
+    assert(match && approvedGalleryName.test(match[2]), 'Unapproved gallery update: '+row.path);
+    const inventory = match[1] ? publicFiles : files;
+    const name = match[2];
+    assert(inventory, 'Missing student inventory for '+row.path);
+    const previous = Object.hasOwn(inventory,name) ? inventory[name] : null;
+    assert.equal(previous,row.before,'Student gallery predecessor differs: '+row.path);
+    inventory[name] = row.sha256;
+  }
   assert(version===1 && Array.isArray(modules) && modules.length===new Set(modules).size
     && modules.every(id=>Number.isInteger(id)&&id>0&&id<=224),'Invalid student module review inventory');
   const routeMap = JSON.parse(fs.readFileSync(path.join(root,'UPDATE_SOURCES/MODULE_TIMELINE_R30/private-modules/timeline/route-map.json'),'utf8'));
