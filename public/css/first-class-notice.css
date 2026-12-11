@@ -60,16 +60,20 @@
 }
 .home-first-class-dismiss:focus-visible { outline-offset: -.42rem; }
 @media (min-width: 73rem) {
-  .home:has(.home-opening > .business-card + .web-section) .home-navigation { position: relative; }
-  .home:has(.home-opening > .business-card + .web-section) .home-first-class {
-    position: absolute;
-    inset: calc(100% + .85rem) 0 auto auto;
-    margin: 0;
+  .home-navigation:has(> .home-first-class:not([hidden])) {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) minmax(15rem, 21rem);
+    gap: .6rem clamp(.9rem, 2vw, 1.75rem);
   }
-  .home:has(.home-first-class:not([hidden])) .home-opening > .business-card + .web-section .section-heading {
-    min-block-size: 8.2rem;
-    padding-inline-end: 16.3rem;
+  .home-navigation > .home-first-class {
+    width: 100%;
+    padding: .55rem 2.85rem .42rem .8rem;
+    margin-block: .23rem;
   }
+  .home-navigation > .home-first-class h2 { font-size: 1.08rem; }
+  .home-navigation > .home-first-class p { margin-top: .25rem; }
+  .home-navigation > .home-first-class p:has(a) { display: inline; margin-inline-start: .45rem; }
+  .home-navigation .home-first-class a { min-height: 1.65rem; }
 }
 @media (min-width: 45.01rem) and (max-width: 69rem) {
   .home-navigation:has(> .home-first-class:not([hidden])) {

@@ -86,9 +86,34 @@ html.dark body.home {
   background: radial-gradient(ellipse at 62% 31%, #4d362e 0%, #232c22 41%, #17231b 77%);
   display: grid;
   grid-template-columns: minmax(17rem, .34fr) minmax(0, 1fr);
+  grid-template-areas: "intro bookworm" "intro projects";
+  grid-template-rows: auto 1fr;
   align-items: start;
-  gap: clamp(1.4rem, 3.8vw, 4.25rem);
+  gap: clamp(1.15rem, 2vw, 2rem) clamp(1.4rem, 3.8vw, 4.25rem);
   padding: clamp(2rem, 6vh, 5rem) max(calc((100% - var(--home-width)) / 2), 1rem) clamp(1.5rem, 4vw, 3rem);
+}
+.home-opening > .business-card { grid-area: intro; }
+.home-opening > .bb-home-start {
+  grid-area: bookworm;
+  min-width: 0;
+  margin: 0;
+}
+.home-opening > .web-section { grid-area: projects; }
+.home .bb-home-start nav a { color: var(--home-hero-soft); }
+.home .bb-home-start a.home-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.35rem;
+  padding: .35rem .65rem;
+  color: #1b261e;
+  background: var(--home-hero-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.home .bb-home-start a.home-primary:hover { text-decoration: underline; }
+.home .bb-home-start a:focus-visible {
+  outline: 2px solid var(--home-hero-ink);
+  outline-offset: 3px;
 }
 .home .business-card {
   display: block;
@@ -309,7 +334,12 @@ html.dark body.home {
 .home-project-catalogue i { color: var(--accent); font-style: normal; }
 .home-project-catalogue a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 1050px) {
-  .home-opening { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .home-opening {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "bookworm" "projects";
+    grid-template-rows: auto;
+    gap: 2rem;
+  }
   .home .business-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, .78fr);

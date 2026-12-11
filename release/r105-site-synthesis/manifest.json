@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "release": "r105-home-and-ap-art-history",
+  "parent": "c55c1e7748f780cf89ce09fdf238e821e62de944",
+  "inputs": [
+    {
+      "name": "SeminarSchools-Full-R105-Part-1-of-2.zip",
+      "sha256": "217a38e3f3b56027f8635d9b51a45046fd48100e3e3e8a004bb63fa2b250272a"
+    },
+    {
+      "name": "SeminarSchools-Full-R105-Part-2-of-2.zip",
+      "sha256": "9970a27465f7c454e0cadbb32894b3dfd40b259c393b63f8d980cfad89275df0"
+    },
+    {
+      "name": "ap-colour-deploy.tar.gz",
+      "sha256": "29d35e414908d0ebc74a2b96087ef14c4eec8b8b488a2825d104729e3155b188"
+    }
+  ],
+  "files": [
+    {
+      "path": "aparthistory/entrance.css",
+      "before": null,
+      "sha256": "6b5c340a1da70bd6bfcbf85cb418874bfa2a725b048677d376bb1a6f6f03b598",
+      "bytes": 3179
+    },
+    {
+      "path": "aparthistory/index.html",
+      "before": null,
+      "sha256": "e66c3eb356fabedfadc73a1129aa9180ba15b0baee56e304584164cd326021a3",
+      "bytes": 1690
+    },
+    {
+      "path": "css/first-class-notice.css",
+      "before": "9fce29af502e0fd975d564c31c96a3d875f38155aa1a8acd0691c51c3f5784ff",
+      "sha256": "3b96f8572c7c55d30c09801ef25efd1dd2a5e9e3475ca8dff24e677755bade99",
+      "bytes": 3557
+    },
+    {
+      "path": "css/seminar-schools-home.css",
+      "before": "b7d1c0d8d6477b2795946c6477fa6ae33a5eee9d7d08f12a652d5f0491744e9c",
+      "sha256": "af5f954d20ea166af2302204c5e06421a353454a3d3e805454f48553defa78c3",
+      "bytes": 16778
+    },
+    {
+      "path": "data/public-student-modules.json",
+      "before": "5516c9e59158cf39ec525e603daed687b3d0a40daf187992dc176877125e7abb",
+      "sha256": "fb5a6e00b9586bf7b54d4f2044c16d14af1b81a37f5de2eab4799d85ae2cd9ed",
+      "bytes": 302766
+    },
+    {
+      "path": "index.html",
+      "before": "112f9cc7c9bc7268512ba493baf274592754bb9cad95ff87dbd843bcbcc8e9d8",
+      "sha256": "4fc0a3dd339798c6464d54f8e141a33a49582c64a0bdc2832982635dacc5c318",
+      "bytes": 83121
+    },
+    {
+      "path": "modules/aparthistory/gallery/additional-works.js",
+      "before": null,
+      "sha256": "44f11fcb5936917878dafb05f8d84d510977d4b670afdd286b00b3b4cf39d545",
+      "bytes": 589721
+    },
+    {
+      "path": "modules/aparthistory/gallery/gallery.css",
+      "before": null,
+      "sha256": "3511ffe2a6cbcf760d4bf037a44e8b762d25123830a61ae5ae7b2debb66a058f",
+      "bytes": 13314
+    },
+    {
+      "path": "modules/aparthistory/gallery/gallery.js",
+      "before": null,
+      "sha256": "7df9043f58b0f63419db703564f55827031aeff04f223bc8bb84e2b4dff7846c",
+      "bytes": 18266
+    },
+    {
+      "path": "modules/aparthistory/gallery/index.html",
+      "before": null,
+      "sha256": "57693ae02467a4776daab73332c3279a3e158eff6514b3468887aa6ab3a3c6fd",
+      "bytes": 6833
+    },
+    {
+      "path": "modules/aparthistory/gallery/works.js",
+      "before": null,
+      "sha256": "61f4f39c347144e376f0f58dd4be3ebbdb7a4b27286f422899ee3e3c6e0a45fa",
+      "bytes": 392787
+    },
+    {
+      "path": "modules/art/index.html",
+      "before": "8798dada4cc0c0620717aa03533b0af80b81d063907b315d5dce993f2ff9cad4",
+      "sha256": "81ef991999aed0740f9a3c9a91d3149fac0578f6ebd62e934aed4a7aa0792fc7",
+      "bytes": 7077
+    },
+    {
+      "path": "public/aparthistory/entrance.css",
+      "before": null,
+      "sha256": "6b5c340a1da70bd6bfcbf85cb418874bfa2a725b048677d376bb1a6f6f03b598",
+      "bytes": 3179
+    },
+    {
+      "path": "public/aparthistory/index.html",
+      "before": null,
+      "sha256": "ca3bb25bfc56cb035881269940a73810f89f40968d1b474a8f819d30aa66307d",
+      "bytes": 2277
+    },
+    {
+      "path": "public/css/first-class-notice.css",
+      "before": "9fce29af502e0fd975d564c31c96a3d875f38155aa1a8acd0691c51c3f5784ff",
+      "sha256": "3b96f8572c7c55d30c09801ef25efd1dd2a5e9e3475ca8dff24e677755bade99",
+      "bytes": 3557
+    },
+    {
+      "path": "public/css/seminar-schools-home.css",
+      "before": "b7d1c0d8d6477b2795946c6477fa6ae33a5eee9d7d08f12a652d5f0491744e9c",
+      "sha256": "af5f954d20ea166af2302204c5e06421a353454a3d3e805454f48553defa78c3",
+      "bytes": 16778
+    },
+    {
+      "path": "public/index.html",
+      "before": "6ae6d37a58ec1add292d221ce7d0dfaf00b7a234259220e2c087ad94c9989928",
+      "sha256": "b2c839245ea9600a328d80aaaba8263bbb5969a262f29803cd7c18d6fbe15670",
+      "bytes": 83635
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/additional-works.js",
+      "before": null,
+      "sha256": "44f11fcb5936917878dafb05f8d84d510977d4b670afdd286b00b3b4cf39d545",
+      "bytes": 589721
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/gallery.css",
+      "before": null,
+      "sha256": "3511ffe2a6cbcf760d4bf037a44e8b762d25123830a61ae5ae7b2debb66a058f",
+      "bytes": 13314
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/gallery.js",
+      "before": null,
+      "sha256": "7df9043f58b0f63419db703564f55827031aeff04f223bc8bb84e2b4dff7846c",
+      "bytes": 18266
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/index.html",
+      "before": null,
+      "sha256": "bca77c8dfe0ed3f2df25c9176fa0d6332d27c6fefb2ce3b0dff6cb65a3e9fd75",
+      "bytes": 7400
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/works.js",
+      "before": null,
+      "sha256": "61f4f39c347144e376f0f58dd4be3ebbdb7a4b27286f422899ee3e3c6e0a45fa",
+      "bytes": 392787
+    },
+    {
+      "path": "public/modules/art/index.html",
+      "before": "8798dada4cc0c0620717aa03533b0af80b81d063907b315d5dce993f2ff9cad4",
+      "sha256": "81ef991999aed0740f9a3c9a91d3149fac0578f6ebd62e934aed4a7aa0792fc7",
+      "bytes": 7077
+    },
+    {
+      "path": "public/sitemap.xml",
+      "before": "cc3fc1d88e57974045dffa44ed878ae5f83716e424ae079c9c9537d59fb46be9",
+      "sha256": "9190f7939dfb95645a2a25bf586df2c5a0edbb587d664a5443ae1c251aaac45f",
+      "bytes": 357260
+    },
+    {
+      "path": "sitemap.xml",
+      "before": "86b61e8bf3172f1105cb026400c70c5fd3f98ca04f821cb434c273360356ea83",
+      "sha256": "e324b9993c7d22f235a92fb738fdddeb0e2b3d9dc042a89661a97a56f2e54846",
+      "bytes": 332016
+    }
+  ]
+}

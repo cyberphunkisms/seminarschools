@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<script src="/js/theme-init.js?v=20260723-steady"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Study the AP Art History 250 and explore a global collection of artworks in chronological order.">
+  <title>AP Art History Gallery | Seminar Schools</title>
+  <link rel="canonical" href="https://seminarschools.com/modules/aparthistory/gallery/">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="works.js" defer></script>
+  <script src="additional-works.js" defer></script>
+  <script src="gallery.js" defer></script>
+<link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
+<link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
+</head>
+<body data-route-type="resource-catalog" data-geometry="indra-web" data-indra-intensity="0.135" data-indra-fade-source="route-register" data-geometry-role="relation movement" data-geometry-key="/modules/aparthistory/gallery/" data-geometry-seed="bf4bae156152b5aa" data-geometry-register="standard" data-geometry-profile="dual-field" data-geometry-motion-preset="overview" data-front-facing="general-audience">
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <h1><span>AP Art History</span> Gallery</h1>
+      <div class="header-actions">
+        <div class="order-control">
+          <label for="reading-order">Order</label>
+          <span class="select-wrap">
+            <select id="reading-order">
+              <option value="chronology">Chronological</option>
+              <option value="ap">AP number</option>
+              <option value="study">Top 20 first</option>
+            </select>
+          </span>
+        </div>
+        <a class="button memory-link" href="#memorize">AP 250</a>
+        <button id="browse-button" class="button" type="button">Browse works</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell gallery" aria-label="AP Art History gallery">
+    <section class="viewer" aria-label="Artwork viewer">
+      <nav class="viewer-toolbar" aria-label="Work navigation">
+        <button id="previous" class="button" type="button" disabled>Previous</button>
+        <p id="position" class="position" aria-live="polite">1 of 1,050</p>
+        <button id="next" class="button button-primary" type="button">Next</button>
+      </nav>
+
+      <figure class="artwork">
+        <div class="stage-frame">
+          <div class="zoom-toolbar" role="group" aria-label="Image zoom">
+            <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+            <output id="zoom-level" aria-live="polite" aria-label="Zoom relative to fit">100%</output>
+            <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in" disabled>+</button>
+            <button id="zoom-fit" type="button" title="Fit the image in the viewer" disabled>Fit</button>
+          </div>
+          <div id="stage" class="stage" role="region" aria-label="Zoomable artwork image" aria-busy="true">
+            <p class="image-status" id="image-status" role="status">Loading artwork…</p>
+          </div>
+        </div>
+        <figcaption class="image-caption">
+          <div>
+            <div id="view-label"></div>
+            <div id="image-credit" class="image-credit"></div>
+          </div>
+          <a id="open-image" href="#" target="_blank" rel="noopener noreferrer" hidden>Open image</a>
+        </figcaption>
+        <div id="views" class="views" role="group" aria-label="Views of this work" hidden></div>
+      </figure>
+    </section>
+
+    <article class="notes" aria-labelledby="art-title">
+      <div class="unit-line">
+        <p id="unit-name" class="unit-name"></p>
+        <span id="art-number" class="art-number"></span>
+      </div>
+      <h2 id="art-title">Loading the gallery…</h2>
+      <dl class="identifiers">
+        <div><dt>Maker or culture</dt><dd id="creator"></dd></div>
+        <div><dt>Date</dt><dd id="art-date"></dd></div>
+        <div><dt>Medium</dt><dd id="medium"></dd></div>
+        <div hidden id="work-culture-row"><dt>Culture or place</dt><dd id="work-culture"></dd></div>
+        <div hidden id="work-period-row"><dt>Period</dt><dd id="work-period"></dd></div>
+      </dl>
+      <section class="note-section" id="visual-section" aria-labelledby="visual-heading">
+        <h3 id="visual-heading">What to notice</h3>
+        <p id="visual-note"></p>
+      </section>
+      <section class="note-section" id="context-section" aria-labelledby="context-heading">
+        <h3 id="context-heading">Context</h3>
+        <p id="context-note"></p>
+      </section>
+      <section class="note-section priority" id="priority-note" hidden aria-labelledby="priority-heading">
+        <h3 id="priority-heading">Top 20 study note</h3>
+        <p id="priority-text"></p>
+      </section>
+      <details class="sources">
+        <summary>Sources and image credit</summary>
+        <ul id="source-list"></ul>
+      </details>
+    </article>
+  </main>
+
+  <section class="shell memorize" id="memorize" aria-labelledby="memorize-title">
+    <div class="memorize-intro">
+      <h2 id="memorize-title">AP 250 to memorize</h2>
+      <p>Open a work to see its AP number, visual notes and context. The titles below follow College Board order.</p>
+    </div>
+    <div id="ap-units" class="ap-units"></div>
+    <p class="date-order-note">Chronological order uses the beginning of each stated date range. Some dates are approximate.</p>
+  </section>
+
+  <dialog id="browse-dialog" class="browse-dialog" aria-labelledby="browse-heading">
+    <div class="dialog-head">
+      <h2 id="browse-heading">Browse works</h2>
+      <button id="close-browser" class="button" type="button">Close</button>
+    </div>
+    <div class="browse-controls">
+      <label>
+        Search by title, artist or AP number
+        <input id="browse-query" type="search" autocomplete="off" />
+      </label>
+      <label>
+        Unit
+        <span class="select-wrap">
+          <select id="browse-unit"><option value="">All works</option></select>
+        </span>
+      </label>
+    </div>
+    <p id="results-count" class="results-count" aria-live="polite"></p>
+    <ol id="browse-results" class="browse-results"></ol>
+  </dialog>
+
+  <footer class="shell gallery-colophon">
+    <a href="/aparthistory/">AP Art History</a>
+    <a href="/modules/art/">Art lessons</a>
+    <a href="https://apcentral.collegeboard.org/courses/ap-art-history">College Board AP Art History</a>
+    <a href="/">Seminar Schools</a>
+  </footer>
+  <noscript><p class="shell">Enable JavaScript to use the artwork viewer.</p></noscript>
+<script src="/js/mandala.js?v=sha256-89805d143332" defer></script>
+<script src="/js/indra.js?v=sha256-89805d143332" defer></script>
+</body>
+</html>

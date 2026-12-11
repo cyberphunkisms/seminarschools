@@ -59,6 +59,10 @@ def install():
     if manifest['version'] != 1 or not 0 < manifest['payload_bytes'] < 28_000_000:
         raise ValueError('Unknown subject library patch')
     operations = checked_sections(manifest)
+    successor = ROOT / 'release/r105-site-synthesis/manifest.json'
+    successor_hashes = {
+        entry['path']: entry['sha256'] for entry in json.loads(successor.read_bytes())['files']
+    } if successor.is_file() else {}
     pending = []
     seen = set()
     for row in manifest['files']:
@@ -70,7 +74,7 @@ def install():
         is_file=path.is_file()
         original=path.read_bytes() if is_file else b''
         before=digest(original) if is_file else None
-        if before == row['sha256']:
+        if before == row['sha256'] or (before is not None and before == successor_hashes.get(name)):
             continue
         if before != row['before']:
             raise ValueError('Subject release predecessor differs: ' + name)

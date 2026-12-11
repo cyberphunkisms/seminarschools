@@ -1,0 +1,507 @@
+(() => {
+  'use strict';
+
+  const byId = id => document.getElementById(id);
+  const data = globalThis.AP_ART_HISTORY;
+  const initialStatus = byId('image-status');
+
+  if (!data?.works?.length) {
+    initialStatus.textContent = 'The artwork list could not load. Refresh the page to try again.';
+    byId('stage').setAttribute('aria-busy', 'false');
+    byId('next').disabled = true;
+    return;
+  }
+
+  const {works: apWorks, units, studyOrder} = data;
+  const expansion = globalThis.AP_ART_HISTORY_EXPANSION;
+  const works = [...apWorks, ...(expansion?.works ?? [])];
+  const apIds = apWorks.map(work => work.id);
+  const requiredIds = new Set(apIds);
+  const worksById = new Map(works.map(work => [work.id, work]));
+  const modes = {
+    chronology: expansion?.chronology ?? apIds,
+    ap: apIds,
+    study: [...studyOrder, ...apIds.filter(id => !studyOrder.includes(id))]
+  };
+  const stage = byId('stage');
+  const status = initialStatus;
+  const viewList = byId('views');
+  const previous = byId('previous');
+  const next = byId('next');
+  const orderControl = byId('reading-order');
+  const browseDialog = byId('browse-dialog');
+  const browseQuery = byId('browse-query');
+  const browseUnit = byId('browse-unit');
+  const browseResults = byId('browse-results');
+  const zoomIn = byId('zoom-in');
+  const zoomOut = byId('zoom-out');
+  const zoomFit = byId('zoom-fit');
+  const activePointers = new Map();
+  const maxZoom = 6;
+  const precision = .0001;
+
+  const initialParams = new URLSearchParams(location.search);
+  const requestedMode = initialParams.get('order');
+  let mode = Object.hasOwn(modes, requestedMode) ? requestedMode : 'chronology';
+  let order = modes[mode];
+  const requestedID = Number(initialParams.get('work'));
+  let currentID = order.includes(requestedID) ? requestedID : order[0];
+  let viewIndex = 0;
+  let requestVersion = 0;
+  let renderedImage = null;
+  let imageWidth = 0;
+  let imageHeight = 0;
+  let fittedWidth = 0;
+  let fittedHeight = 0;
+  let zoom = 1;
+  let panX = 0;
+  let panY = 0;
+
+  function setText(id, value) {
+    byId(id).textContent = value;
+  }
+
+  function syncUrl() {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('work', String(currentID));
+      if (mode === 'chronology') url.searchParams.delete('order');
+      else url.searchParams.set('order', mode);
+      history.replaceState(null, '', url);
+    } catch {
+      // The gallery still works when an embedding surface locks the URL.
+    }
+  }
+
+  function safeExternalAnchor(url, label) {
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.textContent = label;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    return anchor;
+  }
+
+  function renderSources(work) {
+    const sourceList = byId('source-list');
+    const fragment = document.createDocumentFragment();
+
+    for (const source of work.sources) {
+      const li = document.createElement('li');
+      li.append(safeExternalAnchor(source.url, source.label));
+      fragment.append(li);
+    }
+
+    if (!work.sources.some(source => source.url === work.imageSource)) {
+      const imageSource = document.createElement('li');
+      imageSource.append(safeExternalAnchor(work.imageSource, 'Image set and photograph credits'));
+      fragment.append(imageSource);
+    }
+    sourceList.replaceChildren(fragment);
+  }
+
+  function currentWork() {
+    return worksById.get(currentID);
+  }
+
+  function renderWork() {
+    const work = currentWork();
+    const isRequired = requiredIds.has(work.id);
+    document.documentElement.toggleAttribute('data-ap-required', isRequired);
+    const index = order.indexOf(currentID);
+    orderControl.value = mode;
+    previous.disabled = index === 0;
+    next.disabled = index === order.length - 1;
+    setText('position', String(index + 1) + ' of ' + String(order.length));
+    const unit = isRequired ? units[work.unit - 1] : null;
+    setText('unit-name', unit ? 'Unit ' + work.unit + ' · ' + unit.title : work.institution);
+    setText('art-number', isRequired ? 'AP #' + work.id : 'Collection work');
+    setText('art-title', work.title);
+    setText('creator', work.creator);
+    setText('art-date', work.date);
+    setText('medium', work.medium);
+    for (const [id, value] of [['culture', work.culture], ['period', work.period]]) {
+      byId('work-' + id + '-row').hidden = !value;
+      setText('work-' + id, value ?? '');
+    }
+    byId('visual-section').hidden = !work.visual;
+    byId('context-section').hidden = !work.context;
+    setText('visual-note', work.visual ?? '');
+    setText('context-note', work.context ?? '');
+
+    const priority = byId('priority-note');
+    priority.hidden = !work.priority;
+    if (work.priority) {
+      setText('priority-heading', 'Top 20 · study rank ' + work.priority.rank);
+      setText('priority-text', work.priority.note);
+    }
+
+    document.title = work.title + ' | AP Art History Gallery';
+    renderSources(work);
+    renderViewChoices(work);
+    loadView(work);
+    syncUrl();
+  }
+
+  function changeWork(id) {
+    if (!worksById.has(id) || id === currentID) return;
+    currentID = id;
+    viewIndex = 0;
+    renderWork();
+  }
+
+  function moveWork(step) {
+    const id = order[order.indexOf(currentID) + step];
+    if (id) changeWork(id);
+  }
+
+  function renderViewChoices(work) {
+    viewList.replaceChildren();
+    viewList.hidden = work.views.length <= 1;
+    if (viewList.hidden) return;
+
+    const buttons = document.createDocumentFragment();
+    work.views.forEach((view, index) => {
+      const button = document.createElement('button');
+      const thumb = document.createElement('img');
+      const label = document.createElement('span');
+      button.type = 'button';
+      button.className = 'view-option';
+      button.setAttribute('aria-pressed', String(index === viewIndex));
+      button.setAttribute('aria-label', 'View ' + (index + 1) + ' · ' + view.label);
+      button.title = view.label;
+      thumb.alt = '';
+      thumb.loading = 'lazy';
+      thumb.decoding = 'async';
+      thumb.referrerPolicy = 'no-referrer';
+      thumb.src = view.url;
+      label.textContent = 'View ' + (index + 1);
+      button.append(thumb, label);
+      button.addEventListener('click', () => selectView(index));
+      buttons.append(button);
+    });
+    viewList.append(buttons);
+  }
+
+  function selectView(index) {
+    const work = currentWork();
+    if (!work.views[index] || index === viewIndex) return;
+    viewIndex = index;
+    [...viewList.children].forEach((button, n) => {
+      button.setAttribute('aria-pressed', String(n === viewIndex));
+    });
+    loadView(work);
+  }
+
+  function loadView(work) {
+    const view = work.views[viewIndex];
+    const version = ++requestVersion;
+    renderedImage?.remove();
+    renderedImage = null;
+    activePointers.clear();
+    stage.classList.remove('is-panning');
+    imageWidth = 0;
+    imageHeight = 0;
+    fittedWidth = 0;
+    fittedHeight = 0;
+    zoom = 1;
+    panX = 0;
+    panY = 0;
+    paintTransform();
+
+    setText('view-label', view.label);
+    setText('image-credit', view.credit === view.label ? '' : view.credit);
+    const sourceImage = byId('open-image');
+    sourceImage.href = view.url;
+    sourceImage.hidden = false;
+
+    status.hidden = false;
+    status.textContent = 'Loading artwork…';
+    stage.setAttribute('aria-busy', 'true');
+
+    const photo = document.createElement('img');
+    photo.className = 'art-image';
+    photo.alt = view.alt ?? (view.label.toLowerCase() === work.title.toLowerCase()
+      ? work.title
+      : work.title + ' — ' + view.label);
+    photo.draggable = false;
+    photo.decoding = 'async';
+    photo.referrerPolicy = 'no-referrer';
+
+    photo.addEventListener('load', () => {
+      if (version !== requestVersion) return;
+      imageWidth = photo.naturalWidth;
+      imageHeight = photo.naturalHeight;
+      renderedImage = photo;
+      stage.append(photo);
+      resizeImage();
+      status.hidden = true;
+      stage.setAttribute('aria-busy', 'false');
+      warmNextImage();
+    });
+
+    photo.addEventListener('error', () => {
+      if (version !== requestVersion) return;
+      stage.setAttribute('aria-busy', 'false');
+      const workLink = safeExternalAnchor(work.imageSource, 'Open this artwork at the image source');
+      status.replaceChildren(document.createTextNode('The image source could not load this view.'), document.createElement('br'), workLink);
+      paintTransform();
+    });
+
+    photo.src = view.url;
+  }
+
+  function warmNextImage() {
+    const position = order.indexOf(currentID);
+    const upcoming = worksById.get(order[position + 1]);
+    if (!upcoming) return;
+    const upcomingId = upcoming.id;
+
+    const preload = () => {
+      if (order[order.indexOf(currentID) + 1] !== upcomingId) return;
+      const image = new Image();
+      image.referrerPolicy = 'no-referrer';
+      image.src = upcoming.views[0].url;
+    };
+
+    if ('requestIdleCallback' in window) requestIdleCallback(preload, {timeout: 350});
+    else setTimeout(preload, 160);
+  }
+
+  function resizeImage() {
+    if (!renderedImage || !imageWidth || !imageHeight) return;
+    const availableWidth = Math.max(stage.clientWidth - 32, 1);
+    const availableHeight = Math.max(stage.clientHeight - 28, 1);
+    const fit = Math.min(availableWidth / imageWidth, availableHeight / imageHeight);
+    fittedWidth = imageWidth * fit;
+    fittedHeight = imageHeight * fit;
+    renderedImage.style.width = fittedWidth + 'px';
+    renderedImage.style.height = fittedHeight + 'px';
+    paintTransform();
+  }
+
+  function clamp(n, limit) {
+    return Math.max(-limit, Math.min(limit, n));
+  }
+
+  function paintTransform() {
+    const limitX = Math.max(0, (fittedWidth * zoom - stage.clientWidth) / 2);
+    const limitY = Math.max(0, (fittedHeight * zoom - stage.clientHeight) / 2);
+    panX = clamp(panX, limitX);
+    panY = clamp(panY, limitY);
+
+    if (renderedImage) {
+      renderedImage.style.transform = 'translate(-50%, -50%) translate('
+        + panX + 'px, ' + panY + 'px) scale(' + zoom + ')';
+    }
+
+    stage.classList.toggle('is-zoomed', zoom > 1 + precision);
+    setText('zoom-level', Math.round(zoom * 100) + '%');
+    zoomIn.disabled = !renderedImage || zoom >= maxZoom - precision;
+    zoomOut.disabled = !renderedImage || zoom <= 1 + precision;
+    zoomFit.disabled = !renderedImage || zoom <= 1 + precision;
+  }
+
+  function scaleTo(nextZoom, clientX, clientY) {
+    if (!renderedImage) return;
+    const limit = Math.min(maxZoom, Math.max(1, nextZoom));
+    const bounds = stage.getBoundingClientRect();
+    const anchorX = clientX === undefined ? 0 : clientX - bounds.left - bounds.width / 2;
+    const anchorY = clientY === undefined ? 0 : clientY - bounds.top - bounds.height / 2;
+    const ratio = limit / zoom;
+    panX = anchorX - (anchorX - panX) * ratio;
+    panY = anchorY - (anchorY - panY) * ratio;
+    zoom = limit;
+    paintTransform();
+  }
+
+  function fitImage() {
+    zoom = 1;
+    panX = 0;
+    panY = 0;
+    paintTransform();
+  }
+
+  function pairGeometry(points) {
+    const [one, two] = points;
+    return {
+      x: (one.x + two.x) / 2,
+      y: (one.y + two.y) / 2,
+      distance: Math.hypot(one.x - two.x, one.y - two.y)
+    };
+  }
+
+  stage.addEventListener('pointerdown', event => {
+    if (!renderedImage || event.button !== 0 || activePointers.size >= 2) return;
+    activePointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+    stage.setPointerCapture(event.pointerId);
+    if (zoom > 1) stage.classList.add('is-panning');
+  });
+
+  stage.addEventListener('pointermove', event => {
+    const lastPoint = activePointers.get(event.pointerId);
+    if (!lastPoint) return;
+    const oldPair = activePointers.size === 2 ? pairGeometry(activePointers.values()) : null;
+    activePointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+
+    if (oldPair?.distance > 4) {
+      const newPair = pairGeometry(activePointers.values());
+      panX += newPair.x - oldPair.x;
+      panY += newPair.y - oldPair.y;
+      scaleTo(zoom * newPair.distance / oldPair.distance, newPair.x, newPair.y);
+    } else if (zoom > 1) {
+      panX += event.clientX - lastPoint.x;
+      panY += event.clientY - lastPoint.y;
+      paintTransform();
+    }
+  });
+
+  function clearPointer(event) {
+    activePointers.delete(event.pointerId);
+    if (!activePointers.size) stage.classList.remove('is-panning');
+  }
+
+  stage.addEventListener('pointerup', clearPointer);
+  stage.addEventListener('pointercancel', clearPointer);
+  stage.addEventListener('lostpointercapture', clearPointer);
+  stage.addEventListener('wheel', event => {
+    if (!renderedImage || !event.deltaY) return;
+    event.preventDefault();
+    const multiplier = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1;
+    const direction = Math.max(-120, Math.min(120, event.deltaY * multiplier));
+    scaleTo(zoom * Math.exp(-direction * .0025), event.clientX, event.clientY);
+  }, {passive: false});
+  stage.addEventListener('dblclick', event => {
+    if (!renderedImage) return;
+    if (zoom > 1) fitImage();
+    else scaleTo(2, event.clientX, event.clientY);
+  });
+
+  new ResizeObserver(resizeImage).observe(stage);
+  zoomIn.addEventListener('click', () => scaleTo(zoom * 1.35));
+  zoomOut.addEventListener('click', () => scaleTo(zoom / 1.35));
+  zoomFit.addEventListener('click', fitImage);
+  previous.addEventListener('click', () => moveWork(-1));
+  next.addEventListener('click', () => moveWork(1));
+
+  orderControl.addEventListener('change', () => {
+    mode = orderControl.value;
+    order = modes[mode];
+    currentID = order[0];
+    viewIndex = 0;
+    renderWork();
+  });
+
+  function normalise(value) {
+    return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+  }
+
+  function showMatches() {
+    const query = normalise(browseQuery.value);
+    const exactID = query.match(/^(?:ap\s*)?#?\s*0*(\d+)$/i);
+    const unitFilter = Number(browseUnit.value) || null;
+    const words = query.split(/\s+/).filter(Boolean);
+    const matches = order.map(id => worksById.get(id)).filter(work => {
+      if (unitFilter && work.unit !== unitFilter) return false;
+      if (exactID) return Boolean(work.unit) && work.id === Number(exactID[1]);
+      const unit = units[work.unit - 1];
+      const index = normalise([work.title, work.creator, work.date, work.medium, unit?.title, work.culture, work.institution, work.group].join(' '));
+      return words.every(word => index.includes(word));
+    });
+
+    const entries = document.createDocumentFragment();
+    setText('results-count', matches.length ? matches.length + (matches.length === 1 ? ' work' : ' works') : 'No works found.');
+
+    for (const work of matches) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      const number = document.createElement('span');
+      const content = document.createElement('span');
+      const title = document.createElement('strong');
+      const attribution = document.createElement('small');
+
+      button.type = 'button';
+      button.className = 'browse-item';
+      if (work.id === currentID) button.setAttribute('aria-current', 'true');
+      number.className = 'browse-id';
+      number.textContent = work.unit ? '#' + work.id : 'Collection';
+      content.className = 'browse-text';
+      title.textContent = work.title;
+      attribution.textContent = work.creator + ' · ' + work.date;
+      content.append(title, attribution);
+      button.append(number, content);
+      button.addEventListener('click', () => {
+        browseDialog.close();
+        changeWork(work.id);
+        document.querySelector('.viewer-toolbar').scrollIntoView({block: 'nearest'});
+      });
+      item.append(button);
+      entries.append(item);
+    }
+
+    browseResults.replaceChildren(entries);
+    browseResults.scrollTop = 0;
+  }
+
+  function renderMemorizationSet() {
+    const destination = byId('ap-units');
+    const fragment = document.createDocumentFragment();
+    for (const unit of units) {
+      const block = document.createElement('details');
+      const title = document.createElement('summary');
+      const list = document.createElement('ul');
+      const entries = apWorks.filter(work => work.unit === unit.id);
+      block.open = unit.id === 1;
+      title.textContent = unit.title + ' · ' + entries.length;
+      for (const work of entries) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = '?work=' + work.id;
+        link.textContent = '#' + work.id + ' ' + work.title;
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          changeWork(work.id);
+          previous.closest('nav').scrollIntoView({block: 'nearest'});
+          (previous.disabled ? next : previous).focus({preventScroll: true});
+        });
+        item.append(link);
+        list.append(item);
+      }
+      block.append(title, list);
+      fragment.append(block);
+    }
+    destination.replaceChildren(fragment);
+  }
+
+  units.forEach(unit => {
+    const choice = document.createElement('option');
+    choice.value = unit.id;
+    choice.textContent = 'Unit ' + unit.id + ' · ' + unit.title;
+    browseUnit.append(choice);
+  });
+
+  byId('browse-button').addEventListener('click', () => {
+    showMatches();
+    browseDialog.showModal();
+    browseQuery.focus();
+  });
+  byId('close-browser').addEventListener('click', () => browseDialog.close());
+  browseQuery.addEventListener('input', showMatches);
+  browseUnit.addEventListener('change', showMatches);
+
+  document.addEventListener('keydown', event => {
+    if (browseDialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    if (event.key === 'ArrowLeft') moveWork(-1);
+    else if (event.key === 'ArrowRight') moveWork(1);
+    else if (event.key === '+' || event.key === '=') scaleTo(zoom * 1.35);
+    else if (event.key === '-' || event.key === '−') scaleTo(zoom / 1.35);
+    else if (event.key === '0') fitImage();
+    else return;
+    event.preventDefault();
+  });
+
+  renderMemorizationSet();
+  renderWork();
+})();

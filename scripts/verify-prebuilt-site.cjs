@@ -35,6 +35,27 @@ if (fs.existsSync(studentManifest)) {
   rows.set(relative,{path:relative,bytes:fs.statSync(path.join(root,relative)).size,sha256:hashes[name]});
  }
 }
+const synthesisPath=path.join(root,'release/r105-site-synthesis/manifest.json');
+if (fs.existsSync(synthesisPath)) {
+ const synthesis=JSON.parse(fs.readFileSync(synthesisPath,'utf8'));
+ assert.equal(synthesis.version,1,'Unknown site synthesis format');
+ const reviewedPaths=new Set();
+ for (const row of synthesis.files) {
+  assert(typeof row.path==='string' && !row.path.split('/').some(x=>x==='..'||x==='.'||!x)
+    && !row.path.includes('\\') && !reviewedPaths.has(row.path),'Unsafe site synthesis path');
+  reviewedPaths.add(row.path);
+  const file=path.join(root,row.path);
+  assert(fs.lstatSync(file).isFile(),'Site synthesis member is not a regular file: '+row.path);
+  const bytes=fs.readFileSync(file);
+  assert.equal(bytes.length,row.bytes,'Site synthesis byte count: '+row.path);
+  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),row.sha256,'Site synthesis hash: '+row.path);
+  if (!row.path.startsWith('public/')) continue;
+  const before=rows.get(row.path);
+  if (before?.sha256===row.sha256 && before.bytes===row.bytes) continue;
+  assert.equal(before?.sha256??null,row.before,'Site synthesis predecessor differs: '+row.path);
+  rows.set(row.path,row);
+ }
+}
 const m={files:[...rows.values()],count:rows.size,total_bytes:[...rows.values()].reduce((sum,row)=>sum+row.bytes,0)};
 assert(Array.isArray(m.files)&&m.files.length===m.count,'Public inventory count differs');
 assert.deepEqual(require('./lib/preserved-public-downloads').verifyPreservedDownloads(root,path.join(root,'public')),[], 'Preserved downloads must remain available');
