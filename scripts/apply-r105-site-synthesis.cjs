@@ -27,7 +27,7 @@ function sitemapLinks(xml) {
   return xml.replace('</urlset>', entries.join('') + '</urlset>').trimEnd() + '\n';
 }
 
-function applySiteSynthesis(root) {
+function applySiteSynthesis(root, successorHashes = new Map()) {
   const manifest = path.join(root, 'release/r105-site-synthesis/manifest.json');
   if (!fs.existsSync(manifest)) return;
   const plan = new Map(JSON.parse(fs.readFileSync(manifest, 'utf8')).files.map(row => [row.path, row]));
@@ -43,7 +43,8 @@ function applySiteSynthesis(root) {
     assert(record && fs.lstatSync(file).isFile(), 'Site synthesis file missing: ' + name);
     const current = fs.readFileSync(file);
     const hash = digest(current);
-    if (hash === record.sha256) continue;
+    if (hash === record.sha256 ||
+        (hash !== record.before && successorHashes.get(name)?.has(hash))) continue;
     assert.equal(hash, record.before, 'Site synthesis predecessor differs: ' + name);
     const updated = Buffer.from(transform(current.toString('utf8')));
     assert.equal(updated.length, record.bytes, 'Site synthesis size differs: ' + name);

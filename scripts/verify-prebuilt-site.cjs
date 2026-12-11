@@ -35,26 +35,34 @@ if (fs.existsSync(studentManifest)) {
   rows.set(relative,{path:relative,bytes:fs.statSync(path.join(root,relative)).size,sha256:hashes[name]});
  }
 }
-const synthesisPath=path.join(root,'release/r105-site-synthesis/manifest.json');
-if (fs.existsSync(synthesisPath)) {
- const synthesis=JSON.parse(fs.readFileSync(synthesisPath,'utf8'));
- assert.equal(synthesis.version,1,'Unknown site synthesis format');
+const releaseFiles=new Map();
+for (const name of ['r105-site-synthesis','r105-project-branches']) {
+ const manifest=path.join(root,'release',name,'manifest.json');
+ if (!fs.existsSync(manifest)) continue;
+ const synthesis=JSON.parse(fs.readFileSync(manifest,'utf8'));
+ assert.equal(synthesis.version,1,'Unknown release format: '+name);
  const reviewedPaths=new Set();
  for (const row of synthesis.files) {
   assert(typeof row.path==='string' && !row.path.split('/').some(x=>x==='..'||x==='.'||!x)
-    && !row.path.includes('\\') && !reviewedPaths.has(row.path),'Unsafe site synthesis path');
+    && !row.path.includes('\\') && !reviewedPaths.has(row.path),'Unsafe release path');
   reviewedPaths.add(row.path);
-  const file=path.join(root,row.path);
-  assert(fs.lstatSync(file).isFile(),'Site synthesis member is not a regular file: '+row.path);
-  const bytes=fs.readFileSync(file);
-  assert.equal(bytes.length,row.bytes,'Site synthesis byte count: '+row.path);
-  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),row.sha256,'Site synthesis hash: '+row.path);
+  const predecessor=releaseFiles.get(row.path);
+  if (predecessor) assert.equal(predecessor.sha256,row.before,'Release predecessor differs: '+row.path);
+  releaseFiles.set(row.path,row);
   if (!row.path.startsWith('public/')) continue;
   const before=rows.get(row.path);
   if (before?.sha256===row.sha256 && before.bytes===row.bytes) continue;
-  assert.equal(before?.sha256??null,row.before,'Site synthesis predecessor differs: '+row.path);
+  assert.equal(before?.sha256??null,row.before,'Public release predecessor differs: '+row.path);
   rows.set(row.path,row);
  }
+}
+for (const row of releaseFiles.values()) {
+ if (row.path.startsWith('public/')) continue;
+ const file=path.join(root,row.path);
+ assert(fs.lstatSync(file).isFile(),'Release member is not a regular file: '+row.path);
+ const bytes=fs.readFileSync(file);
+ assert.equal(bytes.length,row.bytes,'Release byte count: '+row.path);
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),row.sha256,'Release hash: '+row.path);
 }
 const m={files:[...rows.values()],count:rows.size,total_bytes:[...rows.values()].reduce((sum,row)=>sum+row.bytes,0)};
 assert(Array.isArray(m.files)&&m.files.length===m.count,'Public inventory count differs');

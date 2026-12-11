@@ -6,6 +6,8 @@ const path = require('node:path');
 const {SITEWIDE_KEYBOARD_VERSION} = require('./lib/sitewide-keyboard-version');
 const {HTML_ROUTE_ROOTS} = require('./lib/source-html-inventory');
 const {buildHomeWeb} = require('./lib/homepage-web-data');
+const {publicLessonProjects} = require('./lib/public-lesson-projects');
+const {renderSiteNavigation, branchStylesheet} = require('./lib/project-branch-markup');
 
 const root = path.resolve(__dirname, '..');
 const sourceDirectory = path.join(root, 'data', 'project-catalogue');
@@ -25,12 +27,13 @@ const sections = [
 const facetsPath = path.join(root, 'data', 'project-catalogue-facets.json');
 const states = new Set(['available', 'reference', 'trial', 'in-development']);
 // These catalogue entries open the class access form served by the tutoring function.
-const classEntrances = new Set(['/modules/', '/moduletimeline/']);
+const classEntrances = new Set(['/moduletimeline/']);
+const publicStudyRoute = /^\/(?:aparthistory\/|modules\/(?:[a-z0-9-]+\/|aparthistory\/gallery\/)?)$/;
 const shortcutGroups = {
   index: {
     title: 'Start with a task',
     links: [
-      {label: 'Find classroom materials', href: '/teacherresources/'},
+      {label: 'Find lessons by subject', href: '/modules/'},
       {label: 'Choose a game', href: '/games/'},
       {label: 'Read an essay', href: '/projects/books/public-reading/'},
       {label: 'Look up a Polymyth term', href: '/polymyth/concordance/'},
@@ -40,6 +43,7 @@ const shortcutGroups = {
   teaching: {
     title: 'Classroom shortcuts',
     links: [
+      {label: 'Browse public lessons by subject', href: '/modules/'},
       {label: 'Find grammar and ESL materials', href: '/teacherresources/ela/ela-inst-esl/'},
       {label: 'Print the classroom rubric (A3 PDF)', href: '/projects/assets/assessment/seminar-schools-comprehensive-rubric.pdf'},
       {label: 'Prepare for IELTS', href: '/teacherresources/ieltsrubric/'},
@@ -51,6 +55,22 @@ const shortcutGroups = {
     links: [
       {label: 'Read We Increased the Fire Risk', href: '/polymyth/devilsdiary/10/'},
       {label: 'Read notes on Toronto lectures', href: '/marginalia/'},
+    ],
+  },
+  games: {
+    title: 'Choose how to play',
+    links: [
+      {label: 'Make a Bookworm Burrows character', href: '/bbinvite/'},
+      {label: 'Find a classroom game', href: '/games/'},
+      {label: 'Run a historical simulation', href: '/dominusmundi/'},
+    ],
+  },
+  programmes: {
+    title: 'Find a programme or event',
+    links: [
+      {label: 'See upcoming seminars', href: '/agora/#schedule'},
+      {label: 'Browse the Polymythcal calendar', href: '/polymythcal/'},
+      {label: 'Request a free tutoring trial', href: '/leizu/#free-trial'},
     ],
   },
   research: {
@@ -96,7 +116,8 @@ function checkLink(href) {
   }
   const pathname = decodeURIComponent(href.split(/[?#]/, 1)[0]);
   if (pathname.split('/').some(part => part.startsWith('.')) ||
-      (pathname !== '/' && !classEntrances.has(pathname) && !HTML_ROUTE_ROOTS.includes(pathname.split('/')[1]))) {
+      (pathname !== '/' && !classEntrances.has(pathname) && !publicStudyRoute.test(pathname)
+        && !HTML_ROUTE_ROOTS.includes(pathname.split('/')[1]))) {
     throw new Error(`Private or invalid catalogue path: ${href}`);
   }
 }
@@ -109,13 +130,17 @@ function readCatalogue() {
     const filename = path.join(sourceDirectory, `${section.id}.json`);
     const records = JSON.parse(fs.readFileSync(filename, 'utf8'));
     if (!Array.isArray(records) || !records.length) throw new Error(`Empty ${section.title} catalogue`);
+    if (section.id === 'teaching') {
+      const { subjects } = JSON.parse(fs.readFileSync(path.join(root, 'data/student-library.json'), 'utf8'));
+      records.push(...publicLessonProjects(subjects));
+    }
     const entries = records.map(record => {
       if (!slug.test(record.id) || ids.has(record.id)) throw new Error(`Invalid or duplicate project ID: ${record.id}`);
       ids.add(record.id);
       const title = textField(record.title, `title for ${record.id}`);
       const summary = textField(record.summary, `summary for ${record.id}`);
       const parentRecord = record.parentId ? records.find(item => item.id === record.parentId) : null;
-      if (record.parentId && (!parentRecord || parentRecord.id === record.id || parentRecord.parentId)) {
+      if (record.parentId && (!parentRecord || parentRecord.id === record.id)) {
         throw new Error(`Invalid parent project for ${record.id}`);
       }
       const parent = parentRecord ? {
@@ -139,7 +164,7 @@ function readCatalogue() {
         throw new Error(`Invalid catalogue filters for ${record.id}`);
       }
       return {...record, title, summary, page, parent, details, links, audiences, type, typeLabel: facets.types[type],
-        keywords: keywords.map(word => textField(word, `search keyword for ${record.id}`))};
+        keywords: [...keywords, ...record.keywords || []].map(word => textField(word, `search keyword for ${record.id}`))};
 
     });
     return {...section, page: `${base}${section.id}/`, entries};
@@ -221,7 +246,7 @@ function row(entry, level = 3) {
   const parent = entry.parent ? `<p class="catalogue-parent">In <a href="${escape(entry.parent.page)}">${escape(entry.parent.title)}</a></p>` : '';
   return `<li class="catalogue-row${entry.parent ? ' catalogue-child' : ''}"${entry.parentId ? ` data-parent-project="${escape(entry.parentId)}"` : ''} data-project-row data-audiences="${entry.audiences.join(' ')}" data-resource-type="${entry.type}" data-search-aliases="${escape(entry.keywords.join(' '))}">
     <div class="catalogue-row-title">${parent}<${heading} class="catalogue-item-title"><a href="${escape(entry.page)}">${escape(entry.title)}</a></${heading}><p class="catalogue-resource-type">${escape(entry.typeLabel)}</p></div>
-    <div class="catalogue-row-body">${comingSoon(entry)}<p>${escape(entry.summary)}</p>${entry.path ? links(entry.links) : ''}</div>
+    <div class="catalogue-row-body">${entry.access ? `<p class="catalogue-status">${escape(entry.access)}</p>` : ''}${comingSoon(entry)}<p>${escape(entry.summary)}</p>${entry.path ? links(entry.links) : ''}</div>
   </li>`;
 }
 
@@ -231,7 +256,7 @@ function searchForm(facets) {
   ).join('');
   return `<form id="catalogue-search" class="catalogue-search" role="search" aria-label="Search the project catalogue" data-project-search hidden>
     <div class="catalogue-search-fields">
-      <label for="project-query">Find a project<input type="search" id="project-query" name="q" autocomplete="off" placeholder="Try grammar, Bookworm, or seminars"></label>
+      <label for="project-query">Find a project<input type="search" id="project-query" name="q" autocomplete="off" placeholder="Try AP Art History, grammar, or Bookworm"></label>
       <label for="project-audience">Audience<select id="project-audience" name="audience"><option value="">All audiences</option>${options(facets.audiences)}</select></label>
       <label for="project-type">Resource type<select id="project-type" name="type"><option value="">All resource types</option>${options(facets.types)}</select></label>
     </div>
@@ -260,7 +285,11 @@ function sectionEntries(section) {
   if (section.id !== 'teaching') {
     return `<section aria-label="${escape(section.title)} projects"><ul class="catalogue-list">${section.entries.map(entry => row(entry, 2)).join('')}</ul></section>`;
   }
-  const groups = teachingGroups.map(([id, title, entries]) => ({id, title, entries: new Set(entries)}));
+  const lessonIds = section.entries.filter(entry => entry.lesson).map(entry => entry.id);
+  const groups = [
+    ['lessons-by-subject', 'Lessons by subject', lessonIds],
+    ...teachingGroups,
+  ].map(([id, title, entries]) => ({id, title, entries: new Set(entries)}));
   const assigned = new Set(groups.flatMap(group => [...group.entries]));
   const additionalEntries = section.entries.filter(entry => !assigned.has(entry.id));
   return `<nav class="catalogue-topics" aria-label="Teaching topics">${groups.map(group =>
@@ -289,10 +318,12 @@ ${marker}
   <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
   <link rel="stylesheet" href="/css/alive.css">
   <link rel="stylesheet" href="/css/project-catalogue.css">
+  ${type === 'CollectionPage' ? branchStylesheet(root) : ''}
   <script type="application/ld+json">${metadata}</script>
 </head>
 <body class="project-catalogue-page" data-route-type="resource-catalog" data-front-facing="general-audience">
   <a class="catalogue-skip" href="#main-content">Skip to content</a>
+  ${type === 'CollectionPage' ? renderSiteNavigation(route) : ''}
   <main id="main-content" class="catalogue">
     <div class="catalogue-masthead">
       <nav class="catalogue-trail" aria-label="Breadcrumb"><a href="/">Seminar Schools</a>${trail}</nav>
@@ -321,28 +352,44 @@ function writePage(route, html) {
   fs.writeFileSync(filename, html);
 }
 
-function refreshHomeWeb(catalogue = readCatalogue().catalogue) {
-  const filename = path.join(root, 'index.html');
-  const source = fs.readFileSync(filename, 'utf8');
-  if (!source.includes('id="home-web-data"')) return;
-  const data = buildHomeWeb(catalogue, teachingGroups);
+function renderHomeData(source, data) {
   const serialized = JSON.stringify(data).replace(/</g, '\\u003c');
   const byId = new Map(data.nodes.map(node => [node.id,node]));
   function fallback(id) {
     const node = byId.get(id);
     const label = escape(node.label);
     return node.children.length
-      ? `<li><details><summary>${label}</summary>${node.href ? `<a href="${escape(node.href)}">Open ${label}</a>` : ''}<ul>${node.children.map(fallback).join('')}</ul></details></li>`
-      : `<li><a href="${escape(node.href)}">${label}</a></li>`;
+      ? `<li><details><summary>${label}</summary>${node.href ? `<a href="${escape(node.href)}">Visit ${label}</a>` : ''}<ul>${node.children.map(fallback).join('')}</ul></details></li>`
+      : `<li><a href="${escape(node.href)}">${label}</a>${node.access ? ` <small>${escape(node.access)}</small>` : ''}</li>`;
   }
   const fallbackHtml = `<nav class="noscript-list" aria-label="Project categories without JavaScript"><ul>${byId.get(data.root).children.map(fallback).join('')}</ul></nav>`;
   let next = source.replace(/(<script type="application\/json" id="home-web-data">)[\s\S]*?(<\/script>)/, (_,open,close)=>open+serialized+close);
   next = next.replace(/<!-- HOME_WEB_FALLBACK_START -->[\s\S]*?<!-- HOME_WEB_FALLBACK_END -->/,
     '<!-- HOME_WEB_FALLBACK_START -->'+fallbackHtml+'<!-- HOME_WEB_FALLBACK_END -->');
-  const version = require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'js/homepage-web.js'))).digest('hex').slice(0,12);
-  next = next.replace(/\/js\/homepage-web\.js(?:\?[^"']*)?/, '/js/homepage-web.js?v=sha256-'+version);
+  return next;
+}
+
+function getHomeData(catalogue = readCatalogue().catalogue) {
+  return buildHomeWeb(catalogue, teachingGroups);
+}
+
+function refreshHomeWeb(catalogue = readCatalogue().catalogue) {
+  const filename = path.join(root, 'index.html');
+  const source = fs.readFileSync(filename, 'utf8');
+  if (!source.includes('id="home-web-data"')) return;
+  const data = getHomeData(catalogue);
+  const next = renderHomeData(source, data);
   if (source !== next) fs.writeFileSync(filename,next);
   return data;
+}
+
+function hubContent(catalogue, facets, section) {
+  if (!section) {
+    return `${searchForm(facets)}${shortcuts(shortcutGroups.index)}
+      ${catalogue.map(item => indexSection(item)).join('\n')}`;
+  }
+  return `${navigation(catalogue, section.id)}${shortcuts(shortcutGroups[section.id])}
+    ${sectionEntries(section)}`;
 }
 
 function main() {
@@ -351,18 +398,14 @@ function main() {
   writePage(base, page({
     title: 'Project catalogue', description: 'Find Seminar Schools teaching resources, games, books, research, and programmes.',
     route: base, trail: '<a href="/#project-web">Project web</a>', search: true,
-    content: `${navigation(catalogue)}${shortcuts(shortcutGroups.index)}
-      ${searchForm(facets)}
-      ${catalogue.map(section => indexSection(section)).join('\n')}`,
+    content: hubContent(catalogue, facets),
   }));
   for (const section of catalogue) {
     writePage(section.page, page({
       title: section.title, documentTitle: `${section.title} in the project catalogue`,
       description: section.description, route: section.page,
       trail: `<a href="${base}">Project catalogue</a>`,
-      content: `${navigation(catalogue, section.id)}${shortcuts(shortcutGroups[section.id])}
-        ${section.id === 'games' ? '<p class="catalogue-directory-link"><a href="/games/">Explore the games directory</a></p>' : ''}
-        ${sectionEntries(section)}`,
+      content: hubContent(catalogue, facets, section),
     }));
     for (const entry of section.entries) {
       if (entry.path) continue;
@@ -378,4 +421,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = {sitemapRoutes, readCatalogue, refreshHomeWeb};
+module.exports = {sitemapRoutes, readCatalogue, refreshHomeWeb, renderHomeData, getHomeData, hubContent};

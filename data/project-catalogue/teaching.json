@@ -16,16 +16,16 @@
   },
   {
     "id": "learning-modules",
-    "title": "Learning Modules",
-    "summary": "Open classroom lessons by subject and print a lesson or worksheet. Student materials require a class password.",
+    "title": "Lessons",
+    "summary": "Browse and print public lessons and worksheets by subject.",
     "status": "available",
     "path": "/modules/"
   },
   {
     "id": "module-timeline",
-    "parentId": "learning-modules",
     "title": "Module Timeline",
-    "summary": "Find a lesson by historical period or subject. The timeline uses the same class password as the lessons.",
+    "summary": "Find class lessons by historical period or subject. Class access is required.",
+    "access": "Class access",
     "status": "available",
     "path": "/moduletimeline/"
   },

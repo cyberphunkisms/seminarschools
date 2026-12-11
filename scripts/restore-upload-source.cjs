@@ -10,7 +10,7 @@ const revisions = [
   ['r105-subject-library', 'scripts/apply-r105-subject-library.py'],
 ].filter(([name]) => fs.existsSync(path.join(root, 'release', name, 'manifest.json')));
 const successorHashes = new Map();
-const reviewedReleases = [...revisions.map(([name]) => name), 'r105-site-synthesis'];
+const reviewedReleases = [...revisions.map(([name]) => name), 'r105-site-synthesis', 'r105-project-branches'];
 for (const name of reviewedReleases) {
   const location = path.join(root, 'release', name, 'manifest.json');
   if (!fs.existsSync(location)) continue;
@@ -100,4 +100,5 @@ for (const [name, runner] of revisions) {
   if (run.status !== 0) throw new Error('Could not restore the reviewed ' + name + ' release');
 }
 
-require('./apply-r105-site-synthesis.cjs')(root);
+require('./apply-r105-site-synthesis.cjs')(root, successorHashes);
+require('./apply-r105-project-branches.cjs').applyProjectBranches(root);

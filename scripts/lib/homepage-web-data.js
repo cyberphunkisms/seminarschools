@@ -7,7 +7,7 @@ const prototypeIds = new Set(['ohm-dome', 'sabachtan-seminar']);
 const statusExceptions = new Set(['medusa-research', 'why-medusa-cannot-be-reclaimed', 'gorgons-first-subject']);
 
 function buildHomeWeb(catalogue, teachingGroups) {
-  const nodes = [{id: 'home', label: 'Seminar Schools', description: 'Choose a category to reveal its projects and smaller groups.', kind: 'Project web', children: []}];
+  const nodes = [{id: 'home', label: 'Seminar Schools', kind: 'Project tree', children: []}];
   const byId = new Map(nodes.map(node => [node.id, node]));
   const parents = new Map();
   const add = node => {
@@ -37,6 +37,7 @@ function buildHomeWeb(catalogue, teachingGroups) {
     for (const entry of section.entries) {
       add({id: entry.id, label: entry.title, description: entry.summary, href: entry.page, kind: entry.typeLabel,
         catalogueId: entry.id, section: section.id, prototype: prototypeIds.has(entry.id),
+        access: entry.access,
         comingSoon: entry.status === 'in-development' && !statusExceptions.has(entry.id)});
       place(id, [entry.id]);
     }
@@ -93,7 +94,8 @@ function buildHomeWeb(catalogue, teachingGroups) {
     ['the-agora','sabachtan-seminar'],['polymorphousmythology','aa'],['leizu-academy','teacher-resources'],
     ['bookworm-burrows','teacher-resources'],['florilegium','marginalia'],
   ];
-  return {schema:'seminar-schools-home-web-v2',root:'home',catalogueEntries:catalogue.reduce((n,s)=>n+s.entries.length,0),nodes,related};
+  return {schema:'seminar-schools-home-web-v3',root:'home',about:'section-about',
+    catalogueEntries:catalogue.reduce((n,s)=>n+s.entries.length,0),nodes,related};
 }
 
 module.exports = {buildHomeWeb};

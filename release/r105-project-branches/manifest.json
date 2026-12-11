@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "release": "r105-project-branches",
+  "parent": "233ade0c53879e8744497c1f24ccdfd9cde42e56",
+  "files": [
+    {
+      "path": "css/project-branches.css",
+      "before": null,
+      "sha256": "3192c5eb8172ab5b3f54485e8eac8897f2fdb0cd0fb57ada7b97898b9c328f67",
+      "bytes": 16157
+    },
+    {
+      "path": "index.html",
+      "before": "4fc0a3dd339798c6464d54f8e141a33a49582c64a0bdc2832982635dacc5c318",
+      "sha256": "953bdc98ffa7ebf4272c07a688595480cf9acb24f5bb682cac1f7bbc357cb36e",
+      "bytes": 85259
+    },
+    {
+      "path": "js/homepage-web.js",
+      "before": "0c89829dde81f36613541ea00431f5f4a57ab15138b4660509178ccd3ce5ee00",
+      "sha256": "88e04ad47c8fcc9ebd0dda2043b510cc287ea41067ac51c531f13c4dbdbdc25e",
+      "bytes": 18597
+    },
+    {
+      "path": "projects/about/index.html",
+      "before": "cc64d6c2887131a5139f3874469607abf4e154b86cfc6fbf21681ce96c7f6c0b",
+      "sha256": "a2dfc66b842c444bf9823101fa504f2f389c7dd49c76be852f9288685aec1b03",
+      "bytes": 5564
+    },
+    {
+      "path": "projects/books/index.html",
+      "before": "326d8c937807441ec699bd012abb46497915dc7ec343c7dc0979f36ea0e39b4f",
+      "sha256": "829675b8301adeaa392b00f897ff0c3ed0fea1756c686a2444910f2d9c1327d8",
+      "bytes": 16779
+    },
+    {
+      "path": "projects/games/index.html",
+      "before": "51557830633c825c79b306e61e711ad2e439f4cef8e71367b4800fd2d9c49c62",
+      "sha256": "7b7a59a466b6eebce1efd8467a1c2f2feb8a2cf075d52a54f9f56355fa5ac173",
+      "bytes": 14430
+    },
+    {
+      "path": "projects/index.html",
+      "before": "2cc158d80eb4e86e08cde73be0699b1608ad834da8a606c6932a17c4fe16fe62",
+      "sha256": "378a9341ba4c129c5f8f4eead03fe6baffab2ae9f02f1e789f6eb9e3f9d6965b",
+      "bytes": 76920
+    },
+    {
+      "path": "projects/programmes/index.html",
+      "before": "f930726f0b544b21354292dc00e7b46e8c24fae9ccbcee626fb209f6d5aebef1",
+      "sha256": "fb5b5083aa94a34612922e652f440232a809e13abae3de8a09666d004801f6f4",
+      "bytes": 8671
+    },
+    {
+      "path": "projects/research/index.html",
+      "before": "59821ec158d45257a04d156251360ab80dd9ee3396c401eba0c5bd835c2485b5",
+      "sha256": "5f2153cba46125ac1b57ccef214621df82dca20d698f9dbef37e30ee2f422a20",
+      "bytes": 21572
+    },
+    {
+      "path": "projects/teaching/index.html",
+      "before": "86869cc944fe4daaa4753364035a04f99b6ee396899a6b60c8a037a6e1ba56f6",
+      "sha256": "5cebe513622dbdfd4a2612d915d83248bad2e81b245d21802d46de2f50bc7aaa",
+      "bytes": 27626
+    },
+    {
+      "path": "projects/tools/index.html",
+      "before": "35cab860174aa26ceb3613aaa930d672636b3687695e68fe8172354e3ef7e7b8",
+      "sha256": "d121445a72fd793b5c032d4a6c6e996302332a71aeadb70fc16337fff9c59688",
+      "bytes": 6299
+    },
+    {
+      "path": "public/css/project-branches.css",
+      "before": null,
+      "sha256": "3192c5eb8172ab5b3f54485e8eac8897f2fdb0cd0fb57ada7b97898b9c328f67",
+      "bytes": 16157
+    },
+    {
+      "path": "public/index.html",
+      "before": "b2c839245ea9600a328d80aaaba8263bbb5969a262f29803cd7c18d6fbe15670",
+      "sha256": "e23fd5c54dbe891ed68cdeb21dab447ccff7976bbef3400cbbc3775700ce62d4",
+      "bytes": 85755
+    },
+    {
+      "path": "public/js/homepage-web.js",
+      "before": "0c89829dde81f36613541ea00431f5f4a57ab15138b4660509178ccd3ce5ee00",
+      "sha256": "88e04ad47c8fcc9ebd0dda2043b510cc287ea41067ac51c531f13c4dbdbdc25e",
+      "bytes": 18597
+    },
+    {
+      "path": "public/projects/about/index.html",
+      "before": "e8473f799135c6e25c8493947274177b3109d3614bf1139606c23a9fe30d1482",
+      "sha256": "72d3f6ed6f729b52651ff057ca719902293f2cf30f83e50ae8d4df55068d027f",
+      "bytes": 6128
+    },
+    {
+      "path": "public/projects/books/index.html",
+      "before": "27eeb3dcc4f74dbd4642e8d574cd76a5e873e345c46c29c43d7c0d4a1def03fd",
+      "sha256": "8f919619d3ce2242617dd5fd37c624e665119619a86fe694e904aa7f0158ab57",
+      "bytes": 17333
+    },
+    {
+      "path": "public/projects/games/index.html",
+      "before": "7523a3732aea0ad0b072161fe6be0a7ba2314a83ec44f09a7d517a8afeb8e669",
+      "sha256": "2754b4b6f0034cc001d6e4f228678130f490a65e097814e0b84a2082e2942067",
+      "bytes": 14937
+    },
+    {
+      "path": "public/projects/index.html",
+      "before": "7d32c09fc826f331ecb54b171c35e332413784a3cdeabb8654d0d6351f169faa",
+      "sha256": "f96fe1fdc6c25ae5aa4302c981a803966e0a71242f5bbd416de660ef6f238a29",
+      "bytes": 77474
+    },
+    {
+      "path": "public/projects/programmes/index.html",
+      "before": "d57b07338e9b543c8afbd45000bcafa7efb3df522f8671a2db14dbf9183327c6",
+      "sha256": "9761901d2e2544cae1a95f5f22f8d3a630ed91ce1fd8639829f4f429fd9f960e",
+      "bytes": 9167
+    },
+    {
+      "path": "public/projects/research/index.html",
+      "before": "c9cd935205e5bf52fe584489a3f35a71f48b0b0515bfddfd49e7aea21a1968db",
+      "sha256": "f4389fee712b8274af85edc1886639332a5e3b47cb962b1678aadb1b28bc25c4",
+      "bytes": 22068
+    },
+    {
+      "path": "public/projects/teaching/index.html",
+      "before": "c5f7f4331197d07194521359dd225e5762386ccd8131a756b2742522dc12a931",
+      "sha256": "f952f738574609a3783eae53686f9626d5fc8a928f3f22eedb6cb3c034a27da3",
+      "bytes": 28197
+    },
+    {
+      "path": "public/projects/tools/index.html",
+      "before": "377d610653fd26e3d818187f57d74fbc5f81021989e973686c884bcbb9ed38fe",
+      "sha256": "6256558026468c900bc200e3d2ebcb68af7965e7c1e80df58013397e919381b1",
+      "bytes": 6870
+    }
+  ]
+}
