@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "release": "r105-ap-complete-modules",
+  "parent": "6d1f932c903bbf345b4174e1691a510c932a73fc",
+  "files": [
+    {
+      "path": "modules/aparthistory/gallery/gallery.css",
+      "before": "5957fb9d67bf1fa25d650c7c5cb8f4499225d39af69a15c0d84a6c23ca11e6b6",
+      "sha256": "e7c447c7dace55a4f87a144bd595effa3cfa53e991a07e0c250f7dfb7e23f6ad",
+      "bytes": 16133
+    },
+    {
+      "path": "modules/aparthistory/gallery/gallery.js",
+      "before": "089d7d2e77c59dc53ef5b9b3f7422f373f69c9e044ca08d02ae397e140434478",
+      "sha256": "a38e291f86d47432342440326c088ff62721d304efd301b90e6af370513ca627",
+      "bytes": 26121
+    },
+    {
+      "path": "modules/aparthistory/gallery/index.html",
+      "before": "3f4d4b56db8982f3a645822953bd12fa775b607d9bdaed469ac6d4a911157a1c",
+      "sha256": "249a6a87d7e31957c9b9f8f2654b137e3a714bbd29ae1b966c20530e40a9de81",
+      "bytes": 9484
+    },
+    {
+      "path": "modules/aparthistory/gallery/study-guides.js",
+      "before": null,
+      "sha256": "7234c213dfd18357477848785bf19f8e26eacc86fd028eaf9d57c31e9ce8110e",
+      "bytes": 497617
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/gallery.css",
+      "before": "5957fb9d67bf1fa25d650c7c5cb8f4499225d39af69a15c0d84a6c23ca11e6b6",
+      "sha256": "e7c447c7dace55a4f87a144bd595effa3cfa53e991a07e0c250f7dfb7e23f6ad",
+      "bytes": 16133
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/gallery.js",
+      "before": "089d7d2e77c59dc53ef5b9b3f7422f373f69c9e044ca08d02ae397e140434478",
+      "sha256": "a38e291f86d47432342440326c088ff62721d304efd301b90e6af370513ca627",
+      "bytes": 26121
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/index.html",
+      "before": "9eccc446c1872961900ed7259a62559dd3b95a5db963c8dc453e4b442f70560f",
+      "sha256": "3abfab3c422634a14fcbed1580257d8013334942c3674042c329c9a567e2a73b",
+      "bytes": 10051
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/study-guides.js",
+      "before": null,
+      "sha256": "7234c213dfd18357477848785bf19f8e26eacc86fd028eaf9d57c31e9ce8110e",
+      "bytes": 497617
+    }
+  ]
+}

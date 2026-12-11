@@ -7,7 +7,7 @@ const {withPageEpigraph,epigraphPageKind} = require('./page-epigraphs.mjs');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const safeName = name => /^(?:[a-z0-9][a-z0-9._-]*\/)*[a-z0-9][a-z0-9._-]*$/i.test(name);
 const privateName = /(?:^|\/)(?:teacher[^/]*|drafts?[^/]*|answer[-_]?keys?[^/]*|private[^/]*)($|\/)/i;
-const approvedGalleryName = /^aparthistory\/gallery\/(?:index\.html|gallery\.(?:css|js)|works\.js|additional-works\.js|learning\.js)$/;
+const approvedGalleryName = /^aparthistory\/gallery\/(?:index\.html|gallery\.(?:css|js)|works\.js|additional-works\.js|learning\.js|study-guides\.js)$/;
 const approvedSharedNames = new Set([
   'index.html','hub.css','hub-search.js','pilot.css','pilot-notes.js','video-lessons/index.html',
   'assets/video-lessons.css','assets/video-lessons.js','assets/export-brand.js','assets/note-files.js','assets/google-docs.js',

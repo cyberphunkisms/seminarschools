@@ -520,7 +520,11 @@ select { appearance: none; padding-right: 2rem; max-width: 100%; }
 
 .lesson-details > p { padding: 0 .8rem .75rem; }
 .lesson-response { margin-block-start: 1.25rem; }
-.lesson-practice { min-width: 0; border-inline-start: 1px solid var(--line); padding-inline-start: 1.15rem; }
+.lesson-sidebar { min-width: 0; border-inline-start: 1px solid var(--line); padding-inline-start: 1.15rem; }
+.lesson-curriculum p { margin-block-end: .6rem; }
+.lesson-skill { font-weight: 680; }
+.lesson-curriculum-scope { color: var(--muted); }
+.lesson-practice { margin-block-start: 1.35rem; }
 .lesson-links { list-style: none; margin: 0; padding: 0; }
 .lesson-details .lesson-links { padding: 0 .8rem .8rem; }
 .lesson-links li + li { margin-block-start: .75rem; }
@@ -550,18 +554,13 @@ select { appearance: none; padding-right: 2rem; max-width: 100%; }
 .lesson-views small { display: block; color: var(--muted); }
 .stage { scroll-margin-block-start: 3.8rem; }
 
-.browse-controls .browse-lesson-filter {
+.browse-controls .browse-skill-filter {
   grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: .55rem;
 }
-
-.browse-controls #browse-with-lesson { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); }
 
 @media (max-width: 49rem) {
   .study-lesson { grid-template-columns: minmax(0, 1fr); }
-  .lesson-practice {
+  .lesson-sidebar {
     border-inline-start: 0;
     border-block-start: 1px solid var(--line);
     padding: 1rem 0 0;

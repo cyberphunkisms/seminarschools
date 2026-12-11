@@ -15,7 +15,20 @@
   const {works: apWorks, units, studyOrder} = data;
   const expansion = globalThis.AP_ART_HISTORY_EXPANSION;
   const works = [...apWorks, ...(expansion?.works ?? [])];
-  const lessons = globalThis.AP_ART_HISTORY_LESSONS ?? {};
+  const earlierLessons = globalThis.AP_ART_HISTORY_LESSONS ?? {};
+  const guides = globalThis.AP_ART_HISTORY_STUDY_GUIDES;
+  const courseSkills = {
+    1: ['Visual Analysis', 'Show how the form works', 'Connect visible relationships to their effects.'],
+    2: ['Contextual Analysis', 'Connect the work to its context', 'Explain how a documented detail of context changes what the artwork communicates or does.'],
+    3: ['Comparison of Works of Art', 'Make the comparison', 'Use the same criterion on two works and explain why their similarities or differences matter.'],
+    4: ['Artistic Traditions', 'Trace a design decision', 'Connect a particular feature to a practice, tradition or model and explain its adaptation.'],
+    5: ['Visual Analysis of Unknown Works', 'Make a finding from the image', 'Apply close visual analysis to a work beyond the required AP image set.'],
+    6: ['Attribution of Unknown Works', 'Weigh the attribution evidence', 'Explain what the evidence supports and what could strengthen an attribution.'],
+    7: ['Art Historical Interpretations', 'Test an interpretation', 'Weigh what a source or interpretation explains and where it leaves room for another reading.'],
+    8: ['Argumentation', 'Defend a position', 'Support an art historical claim and respond to competing evidence or a limit on the claim.']
+  };
+  const lessonSkill = id => guides?.records?.[id]?.[0] ?? guides?.previousSkills?.[id];
+  const hasLesson = id => Boolean(earlierLessons[id] || guides?.records?.[id]);
   const apIds = apWorks.map(work => work.id);
   const requiredIds = new Set(apIds);
   const worksById = new Map(works.map(work => [work.id, work]));
@@ -33,7 +46,7 @@
   const browseDialog = byId('browse-dialog');
   const browseQuery = byId('browse-query');
   const browseUnit = byId('browse-unit');
-  const browseWithLesson = byId('browse-with-lesson');
+  const browseSkill = byId('browse-skill');
   const browseResults = byId('browse-results');
   const zoomIn = byId('zoom-in');
   const zoomOut = byId('zoom-out');
@@ -70,7 +83,7 @@
       url.searchParams.set('work', String(currentID));
       if (mode === 'chronology') url.searchParams.delete('order');
       else url.searchParams.set('order', mode);
-      if (url.hash === '#study-lesson' && !lessons[currentID]) url.hash = '';
+      if (url.hash === '#study-lesson' && !hasLesson(currentID)) url.hash = '';
       history.replaceState(null, '', url);
     } catch {
       // The gallery still works when an embedding surface locks the URL.
@@ -112,10 +125,13 @@
     const list = byId(id);
     const items = resources.map(resource => {
       const item = document.createElement('li');
-      const use = document.createElement('span');
       const label = resource.format ? resource.title + ' (' + resource.format + ')' : resource.title;
-      use.textContent = resource.use;
-      item.append(safeExternalAnchor(resource.url, label), use);
+      item.append(safeExternalAnchor(resource.url, label));
+      if (resource.use) {
+        const use = document.createElement('span');
+        use.textContent = resource.use;
+        item.append(use);
+      }
       return item;
     });
     list.replaceChildren(...items);
@@ -153,7 +169,7 @@
   }
 
   function renderNoteVisibility(work) {
-    const hideNotes = firstLook && Boolean(lessons[work.id]);
+    const hideNotes = firstLook && hasLesson(work.id);
     byId('visual-section').hidden = hideNotes || !work.visual;
     byId('context-section').hidden = hideNotes || !work.context;
     byId('priority-note').hidden = hideNotes || !work.priority;
@@ -161,18 +177,50 @@
     setText('lesson-notes-toggle', hideNotes ? 'Show gallery notes' : 'Hide gallery notes');
   }
 
+  function guidedLesson(work) {
+    if (earlierLessons[work.id]) return earlierLessons[work.id];
+    const record = guides?.records?.[work.id];
+    if (!record) return null;
+    const [skill, title, observe, evidence, response, check, comparisons] = record;
+    const sources = (guides.extraSources[work.id] ?? []).map(([title, url]) => ({title, url}));
+    for (const source of work.sources) {
+      const ngaNumber = /^https:\/\/www\.nga\.gov\/artworks\/(\d+)\/?$/.exec(source.url);
+      const url = ngaNumber ? 'https://www.nga.gov/collection/art-object-page.'+ngaNumber[1]+'.html' : source.url;
+      if (!sources.some(existing => existing.url === url)) sources.push({title: source.label, url});
+    }
+    if (work.institution === 'The Metropolitan Museum of Art') {
+      const number = work.imageSource.match(/\/search\/(\d+)\/?$/)?.[1];
+      if (number) sources.push({title: 'Met collection data', url: 'https://collectionapi.metmuseum.org/public/collection/v1/objects/'+number});
+    }
+    if (!sources.length) sources.push({title: 'Artwork record', url: work.imageSource});
+    const comparisonWorks = [work.id, ...comparisons].map(id => worksById.get(id));
+    const views = comparisons.length ? comparisonWorks.map(part => ({work: part.id, view: 0, label: part.title})) : [];
+    for (const view of guides.compositionViews[work.id] ?? []) views.push({view, label: work.views[view].label});
+    const reveal = skill === 3 ? 'Open the comparison evidence' : skill === 7 ? 'Check the interpretation against the record' : 'Read the evidence';
+    return {title, observe, reveal, evidence, response, check, views, sources};
+  }
+
   function renderLesson(work) {
-    const lesson = lessons[work.id];
+    const lesson = guidedLesson(work);
     byId('study-lesson').hidden = !lesson;
     byId('lesson-nav').hidden = !lesson;
     byId('lesson-evidence').open = false;
     byId('lesson-feedback').open = false;
     if (!lesson) return;
 
+    const skillNumber = lessonSkill(work.id);
+    const skill = courseSkills[skillNumber];
+    byId('lesson-curriculum').hidden = !skill;
+    if (skill) {
+      setText('lesson-skill', 'AP Skill ' + skillNumber + ' · ' + skill[0]);
+      setText('lesson-skill-purpose', skill[2]);
+      setText('lesson-curriculum-scope', requiredIds.has(work.id) ? 'Required AP image set' : 'Practice work beyond the required AP image set');
+    }
     setText('lesson-title', lesson.title);
     setText('lesson-observe', lesson.observe);
     setText('lesson-evidence-label', lesson.reveal);
     setText('lesson-evidence-text', lesson.evidence);
+    setText('lesson-response-heading', earlierLessons[work.id] ? 'Explain your reading' : (skill?.[1] ?? 'Explain your reading'));
     setText('lesson-response', lesson.response);
     setText('lesson-check', lesson.check);
     renderLessonViews('lesson-opening-views', work, lesson.openingViews ?? []);
@@ -484,10 +532,11 @@
     const query = normalise(browseQuery.value);
     const exactID = query.match(/^(?:(ap|gallery)\s*)?#?\s*0*(\d+)$/i);
     const unitFilter = Number(browseUnit.value) || null;
+    const skillFilter = Number(browseSkill.value) || null;
     const words = query.split(/\s+/).filter(Boolean);
     const matches = order.map(id => worksById.get(id)).filter(work => {
       if (unitFilter && work.unit !== unitFilter) return false;
-      if (browseWithLesson.checked && !lessons[work.id]) return false;
+      if (skillFilter && lessonSkill(work.id) !== skillFilter) return false;
       if (exactID) {
         const isRequired = requiredIds.has(work.id);
         if ((exactID[1] === 'ap' && !isRequired) || (exactID[1] === 'gallery' && isRequired)) return false;
@@ -569,6 +618,12 @@
     choice.textContent = 'Unit ' + unit.id + ' · ' + unit.title;
     browseUnit.append(choice);
   });
+  for (const [number, [name]] of Object.entries(courseSkills)) {
+    const choice = document.createElement('option');
+    choice.value = number;
+    choice.textContent = name;
+    browseSkill.append(choice);
+  }
 
   byId('browse-button').addEventListener('click', () => {
     showMatches();
@@ -578,7 +633,7 @@
   byId('close-browser').addEventListener('click', () => browseDialog.close());
   browseQuery.addEventListener('input', showMatches);
   browseUnit.addEventListener('change', showMatches);
-  browseWithLesson.addEventListener('change', showMatches);
+  browseSkill.addEventListener('change', showMatches);
 
   document.addEventListener('keydown', event => {
     if (browseDialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -594,5 +649,5 @@
 
   renderMemorizationSet();
   renderWork();
-  if (firstLook && lessons[currentID]) byId('study-lesson').scrollIntoView();
+  if (firstLook && hasLesson(currentID)) byId('study-lesson').scrollIntoView();
 })();

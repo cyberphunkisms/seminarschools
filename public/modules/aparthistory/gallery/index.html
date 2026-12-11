@@ -4,14 +4,15 @@
 <script src="/js/theme-init.js?v=20260723-steady"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Study the AP Art History 250 and explore a global collection of artworks in chronological order.">
+  <meta name="description" content="Study 1,050 artworks with artwork-specific lessons, including the 250 works required for AP Art History.">
   <title>AP Art History Gallery | Seminar Schools</title>
   <link rel="canonical" href="https://seminarschools.com/modules/aparthistory/gallery/">
-  <link rel="stylesheet" href="gallery.css?v=5957fb9d67bf">
+  <link rel="stylesheet" href="gallery.css?v=e7c447c7dace">
   <script src="works.js?v=8badf8d474f3" defer></script>
   <script src="additional-works.js" defer></script>
   <script src="learning.js?v=32af965148f2" defer></script>
-  <script src="gallery.js?v=089d7d2e77c5" defer></script>
+  <script src="study-guides.js?v=7234c213dfd1" defer></script>
+  <script src="gallery.js?v=a38e291f86d4" defer></script>
 <link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
 <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
 <link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>
@@ -124,10 +125,19 @@
           </details>
         </section>
       </div>
-      <aside class="lesson-practice" id="lesson-practice" aria-labelledby="lesson-practice-heading" hidden>
-        <h3 id="lesson-practice-heading">Further practice</h3>
-        <ul class="lesson-links" id="lesson-practice-links"></ul>
-      </aside>
+      <div class="lesson-sidebar">
+        <aside id="lesson-curriculum" class="lesson-curriculum" aria-labelledby="lesson-curriculum-title" hidden>
+          <h3 id="lesson-curriculum-title">Curriculum</h3>
+          <p id="lesson-skill" class="lesson-skill"></p>
+          <p id="lesson-skill-purpose"></p>
+          <p id="lesson-curriculum-scope" class="lesson-curriculum-scope"></p>
+          <a href="https://apcentral.collegeboard.org/courses/ap-art-history" target="_blank" rel="noopener noreferrer">College Board course framework</a>
+        </aside>
+        <aside class="lesson-practice" id="lesson-practice" aria-labelledby="lesson-practice-heading" hidden>
+          <h3 id="lesson-practice-heading">Further practice</h3>
+          <ul class="lesson-links" id="lesson-practice-links"></ul>
+        </aside>
+      </div>
     </section>
   </main>
 
@@ -156,9 +166,11 @@
           <select id="browse-unit"><option value="">All works</option></select>
         </span>
       </label>
-      <label class="browse-lesson-filter">
-        <input id="browse-with-lesson" type="checkbox">
-        Has a study activity
+      <label class="browse-skill-filter">
+        Study skill
+        <span class="select-wrap">
+          <select id="browse-skill"><option value="">All study skills</option></select>
+        </span>
       </label>
     </div>
     <p id="results-count" class="results-count" aria-live="polite"></p>
