@@ -6,6 +6,7 @@ import argparse
 from datetime import datetime
 import os
 from pathlib import Path
+import shutil
 import subprocess
 from zoneinfo import ZoneInfo
 
@@ -14,6 +15,22 @@ from build_lock import ReleaseBuildLock, inherited_release_build_root
 
 SITE_ROOT = Path(__file__).resolve().parents[1]
 TORONTO_TIME_ZONE = ZoneInfo("America/Toronto")
+
+
+def npm_cli_command(command, environment):
+    if command[0] != "npm" or os.name != "nt":
+        return command
+    node = shutil.which("node.exe") or shutil.which("node")
+    if not node:
+        raise SystemExit("The build requires Node.js on PATH.")
+    configured = environment.get("npm_execpath")
+    candidates = [Path(configured)] if configured else []
+    shims = filter(None, [shutil.which("npm.cmd"), node])
+    candidates.extend(Path(shim).parent / "node_modules/npm/bin/npm-cli.js" for shim in shims)
+    cli = next((candidate for candidate in candidates if candidate.is_file()), None)
+    if not cli:
+        raise SystemExit("The build could not locate npm-cli.js in the active Node.js installation.")
+    return [node, str(cli), *command[1:]]
 
 
 def main() -> None:
@@ -40,12 +57,10 @@ def main() -> None:
             environment["SITE_BUILD_DATE"] = (
                 datetime.now(TORONTO_TIME_ZONE).date().isoformat()
             )
-        # npm supplies these executables to its scripts. Calling the same CLI
-        # directly also works on Windows, where npm is normally a .cmd shim.
-        if command[0] == "npm" and environment.get("npm_node_execpath") and environment.get("npm_execpath"):
-            command[:1] = [environment["npm_node_execpath"], environment["npm_execpath"]]
+        # A Windows npm shim is a batch file. Launch its Node entry point
+        # directly so the lock can hold the real child process.
         completed = subprocess.run(
-            command,
+            npm_cli_command(command, environment),
             cwd=SITE_ROOT,
             check=False,
             env=environment,
