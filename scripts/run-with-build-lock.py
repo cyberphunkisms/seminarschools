@@ -53,6 +53,7 @@ def main() -> None:
         # build crossing midnight cannot combine two publication dates. A
         # release or caller-supplied override remains authoritative.
         environment = dict(os.environ)
+        environment.setdefault("PYTHONUTF8", "1")
         if "SITE_BUILD_DATE" not in environment:
             environment["SITE_BUILD_DATE"] = (
                 datetime.now(TORONTO_TIME_ZONE).date().isoformat()
