@@ -45,6 +45,7 @@ jobs:
       - name: Test payment recovery and selection handoff
         run: npm run test:leizu-recovery
       - name: Test adapters and lifecycle on this operating system
+        shell: bash
         run: |
           npm run test:polymythcal-adapters
           npm run test:polymythcal-harvest
@@ -56,7 +57,7 @@ jobs:
           npm run test:polymythcal-occurrence-merge
           npm run test:polymythcal-festival-merge
           npm run test:festival-pipeline
-      - name: Build exactly as Netlify builds
+      - name: Rebuild editable website source
         run: npm run build
       - name: Verify Audit 48 calendar clients on this operating system
         run: npm run verify:audit48-calendar-clients

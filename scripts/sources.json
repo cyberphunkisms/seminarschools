@@ -11181,6 +11181,90 @@
       "notes": "Official recurring SIM Expo programme and forward dates.",
       "source_is_organizer": true,
       "publication_window_days": 400
+    },
+    {
+      "id": "tpl",
+      "name": "Toronto Public Library",
+      "base_url": "https://tpl.bibliocommons.com/",
+      "events_url": "https://tpl.bibliocommons.com/v2/events",
+      "tier_priority": 3,
+      "default_type": "workshop",
+      "render_mode": "manual",
+      "source_mode": "manual",
+      "harvest_enabled": false,
+      "notes": "Existing calendar source retained for manual event evidence."
+    },
+    {
+      "id": "york-equity",
+      "name": "York University Department of Equity Studies",
+      "base_url": "https://www.yorku.ca/",
+      "events_url": "https://www.yorku.ca/laps/des/experience/speakers-series/",
+      "tier_priority": 3,
+      "default_type": "lecture",
+      "render_mode": "manual",
+      "source_mode": "manual",
+      "harvest_enabled": false,
+      "notes": "Existing calendar source retained for manual event evidence."
+    },
+    {
+      "id": "iseb-time-to-write-sound-2027",
+      "name": "ISEB and IAPS",
+      "base_url": "https://write.iseb.co.uk/",
+      "events_url": "https://write.iseb.co.uk/",
+      "tier_priority": 3,
+      "default_type": "contest",
+      "render_mode": "manual",
+      "source_mode": "manual",
+      "harvest_enabled": false,
+      "notes": "Existing calendar source retained for manual event evidence."
+    },
+    {
+      "id": "trrc",
+      "name": "Toronto Renaissance & Reformation Colloquium",
+      "base_url": "https://www.trrc.ca/",
+      "events_url": "https://www.trrc.ca/programme/",
+      "tier_priority": 3,
+      "default_type": "lecture",
+      "render_mode": "manual",
+      "source_mode": "manual",
+      "harvest_enabled": false,
+      "notes": "Existing calendar source retained for manual event evidence."
+    },
+    {
+      "id": "chateau-thierry-fables-2027",
+      "name": "Ville de Château-Thierry",
+      "base_url": "https://www.chateau-thierry.fr/",
+      "events_url": "https://www.chateau-thierry.fr/node/2257",
+      "tier_priority": 3,
+      "default_type": "contest",
+      "render_mode": "manual",
+      "source_mode": "manual",
+      "harvest_enabled": false,
+      "notes": "Existing calendar source retained for manual event evidence."
+    },
+    {
+      "id": "capai-annual-meeting-oshawa-2027",
+      "name": "Canadian Association for the Philosophy of AI",
+      "base_url": "https://www.eventbrite.ca/",
+      "events_url": "https://www.eventbrite.ca/e/canadian-association-for-the-philosophy-of-ai-annual-meeting-tickets-2003607979402",
+      "tier_priority": 3,
+      "default_type": "conference",
+      "render_mode": "manual",
+      "source_mode": "manual",
+      "harvest_enabled": false,
+      "notes": "Existing calendar source retained for manual event evidence."
+    },
+    {
+      "id": "york-marx-conference-2027",
+      "name": "Marxist Studies in Global and Asian Perspectives",
+      "base_url": "https://marxiststudies.blog.yorku.ca/",
+      "events_url": "https://marxiststudies.blog.yorku.ca/the-marx-conference-2027/",
+      "tier_priority": 3,
+      "default_type": "conference",
+      "render_mode": "manual",
+      "source_mode": "manual",
+      "harvest_enabled": false,
+      "notes": "Existing calendar source retained for manual event evidence."
     }
   ],
   "deferred_candidates": {

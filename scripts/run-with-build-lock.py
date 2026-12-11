@@ -40,6 +40,10 @@ def main() -> None:
             environment["SITE_BUILD_DATE"] = (
                 datetime.now(TORONTO_TIME_ZONE).date().isoformat()
             )
+        # npm supplies these executables to its scripts. Calling the same CLI
+        # directly also works on Windows, where npm is normally a .cmd shim.
+        if command[0] == "npm" and environment.get("npm_node_execpath") and environment.get("npm_execpath"):
+            command[:1] = [environment["npm_node_execpath"], environment["npm_execpath"]]
         completed = subprocess.run(
             command,
             cwd=SITE_ROOT,

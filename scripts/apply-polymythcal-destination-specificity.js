@@ -26,13 +26,31 @@ function canonicalSourceUrl(value) {
 function loadOverrides(events) {
   const doc = JSON.parse(fs.readFileSync(OVERRIDES, 'utf8'));
   if (!Array.isArray(doc.overrides)) throw new Error('Destination override file must contain an overrides array');
-  const eventIds = new Set(events.map((event) => String(event.id || '')));
+  const eventsById = new Map(events.map(event => [event.id, event]));
+  for (const event of events) {
+    for (const alias of event.legacy_ids || []) {
+      const original = eventsById.get(alias);
+      if (original && original !== event) throw new Error(`Ambiguous destination override alias: ${alias}`);
+      eventsById.set(alias, event);
+    }
+  }
+  const seen = new Set();
   const map = new Map();
   for (const override of doc.overrides) {
     const id = String(override.event_id || '');
-    if (!id || map.has(id)) throw new Error(`Duplicate or empty destination override id: ${id || '(empty)'}`);
-    if (!eventIds.has(id)) throw new Error(`Destination override references missing event: ${id}`);
-    map.set(id, override);
+    if (!id || seen.has(id)) throw new Error(`Duplicate or empty destination override id: ${id || '(empty)'}`);
+    seen.add(id);
+    const event = eventsById.get(id);
+    if (!event) throw new Error(`Destination override references missing event: ${id}`);
+    const previous = map.get(event.id);
+    if (previous) {
+      const prior = resolvePolymythcalDestination(event, { override: previous });
+      const next = resolvePolymythcalDestination(event, { override });
+      if (JSON.stringify(prior) !== JSON.stringify(next)) {
+        throw new Error(`Conflicting destination overrides for ${event.id}: ${previous.event_id}, ${id}`);
+      }
+    }
+    if (!previous || id === event.id) map.set(event.id, override);
   }
   return map;
 }

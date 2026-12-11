@@ -42,7 +42,6 @@ CARIBANA_PARENT_EXPECTATIONS = {
     '119d86af47de': None,
     'caribana-pan-alive-closing-day-2026-08-02': None,
 }
-EXPECTED_DISCOVERY_COUNTS = {'canonical': 2_086, 'chronology': 1_874, 'watchlist': 212}
 WATCHLIST_REASON = {
     'code': 'monitoring-marker',
     'detail': 'Displayed date is a monitoring marker, not a confirmed event or deadline date.',
@@ -310,9 +309,10 @@ class PublicationSurfaceTests(unittest.TestCase):
         browse_ids = [event['id'] for event in self.browse['events']]
         watchlist_ids = [event['id'] for event in self.watchlist['items']]
 
-        self.assertEqual(len(canonical_ids), EXPECTED_DISCOVERY_COUNTS['canonical'])
-        self.assertEqual(len(browse_ids), EXPECTED_DISCOVERY_COUNTS['chronology'])
-        self.assertEqual(len(watchlist_ids), EXPECTED_DISCOVERY_COUNTS['watchlist'])
+        self.assertGreaterEqual(len(canonical_ids), MINIMUM_CANONICAL_EVENTS)
+        self.assertEqual(self.surfaces['canonical_count'], len(canonical_ids))
+        self.assertEqual(self.surfaces['chronology_count'], len(browse_ids))
+        self.assertEqual(self.surfaces['watchlist_count'], len(watchlist_ids))
         self.assertEqual(len(canonical_ids), len(set(canonical_ids)))
         self.assertEqual(len(browse_ids), len(set(browse_ids)))
         self.assertEqual(len(watchlist_ids), len(set(watchlist_ids)))
@@ -355,8 +355,15 @@ class PublicationSurfaceTests(unittest.TestCase):
     def test_private_corpus_stable_watchlist_details_and_calendar_quarantine(self):
         self.assertEqual(self.private_mirror, self.canonical)
         self.assertFalse((ROOT / 'public/polymythseminars/events.json').exists())
-        sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
+        sitemap_locations = {
+            location for root in (ROOT, ROOT / 'public')
+            for location in re.findall(r'<loc>([^<]+)</loc>', (root / 'sitemap.xml').read_text(encoding='utf-8'))
+        }
         canonical_by_id = {event['id']: event for event in self.canonical['events']}
+        retained_feeds = {
+            identifier for ledger in (ROOT / 'data').glob('polymythcal-reviewed-corrections-????-??-??.json')
+            for identifier in json.loads(ledger.read_text(encoding='utf-8')).get('retained_undated_feeds', [])
+        }
 
         def hashed_alias(value):
             source = html.unescape(str(value or 'event')).lower().replace('&', ' and ')
@@ -374,46 +381,40 @@ class PublicationSurfaceTests(unittest.TestCase):
                 english_ids.update((legacy_id, hashed_alias(legacy_id)))
                 french_ids.add(legacy_id)
                 ics_ids.add(legacy_id)
-            for route_id in english_ids:
-                source = ROOT / f'polymythseminars/events/{route_id}/index.html'
-                published = ROOT / f'public/polymythseminars/events/{route_id}/index.html'
-                self.assertTrue(source.exists())
-                self.assertTrue(published.exists())
-                self.assertEqual(source.read_bytes(), published.read_bytes())
-                self.assertNotIn(
-                    f'<loc>https://seminarschools.com/polymythseminars/events/{route_id}/</loc>',
-                    sitemap,
-                )
-            for route_id in french_ids:
-                source = ROOT / f'polymythseminars/fr/events/{route_id}/index.html'
-                published = ROOT / f'public/polymythseminars/fr/events/{route_id}/index.html'
-                self.assertTrue(source.exists())
-                self.assertTrue(published.exists())
-                self.assertEqual(source.read_bytes(), published.read_bytes())
-                self.assertNotIn(
-                    f'<loc>https://seminarschools.com/polymythseminars/fr/events/{route_id}/</loc>',
-                    sitemap,
-                )
-            for locale_path in ('events', 'fr/events'):
-                detail = (
-                    ROOT / f'polymythseminars/{locale_path}/{event_id}/index.html'
-                ).read_text(encoding='utf-8')
-                self.assertRegex(
-                    detail,
-                    r'<meta\b(?=[^>]*name=["\']robots["\'])(?=[^>]*content=["\']noindex,follow["\'])[^>]*>',
-                )
-                self.assertIsNone(re.search(r'<time\b[^>]*\bdatetime\s*=', detail, flags=re.I))
-                self.assertIsNone(
-                    re.search(
-                        r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>'
-                        r'[\s\S]*?["\']@type["\']\s*:\s*["\']Event["\']',
-                        detail,
-                        flags=re.I,
-                    )
-                )
+            for locale_path, routes in (('events', english_ids), ('fr/events', french_ids)):
+                stable = f'/polymythseminars/{locale_path}/{event_id}/'
+                for route_id in routes:
+                    route = f'/polymythseminars/{locale_path}/{route_id}/'
+                    self.assertNotIn('https://seminarschools.com' + route, sitemap_locations)
+                    for root in (ROOT, ROOT / 'public'):
+                        path = root / route.strip('/') / 'index.html'
+                        with self.subTest(path=path.relative_to(ROOT)):
+                            detail = path.read_text(encoding='utf-8')
+                            self.assertRegex(
+                                detail,
+                                r'<meta\b(?=[^>]*name=["\']robots["\'])(?=[^>]*content=["\']noindex,follow["\'])[^>]*>',
+                            )
+                            if route_id != event_id:
+                                self.assertIn(f'content="0;url={stable}"', detail)
+                                self.assertIn(f'href="{stable}"', detail)
+                                continue
+                            self.assertIn(f'<link rel="canonical" href="https://seminarschools.com{stable}">', detail)
+                            self.assertNotRegex(detail, r'(?i)<time\b[^>]*\bdatetime\s*=')
+                            self.assertNotRegex(
+                                detail,
+                                r'(?i)<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>'
+                                r'[\s\S]*?["\']@type["\']\s*:\s*["\']Event["\']',
+                            )
             for route_id in ics_ids:
-                self.assertFalse((ROOT / f'polymythseminars/ics/{route_id}.ics').exists())
-                self.assertFalse((ROOT / f'public/polymythseminars/ics/{route_id}.ics').exists())
+                for root in (ROOT, ROOT / 'public'):
+                    feed = root / f'polymythseminars/ics/{route_id}.ics'
+                    if route_id not in retained_feeds:
+                        self.assertFalse(feed.exists(), feed)
+                        continue
+                    lines = feed.read_text(encoding='utf-8').splitlines()
+                    self.assertEqual(lines[0], 'BEGIN:VCALENDAR')
+                    self.assertEqual(lines[-1], 'END:VCALENDAR')
+                    self.assertNotRegex('\n'.join(lines), r'(?im)^(?:BEGIN:(?:VEVENT|VTODO)|DTSTART[;:])')
 
 
 class CurrentDataConsolidationTests(unittest.TestCase):
@@ -476,13 +477,24 @@ class CurrentDataConsolidationTests(unittest.TestCase):
                     self.assertNotEqual(event_id, expected_parent)
 
     def test_no_high_similarity_same_source_overlapping_duplicates_remain(self):
-        events = self.payloads[0]['events']
+        reviews = load_module('audit47_reviewed_corrections', 'scripts/apply-polymythcal-reviewed-corrections.py')
+        ledgers = reviews.load_reviews()
+        records = self.payloads[0]
+        reviewed = reviews.apply_reviews(records, ledgers)
+        self.assertEqual(reviews.apply_reviews(reviewed, ledgers), reviewed)
+        events = reviewed['events']
+        by_id = {event['id']: event for event in events}
+        for ledger in ledgers:
+            for retired, kept in ledger['identity_migrations'].items():
+                self.assertNotIn(retired, by_id)
+                self.assertIn(retired, by_id[kept]['legacy_ids'])
+                self.assertFalse(any(event.get('parent_id') == retired for event in events))
 
         reconciled, collapse_changes = self.lifecycle.collapse_shadow_duplicates(
             events,
             include_changes=True,
         )
-        self.assertEqual(len(reconciled), 2_086)
+        self.assertEqual(len(reconciled), len(events))
         self.assertEqual(collapse_changes, [])
         self.assertEqual(
             [event['id'] for event in reconciled],

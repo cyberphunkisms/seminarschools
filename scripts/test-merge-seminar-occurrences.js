@@ -114,3 +114,9 @@ assert.strictEqual(manualResult.source_observations[0].status, 'pending-source-r
 const replay = runCase([observation], [manualResult]).events[0];
 assert.strictEqual(replay.source_observations.length, 1, 'repeated evidence is idempotent');
 console.log('PASS source-scoped UIDs and retained manual-source conflicts');
+
+const aliasResult = runCase([{...manualBase, legacy_ids: ['incoming-route']}], [
+  {...manualBase, legacy_ids: ['retired-route', 'retired-identity']},
+]).events[0];
+assert.deepStrictEqual(aliasResult.legacy_ids, ['retired-route', 'retired-identity', 'incoming-route']);
+console.log('PASS manual refresh preserves stable historical routes');

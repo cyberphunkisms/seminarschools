@@ -5,7 +5,12 @@ const assert = require('node:assert/strict');
 const policy = require('../js/polymythcal-policy');
 const root = path.resolve(__dirname, '..');
 const events = JSON.parse(fs.readFileSync(path.join(root,'data/polymyth-seminar-events.json'),'utf8')).events;
-const fieldNames = new Set(['title','date','end_date','timezone','eligibility','cost','submission','benefit','lifecycle_status','city','country','location','registration','organizer','official_destination']);
+const fieldNames = new Set([
+  'title', 'date', 'end_date', 'time', 'timezone', 'eligibility', 'cost', 'fee',
+  'submission', 'benefit', 'lifecycle_status', 'city', 'country', 'location',
+  'venue', 'registration', 'organizer', 'official_destination', 'speaker',
+  'event_format', 'programme', 'online-access',
+]);
 let receipts = 0;
 for (const event of events) {
   for (const receipt of event.field_evidence || []) {

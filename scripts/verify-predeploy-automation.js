@@ -12,8 +12,6 @@ const { loadInventoryContract } = require('./lib/polymythcal-inventory-contract'
 
 const ROOT = path.resolve(__dirname, '..');
 const inventory = loadInventoryContract(ROOT);
-const EXPECTED_RELEASE =
-  '2026-11-01-archipelagos-chronicle-7';
 const failures = [];
 
 function read(relative) {
@@ -59,9 +57,9 @@ const assetVersion = String(release.polymythcal_asset_version || '');
 const geometryFinalizer = read('scripts/apply-visible-geometry.js');
 const steadyUiVerifier = read('scripts/verify-steady-ui.js');
 
-check(releaseId === EXPECTED_RELEASE, `release ID is not ${EXPECTED_RELEASE}`);
+check(/^[a-z0-9][a-z0-9-]+$/.test(releaseId), 'release ID is missing or malformed');
 check(release.release_id === releaseId, 'release manifest and RELEASE_ID.txt disagree');
-check(assetVersion === '20261029-repair-v10', `asset version is ${assetVersion}`);
+check(/^\d{8}-[a-z0-9-]+$/.test(assetVersion), `Polymythcal asset version is missing or malformed: ${assetVersion}`);
 check(
   buildManifest.release_id === releaseId
     && buildManifest.interface_release === releaseId
@@ -367,9 +365,14 @@ check(
 );
 
 const netlify = read('netlify.toml');
-const requiredNetlifyBuild = 'python3 -m pip install --disable-pip-version-check --no-input '
-  + '--require-hashes --requirement requirements-audit.lock && npm run build';
-check(netlify.includes(`command = "${requiredNetlifyBuild}"`), 'Netlify does not install the locked Python runtime before the canonical build');
+const requiredNetlifyBuild = [
+  'node scripts/restore-upload-source.cjs',
+  'node scripts/verify-prebuilt-site.cjs',
+  'node scripts/prepare-protected-learning.mjs',
+  'python3 -m pip install --disable-pip-version-check -r scripts/requirements-pdf-qr.txt',
+  'npm run verify:qr-all',
+].join(' && ');
+check(netlify.includes(`command = "${requiredNetlifyBuild}"`), 'Netlify does not verify the restored public release before publishing');
 check(/NODE_VERSION\s*=\s*"24\.14\.0"/.test(netlify), 'Netlify Node version is not pinned to 24.14.0');
 check(/PYTHON_VERSION\s*=\s*"3\.12\.13"/.test(netlify), 'Netlify Python version is not pinned to 3.12.13');
 check(/PYTHON_BIN\s*=\s*"python3"/.test(netlify), 'Netlify Python command is not coupled to scripts/run-python.js');

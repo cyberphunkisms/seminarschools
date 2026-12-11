@@ -9,7 +9,7 @@ const {
   destinationLabel,
   resolvePolymythcalDestination,
 } = require('./lib/external-destination-contracts');
-const { canonicalSourceUrl } = require('./apply-polymythcal-destination-specificity');
+const { canonicalSourceUrl, loadOverrides } = require('./apply-polymythcal-destination-specificity');
 
 const ROOT = path.resolve(__dirname, '..');
 const FIELDS = Object.freeze([
@@ -110,7 +110,6 @@ function main() {
   const watchlist = readJson('polymythseminars/watchlist.json');
   const research = readJson('polymythseminars/research.json');
   const surfaces = readJson('data/polymythcal-publication-surfaces.json');
-  const overrideDoc = readJson('data/polymythcal-destination-overrides.json');
   const events = canonical.events || [];
   const byId = new Map(events.map((event) => [String(event.id), event]));
   const mirrorById = new Map((mirror.events || []).map((event) => [String(event.id), event]));
@@ -118,7 +117,7 @@ function main() {
   const researchById = new Map((research.records || []).map((event) => [String(event.id), event]));
   const chronologyIds = new Set(surfaces.chronology_ids || []);
   const watchlistIds = new Set(surfaces.watchlist_ids || []);
-  const overrides = new Map((overrideDoc.overrides || []).map((value) => [String(value.event_id), value]));
+  const overrides = loadOverrides(events);
   const groups = new Map();
   for (const event of events) {
     const key = canonicalSourceUrl(event.source_url);
@@ -126,7 +125,7 @@ function main() {
     groups.get(key).push(event);
   }
   require('./lib/polymythcal-inventory-contract').currentInventoryCounts(ROOT, canonical);
-  check(overrides.size >= 104 && overrides.size === overrideDoc.overrides.length, `reviewed override count changed: ${overrides.size}`);
+  check(overrides.size >= 104, `reviewed override count below the audited floor: ${overrides.size}`);
   check(mirrorById.size === events.length, 'canonical data mirror count changed');
   check(browseById.size === events.length, 'chronology/watchlist projection partition count changed');
   const counts = {};

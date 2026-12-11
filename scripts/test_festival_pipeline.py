@@ -2,10 +2,27 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from scripts.merge_festivals import enforce_date_sanity, host_of, rss_date
+from scripts.merge_festivals import enforce_date_sanity, host_of, partition_for_calendar, rss_date
 
 
 class FestivalPipelineTests(unittest.TestCase):
+    def test_publication_gate_keeps_existing_manual_and_quarantines_incomplete_new(self):
+        schema = {
+            "type": "object",
+            "required": ["id", "identity_key", "city"],
+            "properties": {"city": {"type": "string", "minLength": 1}},
+        }
+        incomplete_manual = {"id": "legacy", "review_status": "manual"}
+        incomplete_proposal = {"id": "new-unverified", "title": "An unverified entry"}
+        valid_proposal = {"id": "new-verified", "city": "Toronto"}
+        ready, quarantined, retained = partition_for_calendar(
+            [incomplete_manual, incomplete_proposal, valid_proposal], schema, {"legacy"}
+        )
+        self.assertEqual(ready, [valid_proposal])
+        self.assertEqual(retained, ["legacy"])
+        self.assertEqual([record["id"] for record in quarantined], ["new-unverified"])
+        self.assertIn("city", quarantined[0]["errors"][0]["reason"])
+
     def test_www_prefix_is_removed_exactly(self):
         self.assertEqual(host_of("https://www.worldwideweb.example/events"), "worldwideweb.example")
         self.assertEqual(host_of("https://window.example/events"), "window.example")

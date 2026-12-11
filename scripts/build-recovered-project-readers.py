@@ -81,5 +81,7 @@ for section in ['teaching','books','tools']:
                 row.setdefault('links',[])
                 if not any(x['href']==route for x in row['links']): row['links'].insert(0,{'label':'Read the app principles' if stem=='etymological-ironmanner-principles' else 'Read the preserved text','href':route})
     p.write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n')
-(ROOT/'UPDATE_SOURCES/WEBSITE_COMPLETION_2026-11-14/reader-preservation.json').write_text(json.dumps(receipts,ensure_ascii=False,indent=2)+'\n')
+receipt_path = ROOT/'UPDATE_SOURCES/WEBSITE_COMPLETION_2026-11-14/reader-preservation.json'
+receipt_path.parent.mkdir(parents=True, exist_ok=True)
+receipt_path.write_text(json.dumps(receipts,ensure_ascii=False,indent=2)+'\n')
 print(f'Rendered {len(receipts)} complete readers; 348 numbered speech entries preserved.')

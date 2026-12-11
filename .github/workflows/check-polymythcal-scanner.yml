@@ -1,0 +1,56 @@
+name: Check Polymythcal scanner without publishing
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, main]
+    paths: &scanner-paths
+      - .github/workflows/*polymythcal*.yml
+      - .github/workflows/scrape-*.yml
+      - scripts/*harvest*
+      - scripts/*merge*
+      - scripts/*scanner*
+      - scripts/*polymythcal*.py
+      - scripts/sources.json
+      - scripts/upsert-manual-calendar-events.js
+      - requirements-audit.lock
+  pull_request:
+    paths: *scanner-paths
+permissions:
+  contents: read
+jobs:
+  scanner-fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24.14.0"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12.13"
+      - name: Restore packaged website source
+        run: node scripts/restore-upload-source.cjs
+      - name: Install production scanner Python dependencies
+        run: python -m pip install --disable-pip-version-check --require-hashes -r requirements-audit.lock
+      - name: Install repository JavaScript dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Replay local intake and merge fixtures
+        run: |
+          python -m unittest scripts.test_scanner_intake_regressions scripts.test_festival_pipeline scripts.test_polymythcal_protest_harvest
+          node scripts/test-merge-seminar-occurrences.js
+          node scripts/test-merge-festival-occurrences.js
+      - name: Validate the current calendar and recorded sources
+        run: |
+          python scripts/validate_polymythcal_sources.py
+          python scripts/validate-polymythcal.py
+          node scripts/validate-polymythcal-repair.js
+          python -m unittest scripts.test_polymythcal_audit47
+      - name: Verify production browser and OCR runtime on a local fixture
+        timeout-minutes: 10
+        run: |
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-fra
+          python scripts/check-polymythcal-scanner-browser.py
