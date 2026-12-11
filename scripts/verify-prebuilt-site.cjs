@@ -20,7 +20,7 @@ for(const row of reviewed.files){
  rows.set(row.path,row);
 }
 const releaseManifests = new Map();
-for (const name of ['r105-site-synthesis','r105-project-branches','r105-ap-study-activities','r105-ap-complete-modules']) {
+for (const name of ['r105-site-synthesis','r105-project-branches','r105-ap-study-activities','r105-ap-complete-modules','r105-ap-gallery-audit']) {
  const manifest = path.join(root,'release',name,'manifest.json');
  if (fs.existsSync(manifest)) releaseManifests.set(name,JSON.parse(fs.readFileSync(manifest,'utf8')));
 }
@@ -28,7 +28,7 @@ const studentManifest = path.join(root,'data/public-student-modules.json');
 if (fs.existsSync(studentManifest)) {
  const publicRoot = path.join(root,'public');
  const {verifyPublicStudentModules} = require('./lib/public-student-modules.cjs');
- const galleryUpdates = ['r105-ap-study-activities','r105-ap-complete-modules']
+ const galleryUpdates = ['r105-ap-study-activities','r105-ap-complete-modules','r105-ap-gallery-audit']
   .flatMap(name => releaseManifests.get(name)?.files ?? []);
  const updatedPaths = new Set(galleryUpdates.map(row=>row.path));
  const studentNames = verifyPublicStudentModules(root,publicRoot,galleryUpdates);

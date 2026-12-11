@@ -148,11 +148,6 @@ globalThis.AP_ART_HISTORY = {
           "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Royal_City_of_Susa_Ancient_Near_Eastern_Treasures_in_the_Louvre.pdf#page=53",
           "label": "The Royal City of Susa",
           "domain": "resources.metmuseum.org"
-        },
-        {
-          "url": "https://www.arthistory-at-aquinas.com/uploads/1/5/0/0/150022313/beaker_with_ibex_motifs.pdf#page=1",
-          "label": "Beaker with ibex motifs, Susa, Iran, 4200-3500 BCE, painted terracotta",
-          "domain": "arthistory-at-aquinas.com"
         }
       ],
       "imageSource": "https://digital-art-archive.vercel.app/art/5",
@@ -2194,11 +2189,6 @@ globalThis.AP_ART_HISTORY = {
       ],
       "sources": [
         {
-          "url": "https://www.arthistory-at-aquinas.com/uploads/1/5/0/0/150022313/rottgen_pieta.pdf#page=1",
-          "label": "Document1",
-          "domain": "arthistory-at-aquinas.com"
-        },
-        {
           "url": "https://differentvisions.org/wp-content/uploads/sites/1356/2025/12/Sculpture-in-the-Deceptive-Mode.pdf#page=8",
           "label": "Sculpture in the Deceptive Mode",
           "domain": "differentvisions.org"
@@ -2967,11 +2957,6 @@ globalThis.AP_ART_HISTORY = {
           "url": "https://whc.unesco.org/en/list/1366/",
           "label": "Selimiye Mosque and its Social Complex - UNESCO World Heritage Centre",
           "domain": "whc.unesco.org"
-        },
-        {
-          "url": "https://www.unesco.org.tr/Content_Files/Content/Yayinlar/wht_2016.pdf#page=279",
-          "label": "Site Name: **Selimiye Mosque and its Social Complex**",
-          "domain": "unesco.org.tr"
         }
       ],
       "imageSource": "https://digital-art-archive.vercel.app/art/84",
@@ -2994,11 +2979,6 @@ globalThis.AP_ART_HISTORY = {
         }
       ],
       "sources": [
-        {
-          "url": "https://secure-media.collegeboard.org/digitalServices/pdf/ap/apcentral/ap16_art_history_q2.pdf#page=4",
-          "label": "AP® ART HISTORY",
-          "domain": "secure-media.collegeboard.org"
-        },
         {
           "url": "https://www.ibiblio.org/wm/paint/auth/caravaggio/calling/",
           "label": "WebMuseum: Caravaggio, Michelangelo Merisi da: The Calling of Saint Matthew",
@@ -3101,11 +3081,6 @@ globalThis.AP_ART_HISTORY = {
           "url": "https://smarthistory.org/borromini-san-carlo-alle-quattro-fontane/",
           "label": "Francesco Borromini, San Carlo alle Quattro Fontane, Rome",
           "domain": "smarthistory.org"
-        },
-        {
-          "url": "https://secure-media.collegeboard.org/apc/ap12_art_history_scoring_guidelines.pdf#page=16",
-          "label": "APAP® Art History",
-          "domain": "secure-media.collegeboard.org"
         }
       ],
       "imageSource": "https://digital-art-archive.vercel.app/art/88",
@@ -3648,11 +3623,6 @@ globalThis.AP_ART_HISTORY = {
           "url": "https://smarthistory.org/houdon-george-washington/",
           "label": "Jean-Antoine Houdon, George Washington",
           "domain": "smarthistory.org"
-        },
-        {
-          "url": "https://secure-media.collegeboard.org/apc/ap10_art_history_q8.pdf#page=1",
-          "label": "AP®  ART HISTORY",
-          "domain": "secure-media.collegeboard.org"
         }
       ],
       "imageSource": "https://digital-art-archive.vercel.app/art/104",
@@ -4092,13 +4062,8 @@ globalThis.AP_ART_HISTORY = {
       ],
       "sources": [
         {
-          "url": "https://apcentral.collegeboard.org/media/pdf/ap19-art-history-q2.pdf#page=7",
-          "label": "Artwork reference",
-          "domain": "apcentral.collegeboard.org"
-        },
-        {
           "url": "https://smarthistory.org/velasco/",
-          "label": "José María Velasco, The Valley of Mexico from the Santa Isabel Mountain Range (detail)",
+          "label": "Smarthistory on Velasco’s landscape series",
           "domain": "smarthistory.org"
         }
       ],
@@ -4323,12 +4288,12 @@ globalThis.AP_ART_HISTORY = {
       "sources": [
         {
           "url": "https://www.metmuseum.org/art/collection/search/435878",
-          "label": "Paul Cézanne - Mont Sainte-Victoire - The Metropolitan Museum of Art",
+          "label": "The Met’s separate version of Mont Sainte-Victoire",
           "domain": "metmuseum.org"
         },
         {
-          "url": "https://www.philamuseum.org/objects/32026",
-          "label": "Paul Cézanne, Mont Ste. Victoire, c. 1902-1906 | Philadelphia Museum of Art",
+          "url": "https://www.philamuseum.org/objects/102997",
+          "label": "Philadelphia Museum of Art’s 1902–1904 canvas",
           "domain": "philamuseum.org"
         }
       ],
@@ -4705,11 +4670,6 @@ globalThis.AP_ART_HISTORY = {
           "url": "https://smarthistory.org/artwork-type/photograph/photomontage/",
           "label": "Photomontage",
           "domain": "smarthistory.org"
-        },
-        {
-          "url": "https://www.arthistory-at-aquinas.com/uploads/1/5/0/0/150022313/stepanova_first_five_year_plan.pdf#page=1",
-          "label": "Document9",
-          "domain": "arthistory-at-aquinas.com"
         }
       ],
       "imageSource": "https://digital-art-archive.vercel.app/art/137",
@@ -5196,11 +5156,6 @@ globalThis.AP_ART_HISTORY = {
           "url": "https://smarthistory.org/venturi-house-in-new-castle-county-delaware/",
           "label": "Robert Venturi, House in New Castle County, Delaware",
           "domain": "smarthistory.org"
-        },
-        {
-          "url": "https://www.arthistory-at-aquinas.com/uploads/1/5/0/0/150022313/early_and_mid-20th_century_art.pdf#page=89",
-          "label": "Early and Mid-20th Century Art",
-          "domain": "arthistory-at-aquinas.com"
         }
       ],
       "imageSource": "https://digital-art-archive.vercel.app/art/152",
@@ -5770,11 +5725,6 @@ globalThis.AP_ART_HISTORY = {
           "url": "https://smarthistory.org/great-mosque-of-djenne",
           "label": "Great Mosque of Djenné",
           "domain": "smarthistory.org"
-        },
-        {
-          "url": "https://secure-media.collegeboard.org/digitalServices/pdf/ap/apcentral/ap13_art_history_scoring_guidelines.pdf#page=23",
-          "label": "Art History",
-          "domain": "secure-media.collegeboard.org"
         }
       ],
       "imageSource": "https://digital-art-archive.vercel.app/art/168",
@@ -5845,11 +5795,6 @@ globalThis.AP_ART_HISTORY = {
           "url": "https://smarthistory.org/sika-dwa-kofi-golden-stool/",
           "label": "Golden Stool (Sika dwa kofi), Asante peoples",
           "domain": "smarthistory.org"
-        },
-        {
-          "url": "https://www.arthistory-at-aquinas.com/uploads/1/5/0/0/150022313/golden_stool.pdf#page=1",
-          "label": "Document1",
-          "domain": "arthistory-at-aquinas.com"
         }
       ],
       "imageSource": "https://digital-art-archive.vercel.app/art/170",
@@ -7371,18 +7316,7 @@ globalThis.AP_ART_HISTORY = {
           "credit": "Chairman Mao en Route to Anyuan © The Chambers Gallery, London/The Bridgeman Art Library"
         }
       ],
-      "sources": [
-        {
-          "url": "https://secure-media.collegeboard.org/digitalServices/pdf/ap/apcentral/ap16_art_history_q1.pdf#page=11",
-          "label": "AP® ART HISTORY",
-          "domain": "secure-media.collegeboard.org"
-        },
-        {
-          "url": "https://www.arthistory-at-aquinas.com/uploads/1/5/0/0/150022313/chairman_mao_en_route_to_anyuan.pdf#page=1",
-          "label": "Chairman Mao en Route to Anyuan, based on an oil painting by Liu Chunhua, c. 1969, color",
-          "domain": "arthistory-at-aquinas.com"
-        }
-      ],
+      "sources": [],
       "imageSource": "https://digital-art-archive.vercel.app/art/212",
       "priority": null
     },
@@ -7549,11 +7483,6 @@ globalThis.AP_ART_HISTORY = {
           "url": "https://smarthistory.org/wooden-sculptures-from-nukuoro/",
           "label": "Artwork reference",
           "domain": "smarthistory.org"
-        },
-        {
-          "url": "https://www.arthistory-at-aquinas.com/uploads/1/5/0/0/150022313/unit_9_-_the_pacific_islands.pdf#page=9",
-          "label": "Unit 9 - The Pacific Islands",
-          "domain": "arthistory-at-aquinas.com"
         }
       ],
       "imageSource": "https://digital-art-archive.vercel.app/art/217",
@@ -7611,11 +7540,6 @@ globalThis.AP_ART_HISTORY = {
           "url": "https://smarthistory.org/hiapo-tapa/attachment/hiapo/",
           "label": "Hiapo (tapa) (detail)",
           "domain": "smarthistory.org"
-        },
-        {
-          "url": "https://www.arthistory-at-aquinas.com/uploads/1/5/0/0/150022313/hiapo_tapa_from_niue.pdf#page=1",
-          "label": "Hiapo (tapa). Niue. c. 1850–1900 C.E. Tapa or bark cloth, freehand painting.",
-          "domain": "arthistory-at-aquinas.com"
         }
       ],
       "imageSource": "https://digital-art-archive.vercel.app/art/219",
@@ -7910,11 +7834,6 @@ globalThis.AP_ART_HISTORY = {
           "url": "https://www.metmuseum.org/art/collection/search/484422",
           "label": "Magdalena Abakanowicz - Androgyne III - The Metropolitan Museum of Art",
           "domain": "metmuseum.org"
-        },
-        {
-          "url": "https://www.arthistory-at-aquinas.com/uploads/1/5/0/0/150022313/abakanowicz_androgyne_iii.pdf#page=1",
-          "label": "Magdalena Abakanowicz. Androgyne III, 1985, burlap, resin, wood, nails and string",
-          "domain": "arthistory-at-aquinas.com"
         }
       ],
       "imageSource": "https://digital-art-archive.vercel.app/art/228",
@@ -7988,7 +7907,7 @@ globalThis.AP_ART_HISTORY = {
       "creator": "Cindy Sherman",
       "date": "1990",
       "medium": "Colour photograph",
-      "visual": "Sherman poses as Judith with a theatrical sword, elaborate fabric and a visibly artificial head.",
+      "visual": "Sherman poses as Judith with a knife, elaborate fabric and a visibly artificial head.",
       "context": "The staged photograph draws on European paintings of Judith. Its exposed props and costume show how a portrait constructs authority, gender and historical credibility.",
       "unit": 10,
       "views": [
@@ -8158,11 +8077,6 @@ globalThis.AP_ART_HISTORY = {
           "url": "https://smarthistory.org/artist/pepon-osorio/",
           "label": "Pepón Osorio",
           "domain": "smarthistory.org"
-        },
-        {
-          "url": "https://mapr.org/en/art/artwork/no-crying-barbershop",
-          "label": "No Crying in the Barbershop | Museo de Arte de Puerto Rico",
-          "domain": "mapr.org"
         }
       ],
       "imageSource": "https://digital-art-archive.vercel.app/art/236",

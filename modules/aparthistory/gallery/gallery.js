@@ -20,12 +20,12 @@
   const courseSkills = {
     1: ['Visual Analysis', 'Show how the form works', 'Connect visible relationships to their effects.'],
     2: ['Contextual Analysis', 'Connect the work to its context', 'Explain how a documented detail of context changes what the artwork communicates or does.'],
-    3: ['Comparison of Works of Art', 'Make the comparison', 'Use the same criterion on two works and explain why their similarities or differences matter.'],
+    3: ['Comparison of Works of Art', 'Make the comparison', 'Use the same criterion on distinct works and explain what their similarities or differences show.'],
     4: ['Artistic Traditions', 'Trace a design decision', 'Connect a particular feature to a practice, tradition or model and explain its adaptation.'],
     5: ['Visual Analysis of Unknown Works', 'Make a finding from the image', 'Apply close visual analysis to a work beyond the required AP image set.'],
-    6: ['Attribution of Unknown Works', 'Weigh the attribution evidence', 'Explain what the evidence supports and what could strengthen an attribution.'],
-    7: ['Art Historical Interpretations', 'Test an interpretation', 'Weigh what a source or interpretation explains and where it leaves room for another reading.'],
-    8: ['Argumentation', 'Defend a position', 'Support an art historical claim and respond to competing evidence or a limit on the claim.']
+    6: ['Attribution of Unknown Works', 'Weigh the attribution evidence', 'Support an attribution using similarities to an artist, culture, style or object type represented in the AP image set.'],
+    7: ['Art Historical Interpretations', 'Test an interpretation', 'Use artwork and historical evidence to evaluate a reading of the work’s meaning, function or reception.'],
+    8: ['Argumentation', 'Defend a position', 'Make an art historical claim and explain how specific evidence supports it.']
   };
   const lessonSkill = id => guides?.records?.[id]?.[0] ?? guides?.previousSkills?.[id];
   const hasLesson = id => Boolean(earlierLessons[id] || guides?.records?.[id]);
@@ -178,11 +178,18 @@
   }
 
   function guidedLesson(work) {
-    if (earlierLessons[work.id]) return earlierLessons[work.id];
+    const additions = (guides?.extraSources?.[work.id] ?? []).map(([title, url]) => ({title, url}));
+    const earlier = earlierLessons[work.id];
+    if (earlier) {
+      const revised = {...earlier, ...guides?.legacyRevisions?.[work.id]};
+      const linked = [...additions, ...(revised.sources ?? [])];
+      revised.sources = [...new Map(linked.map(link => [link.url, link])).values()];
+      return revised;
+    }
     const record = guides?.records?.[work.id];
     if (!record) return null;
     const [skill, title, observe, evidence, response, check, comparisons] = record;
-    const sources = (guides.extraSources[work.id] ?? []).map(([title, url]) => ({title, url}));
+    const sources = additions;
     for (const source of work.sources) {
       const ngaNumber = /^https:\/\/www\.nga\.gov\/artworks\/(\d+)\/?$/.exec(source.url);
       const url = ngaNumber ? 'https://www.nga.gov/collection/art-object-page.'+ngaNumber[1]+'.html' : source.url;
@@ -190,7 +197,8 @@
     }
     if (work.institution === 'The Metropolitan Museum of Art') {
       const number = work.imageSource.match(/\/search\/(\d+)\/?$/)?.[1];
-      if (number) sources.push({title: 'Met collection data', url: 'https://collectionapi.metmuseum.org/public/collection/v1/objects/'+number});
+      const url = 'https://collectionapi.metmuseum.org/public/collection/v1/objects/'+number;
+      if (number && !sources.some(source => source.url === url)) sources.push({title: 'Met collection data', url});
     }
     if (!sources.length) sources.push({title: 'Artwork record', url: work.imageSource});
     const comparisonWorks = [work.id, ...comparisons].map(id => worksById.get(id));
@@ -214,7 +222,10 @@
     if (skill) {
       setText('lesson-skill', 'AP Skill ' + skillNumber + ' · ' + skill[0]);
       setText('lesson-skill-purpose', skill[2]);
-      setText('lesson-curriculum-scope', requiredIds.has(work.id) ? 'Required AP image set' : 'Practice work beyond the required AP image set');
+      const equivalent = guides?.courseEquivalents?.[work.id];
+      const scope = equivalent ? 'Same artwork as required AP #' + equivalent
+        : requiredIds.has(work.id) ? 'Required AP image set' : 'Practice work beyond the required AP image set';
+      setText('lesson-curriculum-scope', scope);
     }
     setText('lesson-title', lesson.title);
     setText('lesson-observe', lesson.observe);
@@ -232,7 +243,8 @@
   function renderWork() {
     const work = currentWork();
     const isRequired = requiredIds.has(work.id);
-    document.documentElement.toggleAttribute('data-ap-required', isRequired);
+    const equivalent = guides?.courseEquivalents?.[work.id];
+    document.documentElement.toggleAttribute('data-ap-required', isRequired || Boolean(equivalent));
     const index = order.indexOf(currentID);
     orderControl.value = mode;
     previous.disabled = index === 0;
@@ -240,7 +252,7 @@
     setText('position', String(index + 1) + ' of ' + String(order.length));
     const unit = isRequired ? units[work.unit - 1] : null;
     setText('unit-name', unit ? 'Unit ' + work.unit + ' · ' + unit.title : work.institution);
-    setText('art-number', isRequired ? 'AP #' + work.id : 'Collection work');
+    setText('art-number', isRequired ? 'AP #' + work.id : equivalent ? 'Also AP #' + equivalent : 'Collection work');
     setText('art-title', work.title);
     setText('creator', work.creator);
     setText('art-date', work.date);
