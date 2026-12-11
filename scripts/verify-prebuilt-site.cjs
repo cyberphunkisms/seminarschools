@@ -36,7 +36,7 @@ if (fs.existsSync(studentManifest)) {
  }
 }
 const releaseFiles=new Map();
-for (const name of ['r105-site-synthesis','r105-project-branches']) {
+for (const name of ['r105-site-synthesis','r105-project-branches', 'r105-ap-study-activities']) {
  const manifest=path.join(root,'release',name,'manifest.json');
  if (!fs.existsSync(manifest)) continue;
  const synthesis=JSON.parse(fs.readFileSync(manifest,'utf8'));

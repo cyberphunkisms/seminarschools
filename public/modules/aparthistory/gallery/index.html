@@ -7,10 +7,11 @@
   <meta name="description" content="Study the AP Art History 250 and explore a global collection of artworks in chronological order.">
   <title>AP Art History Gallery | Seminar Schools</title>
   <link rel="canonical" href="https://seminarschools.com/modules/aparthistory/gallery/">
-  <link rel="stylesheet" href="gallery.css">
-  <script src="works.js" defer></script>
+  <link rel="stylesheet" href="gallery.css?v=5957fb9d67bf">
+  <script src="works.js?v=8badf8d474f3" defer></script>
   <script src="additional-works.js" defer></script>
-  <script src="gallery.js" defer></script>
+  <script src="learning.js?v=32af965148f2" defer></script>
+  <script src="gallery.js?v=089d7d2e77c5" defer></script>
 <link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
 <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
 <link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>
@@ -52,7 +53,7 @@
             <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in" disabled>+</button>
             <button id="zoom-fit" type="button" title="Fit the image in the viewer" disabled>Fit</button>
           </div>
-          <div id="stage" class="stage" role="region" aria-label="Zoomable artwork image" aria-busy="true">
+          <div id="stage" class="stage" role="region" aria-label="Zoomable artwork image" aria-busy="true" tabindex="-1">
             <p class="image-status" id="image-status" role="status">Loading artwork…</p>
           </div>
         </div>
@@ -80,6 +81,10 @@
         <div hidden id="work-culture-row"><dt>Culture or place</dt><dd id="work-culture"></dd></div>
         <div hidden id="work-period-row"><dt>Period</dt><dd id="work-period"></dd></div>
       </dl>
+      <div class="lesson-nav" id="lesson-nav" hidden>
+        <a class="button lesson-jump" id="lesson-jump" href="#study-lesson">Start study activity</a>
+        <button class="button" id="lesson-notes-toggle" type="button">Hide gallery notes</button>
+      </div>
       <section class="note-section" id="visual-section" aria-labelledby="visual-heading">
         <h3 id="visual-heading">What to notice</h3>
         <p id="visual-note"></p>
@@ -92,11 +97,38 @@
         <h3 id="priority-heading">Top 20 study note</h3>
         <p id="priority-text"></p>
       </section>
-      <details class="sources">
+      <details class="sources" id="gallery-sources">
         <summary>Sources and image credit</summary>
         <ul id="source-list"></ul>
       </details>
     </article>
+
+    <section class="study-lesson" id="study-lesson" aria-labelledby="lesson-title" hidden>
+      <div class="lesson-main">
+        <h2 id="lesson-title" tabindex="-1"></h2>
+        <p id="lesson-observe"></p>
+        <div class="lesson-views lesson-opening-views" id="lesson-opening-views" hidden></div>
+        <a class="lesson-viewer-link" href="#stage">Return to the artwork</a>
+        <details class="lesson-details" id="lesson-evidence">
+          <summary id="lesson-evidence-label"></summary>
+          <p id="lesson-evidence-text"></p>
+          <div class="lesson-views" id="lesson-views" hidden></div>
+          <ul class="lesson-links" id="lesson-evidence-links" hidden></ul>
+        </details>
+        <section class="lesson-response" aria-labelledby="lesson-response-heading">
+          <h3 id="lesson-response-heading">Explain your reading</h3>
+          <p id="lesson-response"></p>
+          <details class="lesson-details" id="lesson-feedback">
+            <summary>Check your explanation</summary>
+            <p id="lesson-check"></p>
+          </details>
+        </section>
+      </div>
+      <aside class="lesson-practice" id="lesson-practice" aria-labelledby="lesson-practice-heading" hidden>
+        <h3 id="lesson-practice-heading">Further practice</h3>
+        <ul class="lesson-links" id="lesson-practice-links"></ul>
+      </aside>
+    </section>
   </main>
 
   <section class="shell memorize" id="memorize" aria-labelledby="memorize-title">
@@ -115,7 +147,7 @@
     </div>
     <div class="browse-controls">
       <label>
-        Search by title, artist or AP number
+        Search by title, artist or work number
         <input id="browse-query" type="search" autocomplete="off" />
       </label>
       <label>
@@ -123,6 +155,10 @@
         <span class="select-wrap">
           <select id="browse-unit"><option value="">All works</option></select>
         </span>
+      </label>
+      <label class="browse-lesson-filter">
+        <input id="browse-with-lesson" type="checkbox">
+        Has a study activity
       </label>
     </div>
     <p id="results-count" class="results-count" aria-live="polite"></p>

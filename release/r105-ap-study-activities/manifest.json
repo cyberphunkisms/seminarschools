@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "release": "r105-ap-study-activities",
+  "parent": "b54043e9a646822f2cf98494611d490e05d7ad67",
+  "files": [
+    {
+      "path": "modules/aparthistory/gallery/gallery.css",
+      "before": "3511ffe2a6cbcf760d4bf037a44e8b762d25123830a61ae5ae7b2debb66a058f",
+      "sha256": "5957fb9d67bf1fa25d650c7c5cb8f4499225d39af69a15c0d84a6c23ca11e6b6",
+      "bytes": 16114
+    },
+    {
+      "path": "modules/aparthistory/gallery/gallery.js",
+      "before": "7df9043f58b0f63419db703564f55827031aeff04f223bc8bb84e2b4dff7846c",
+      "sha256": "089d7d2e77c59dc53ef5b9b3f7422f373f69c9e044ca08d02ae397e140434478",
+      "bytes": 22148
+    },
+    {
+      "path": "modules/aparthistory/gallery/index.html",
+      "before": "57693ae02467a4776daab73332c3279a3e158eff6514b3468887aa6ab3a3c6fd",
+      "sha256": "3f4d4b56db8982f3a645822953bd12fa775b607d9bdaed469ac6d4a911157a1c",
+      "bytes": 8759
+    },
+    {
+      "path": "modules/aparthistory/gallery/learning.js",
+      "before": null,
+      "sha256": "32af965148f237a2bd60c8db66229f914d76e1c2eb669bc88ff5206b51a8e4db",
+      "bytes": 69570
+    },
+    {
+      "path": "modules/aparthistory/gallery/works.js",
+      "before": "61f4f39c347144e376f0f58dd4be3ebbdb7a4b27286f422899ee3e3c6e0a45fa",
+      "sha256": "8badf8d474f3de4572ad50b0d1db7ff82ab347eeb415073c2383d3916a05c41f",
+      "bytes": 392788
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/gallery.css",
+      "before": "3511ffe2a6cbcf760d4bf037a44e8b762d25123830a61ae5ae7b2debb66a058f",
+      "sha256": "5957fb9d67bf1fa25d650c7c5cb8f4499225d39af69a15c0d84a6c23ca11e6b6",
+      "bytes": 16114
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/gallery.js",
+      "before": "7df9043f58b0f63419db703564f55827031aeff04f223bc8bb84e2b4dff7846c",
+      "sha256": "089d7d2e77c59dc53ef5b9b3f7422f373f69c9e044ca08d02ae397e140434478",
+      "bytes": 22148
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/index.html",
+      "before": "bca77c8dfe0ed3f2df25c9176fa0d6332d27c6fefb2ce3b0dff6cb65a3e9fd75",
+      "sha256": "9eccc446c1872961900ed7259a62559dd3b95a5db963c8dc453e4b442f70560f",
+      "bytes": 9326
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/learning.js",
+      "before": null,
+      "sha256": "32af965148f237a2bd60c8db66229f914d76e1c2eb669bc88ff5206b51a8e4db",
+      "bytes": 69570
+    },
+    {
+      "path": "public/modules/aparthistory/gallery/works.js",
+      "before": "61f4f39c347144e376f0f58dd4be3ebbdb7a4b27286f422899ee3e3c6e0a45fa",
+      "sha256": "8badf8d474f3de4572ad50b0d1db7ff82ab347eeb415073c2383d3916a05c41f",
+      "bytes": 392788
+    }
+  ]
+}

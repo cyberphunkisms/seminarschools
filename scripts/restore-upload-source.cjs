@@ -10,7 +10,7 @@ const revisions = [
   ['r105-subject-library', 'scripts/apply-r105-subject-library.py'],
 ].filter(([name]) => fs.existsSync(path.join(root, 'release', name, 'manifest.json')));
 const successorHashes = new Map();
-const reviewedReleases = [...revisions.map(([name]) => name), 'r105-site-synthesis', 'r105-project-branches'];
+const reviewedReleases = [...revisions.map(([name]) => name), 'r105-site-synthesis', 'r105-project-branches', 'r105-ap-study-activities'];
 for (const name of reviewedReleases) {
   const location = path.join(root, 'release', name, 'manifest.json');
   if (!fs.existsSync(location)) continue;

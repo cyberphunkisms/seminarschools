@@ -2271,7 +2271,7 @@ globalThis.AP_ART_HISTORY = {
         {
           "url": "https://digital-art-archive.vercel.app/art/unit3/64-c.jpg",
           "label": "Preparation for Passover",
-          "credit": "Preperation for Passover © The British Library Board, Add. 27210, f.14v"
+          "credit": "Preparation for Passover © The British Library Board, Add. 27210, fol. 15r"
         }
       ],
       "sources": [
@@ -6006,7 +6006,7 @@ globalThis.AP_ART_HISTORY = {
         },
         {
           "url": "https://digital-art-archive.vercel.app/art/unit6/175-b.jpg",
-          "label": "Contextual photograph of the Sande Sowei mask",
+          "label": "Contextual photograph of a Sande Sowei mask",
           "credit": "Contextual photograph: Bundu mask © William Siegmann Estate, Edward DeCarbo, Executo"
         }
       ],

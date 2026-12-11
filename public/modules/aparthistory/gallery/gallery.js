@@ -15,6 +15,7 @@
   const {works: apWorks, units, studyOrder} = data;
   const expansion = globalThis.AP_ART_HISTORY_EXPANSION;
   const works = [...apWorks, ...(expansion?.works ?? [])];
+  const lessons = globalThis.AP_ART_HISTORY_LESSONS ?? {};
   const apIds = apWorks.map(work => work.id);
   const requiredIds = new Set(apIds);
   const worksById = new Map(works.map(work => [work.id, work]));
@@ -32,6 +33,7 @@
   const browseDialog = byId('browse-dialog');
   const browseQuery = byId('browse-query');
   const browseUnit = byId('browse-unit');
+  const browseWithLesson = byId('browse-with-lesson');
   const browseResults = byId('browse-results');
   const zoomIn = byId('zoom-in');
   const zoomOut = byId('zoom-out');
@@ -56,6 +58,7 @@
   let zoom = 1;
   let panX = 0;
   let panY = 0;
+  let firstLook = location.hash === '#study-lesson';
 
   function setText(id, value) {
     byId(id).textContent = value;
@@ -67,6 +70,7 @@
       url.searchParams.set('work', String(currentID));
       if (mode === 'chronology') url.searchParams.delete('order');
       else url.searchParams.set('order', mode);
+      if (url.hash === '#study-lesson' && !lessons[currentID]) url.hash = '';
       history.replaceState(null, '', url);
     } catch {
       // The gallery still works when an embedding surface locks the URL.
@@ -104,6 +108,79 @@
     return worksById.get(currentID);
   }
 
+  function renderLessonLinks(id, resources) {
+    const list = byId(id);
+    const items = resources.map(resource => {
+      const item = document.createElement('li');
+      const use = document.createElement('span');
+      const label = resource.format ? resource.title + ' (' + resource.format + ')' : resource.title;
+      use.textContent = resource.use;
+      item.append(safeExternalAnchor(resource.url, label), use);
+      return item;
+    });
+    list.replaceChildren(...items);
+    list.hidden = items.length === 0;
+    return items.length > 0;
+  }
+
+  function renderLessonViews(id, work, views) {
+    const container = byId(id);
+    const figures = views.map(reference => {
+      const figure = document.createElement('figure');
+      const photo = document.createElement('img');
+      const caption = document.createElement('figcaption');
+      const other = worksById.get(reference.work) ?? work;
+      const view = other.views[reference.view];
+      const url = reference.image ?? view.url;
+      const credit = reference.credit ?? view?.credit;
+      photo.alt = reference.alt ?? view?.alt ?? reference.label;
+      photo.loading = 'lazy';
+      photo.decoding = 'async';
+      photo.referrerPolicy = 'no-referrer';
+      photo.src = url;
+      photo.addEventListener('error', () => photo.remove(), {once: true});
+      caption.append(safeExternalAnchor(url, reference.label));
+      if (credit && credit !== view?.label) {
+        const attribution = document.createElement('small');
+        attribution.textContent = credit;
+        caption.append(attribution);
+      }
+      figure.append(photo, caption);
+      return figure;
+    });
+    container.replaceChildren(...figures);
+    container.hidden = figures.length === 0;
+  }
+
+  function renderNoteVisibility(work) {
+    const hideNotes = firstLook && Boolean(lessons[work.id]);
+    byId('visual-section').hidden = hideNotes || !work.visual;
+    byId('context-section').hidden = hideNotes || !work.context;
+    byId('priority-note').hidden = hideNotes || !work.priority;
+    byId('gallery-sources').hidden = hideNotes;
+    setText('lesson-notes-toggle', hideNotes ? 'Show gallery notes' : 'Hide gallery notes');
+  }
+
+  function renderLesson(work) {
+    const lesson = lessons[work.id];
+    byId('study-lesson').hidden = !lesson;
+    byId('lesson-nav').hidden = !lesson;
+    byId('lesson-evidence').open = false;
+    byId('lesson-feedback').open = false;
+    if (!lesson) return;
+
+    setText('lesson-title', lesson.title);
+    setText('lesson-observe', lesson.observe);
+    setText('lesson-evidence-label', lesson.reveal);
+    setText('lesson-evidence-text', lesson.evidence);
+    setText('lesson-response', lesson.response);
+    setText('lesson-check', lesson.check);
+    renderLessonViews('lesson-opening-views', work, lesson.openingViews ?? []);
+    renderLessonViews('lesson-views', work, lesson.views ?? []);
+    renderLessonLinks('lesson-evidence-links', lesson.sources ?? []);
+    byId('lesson-practice').hidden = !renderLessonLinks('lesson-practice-links', lesson.practice ?? []);
+  }
+
   function renderWork() {
     const work = currentWork();
     const isRequired = requiredIds.has(work.id);
@@ -124,19 +201,17 @@
       byId('work-' + id + '-row').hidden = !value;
       setText('work-' + id, value ?? '');
     }
-    byId('visual-section').hidden = !work.visual;
-    byId('context-section').hidden = !work.context;
     setText('visual-note', work.visual ?? '');
     setText('context-note', work.context ?? '');
 
-    const priority = byId('priority-note');
-    priority.hidden = !work.priority;
     if (work.priority) {
       setText('priority-heading', 'Top 20 · study rank ' + work.priority.rank);
       setText('priority-text', work.priority.note);
     }
 
     document.title = work.title + ' | AP Art History Gallery';
+    renderLesson(work);
+    renderNoteVisibility(work);
     renderSources(work);
     renderViewChoices(work);
     loadView(work);
@@ -383,6 +458,15 @@
   zoomFit.addEventListener('click', fitImage);
   previous.addEventListener('click', () => moveWork(-1));
   next.addEventListener('click', () => moveWork(1));
+  byId('lesson-jump').addEventListener('click', () => {
+    firstLook = true;
+    renderNoteVisibility(currentWork());
+    byId('lesson-title').focus({preventScroll: true});
+  });
+  byId('lesson-notes-toggle').addEventListener('click', () => {
+    firstLook = !firstLook;
+    renderNoteVisibility(currentWork());
+  });
 
   orderControl.addEventListener('change', () => {
     mode = orderControl.value;
@@ -398,12 +482,17 @@
 
   function showMatches() {
     const query = normalise(browseQuery.value);
-    const exactID = query.match(/^(?:ap\s*)?#?\s*0*(\d+)$/i);
+    const exactID = query.match(/^(?:(ap|gallery)\s*)?#?\s*0*(\d+)$/i);
     const unitFilter = Number(browseUnit.value) || null;
     const words = query.split(/\s+/).filter(Boolean);
     const matches = order.map(id => worksById.get(id)).filter(work => {
       if (unitFilter && work.unit !== unitFilter) return false;
-      if (exactID) return Boolean(work.unit) && work.id === Number(exactID[1]);
+      if (browseWithLesson.checked && !lessons[work.id]) return false;
+      if (exactID) {
+        const isRequired = requiredIds.has(work.id);
+        if ((exactID[1] === 'ap' && !isRequired) || (exactID[1] === 'gallery' && isRequired)) return false;
+        return work.id === Number(exactID[2]);
+      }
       const unit = units[work.unit - 1];
       const index = normalise([work.title, work.creator, work.date, work.medium, unit?.title, work.culture, work.institution, work.group].join(' '));
       return words.every(word => index.includes(word));
@@ -424,7 +513,7 @@
       button.className = 'browse-item';
       if (work.id === currentID) button.setAttribute('aria-current', 'true');
       number.className = 'browse-id';
-      number.textContent = work.unit ? '#' + work.id : 'Collection';
+      number.textContent = work.unit ? '#' + work.id : 'Gallery #' + work.id;
       content.className = 'browse-text';
       title.textContent = work.title;
       attribution.textContent = work.creator + ' · ' + work.date;
@@ -489,6 +578,7 @@
   byId('close-browser').addEventListener('click', () => browseDialog.close());
   browseQuery.addEventListener('input', showMatches);
   browseUnit.addEventListener('change', showMatches);
+  browseWithLesson.addEventListener('change', showMatches);
 
   document.addEventListener('keydown', event => {
     if (browseDialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -504,4 +594,5 @@
 
   renderMemorizationSet();
   renderWork();
+  if (firstLook && lessons[currentID]) byId('study-lesson').scrollIntoView();
 })();
