@@ -12,7 +12,7 @@ const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const assets = ['css/project-branches.css', 'js/homepage-web.js'];
 
 function transformations(root) {
-  const { catalogue, facets } = readCatalogue();
+  const { catalogue, facets } = readCatalogue({r105: true});
   const data = getHomeData(catalogue);
   const layout = new Map();
   for (const prefix of ['', 'public/']) {

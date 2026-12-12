@@ -23,9 +23,9 @@ function inventory() {
 }
 const before=inventory();
 const run=(app,args)=>execFileSync(app,args,{cwd:root,stdio:'inherit'});
-run(process.execPath,['scripts/revise-home.cjs']);
+run(process.execPath,['scripts/revise-home.cjs','--r105']);
 run(process.execPath,['scripts/run-python.js','scripts/publish-teaching.py']);
-run(process.execPath,['scripts/verify-home-map.js','--projects-only']);
+run(process.execPath,['scripts/verify-home-map.js','--projects-only','--r105']);
 run(process.execPath,['scripts/verify-ap-gallery-order.cjs']);
 const after=inventory();
 for(const name of before.keys()) assert(after.has(name),'Lost release member '+name);

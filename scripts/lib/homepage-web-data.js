@@ -73,12 +73,19 @@ function buildHomeWeb(catalogue, teachingGroups) {
     ['polymyth-commons','polymythlib'], '/polymythcommons/');
   group('group-investigations', 'Research projects', 'Explore individual investigations, cases, atlases and research notes.', 'section-research',
     ['research-reading-guide','jesus-research','medusa-research','language-and-comparison','human-bottlenecks','historical-research','polymyth-in-the-wild','film-and-case-research','nutrition','critical-research-archives','research-in-development'], '/projects/research/');
-  place('public-reading', ['devils-notebook','carrying-over-the-burdens-of-trace','devils-diary','florilegium','marginalia']);
-  group('group-book-projects', 'Books in development', 'Explore the book projects and their companion studies.', 'section-books',
-    ['philosophers-stone','stone-studies','why-medusa-cannot-be-reclaimed','knowledge-without-conditions','hivemindidioms-book','diploma-mill-book','jesters-clowns-comedians','towers','canons','worms-snakes-dragons','rainbows'], '/projects/books/#books-in-development');
-  place('philosophers-stone', ['stone-studies']);
-  group('group-essays-development', 'Essays and other writing in development', 'Explore ongoing essays and other writing projects.', 'section-books',
-    ['gorgons-first-subject','be-kind-while-we-exploit-you','struggle-to-control-ai','canada-wildfire-crisis','carried-across-spoken-forth','writing-in-development'], '/projects/books/#books-in-development');
+  if (byId.has('upcoming-book')) {
+    place('public-reading', ['devils-notebook', 'devils-diary', 'florilegium', 'marginalia']);
+    group('group-book-projects', 'Books and manuscripts in development', byId.get('carrying-over-the-burdens-of-trace').label + ' and ' + byId.get('upcoming-book').label, 'section-books',
+      ['carrying-over-the-burdens-of-trace', 'upcoming-book'], '/projects/books/#books-in-development');
+  } else {
+    // Preserve the byte-verified R105 predecessor during release restoration.
+    place('public-reading', ['devils-notebook','carrying-over-the-burdens-of-trace','devils-diary','florilegium','marginalia']);
+    group('group-book-projects', 'Books in development', 'Explore the book projects and their companion studies.', 'section-books',
+      ['philosophers-stone','stone-studies','why-medusa-cannot-be-reclaimed','knowledge-without-conditions','hivemindidioms-book','diploma-mill-book','jesters-clowns-comedians','towers','canons','worms-snakes-dragons','rainbows'], '/projects/books/#books-in-development');
+    place('philosophers-stone', ['stone-studies']);
+    group('group-essays-development', 'Essays and other writing in development', 'Explore ongoing essays and other writing projects.', 'section-books',
+      ['gorgons-first-subject','be-kind-while-we-exploit-you','struggle-to-control-ai','canada-wildfire-crisis','carried-across-spoken-forth','writing-in-development'], '/projects/books/#books-in-development');
+  }
   const seen = new Set();
   function visit(id, inheritedColor) {
     if (seen.has(id)) throw new Error(`Homepage hierarchy repeats or cycles at ${id}`);

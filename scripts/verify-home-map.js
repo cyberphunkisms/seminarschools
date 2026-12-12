@@ -70,7 +70,7 @@ const data = dataOf(home);
 const { createNavigator } = require('../js/homepage-web');
 const { getHomeData, readCatalogue, renderHomeData } = require('./build-project-catalogue');
 const nav = createNavigator(data);
-const { catalogue } = readCatalogue();
+const { catalogue } = readCatalogue({r105: process.argv.includes('--r105')});
 const records = catalogue.flatMap(section => section.entries);
 
 check(home.includes('data-homepage-contract="branching-project-tree-v3"'), 'the branching homepage contract is explicit');
