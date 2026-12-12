@@ -105,13 +105,12 @@ def main() -> int:
             monitoring_ics_ids.add(alias_id)
             monitoring_english_route_ids.update((alias_id, tests.hashed_legacy_alias(alias_id)))
             monitoring_french_route_ids.add(alias_id)
+    preserved = tests.preserved_undated_downloads(ROOT)
     monitoring_ics_leaks = sum(
-        path.exists()
+        tests.has_unapproved_download(ROOT / prefix / relative, preserved.get(relative))
         for route_id in monitoring_ics_ids
-        for path in (
-            ROOT / f"polymythseminars/ics/{route_id}.ics",
-            ROOT / f"public/polymythseminars/ics/{route_id}.ics",
-        )
+        for relative in (f"polymythseminars/ics/{route_id}.ics",)
+        for prefix in ("", "public")
     )
     monitoring_route_missing = sum(
         not path.exists()
@@ -128,20 +127,14 @@ def main() -> int:
             ROOT / f"public/polymythseminars/fr/events/{route_id}/index.html",
         )
     )
-    monitoring_public_mismatches = sum(
-        not source.exists()
-        or not published.exists()
-        or source.read_bytes() != published.read_bytes()
+    monitoring_public_mismatches = len(tests.rendered_monitoring_mismatches(ROOT, [
+        f"polymythseminars/{locale_path}/{route_id}/index.html"
         for route_ids, locale_path in (
             (monitoring_english_route_ids, "events"),
             (monitoring_french_route_ids, "fr/events"),
         )
         for route_id in route_ids
-        for source, published in ((
-            ROOT / f"polymythseminars/{locale_path}/{route_id}/index.html",
-            ROOT / f"public/polymythseminars/{locale_path}/{route_id}/index.html",
-        ),)
-    )
+    ]))
     monitoring_unsafe_details = 0
     for event_id in monitoring_ids:
         for locale_path in ("events", "fr/events"):
