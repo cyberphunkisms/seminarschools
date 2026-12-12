@@ -43,8 +43,10 @@ if (teacherAfter !== teacherBefore) fs.writeFileSync(teacherFile, teacherAfter);
 const path = require('path');
 const { sourceHtmlDocuments } = require('./lib/source-html-inventory');
 for (const row of sourceHtmlDocuments(path.resolve(__dirname, '..'))) {
-  const file = path.resolve(__dirname, '..', typeof row === 'string' ? row : row.relative);
-  if (!/\/(projects|rome|maps)\//.test(file)) continue;
+  // Match the inventory's portable route before resolving a native Windows path.
+  const relative = typeof row === 'string' ? row : row.relative;
+  if (!/^(projects|rome|maps)\//.test(relative)) continue;
+  const file = path.resolve(__dirname, '..', relative);
   let html = fs.readFileSync(file, 'utf8');
   if (/href=["']\/css\/audit43-approved\.css/.test(html)) continue;
   html = html.replace(/<\/head>/i, uiSheet + '\n</head>');

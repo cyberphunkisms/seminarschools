@@ -74,7 +74,7 @@ const { catalogue } = readCatalogue();
 const records = catalogue.flatMap(section => section.entries);
 
 check(home.includes('data-homepage-contract="branching-project-tree-v3"'), 'the branching homepage contract is explicit');
-check(JSON.stringify(data) === JSON.stringify(getHomeData(catalogue)), 'the homepage tree is generated from the current public catalogue');
+check(JSON.stringify(data) === JSON.stringify(require('./revise-home.cjs').teachingBranches(getHomeData(catalogue))), 'the homepage tree is generated from the current public catalogue');
 check(data.nodes.filter(node => node.catalogueId).length === records.length, 'every catalogue entry appears once');
 check(nav.nodes.get(data.root).children.filter(id => id !== data.about).length === 6, 'the explorer opens with six work branches');
 check(home.includes('href="/projects/about/"') && home.includes('aria-label="Contact and professional links"') &&
@@ -82,9 +82,20 @@ check(home.includes('href="/projects/about/"') && home.includes('aria-label="Con
   'About, professional links and contact remain available');
 check((home.match(/<aside class="home-leizu-offer"/g) || []).length === 1 &&
   home.includes('href="/leizu/#free-trial"'), 'one homepage tuition offer retains its trial action');
-check(home.includes('id="bb-home-title"') && home.includes('href="/bbinvite/"') &&
-  (home.match(/href="\/bookwormcard\/pdf\/books\//g) || []).length === 3,
-  'the online character maker and three print editions remain available');
+check(home.includes('href="/leizu/intake/?source=trial"') &&
+  home.indexOf('<aside class="home-leizu-offer"') < home.indexOf('<header class="home-intro"'),
+  'the free class has a direct intake link at the top of the homepage');
+for (const prefix of ['', 'public/']) {
+  const landing = fs.readFileSync(path.join(root, prefix, 'index.html'), 'utf8');
+  const game = fs.readFileSync(path.join(root, prefix, 'bb/index.html'), 'utf8');
+  check(!landing.includes('id="bb-home-title"') && !landing.includes('/bookwormcard/pdf/books/') &&
+    game.includes('href="/bbinvite/"') && game.includes('id="burrow-print-title"') &&
+    (game.match(/href="\/bookwormcard\/pdf\/books\//g) || []).length === 3,
+    (prefix || 'source ') + 'character maker and three print editions belong on the game page');
+  for (const href of ['/teaching/', '/teacherresources/', '/modules/', '/search/', '/modules/#film', '/modules/#fiction']) {
+    assert(landing.includes('href="' + href + '"'), 'Missing entry point ' + href);
+  }
+}
 
 for (const record of records) {
   const node = nav.nodes.get(record.id);
@@ -92,6 +103,9 @@ for (const record of records) {
   assert(home.includes('href="' + record.page.replace(/&/g, '&amp;') + '"'), record.id + ' missing from the no-script tree');
 }
 for (const branch of [
+  ['section-teaching', 'learning-modules', 'lessons-english', 'film-scenes'],
+  ['section-teaching', 'learning-modules', 'lessons-english', 'short-fiction'],
+  ['section-teaching', 'learning-modules', 'lessons-geography', 'explore-canada'],
   ['section-teaching', 'teacher-resources', 'ai-teacher-resources'],
   ['section-teaching', 'learning-modules', 'lessons-art', 'ap-art-history-gallery'],
   ['section-games', 'bookworm-burrows', 'bb-first-letters'],
@@ -172,7 +186,7 @@ const publicHome = path.join(root, 'public', 'index.html');
 if (fs.existsSync(publicHome)) {
   const deployed = fs.readFileSync(publicHome, 'utf8');
   check(JSON.stringify(dataOf(deployed)) === JSON.stringify(data), 'source and deployable homepage share the exact project tree');
-  for (const file of ['css/project-branches.css', 'js/homepage-web.js']) {
+  for (const file of ['css/project-branches.css', 'js/homepage-web.js', 'css/revised-home.css']) {
     assert(fs.readFileSync(path.join(root, file)).equals(fs.readFileSync(path.join(root, 'public', file))), file);
   }
 }

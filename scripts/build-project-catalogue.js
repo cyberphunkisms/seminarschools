@@ -377,7 +377,9 @@ function refreshHomeWeb(catalogue = readCatalogue().catalogue) {
   const filename = path.join(root, 'index.html');
   const source = fs.readFileSync(filename, 'utf8');
   if (!source.includes('id="home-web-data"')) return;
-  const data = getHomeData(catalogue);
+  const baseTree = getHomeData(catalogue);
+  const data = source.includes('data-teaching-directory')
+    ? require('./revise-home.cjs').teachingBranches(baseTree) : baseTree;
   const next = renderHomeData(source, data);
   if (source !== next) fs.writeFileSync(filename,next);
   return data;
