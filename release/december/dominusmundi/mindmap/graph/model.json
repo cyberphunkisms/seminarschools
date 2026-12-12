@@ -1,0 +1,556 @@
+{
+  "sources": [
+    {
+      "index": 24,
+      "record": {
+        "id": "source.dm_star_commitment_continuity",
+        "title": "Dominus Mundi: plans, commitments and continuing consequences",
+        "kind": "project_rule",
+        "version": "Verified public DM* text, December 12, 2026",
+        "recovery": "verified_public_text",
+        "authority": "Authored project rule, distinct from execution in this fictional case.",
+        "public_url": "https://seminarschools.com/dominusmundi/dm-star.txt",
+        "locator": "Lines 323–333 and DM-0.3.35-06 (line 387).",
+        "note": "Preserve existing accepted consequences while later intentions change. The example’s food quantities, notice period and council roles are not taken from this source."
+      }
+    },
+    {
+      "index": 25,
+      "record": {
+        "id": "source.ontario_growing_success_2010_p39",
+        "title": "Ontario Growing Success (2010), Individual evidence and teacher judgment",
+        "kind": "external_primary_source",
+        "version": "First Edition, 2010",
+        "recovery": "verified_policy_precedent",
+        "authority": "Ontario Ministry of Education policy document. Historical design precedent here; not a current grade-policy or validation claim.",
+        "public_url": "https://www.edu.gov.on.ca/eng/policyfunding/growSuccess.pdf#page=45",
+        "locator": "Printed p. 39 / PDF p. 45. Assignments for evaluation and teacher judgment.",
+        "note": "Supports separating individual evidence from a group result. This does not validate the game, task, rubric or a classroom outcome."
+      }
+    },
+    {
+      "index": 26,
+      "record": {
+        "id": "source.dm_display_discovery_adoption",
+        "title": "Dominus Mundi: practice and usable adoption",
+        "kind": "project_rule",
+        "version": "Public DM* text packaged in R106",
+        "authority": "Authored rule distinctions. No historical rate or vessel equivalence.",
+        "recovery": "verified_public_text",
+        "public_url": "https://seminarschools.com/dominusmundi/dm-star.txt",
+        "locator": "Lines 445–447, DM-0.3.34-08 and DM-0.3.34-15",
+        "note": "Includes learning through particular practice, possible failure, and the difference between discovery, transmission and local capacity. No fictional amounts here are prescribed by these passages."
+      }
+    },
+    {
+      "index": 27,
+      "record": {
+        "id": "source.ext.diplomacy.hasbro",
+        "title": "Diplomacy official rulebook",
+        "kind": "external_primary_source",
+        "version": "Hasbro-hosted English edition",
+        "recovery": "verified_publisher_excerpt",
+        "authority": "Publisher rule text for this edition only. No Dominus Mundi adoption.",
+        "public_url": "https://www.hasbro.com/common/instruct/diplomacy.pdf#page=6",
+        "locator": "Printed p. 6 (PDF p. 6), Standoffs, Diagram 4",
+        "note": "Equal unresolved bids for the same province leave the moving units at their origins. A unit already holding there is not removed by the standoff. The worked line is one ordinary case, not a complete adjudicator."
+      }
+    },
+    {
+      "index": 28,
+      "record": {
+        "id": "source.ext.root.law2025",
+        "title": "The Law of Root",
+        "kind": "external_primary_source",
+        "version": "October 13, 2025, English",
+        "recovery": "verified_publisher_excerpt",
+        "authority": "Publisher rule text for this edition only. No Dominus Mundi adoption.",
+        "public_url": "https://cdn.shopify.com/s/files/1/0106/0162/7706/files/Root_Base_Law_Oct_2025.pdf?v=1774903756#page=3",
+        "locator": "§2.5 Rule, printed p. 3, and §7.2.2 Lords of the Forest, p. 6",
+        "note": "Ordinary rule counts warriors and buildings in a clearing, excluding tokens and pawns. The Eyrie exception considered here requires their presence and a tie for most. Other faction and hireling overrides are outside this example."
+      }
+    },
+    {
+      "index": 29,
+      "record": {
+        "id": "source.ext.catan.anniversary25",
+        "title": "CATAN 25th Anniversary Edition almanac",
+        "kind": "external_primary_source",
+        "version": "English 25th Anniversary rulebook",
+        "recovery": "verified_publisher_excerpt",
+        "authority": "Publisher rule text for this edition only. No Dominus Mundi adoption.",
+        "public_url": "https://www.catan.com/sites/default/files/2021-07/catan-25th-rules_eng-200313.pdf#page=14",
+        "locator": "PDF page 14, Resource Production",
+        "note": "The payout test applies to one resource type. The rule treats shortages affecting several eligible players differently from a short payout to only one."
+      }
+    },
+    {
+      "index": 30,
+      "record": {
+        "id": "source.ext.catan.resource_faq",
+        "title": "CATAN base game resource FAQ",
+        "kind": "external_primary_source",
+        "version": "Official CATAN base game FAQ",
+        "recovery": "verified_publisher_excerpt",
+        "authority": "Publisher rule text for this edition only. No Dominus Mundi adoption.",
+        "public_url": "https://www.catan.com/faq/catan",
+        "locator": "Resource Cards, single recipient and insufficient distribution questions",
+        "note": "The FAQ confirms that the only eligible receiver gets all remaining cards of the short type. It separately confirms that a shortage among several players gives none of them that type on that roll."
+      }
+    }
+  ],
+  "games": [
+    {
+      "index": 8,
+      "record": {
+        "id": "game.ext.diplomacy",
+        "label": "Diplomacy · equal moves",
+        "source_refs": [
+          "source.ext.diplomacy.hasbro"
+        ],
+        "recovery": "verified_publisher_excerpt",
+        "adoption": "source_only",
+        "evidence_refs": [
+          "evidence.diplomacy_standoff"
+        ],
+        "note": "Two legal equal moves into one open province fail together. Neither unit spends a shared commodity. Open the comparison to see why blocking a move is different from withholding a payment."
+      }
+    },
+    {
+      "index": 9,
+      "record": {
+        "id": "game.ext.root",
+        "label": "Root · rule of a clearing",
+        "source_refs": [
+          "source.ext.root.law2025"
+        ],
+        "recovery": "verified_publisher_excerpt",
+        "adoption": "source_only",
+        "evidence_refs": [
+          "evidence.root_rule_clearing",
+          "evidence.root_eyrie_tie"
+        ],
+        "note": "Two factions each have two counted pieces in one clearing. Without a special rule, neither rules it. If one is the Eyrie and the stated exception applies, the Eyrie rule without moving pieces. The comparison concerns rule of a clearing, rather than possession of the pieces."
+      }
+    },
+    {
+      "index": 10,
+      "record": {
+        "id": "game.ext.catan",
+        "label": "CATAN · an emptying bank",
+        "source_refs": [
+          "source.ext.catan.anniversary25",
+          "source.ext.catan.resource_faq"
+        ],
+        "recovery": "verified_publisher_excerpt",
+        "adoption": "source_only",
+        "evidence_refs": [
+          "evidence.catan_bank_shortage",
+          "evidence.catan_single_recipient"
+        ],
+        "note": "One brick card remains. Two players each earn one brick, so neither receives one. If only one player earns two bricks, that player gets the remaining card. This is distribution after a roll, rather than a contest over a province."
+      }
+    }
+  ],
+  "variables": [
+    {
+      "index": 415,
+      "record": {
+        "id": "dm.learning_assessment",
+        "owner": "family.assessment",
+        "label": "Learning assessment",
+        "definition": "Judgment of learning based on relevant participant evidence and declared criteria.",
+        "data_type": "object",
+        "unit": null,
+        "value_kind": "procedure",
+        "scope": "proposed DM campaign",
+        "default": {
+          "state": "unspecified"
+        },
+        "value_states": [
+          "known",
+          "unknown",
+          "absent",
+          "inapplicable"
+        ],
+        "time_basis": "date or period stated in dimensions",
+        "visibility": "campaign-defined permissions, indexed by actor",
+        "evidence_refs": [],
+        "source_refs": [
+          "source.dm_design_v02",
+          "source.dm_design_v03"
+        ],
+        "adoption": "proposal",
+        "definition_status": "design_proposal",
+        "semantic_review": "New design definition. Campaign adoption and empirical review remain open.",
+        "dimensions": [
+          "participant",
+          "task",
+          "criterion",
+          "date"
+        ],
+        "eras": [
+          "all"
+        ],
+        "value_schema": {
+          "type": "object",
+          "properties": {
+            "criterion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            },
+            "judgment": {
+              "type": "string",
+              "minLength": 1
+            },
+            "feedback": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision_available": {
+              "type": "boolean"
+            },
+            "assistance_considered": {
+              "type": "string",
+              "minLength": 1
+            },
+            "assessed_by": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "criterion",
+            "evidence_refs",
+            "judgment",
+            "feedback",
+            "revision_available",
+            "assistance_considered",
+            "assessed_by"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "index": 322,
+      "record": {
+        "id": "evidence.diplomacy_standoff",
+        "source_id": "source.ext.diplomacy.hasbro",
+        "start_line": 283,
+        "end_line": 308,
+        "quote": "",
+        "quote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "epistemic_status": "source_text_verified",
+        "locator": "Printed p. 6 (PDF p. 6), Standoffs, Diagram 4",
+        "note": "Two equal legal moves to the same open province leave it open. The same tie would not displace a piece holding the destination."
+      }
+    },
+    {
+      "index": 323,
+      "record": {
+        "id": "evidence.root_rule_clearing",
+        "source_id": "source.ext.root.law2025",
+        "start_line": 127,
+        "end_line": 129,
+        "quote": "",
+        "quote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "epistemic_status": "source_text_verified",
+        "locator": "Printed p. 3, §2.5",
+        "note": "Count warriors and buildings. If the leading totals tie and no special rule applies, the clearing has no ruler. Pieces remain where they are."
+      }
+    },
+    {
+      "index": 324,
+      "record": {
+        "id": "evidence.root_eyrie_tie",
+        "source_id": "source.ext.root.law2025",
+        "start_line": 359,
+        "end_line": 363,
+        "quote": "",
+        "quote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "epistemic_status": "source_text_verified",
+        "locator": "Printed p. 6, §7.2.2",
+        "note": "The Eyrie take rule when they are tied for the highest count and have a piece there. This is an exception for a named faction, not a general first player rule."
+      }
+    },
+    {
+      "index": 325,
+      "record": {
+        "id": "evidence.catan_bank_shortage",
+        "source_id": "source.ext.catan.anniversary25",
+        "start_line": 602,
+        "end_line": 609,
+        "quote": "",
+        "quote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "epistemic_status": "source_text_verified",
+        "locator": "PDF page 14, Resource Production",
+        "note": "If two people qualify for the same card type and the bank cannot pay both in full, neither gets that type. With one eligible person, pay all that remain up to the earned yield. Other types still pay according to their own counts."
+      }
+    },
+    {
+      "index": 326,
+      "record": {
+        "id": "evidence.catan_single_recipient",
+        "source_id": "source.ext.catan.resource_faq",
+        "start_line": 209,
+        "end_line": 221,
+        "quote": "",
+        "quote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "epistemic_status": "source_text_verified",
+        "locator": "Resource Cards, two adjacent shortage answers",
+        "note": "The publisher distinguishes one eligible receiver from several. Do not resolve the common case by choosing who receives cards first."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "index": 737,
+      "record": {
+        "id": "relation.dm.group_support.capacity_profile",
+        "source": "dm.group_support",
+        "target": "dm.capacity_profile",
+        "kind": "summarizes",
+        "adoption": "proposal",
+        "evidence_refs": [],
+        "source_refs": [
+          "source.dm_design_v02",
+          "source.dm_design_v03"
+        ],
+        "context": "Name the coalition actors, authority claim, task and place. Support, recognition and practical capacity remain distinct. Government labels give no automatic modifier. The coalition review produces reviewed commitments. These are only one of the separate government review’s required inputs.",
+        "mechanism_ref": null,
+        "direction": "source_to_target",
+        "delay": null,
+        "effect_sign": "not_applicable",
+        "mechanism_refs": [
+          "mechanism.dm.coalition",
+          "mechanism.dm.government_review"
+        ],
+        "navigation_only": true
+      }
+    },
+    {
+      "index": 1925,
+      "record": {
+        "id": "relation.dm.design_comparison.move",
+        "source": "scenario.dm.two_claims_comparison",
+        "target": "game.ext.diplomacy",
+        "kind": "compares_with",
+        "adoption": "proposal",
+        "evidence_refs": [
+          "evidence.diplomacy_standoff"
+        ],
+        "context": "Conditional entry in a simultaneous move. The destination stays empty in the simple equal case. No resource is allocated.",
+        "mechanism_ref": null,
+        "direction": "source_to_target",
+        "delay": null,
+        "effect_sign": "not_applicable"
+      }
+    },
+    {
+      "index": 1926,
+      "record": {
+        "id": "relation.dm.design_comparison.rule",
+        "source": "scenario.dm.two_claims_comparison",
+        "target": "game.ext.root",
+        "kind": "compares_with",
+        "adoption": "proposal",
+        "evidence_refs": [
+          "evidence.root_rule_clearing",
+          "evidence.root_eyrie_tie"
+        ],
+        "context": "Board presence can set who rules without moving or consuming pieces. The Eyrie exception concerns a named faction.",
+        "mechanism_ref": null,
+        "direction": "source_to_target",
+        "delay": null,
+        "effect_sign": "not_applicable"
+      }
+    },
+    {
+      "index": 1927,
+      "record": {
+        "id": "relation.dm.design_comparison.stock",
+        "source": "scenario.dm.two_claims_comparison",
+        "target": "game.ext.catan",
+        "kind": "compares_with",
+        "adoption": "proposal",
+        "evidence_refs": [
+          "evidence.catan_bank_shortage",
+          "evidence.catan_single_recipient"
+        ],
+        "context": "A finite bank can withhold a commodity for equal or unequal multiple entitlements. No one wins exclusive control of the producing space.",
+        "mechanism_ref": null,
+        "direction": "source_to_target",
+        "delay": null,
+        "effect_sign": "not_applicable"
+      }
+    },
+    {
+      "index": 1928,
+      "record": {
+        "id": "relation.dm.design_comparison.reservation",
+        "source": "scenario.dm.reservation",
+        "target": "scenario.dm.two_claims_comparison",
+        "kind": "compares_with",
+        "adoption": "proposal",
+        "evidence_refs": [
+          "evidence.diplomacy_standoff",
+          "evidence.root_rule_clearing",
+          "evidence.root_eyrie_tie",
+          "evidence.catan_bank_shortage",
+          "evidence.catan_single_recipient"
+        ],
+        "context": "Explore three different reasons why the same apparent competition can leave different consequences. The adjacent ledger fixture and the source comparisons remain independent.",
+        "mechanism_ref": null,
+        "direction": "source_to_target",
+        "delay": null,
+        "effect_sign": "not_applicable"
+      }
+    },
+    {
+      "index": 1929,
+      "record": {
+        "id": "relation.dm.design_comparison.reconcile",
+        "source": "scenario.dm.two_claims_comparison",
+        "target": "mechanism.dm.reservation",
+        "kind": "compares_with",
+        "adoption": "proposal",
+        "evidence_refs": [
+          "evidence.catan_bank_shortage",
+          "evidence.catan_single_recipient"
+        ],
+        "context": "When the comparison returns to the proposed reservation mechanism, identify the authorized reserve, the remaining balance, and the moment of settlement. The CATAN payout exception is not adopted for DM.",
+        "mechanism_ref": null,
+        "direction": "source_to_target",
+        "delay": null,
+        "effect_sign": "not_applicable"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "index": 16,
+      "record": {
+        "id": "scenario.dm.rule_change",
+        "label": "When a rule changes",
+        "scope": "Fictional ledger fixture, one prospective ruling and three explicitly accepted meals.",
+        "adoption": "proposal",
+        "source_refs": [
+          "source.dm_star_commitment_continuity"
+        ],
+        "executable_case": "rule-change",
+        "note": "Compare a committed meal at 2 kg with a new meal at 3 kg. An old unaccepted draft must show the new cost for acceptance. The dates and costs are fictional."
+      }
+    },
+    {
+      "index": 17,
+      "record": {
+        "id": "scenario.dm.learning_evidence",
+        "label": "Delivery result and learning evidence",
+        "scope": "Fictional comparative test of game outcome, attributed evidence and supplied teacher judgment. No real student or grading.",
+        "adoption": "proposal",
+        "source_refs": [
+          "source.ontario_growing_success_2010_p39"
+        ],
+        "executable_case": "learning-evidence",
+        "note": "A delivery can meet the target without showing learning. A different delivery can miss the target and still supply a valid individual explanation for a teacher to assess."
+      }
+    },
+    {
+      "index": 18,
+      "record": {
+        "id": "scenario.dm.craft_practice",
+        "label": "When a workshop loses its maker",
+        "scope": "Fictional workshop with supplied trial results and one narrow dry-storage task. No historical rates or adopted campaign rules.",
+        "adoption": "proposal",
+        "source_refs": [
+          "source.dm_display_discovery_adoption",
+          "source.dm_design_v03"
+        ],
+        "executable_case": "craft-practice",
+        "note": "A failed jar uses resources. Compare a successful jar, a woven bin in a separate workshop and a readable record that cannot restore practice by itself."
+      }
+    },
+    {
+      "index": 19,
+      "record": {
+        "id": "scenario.dm.stock_summary",
+        "label": "What does 110 kg reveal?",
+        "scope": "Fictional two-store grain snapshot. No real report, payment, secrecy enforcement or account rule.",
+        "adoption": "proposal",
+        "source_refs": [
+          "source.dm_design_v03"
+        ],
+        "executable_case": "stock-summary",
+        "note": "Check a combined total against its named entries. Then compare an undisclosed total with a deliberately shared one whose two component stores are known."
+      }
+    },
+    {
+      "index": 20,
+      "record": {
+        "id": "scenario.dm.two_claims_comparison",
+        "label": "When two players claim the same opportunity",
+        "aliases": [
+          "two claims",
+          "last piece",
+          "scarcity and competition",
+          "source-game comparison",
+          "tied claims"
+        ],
+        "scope": "Worked comparison with bounded fictional examples. No campaign rule changed.",
+        "adoption": "proposal",
+        "source_refs": [
+          "source.ext.diplomacy.hasbro",
+          "source.ext.root.law2025",
+          "source.ext.catan.anniversary25",
+          "source.ext.catan.resource_faq"
+        ],
+        "evidence_refs": [
+          "evidence.diplomacy_standoff",
+          "evidence.root_rule_clearing",
+          "evidence.root_eyrie_tie",
+          "evidence.catan_bank_shortage",
+          "evidence.catan_single_recipient"
+        ],
+        "note": "When two players want the same opportunity, first ask what the rules are deciding. In Diplomacy, two equally strong moves to an open place both fail. In Root, equal piece totals usually leave the place without a ruler, while the Eyrie exception can decide the tie. In CATAN, if two players earn one brick each and only one card remains, neither receives it. If only one player earns two, that player gets the last card. The comparison separates permission to enter, who rules a place, and who receives stock. For Dominus Mundi, show the declared rule and possible costs before orders seal. Keep other players’ actual orders private until the round resolves. Open Competing work commitments for the existing ledger fixture. These are design comparisons, not rules added to the game."
+      }
+    }
+  ],
+  "components": [
+    {
+      "index": 349,
+      "record": {
+        "id": "component.dm.learning_assessment.evidence_refs",
+        "owner": "dm.learning_assessment",
+        "label": "evidence refs",
+        "definition": "Declared evidence refs within dm.learning_assessment. Inspect the parent context and complete value schema.",
+        "path": "evidence_refs",
+        "required": true,
+        "value_schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "source_refs": [
+          "source.dm_design_v03"
+        ],
+        "adoption": "proposal"
+      }
+    }
+  ]
+}

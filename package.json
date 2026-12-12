@@ -395,7 +395,7 @@
     "verify:prebuilt": "node scripts/verify-prebuilt-site.cjs",
     "postinstall": "node scripts/restore-upload-source.cjs",
     "restore:source": "node scripts/restore-upload-source.cjs",
-    "verify:pdf-qrs": "python3 scripts/verify-pdf-qrs.py --root public --routes-root public --report scripts/reports/pdf-qr-current.json",
+    "verify:pdf-qrs": "python3 scripts/verify-pdf-qrs.py --jobs 1 --root public --routes-root public --report scripts/reports/pdf-qr-current.json",
     "verify:qr-all": "python3 scripts/test-pdf-qrs.py && node scripts/verify-bb-qr-placement.js && python3 scripts/verify-bookwormcard-pdfs.py && python3 scripts/verify-print-qr-assets.py --report scripts/reports/print-qr-assets.json && npm run verify:pdf-qrs && python3 scripts/verify_print_qr.py . --policy scripts/print-qr-policy.json --embedded-manifest PDF_QR_RELEASE_MANIFEST.json --measure-quiet --report scripts/reports/print-qr-current.json"
   },
   "dependencies": {

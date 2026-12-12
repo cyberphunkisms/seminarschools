@@ -1,0 +1,78 @@
+{
+  "modules/assets/studio.js": {
+    "before": null,
+    "after": "425ae293e6a3d84122fd27de9373775c6c4e266f98a075cc5d5491b3c1efefc1"
+  },
+  "modules/assets/studio.css": {
+    "before": null,
+    "after": "3ff04f0330bf714c914e7d402b13093349399ed5f41c22fe84bacf4998adc18e"
+  },
+  "modules/aparthistory/gallery/inquiry.js": {
+    "before": null,
+    "after": "15c2315e785a79f5cad212388e46320c99ef56e3a7333e888d610014c234aad2"
+  },
+  "modules/aparthistory/gallery/inquiry.css": {
+    "before": null,
+    "after": "5c9af065c0fad9df1f1b4f5e93030eca3113ef6b37d533fc2cabacb4874032db"
+  },
+  "modules/aparthistory/gallery/index.html": {
+    "before": "d22c797d684268618b7bb219f97ed676a0d5a73f7045aa8819832472dca69855",
+    "after": "00a7aa905f570bd7d7dc1171dccb52b259d15f21b61bc7df8971cf2cc93f9f51"
+  },
+  "polymythpersonalitytest/pilot/pilot.js": {
+    "before": "805fb236dc130871d6371100c01b06593ee9ea9a9214e45567b49ba392a6005d",
+    "after": "1ea9d418900aec3120a568904090226123f3fe66e29dfc0bc11f38f6cae588ec"
+  },
+  "polymythpersonalitytest/pilot/model.js": {
+    "before": "37826dd46d132f4f64e0612f01e7ba52643b6b9e31409f0625f4567b843c2f6a",
+    "after": "b3e8e6e521f29628fb964ab73339066d88cc15ec4feb48dd513a8239f27527ad"
+  },
+  "polymythpersonalitytest/pilot/index.html": {
+    "before": "c50c5a8a08c7b5804b3ff485ee8ea8922ef775005002117a832fa5b43098072c",
+    "after": "5d5176f6c16bac17d5ad734235e968b51b315024902ad56c2644016313e41fca"
+  },
+  "polymythpersonalitytest/pilot/figures.js": {
+    "before": "11abe90195eb1265dd5e0056eb12c4a0ef512454f897f81d121565c9a5553ec7",
+    "after": "c0848c16c62a8f4948922bdb4dd1c08f762e743d739043bb6a44b1a15f05a80b"
+  },
+  "polymythpersonalitytest/pilot/archetypes.js": {
+    "before": "193a389a34d4268863d573c41d503e5528b19d462bedf9108f60dea57389d13b",
+    "after": "7d2b9755266cd7dd987d4c656054e5fb16006bd1843bd000ddb65717ab60c541"
+  },
+  "dominusmundi/mindmap/index.html": {
+    "before": "1f1a679f3522e7fe1f8470859e29b7bd3b296f236ca25ab7fd5f3ebe9cc2bb02",
+    "after": "2e491e0a0bf7727eca42cd7723b7551d1fc85477875dc9e605b5549e0bc476b5"
+  },
+  "dominusmundi/mindmap/assets/quantities.js": {
+    "before": "6e3f23ece1ffaa452e1de365f05194f9578114106592dd3e1ec6ed42b84a9a39",
+    "after": "79aeca314e8690fbc969cff06fb6982a4788e2bb6f99517fad056603287f9216"
+  },
+  "dominusmundi/mindmap/assets/campaign-engine.js": {
+    "before": "6786e57e410e3e569847d7bccedc002fb3a5497c351350d81135cdfaac34c4da",
+    "after": "0072a77a3e79fd98e2d6724d87dfbefcd56cf2194d1f6bcc4216a4b3cf8c68e5"
+  },
+  "dominusmundi/mindmap/assets/atlas.js": {
+    "before": "fffe7711fbf932676e4d3368e421b5d0d52e124a05eadc1335149d676164b7eb",
+    "after": "3fe93d3e90e184340a423d4e661530a4ed2eeb5c06e977141e788e5b49296d48"
+  },
+  "dominusmundi/mindmap/assets/atlas-core.js": {
+    "before": "df2cde5906be3c2f088c27a56df02a04929d90374ad92d8d047344d3cfa83d49",
+    "after": "a8a3afa26cfb80edabbff68bc27e382e98dca2ff777c0d53aeec73c1f8924ba5"
+  },
+  "dominusmundi/mindmap/assets/archive-links.js": {
+    "before": null,
+    "after": "9d57376196a07985009d5b35a75cc826d9e4523fd3aeb4ef24650186e1a2ce7c"
+  },
+  "dominusmundi/mindmap/graph/model-meta.json": {
+    "before": "a9472b27167cfd144f7a8a9982cb546dc2411d55ea3f15194fa10ce68e5aebc8",
+    "after": "e3b7ee8e5501a9e773f20f1bfbb1bd87d67cfaa5f9ca9ab760b90c7d6eb8d3bf"
+  },
+  "dominusmundi/mindmap/graph/model.json": {
+    "before": "b43994599b4bf16c0767e95b6981191775b8fdfec5a753a72ae9fb9fdf6673bd",
+    "after": "a42327047fdd6fc97ecf741e9c19a9217de455a27b9f82a54cfc9b544a735153"
+  },
+  "dominusmundi/mindmap/graph/plan.json": {
+    "before": "a98135615a912d53fed4b7228b623efcf1487d16fe129c2cd43dcc63c03a80cb",
+    "after": "8306d863f1270c2e2281431580c6e1b44ec62242336e9cb7a34957168c5ff4f1"
+  }
+}

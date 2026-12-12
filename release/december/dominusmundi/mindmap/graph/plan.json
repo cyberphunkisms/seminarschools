@@ -1,0 +1,232 @@
+{
+  "phases": [
+    {
+      "index": 3,
+      "record": {
+        "id": "cl.04",
+        "label": "Build multiple connected hierarchies",
+        "tasks": [
+          {
+            "id": "cl.04.01",
+            "text": "Preserve every existing domain, from geography and population through economics, institutions, society, knowledge, dynasty, warfare and diplomacy.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.04.02",
+            "text": "Preserve action records, obligations, projects, history, participation and learning evidence.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.04.03",
+            "text": "Allow one object to appear in several hierarchies without creating duplicate identities.",
+            "status": "implemented_for_current_subset",
+            "note": "Stable records support multiple memberships; thematic comparisons are marked as proposals."
+          },
+          {
+            "id": "cl.04.04",
+            "text": "Support scales from individuals and households through communities, provinces, institutions, states and international systems.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.04.05",
+            "text": "Connect local conditions to wider systems through explicit mechanisms.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.04.06",
+            "text": "Treat government strength as a profile of connected capacities, including administration, revenue collection, implementation, territorial control and political cooperation.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.04.07",
+            "text": "Keep learning assessment separate from fictional success. Winning a war does not itself demonstrate learning.",
+            "status": "implemented_for_current_subset",
+            "note": "Fictional parallel deliveries show why a result and a learner judgment require different evidence; completed judgments in this value schema require at least one reference. Actual classroom adoption stays separate."
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "record": {
+        "id": "cl.06",
+        "label": "Model development through time properly",
+        "tasks": [
+          {
+            "id": "cl.06.01",
+            "text": "Start the development model with early human communities, food, work, tools, shelter, cooperation and conflict.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.06.02",
+            "text": "Make later institutions and technologies emerge through declared prerequisites and choices.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.06.03",
+            "text": "Separate discovery, practical production, availability, adoption, use and diffusion.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.06.04",
+            "text": "Allow knowledge loss, failed experiments, uneven adoption and alternative development paths.",
+            "status": "implemented_for_current_subset",
+            "note": "Fictional workshop covers failed attempts, separate instruction and local use, a maker leaving, and an alternate material path. No playtest adoption."
+          },
+          {
+            "id": "cl.06.05",
+            "text": "Avoid assuming every society follows one historical ladder.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.06.06",
+            "text": "Distinguish loading a saved campaign date from constructing a researched historical starting world.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.06.07",
+            "text": "Record uncertainty and assumptions in historical starting conditions.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.06.08",
+            "text": "Support the proposed 1390, Sengoku and Cold War settings through the same underlying structure.",
+            "status": "pending",
+            "note": ""
+          }
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "record": {
+        "id": "cl.11",
+        "label": "Test design failures and model consistency",
+        "tasks": [
+          {
+            "id": "cl.11.01",
+            "text": "Preserve and test the existing failure cases covering directive flooding, impossible polished plans, fabricated authority and unaccepted treaty drafts.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.11.02",
+            "text": "Test double spending, future payments spent prematurely, secret leakage and prompts claiming free resources.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.11.03",
+            "text": "Test repeated rephrasing, retroactive rule changes, excessive pace, dominant players excluding others and victory replacing learning evidence.",
+            "status": "implemented_for_current_subset",
+            "note": "Fictional oral case checks rephrasing and review; rule-change case checks a later effective date against an earlier agreement; learning-evidence case keeps shipment success and an attributed teacher judgment separate. Pace, dominant-player exclusion, classroom trials and full campaign support remain open."
+          },
+          {
+            "id": "cl.11.04",
+            "text": "Add starvation spirals, unstoppable expansion, technology exploits, inactive-player disruption and AI deadlocks.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.11.05",
+            "text": "Check identifiers, references, aliases, units, time conversions, transfers and resource conservation wherever the rules require it.",
+            "status": "implemented_for_current_subset",
+            "note": "Schema, unique IDs, graph references and source locators pass. Twelve source calculation tests pass."
+          },
+          {
+            "id": "cl.11.06",
+            "text": "Detect double counting between detailed variables and aggregate summaries.",
+            "status": "implemented_for_current_subset",
+            "note": "Fictional two-store aggregate checks named entries, duplicate exclusion and what a deliberately shared exact total reveals. Settlement and monetary rules are separate."
+          },
+          {
+            "id": "cl.11.07",
+            "text": "Test every expansion, inspector, search result, source reference and saved view.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.11.08",
+            "text": "Test phones, keyboard access and realistic classroom hardware.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.11.09",
+            "text": "Keep interface testing, mathematical consistency, source coverage and gameplay validation as separate results.",
+            "status": "pending",
+            "note": ""
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "record": {
+        "id": "cl.12",
+        "label": "Establish release gates and deliverables",
+        "tasks": [
+          {
+            "id": "cl.12.01",
+            "text": "Produce the versioned dataset, schemas, source register and variable-by-variable coverage report.",
+            "status": "implemented_for_current_subset",
+            "note": "Current partial dataset, schema, source register, coverage and validation report supplied."
+          },
+          {
+            "id": "cl.12.02",
+            "text": "Produce the explorable webpage with linked definitions, mechanisms and evidence.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.12.03",
+            "text": "Include exports that preserve stable identifiers and relationships.",
+            "status": "implemented_for_current_subset",
+            "note": "Model and schema downloads preserve IDs."
+          },
+          {
+            "id": "cl.12.04",
+            "text": "Publish a completeness report showing accounted-for items, unresolved sources and disputed mechanisms.",
+            "status": "implemented_for_current_subset",
+            "note": "The current partial validation report and open-issue register are inspectable."
+          },
+          {
+            "id": "cl.12.05",
+            "text": "Require every source-inventory item to have a recorded disposition before claiming complete coverage.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.12.06",
+            "text": "Require every causal arrow to have an inspectable explanation before presenting it as specified.",
+            "status": "implemented_for_current_subset",
+            "note": "The current Atlas provides a declared mechanism, conditions, timing and source for each of its 13 direct effect links. The former support-to-capacity shortcut is navigation between two reviews. This is a design trace check, not historical validation or campaign adoption."
+          },
+          {
+            "id": "cl.12.07",
+            "text": "Validate the complete 2D experience before making 3D the default.",
+            "status": "pending",
+            "note": ""
+          },
+          {
+            "id": "cl.12.08",
+            "text": "Preserve the original maps and revision history so improvements remain traceable.",
+            "status": "pending",
+            "note": ""
+          }
+        ]
+      }
+    }
+  ]
+}

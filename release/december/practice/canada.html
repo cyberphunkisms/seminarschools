@@ -1,0 +1,25 @@
+<section aria-labelledby="ws-heading" data-code="{{code}}" data-topic="{{topic}}" id="workshop">
+<div class="intro">
+<div class="eyeline"><h2 id="ws-heading">{{title}}</h2><small>{{code}}   /   Optional practice</small></div>
+<p class="orientation">{{setting}}</p>
+<div class="route">{{links}}</div>
+{{activity}}</div>
+<details class="stage" open=""><summary>1   Try it yourself</summary>
+<p class="focus-task" data-include="">{{question}}</p>{{worked}}
+<small>{{hint}}</small>
+<label><span>My idea and the detail that led me to it</span><textarea data-draft="initial" data-include="" maxlength="30000" rows="3" spellcheck="true"></textarea><span class="printdraft"></span></label>
+<label class="paper"><input data-paper="" type="checkbox"/> I’m working on paper.</label>
+<div class="route"><button data-go="0" type="button">Check my reasoning</button></div></details>
+<details class="stage"><summary>2   Test your idea</summary>
+<p class="snapshot" data-first-note="" data-include="" hidden=""><b>My first try </b><span data-first=""></span></p><p class="focus-task" data-include="">{{check}}</p>
+<label><span>What would I change or keep? Which detail convinced me?</span><textarea data-draft="revision" data-include="" maxlength="30000" rows="3" spellcheck="true"></textarea><span class="printdraft"></span></label>
+<button data-go="1" type="button">Try a new problem</button></details>
+<details class="stage"><summary>3   Use it somewhere new</summary>
+<p class="focus-task" data-include="">{{transfer}}</p><label><span>My answer and how I worked it out</span><textarea data-draft="new" data-include="" maxlength="30000" rows="3" spellcheck="true"></textarea><span class="printdraft"></span></label>
+<button data-go="2" type="button">Compare my reasoning</button><p class="snapshot" data-include="" data-second-note="" hidden=""><b>My first answer to the new problem </b><span data-second=""></span></p>
+<details class="solution" data-hint=""><summary>One way to reason it through</summary><p data-include="">{{example}}</p></details>
+<label><span>Which part of my answer still works? What did I miss? (optional)</span><textarea data-draft="reflection" data-include="" maxlength="30000" rows="3" spellcheck="true"></textarea><span class="printdraft"></span></label>
+<div class="route">{{back}}</div></details>
+<div class="bottomtools"><div class="route"><button class="subtle" data-download="" type="button">Save practice file</button><button class="subtle" data-print="" type="button">Print practice</button><button class="subtle" data-erase="" type="button">Clear practice</button></div>
+<small data-feedback="" role="status">Your lesson notes below save separately. On a shared device, save a copy and clear both sets of notes when you finish.</small>
+</div></section>
