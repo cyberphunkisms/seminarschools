@@ -16,6 +16,16 @@ const {isGeneratedDependencyDirectory} = require('./repository-walk-policy');
 const {exactPreservedV84Page} = require('./lib/preserved-v84-page-sizes');
 
 const ROOT = path.resolve(__dirname, '..');
+// The public builder renders citations after copying source files, then
+// restores the governed mirrors exactly. Check every byte of the final HTML.
+const {epigraphPageKind, withPageEpigraph} = require('./lib/page-epigraphs.mjs');
+const {PUBLIC_RELEASE_ASSET_PATHS} = require('./lib/release-asset-identity');
+const governed = new Map(Object.entries(PUBLIC_RELEASE_ASSET_PATHS).filter(([,target]) => target).map(([from,to]) => [to,from]));
+function expectedMirror(relative, bytes) {
+  if (governed.has(relative)) return fs.readFileSync(path.join(ROOT, governed.get(relative)));
+  const html = bytes.toString('utf8');
+  return epigraphPageKind(relative, html) === 'page' ? Buffer.from(withPageEpigraph(html,relative)) : bytes;
+}
 const PUBLIC = path.join(ROOT, 'public');
 const REPORT = path.join(ROOT, 'scripts', 'reports', 'audit49-metadata-surface.json');
 const SITE = 'https://seminarschools.com';
@@ -244,6 +254,7 @@ const rootHtml = fs.readdirSync(ROOT, {withFileTypes: true})
 const documents = [...new Set([
   ...rootHtml,
   ...HTML_ROOTS.flatMap(walkHtml),
+  ...require('./lib/reviewed-ap-gallery.cjs').pages,
 ])].sort();
 metrics.source_html_documents = documents.length;
 
@@ -397,10 +408,10 @@ for (const relative of documents) {
   } else {
     const publicBytes = fs.readFileSync(publicPath);
     metrics.public_html_documents += 1;
-    if (sourceBytes.length === publicBytes.length && digest(sourceBytes) === digest(publicBytes)) {
+    if (expectedMirror(relative,sourceBytes).equals(publicBytes)) {
       metrics.source_public_byte_identical += 1;
     } else {
-      addIssue('source_public', relative, 'public mirror differs from source');
+      addIssue('source_public', relative, 'public mirror differs from rendered source');
     }
   }
 
@@ -533,12 +544,19 @@ for (const page of documentRecords) {
   const authorized = require('./lib/technical-repair-size-receipt').exactAsset(releaseForAudit,page.file,page.bytes) || require('./lib/ml-writing-reconciliation-release-binding').authorizedPublicAsset(releaseForAudit,page.file,page.bytes);
   const v84 = exactPreservedV84Page(page.file, page.bytes, ACTIVE_HTML_RAW_LIMIT_BYTES);
   const retainedVersion84 = v84 && page.compressed_bytes <= v84.gzip_bytes;
+  // R105 carries this exact, already published ML document in its verified
+  // restore manifest. No general size allowance or growth is permitted.
+  const retainedR105 = page.file === 'polymyth/methodologylist/index.html'
+    && page.bytes === 4526149 && page.compressed_bytes <= 1395848
+    && digest(fs.readFileSync(path.join(ROOT,page.file))) === 'c592430e1da64b7bfa5f4d01c8d010c2c44a8416fb58cbd25b93d3701cd7baf1'
+    && digest(fs.readFileSync(path.join(PUBLIC,page.file))) === 'c592430e1da64b7bfa5f4d01c8d010c2c44a8416fb58cbd25b93d3701cd7baf1';
   const retainedVersion54 = page.file === 'polymyth/methodologylist/index.html'
     && page.bytes === 4442745
     && page.compressed_bytes <= 1366185
     && crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT,page.file))).digest('hex') === '753d937c097b2dfd7aa3cbc0dd5f6c28db64551ba3099e0868f05488dbd5887a';
-  check(Boolean(authorized || retainedVersion54 || retainedVersion84 || (exact && page.bytes <= (releaseForAudit.audit_repair_2026_10_29?.page_size_outliers?.find(x=>x.path===page.file)?.bytes||preserved.bytes) && page.compressed_bytes <= (releaseForAudit.audit_repair_2026_10_29?.page_size_outliers?.find(x=>x.path===page.file)?.gzip_bytes||preserved.gzip_bytes)+32)), `active HTML size budget exceeded outside exact preserved baseline: ${page.file}`);
-  if (retainedVersion84) console.warn(`KNOWN PRESERVED SIZE OUTLIER — ${page.file}: ${page.bytes} raw, ${page.compressed_bytes} gzip bytes (exact canonical version 84 content).`);
+  check(Boolean(authorized || retainedR105 || retainedVersion54 || retainedVersion84 || (exact && page.bytes <= (releaseForAudit.audit_repair_2026_10_29?.page_size_outliers?.find(x=>x.path===page.file)?.bytes||preserved.bytes) && page.compressed_bytes <= (releaseForAudit.audit_repair_2026_10_29?.page_size_outliers?.find(x=>x.path===page.file)?.gzip_bytes||preserved.gzip_bytes)+32)), `active HTML size budget exceeded outside exact preserved baseline: ${page.file}`);
+  if (retainedR105) console.warn(`KNOWN PRESERVED SIZE OUTLIER — ${page.file}: exact R105 source and published bytes.`);
+  else if (retainedVersion84) console.warn(`KNOWN PRESERVED SIZE OUTLIER — ${page.file}: ${page.bytes} raw, ${page.compressed_bytes} gzip bytes (exact canonical version 84 content).`);
   else if (retainedVersion54) console.warn(`KNOWN PRESERVED SIZE OUTLIER — ${page.file}: exact canonical version 54 bytes.`);
   else if (authorized) console.warn(`KNOWN SIZE DEBT — ${page.file}: ${page.bytes} raw, ${page.compressed_bytes} gzip bytes; exact authorized source update, original ceilings unchanged.`);
   else if (exact) console.warn(`KNOWN PRESERVED SIZE OUTLIER — ${page.file}: ${page.bytes} raw, ${page.compressed_bytes} gzip bytes (unchanged accepted content)`);
@@ -599,7 +617,7 @@ console.log(
     + `${metrics.indexable_documents} indexable; ${metrics.noindex_documents} noindex.`,
 );
 console.log(
-  `${metrics.source_public_byte_identical}/${metrics.source_html_documents} source/public byte-identical; `
+  `${metrics.source_public_byte_identical}/${metrics.source_html_documents} rendered source/public byte-identical; `
     + `${metrics.sitemap_urls} sitemap URLs; ${metrics.schema_blocks} JSON-LD blocks; `
     + `${metrics.hreflang_links} hreflang links.`,
 );

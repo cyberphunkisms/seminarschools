@@ -15,6 +15,16 @@ const path = require('path');
 const {isGeneratedDependencyDirectory} = require('./repository-walk-policy');
 
 const ROOT = path.resolve(__dirname, '..');
+// The public builder renders citations after copying source files, then
+// restores the governed mirrors exactly. Check every byte of the final HTML.
+const {epigraphPageKind, withPageEpigraph} = require('./lib/page-epigraphs.mjs');
+const {PUBLIC_RELEASE_ASSET_PATHS} = require('./lib/release-asset-identity');
+const governed = new Map(Object.entries(PUBLIC_RELEASE_ASSET_PATHS).filter(([,target]) => target).map(([from,to]) => [to,from]));
+function expectedMirror(relative, bytes) {
+  if (governed.has(relative)) return fs.readFileSync(path.join(ROOT, governed.get(relative)));
+  const html = bytes.toString('utf8');
+  return epigraphPageKind(relative, html) === 'page' ? Buffer.from(withPageEpigraph(html,relative)) : bytes;
+}
 const PUBLIC = path.join(ROOT, 'public');
 const REPORT = path.join(
   ROOT,
@@ -143,8 +153,8 @@ for (const relative of EXPECTED_INTERVAL_FILES) {
   const publicFile = path.join(PUBLIC, relative);
   check(fs.existsSync(publicFile), `${relative} is absent from public`);
   if (fs.existsSync(publicFile)) {
-    const identical = sha256(sourceFile) === sha256(publicFile);
-    check(identical, `${relative} differs from its public mirror`);
+    const identical = expectedMirror(relative,fs.readFileSync(sourceFile)).equals(fs.readFileSync(publicFile));
+    check(identical, `${relative} rendered output differs from its public mirror`);
     if (identical) metrics.public_runtime_mirrors_identical += 1;
   }
   metrics.bounded_leaf_routes += 1;

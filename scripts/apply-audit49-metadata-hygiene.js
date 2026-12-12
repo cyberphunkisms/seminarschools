@@ -141,6 +141,7 @@ const rootHtml = fs.readdirSync(ROOT, {withFileTypes: true})
 const documents = [...new Set([
   ...rootHtml,
   ...HTML_ROOTS.flatMap(walkHtml),
+  ...require('./lib/reviewed-ap-gallery.cjs').pages,
 ])].sort();
 
 for (const relative of documents) {
