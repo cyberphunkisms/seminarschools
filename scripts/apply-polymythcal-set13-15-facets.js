@@ -126,8 +126,30 @@ function apply(relativePath, language) {
   return true;
 }
 
+// The restored controller belongs to the packed source. Apply the same
+// visibility rule to the option list and the individual rows, keeping a
+// selected option removable even when another filter yields zero matches.
+function updateDiscoveryFilters() {
+  const target = path.join(ROOT, 'js/polymythcal-discovery.js');
+  const original = fs.readFileSync(target, 'utf8');
+  const available = 'return options.filter(option => optionIsSelected(key, option.value) || optionCount(key, option.value) > 0);';
+  const hideEmpty = "if (count === 0 && !checked) return '';";
+  const next = original
+    .replace(/(: axis\.options;\s*)return options;(?=\s*\}\s*function axisSelectionCount\()/, (match, before) => before + available)
+    .replace('const unavailable = count === 0 && !checked;', hideEmpty)
+    .replace("${unavailable ? ' disabled' : ''}", '');
+  if (!next.includes(available) || !next.includes(hideEmpty) || next.includes('${unavailable ?')) {
+    throw new Error('Discovery facet renderer has changed. Review availability before building.');
+  }
+  if (next === original) return false;
+  if (CHECK) throw new Error('Discovery filters need the zero-result visibility rule');
+  fs.writeFileSync(target, next);
+  return true;
+}
+
 try {
   const changed = [
+    updateDiscoveryFilters(),
     apply('polymythseminars/index.html', 'en'),
     apply('polymythseminars/fr/index.html', 'fr'),
   ].filter(Boolean).length;

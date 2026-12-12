@@ -73,6 +73,8 @@ body.study-page{--ss-rule:color-mix(in srgb,var(--study-ink) 23%,transparent);--
 .ss-print-task .lesson-visual img:not([hidden]){max-height:12rem}
 .ss-print-task .ss-title h1{font-size:24pt}
 .ss-print-task .ss-response{break-inside:auto}
+.ss-print-task .ss-response>:is(p,label),.ss-print-task .ml-lab{display:none!important}
+.ss-print-task .ss-intro:has(+ .ss-film-art[data-fa="43"]) .lesson-visual{display:block!important}
 }
 .study-page main.study-lesson .ss-title{width:100%;max-width:100%;margin-inline:0}
 .study-page .ss-title h1{margin-inline:0;text-align:left}

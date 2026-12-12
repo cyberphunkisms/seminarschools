@@ -5,7 +5,7 @@ from html import escape as esc
 from pathlib import Path as P
 from urllib.parse import urlsplit, unquote
 from bs4 import BeautifulSoup as BS
-import lesson_media
+import lesson_media, film_art, music_language, geography_revision
 
 root = P(__file__).resolve().parents[1]
 public = root / 'public'
@@ -37,6 +37,11 @@ def asset(key):
 style=asset('css/teaching-paths.css')
 script=asset('js/teaching-paths.js')
 common=f'<link rel="stylesheet" href="{style}"><script src="{script}" defer></script>'
+def studio_files(name):
+    css=asset(f'css/{name}.css')
+    js=asset(f'js/{name}.js')
+    return f'<link rel="stylesheet" href="{css}"><script src="{js}" defer></script>'
+studios={name:studio_files(name) for name in ('film-art','music-language','geography-revision')}
 library=load('data/student-library.json')
 subjects=library['subjects']
 edited={**load('scripts/lessons-1-110.json'),**load('scripts/lessons-111-225.json')}
@@ -88,6 +93,9 @@ def skin(html,route):
     html=geometry(html,route)
     if 'teaching-paths.css' not in html:
         html=html.replace('</head>',common+'</head>',1)
+    for marker,studio in (('data-fa="','film-art'),('data-ml-lab="','music-language'),('id="geo-revision"','geography-revision')):
+        if marker in html:
+            html=html.replace('</head>',studios[studio]+'</head>',1)
     if 'class="study-top"' in html and 'data-library-nav' not in html:
         html=re.sub(r'(<header class="study-top">.*?<nav\b[^>]*>)(.*?)(</nav>)',lambda m:m[1]+m[2]+'<a data-library-nav href="/teaching/">Teaching library</a><a href="/teacherresources/">Teacher resources</a><a href="/search/">Search</a>'+m[3],html,count=1,flags=re.S)
     return html
@@ -147,12 +155,23 @@ def render_task(html,n,which=None):
     if n==225 and not which:
         destination=link('/modules/rome-zulu/rome.html','Study Rome','ss-go')+' '+link('/modules/rome-zulu/zulu.html','Study Zulu','ss-go')
     else: destination=link(source,action,'ss-go')
+    if n==43: destination=link('#fa-heading','Study the painting','ss-go')+' '+link('#fa-description','Read the description')
+    if n==136:
+        start='Listen to Three Is a Magic Number. How does the third part complete a pattern? Try it with two lines of a story, or go straight to the song question.'
+        destination=link('https://www.youtube.com/watch?v=lkkcNJaDm9Q','Play the original','ss-go')+' '+link('#ss-question','Answer about the song')
+    if n==215: start='Write two complete sentences about a missed bus. Try the editor below, or watch the short lesson first to see how a semicolon works.'
     topic=esc(src)
     lesson=f'<header class="ss-title"><p class="ss-label">Lesson {n} &nbsp; / &nbsp; {topic}</p><h1>{esc(title)}</h1></header>'
     lesson+=f'<div class="ss-intro"><div class="ss-brief"><h2>Start here</h2><p>{esc(start)}</p><div class="ss-cta">{destination}</div></div>{photo}</div>'
     lesson+=details
+    lesson+=film_art.activity(n)+music_language.activity(n)
+    if n==1: task='Describe a single arrow and the bundle, or sketch them on paper. Explain the father’s message and how the son’s action changes it.'
+    if n==136: task='Find the examples about a family and about time. Draw the three parts of each example. Write a sentence that connects the parts of each group, then read both sentences to the beat.'
+    if n==53: task='Use the verbs you chose to write one final caption. Leave out any motive you cannot establish from the three shots.'
+    if n==215: task='Explain your punctuation choice to a reader who prefers the other version. What would the reader understand differently?'
+    heading='Finish your response' if n in (1,43,53,215) else 'Return to the recording' if n==136 else 'Your task'
     lesson+=f'''<section class="ss-response" aria-labelledby="ss-question" data-exercise="{uid}">
-<h2 id="ss-question">Your task</h2><p>{esc(task)}</p>
+<h2 id="ss-question">{heading}</h2><p>{esc(task)}</p>
 <label for="ss-draft">Your response</label><textarea id="ss-draft" rows="4" autocomplete="off"></textarea>
 <div class="ss-actions"><button type="button" data-save-text>Save as text</button><button type="button" data-print-task>Print this activity</button><output aria-live="polite">Your draft stays in this browser.</output></div>
 <details><summary>Check your answer</summary><p>{esc(check)}</p></details>
@@ -212,7 +231,7 @@ for g in library['geography']:
     items=connections.get(g['canonical'],connections.get(g['url'],[]))
     for u in [g['canonical'],g['url']]:
         path=page(u)
-        content_geo=skin(content(path),u)
+        content_geo=skin(geography_revision.adapt(content(path),g['slug']),u)
         if items:content_geo=content_geo.replace('</main>',resource_box(items)+'</main>',1)
         emit(path,content_geo)
 def update_entry(m):

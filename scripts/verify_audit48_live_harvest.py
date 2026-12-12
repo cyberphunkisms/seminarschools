@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REPORT = (
     ROOT / "scripts" / "reports" / "audit48-live-harvest-endpoints.json"
 )
+CURRENT_REPORT = DEFAULT_REPORT.with_name("audit48-live-harvest-current.json")
 EXPECTED_CADENCE = {
     "seminars": (".github/workflows/scrape-seminars.yml", "47 8 * * 1"),
     "festivals": (".github/workflows/scrape-festivals.yml", "42 9 * * 2"),
@@ -81,7 +82,11 @@ FAILURE_CLASSES = {
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
+    parser.add_argument(
+        "--report",
+        type=Path,
+        help="Override the current evidence for --require-current or the historical audit otherwise.",
+    )
     parser.add_argument(
         "--require-current",
         action="store_true",
@@ -102,8 +107,11 @@ def main() -> int:
     args = parser.parse_args()
     failures: list[str] = []
 
+    # Audit 49 checks observations specific to the original July report.
+    # A missing current report must fail, without falling back to that archive.
+    report_path = args.report or (CURRENT_REPORT if args.require_current else DEFAULT_REPORT)
     try:
-        report = json.loads(args.report.read_text(encoding="utf-8"))
+        report = json.loads(report_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         print(f"AUDIT48 LIVE HARVEST EVIDENCE FAILED — {exc}", file=sys.stderr)
         return 1

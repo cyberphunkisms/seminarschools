@@ -14,6 +14,12 @@ const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 const {loadPreservedDownloads, verifyPreservedDownloads} = require('./lib/preserved-public-downloads');
 const PRESERVED_DOWNLOADS = loadPreservedDownloads(ROOT);
+// build-public-deploy writes these governed mirrors after applying page epigraphs.
+// They must match their final source file byte for byte.
+const {PUBLIC_RELEASE_ASSET_PATHS} = require('./lib/release-asset-identity');
+const governedSources = new Map(Object.entries(PUBLIC_RELEASE_ASSET_PATHS)
+  .filter(([, target]) => target)
+  .map(([source, target]) => [target, source]));
 const PUBLIC_BUILD_STAGING = path.join(ROOT, '.public-build-staging');
 const PUBLIC_BUILD_PREVIOUS = path.join(ROOT, '.public-build-previous');
 
@@ -278,11 +284,11 @@ for (const dir of PUBLIC_DIRS) collectExpected(path.join(ROOT, dir), dir);
 for (const rel of PRESERVED_DOWNLOADS.keys()) expected.add(rel);
 failures.push(...verifyPreservedDownloads(ROOT, PUBLIC, PRESERVED_DOWNLOADS));
 for (const rel of expected) {
-  const source = path.join(ROOT, PRESERVED_DOWNLOADS.get(rel)?.source || rel);
+  const source = path.join(ROOT, PRESERVED_DOWNLOADS.get(rel)?.source || governedSources.get(rel) || rel);
   const published = path.join(PUBLIC, rel);
   if (!fs.existsSync(published)) {
     failures.push(`public/${rel} is missing`);
-  } else if (/\.html?$/i.test(rel) && !PRESERVED_DOWNLOADS.has(rel)) {
+  } else if (/\.html?$/i.test(rel) && !PRESERVED_DOWNLOADS.has(rel) && !governedSources.has(rel)) {
     // apply-page-epigraphs.mjs runs on the publish tree, after the source copy.
     // Reproduce the only authorised edit, then compare every byte including the citation.
     const {epigraphPageKind, withPageEpigraph} = require('./lib/page-epigraphs.mjs');
