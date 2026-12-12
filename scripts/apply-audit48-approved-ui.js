@@ -2,9 +2,9 @@
 'use strict';
 
 /**
- * Run the frozen Audit 43 UI applicator through the current repository-walk
- * policy. The frozen program remains byte-identical historical evidence; this
- * wrapper prevents active builds from entering transient or generated trees.
+ * Apply the current successor to the Audit 43 UI through the repository-walk
+ * policy. The frozen applicator is historical evidence and is not run here.
+ * Active builds must not enter transient or generated trees.
  */
 const fs = require('fs');
 const {
@@ -23,7 +23,7 @@ fs.readdirSync = function filteredReadDir(directory, options) {
 };
 
 try {
-  require('./apply-audit43-approved-ui');
+  require('./apply-current-shared-ui');
 } finally {
   fs.readdirSync = originalReadDir;
 }
