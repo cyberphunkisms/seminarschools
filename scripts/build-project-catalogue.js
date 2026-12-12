@@ -122,7 +122,25 @@ function checkLink(href) {
   }
 }
 
-function readCatalogue() {
+// Keep the R105 records available for restoring verified releases and direct links.
+// Only the two selected books belong in the current public catalogue.
+function listedBooks(catalogue) {
+  return catalogue.map(section => {
+    if (section.id !== 'books') return section;
+    const trace = section.entries.find(entry => entry.id === 'carrying-over-the-burdens-of-trace');
+    if (!trace || trace.page !== '/polymyth/trace/') throw new Error('Missing Trace reading link');
+    const collections = section.entries.filter(entry => entry !== trace && entry.status !== 'in-development');
+    const path = '/projects/books/#books-in-development';
+    const upcoming = {
+      id: 'upcoming-book', title: 'polymophousmythology', summary: 'Upcoming', access: 'Upcoming',
+      path, page: path, book: true, status: 'in-development', type: 'writing', typeLabel: 'Book',
+      audiences: trace.audiences, keywords: ['polymorphousmythology'], links: [], details: [],
+    };
+    return {...section, entries: [...collections, {...trace, book: true}, upcoming]};
+  });
+}
+
+function readCatalogue({r105 = false} = {}) {
   const ids = new Set();
   const owningPages = new Map();
   const facets = JSON.parse(fs.readFileSync(facetsPath, 'utf8'));
@@ -172,7 +190,7 @@ function readCatalogue() {
   for (const id of Object.keys(facets.projects)) {
     if (!ids.has(id)) throw new Error(`Filter configuration refers to an unknown project: ${id}`);
   }
-  return {catalogue, facets};
+  return {catalogue: r105 ? catalogue : listedBooks(catalogue), facets};
 }
 
 function generatedRoutes(catalogue) {
@@ -183,7 +201,7 @@ function generatedRoutes(catalogue) {
 
 function sitemapRoutes() {
   if (!fs.existsSync(sourceDirectory)) return [];
-  return generatedRoutes(readCatalogue().catalogue).map(route => origin + route);
+  return generatedRoutes(readCatalogue({r105: true}).catalogue).map(route => origin + route);
 }
 
 function routeFile(href) {
@@ -243,6 +261,12 @@ function comingSoon(entry) {
 
 function row(entry, level = 3) {
   const heading = `h${level}`;
+  if (entry.id === 'upcoming-book') {
+    return `<li class="catalogue-row" data-project-row data-audiences="${entry.audiences.join(' ')}" data-resource-type="writing" data-search-aliases="${escape(entry.keywords.join(' '))}">
+    <div class="catalogue-row-title"><${heading} class="catalogue-item-title">${escape(entry.title)}</${heading}></div>
+    <div class="catalogue-row-body"><p class="catalogue-status">${escape(entry.access)}</p></div>
+  </li>`;
+  }
   const parent = entry.parent ? `<p class="catalogue-parent">In <a href="${escape(entry.parent.page)}">${escape(entry.parent.title)}</a></p>` : '';
   return `<li class="catalogue-row${entry.parent ? ' catalogue-child' : ''}"${entry.parentId ? ` data-parent-project="${escape(entry.parentId)}"` : ''} data-project-row data-audiences="${entry.audiences.join(' ')}" data-resource-type="${entry.type}" data-search-aliases="${escape(entry.keywords.join(' '))}">
     <div class="catalogue-row-title">${parent}<${heading} class="catalogue-item-title"><a href="${escape(entry.page)}">${escape(entry.title)}</a></${heading}><p class="catalogue-resource-type">${escape(entry.typeLabel)}</p></div>
@@ -277,9 +301,9 @@ function sectionEntries(section) {
   if (section.id === 'books') {
     return [
       indexSection({id: 'books-public-reading', title: 'Essays and public collections',
-        entries: section.entries.filter(entry => entry.status !== 'in-development')}, true),
+        entries: section.entries.filter(entry => !entry.book && entry.status !== 'in-development')}, true),
       indexSection({id: 'books-in-development', title: 'Books and manuscripts in development',
-        entries: section.entries.filter(entry => entry.status === 'in-development')}, true),
+        entries: section.entries.filter(entry => entry.book || entry.status === 'in-development')}, true),
     ].join('\n');
   }
   if (section.id !== 'teaching') {
@@ -423,4 +447,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = {sitemapRoutes, readCatalogue, refreshHomeWeb, renderHomeData, getHomeData, hubContent};
+module.exports = {sitemapRoutes, readCatalogue, refreshHomeWeb, renderHomeData, getHomeData, hubContent, indexSection, sectionEntries};

@@ -135,7 +135,8 @@ function apply(root = path.resolve(__dirname, '..')) {
   const sheet = '<link rel="stylesheet" href="/css/revised-home.css?v=' + version + '">';
   const style = page => page.replace(/<link rel="stylesheet" href="\/css\/revised-home\.css[^"]*">\s*/g, '')
     .replace('</head>', sheet + '\n</head>');
-  const tree = teachingBranches(require('./build-project-catalogue').getHomeData());
+  const {getHomeData, readCatalogue} = require('./build-project-catalogue');
+  const tree = teachingBranches(getHomeData(readCatalogue({r105: process.argv.includes('--r105')}).catalogue));
   const pages = new Map();
   for (const prefix of ['', 'public/']) {
     const home = read(prefix + 'index.html');
