@@ -1,0 +1,68 @@
+name: Check published teaching library
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, codex/verify-published-teaching]
+    paths:
+      - scripts/teaching-release.json
+      - .github/workflows/published-teaching.yml
+
+permissions: {}
+jobs:
+  public-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 21
+    steps:
+      - name: Check the live release without signing in
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from urllib.error import URLError, HTTPError
+          import json, time
+          origin = 'https://seminarschools.com'
+          def get(path):
+              request = Request(origin + path, headers={'Cache-Control':'no-cache', 'User-Agent':'SeminarSchools-Release-Check/1.0'})
+              with urlopen(request, timeout=18) as response:
+                  if response.geturl().split('/')[2] != 'seminarschools.com':
+                      raise ValueError('Unexpected publication host')
+                  return response.read().decode('utf-8')
+          # Wait for the Git-connected release, allowing the preceding preview to finish.
+          for attempt in range(34):
+              try:
+                  if 'data-teaching-directory' in get('/') and 'Browse by source' in get('/teaching/'):
+                      break
+              except URLError:
+                  pass
+              print('Waiting for publication', attempt + 1, flush=True)
+              time.sleep(30)
+          else:
+              raise SystemExit('The expected homepage and teaching library have not appeared.')
+          for path, marker in [
+              ('/', 'Try an 80-minute tutoring class'),
+              ('/teaching/', 'Browse by source'),
+              ('/moduletimeline/', 'Browse by source'),
+              ('/search/', 'id="ss-results"'),
+              ('/modules/', 'id="fiction"'),
+              ('/teacherresources/', 'href="/modules/51/"'),
+              ('/modules/1/', 'id="ss-draft"'),
+              ('/modules/english/ran/', 'id="ss-draft"'),
+              ('/modules/51/', 'id="reading"'),
+              ('/modules/136/', 'id="ss-question"'),
+              ('/modules/rome-zulu/rome.html', 'data-exercise="rome"'),
+              ('/modules/rome-zulu/zulu.html', 'data-exercise="zulu"'),
+              ('/modules/cgc1w/001/', 'CGC1W-001'),
+              ('/modules/aparthistory/gallery/', 'Chronological'),
+              ('/bb/', 'href="/bbinvite/"')]:
+              page = get(path)
+              assert marker in page, path
+              if path == '/':
+                  assert 'id="bb-home-title"' not in page
+              print('Verified', origin + path, flush=True)
+          records = json.loads(get('/js/teaching-index.json'))
+          assert len({r['url'] for r in records}) == len(records)
+          assert sum(r['kind']=='Lesson' for r in records)==303
+          assert sum(r['kind']=='Resource' for r in records)==647
+          assert not any(r['url'].startswith('/atlas') for r in records)
+          print(len(records), 'public results. All production checks passed.')
+          PY
