@@ -42,8 +42,14 @@
       } catch { warn(); }
     });
     const title = document.querySelector('.ss-title');
+    function report() {
+      const parts = [];
+      document.dispatchEvent(new CustomEvent('ss:collect', { detail: { parts } }));
+      parts.push(activity.querySelector('p').innerText,field.value);
+      return parts.join('\n\n');
+    }
     activity.querySelector('[data-save-text]').addEventListener('click', () => {
-      const blob = new Blob([title.innerText, '\n\n', activity.querySelector('p').innerText,'\n\n',field.value, '\n'],{type:'text/plain;charset=utf-8'});
+      const blob = new Blob([title.innerText, '\n\n', report(), '\n'],{type:'text/plain;charset=utf-8'});
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'Seminar-Schools-' + activity.dataset.exercise + '.txt';
@@ -59,7 +65,7 @@
       cleanup();
       const copy = document.createElement('div');
       copy.className = 'ss-on-paper';
-      copy.textContent = field.value || ' ';
+      copy.textContent = report();
       activity.append(copy);
       document.body.classList.add('ss-print-task');
       window.print();

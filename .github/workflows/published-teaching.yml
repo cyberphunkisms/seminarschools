@@ -2,7 +2,7 @@ name: Check published teaching library
 on:
   workflow_dispatch:
   push:
-    branches: [master, codex/verify-published-teaching]
+    branches: [master]
     paths:
       - scripts/teaching-release.json
       - .github/workflows/published-teaching.yml
@@ -30,7 +30,7 @@ jobs:
           # Wait for the Git-connected release, allowing the preceding preview to finish.
           for attempt in range(34):
               try:
-                  if 'data-teaching-directory' in get('/') and 'Browse by source' in get('/teaching/'):
+                  if 'data-fa="53"' in get('/modules/53/') and 'Browse by source' in get('/teaching/'):
                       break
               except URLError:
                   pass
@@ -46,12 +46,17 @@ jobs:
               ('/modules/', 'id="fiction"'),
               ('/teacherresources/', 'href="/modules/51/"'),
               ('/modules/1/', 'id="ss-draft"'),
-              ('/modules/english/ran/', 'id="ss-draft"'),
+              ('/modules/english/ran/', 'id="fa-prediction"'),
+              ('/modules/43/', 'id="fa-description"'),
+              ('/modules/53/', 'id="fa-front"'),
+              ('/modules/215/', 'data-ml-reading="semi"'),
+              ('/modules/media/points-of-view/', 'id="fa-above"'),
               ('/modules/51/', 'id="reading"'),
-              ('/modules/136/', 'id="ss-question"'),
+              ('/modules/136/', 'data-ml-stage="listen"'),
               ('/modules/rome-zulu/rome.html', 'data-exercise="rome"'),
               ('/modules/rome-zulu/zulu.html', 'data-exercise="zulu"'),
-              ('/modules/cgc1w/001/', 'CGC1W-001'),
+              ('/modules/cgc1w/001/', 'data-geo-pad="before"'),
+              ('/modules/cgc1w/lessons/mental-map/', 'data-geo-pad="after"'),
               ('/modules/aparthistory/gallery/', 'Chronological'),
               ('/bb/', 'href="/bbinvite/"')]:
               page = get(path)

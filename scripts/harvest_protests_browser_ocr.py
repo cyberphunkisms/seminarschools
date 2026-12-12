@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import tempfile
 from collections import Counter
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin
@@ -292,7 +293,6 @@ def main() -> int:
                 user_agent=USER_AGENT,
                 viewport={"width": 1280, "height": 900},
             )
-            page = context.new_page()
             for source in sources:
                 seeds = [
                     str(source.get("events_url") or ""),
@@ -302,7 +302,9 @@ def main() -> int:
                 for url in list(dict.fromkeys(seeds))[:maximum]:
                     if not url.startswith(("http://", "https://")):
                         continue
-                    document, result = render_source(page, source, url)
+                    # One crashed tab must not invalidate every later source.
+                    with closing(context.new_page()) as page:
+                        document, result = render_source(page, source, url)
                     results.append(result)
                     if document:
                         documents.append(document)

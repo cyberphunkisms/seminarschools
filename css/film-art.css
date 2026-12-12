@@ -1,0 +1,20 @@
+.study-page .ss-film-art{max-width:100%;margin:1.65rem auto 2.25rem;padding:0 0 1.15rem;border-bottom:1px solid var(--ss-rule);overflow-wrap:anywhere;line-height:1.55;color:inherit}
+.ss-film-art *{box-sizing:border-box;min-width:0}
+.study-page .ss-film-art h2{font:500 clamp(1.5rem,3vw,2.2rem)/1.15 Georgia,serif;color:inherit;letter-spacing:-.02em;margin:0 0 1rem}
+.study-page .ss-film-art h3{font:600 1.16rem/1.35 Georgia,serif;margin:.6rem 0;color:inherit}
+.study-page .ss-film-art p{font:400 1rem/1.55 system-ui,sans-serif;color:inherit;max-width:70ch;margin:.55rem 0 .95rem}
+.ss-film-art .fa-columns,.ss-film-art .fa-painting{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2.2rem);align-items:start;margin:1rem 0}
+.ss-film-art .fa-painting{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.study-page .ss-film-art figure{padding:0;margin:.6rem 0;max-width:none;width:100%;border:none;background:none;box-shadow:none}
+.study-page .ss-film-art img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain}
+.ss-film-art :is(figcaption,.fa-status){font:.85rem/1.5 system-ui,sans-serif;display:block;color:var(--study-muted);padding:.45rem 0;text-align:left}
+.study-page .ss-film-art label.fa-note{display:block;font:600 .96rem/1.45 system-ui,sans-serif;color:inherit;text-align:left;margin:.55rem 0 1rem}
+.study-page .ss-film-art textarea[data-fa-field]{display:block;width:100%;height:auto;min-height:4.4rem;margin:.5rem 0 0;resize:vertical;border:1px solid var(--study-line);border-radius:.23rem;padding:.7rem;color:var(--study-ink);background:var(--study-panel);font:1rem/1.55 system-ui,sans-serif}
+.study-page .ss-film-art details{background:transparent;border:0;border-top:1px solid var(--ss-rule);border-radius:0;box-shadow:none;margin:0;padding:0}
+.study-page .ss-film-art summary{cursor:pointer;font:600 1rem/1.4 system-ui,sans-serif;min-height:44px;color:var(--study-accent);padding:.85rem 0}
+.ss-film-art :is(summary,a,textarea):focus-visible{outline:2px solid var(--study-accent);outline-offset:3px}
+.ss-intro:has(+ .ss-film-art[data-fa="43"]){grid-template-columns:1fr;padding-block:1rem}
+.ss-intro:has(+ .ss-film-art[data-fa="43"]) .lesson-visual{display:none}
+@media(max-width:760px){.ss-film-art .fa-columns,.ss-film-art .fa-painting{grid-template-columns:1fr;gap:.5rem}}
+@media print{body.ss-print-task .ss-film-art{display:none!important}.ss-film-art textarea{break-inside:avoid}}
+.study-page .ss-film-art[data-fa="43"]{background:transparent;border:0;border-radius:0;box-shadow:none;border-bottom:1px solid var(--ss-rule)}

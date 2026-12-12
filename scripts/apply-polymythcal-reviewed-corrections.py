@@ -71,6 +71,29 @@ def apply_reviews(payload, ledgers):
     return result
 
 
+def mark_superseded_seeds(ledgers, payload):
+    """Keep the source rows, but do not harvest a reviewed predecessor again."""
+    path = ROOT / 'data' / 'manual-events.json'
+    manual = json.loads(path.read_text(encoding='utf-8'))
+    by_id = {row['id']: row for row in payload['events']}
+    moved = {old: new for ledger in ledgers for old, new in ledger['identity_migrations'].items()}
+    changed = False
+    for row in manual['events']:
+        old = row.get('id')
+        if old not in moved:
+            continue
+        new = moved[old]
+        if old in by_id or old not in by_id[new].get('legacy_ids', []):
+            raise ValueError(f'Unresolved reviewed predecessor: {old}')
+        if row.get('superseded_by') and row['superseded_by'] != new:
+            raise ValueError(f'Conflicting manual successor for {old}')
+        if row.get('superseded_by') != new:
+            row['superseded_by'] = new
+            changed = True
+    if changed:
+        write_text_atomic(path, json.dumps(manual, ensure_ascii=False, indent=2) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--reviewed-on', help='Apply only this dated ledger to a current release.')
@@ -81,6 +104,7 @@ def main():
     master = ROOT / 'data/polymyth-seminar-events.json'
     mirror = ROOT / 'polymythseminars/events.json'
     payload = apply_reviews(json.loads(master.read_text(encoding='utf-8')), ledgers)
+    mark_superseded_seeds(ledgers, payload)
     text = json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n'
     for target in (master, mirror):
         if target.read_text(encoding='utf-8') != text:

@@ -61,4 +61,16 @@ for(let i=1;i<=225;i++){
   for(const tag of ['class="lesson-visual"','id="ss-draft"','id="ss-question"','id="more-practice"','data-geometry="indra-web"','/js/indra.js','/js/mandala.js'])assert(page.includes(tag),i+' missing '+tag);
   if(i!==51)assert(!/tell.tale heart/i.test(page),'Unrelated reading on lesson '+i);
 }
+for(const [id,marker,name] of [
+  [1,'fa-prediction','film-art'],[43,'fa-near','film-art'],[53,'fa-front','film-art'],
+  [136,'data-ml-stage="listen"','music-language'],[215,'data-ml-reading="semi"','music-language'],
+  ['cgc1w/001','data-geo-pad="after"','geography-revision']
+]){
+  const lib=JSON.parse(fs.readFileSync('data/student-library.json','utf8'));
+  const alias=typeof id==='number'?'/modules/'+lib.numbered[id-1].alias+'/':lib.geography[0].canonical;
+  for(const route of ['/modules/'+id+'/',alias]){
+    const html=fs.readFileSync('public'+route+'index.html','utf8');
+    for(const token of [marker,'/js/'+name+'.js?v=','/css/'+name+'.css?v='])assert(html.includes(token),route+' missing '+token);
+  }
+}
 console.log('Teaching release verified',inventoryProof,after.size,'public files');

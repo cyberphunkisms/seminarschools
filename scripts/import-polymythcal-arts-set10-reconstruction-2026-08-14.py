@@ -7,7 +7,7 @@ without inventing source verification or replacing established identities.
 """
 from __future__ import annotations
 from pathlib import Path
-import collections, json, re
+import collections, hashlib, json, re
 from atomic_json import write_text_atomic
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,18 +97,36 @@ def main():
     enriched=[]; ids_backfilled=0; unresolved_no_id=[]; duplicate_records=[]
     form_counts=collections.Counter(); discipline_counts=collections.Counter(); role_counts=collections.Counter()
     previous_meta = manual_doc.get(META) or {}
+    # This dated reconstruction owns a fixed cohort. Later conferences with
+    # arts keywords stay in their own import batches, without an August stamp.
+    ledger = json.loads(RESEARCH_FILE.read_text(encoding="utf-8"))
+    approved = sorted(row["id"] for row in ledger["records"])
+    if (ledger["source_batch"] != SRC or len(approved) != 484 or
+            hashlib.sha256("\n".join(approved).encode()).hexdigest() !=
+            "4e2923049f18aba88bbd505df0d424530b75f03e3a848517aa91b3e03f2694c7"):
+        raise ValueError("Set 10 identity ledger changed. Restore the reviewed source before rebuilding.")
+    cohort = set(approved)
+    legacy_keys = {(norm(r["title"]), day(r["date"])) for r in ledger["records"]}
+    classified = []
     for event in events:
-        if not is_candidate(event):
+        if not is_candidate(event) or (event.get("id") and event["id"] not in cohort):
             continue
         if not event.get("id"):
-            matches=public_by_key.get((norm(event.get("title")), day(event.get("date"))), [])
+            key = (norm(event.get("title")), day(event.get("date")))
+            if key not in legacy_keys:
+                continue
+            matches=public_by_key.get(key, [])
             if len(matches)==1 and matches[0].get("id"):
+                if matches[0]["id"] not in cohort:
+                    continue
                 event["id"]=matches[0]["id"]
                 if matches[0].get("identity_key") and not event.get("identity_key"):
                     event["identity_key"]=matches[0]["identity_key"]
                 ids_backfilled += 1
             else:
                 unresolved_no_id.append({"title":event.get("title"),"date":event.get("date"),"matches":len(matches)})
+                continue
+        classified.append(event)
         forms, disciplines=classify(event)
         event["arts_event_forms"] = list(dict.fromkeys([*(event.get("arts_event_forms") or []), *forms]))
         event["arts_disciplines"] = list(dict.fromkeys([*(event.get("arts_disciplines") or []), *disciplines]))
@@ -140,12 +158,14 @@ def main():
             "disciplines":event["arts_disciplines"],"occurrence_role":role,
             "classification_basis":"existing canonical record; Set 10 structural normalization",
         })
+    if unresolved_no_id or sorted(event["id"] for event in classified) != approved:
+        raise ValueError("Set 10 reconstruction is missing or duplicating approved events")
     events.sort(key=lambda e:(str(e.get("date","")),str(e.get("title","")),str(e.get("id",""))))
     manual_doc["count"]=len(events)
-    manual_doc["last_event_research_import"]="2026-08-14"
-    set11_cross=sum(1 for event in events if is_candidate(event) and event.get("research_set")=="11-Participatory-Cultural-Events")
-    set11_existing_cross_tags=sum(1 for event in events if is_candidate(event) and event.get("research_set")!="11-Participatory-Cultural-Events" and "11-Participatory-Cultural-Events" in (event.get("research_set_cross_tags") or []))
-    set12_cross=sum(1 for event in events if is_candidate(event) and event.get("research_set")=="12-Civic-Political-Legal-Labour-Events")
+    manual_doc["last_event_research_import"]=max(manual_doc.get("last_event_research_import") or "", "2026-08-14")
+    set11_cross=sum(1 for event in classified if event.get("research_set")=="11-Participatory-Cultural-Events")
+    set11_existing_cross_tags=sum(1 for event in classified if event.get("research_set")!="11-Participatory-Cultural-Events" and "11-Participatory-Cultural-Events" in (event.get("research_set_cross_tags") or []))
+    set12_cross=sum(1 for event in classified if event.get("research_set")=="12-Civic-Political-Legal-Labour-Events")
     manual_doc[META]={
         "source":SRC,"research_set":SET,"records_enriched":len(enriched),
         "baseline_set9_arts_records":BASELINE_SET9_ARTS_RECORDS,
