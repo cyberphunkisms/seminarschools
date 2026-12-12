@@ -491,6 +491,16 @@ for (const token of [
 ]) {
   check(predeploy.includes(token), `predeploy omits ${token}`);
 }
+const trackedPublicJob = predeploy.split('\n  tracked-public-regression:\n')[1]
+  ?.split('\n  full-audit:\n')[0] || '';
+const fixtureRestore = trackedPublicJob.indexOf('run: node scripts/restore-upload-source.cjs');
+const fixtureVerification = trackedPublicJob.indexOf('run: node scripts/verify-prebuilt-site.cjs');
+const trackedSeed = trackedPublicJob.indexOf('git add -f public');
+const canonicalAfterSeed = trackedPublicJob.search(/^ +run: npm run build[ \t]*$/m);
+check(fixtureRestore >= 0 && fixtureRestore < fixtureVerification
+  && fixtureVerification < trackedSeed && trackedSeed < canonicalAfterSeed
+  && !trackedPublicJob.includes('npm run build:public-deploy'),
+  'legacy tracked-public test must verify the restored public release before staging it and running the canonical build');
 const npmInstallCommands = predeploy.match(/\bnpm\s+(?:ci|install)\b/g) || [];
 check(
   npmInstallCommands.length === 1 && npmInstallCommands[0] === 'npm ci',
