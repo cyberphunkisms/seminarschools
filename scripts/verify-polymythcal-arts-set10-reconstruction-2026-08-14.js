@@ -46,8 +46,21 @@ for(const e of batch){
  assert(typeof e.arts_occurrence_role==='string'&&e.arts_occurrence_role,`${e.id}: arts occurrence role missing`);
  assert(typeof e.arts_access_status==='string'&&e.arts_access_status,`${e.id}: arts access missing`);
  assert(e.set10_classified_at,`${e.id}: Set 10 classification timestamp missing`);
- assert(cById.has(e.id),`${e.id}: absent from consolidated corpus`);
- assert(pById.has(e.id),`${e.id}: absent from public corpus`);
+ // The correction pass may consolidate a duplicate into its reviewed successor.
+ // Both outputs must preserve the predecessor ID on that exact successor.
+ if(e.superseded_by){
+  const migration=readJson('data/polymythcal-reviewed-corrections-2026-12-11.json').identity_migrations;
+  assert(migration[e.id]===e.superseded_by,`${e.id}: unverified Set 10 identity change`);
+  for(const [label,index] of [['consolidated',cById],['public',pById]]){
+   assert(!index.has(e.id),`${e.id}: retired duplicate still present in ${label}`);
+   const successor=index.get(e.superseded_by);
+   assert(successor && Array.isArray(successor.legacy_ids) && successor.legacy_ids.includes(e.id),
+          `${e.id}: missing successor or historical ID in ${label} corpus`);
+  }
+ }else{
+  assert(cById.has(e.id),`${e.id}: absent from consolidated corpus`);
+  assert(pById.has(e.id),`${e.id}: absent from public corpus`);
+ }
 }
 const requiredForms=['theatre-performance','dance-performance','music-performance','opera-orchestral','exhibition','festival','public-art-site-specific','artist-curator-program','screening-film-festival','talkback-discussion','multidisciplinary-performance'];
 for(const form of requiredForms) assert(batch.some(e=>e.arts_event_forms.includes(form)),`Set 10 form absent: ${form}`);
