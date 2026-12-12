@@ -18,6 +18,20 @@ const SOURCE_SKIP = new Set([
   '.public-build-staging', '.public-build-previous',
 ]);
 const PUBLIC_SKIP = new Set(['.git', 'node_modules', '.netlify']);
+const {createHash} = require('node:crypto');
+const {withPageEpigraph} = require('./lib/page-epigraphs.mjs');
+const {currentHtmlFiles} = require('./lib/current-html-files');
+const {SITEWIDE_TYPE_ZOOM_VERSION} = require('./lib/sitewide-type-zoom-version');
+const geometryInputs = new Set(currentHtmlFiles(ROOT));
+const studyManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/public-student-modules.json'), 'utf8'));
+const studyPaths = new Set(Object.keys(studyManifest.files).filter(name => name.endsWith('.html')).map(name=>'modules/'+name));
+const typeZoom = '<link rel="stylesheet" href="/css/site-wide-type-zoom.css?v='+SITEWIDE_TYPE_ZOOM_VERSION+'" data-site-wide-type-zoom="'+SITEWIDE_TYPE_ZOOM_VERSION+'">';
+const epigraphSheet = '<link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>';
+const approvedArtEntrances = new Set(['aparthistory/index.html','modules/aparthistory/gallery/index.html','modules/aparthistory/gallery/media/index.html']);
+const releaseTemplateDigests = Object.freeze({
+  'release/december/modules/aparthistory/gallery/index.html': '125f4d48d91bf1d6e03c1677292a8a5363dd2291b00f2378e0696b45e86d8225',
+  'release/december/polymythpersonalitytest/pilot/index.html': 'ab868f22092245e87c38f7c161b588fd966b4045370cea20dad7b146d90829ac'
+});
 const errors = [];
 const warnings = [];
 
@@ -33,6 +47,31 @@ function walk(dir, skip, exts, out = []) {
 }
 function rel(base, file) { return path.relative(base, file).replace(/\\/g, '/'); }
 function read(file) { return fs.readFileSync(file, 'utf8'); }
+const verifiedStudyStyles = new Map();
+function inspectStudyPage(html, route) {
+  const head = html.split(/<\/head>/i, 1)[0];
+  const styles = [...head.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/ig)]
+    .map(match => match[0]);
+  if (!/<body\b[^>]*\bclass=["'][^"']*\bstudy-page\b/i.test(html)
+      || !styles.some(tag => /\bhref=["']\/modules\/assets\/learning-library-[0-9a-f]{12}\.css["']/i.test(tag))
+      || styles.at(-1) !== typeZoom
+      || /\/js\/(?:mandala|indra)\.js|\/css\/(?:alive|calm-ux)\.css/.test(html)) {
+    errors.push(`source:${route}: invalid independent study page or mixed geometry runtimes`);
+  }
+  for (const tag of styles.slice(0,-1)) {
+    const name = tag.match(/\bhref=["'](\/modules\/assets\/(?:learning-library|study-layout)-[\da-f]{12}\.css)["']/i)?.[1];
+    const digest = name?.match(/-([\da-f]{12})\.css$/)?.[1];
+    if (!digest) {
+      errors.push(`source:${route}: unexpected study stylesheet`);
+      continue;
+    }
+    if (!verifiedStudyStyles.has(name)) {
+      const file = path.join(ROOT, name);
+      verifiedStudyStyles.set(name, fs.existsSync(file) && createHash('sha256').update(fs.readFileSync(file)).digest('hex').startsWith(digest));
+    }
+    if (!verifiedStudyStyles.get(name)) errors.push(`source:${route}: invalid lesson stylesheet ${name}`);
+  }
+}
 function inspectHtml(files, base, label) {
   for (const file of files) {
     const r = rel(base, file);
@@ -42,10 +81,13 @@ function inspectHtml(files, base, label) {
     const redirect = /http-equiv=["']refresh["']/i.test(html) && /location\.replace\(/.test(html);
     if (redirect) continue;
     const exemption = geometryExemptionForRelativeHtmlPath(GEOMETRY_CONTRACTS, r);
-    for (const required of ['/js/theme-init.js', '/css/alive.css', '/css/calm-ux.css']) {
+    const independentStudy = label === 'source' && studyPaths.has(r) && !approvedArtEntrances.has(r) && !geometryInputs.has(file);
+    for (const required of independentStudy ? ['/js/theme-init.js'] : ['/js/theme-init.js', '/css/alive.css', '/css/calm-ux.css']) {
       if (!html.includes(required)) errors.push(`${label}:${r}: missing ${required}`);
     }
-    if (exemption) {
+    if (independentStudy) {
+      inspectStudyPage(html, r);
+    } else if (exemption) {
       for (const forbidden of ['/js/mandala.js', '/js/indra.js']) {
         if (html.includes(forbidden)) errors.push(`${label}:${r}: geometry-exempt page retains ${forbidden}`);
       }
@@ -82,11 +124,20 @@ function inspectHtml(files, base, label) {
     const styles = [...head.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/ig)]
       .map(match => ({ index: match.index, tag: match[0] }));
     const laterStyles = styles.filter(style => style.index > calmPos);
-    if (
-      calmPos >= 0
-      && laterStyles.some(style => !style.tag.includes('/css/audit45-localization.css'))
-    ) {
-      errors.push(`${label}:${r}: only Audit 45 language/font overrides may follow calm-ux.css`);
+    if (calmPos >= 0) {
+      const extras = laterStyles.filter(style => !/\bhref=["']\/css\/audit45-localization\.css(?:\?[^"']*)?["']/i.test(style.tag)
+        && !(approvedArtEntrances.has(r) && style.tag === typeZoom));
+      if (extras.length) {
+        const source = path.join(ROOT, r);
+        const renderedQuotation = label === 'public' && extras.length === 1
+          && extras[0].tag === epigraphSheet && fs.existsSync(source)
+          && withPageEpigraph(read(source), r) === html;
+        const exactTemplate = label === 'source' && Object.hasOwn(releaseTemplateDigests,r)
+          && createHash('sha256').update(html).digest('hex') === releaseTemplateDigests[r];
+        if (!(renderedQuotation || exactTemplate)) {
+          errors.push(`${label}:${r}: unauthorized stylesheet after calm-ux.css`);
+        }
+      }
     }
   }
 }

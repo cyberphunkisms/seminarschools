@@ -996,6 +996,36 @@ function generateMethodologyPages(seed) {
 }
 
 function escapeXml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+function authoredSitemapRoutes() {
+  const grammarRoot = SITE + '/grammarlogic/';
+  const grammarFamilies = ['pages', 'games', 'practice'];
+  const grammarPages = [];
+  function indexableSelfCanonical(relative) {
+    const html = read(relative);
+    const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1] || '';
+    if (!head) return null;
+    const tags = [...head.matchAll(/<meta\b[^>]*>/gi)].map(match=>match[0]);
+    const attr = (tag, key) => tag.match(new RegExp('(?:^|\\s)'+key+'\\s*=\\s*(["\'])(.*?)\\1','i'))?.[2] || '';
+    if (tags.some(tag => attr(tag,'http-equiv').toLowerCase()==='refresh'
+        || (/^(?:robots|googlebot)$/i.test(attr(tag,'name')) && /(?:^|[\s,])(?:noindex|none)(?:[\s,]|$)/i.test(attr(tag,'content'))))) return null;
+    const links=[...head.matchAll(/<link\b[^>]*>/gi)].map(match=>match[0]).filter(tag=>attr(tag,'rel').toLowerCase().split(/\s+/).includes('canonical'));
+    const expected=SITE+'/'+relative.replace(/\/index\.html$/, '/');
+    return links.length===1&&attr(links[0],'href')===expected ? expected : null;
+  }
+  for (const family of grammarFamilies) {
+    for (const item of fs.readdirSync(path.join(ROOT,'grammarlogic',family),{recursive:true,withFileTypes:true})) {
+      if (!item.isFile() || !item.name.endsWith('.html')) continue;
+      const relative=path.relative(ROOT,path.join(item.parentPath,item.name)).split(path.sep).join('/');
+      const url=indexableSelfCanonical(relative);
+      if (url) grammarPages.push(url);
+    }
+  }
+  const artPages=require('./lib/reviewed-ap-gallery.cjs').pages;
+  const artRoutes=artPages.map(indexableSelfCanonical).filter(Boolean);
+  const owns = url => grammarFamilies.some(family=>url.startsWith(grammarRoot+family+'/')) || artPages.some(file=>url===SITE+'/'+file.replace(/\/index\.html$/, '/'));
+  return {owns, grammarPages, artRoutes};
+}
+
 function generateSitemap(generated, previousManifest = {}) {
   const existing=read('sitemap.xml');
   const searchOwnedExisting=existing.replace(
@@ -1020,24 +1050,19 @@ function generateSitemap(generated, previousManifest = {}) {
     SITE+'/saul/hospitality/',
   ];
   const projectRoutes=require('./build-project-catalogue').sitemapRoutes();
-  const grammarRoot = SITE + '/grammarlogic/';
-  const grammarIndex = JSON.parse(read('grammarlogic/pages/index.json'));
-  const grammarPages = grammarIndex.documents.flatMap(({pages}) => [
-    grammarRoot + path.posix.dirname(pages[0].html) + '/index.html',
-    ...pages.map(page => grammarRoot + page.html),
-  ]);
+  const {owns, grammarPages, artRoutes}=authoredSitemapRoutes();
   const tabletDirectory=path.join(ROOT,'bookwormcard','tablet');
   const tabletRoutes=fs.existsSync(tabletDirectory)
     ? fs.readdirSync(tabletDirectory,{withFileTypes:true})
       .filter(entry=>entry.isFile()&&(entry.name==='index.html'||/^0[1-8]_[A-Za-z_]+\.html$/.test(entry.name)))
       .map(entry=>SITE+'/bookwormcard/tablet/'+(entry.name==='index.html'?'':entry.name))
     : [];
-  const keep=existingUrls.filter(u=> !u.startsWith(SITE+'/projects/') && !u.startsWith(grammarRoot+'pages/') && !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
+  const keep=existingUrls.filter(u=> !u.startsWith(SITE+'/projects/') && !owns(u) && !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
   const bilingualEvents=generated.events.flatMap(item=>[
     item.url,
     item.url.replace('/polymythseminars/events/','/polymythseminars/fr/events/'),
   ]);
-  const all=[...new Set([...keep, SITE+'/teacherresources/', SITE+'/polymythseminars/subscribe/', ...POLYMYTHCAL_DISCOVERY_ROUTES, ...MODULE_ROUTES, ...GAME_ROUTES, ...require('../data/recovered-project-routes.json').map(route=>SITE+route), ...projectRoutes, ...grammarPages, ...tabletRoutes, ...['guide','pdf','return','workshop'].map(route=>SITE+'/bookwormcard/'+route+'/'), ...generated.resources.map(x=>x.url), ...bilingualEvents, ...generated.methodology.map(x=>x.url)])].sort((a,b)=>a.localeCompare(b));
+  const all=[...new Set([...keep, SITE+'/teacherresources/', SITE+'/polymythseminars/subscribe/', ...POLYMYTHCAL_DISCOVERY_ROUTES, ...MODULE_ROUTES, ...artRoutes, ...GAME_ROUTES, ...require('../data/recovered-project-routes.json').map(route=>SITE+route), ...projectRoutes, ...grammarPages, ...tabletRoutes, ...['guide','pdf','return','workshop'].map(route=>SITE+'/bookwormcard/'+route+'/'), ...generated.resources.map(x=>x.url), ...bilingualEvents, ...generated.methodology.map(x=>x.url)])].sort((a,b)=>a.localeCompare(b));
   const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
   const contentDates=require('./sitemap-content-dates');
   const dateState=contentDates.load();
@@ -1154,4 +1179,4 @@ function main(){
   if(errors.length){errors.forEach(e=>console.error('FAIL '+e));process.exit(1);}
 }
 if(require.main===module) main();
-module.exports={resourceAccess,resourceEvidence,RESOURCE_LABEL_ALIASES,resourceTaxonomyLabel,resourceMeta,resourceAccessibleName,resourceDescription,resourceReviewSection,resourceRoute,relatedResourceLinks,visibleBreadcrumb,slug};
+module.exports={authoredSitemapRoutes,resourceAccess,resourceEvidence,RESOURCE_LABEL_ALIASES,resourceTaxonomyLabel,resourceMeta,resourceAccessibleName,resourceDescription,resourceReviewSection,resourceRoute,relatedResourceLinks,visibleBreadcrumb,slug};
