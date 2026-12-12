@@ -7,13 +7,13 @@
   <meta name="description" content="Study 1,050 artworks with artwork-specific lessons, including the 250 works required for AP Art History.">
   <title>AP Art History Gallery | Seminar Schools</title>
   <link rel="canonical" href="https://seminarschools.com/modules/aparthistory/gallery/">
-  <link rel="stylesheet" href="gallery.css?v=f90fd11bf680">
-  <script src="works.js?v=ce11bc664532" defer></script>
-  <script src="additional-works.js?v=01979240b71c" defer></script>
+  <link rel="stylesheet" href="gallery.css?v=5836bd04eb2c">
+  <script src="works.js?v=59af76e931cc" defer></script>
+  <script src="additional-works.js?v=0036b2d4f475" defer></script>
   <script src="learning.js?v=32af965148f2" defer></script>
   <script src="study-guides.js?v=3f958f8de83d" defer></script>
-  <script src="media-catalog.js?v=861ae7fa79c1" defer></script>
-  <script src="gallery.js?v=1b7f5cdf06ec" defer></script>
+  <script src="media-catalog.js?v=fb3c45fbe7a5" defer></script>
+  <script src="gallery.js?v=6590d3623f84" defer></script>
 <link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
 <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
 </head>
@@ -27,6 +27,7 @@
           <span class="select-wrap">
             <select id="reading-order">
               <option value="chronology">Chronological</option>
+              <option value="ap-date">AP 250 by date</option>
               <option value="ap">AP number</option>
               <option value="study">Top 20 first</option>
             </select>
@@ -46,7 +47,7 @@
         <p id="position" class="position" aria-live="polite">1 of 1,050</p>
         <button id="next" class="button button-primary" type="button">Next</button>
       </nav>
-      <p id="medium-scope" class="medium-scope" hidden><a id="medium-scope-link" href="media/"></a></p>
+      <p id="medium-scope" class="medium-scope" hidden><a id="medium-scope-link" href="media/"></a><button type="button" id="leave-medium" class="text-button">Show in full timeline</button></p>
 
       <figure class="artwork">
         <div class="stage-frame">
@@ -148,7 +149,7 @@
       <p>Open a work to see its AP number, visual notes and context. The titles below follow College Board order.</p>
     </div>
     <div id="ap-units" class="ap-units"></div>
-    <p class="date-order-note">Chronological order uses the beginning of each stated date range. Some dates are approximate.</p>
+    <p class="date-order-note">The timeline uses the start of the main creation period. For a replica or reconstruction, check the version named beside the title. Early, mid and late dates use thirds of a period. A date given only as “before” or “by” sorts at that limit. Ranges can overlap.</p>
   </section>
 
   <dialog id="browse-dialog" class="browse-dialog" aria-labelledby="browse-heading">
@@ -158,23 +159,32 @@
     </div>
     <div class="browse-controls">
       <label>
-        Search by title, artist or work number
+        Search by title, artist, date, medium or #
         <input id="browse-query" type="search" autocomplete="off" />
       </label>
       <label>
         Unit
         <span class="select-wrap">
-          <select id="browse-unit"><option value="">All works</option></select>
+          <select id="browse-unit"><option value="">All units</option></select>
         </span>
       </label>
-      <label class="browse-skill-filter">
+      <label>
+        Period
+        <span class="select-wrap">
+          <select id="browse-period"><option value="">All dates</option></select>
+        </span>
+      </label>
+      <label>
         Study skill
         <span class="select-wrap">
           <select id="browse-skill"><option value="">All study skills</option></select>
         </span>
       </label>
     </div>
-    <p id="results-count" class="results-count" aria-live="polite"></p>
+    <div class="results-line">
+      <p id="results-count" class="results-count" aria-live="polite"></p>
+      <button class="text-button" type="button" id="clear-filters">Clear filters</button>
+    </div>
     <ol id="browse-results" class="browse-results"></ol>
   </dialog>
 

@@ -32,18 +32,13 @@
   const apIds = apWorks.map(work => work.id);
   const requiredIds = new Set(apIds);
   const worksById = new Map(works.map(work => [work.id, work]));
-  const mediaTypes = new Map();
-  const mediaByWork = new Map();
-  for (const [slug, , label, ids] of (globalThis.AP_ART_HISTORY_MEDIA ?? [])) {
-    const type = {slug, label, ids};
-    mediaTypes.set(slug, type);
-    for (const id of ids) {
-      if (!mediaByWork.has(id)) mediaByWork.set(id, []);
-      mediaByWork.get(id).push(type);
-    }
-  }
+  const catalogue = globalThis.AP_GALLERY_INDEX;
+  const mediaTypes = catalogue?.bySlug ?? new Map();
+  const mediaByWork = catalogue?.byWork ?? new Map();
+  const browsePeriod = byId('browse-period');
   const modes = {
     chronology: expansion?.chronology ?? apIds,
+    'ap-date': (expansion?.chronology ?? apIds).filter(id => requiredIds.has(id)),
     ap: apIds,
     study: [...studyOrder, ...apIds.filter(id => !studyOrder.includes(id))]
   };
@@ -69,13 +64,19 @@
   const requestedMode = initialParams.get('order');
   const selectedMedium = mediaTypes.get(initialParams.get('medium'));
   if (selectedMedium) {
-    const ids = new Set(selectedMedium.ids);
-    modes.medium = modes.chronology.filter(id => ids.has(id));
+    modes.medium = selectedMedium.ids;
     orderControl.add(new Option('Selected medium', 'medium'));
+    if (selectedMedium.apIds.length) {
+      modes['medium-ap'] = selectedMedium.apIds;
+      orderControl.add(new Option('AP in this medium', 'medium-ap'));
+    }
   }
-  let mode = Object.hasOwn(modes, requestedMode) ? requestedMode : selectedMedium ? 'medium' : 'chronology';
-  let order = modes[mode];
+  const inMedium = () => mode === 'medium' || mode === 'medium-ap';
   const requestedID = Number(initialParams.get('work'));
+  let mode = Object.hasOwn(modes, requestedMode) ? requestedMode : selectedMedium ? 'medium' : 'chronology';
+  // A valid deep link to a work should never silently open a different work.
+  if (worksById.has(requestedID) && !modes[mode].includes(requestedID)) mode = 'chronology';
+  let order = modes[mode];
   let currentID = order.includes(requestedID) ? requestedID : order[0];
   let viewIndex = 0;
   let requestVersion = 0;
@@ -110,7 +111,7 @@
       url.searchParams.set('work', String(currentID));
       if (mode === 'chronology' || mode === 'medium') url.searchParams.delete('order');
       else url.searchParams.set('order', mode);
-      if (mode === 'medium') url.searchParams.set('medium', selectedMedium.slug);
+      if (inMedium()) url.searchParams.set('medium', selectedMedium.slug);
       else url.searchParams.delete('medium');
       if (url.hash === '#study-lesson' && !hasLesson(currentID)) url.hash = '';
       history.replaceState(null, '', url);
@@ -283,16 +284,16 @@
     setText('position', String(index + 1) + ' of ' + String(order.length));
     const unit = isRequired ? units[work.unit - 1] : null;
     setText('unit-name', unit ? 'Unit ' + work.unit + ' · ' + unit.title : work.institution);
-    setText('art-number', isRequired ? 'AP #' + work.id : equivalent ? 'Also AP #' + equivalent : 'Collection work');
+    setText('art-number', isRequired ? 'AP #' + work.id : equivalent ? 'Gallery #' + work.id + ' · Also AP #' + equivalent : 'Gallery #' + work.id);
     setText('art-title-text', work.title);
     setText('creator', work.creator);
     setText('art-date', work.date);
     setText('medium', work.medium);
     renderMediaLinks(work);
-    byId('medium-scope').hidden = mode !== 'medium';
-    if (mode === 'medium') {
+    byId('medium-scope').hidden = !inMedium();
+    if (inMedium()) {
       const link = byId('medium-scope-link');
-      link.href = mediumUrl(selectedMedium.slug);
+      link.href = mediumUrl(selectedMedium.slug) + (mode === 'medium-ap' ? '&ap=1' : '') + '#work-' + currentID;
       link.textContent = selectedMedium.label;
     }
     for (const [id, value] of [['culture', work.culture], ['period', work.period]]) {
@@ -321,7 +322,7 @@
     const items = (mediaByWork.get(work.id) ?? []).map(({slug, label}) => {
       const item = document.createElement('li');
       const anchor = document.createElement('a');
-      anchor.href = mediumUrl(slug);
+      anchor.href = mediumUrl(slug) + '#work-' + work.id;
       anchor.textContent = label;
       item.append(anchor);
       return item;
@@ -395,9 +396,16 @@
     panY = 0;
     paintTransform();
 
-    setText('view-label', view.label);
-    if (view.label.toLowerCase() === work.title.toLowerCase()) appendDate(byId('view-label'), work.date);
-    setText('image-credit', view.credit === view.label ? '' : view.credit);
+    const single = work.views.length === 1;
+    const caption = single ? work.title : view.label;
+    setText('view-label', caption);
+    if (single || caption.toLowerCase() === work.title.toLowerCase()) appendDate(byId('view-label'), work.date);
+    let credit = view.credit || '';
+    if (credit === caption) credit = '';
+    else if (credit.startsWith(caption) && credit.slice(caption.length).trim().startsWith('©')) {
+      credit = credit.slice(caption.length).trim();
+    }
+    setText('image-credit', credit);
     const sourceImage = byId('open-image');
     sourceImage.href = view.url;
     sourceImage.hidden = false;
@@ -580,38 +588,67 @@
     renderNoteVisibility(currentWork());
   });
 
-  orderControl.addEventListener('change', () => {
-    mode = orderControl.value;
+  function resetFilters() {
+    browsePeriod.value = browseQuery.value = browseSkill.value = browseUnit.value = '';
+  }
+  function chooseOrder(value) {
+    mode = value;
     order = modes[mode];
-    currentID = order[0];
-    viewIndex = 0;
+    resetFilters();
+    if (mode === 'ap' || mode === 'study' || !order.includes(currentID)) {
+      currentID = order[0];
+      viewIndex = 0;
+    }
     renderWork();
+  }
+  orderControl.addEventListener('change', () => chooseOrder(orderControl.value));
+  byId('leave-medium').addEventListener('click', () => {
+    chooseOrder('chronology');
+    orderControl.focus({preventScroll:true});
   });
 
-  function normalise(value) {
-    return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
-  }
+  const normalise = catalogue?.normalise ?? (s => s.toLowerCase().trim());
+  const searchIndex = new Map(works.map(work => {
+    const media = mediaByWork.get(work.id)?.map(type => type.text).join(' ');
+    return [work.id, normalise([work.title, work.creator, work.date, work.medium, media,
+      units[work.unit - 1]?.title, work.culture, work.institution, work.group].join(' '))];
+  }));
 
   function showMatches() {
-    const query = normalise(browseQuery.value);
-    const exactID = query.match(/^(?:(ap|gallery)\s*)?#?\s*0*(\d+)$/i);
+    const raw = browseQuery.value.trim();
+    const query = normalise(raw);
+    const exactID = raw.match(/^(?:(ap|gallery)\s*)?#\s*0*(\d+)$/i)
+      ?? raw.match(/^(ap|gallery)\s*0*(\d+)$/i);
+    const bareNumber = /^\d+$/.test(query) ? Number(query) : null;
+    const namedMedium = catalogue?.exact.get(query);
+    const period = browsePeriod.value;
     const unitFilter = Number(browseUnit.value) || null;
     const skillFilter = Number(browseSkill.value) || null;
     const words = query.split(/\s+/).filter(Boolean);
+    const isYear = /^(?:\d{1,3},)?\d{1,5}\s*(bce|ce)$/i.exec(raw);
     const matches = order.map(id => worksById.get(id)).filter(work => {
+      if (period && String(catalogue?.periodById.get(work.id)) !== period) return false;
       if (unitFilter && work.unit !== unitFilter) return false;
       if (skillFilter && lessonSkill(work.id) !== skillFilter) return false;
       if (exactID) {
         const isRequired = requiredIds.has(work.id);
-        if ((exactID[1] === 'ap' && !isRequired) || (exactID[1] === 'gallery' && isRequired)) return false;
+        if ((exactID[1]?.toLowerCase() === 'ap' && !isRequired) || (exactID[1]?.toLowerCase() === 'gallery' && isRequired)) return false;
         return work.id === Number(exactID[2]);
       }
-      const unit = units[work.unit - 1];
-      const media = mediaByWork.get(work.id)?.map(type => type.label).join(' ');
-      const index = normalise([work.title, work.creator, work.date, work.medium, media, unit?.title, work.culture, work.institution, work.group].join(' '));
-      return words.every(word => index.includes(word));
+      if (namedMedium) return namedMedium.ids.includes(work.id);
+      if (isYear) {
+        const year = parseInt(raw.replace(/,/g, ''),10);
+        return expansion?.sortYears[work.id] === (isYear[1].toLowerCase() === 'bce' ? -year : year);
+      }
+      if (bareNumber !== null) {
+        return work.id === bareNumber || normalise(work.date).split(' ').includes(query);
+      }
+      const index = searchIndex.get(work.id);
+      return words.every(word => /^\d+$|^bce$|^ce$/.test(word)
+        ? index.split(' ').includes(word) : index.includes(word));
     });
 
+    byId('clear-filters').disabled = !(raw || period || unitFilter || skillFilter);
     const entries = document.createDocumentFragment();
     setText('results-count', matches.length ? matches.length + (matches.length === 1 ? ' work' : ' works') : 'No works found.');
 
@@ -627,11 +664,11 @@
       button.className = 'browse-item';
       if (work.id === currentID) button.setAttribute('aria-current', 'true');
       number.className = 'browse-id';
-      number.textContent = work.unit ? '#' + work.id : 'Gallery #' + work.id;
+      number.textContent = work.unit ? 'AP #' + work.id : 'Gallery #' + work.id;
       content.className = 'browse-text';
       title.textContent = work.title;
       appendDate(title, work.date);
-      attribution.textContent = work.creator;
+      attribution.textContent = [work.creator, work.medium].filter(Boolean).join(' · ');
       content.append(title, attribution);
       button.append(number, content);
       button.addEventListener('click', () => {
@@ -669,6 +706,7 @@
           if (!order.includes(work.id)) {
             mode = 'chronology';
             order = modes.chronology;
+            resetFilters();
           }
           changeWork(work.id);
           previous.closest('nav').scrollIntoView({block: 'nearest'});
@@ -697,12 +735,23 @@
   }
 
   byId('browse-button').addEventListener('click', () => {
+    const priorPeriod = browsePeriod.value;
+    catalogue?.periodOptions(browsePeriod, order, 'All dates');
+    browsePeriod.value = priorPeriod;
+    setText('browse-heading', inMedium() ? (mode === 'medium-ap' ? 'AP · ' : '') + selectedMedium.label :
+      mode === 'chronology' ? 'Browse works' : mode === 'study' ? 'AP 250 · Top 20 first' : mode === 'ap-date' ? 'AP 250 by date' : 'AP 250 by number');
     showMatches();
     browseDialog.showModal();
     browseQuery.focus();
   });
   byId('close-browser').addEventListener('click', () => browseDialog.close());
   browseQuery.addEventListener('input', showMatches);
+  browsePeriod.addEventListener('change', showMatches);
+  byId('clear-filters').addEventListener('click', () => {
+    resetFilters();
+    showMatches();
+    browseQuery.focus();
+  });
   browseUnit.addEventListener('change', showMatches);
   browseSkill.addEventListener('change', showMatches);
 

@@ -4400,7 +4400,7 @@ globalThis.AP_ART_HISTORY = {
       "id": 129,
       "title": "The Kiss",
       "creator": "Constantin Brancusi",
-      "date": "Original 1907 to 1908. AP image shows the 1916 version.",
+      "date": "1916 version shown. Original design from 1907 to 1908.",
       "medium": "Limestone",
       "visual": "The embracing figures stay close to the shape of a single block. Their joined arms make continuous bands and the adjoining eyes nearly form one circle.",
       "context": "Brancusi returned to the subject in several versions. His direct carving retains the shape of the stone and uses the shared volume to convey the closeness of the embrace.",
@@ -4883,7 +4883,7 @@ globalThis.AP_ART_HISTORY = {
       "id": 144,
       "title": "Fountain (second version)",
       "creator": "Marcel Duchamp",
-      "date": "1917 original. AP version dated 1950.",
+      "date": "1950, second version of the 1917 original",
       "medium": "Glazed sanitary porcelain with black paint",
       "visual": "A manufactured urinal is rotated out of its usual position and bears the signature “R. Mutt.” Its orientation exposes forms that are easy to overlook in ordinary use.",
       "context": "The submitted original was kept out of the 1917 Society of Independent Artists exhibition. As a readymade, the work turns attention to selection, naming and who decides what enters an exhibition.",
@@ -4980,7 +4980,7 @@ globalThis.AP_ART_HISTORY = {
       "title": "Marilyn Diptych",
       "creator": "Andy Warhol",
       "date": "1962",
-      "medium": "Paint and silkscreen ink on canvas",
+      "medium": "Acrylic paint and silkscreen ink on canvas",
       "visual": "The same publicity portrait repeats across both panels. Bright colour marks the left half, while faint and uneven black impressions occupy the right.",
       "context": "Warhol made the work after Monroe’s death. Repetition turns one photograph into a mass-media image, while the dark and disappearing impressions make the celebrity’s absence perceptible.",
       "unit": 4,
@@ -5703,7 +5703,7 @@ globalThis.AP_ART_HISTORY = {
       "id": 168,
       "title": "Great Mosque of Djenné",
       "creator": "Djenné, Mali",
-      "date": "Earlier mosque founded about 1200 CE. Present building constructed 1906 to 1907.",
+      "date": "Present mosque built in 1906 to 1907. Earlier mosque founded about 1200 CE.",
       "medium": "Adobe and timber",
       "visual": "The mosque’s earthen towers and walls are pierced by projecting wooden beams called toron. These beams also give workers a foothold during replastering.",
       "context": "The mosque is a centre of congregational worship. Repeated communal maintenance renews its earthen surface and makes building care a shared civic practice.",
@@ -6221,7 +6221,7 @@ globalThis.AP_ART_HISTORY = {
       "id": 183,
       "title": "The Kaaba",
       "creator": "Mecca, Saudi Arabia",
-      "date": "Pre-Islamic origins, rededicated in the 7th century, rebuilt in later periods",
+      "date": "Pre-Islamic origins, rededicated in the 7th century CE, rebuilt in later periods",
       "medium": "Stone masonry and embroidered silk covering",
       "visual": "A nearly cubic stone building is covered by the black kiswah, a textile with bands of embroidered Arabic calligraphy.",
       "context": "Muslims face the Kaaba in prayer. During the Hajj, pilgrims circle it as part of the pilgrimage rites.",
@@ -7278,8 +7278,8 @@ globalThis.AP_ART_HISTORY = {
       "views": [
         {
           "url": "https://digital-art-archive.vercel.app/art/unit8/211.jpg",
-          "label": "Kanagawa oki nami uraImage",
-          "credit": "Kanagawa oki nami uraImage © The Metropolitan Museum of Art/Image Source © Art Resource, NY"
+          "label": "Kanagawa oki nami ura",
+          "credit": "Kanagawa oki nami ura © The Metropolitan Museum of Art/Image Source © Art Resource, NY"
         }
       ],
       "sources": [

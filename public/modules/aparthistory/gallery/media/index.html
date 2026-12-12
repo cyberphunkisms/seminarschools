@@ -7,11 +7,11 @@
   <meta name="description" content="Browse the AP Art History Gallery by material and technique, with dates for every artwork.">
   <title>Browse by medium | AP Art History Gallery</title>
   <link rel="canonical" href="https://seminarschools.com/modules/aparthistory/gallery/media/">
-  <link rel="stylesheet" href="../gallery.css?v=f90fd11bf680">
-  <script src="../works.js?v=ce11bc664532" defer></script>
-  <script src="../additional-works.js?v=01979240b71c" defer></script>
-  <script src="../media-catalog.js?v=861ae7fa79c1" defer></script>
-  <script src="browse-media.js?v=83f1d1948145" defer></script>
+  <link rel="stylesheet" href="../gallery.css?v=5836bd04eb2c">
+  <script src="../works.js?v=59af76e931cc" defer></script>
+  <script src="../additional-works.js?v=0036b2d4f475" defer></script>
+  <script src="../media-catalog.js?v=fb3c45fbe7a5" defer></script>
+  <script src="browse-media.js?v=1ac11a3fd8ff" defer></script>
   <link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
   <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
 <link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>
@@ -21,7 +21,7 @@
     <div class="shell masthead-inner">
       <p class="medium-brand"><a href="../">AP Art History Gallery</a></p>
       <nav class="header-actions" aria-label="Gallery navigation">
-        <a class="button" href="../">All artworks</a>
+        <a class="button" id="all-works" href="../">All artworks</a>
         <a id="all-media" class="button" href="./" hidden>All media</a>
       </nav>
     </div>
@@ -32,11 +32,23 @@
       <h1 id="medium-heading">Browse by medium</h1>
       <p id="medium-count" class="medium-count" role="status"></p>
     </header>
+    <p id="medium-error" role="status" hidden></p>
+    <nav class="medium-actions" aria-label="Filter artworks">
+      <a class="button" id="medium-parent" hidden></a>
+      <a class="button" id="medium-ap"></a>
+      <label id="jump-label" hidden>Jump to
+        <select id="jump-period" aria-label="Jump to a period"></select>
+      </label>
+    </nav>
+    <details id="date-guide" class="date-guide" hidden><summary>How dates are ordered</summary><p>The timeline uses the start of the main creation period. For a replica or reconstruction, check the version named beside the title. Early, mid and late dates use thirds of a period. A date given only as “before” or “by” sorts at that limit. Ranges can overlap.</p></details>
     <section id="medium-directory" aria-label="Media types" hidden>
+      <div class="medium-filters">
       <label class="medium-search">
         Find a medium
-        <input id="medium-filter" type="search" autocomplete="off">
+        <input id="medium-filter" type="search" placeholder="Try woodblock, wax or ink on silk" autocomplete="off">
       </label>
+      <select id="family-jump" aria-label="Jump to a media group"></select>
+      </div>
       <p id="medium-empty" hidden>No media match this search.</p>
       <div id="medium-groups"></div>
     </section>
