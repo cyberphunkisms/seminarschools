@@ -32,6 +32,16 @@
   const apIds = apWorks.map(work => work.id);
   const requiredIds = new Set(apIds);
   const worksById = new Map(works.map(work => [work.id, work]));
+  const mediaTypes = new Map();
+  const mediaByWork = new Map();
+  for (const [slug, , label, ids] of (globalThis.AP_ART_HISTORY_MEDIA ?? [])) {
+    const type = {slug, label, ids};
+    mediaTypes.set(slug, type);
+    for (const id of ids) {
+      if (!mediaByWork.has(id)) mediaByWork.set(id, []);
+      mediaByWork.get(id).push(type);
+    }
+  }
   const modes = {
     chronology: expansion?.chronology ?? apIds,
     ap: apIds,
@@ -57,7 +67,13 @@
 
   const initialParams = new URLSearchParams(location.search);
   const requestedMode = initialParams.get('order');
-  let mode = Object.hasOwn(modes, requestedMode) ? requestedMode : 'chronology';
+  const selectedMedium = mediaTypes.get(initialParams.get('medium'));
+  if (selectedMedium) {
+    const ids = new Set(selectedMedium.ids);
+    modes.medium = modes.chronology.filter(id => ids.has(id));
+    orderControl.add(new Option('Selected medium', 'medium'));
+  }
+  let mode = Object.hasOwn(modes, requestedMode) ? requestedMode : selectedMedium ? 'medium' : 'chronology';
   let order = modes[mode];
   const requestedID = Number(initialParams.get('work'));
   let currentID = order.includes(requestedID) ? requestedID : order[0];
@@ -77,12 +93,25 @@
     byId(id).textContent = value;
   }
 
+  function appendDate(element, date) {
+    const value = document.createElement('span');
+    value.className = 'work-date';
+    value.textContent = date;
+    element.append(' ', value);
+  }
+
+  function mediumUrl(slug) {
+    return 'media/?type=' + encodeURIComponent(slug);
+  }
+
   function syncUrl() {
     try {
       const url = new URL(location.href);
       url.searchParams.set('work', String(currentID));
-      if (mode === 'chronology') url.searchParams.delete('order');
+      if (mode === 'chronology' || mode === 'medium') url.searchParams.delete('order');
       else url.searchParams.set('order', mode);
+      if (mode === 'medium') url.searchParams.set('medium', selectedMedium.slug);
+      else url.searchParams.delete('medium');
       if (url.hash === '#study-lesson' && !hasLesson(currentID)) url.hash = '';
       history.replaceState(null, '', url);
     } catch {
@@ -155,7 +184,9 @@
       photo.referrerPolicy = 'no-referrer';
       photo.src = url;
       photo.addEventListener('error', () => photo.remove(), {once: true});
-      caption.append(safeExternalAnchor(url, reference.label));
+      const link = safeExternalAnchor(url, reference.label);
+      if (reference.work || reference.label.toLowerCase() === other.title.toLowerCase()) appendDate(link, other.date);
+      caption.append(link);
       if (credit && credit !== view?.label) {
         const attribution = document.createElement('small');
         attribution.textContent = credit;
@@ -253,10 +284,17 @@
     const unit = isRequired ? units[work.unit - 1] : null;
     setText('unit-name', unit ? 'Unit ' + work.unit + ' · ' + unit.title : work.institution);
     setText('art-number', isRequired ? 'AP #' + work.id : equivalent ? 'Also AP #' + equivalent : 'Collection work');
-    setText('art-title', work.title);
+    setText('art-title-text', work.title);
     setText('creator', work.creator);
     setText('art-date', work.date);
     setText('medium', work.medium);
+    renderMediaLinks(work);
+    byId('medium-scope').hidden = mode !== 'medium';
+    if (mode === 'medium') {
+      const link = byId('medium-scope-link');
+      link.href = mediumUrl(selectedMedium.slug);
+      link.textContent = selectedMedium.label;
+    }
     for (const [id, value] of [['culture', work.culture], ['period', work.period]]) {
       byId('work-' + id + '-row').hidden = !value;
       setText('work-' + id, value ?? '');
@@ -269,13 +307,26 @@
       setText('priority-text', work.priority.note);
     }
 
-    document.title = work.title + ' | AP Art History Gallery';
+    document.title = work.title + ' (' + work.date + ') | AP Art History Gallery';
     renderLesson(work);
     renderNoteVisibility(work);
     renderSources(work);
     renderViewChoices(work);
     loadView(work);
     syncUrl();
+  }
+
+  function renderMediaLinks(work) {
+    const list = byId('art-media-links');
+    const items = (mediaByWork.get(work.id) ?? []).map(({slug, label}) => {
+      const item = document.createElement('li');
+      const anchor = document.createElement('a');
+      anchor.href = mediumUrl(slug);
+      anchor.textContent = label;
+      item.append(anchor);
+      return item;
+    });
+    list.replaceChildren(...items);
   }
 
   function changeWork(id) {
@@ -345,6 +396,7 @@
     paintTransform();
 
     setText('view-label', view.label);
+    if (view.label.toLowerCase() === work.title.toLowerCase()) appendDate(byId('view-label'), work.date);
     setText('image-credit', view.credit === view.label ? '' : view.credit);
     const sourceImage = byId('open-image');
     sourceImage.href = view.url;
@@ -555,7 +607,8 @@
         return work.id === Number(exactID[2]);
       }
       const unit = units[work.unit - 1];
-      const index = normalise([work.title, work.creator, work.date, work.medium, unit?.title, work.culture, work.institution, work.group].join(' '));
+      const media = mediaByWork.get(work.id)?.map(type => type.label).join(' ');
+      const index = normalise([work.title, work.creator, work.date, work.medium, media, unit?.title, work.culture, work.institution, work.group].join(' '));
       return words.every(word => index.includes(word));
     });
 
@@ -577,7 +630,8 @@
       number.textContent = work.unit ? '#' + work.id : 'Gallery #' + work.id;
       content.className = 'browse-text';
       title.textContent = work.title;
-      attribution.textContent = work.creator + ' · ' + work.date;
+      appendDate(title, work.date);
+      attribution.textContent = work.creator;
       content.append(title, attribution);
       button.append(number, content);
       button.addEventListener('click', () => {
@@ -608,9 +662,14 @@
         const link = document.createElement('a');
         link.href = '?work=' + work.id;
         link.textContent = '#' + work.id + ' ' + work.title;
+        appendDate(link, work.date);
         link.addEventListener('click', event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
+          if (!order.includes(work.id)) {
+            mode = 'chronology';
+            order = modes.chronology;
+          }
           changeWork(work.id);
           previous.closest('nav').scrollIntoView({block: 'nearest'});
           (previous.disabled ? next : previous).focus({preventScroll: true});

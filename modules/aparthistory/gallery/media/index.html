@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <script src="/js/theme-init.js?v=20260723-steady"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse the AP Art History Gallery by material and technique, with dates for every artwork.">
+  <title>Browse by medium | AP Art History Gallery</title>
+  <link rel="canonical" href="https://seminarschools.com/modules/aparthistory/gallery/media/">
+  <link rel="stylesheet" href="../gallery.css?v=f90fd11bf680">
+  <script src="../works.js?v=ce11bc664532" defer></script>
+  <script src="../additional-works.js?v=01979240b71c" defer></script>
+  <script src="../media-catalog.js?v=861ae7fa79c1" defer></script>
+  <script src="browse-media.js?v=83f1d1948145" defer></script>
+  <link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
+  <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
+</head>
+<body data-route-type="resource-catalog" data-geometry="indra-web" data-indra-intensity="0.135" data-indra-fade-source="route-register" data-geometry-role="relation movement" data-geometry-key="/modules/aparthistory/gallery/media/" data-geometry-seed="cf3c2acd629449c7" data-geometry-register="standard" data-geometry-profile="dual-field" data-geometry-motion-preset="overview" data-front-facing="general-audience">
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <p class="medium-brand"><a href="../">AP Art History Gallery</a></p>
+      <nav class="header-actions" aria-label="Gallery navigation">
+        <a class="button" href="../">All artworks</a>
+        <a id="all-media" class="button" href="./" hidden>All media</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell medium-page">
+    <header class="medium-heading">
+      <h1 id="medium-heading">Browse by medium</h1>
+      <p id="medium-count" class="medium-count" role="status"></p>
+    </header>
+    <section id="medium-directory" aria-label="Media types" hidden>
+      <label class="medium-search">
+        Find a medium
+        <input id="medium-filter" type="search" autocomplete="off">
+      </label>
+      <p id="medium-empty" hidden>No media match this search.</p>
+      <div id="medium-groups"></div>
+    </section>
+    <ol id="medium-artworks" class="medium-artworks" aria-label="Artworks in chronological order" hidden></ol>
+    <noscript><p>Enable JavaScript to browse artwork by medium.</p></noscript>
+  </main>
+
+  <footer class="shell gallery-colophon">
+    <a href="../">AP Art History Gallery</a>
+    <a href="/modules/art/">Art lessons</a>
+    <a href="/">Seminar Schools</a>
+  </footer>
+  <script src="/js/mandala.js?v=sha256-89805d143332" defer></script>
+  <script src="/js/indra.js?v=sha256-89805d143332" defer></script>
+</body>
+</html>

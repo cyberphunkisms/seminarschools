@@ -7,12 +7,13 @@
   <meta name="description" content="Study 1,050 artworks with artwork-specific lessons, including the 250 works required for AP Art History.">
   <title>AP Art History Gallery | Seminar Schools</title>
   <link rel="canonical" href="https://seminarschools.com/modules/aparthistory/gallery/">
-  <link rel="stylesheet" href="gallery.css?v=e7c447c7dace">
+  <link rel="stylesheet" href="gallery.css?v=f90fd11bf680">
   <script src="works.js?v=ce11bc664532" defer></script>
   <script src="additional-works.js?v=01979240b71c" defer></script>
   <script src="learning.js?v=32af965148f2" defer></script>
   <script src="study-guides.js?v=3f958f8de83d" defer></script>
-  <script src="gallery.js?v=5ba61fa6fb2e" defer></script>
+  <script src="media-catalog.js?v=861ae7fa79c1" defer></script>
+  <script src="gallery.js?v=1b7f5cdf06ec" defer></script>
 <link rel="stylesheet" href="/css/alive.css?v=sha256-89805d143332">
 <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
 </head>
@@ -32,6 +33,7 @@
           </span>
         </div>
         <a class="button memory-link" href="#memorize">AP 250</a>
+        <a class="button" href="media/">Browse by medium</a>
         <button id="browse-button" class="button" type="button">Browse works</button>
       </div>
     </div>
@@ -44,6 +46,7 @@
         <p id="position" class="position" aria-live="polite">1 of 1,050</p>
         <button id="next" class="button button-primary" type="button">Next</button>
       </nav>
+      <p id="medium-scope" class="medium-scope" hidden><a id="medium-scope-link" href="media/"></a></p>
 
       <figure class="artwork">
         <div class="stage-frame">
@@ -73,11 +76,10 @@
         <p id="unit-name" class="unit-name"></p>
         <span id="art-number" class="art-number"></span>
       </div>
-      <h2 id="art-title">Loading the gallery…</h2>
+      <h2 id="art-title"><span id="art-title-text">Loading the gallery…</span> <span id="art-date" class="work-date"></span></h2>
       <dl class="identifiers">
         <div><dt>Maker or culture</dt><dd id="creator"></dd></div>
-        <div><dt>Date</dt><dd id="art-date"></dd></div>
-        <div><dt>Medium</dt><dd id="medium"></dd></div>
+        <div><dt>Medium</dt><dd><span id="medium"></span><ul class="art-media-links" id="art-media-links" aria-label="Browse works in these media"></ul></dd></div>
         <div hidden id="work-culture-row"><dt>Culture or place</dt><dd id="work-culture"></dd></div>
         <div hidden id="work-period-row"><dt>Period</dt><dd id="work-period"></dd></div>
       </dl>
