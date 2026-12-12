@@ -3,7 +3,7 @@
 
 [build]
   # Verify the exact prebuilt files and their rendered QR codes before publish.
-  command = "node scripts/restore-upload-source.cjs && node scripts/verify-prebuilt-site.cjs && node scripts/prepare-protected-learning.mjs && python3 -m pip install --disable-pip-version-check -r scripts/requirements-pdf-qr.txt -r scripts/requirements-teaching.txt && node scripts/release-teaching.cjs && node scripts/publish-books.cjs && node scripts/verify-home-map.js --projects-only && python3 release/december/publish.py && npm run verify:qr-all"
+  command = "node scripts/restore-upload-source.cjs && node scripts/verify-prebuilt-site.cjs && node scripts/prepare-protected-learning.mjs && python3 -m pip install --disable-pip-version-check -r scripts/requirements-pdf-qr.txt -r scripts/requirements-teaching.txt && node scripts/release-teaching.cjs && node scripts/publish-books.cjs && node scripts/verify-home-map.js --projects-only && python3 release/december/publish.py && npm run verify:qr-all && python3 release/december/workbooks.py"
   publish = "public"
   # Credit conservation (June 6 2026): skip the build entirely when a push
   # touches only workflow metadata, historical snapshots, scrape summaries,
