@@ -1,0 +1,94 @@
+/* A low closing landscape. The quotation and the citation stay selectable. */
+body.home figure.page-epigraph[data-page-epigraph="examination"] {
+  position:relative;
+  isolation:isolate;
+  scroll-margin-top:8rem;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  inline-size:var(--orbit-width,min(87rem,91%));
+  min-block-size:clamp(18rem,29vw,29rem);
+  margin:clamp(2rem,4vw,4rem) auto 0;
+  padding:clamp(1.5rem,5vw,5rem);
+  border:0;
+  background:#17251f;
+  color:#fff9ee;
+  text-align:start;
+  text-shadow:0 1px 4px #0c161baa;
+}
+body.home .page-epigraph .shore, body.home .page-epigraph::before {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  z-index:-2;
+  display:block;
+  object-fit:cover;
+  object-position:55% 85%;
+  pointer-events:none;
+}
+body.home .page-epigraph::before {
+  content:"";
+  z-index:-1;
+  background:linear-gradient(90deg,rgba(9,22,21,.86) 0%,rgba(9,22,21,.72) 48%,rgba(9,22,21,.04) 69%);
+}
+body.home .page-epigraph blockquote {
+  margin:0 0 1.1rem;
+  max-inline-size:min(48%,21ch);
+  font:400 italic clamp(1.6rem,2.92vw,2.95rem)/1.17 var(--serif, Georgia, serif);
+  text-wrap:balance;
+  letter-spacing:-.02em;
+  color:inherit;
+}
+body.home .page-epigraph figcaption { font:400 .9rem/1.5 var(--sans, sans-serif); max-inline-size:49%; color:inherit; }
+body.home .page-epigraph a, body.home .page-epigraph a:visited { color:inherit; }
+body.home .page-epigraph a:hover { text-decoration-thickness:2px; }
+@media(max-width:45rem) {
+  body.home figure.page-epigraph[data-page-epigraph="examination"] {
+    inline-size:calc(100% - 1.6rem); justify-content:flex-start;
+    min-block-size:clamp(22rem,88vw,28rem); padding:1.6rem 1.35rem 12rem;
+  }
+  body.home .page-epigraph .shore { object-position:63% 80%; }
+  body.home .page-epigraph::before { background:linear-gradient(180deg,rgba(9,22,21,.86),rgba(9,22,21,.72) 49%,rgba(9,22,21,.04) 65%); }
+  body.home .page-epigraph blockquote {max-inline-size:22ch; margin-bottom:.7rem;}
+  body.home .page-epigraph figcaption {max-inline-size:100%;font-size:.83rem;}
+}
+#travel-photos { margin-top:2rem; padding-top:1.4rem; border-top:1px solid var(--rule); scroll-margin-top:8rem; }
+#travel-photos .travel-strip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.875rem,1.7vw,2rem);}
+#travel-photos .travel-strip a {min-width:0; text-decoration:none; color:inherit; border:0; cursor:zoom-in;}
+#travel-photos .travel-strip img { display:block; width:100%; height:auto; aspect-ratio:1672/941; object-fit:cover; }
+#travel-photos .travel-strip span {
+  display:flex; align-items:baseline; justify-content:space-between; gap:.4rem;
+  padding-top:.55rem; font:500 clamp(1.05rem,1.55vw,1.35rem)/1.3 var(--serif,Georgia,serif);
+}
+#travel-photos .travel-strip span::after {content:"↗"; font:400 .9rem/1 var(--sans,sans-serif); color:var(--accent);}
+#travel-photos .travel-strip a:hover span {text-decoration:underline;text-underline-offset:.24em;}
+#travel-photos :is(a,button):focus-visible {outline:2px solid currentColor;outline-offset:4px;}
+#travel-photos dialog:not([open]) {display:none;}
+#travel-photos dialog {
+  background:#101916; color:#fff9ee; border:0; padding:0; margin:auto;
+  width:min(94vw,90rem,145vh); max-height:96dvh; max-width:none; overflow:auto;
+}
+#travel-photos dialog::backdrop {background:rgba(5,11,10,.89);}
+#travel-photos dialog img {display:block; width:100%; height:auto; max-height:calc(96dvh - 8rem);object-fit:contain;}
+#travel-photos .travel-bar {display:flex; align-items:center; padding:.65rem 1rem; gap:.55rem;}
+#travel-photos .travel-bar strong {margin-inline-end:auto; font:500 1.28rem/1.25 var(--serif,Georgia,serif);}
+#travel-photos .travel-bar button {
+  background:transparent; color:inherit; flex:0 0 44px; height:44px; padding:0; border:1px solid #ffffff66;
+  border-radius:50%; font:400 1.38rem/1 system-ui;cursor:pointer;
+}
+#travel-photos .travel-bar button:hover {background:#ffffff24;}
+#travel-photos:dir(rtl) button:not([data-close]) { transform:scaleX(-1); }
+#travel-photos dialog small {display:block; padding:.7rem 1rem; font:400 .8rem/1.3 var(--sans,sans-serif); }
+html:has(#travel-photos dialog[open]) {overflow:hidden;}
+@media(max-width:46rem) {
+  #travel-photos .travel-strip {grid-template-columns:minmax(0,1fr); gap:1.4rem;}
+  #travel-photos .travel-bar {flex-wrap:wrap; padding:.7rem;gap:.5rem;}
+  #travel-photos .travel-bar strong {font-size:1.1rem;}
+}
+@media(forced-colors:active) {
+  body.home .page-epigraph .shore,body.home .page-epigraph::before {display:none;}
+  body.home figure.page-epigraph[data-page-epigraph="examination"] { text-shadow:none; color:CanvasText;}
+}
