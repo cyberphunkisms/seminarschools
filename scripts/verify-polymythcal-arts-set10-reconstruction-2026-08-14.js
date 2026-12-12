@@ -46,9 +46,8 @@ for(const e of batch){
  assert(typeof e.arts_occurrence_role==='string'&&e.arts_occurrence_role,`${e.id}: arts occurrence role missing`);
  assert(typeof e.arts_access_status==='string'&&e.arts_access_status,`${e.id}: arts access missing`);
  assert(e.set10_classified_at,`${e.id}: Set 10 classification timestamp missing`);
- assert(cById.has(e.id),`${e.id}: absent from consolidated corpus`);
- assert(pById.has(e.id),`${e.id}: absent from public corpus`);
 }
+require('./lib/verify-reviewed-polymythcal-ids')(root, batch, consolidated, publicEvents);
 const requiredForms=['theatre-performance','dance-performance','music-performance','opera-orchestral','exhibition','festival','public-art-site-specific','artist-curator-program','screening-film-festival','talkback-discussion','multidisciplinary-performance'];
 for(const form of requiredForms) assert(batch.some(e=>e.arts_event_forms.includes(form)),`Set 10 form absent: ${form}`);
 for(const role of ['parent','child','run','single-occurrence']) assert(batch.some(e=>e.arts_occurrence_role===role),`Set 10 occurrence role absent: ${role}`);

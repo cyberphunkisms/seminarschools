@@ -76,6 +76,7 @@ const PUBLIC_DIRS = [
   'writinggrads', 'writingjuniors', 'writingkids', 'writingteens'
 ];
 const ROOT_PUBLIC_FILES = [
+  ...require('./lib/reviewed-ap-gallery.cjs').verify(ROOT),
   '404.html', 'index.html', '_headers', '_redirects', 'robots.txt', 'sitemap.xml',
   'manifest.json', 'llms.txt', 'polymyth-file-map.txt', 'favicon.ico',
   'favicon.svg', 'apple-touch-icon.png', 'og-image.png', 'pwa-192.png',

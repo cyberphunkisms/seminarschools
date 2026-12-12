@@ -17,7 +17,7 @@ const VERSION = '20260725-audit43';
 const STYLE_LINK = `<link rel="stylesheet" href="/css/audit43-approved.css?v=${VERSION}">`;
 const READER_SCRIPT = `<script src="/js/audit43-reader.js?v=${VERSION}"></script>`;
 const PUBLIC_ROOTS = [
-  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bbinvite', 'bookwormcard', 'campaigns',
+  '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bookwormcard', 'campaigns',
   'cfps', 'fellowships', 'florilegium', 'humanities', 'lectures', 'leizu',
   'about', 'main', 'marginalia', 'nutrition', 'ohm-dome', 'philosophy',
   'polymyth', 'polymythcal', 'polymythseminars', 'reviews', 'saul', 'seminars',

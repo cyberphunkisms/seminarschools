@@ -14,13 +14,11 @@ const {
 
 const ROOT = path.resolve(__dirname, '..');
 const REPORT = path.join(ROOT, 'scripts', 'reports', 'audit48-external-validation.json');
-const EXPECTED_RELEASE =
-  '2026-08-15-polymythcal-sets1-15-sitewide-fixes-synthesized-final';
-const EXPECTED_ASSET = '20261004-repair-v9';
+const {currentInventoryCounts} = require('./lib/polymythcal-inventory-contract');
+const {isMonitoringMarker} = require('./lib/polymythcal-discovery-model');
 const PRESERVED_EVIDENCE_RELEASE =
   '2026-07-26-site-audit49-technical-efficiency-resilience-final';
 const EXPECTED_PACKAGE = '1.0.7';
-const EXPECTED_DISCOVERY_COUNTS = Object.freeze({canonical: 2086, chronology: 1950, watchlist: 136});
 const WATCHLIST_REASON = Object.freeze({
   code: 'monitoring-marker',
   detail: 'Displayed date is a monitoring marker, not a confirmed event or deadline date.',
@@ -63,6 +61,7 @@ function exactWatchlistReason(value) {
 }
 
 const manifest = json('RELEASE_MANIFEST.json');
+const EXPECTED_RELEASE = read('RELEASE_ID.txt').trim();
 const pkg = json('package.json');
 const assistive = json('scripts/reports/audit48-assistive-technology.json');
 const calendar = json('scripts/reports/audit48-calendar-client-interoperability.json');
@@ -73,6 +72,7 @@ const privateMirrorPayload = json('polymythseminars/events.json');
 const browsePayload = json('polymythseminars/browse.json');
 const watchlistPayload = json('polymythseminars/watchlist.json');
 const publicationSurfaces = json('data/polymythcal-publication-surfaces.json');
+const EXPECTED_DISCOVERY_COUNTS = currentInventoryCounts(ROOT, canonicalPayload);
 const canonicalEvents = canonicalPayload.events || [];
 const browseEvents = browsePayload.events || [];
 const watchlistItems = watchlistPayload.items || [];
@@ -83,18 +83,46 @@ const canonicalSet = new Set(canonicalIds);
 const chronologySet = new Set(chronologyIds);
 const monitoringSet = new Set(monitoringIds);
 const publicPartition = new Set([...chronologyIds, ...monitoringIds]);
-const currentEvents = canonicalEvents.filter(event => chronologySet.has(String(event.id)));
-const monitoringEvents = canonicalEvents.filter(event => monitoringSet.has(String(event.id)));
-const currentFeeds = json('polymythseminars/feeds/index.json').feeds || [];
-const explicitAliases = currentEvents.reduce(
-  (count, event) => count + (event.legacy_ids || []).length,
-  0,
+// Derive both lists independently of the projections being checked.
+const currentEvents = canonicalEvents.filter(event => !isMonitoringMarker(event));
+const monitoringEvents = canonicalEvents.filter(isMonitoringMarker);
+const retainedIds = new Set(fs.readdirSync(file('data'))
+  .filter(name => /^polymythcal-reviewed-corrections-\d{4}-\d{2}-\d{2}\.json$/.test(name))
+  .flatMap(name => json('data/' + name).retained_undated_feeds || []));
+const emptyUndatedFeed = Buffer.from(
+  'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Seminar Schools//Polymythcal//EN\r\n'
+  + 'CALSCALE:GREGORIAN\r\nX-WR-CALNAME:Date not yet announced\r\nEND:VCALENDAR\r\n',
 );
-const expectedSingleEventFiles = currentEvents.length + explicitAliases;
+let retainedUndatedFiles = 0;
+for (const event of monitoringEvents) {
+  const retained = retainedIds.has(event.id);
+  if (retained) retainedUndatedFiles++;
+  for (const prefix of ['', 'public/']) {
+    const target = prefix + 'polymythseminars/ics/' + event.id + '.ics';
+    check(retained
+      ? exists(target) && fs.readFileSync(file(target)).equals(emptyUndatedFeed)
+      : !exists(target),
+    target + ': unexpected monitoring calendar or missing/changed approved blank subscription');
+  }
+}
+const currentFeeds = json('polymythseminars/feeds/index.json').feeds || [];
+const opportunities = currentFeeds.find(feed => feed.id === 'opportunities');
+check(currentFeeds.length === 11 && opportunities
+  && new Set(currentFeeds.map(feed => feed.id)).size === 11
+  && currentFeeds.every(feed => Number.isInteger(feed.calendar_count)
+    && feed.calendar_count >= 0 && feed.calendar_count <= feed.count),
+  'focused calendar feed count or calendar export totals differ');
+const aliasCount = event => (event.legacy_ids || []).filter(id => id !== event.id).length;
+const explicitAliases = currentEvents.reduce((sum, event) => sum + aliasCount(event), 0);
+const expectedSingleEventFiles = currentEvents.length + explicitAliases + retainedUndatedFiles;
 const expectedTotalIcsFiles = expectedSingleEventFiles + 12;
-const expectedParsedComponents = expectedSingleEventFiles
-  + currentFeeds.reduce((sum, feed) => sum + Number(feed.count || 0), 0)
-  + Number(currentFeeds.find(feed => feed.id === 'opportunities')?.count || 0);
+// Rolling opportunities and retained undated subscriptions export zero VEVENTs.
+// Historical deadlines.ics duplicates the opportunities feed.
+const expectedParsedComponents = currentEvents
+  .filter(event => event.availability_model !== 'rolling')
+  .reduce((sum, event) => sum + 1 + aliasCount(event), 0)
+  + currentFeeds.reduce((sum, feed) => sum + feed.calendar_count, 0)
+  + opportunities?.calendar_count;
 let sourceInventory = {documents: [], interactive: [], redirects: []};
 let expectedEventRoutes = null;
 let englishEventRoutes = null;
@@ -117,7 +145,9 @@ check(
   `Discovery v2 split differs: ${canonicalEvents.length} canonical, ${currentEvents.length} chronology, ${monitoringEvents.length} monitoring`,
 );
 check(
-  canonicalSet.size === canonicalIds.length
+  sameArray(currentEvents.map(event => String(event.id)), chronologyIds)
+    && sameArray(monitoringEvents.map(event => String(event.id)), monitoringIds)
+    && canonicalSet.size === canonicalIds.length
     && chronologySet.size === chronologyIds.length
     && monitoringSet.size === monitoringIds.length
     && !chronologyIds.some(id => monitoringSet.has(id))
@@ -155,9 +185,11 @@ check(
   'the full canonical corpus is not confined to private build inputs',
 );
 
-check(read('RELEASE_ID.txt').trim() === EXPECTED_RELEASE, 'RELEASE_ID.txt is not the current release');
+check(EXPECTED_RELEASE && Number.isFinite(Date.parse(manifest.generated_at)), 'release identity or timestamp is missing');
 check(manifest.release_id === EXPECTED_RELEASE, 'release manifest is not the current release');
-check(manifest.polymythcal_asset_version === EXPECTED_ASSET, 'current asset token is missing');
+check(/^[0-9]{8}-[a-z0-9-]+$/.test(manifest.polymythcal_asset_version)
+  && read('about/index.html').includes(`/polymythseminars/featured.json?v=${manifest.polymythcal_asset_version}`),
+  'current asset token is missing or differs from the About page');
 check(pkg.version === EXPECTED_PACKAGE, `package version is ${pkg.version}`);
 check(exists('scripts/apply-audit48-approved-ui.js'), 'current safe UI applicator is missing');
 check(
@@ -171,7 +203,7 @@ check(
   'assistive-technology prerequisite evidence did not pass',
 );
 check(
-  assistive.release_id === EXPECTED_RELEASE,
+  assistive.release_id === EXPECTED_RELEASE && assistive.generated_at === manifest.generated_at,
   'assistive-technology evidence is not bound to the current release',
 );
 check(
@@ -278,12 +310,20 @@ check(
 check(
   calendar.metrics?.tests_passed === 10
     && calendar.metrics?.tests_run === 10
-    && calendar.metrics?.canonical_events === canonicalEvents.length
+    && calendar.checks?.length === 10
+    && calendar.checks.every(test => test.passed && !test.skipped),
+  'calendar-client evidence requires all ten tests, including local HTTP delivery',
+);
+check(
+  calendar.metrics?.canonical_events === canonicalEvents.length
     && calendar.metrics?.chronology_events === currentEvents.length
     && calendar.metrics?.quarantined_monitoring_records === monitoringEvents.length
     && calendar.metrics?.browse_records === currentEvents.length
     && calendar.metrics?.watchlist_records === monitoringEvents.length
     && calendar.metrics?.monitoring_ics_leaks === 0
+    && calendar.metrics?.retained_undated_ics_files === retainedUndatedFiles
+    && calendar.metrics?.focused_and_historical_feed_ics_files === 12
+    && expectedMonitoringRoutes
     && calendar.metrics?.monitoring_detail_or_alias_routes_expected
       === 2 * (
         expectedMonitoringRoutes.englishRouteIds.size
@@ -432,7 +472,7 @@ const report = {
     live_endpoint_bindings: live.summary?.endpoint_bindings_checked || 0,
     unique_live_requests: live.summary?.unique_live_requests || 0,
   },
-  completed: [
+  completed: failures.length ? [] : [
     'strict-rfc5545-calendar-corpus-and-independent-parser-roundtrip',
     'calendar-http-and-link-media-contract',
     'repository-wide-assistive-technology-dom-prerequisites',

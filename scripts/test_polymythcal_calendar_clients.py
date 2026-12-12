@@ -30,7 +30,6 @@ INVENTORY_CONTRACT = json.loads(
 )
 MINIMUM_CANONICAL_EVENTS = int(INVENTORY_CONTRACT["minimum_canonical_events"])
 EXPECTED_FEED_ICS_FILES = 12
-EXPECTED_DISCOVERY_COUNTS = {'canonical': 2086, 'chronology': 1874, 'watchlist': 212}
 WATCHLIST_REASON = {
     "code": "monitoring-marker",
     "detail": "Displayed date is a monitoring marker, not a confirmed event or deadline date.",
@@ -40,6 +39,73 @@ ALLOWED_STATUSES = {"CONFIRMED", "TENTATIVE", "CANCELLED"}
 
 def load_json(relative: str):
     return json.loads((ROOT / relative).read_text(encoding="utf-8"))
+
+
+# Byte-exact placeholder published only for approved, still-undated subscriptions.
+EMPTY_UNDATED_FEED = (
+    b"BEGIN:VCALENDAR\r\nVERSION:2.0\r\n"
+    b"PRODID:-//Seminar Schools//Polymythcal//EN\r\n"
+    b"CALSCALE:GREGORIAN\r\nX-WR-CALNAME:Date not yet announced\r\n"
+    b"END:VCALENDAR\r\n"
+)
+
+
+def correction_ledgers():
+    for path in sorted((ROOT / "data").glob("polymythcal-reviewed-corrections-????-??-??.json")):
+        yield json.loads(path.read_text(encoding="utf-8"))
+
+
+def retained_undated_feeds(monitoring_ids):
+    approved = {item for ledger in correction_ledgers()
+                for item in ledger.get("retained_undated_feeds", [])}
+    return approved.intersection(monitoring_ids)
+
+
+def monitoring_feed_matches(path, retained):
+    if path.stem in retained:
+        return path.is_file() and path.read_bytes() == EMPTY_UNDATED_FEED
+    return not path.exists()
+
+
+def current_discovery_contract():
+    # Reuse preserved identities and floor, then derive the partition from
+    # canonical evidence independently of both public lists.
+    result = subprocess.run(
+        ["node", "-e", """
+        const {currentInventoryCounts} = require('./scripts/lib/polymythcal-inventory-contract');
+        const {isMonitoringMarker} = require('./scripts/lib/polymythcal-discovery-model');
+        const payload = require('./data/polymyth-seminar-events.json');
+        const counts = currentInventoryCounts(process.cwd(), payload);
+        const watchlist = [], chronology = [];
+        for (const event of payload.events) {
+          (isMonitoringMarker(event) ? watchlist : chronology).push(event.id);
+        }
+        process.stdout.write(JSON.stringify({counts, chronology, watchlist}));
+        """],
+        cwd=ROOT, capture_output=True, check=True, encoding="utf-8",
+    )
+    return json.loads(result.stdout)
+
+
+def monitoring_mirror_mismatches(routes):
+    # Recreate the exact approved citation. Redirect aliases pass through unchanged.
+    result = subprocess.run(
+        ["node", "--input-type=module", "-e", """
+        import fs from 'node:fs';
+        import {withPageEpigraph} from './scripts/lib/page-epigraphs.mjs';
+        const pages = JSON.parse(fs.readFileSync(0, 'utf8'));
+        const mismatches = pages.filter(page => {
+          const output = 'public/' + page;
+          if (!fs.existsSync(page) || !fs.existsSync(output)) return true;
+          const expected = withPageEpigraph(fs.readFileSync(page, 'utf8'), page);
+          return !fs.readFileSync(output).equals(Buffer.from(expected));
+        });
+        process.stdout.write(JSON.stringify(mismatches));
+        """],
+        cwd=ROOT, input=json.dumps(sorted(routes)), capture_output=True, check=True,
+        encoding="utf-8",
+    )
+    return json.loads(result.stdout)
 
 
 def explicit_aliases(events):
@@ -115,6 +181,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
         cls.monitoring_events = [
             canonical_by_id[item["id"]] for item in cls.watchlist["items"]
         ]
+        cls.retained = retained_undated_feeds(item["id"] for item in cls.monitoring_events)
         cls.by_id = {
             str(event.get("id") or event.get("identity_key")): event
             for event in cls.events
@@ -124,7 +191,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
 
     def test_current_and_legacy_inventory_is_exact(self):
         canonical_names = set(self.by_id)
-        expected_event_names = canonical_names | set(self.aliases)
+        expected_event_names = canonical_names | set(self.aliases) | self.retained
         actual_event_names = {
             path.stem for path in (ROOT / "polymythseminars" / "ics").glob("*.ics")
         }
@@ -134,16 +201,35 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
         }
 
         self.assertGreaterEqual(len(self.canonical_events), MINIMUM_CANONICAL_EVENTS)
-        self.assertEqual(len(self.canonical_events), EXPECTED_DISCOVERY_COUNTS["canonical"])
-        self.assertEqual(len(self.events), EXPECTED_DISCOVERY_COUNTS["chronology"])
-        self.assertEqual(len(self.monitoring_events), EXPECTED_DISCOVERY_COUNTS["watchlist"])
+        contract = current_discovery_contract()
+        counts = contract["counts"]
+        self.assertEqual(len(self.canonical_events), counts["canonical"])
+        self.assertEqual([event["id"] for event in self.events], contract["chronology"])
+        self.assertEqual([event["id"] for event in self.monitoring_events], contract["watchlist"])
+        self.assertEqual(self.payload["count"], counts["canonical"])
+        for name, count in counts.items():
+            self.assertEqual(self.surfaces[name + "_count"], count)
+        for name, document in (("chronology", self.browse), ("watchlist", self.watchlist)):
+            self.assertEqual(document["_canonical_count"], counts["canonical"])
+            self.assertEqual(document["count"], counts[name])
+        aliases = explicit_aliases(self.canonical_events)
+        for ledger in correction_ledgers():
+            for previous, target in ledger.get("identity_migrations", {}).items():
+                self.assertEqual(aliases.get(previous), target, previous)
+        self.assertTrue(self.retained.isdisjoint(canonical_names | set(self.aliases)))
         self.assertEqual(actual_event_names, expected_event_names)
-        self.assertEqual(len(actual_event_names), len(self.events) + len(self.aliases))
+        self.assertEqual(len(actual_event_names), len(self.events) + len(self.aliases) + len(self.retained))
         self.assertEqual(actual_feed_names, expected_feed_names)
         self.assertEqual(len(actual_feed_names), EXPECTED_FEED_ICS_FILES)
+        for folder, expected in (("ics", expected_event_names), ("feeds", expected_feed_names)):
+            published = ROOT / "public" / "polymythseminars" / folder
+            self.assertEqual({p.stem for p in published.glob("*.ics")}, expected)
+            for name in expected:
+                source = ROOT / "polymythseminars" / folder / (name + ".ics")
+                self.assertTrue(source.read_bytes() == (published / source.name).read_bytes(), source)
         self.assertEqual(
             len(all_ics_files()),
-            len(self.events) + len(self.aliases) + EXPECTED_FEED_ICS_FILES,
+            len(self.events) + len(self.aliases) + len(self.retained) + EXPECTED_FEED_ICS_FILES,
         )
 
     def test_discovery_partition_and_monitoring_quarantine_are_exact(self):
@@ -173,6 +259,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
             _, components = parsed_events(path)
             all_feed_uids.update(str(component.get("UID")) for component in components)
 
+        mirror_routes = set()
         for event in self.monitoring_events:
             event_id = str(event["id"])
             legacy_ids = [str(value) for value in event.get("legacy_ids", [])]
@@ -188,7 +275,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                 published = ROOT / f"public/polymythseminars/events/{route_id}/index.html"
                 self.assertTrue(source.exists())
                 self.assertTrue(published.exists())
-                self.assertEqual(source.read_bytes(), published.read_bytes())
+                mirror_routes.add(source.relative_to(ROOT).as_posix())
                 self.assertNotIn(
                     f"<loc>https://seminarschools.com/polymythseminars/events/{route_id}/</loc>",
                     sitemap,
@@ -198,7 +285,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                 published = ROOT / f"public/polymythseminars/fr/events/{route_id}/index.html"
                 self.assertTrue(source.exists())
                 self.assertTrue(published.exists())
-                self.assertEqual(source.read_bytes(), published.read_bytes())
+                mirror_routes.add(source.relative_to(ROOT).as_posix())
                 self.assertNotIn(
                     f"<loc>https://seminarschools.com/polymythseminars/fr/events/{route_id}/</loc>",
                     sitemap,
@@ -221,10 +308,12 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                     )
                 )
             for route_id in ics_ids:
-                self.assertFalse((ROOT / f"polymythseminars/ics/{route_id}.ics").exists())
-                self.assertFalse((ROOT / f"public/polymythseminars/ics/{route_id}.ics").exists())
+                for directory in (ROOT, ROOT / "public"):
+                    path = directory / f"polymythseminars/ics/{route_id}.ics"
+                    self.assertTrue(monitoring_feed_matches(path, self.retained), path)
             expected_uid = f'{event.get("identity_key") or event_id}@seminarschools.com'
             self.assertNotIn(expected_uid, all_feed_uids)
+        self.assertEqual(monitoring_mirror_mismatches(mirror_routes), [])
 
     def test_every_file_has_strict_rfc5545_transport_framing(self):
         for path in all_ics_files():
@@ -251,12 +340,18 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
             with self.subTest(path=path.relative_to(ROOT)):
                 calendar, events = parsed_events(path)
                 self.assertEqual(str(calendar.get("VERSION")), "2.0")
-                self.assertTrue(str(calendar.get("PRODID")))
-                self.assertEqual(str(calendar.get("METHOD")), "PUBLISH")
-                if path.stem in self.by_id and self.by_id[path.stem].get('availability_model') == 'rolling':
-                    self.assertEqual(len(events), 0, 'Rolling submission routes must not invent calendar dates')
+                self.assertTrue(calendar.get("PRODID"))
+                if path.parent.name == "ics" and path.stem in self.retained:
+                    self.assertEqual(path.read_bytes(), EMPTY_UNDATED_FEED)
+                    self.assertIsNone(calendar.get("METHOD"))
+                    self.assertEqual(events, [])
                 else:
-                    self.assertGreater(len(events), 0)
+                    self.assertEqual(str(calendar.get("METHOD")), "PUBLISH")
+                    event_id = self.aliases.get(path.stem, path.stem)
+                    if path.parent.name == "ics" and self.by_id[event_id].get("availability_model") == "rolling":
+                        self.assertEqual(len(events), 0, "Rolling submissions cannot export invented dates")
+                    else:
+                        self.assertGreater(len(events), 0)
                 parsed_component_count += len(events)
 
                 reparsed = Calendar.from_ical(calendar.to_ical())

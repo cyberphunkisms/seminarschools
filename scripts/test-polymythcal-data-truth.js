@@ -306,8 +306,12 @@ for (const [id, expectedType] of Object.entries(fixtureTypes)) {
 assert.strictEqual(canonicalById.get('scms-2027-cfp-deadline').time_precision, 'exact');
 assert.strictEqual(canonicalById.get('scms-2027-cfp-deadline').date_precision, 'exact');
 
-assert(detail('full-moon-2026-08-28').includes('<time datetime="2026-08-28T00:18-04:00">August 28, 2026 · 00:18 EDT</time>'));
-assert(detail('new-moon-2026-09-11').includes('<time datetime="2026-09-10T23:27-04:00">September 10, 2026 · 23:27 EDT</time>'));
+// The dated import records seconds. HTML text shows minutes, while the
+// datetime attribute and iCalendar export must preserve the whole instant.
+assert.strictEqual(canonicalById.get('full-moon-2026-08-28').date, '2026-08-28T04:18:33+00:00');
+assert.strictEqual(canonicalById.get('new-moon-2026-09-11').date, '2026-09-11T03:27:01+00:00');
+assert(detail('full-moon-2026-08-28').includes('<time datetime="2026-08-28T00:18:33-04:00">August 28, 2026 · 00:18 EDT</time>'));
+assert(detail('new-moon-2026-09-11').includes('<time datetime="2026-09-10T23:27:01-04:00">September 10, 2026 · 23:27 EDT</time>'));
 assert(detail('taiwan-zhongyuan-2026').includes('<time datetime="2026-08-27">August 27, 2026</time>'));
 assert(detail('dongzhi-winter-solstice-2026').includes('<time datetime="2026-12-22">December 22, 2026</time>'));
 assert(detail('dongzhi-winter-solstice-2027').includes('<time datetime="2027-12-22">December 22, 2027</time>'));
@@ -316,8 +320,8 @@ assert.strictEqual(temporalType(canonicalById.get('december-solstice-2026')), 'g
 assert(detail('scms-2027-cfp-deadline').includes('<time datetime="2026-08-28T17:00-05:00">August 28, 2026 · 17:00 CDT</time>'));
 assert(detail('epiphanies-of-repair-memory-art-and-practice-2026-04-22').includes('<time datetime="2026-04-22T22:00-04:00">April 22, 2026 · 22:00 EDT to April 23, 2026 · 23:59 EDT</time>'));
 assert(detail('river-run-grassy-narrows-2026').includes('<time datetime="2026-09-23T12:00-04:00">September 23, 2026 · 12:00 EDT</time>'));
-assert(ics('full-moon-2026-08-28').includes('DTSTART:20260828T041800Z'));
-assert(ics('new-moon-2026-09-11').includes('DTSTART:20260911T032700Z'));
+assert(ics('full-moon-2026-08-28').includes('DTSTART:20260828T041833Z'));
+assert(ics('new-moon-2026-09-11').includes('DTSTART:20260911T032701Z'));
 assert(ics('taiwan-zhongyuan-2026').includes('DTSTART;VALUE=DATE:20260827'));
 assert(ics('dongzhi-winter-solstice-2026').includes('DTSTART;VALUE=DATE:20261222'));
 assert(ics('dongzhi-winter-solstice-2027').includes('DTSTART;VALUE=DATE:20271222'));

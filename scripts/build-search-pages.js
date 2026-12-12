@@ -40,7 +40,9 @@ const {
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://seminarschools.com';
-const MODULE_ROUTES = [SITE+'/polymyth/modulecanon/thank-you-maam/'];
+const MODULE_ROUTES = [SITE+'/polymyth/modulecanon/thank-you-maam/',
+  ...require('./lib/reviewed-ap-gallery.cjs').pages.map(file=>SITE+'/'+file.slice(0,-'index.html'.length)),
+];
 const GAME_ROUTES = ['/games/', '/bbinvite/', '/bbinvite/letters/', '/bbinvite/guide/', '/games/scramble-for-africa/', '/dominusmundi/', '/dominusmundi/mindmap/'].map(route => SITE + route);
 // These connected discovery shells are emitted later in the canonical build,
 // but they are stable, indexable routes owned by Polymythcal. Register them in
@@ -1023,16 +1025,29 @@ function generateSitemap(generated, previousManifest = {}) {
   const grammarRoot = SITE + '/grammarlogic/';
   const grammarIndex = JSON.parse(read('grammarlogic/pages/index.json'));
   const grammarPages = grammarIndex.documents.flatMap(({pages}) => [
-    grammarRoot + path.posix.dirname(pages[0].html) + '/index.html',
+    grammarRoot + path.posix.dirname(pages[0].html) + '/',
     ...pages.map(page => grammarRoot + page.html),
   ]);
+  // Include published practice, game and supplemental workbook pages which
+  // are outside the numbered PDF index. Directory indexes use canonical URLs.
+  const grammarFamilies = ['pages', 'games', 'practice'];
+  for (const family of grammarFamilies) {
+    for (const entry of fs.readdirSync(path.join(ROOT, 'grammarlogic', family), {recursive:true, withFileTypes:true})) {
+      if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+      const file = path.join(entry.parentPath, entry.name);
+      const relative = path.relative(ROOT, file).split(path.sep).join('/');
+      const html = read(relative);
+      if (/<meta\b[^>]*(?:noindex|http-equiv=["']refresh["'])/i.test(html)) continue;
+      grammarPages.push(SITE + '/' + relative.replace(/\/index\.html$/, '/'));
+    }
+  }
   const tabletDirectory=path.join(ROOT,'bookwormcard','tablet');
   const tabletRoutes=fs.existsSync(tabletDirectory)
     ? fs.readdirSync(tabletDirectory,{withFileTypes:true})
       .filter(entry=>entry.isFile()&&(entry.name==='index.html'||/^0[1-8]_[A-Za-z_]+\.html$/.test(entry.name)))
       .map(entry=>SITE+'/bookwormcard/tablet/'+(entry.name==='index.html'?'':entry.name))
     : [];
-  const keep=existingUrls.filter(u=> !u.startsWith(SITE+'/projects/') && !u.startsWith(grammarRoot+'pages/') && !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
+  const keep=existingUrls.filter(u=> !u.startsWith(SITE+'/projects/') && !grammarFamilies.some(family => u.startsWith(grammarRoot+family+'/')) && !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
   const bilingualEvents=generated.events.flatMap(item=>[
     item.url,
     item.url.replace('/polymythseminars/events/','/polymythseminars/fr/events/'),

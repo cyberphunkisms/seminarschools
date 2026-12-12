@@ -5,6 +5,33 @@ const crypto = require('node:crypto');
 const zlib = require('node:zlib');
 
 const root = path.resolve(__dirname, '..');
+// The editable builder and the prebuilt Netlify package produce different
+// public trees. A second editable build must validate its predecessor as
+// editable output. Standalone restoration always checks the release archive.
+if (process.env.npm_lifecycle_event === 'build'
+    && fs.existsSync(path.join(root, 'modules/1/index.html'))
+    && fs.existsSync(path.join(root, 'public/site-release.json'))
+    && fs.existsSync(path.join(root, 'public/modules/aparthistory/gallery/index.html'))
+    && !fs.existsSync(path.join(root, 'public/modules/1/index.html'))) {
+  const read = name => JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
+  const inputs = read('SOURCE_RESTORE_MANIFEST.json');
+  const names = [
+    ...inputs.packed, ...inputs.aliases,
+    ...(inputs.additional_payloads || []).flatMap(payload => payload.packed),
+  ].map(row => row.path).filter(name => !name.startsWith('public/'));
+  names.push(...Object.keys(read('data/public-student-modules.json').files)
+    .map(name => 'modules/' + name));
+  for (const name of names) {
+    const info = fs.lstatSync(path.join(root, name), {throwIfNoEntry: false});
+    if (!info?.isFile()) throw new Error('Missing editable source: ' + name);
+  }
+  const {execFileSync} = require('node:child_process');
+  execFileSync(process.execPath, [path.join(__dirname, 'verify-public-deploy-parity.js')],
+    {cwd:root,stdio:'inherit'});
+  console.log('Existing editable build verified before regeneration.');
+  return;
+}
+
 const revisions = [
   ['r105-course-revision', 'scripts/apply-r105-course-revision.py'],
   ['r105-subject-library', 'scripts/apply-r105-subject-library.py'],

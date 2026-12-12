@@ -96,15 +96,20 @@ for (const target of [...new Set(files)].sort()) {
     throw error;
   }
   const staleAssets = [...previousAssets].filter(asset => before.includes(asset));
-  if (!staleAssets.length) continue;
   const relative = path.relative(ROOT, target).split(path.sep).join('/');
+  // The About feed may lag several manifest generations.
+  const feedUpdated = relative === 'about/index.html'
+    ? before.replace(/(\/polymythseminars\/featured\.json\?v=)\d{8}-[a-z0-9-]+/g,
+        (_match, prefix) => prefix + currentAsset)
+    : before;
+  if (!staleAssets.length && feedUpdated === before) continue;
   if (CHECK) {
     stale.push(relative);
     continue;
   }
   const after = staleAssets.reduce(
     (source, asset) => source.split(asset).join(currentAsset),
-    before,
+    feedUpdated,
   );
   const temporary = `${target}.audit49-tmp`;
   const priorStat = fs.statSync(target);

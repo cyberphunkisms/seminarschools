@@ -18,6 +18,9 @@ const SOURCE_SKIP = new Set([
   '.public-build-staging', '.public-build-previous',
 ]);
 const PUBLIC_SKIP = new Set(['.git', 'node_modules', '.netlify']);
+const {withPageEpigraph} = require('./lib/page-epigraphs.mjs');
+const {createHash} = require('node:crypto');
+const geometrySources = new Set(require('./lib/current-html-files').currentHtmlFiles(ROOT));
 const errors = [];
 const warnings = [];
 
@@ -33,6 +36,29 @@ function walk(dir, skip, exts, out = []) {
 }
 function rel(base, file) { return path.relative(base, file).replace(/\\/g, '/'); }
 function read(file) { return fs.readFileSync(file, 'utf8'); }
+// The independent lesson publisher owns the study layouts outside the shared
+// geometry build. Validate the actual content-addressed styles on those inputs.
+const checkedStyles = new Set();
+function inspectStudyPage(html, route) {
+  const head = html.split(/<\/head>/i, 1)[0];
+  const styles = [...head.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/ig)]
+    .map(match => match[0].match(/\bhref=["']([^"'?]+)/i)?.[1] || '');
+  if (!/<body\b[^>]*\bclass=["'][^"']*\bstudy-page\b/i.test(html)
+      || !styles.some(name => /^\/modules\/assets\/learning-library-[0-9a-f]{12}\.css$/.test(name))
+      || styles.at(-1) !== '/css/site-wide-type-zoom.css'
+      || /\/js\/(?:mandala|indra)\.js|\/css\/(?:alive|calm-ux)\.css/.test(html)) {
+    errors.push(`source:${route}: invalid independent study page or mixed geometry runtimes`);
+  }
+  for (const name of styles.slice(0, -1)) {
+    if (checkedStyles.has(name)) continue;
+    const digest = /^\/modules\/assets\/(?:learning-library|study-layout)-([\da-f]{12})\.css$/.exec(name)?.[1];
+    const file = path.join(ROOT, name);
+    if (!digest || !fs.existsSync(file) || !createHash('sha256').update(fs.readFileSync(file)).digest('hex').startsWith(digest)) {
+      errors.push(`source:${route}: invalid lesson stylesheet ${name}`);
+    }
+    checkedStyles.add(name);
+  }
+}
 function inspectHtml(files, base, label) {
   for (const file of files) {
     const r = rel(base, file);
@@ -42,10 +68,13 @@ function inspectHtml(files, base, label) {
     const redirect = /http-equiv=["']refresh["']/i.test(html) && /location\.replace\(/.test(html);
     if (redirect) continue;
     const exemption = geometryExemptionForRelativeHtmlPath(GEOMETRY_CONTRACTS, r);
-    for (const required of ['/js/theme-init.js', '/css/alive.css', '/css/calm-ux.css']) {
+    const study = label === 'source' && r.startsWith('modules/') && !geometrySources.has(file);
+    for (const required of study ? ['/js/theme-init.js'] : ['/js/theme-init.js', '/css/alive.css', '/css/calm-ux.css']) {
       if (!html.includes(required)) errors.push(`${label}:${r}: missing ${required}`);
     }
-    if (exemption) {
+    if (study) {
+      inspectStudyPage(html, r);
+    } else if (exemption) {
       for (const forbidden of ['/js/mandala.js', '/js/indra.js']) {
         if (html.includes(forbidden)) errors.push(`${label}:${r}: geometry-exempt page retains ${forbidden}`);
       }
@@ -82,11 +111,15 @@ function inspectHtml(files, base, label) {
     const styles = [...head.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/ig)]
       .map(match => ({ index: match.index, tag: match[0] }));
     const laterStyles = styles.filter(style => style.index > calmPos);
-    if (
-      calmPos >= 0
-      && laterStyles.some(style => !style.tag.includes('/css/audit45-localization.css'))
-    ) {
-      errors.push(`${label}:${r}: only Audit 45 language/font overrides may follow calm-ux.css`);
+    if (calmPos >= 0) {
+      const extras = laterStyles.filter(style => !/\bhref=["']\/css\/audit45-localization\.css(?:\?[^"']*)?["']/i.test(style.tag));
+      if (extras.length) {
+        const source = path.join(ROOT, r);
+        const validQuote = label === 'public' && extras.length === 1
+          && extras[0].tag === '<link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>'
+          && fs.existsSync(source) && withPageEpigraph(read(source), r) === html;
+        if (!validQuote) errors.push(`${label}:${r}: unauthorized stylesheet after calm-ux.css`);
+      }
     }
   }
 }

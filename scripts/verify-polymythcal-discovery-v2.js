@@ -487,7 +487,29 @@ check(
 const canonicalChildren = canonical.events.filter(event => parentId(event));
 const canonicalParentIds = new Set(canonicalChildren.map(parentId));
 check(canonicalChildren.length === 560, `Series occurrence inventory changed (${canonicalChildren.length}/560).`);
-check(canonicalParentIds.size === 137, `Series parent inventory changed (${canonicalParentIds.size}/137).`);
+// The December 11 review consolidated two TIFA listings. Reconstruct the
+// original edges for the 137-parent inventory and require all five live links.
+const tifaLedger = json('data/polymythcal-reviewed-corrections-2026-12-11.json');
+const formerTifa = '0cc0dee6936c';
+const currentTifa = 'tifa-2026-festival';
+const movedTifaChildren = new Set(['3f6748d638c7', 'd13a12bba177', 'b55174632dbf']);
+const tifaChildren = new Set([...movedTifaChildren,
+  'tifa-barbara-kingsolver-2026-10-30', 'tifa-east-west-street-philippe-sands-2026-11-01']);
+const priorTifa = tifaLedger.pre_correction_records?.[formerTifa];
+const tifaAliases = canonicalById.get(currentTifa)?.legacy_ids;
+check(tifaLedger.identity_migrations?.[formerTifa] === currentTifa
+  && priorTifa?.id === formerTifa && priorTifa.identity_key === 'e7281bb31dadf79e4da0',
+  'Missing reviewed TIFA parent migration or predecessor identity.');
+check(!canonicalById.has(formerTifa) && Array.isArray(tifaAliases)
+  && tifaAliases.includes(formerTifa) && tifaAliases.includes(priorTifa?.identity_key),
+  'The consolidated TIFA parent must preserve both predecessor aliases.');
+const linkedTifa = canonicalChildren.filter(child => parentId(child) === currentTifa);
+check(linkedTifa.length === tifaChildren.size && linkedTifa.every(child => tifaChildren.has(child.id)),
+  'The consolidated TIFA parent must retain the three transferred and two original occurrences.');
+const historicalParentIds = new Set(canonicalChildren.map(child =>
+  movedTifaChildren.has(child.id) ? formerTifa : parentId(child)));
+check(historicalParentIds.size === 137 && canonicalParentIds.size === historicalParentIds.size - 1,
+  `Series parent lineage changed (${historicalParentIds.size}/137 historical, ${canonicalParentIds.size} current).`);
 for (const child of canonicalChildren) {
   const projected = publicById.get(child.id);
   const expectedParent = parentId(child);
