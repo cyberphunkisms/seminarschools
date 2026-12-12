@@ -20,6 +20,7 @@ const {
 } = require('./lib/source-html-inventory');
 
 const ROOT = path.resolve(__dirname, '..');
+const {withPageEpigraph} = require('./lib/page-epigraphs.mjs');
 const REPORT = path.join(ROOT, 'scripts', 'reports', 'audit48-assistive-technology.json');
 const ID_REFERENCE_ATTRIBUTES = [
   'aria-labelledby',
@@ -157,6 +158,22 @@ for (const relative of documents) {
       && raw.includes('html.bookwormcard-js #static-bookwormcard-context');
     check(progressiveContract, `${relative}: progressive-enhancement H1 contract changed`);
     if (progressiveContract) metrics.documents_with_two_progressive_h1_variants += 1;
+  } else if (relative === 'polymythpersonalitytest/pilot/index.html') {
+    // The pilot replaces the app region on each view change. Verify the
+    // default template and its accessible name alongside the mounted shell.
+    const driver = 'polymythpersonalitytest/pilot/pilot.js';
+    const js = read(driver);
+    const home = js.match(/function home\(\) \{([\s\S]*?)\n\}/)?.[1] || '';
+    check(h1Count === 0 && html.includes('<div id="app"></div>')
+      && raw.includes('<script defer src="pilot.js"></script>')
+      && js.includes('app.innerHTML = pages[view]();')
+      && js.includes('const pages = { home,')
+      && js.includes('?? "home";')
+      && (home.match(/<h1\b/gi) || []).length === 1
+      && home.includes('aria-labelledby="home-title"')
+      && textAlternative(home.match(/<h1 id="home-title">([\s\S]+?)<\/h1>/)?.[1] || '').length > 0
+      && read('public/' + driver) === js,
+    relative + ': the pilot must render one named primary heading in the home view');
   } else {
     check(h1Count === 1, `${relative}: expected one H1, found ${h1Count}`);
   }
@@ -416,7 +433,7 @@ try {
       const publicExists = fs.existsSync(file(publicRelative));
       check(
         sourceExists && publicExists
-          && fs.readFileSync(file(relative)).equals(fs.readFileSync(file(publicRelative))),
+          && Buffer.from(withPageEpigraph(html, relative)).equals(fs.readFileSync(file(publicRelative))),
         `${publicRelative}: missing or differs from source watchlist detail`,
       );
     }
