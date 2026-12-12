@@ -104,7 +104,9 @@ for (const slug of focusedRoutes) {
   const canonicalUrl = page.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
   if (canonicalUrl !== `https://seminarschools.com/${slug}/`) fail(`${slug} canonical URL is stale`);
   if (!page.includes(`data-pm-route="${slug}"`) || !page.includes('id="pmdList"') || !page.includes('/js/polymythcal-discovery.js')) fail(`${slug} does not use the shared route-restricted Discovery v2 shell`);
-  if (exists(`public/${relative}`) && !same(relative, `public/${relative}`)) fail(`${slug} source/public mirror differs`);
+  const {withPageEpigraph,epigraphPageKind} = require('./lib/page-epigraphs.mjs');
+  const expectedPage = epigraphPageKind(relative, page) === 'page' ? withPageEpigraph(page, relative) : page;
+  if (!exists(`public/${relative}`) || read(`public/${relative}`) !== expectedPage) fail(`${slug} published page or quotation differs`);
 }
 
 const missingDetails = chronology.filter(event => !exists(`polymythseminars/events/${event.id}/index.html`));
@@ -112,7 +114,17 @@ const missingIcs = chronology.filter(event => !exists(`polymythseminars/ics/${ev
 if (missingDetails.length) fail(`${missingDetails.length} chronology detail pages are missing`);
 if (missingIcs.length) fail(`${missingIcs.length} chronology ICS files are missing`);
 const missingWatchDetails = monitored.filter(event => !exists(`polymythseminars/events/${event.id}/index.html`) || !exists(`public/polymythseminars/events/${event.id}/index.html`));
-const leakedIcs = monitored.filter(event => exists(`public/polymythseminars/ics/${event.id}.ics`));
+// Only the reviewed, empty compatibility feeds may keep their public URLs.
+const retainedFeeds = new Set(fs.readdirSync(path.join(ROOT, 'data'))
+  .filter(name => /^polymythcal-reviewed-corrections-\d{4}-\d{2}-\d{2}\.json$/.test(name))
+  .flatMap(name => JSON.parse(read('data/' + name)).retained_undated_feeds || []));
+const leakedIcs = monitored.filter(event => {
+  const relative = `polymythseminars/ics/${event.id}.ics`;
+  if (!retainedFeeds.has(event.id)) return exists(relative) || exists('public/' + relative);
+  if (!same(relative, 'public/' + relative)) return true;
+  const feed = read(relative).replace(/\r\n/g, '\n').trim();
+  return !/^BEGIN:VCALENDAR\nVERSION:2\.0\nPRODID:[^\n]+\nCALSCALE:GREGORIAN\nX-WR-CALNAME:Date not yet announced\nEND:VCALENDAR$/.test(feed);
+});
 const invalidWatchDetails = monitored.filter(event => {
   const relative = `public/polymythseminars/events/${event.id}/index.html`;
   if (!exists(relative)) return false;
@@ -157,7 +169,7 @@ if (orderedBuildIndexes.some((index, position) => index < 0 || (position && inde
 }
 if ((build.match(/build-polymythcal-browser-payload\.js/g) || []).length !== 2 || firstPayloadIndex === secondPayloadIndex) fail('canonical build must generate the safe projection before pages and again at fixed point');
 if (!build.includes('verify-polymythcal-discovery-v2.js')) fail('canonical build lacks the Discovery v2 release gate');
-const expectedEntrypoint = 'node scripts/assert-canonical-build-delegation.js "node scripts/run-python.js scripts/build-polymythcal-audit13.py" "node scripts/build-search-pages.js" && node scripts/run-python.js scripts/run-with-build-lock.py -- npm run build:locked';
+const expectedEntrypoint = 'node scripts/restore-upload-source.cjs && node scripts/assert-canonical-build-delegation.js "node scripts/run-python.js scripts/build-polymythcal-audit13.py" "node scripts/build-search-pages.js" && node scripts/run-python.js scripts/run-with-build-lock.py -- npm run build:locked && node scripts/refresh-prebuilt-inventory.cjs';
 if (pkg.scripts?.build !== expectedEntrypoint) fail('production build is not routed through the repository-wide writer lock');
 if (build.includes('update-polymythcal-editable-master-')) fail('deploy build mutates private editable masters');
 

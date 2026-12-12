@@ -72,7 +72,7 @@ function mount() {
     'dayValue', 'isoDay', 'monthValue', 'addDays', 'addMonths', 'calendarToday', 'decisionDay', 'isDateRange',
     'dayInSelectedWindow', 'eventOccursOnDay', 'calendarDayEvents', 'calendarVisibleEvents', 'calendarMonth', 'calendarMonthEvents', 'emptyMonthMarkup',
     'officialUrl', 'displayTitle', 'titleMarkup', 'previewButton', 'rowDate', 'rowContent', 'eventCard', 'calendarEventLink',
-    'eventLanguage', 'dateFormatter', 'displayDate', 'displayTime', 'displayPlace', 'descriptionMarkup', 'eventDomId',
+    'eventLanguage', 'dateFormatter', 'displayDate', 'displayTime', 'displayPlace', 'eventDescription', 'descriptionMarkup', 'eventDomId',
     'decisionSummary', 'eventActions', 'openPreview', 'selectMarkup', 'updateSearchControls',
     'renderCommonFilters', 'eventPasses', 'optionCount', 'facetActionCount', 'clearFilters'
   ];

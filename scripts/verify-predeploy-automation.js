@@ -369,7 +369,10 @@ const requiredNetlifyBuild = [
   'node scripts/restore-upload-source.cjs',
   'node scripts/verify-prebuilt-site.cjs',
   'node scripts/prepare-protected-learning.mjs',
-  'python3 -m pip install --disable-pip-version-check -r scripts/requirements-pdf-qr.txt',
+  'python3 -m pip install --disable-pip-version-check -r scripts/requirements-pdf-qr.txt -r scripts/requirements-teaching.txt',
+  'node scripts/release-teaching.cjs',
+  'node scripts/publish-books.cjs',
+  'node scripts/verify-home-map.js --projects-only',
   'npm run verify:qr-all',
 ].join(' && ');
 check(netlify.includes(`command = "${requiredNetlifyBuild}"`), 'Netlify does not verify the restored public release before publishing');

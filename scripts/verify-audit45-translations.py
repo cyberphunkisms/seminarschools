@@ -329,10 +329,24 @@ for event in events:
             f"{alias_id}: French legacy alias has multiple canonical targets",
         )
         legacy_alias_targets[alias_id] = str(event["id"])
-check(
-    len(legacy_alias_targets) == FRENCH_LEGACY_ALIAS_COUNT,
-    f"French legacy event alias count changed: {len(legacy_alias_targets)}/{FRENCH_LEGACY_ALIAS_COUNT}",
-)
+# Each December 11 consolidation preserved both the original route and
+# the old identity key. Verify their destinations and all 38 older mappings.
+migration_ledger = json_file("data/polymythcal-reviewed-corrections-2026-12-11.json")
+reviewed_aliases: dict[str, str] = {}
+for previous, target in migration_ledger["identity_migrations"].items():
+    original = migration_ledger["pre_correction_records"][previous]
+    check(original["id"] == previous, f"{previous}: missing reviewed predecessor")
+    for alias in (previous, original["identity_key"]):
+        check(alias not in reviewed_aliases and legacy_alias_targets.get(alias) == target,
+              f"{alias}: French alias disagrees with the approved migration")
+        reviewed_aliases[alias] = target
+check(len(reviewed_aliases) == 6, "December 11 alias inventory changed")
+older_aliases = {k: v for k, v in legacy_alias_targets.items() if k not in reviewed_aliases}
+older_bytes = json.dumps(older_aliases, sort_keys=True, separators=(",", ":")).encode("utf-8")
+check(len(older_aliases) == FRENCH_LEGACY_ALIAS_COUNT and
+      hashlib.sha256(older_bytes).hexdigest() ==
+      "ebd6515fabdc99d2837ae01fb5268738a13e642c28629e2703ea94daa0ed664c",
+      "French legacy mappings from the original 38 routes changed")
 french_event_directories = {
     path.name for path in french_event_root.iterdir() if path.is_dir()
 }

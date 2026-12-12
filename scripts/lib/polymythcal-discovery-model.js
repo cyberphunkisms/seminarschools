@@ -90,12 +90,13 @@ const PUBLIC_EVENT_KEYS = Object.freeze([
   'actions',
   'relations',
   'facets',
+  'aliases_from_taxonomy',
   'search'
 ]);
 
 const PUBLIC_WATCHLIST_KEYS = Object.freeze([
   ...PUBLIC_EVENT_KEYS.filter(key => ![
-    'date', 'end_date', 'date_precision', 'time_precision'
+    'aliases_from_taxonomy', 'date', 'end_date', 'date_precision', 'time_precision'
   ].includes(key)),
   'date_status'
 ]);
@@ -916,11 +917,16 @@ function taxonomyLabels(axisName, values) {
   return normalizedList(labels);
 }
 
-function curatedSearchAliases(event, facets) {
+function taxonomyAliases(facets) {
   const aliases = [];
   for (const axisName of ['kind', 'places', 'audiences', 'statuses']) {
     aliases.push(...taxonomyLabels(axisName, facets[axisName] || []));
   }
+  return aliases;
+}
+
+function curatedSearchAliases(event, facets) {
+  const aliases = taxonomyAliases(facets);
   if ((facets.what || []).includes('event:celestial-occurrence')) {
     aliases.push(
       'celestial event', 'celestial events',
@@ -972,7 +978,9 @@ function deriveSearchGroups(eventOrSearch) {
   return {
     title: normalizedList(list(stored?.title).length ? stored.title : [event.title]),
     description: normalizedList(list(stored?.description).length ? stored.description : [event.description]),
-    aliases: normalizedList(stored?.aliases),
+    aliases: event.aliases_from_taxonomy
+      ? normalizedList([...taxonomyAliases(event.facets), ...list(stored?.aliases)])
+      : normalizedList(stored?.aliases),
     people: normalizedList(list(stored?.people).length ? stored.people : [event.speaker_or_director]),
     organizer: normalizedList(list(stored?.organizer).length ? stored.organizer : [event.organizer, event.source_name]),
     place: normalizedList(list(stored?.place).length ? stored.place : [event.venue, event.city, event.country]),
@@ -1156,6 +1164,11 @@ function buildDiscoveryPayloads(canonical, options = {}) {
       const projected = projectChronologyEvent(event, seriesIndex);
       chronology.push(projected);
       researchRecords.push(projectResearchEvent(event, projected));
+      // The controller restores these bilingual labels from the same payload.
+      // Keep occurrence-specific aliases intact and exclude the watchlist.
+      const shared = new Set(taxonomyAliases(projected.facets));
+      projected.search.aliases = projected.search.aliases.filter(value => !shared.has(value));
+      projected.aliases_from_taxonomy = true;
     }
   }
   const commonTaxonomy = taxonomyForAxes(COMMON_FACET_AXES);
