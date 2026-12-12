@@ -7,6 +7,17 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const assert = require('node:assert/strict');
 const root = path.join(__dirname, '..');
+const page = path.join(root, 'saul/index.html');
+
+// Python uses platform-native newlines when it writes this generated page.
+// Keep the release byte format stable for the archive parser and its hashes.
+if (process.argv.includes('--finish')) {
+  const rendered = fs.readFileSync(page, 'utf8');
+  const lf = rendered.replace(/\r\n/g, '\n');
+  if (rendered !== lf) fs.writeFileSync(page, lf);
+  return;
+}
+
 const read = name => fs.readFileSync(path.join(root, name));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const ledgerFile = 'data/saul-cv-pdf-manifest.json';
@@ -35,12 +46,12 @@ if (revision === legacy || revision === approved) {
   if (revision === legacy) fs.writeFileSync(path.join(root, ledgerFile), updated);
 }
 
-// The generator owns the final structured-data script immediately before
-// </head>. Move only the adjacent print link, preserving both tags verbatim.
-const page = path.join(root, 'saul/index.html');
+// The profile generator owns the last script before </head>. Geometry and
+// accessibility passes can append multiple stylesheets after the QR link.
+// Move the complete trailing stylesheet run together to retain cascade order.
 const html = fs.readFileSync(page, 'utf8');
 const next = html.replace(
-  /(<script type="application\/ld\+json">[^<]*<\/script>)(\s*)(<link rel="stylesheet" href="\/css\/seminar-schools-print-qr\.css">)(?=\s*<\/head>)/,
-  '$3$2$1',
+  /(<script type="application\/ld\+json">[^<]*<\/script>)(\s*)((?:<link\b(?=[^>]*\brel=["']stylesheet["'])[^>]*>\s*)+)(?=<\/head>)/i,
+  (_, profile, gap, styles) => styles + profile + gap,
 );
 if (next !== html) fs.writeFileSync(page, next);

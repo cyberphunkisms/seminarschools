@@ -11,14 +11,14 @@
   grid-template-areas: 'offer tree' 'intro tree' 'portrait tree';
   grid-template-rows: min-content min-content 1fr;
   align-items: start;
-  gap: 1.55rem clamp(2rem, 5.5vw, 6rem);
+  gap: 1.26rem clamp(2rem, 5.5vw, 6rem);
   width: var(--orbit-width);
   margin: 0 auto;
 }
 .home-arrival > * { width: 100%; min-width: 0; margin: 0; }
 .home-arrival .home-leizu-offer { grid-area: offer; padding: .85rem 1rem .24rem; }
 .home-leizu-offer .home-leizu-offer-brand { font-size: .73rem; letter-spacing: .12em; }
-.home-arrival .home-leizu-offer-title { font-size: clamp(1.38rem, 2vw, 1.82rem); line-height: 1.09; text-wrap: pretty; }
+.home-arrival .home-leizu-offer-title { font-size: clamp(1.38rem, 1.68vw, 1.62rem); line-height: 1.09; text-wrap: pretty; }
 .home-arrival .home-leizu-offer-title em { color: #8a4a32; }
 .home-arrival .home-leizu-offer-details { font-size: .9rem; }
 .home-arrival .home-leizu-offer a { font-size: .86rem; gap: .36rem; }
@@ -91,28 +91,40 @@
   .home-arrival .branch-list > .branch-item { margin-inline-start: calc(var(--stem-offset, 0px) * .36); }
   .home-arrival .branch-control { gap: .45rem; }
 }
-@media (max-width: 58rem) {
+/* Page zoom can leave the CSS viewport wide despite a narrow content area. */
+.home #main-content { container: home-body / inline-size; }
+@container home-body (max-width: 58rem) {
   .home-arrival { grid-template-columns: 1fr 1fr; grid-template-areas: 'offer intro' 'tree tree' 'portrait portrait'; grid-template-rows: auto; }
   .home-arrival .home-intro h1 { font-size: 3.2rem; }
   .home-arrival .home-intro h1 em { display: inline; }
   .home-arrival .home-description { max-width: none; margin-top: .8rem; }
 }
+@container home-body (max-width: 46rem) {
+  .home-arrival, .home-resources { width: calc(100% - 1.6rem); grid-template-columns: minmax(0, 1fr); }
+  .home-arrival { grid-template-areas: 'offer' 'intro' 'tree' 'portrait'; row-gap: 1.3rem; }
+  .home-arrival .home-intro h1 { font-size: clamp(2.4rem, 11cqi, 4.2rem); }
+  .home-arrival .home-leizu-offer-title { font-size: 1.37rem; }
+  .home-arrival .branch-stage { grid-template-columns: minmax(0,1fr); padding: .55rem .42rem .85rem .45rem; }
+  .home-arrival .branch-root { display:flex;align-items:center;gap:.42rem;margin:0; padding:0; text-align:start; }
+  .home-arrival .branch-root-bloom { flex:0 0 1.8rem;width:1.8rem;height:1.95rem;margin:0; }
+  .home-arrival .branch-list { margin-inline-start:.88rem; }
+  .home-arrival .branch-list > .branch-item { margin:0; }
+  .home-arrival .branch-control { grid-template-columns:1.48rem minmax(0,1fr) auto; gap:.28rem; padding-right:.1rem; }
+  .home-arrival .branch-path li { max-width:100%; }
+  .home-arrival .branch-description { font-size:.82rem; }
+  .home-arrival .branch-children { padding-inline-start:.62rem; }
+  .home-arrival .branch-sign { padding-inline:.22rem; }
+  .home-arrival .branch-heading h2 { font-size:1.95rem; }
+}
 @media (max-width: 46rem) {
-  .home-arrival { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'offer' 'intro' 'tree' 'portrait'; row-gap: 1.3rem; }
   .branch-masthead-inner { row-gap: 0; }
   .branch-masthead .branch-site-links { column-gap: .85rem; font-size: .85rem; }
   .branch-masthead .branch-tutoring-link { padding: 0; }
-  .home-arrival .home-intro h1 { font-size: clamp(2.4rem, 11vw, 4.2rem); }
+}
+@container home-body (max-width: 46rem) {
   .home-arrival .home-leizu-offer { padding: .72rem .85rem .16rem; }
-  .home-arrival .home-leizu-offer-title { font-size: 1.37rem; }
   .home-arrival .home-leizu-offer-details { font-size: .85rem; }
   .home-arrival .branch-heading { gap: .2rem .6rem; border-top: 1px solid var(--orbit-rule); padding: .8rem 0; }
-  .home-arrival .branch-heading h2 { font-size: 1.95rem; }
-  .home-arrival .branch-list > .branch-item { margin: 0; }
-  .home-arrival .branch-control { gap: .28rem; }
-  .home-arrival .branch-description { font-size: .82rem; }
-  .home-arrival .branch-path li { max-width: 100%; }
-  .home-arrival .branch-children { padding-inline-start: .78rem; }
   .home-portrait .card-contact a { font-size: .8rem; }
   .home-trails { justify-content: start; }
 }
