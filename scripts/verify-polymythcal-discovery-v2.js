@@ -487,7 +487,19 @@ check(
 const canonicalChildren = canonical.events.filter(event => parentId(event));
 const canonicalParentIds = new Set(canonicalChildren.map(parentId));
 check(canonicalChildren.length === 560, `Series occurrence inventory changed (${canonicalChildren.length}/560).`);
-check(canonicalParentIds.size === 137, `Series parent inventory changed (${canonicalParentIds.size}/137).`);
+// The December 11 correction merged a second TIFA listing into the festival.
+// The archived inventory predates the merge. All three occurrences must survive it.
+const archivedTifa = '0cc0dee6936c';
+const currentTifa = 'tifa-2026-festival';
+const mergedTifa = canonicalById.get(currentTifa)?.legacy_ids?.includes(archivedTifa) === true;
+const expectedSeries = mergedTifa ? 136 : 137;
+check(canonicalParentIds.size === expectedSeries, `Series parent inventory changed (${canonicalParentIds.size}/${expectedSeries}).`);
+check(canonicalParentIds.has(currentTifa) && canonicalParentIds.has(archivedTifa) === !mergedTifa,
+  'TIFA parent identities do not match the reviewed merge.');
+for (const id of ['3f6748d638c7', 'd13a12bba177', 'b55174632dbf']) {
+  check(parentId(canonicalById.get(id) || {}) === (mergedTifa ? currentTifa : archivedTifa),
+    `TIFA occurrence ${id} lost its reviewed parent.`);
+}
 for (const child of canonicalChildren) {
   const projected = publicById.get(child.id);
   const expectedParent = parentId(child);

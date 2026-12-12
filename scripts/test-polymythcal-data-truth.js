@@ -306,8 +306,22 @@ for (const [id, expectedType] of Object.entries(fixtureTypes)) {
 assert.strictEqual(canonicalById.get('scms-2027-cfp-deadline').time_precision, 'exact');
 assert.strictEqual(canonicalById.get('scms-2027-cfp-deadline').date_precision, 'exact');
 
-assert(detail('full-moon-2026-08-28').includes('<time datetime="2026-08-28T00:18-04:00">August 28, 2026 · 00:18 EDT</time>'));
-assert(detail('new-moon-2026-09-11').includes('<time datetime="2026-09-10T23:27-04:00">September 10, 2026 · 23:27 EDT</time>'));
+// The archived HTML uses the minute-precision snapshot. A clean build
+// imports the full observation. In both cases the download retains seconds.
+function verifyLunarInstant(id, utcMinute, second, localMinute, label) {
+  const event = canonicalById.get(id);
+  const instant = Date.parse(event.date);
+  const snapshot = Date.parse(utcMinute + ':00Z');
+  const precise = Date.parse(utcMinute + ':' + second + 'Z');
+  assert(instant === snapshot || instant === precise, id + ': unexpected observation time');
+  const local = localMinute + (instant === precise ? ':' + second : '') + '-04:00';
+  assert.strictEqual(Date.parse(local), instant, id + ': Toronto date or offset changed');
+  assert(detail(id).includes('<time datetime="' + local + '">' + label + '</time>'), id + ': incorrect timestamp or visible time');
+  const stamp = new Date(precise).toISOString().replace(/[-:]/g, '').replace('.000Z', 'Z');
+  assert(ics(id).split(/\r?\n/).includes('DTSTART:' + stamp), id + ': calendar download lost the observed instant');
+}
+verifyLunarInstant('full-moon-2026-08-28', '2026-08-28T04:18', '33', '2026-08-28T00:18', 'August 28, 2026 · 00:18 EDT');
+verifyLunarInstant('new-moon-2026-09-11', '2026-09-11T03:27', '01', '2026-09-10T23:27', 'September 10, 2026 · 23:27 EDT');
 assert(detail('taiwan-zhongyuan-2026').includes('<time datetime="2026-08-27">August 27, 2026</time>'));
 assert(detail('dongzhi-winter-solstice-2026').includes('<time datetime="2026-12-22">December 22, 2026</time>'));
 assert(detail('dongzhi-winter-solstice-2027').includes('<time datetime="2027-12-22">December 22, 2027</time>'));
@@ -316,8 +330,6 @@ assert.strictEqual(temporalType(canonicalById.get('december-solstice-2026')), 'g
 assert(detail('scms-2027-cfp-deadline').includes('<time datetime="2026-08-28T17:00-05:00">August 28, 2026 · 17:00 CDT</time>'));
 assert(detail('epiphanies-of-repair-memory-art-and-practice-2026-04-22').includes('<time datetime="2026-04-22T22:00-04:00">April 22, 2026 · 22:00 EDT to April 23, 2026 · 23:59 EDT</time>'));
 assert(detail('river-run-grassy-narrows-2026').includes('<time datetime="2026-09-23T12:00-04:00">September 23, 2026 · 12:00 EDT</time>'));
-assert(ics('full-moon-2026-08-28').includes('DTSTART:20260828T041800Z'));
-assert(ics('new-moon-2026-09-11').includes('DTSTART:20260911T032700Z'));
 assert(ics('taiwan-zhongyuan-2026').includes('DTSTART;VALUE=DATE:20260827'));
 assert(ics('dongzhi-winter-solstice-2026').includes('DTSTART;VALUE=DATE:20261222'));
 assert(ics('dongzhi-winter-solstice-2027').includes('DTSTART;VALUE=DATE:20271222'));
