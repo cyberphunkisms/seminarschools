@@ -17,6 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const {parseSeedWithAddenda} = require('./lib/parse-seed-with-addenda');
+const {grammarReaderDirectoryCanonical} = require('./lib/grammar-reader-canonical.cjs');
 const crypto = require('crypto');
 const {
   assertGeometryVersionScheme,
@@ -1010,7 +1011,13 @@ function authoredSitemapRoutes() {
         || (/^(?:robots|googlebot)$/i.test(attr(tag,'name')) && /(?:^|[\s,])(?:noindex|none)(?:[\s,]|$)/i.test(attr(tag,'content'))))) return null;
     const links=[...head.matchAll(/<link\b[^>]*>/gi)].map(match=>match[0]).filter(tag=>attr(tag,'rel').toLowerCase().split(/\s+/).includes('canonical'));
     const expected=SITE+'/'+relative.replace(/\/index\.html$/, '/');
-    return links.length===1&&attr(links[0],'href')===expected ? expected : null;
+    if (links.length!==1) return null;
+    const href=attr(links[0],'href');
+    if (href===expected) return expected;
+    // Search generation precedes metadata hygiene in a clean build. Predict
+    // only its narrow directory correction, with the same no-schema guard.
+    if (/application\/ld\+json/i.test(head)) return null;
+    return grammarReaderDirectoryCanonical(relative, href)===expected ? expected : null;
   }
   for (const family of grammarFamilies) {
     for (const item of fs.readdirSync(path.join(ROOT,'grammarlogic',family),{recursive:true,withFileTypes:true})) {

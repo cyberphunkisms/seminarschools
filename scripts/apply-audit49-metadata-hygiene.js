@@ -7,6 +7,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const {grammarReaderDirectoryCanonical} = require('./lib/grammar-reader-canonical.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://seminarschools.com';
@@ -96,12 +97,10 @@ function prepareGrammarHead(relative, head, html) {
   const game = /^grammarlogic\/games\/GL-G\d+\.html$/.test(relative);
   const reader = /^grammarlogic\/pages\/[A-Za-z0-9.-]+\/(index|\d+)\.html$/.test(relative);
   if (!game && !reader) return head;
-  const url = routeUrl(relative);
   const link = canonical(head);
-  if (reader && relative.endsWith('/index.html')
-      && attribute(link, 'href') === url + 'index.html') {
-    head = head.replace(link, link.replace(url + 'index.html', url));
-  }
+  const href = attribute(link, 'href');
+  const normalized = grammarReaderDirectoryCanonical(relative, href);
+  if (normalized) head = head.replace(link, link.replace(href, normalized));
   if (meta(head, 'name', 'description')) return head;
   const title = stripMarkup(head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '');
   if (!title) return head;
