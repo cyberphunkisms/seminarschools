@@ -282,6 +282,18 @@ for (const rel of expected) {
   const published = path.join(PUBLIC, rel);
   if (!fs.existsSync(published)) {
     failures.push(`public/${rel} is missing`);
+  } else if (/\.html?$/i.test(rel) && !PRESERVED_DOWNLOADS.has(rel)) {
+    // apply-page-epigraphs.mjs runs on the publish tree, after the source copy.
+    // Reproduce the only authorised edit, then compare every byte including the citation.
+    const {epigraphPageKind, withPageEpigraph} = require('./lib/page-epigraphs.mjs');
+    const bytes = fs.readFileSync(source);
+    const original = bytes.toString('utf8');
+    const expectedBytes = epigraphPageKind(rel, original) === 'page'
+      ? Buffer.from(withPageEpigraph(original, rel), 'utf8')
+      : bytes;
+    if (!fs.readFileSync(published).equals(expectedBytes)) {
+      failures.push(`public/${rel} differs from the rendered source ${rel}`);
+    }
   } else if (
     fs.statSync(source).size !== fs.statSync(published).size
     || digest(source) !== digest(published)
@@ -320,5 +332,5 @@ if (failures.length) {
 }
 
 console.log(
-  `PUBLIC DEPLOY PARITY PASSED — ${expected.size} allowlisted files are complete, byte-identical, and free of stale public-only files.`,
+  `PUBLIC DEPLOY PARITY PASSED — ${expected.size} allowlisted files match their expected published bytes, including generated quotations.`,
 );
