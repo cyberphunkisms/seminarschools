@@ -3,7 +3,7 @@
 
 [build]
   # Verify the exact prebuilt files and their rendered QR codes before publish.
-  command = "node scripts/restore-upload-source.cjs && node scripts/verify-prebuilt-site.cjs && node scripts/prepare-protected-learning.mjs && python3 -m pip install --disable-pip-version-check -r scripts/requirements-pdf-qr.txt && npm run verify:qr-all"
+  command = "node scripts/restore-upload-source.cjs && node scripts/verify-prebuilt-site.cjs && node scripts/prepare-protected-learning.mjs && python3 -m pip install --disable-pip-version-check -r scripts/requirements-pdf-qr.txt -r scripts/requirements-teaching.txt && node scripts/release-teaching.cjs && npm run verify:qr-all"
   publish = "public"
   # Credit conservation (June 6 2026): skip the build entirely when a push
   # touches only workflow metadata, historical snapshots, scrape summaries,
@@ -25,6 +25,12 @@
 
 [functions.tutoring-modules]
   included_files = ["netlify/functions/tutoring-modules.enc"]
+
+# Retain the retired timeline entry while the public library is in use.
+[[redirects]]
+  from = "/moduletimeline/"
+  to = "/teaching/"
+  status = 301
 
 # Stable short alias for the teacher resources catalog.
 [[redirects]]

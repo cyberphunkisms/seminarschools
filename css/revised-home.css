@@ -1,0 +1,145 @@
+/* Keep the visitor information visible beside the tree as its branches unfold. */
+.home-cosmos {
+  --home-hero-ink: var(--orbit-ink);
+  --home-hero-line: var(--orbit-rule);
+  --home-hero-soft: var(--orbit-soft);
+  padding: clamp(1.35rem, 3.15vw, 3rem) 0 clamp(1.75rem, 3vw, 3rem);
+}
+.home-arrival {
+  display: grid;
+  grid-template-columns: minmax(18.25rem, 26%) minmax(0, 1fr);
+  grid-template-areas: 'offer tree' 'intro tree' 'portrait tree';
+  grid-template-rows: min-content min-content 1fr;
+  align-items: start;
+  gap: 1.26rem clamp(2rem, 5.5vw, 6rem);
+  width: var(--orbit-width);
+  margin: 0 auto;
+}
+.home-arrival > * { width: 100%; min-width: 0; margin: 0; }
+.home-arrival .home-leizu-offer { grid-area: offer; padding: .85rem 1rem .24rem; }
+.home-leizu-offer .home-leizu-offer-brand { font-size: .73rem; letter-spacing: .12em; }
+.home-arrival .home-leizu-offer-title { font-size: clamp(1.38rem, 1.68vw, 1.62rem); line-height: 1.09; text-wrap: pretty; }
+.home-arrival .home-leizu-offer-title em { color: #8a4a32; }
+.home-arrival .home-leizu-offer-details { font-size: .9rem; }
+.home-arrival .home-leizu-offer a { font-size: .86rem; gap: .36rem; }
+.home-arrival .home-leizu-offer a + a { margin-left: .88rem; font-weight: 500; }
+.home-arrival .home-leizu-offer a:focus-visible { outline-color: var(--leizu-offer-ink); }
+.home-arrival .home-intro { grid-area: intro; display: block; padding: 0; }
+.home-arrival .home-intro .home-location { margin: 0 0 .5rem; }
+.home-arrival .home-intro h1 { font-size: clamp(3.8rem, 5.6vw, 5.45rem); line-height: .9; }
+.home-arrival .home-intro h1 em { display: block; }
+.home-arrival .home-description { margin: 1.1rem 0 .8rem; font-size: clamp(1.1rem, 1.45vw, 1.31rem); }
+.home-arrival .home-actions { gap: .1rem 1rem; }
+.home-arrival .home-primary { padding-inline: .84rem; }
+.home-arrival .home-portrait { grid-area: portrait; }
+.home-portrait .home-meta { margin: 0; padding-top: 1rem; border-top: 1px solid var(--orbit-rule); }
+.home-portrait .identity-block { grid-template-columns: 3.3rem minmax(0,1fr); margin-bottom: .3rem; }
+.home-portrait .identity-block img { width: 3.3rem; height: 3.3rem; }
+.home-portrait .name { font-size: 1.15rem; }
+.home-portrait .card-contact a { text-decoration: underline; text-underline-offset: .29em; font-size: .77rem; }
+.home-portrait .card-contact .cv-link { text-decoration: none; }
+.home-portrait .home-about-link { font: 500 .84rem/1.4 var(--sans); color: var(--orbit-gold); }
+.home-arrival .home-branches { grid-area: tree; }
+.home-arrival .branch-heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .46rem 1rem;
+  border: 0;
+  padding: 0 0 1.18rem;
+  align-items: center;
+}
+.home-arrival .branch-heading h2 { font-size: clamp(2.24rem, 3.6vw, 3.35rem); letter-spacing: -.055em; }
+.home-arrival .branch-heading p { grid-column: 1/-1; font-size: .93rem; }
+.directory-link, .home-trails a, .subject-index a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .5rem;
+  font: 500 .9rem/1.4 var(--sans);
+  text-underline-offset: .27em;
+}
+.directory-link, .home-trails a { color: var(--orbit-gold); }
+.home-arrival .branch-explorer { border-radius: 1.1rem 1.1rem .35rem .35rem; }
+.home-arrival .branch-heading + .branch-explorer .branch-stage { padding-right: clamp(.65rem, 1.75vw, 1.65rem); }
+.home-arrival .branch-description { font-size: .86rem; line-height: 1.39; }
+.home-arrival .branch-list > .branch-item > .branch-row .branch-control { min-height: clamp(4.6rem, 5.5vw, 5.3rem); }
+.home-arrival .branch-label { text-wrap: pretty; }
+.home-arrival .branch-visit { border-color: #bbb78e70; }
+.home-arrival .branch-note { font-size: .77rem; }
+.home-arrival .branch-path li { overflow-wrap: anywhere; }
+.home-trails { margin-top: .4rem; display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: 1rem; }
+.home-trails a { font-size: .86rem; }
+.home-resources .subject-index { border-top: 1px solid var(--line); padding-top: .85rem; }
+.subject-index h2 { margin: 0 0 1rem; font: 500 clamp(1.65rem, 3vw, 2.65rem)/1.09 var(--serif); letter-spacing: -.038em; }
+.subject-index ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 0; gap: 0 1.5rem; list-style: none; }
+.subject-index li { border-bottom: 1px solid var(--line); }
+.subject-index a { display: flex; padding-block: .42rem; text-decoration: none; justify-content: space-between; }
+.subject-index a::after { content: "↗"; color: var(--accent); }
+.subject-index a:hover { text-decoration: underline; }
+.burrow-print { margin-bottom: 1.25rem; padding: 1rem 1.2rem .48rem; background: var(--bg1); border-left: 2px solid var(--fire); }
+.burrow-print h2 { font-weight: 500; font-size: 1.5rem; }
+.burrow-print p { color: var(--dim); margin: .32rem 0 .6rem; line-height: 1.45; }
+.burrow-print a { display: flex; gap: .3rem .8rem; justify-content: space-between; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--brd); padding-block: .45rem; min-height: 44px; color: var(--teal2); text-underline-offset: .23em; }
+.burrow-print span { font: 500 .8rem/1.4 'JetBrains Mono', monospace; color: var(--dim); }
+@media (min-width: 46.01rem) {
+  .home-arrival .branch-stage { grid-template-columns: minmax(8rem, 22%) minmax(0,1fr); }
+  .home-arrival .branch-root { margin-top: 8rem; }
+  .home-arrival .branch-children { padding-left: clamp(1.6rem, 2.9vw, 3.1rem); }
+}
+@media (max-width: 69rem) {
+  .home-arrival { column-gap: 1.9rem; }
+  .home-arrival .branch-list > .branch-item { margin-inline-start: calc(var(--stem-offset, 0px) * .36); }
+  .home-arrival .branch-control { gap: .45rem; }
+}
+/* Page zoom can leave the CSS viewport wide despite a narrow content area. */
+.home #main-content { container: home-body / inline-size; }
+@container home-body (max-width: 58rem) {
+  .home-arrival { grid-template-columns: 1fr 1fr; grid-template-areas: 'offer intro' 'tree tree' 'portrait portrait'; grid-template-rows: auto; }
+  .home-arrival .home-intro h1 { font-size: 3.2rem; }
+  .home-arrival .home-intro h1 em { display: inline; }
+  .home-arrival .home-description { max-width: none; margin-top: .8rem; }
+}
+@container home-body (max-width: 46rem) {
+  .home-arrival, .home-resources { width: calc(100% - 1.6rem); grid-template-columns: minmax(0, 1fr); }
+  .home-arrival { grid-template-areas: 'offer' 'intro' 'tree' 'portrait'; row-gap: 1.3rem; }
+  .home-arrival .home-intro h1 { font-size: clamp(2.4rem, 11cqi, 4.2rem); }
+  .home-arrival .home-leizu-offer-title { font-size: 1.37rem; }
+  .home-arrival .branch-stage { grid-template-columns: minmax(0,1fr); padding: .55rem .42rem .85rem .45rem; }
+  .home-arrival .branch-root { display:flex;align-items:center;gap:.42rem;margin:0; padding:0; text-align:start; }
+  .home-arrival .branch-root-bloom { flex:0 0 1.8rem;width:1.8rem;height:1.95rem;margin:0; }
+  .home-arrival .branch-list { margin-inline-start:.88rem; }
+  .home-arrival .branch-list > .branch-item { margin:0; }
+  .home-arrival .branch-control { grid-template-columns:1.48rem minmax(0,1fr) auto; gap:.28rem; padding-right:.1rem; }
+  .home-arrival .branch-path li { max-width:100%; }
+  .home-arrival .branch-description { font-size:.82rem; }
+  .home-arrival .branch-children { padding-inline-start:.62rem; }
+  .home-arrival .branch-sign { padding-inline:.22rem; }
+  .home-arrival .branch-heading h2 { font-size:1.95rem; }
+}
+@media (max-width: 46rem) {
+  .branch-masthead-inner { row-gap: 0; }
+  .branch-masthead .branch-site-links { column-gap: .85rem; font-size: .85rem; }
+  .branch-masthead .branch-tutoring-link { padding: 0; }
+}
+@container home-body (max-width: 46rem) {
+  .home-arrival .home-leizu-offer { padding: .72rem .85rem .16rem; }
+  .home-arrival .home-leizu-offer-details { font-size: .85rem; }
+  .home-arrival .branch-heading { gap: .2rem .6rem; border-top: 1px solid var(--orbit-rule); padding: .8rem 0; }
+  .home-portrait .card-contact a { font-size: .8rem; }
+  .home-trails { justify-content: start; }
+}
+@media (max-width: 25rem) {
+  .home-arrival .home-actions, .home-trails { column-gap: .6rem; }
+  .home-arrival .home-primary { padding-inline: .55rem; }
+  .home-arrival .branch-children { padding-inline-start: .58rem; }
+  .branch-masthead .branch-site-links { column-gap: .65rem; }
+  .subject-index ul { grid-template-columns: 1fr; }
+}
+@media (forced-colors:active) {
+  .home-portrait .home-about-link, .home-arrival .home-actions a, .home-trails a, .home-arrival .directory-link { color: LinkText; }
+  .home-arrival .home-leizu-offer-title em { color: CanvasText; }
+}
+@media print {
+  .home-arrival { display: block; color: #111; }
+  .home-arrival .home-portrait a, .home-trails a, .home-arrival .directory-link, .home-arrival .home-description { color: #111; }
+}

@@ -80,6 +80,46 @@ function routeUrl(relative) {
   }
   return `${SITE}/${relative}`;
 }
+// These generated readers already supply the book, page or game title and a
+// self link. Keep the printed title intact and describe the available action.
+function prepareGrammarHead(relative, head, html) {
+  const practice = relative.match(/^grammarlogic\/practice\/([A-Za-z0-9.-]+)\.html$/);
+  if (practice) {
+    const tag = meta(head, 'name', 'description');
+    // Identical skills may occur on multiple worksheets. Keep the skill and
+    // assignment action and distinguish the edition by its printed code.
+    return tag ? head.replace(tag, () => tag.replace(
+      'A printable Seminar Schools grammar activity.',
+      'Printable activity ' + practice[1] + '.',
+    )) : head;
+  }
+  const game = /^grammarlogic\/games\/GL-G\d+\.html$/.test(relative);
+  const reader = /^grammarlogic\/pages\/[A-Za-z0-9.-]+\/(index|\d+)\.html$/.test(relative);
+  if (!game && !reader) return head;
+  const url = routeUrl(relative);
+  const link = canonical(head);
+  if (reader && relative.endsWith('/index.html')
+      && attribute(link, 'href') === url + 'index.html') {
+    head = head.replace(link, link.replace(url + 'index.html', url));
+  }
+  if (meta(head, 'name', 'description')) return head;
+  const title = stripMarkup(head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '');
+  if (!title) return head;
+  let description;
+  if (game) {
+    const directions = stripMarkup(html.match(/<p class="directions">([\s\S]*?)<\/p>/i)?.[1] || '');
+    if (!directions) return head;
+    description = directions.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
+  } else {
+    const name = title.replace(/ \| The Grammar Logic$/, '');
+    description = relative.endsWith('/index.html')
+      ? 'Browse the pages of ' + name.replace(/ · Contents$/, '') + ' or open the complete PDF.'
+      : 'Read ' + name.replace(/ · Page (\d+)$/, ', page $1') + ' online, or download and print the page.';
+  }
+  const escaped = description.replace(/&#x27;/gi, "'").replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return head.replace(/<\/title>/i, end => end + '<meta name="description" content="' + escaped + '">');
+}
 function write(relative, content, previousMtime) {
   const target = path.join(ROOT, relative);
   fs.writeFileSync(target, content, 'utf8');
@@ -107,13 +147,13 @@ for (const relative of documents) {
   if (EXEMPT.has(relative)) continue;
   const target = path.join(ROOT, relative);
   const previousMtime = fs.statSync(target).mtimeMs;
-  const html = fs.readFileSync(target, 'utf8');
+  let html = fs.readFileSync(target, 'utf8');
   const headMatch = html.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i);
   if (!headMatch) {
     failures.push(`${relative}: missing head`);
     continue;
   }
-  const head = headMatch[1];
+  let head = headMatch[1];
   const robotsTag = meta(head, 'name', 'robots');
   const robots = attribute(robotsTag, 'content').toLowerCase().split(/[,\s]+/);
   const redirect = Boolean(meta(head, 'http-equiv', 'refresh'));
@@ -123,6 +163,11 @@ for (const relative of documents) {
     continue;
   }
 
+  const revised = prepareGrammarHead(relative, head, html);
+  if (revised !== head) {
+    html = html.replace(head, () => revised);
+    head = revised;
+  }
   const title = stripMarkup(
     head.match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i)?.[1] || '',
   );
