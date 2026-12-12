@@ -1,0 +1,184 @@
+{
+  "baseRelease": "seminar-schools-r107-2026-12-12",
+  "newRelease": "seminar-schools-r118-2026-12-12",
+  "publicFileCount": 15707,
+  "expectedBasePublicNoMarker": "26b527a1a8a7eed66d011ce11ae146180fc849e2132e6fafd78f3ec0eed16844",
+  "expectedTargetPublicNoMarker": "3628afb4d8b6d34c8027e64f93c7400dfef7fa1cb4b3cee90c8ecc3bab96decc",
+  "files": [
+    {
+      "path": "bbinvite/experience.js",
+      "fromBytes": 46637,
+      "fromSha": "a352ca67ce3a58d7460d577d89f3ac6bce951ced6c7d8d4d243b1a93f4d28629",
+      "bytes": 46693,
+      "sha": "d9bd554ab135aa28ae112cd8cabed1cb947c48a9fb601c6e7b3775859aac2631"
+    },
+    {
+      "path": "bbinvite/letters/index.html",
+      "fromBytes": 120262,
+      "fromSha": "3f818167bfe5f213c818e683d2f82a053735f5dda766969e66a94306fe2dec05",
+      "bytes": 120786,
+      "sha": "ae4771df9a38310da33e11cc67b0eb7e944881ee1ad6d442a12fc41660eede6b"
+    },
+    {
+      "path": "bookwormcard/pdf/books/first-letters-writing-edition.pdf",
+      "fromBytes": 1300651,
+      "fromSha": "111f37d396c9e845583713076789df70f2ff6b40d21368419e09e6ccbfed3c34",
+      "bytes": 1303681,
+      "sha": "be9a3cb023ae05125eb4db33dd2d957d3fb9331eda5907bda8b68aefbffc0fec"
+    },
+    {
+      "path": "dominusmundi/mindmap/assets/atlas.js",
+      "fromBytes": 60625,
+      "fromSha": "3fe93d3e90e184340a423d4e661530a4ed2eeb5c06e977141e788e5b49296d48",
+      "bytes": 66859,
+      "sha": "066dbddd8a79da8bb59093edb58af42722186776a67cbc1d2ab13b1d989f03bd"
+    },
+    {
+      "path": "dominusmundi/mindmap/assets/campaign-engine.js",
+      "fromBytes": 36074,
+      "fromSha": "0072a77a3e79fd98e2d6724d87dfbefcd56cf2194d1f6bcc4216a4b3cf8c68e5",
+      "bytes": 44502,
+      "sha": "63ca3501daa048e91338d074e4c70471d3f6b8ac9adc51ecaced1978224f1e75"
+    },
+    {
+      "path": "dominusmundi/mindmap/index.html",
+      "fromBytes": 14059,
+      "fromSha": "2e491e0a0bf7727eca42cd7723b7551d1fc85477875dc9e605b5549e0bc476b5",
+      "bytes": 14200,
+      "sha": "96ae05862e880b16aab66c7ec29c7c345fc2a6250e8a7f194d8a6349a8c71927"
+    },
+    {
+      "path": "leizu/fa/toronto-tutoring/index.html",
+      "fromBytes": 19458,
+      "fromSha": "e1b29bad1a9f4182fb3f35af3678b45bce2953ae197f2f69981a7172f7828642",
+      "bytes": 19475,
+      "sha": "074def9db2724b3c4d8b87c768fab7e416f5e316d221e868209af1a8293ba843"
+    },
+    {
+      "path": "leizu/fr/toronto-tutoring/index.html",
+      "fromBytes": 18928,
+      "fromSha": "4555c2cc887ee6326660f65f1d5d5c20369c75074cd956d349a47bf1a29c4e38",
+      "bytes": 18945,
+      "sha": "b516d693b0c5ba4fc681430300e026db4e1bdf64beef9c309e3d59f3b61e59dd"
+    },
+    {
+      "path": "leizu/language-state.js",
+      "fromBytes": 5180,
+      "fromSha": "882b8800ce649bbad35366dc2573d4aa5e77c919801bd4cdde1d5986e7e92696",
+      "bytes": 5511,
+      "sha": "0ed2b9726562a11b3f4da99a832d3535d567cc45f06d739622cb83560c95ebbe"
+    },
+    {
+      "path": "leizu/toronto-tutoring/index.html",
+      "fromBytes": 16574,
+      "fromSha": "8a3dff1dcd101f8df46c4c5e47a606dff326290d8d42f526f12ee4ed1447faea",
+      "bytes": 16591,
+      "sha": "6c9b75ece10b66e810ea7de5b92434633bce6b855011102b7d1c788b77f52d19"
+    },
+    {
+      "path": "leizu/zh-hans/toronto-tutoring/index.html",
+      "fromBytes": 18656,
+      "fromSha": "942ac7f4d1e39ce1ae80fdf0965ceea5497412601e3cbce8042c7a7ffd2def88",
+      "bytes": 18673,
+      "sha": "c6ab225f1191ad7836d8d6d0416660c1d8c6240e5bdd352e1422aa536e63a92a"
+    },
+    {
+      "path": "leizu/zh-hant/toronto-tutoring/index.html",
+      "fromBytes": 18642,
+      "fromSha": "dc7e0118e354529d4ebd9bd2e7a8d64d62c6d3a37e429b88363c4c01ee47da8b",
+      "bytes": 18659,
+      "sha": "892a9637b37cb8f2227058214190a6afdb5b32018c3fa127f4ed9ff7d2dfb59b"
+    },
+    {
+      "path": "polymyth/trace/index.html",
+      "fromBytes": 19505,
+      "fromSha": "d2a3ad6b98a6601603c6f4166bd503412f1494c398e9bba2a8812d45d1fd49a3",
+      "bytes": 19948,
+      "sha": "3d32f5832f3b2c5dc9ae6a8dd646ca9a385d1162edc81a521a3b0f18f422c929"
+    },
+    {
+      "path": "polymythpersonalitytest/pilot/index.html",
+      "fromBytes": 4286,
+      "fromSha": "5d5176f6c16bac17d5ad734235e968b51b315024902ad56c2644016313e41fca",
+      "bytes": 4286,
+      "sha": "9d0a241092b365dad4b8047298432fc3a5fb8862fa84f428a179f67cc615685d"
+    },
+    {
+      "path": "polymythpersonalitytest/pilot/pilot.js",
+      "fromBytes": 67425,
+      "fromSha": "1ea9d418900aec3120a568904090226123f3fe66e29dfc0bc11f38f6cae588ec",
+      "bytes": 67780,
+      "sha": "94dbe7a458e484e2d6e6875ea9cb2fc1e1a07b39bad846f81de8128ca26880dc"
+    },
+    {
+      "path": "polymythseminars/browse.json",
+      "fromBytes": 3198386,
+      "fromSha": "7d2e55b32d6cd3475d94517f371cc93d99d43597437bfe8ba3d2f5a0b8f10e31",
+      "bytes": 3203249,
+      "sha": "64bea947a27a4719445c3bac213924c05451da5ee0f692d7d5bbbb19d861325a"
+    },
+    {
+      "path": "polymythseminars/events/cnib-braille-creative-writing-contest-2027/index.html",
+      "fromBytes": 8671,
+      "fromSha": "ad24a8ed112dd8fe6f0272589d96fc39fc477740e91ce2715704ef9c6ad36132",
+      "bytes": 10256,
+      "sha": "2aa7d035aea65e76b9cafea83fb0d8d9c8d4561ca3f3c27e4f76a333be89e459"
+    },
+    {
+      "path": "polymythseminars/events/kids-write-4-kids-2027/index.html",
+      "fromBytes": 8574,
+      "fromSha": "727afd4e6c5adb1377afc5c37f32d010c6225418ab0b0add7f8e51423d0f3df1",
+      "bytes": 8601,
+      "sha": "1e955af13e75b4c4ddf2ba05fa1d0b572bb4e6977f5fb2324460b301c2da101e"
+    },
+    {
+      "path": "polymythseminars/events/oecta-young-authors-awards-2027/index.html",
+      "fromBytes": 7928,
+      "fromSha": "765a6cd1a942d2bb9e6cc826dcb4c229a4c434c65a0f1bd2d29ccd2329cc1a8e",
+      "bytes": 9617,
+      "sha": "634653c2fbdb1d7bb8706f4827f8766ed9c4c5ae0d1dd0b489199c55cf869665"
+    },
+    {
+      "path": "polymythseminars/events/young-mathematical-story-authors-2027/index.html",
+      "fromBytes": 9109,
+      "fromSha": "ec4178e2b22962b35c6d5255d4f14f766a30cc94b06153013837f69f64dc16fb",
+      "bytes": 9280,
+      "sha": "30a117529a4f9217b516cc585fe2caa3a7be1adbebd3d8bb32785cbef16592bc"
+    },
+    {
+      "path": "polymythseminars/fr/events/cnib-braille-creative-writing-contest-2027/index.html",
+      "fromBytes": 9292,
+      "fromSha": "6bce536527eeca7eaff3631ab818d29e1559ce33b7588b540b0c4b3bc5735603",
+      "bytes": 11164,
+      "sha": "655fa65b965fb76419ea48b96d8f4bf226b117aeb854b865580300e2e92478dc"
+    },
+    {
+      "path": "polymythseminars/fr/events/kids-write-4-kids-2027/index.html",
+      "fromBytes": 9093,
+      "fromSha": "3e656c11db8f66800564a3170993908a118c62bd97f73ecf07677370c0915259",
+      "bytes": 9138,
+      "sha": "c8825cc867b01e456425484f981a5b9c0c25ab111c74ad426b9205f9d1057e92"
+    },
+    {
+      "path": "polymythseminars/fr/events/oecta-young-authors-awards-2027/index.html",
+      "fromBytes": 8446,
+      "fromSha": "73b81671603bc83e49bcf72330eef262f1d14b3b20b28b14453aa59f231d173e",
+      "bytes": 10424,
+      "sha": "d79959e6509d2f2d15e27fda2f60e85ceef7fbddd7c085522418c5c15de6b8b4"
+    },
+    {
+      "path": "polymythseminars/fr/events/young-mathematical-story-authors-2027/index.html",
+      "fromBytes": 9715,
+      "fromSha": "8d260d4c3672ac9a26ed9f441e213026235e69d96bbb9d87a691d912f06b5f6d",
+      "bytes": 9854,
+      "sha": "e9b9364e61f416649e49f9b07cab236d0d0e4a0ea27f0e21f6d0989254d0b311"
+    },
+    {
+      "path": "polymythseminars/research.json",
+      "fromBytes": 591972,
+      "fromSha": "b11e29382568749d4d4da44bd6b0d0d333ba07e08edcf9daa6c4e1588d94b59a",
+      "bytes": 591972,
+      "sha": "4262518cc0cb7940ee75e2afe57b3dd72d3089fc78ceb70e5e55d81ae2ce95b6"
+    }
+  ]
+}

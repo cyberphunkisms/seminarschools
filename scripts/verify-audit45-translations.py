@@ -329,9 +329,24 @@ for event in events:
             f"{alias_id}: French legacy alias has multiple canonical targets",
         )
         legacy_alias_targets[alias_id] = str(event["id"])
+# Reconcile the reviewed December consolidation without relaxing the older
+# route contract. Both the retired route ID and the old key remain aliases.
+reviewed_migrations = json_file("data/polymythcal-reviewed-corrections-2026-12-11.json")
+approved_aliases: dict[str, str] = {}
+for prior_id, target in reviewed_migrations["identity_migrations"].items():
+    prior = reviewed_migrations["pre_correction_records"][prior_id]
+    check(prior["id"] == prior_id, f"{prior_id}: reviewed prior record does not match")
+    for alias in (prior_id, prior["identity_key"]):
+        check(alias not in approved_aliases, f"{alias}: reviewed alias is duplicated")
+        check(legacy_alias_targets.get(alias) == target, f"{alias}: reviewed French redirect targets another record")
+        approved_aliases[alias] = target
+check(len(approved_aliases) == 6, "exact December 11 French migration aliases changed")
+older_aliases = {alias: target for alias, target in legacy_alias_targets.items() if alias not in approved_aliases}
+older_bytes = json.dumps(older_aliases, sort_keys=True, separators=(",", ":")).encode("utf-8")
 check(
-    len(legacy_alias_targets) == FRENCH_LEGACY_ALIAS_COUNT,
-    f"French legacy event alias count changed: {len(legacy_alias_targets)}/{FRENCH_LEGACY_ALIAS_COUNT}",
+    len(older_aliases) == FRENCH_LEGACY_ALIAS_COUNT
+    and hashlib.sha256(older_bytes).hexdigest() == "ebd6515fabdc99d2837ae01fb5268738a13e642c28629e2703ea94daa0ed664c",
+    "an original French legacy redirect changed or an unreviewed alias was added",
 )
 french_event_directories = {
     path.name for path in french_event_root.iterdir() if path.is_dir()

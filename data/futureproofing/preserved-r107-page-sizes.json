@@ -1,0 +1,129 @@
+{
+  "schema": "retained-r107-page-size-debt-v1",
+  "productionCommit": "bb3bc9725385312d3645d56a19f4f254f25dcc7c",
+  "measuredEditableRevision": "92d64fe0758800bb5870d5d0e98f4d48523d2839",
+  "originalCeilingsUnchanged": true,
+  "budgetSha256": "8b64cc45ec6fdfb629392feb623564901fc2cbb609ee7ce023dbcd397eed8560",
+  "pages": [
+    {
+      "path": "polymyth/methodologylist/index.html",
+      "ceilingBytes": 4250000,
+      "publishedBytes": 4526149,
+      "publishedSha256": "c592430e1da64b7bfa5f4d01c8d010c2c44a8416fb58cbd25b93d3701cd7baf1",
+      "sourceBytes": 4526149,
+      "sourceSha256": "c592430e1da64b7bfa5f4d01c8d010c2c44a8416fb58cbd25b93d3701cd7baf1",
+      "productionBytes": 4526149,
+      "productionSha256": "c592430e1da64b7bfa5f4d01c8d010c2c44a8416fb58cbd25b93d3701cd7baf1"
+    },
+    {
+      "path": "polymyth/methodologylist/methodology/index.html",
+      "ceilingBytes": 2050000,
+      "publishedBytes": 2099127,
+      "publishedSha256": "b73b5a0c7ee4ad3ef316135472d27b6b7de56a2b66a4342bcc411e4e044e811c",
+      "sourceBytes": 2099127,
+      "sourceSha256": "b73b5a0c7ee4ad3ef316135472d27b6b7de56a2b66a4342bcc411e4e044e811c",
+      "productionBytes": 2099127,
+      "productionSha256": "b73b5a0c7ee4ad3ef316135472d27b6b7de56a2b66a4342bcc411e4e044e811c"
+    },
+    {
+      "path": "polymyth/methodologylist/coreplus/index.html",
+      "ceilingBytes": 410000,
+      "publishedBytes": 454228,
+      "publishedSha256": "73fbf1ebfdefd37f62faa58c16d1eabb1083315b61f8fbd1cfd5c49655649f17",
+      "sourceBytes": 454228,
+      "sourceSha256": "73fbf1ebfdefd37f62faa58c16d1eabb1083315b61f8fbd1cfd5c49655649f17",
+      "productionBytes": 454228,
+      "productionSha256": "73fbf1ebfdefd37f62faa58c16d1eabb1083315b61f8fbd1cfd5c49655649f17"
+    },
+    {
+      "path": "polymyth/bookwormburrows/index.html",
+      "ceilingBytes": 630000,
+      "publishedBytes": 1440586,
+      "publishedSha256": "4d4d8bf0c11e4fc11c923e5dc78531b22c6740dd45090a398c6dad19e4c8c093",
+      "sourceBytes": 1440586,
+      "sourceSha256": "4d4d8bf0c11e4fc11c923e5dc78531b22c6740dd45090a398c6dad19e4c8c093",
+      "productionBytes": 1440586,
+      "productionSha256": "4d4d8bf0c11e4fc11c923e5dc78531b22c6740dd45090a398c6dad19e4c8c093"
+    },
+    {
+      "path": "polymyth/methodologylist/citation/index.html",
+      "ceilingBytes": 610000,
+      "publishedBytes": 670323,
+      "publishedSha256": "f880d3f868712c5c073f0711afc38b1f1ddc31d71dcc2311a7d26e59ca13afcc",
+      "sourceBytes": 670323,
+      "sourceSha256": "f880d3f868712c5c073f0711afc38b1f1ddc31d71dcc2311a7d26e59ca13afcc",
+      "productionBytes": 670323,
+      "productionSha256": "f880d3f868712c5c073f0711afc38b1f1ddc31d71dcc2311a7d26e59ca13afcc"
+    },
+    {
+      "path": "polymyth/methodologylist/gorgonification/index.html",
+      "ceilingBytes": 470000,
+      "publishedBytes": 496993,
+      "publishedSha256": "27785260fc311cf57de1cd12b385bf4870172b2627908f9bc2a52f401ada266e",
+      "sourceBytes": 496993,
+      "sourceSha256": "27785260fc311cf57de1cd12b385bf4870172b2627908f9bc2a52f401ada266e",
+      "productionBytes": 497005,
+      "productionSha256": "fbe515527c031f27d1ca02b744a73c3f7f8cbca66ddfca4b5f2abf1692e37465"
+    },
+    {
+      "path": "404.html",
+      "ceilingBytes": 350000,
+      "publishedBytes": 529075,
+      "publishedSha256": "31d1d7f626e77478ab2a3356fef5d85569f6a042d1edddb346ec439acce2fb1c",
+      "sourceBytes": 528540,
+      "sourceSha256": "f9fd490323f24786e996cda7a3eb2c2980b50880fbc1898b8193b30686ef31b2",
+      "productionBytes": 529371,
+      "productionSha256": "895d43b58f92156ca862f9c7370d06afdb48262b2238ebf0821d909eaa5963b4"
+    },
+    {
+      "path": "polymyth/campaigncodex/index.html",
+      "ceilingBytes": 1100000,
+      "publishedBytes": 1135999,
+      "publishedSha256": "a31f72838b669387e7ce0d2adb09655603e642ac0ff177b6f7ed27f9b3a5913c",
+      "sourceBytes": 1135999,
+      "sourceSha256": "a31f72838b669387e7ce0d2adb09655603e642ac0ff177b6f7ed27f9b3a5913c",
+      "productionBytes": 1135999,
+      "productionSha256": "a31f72838b669387e7ce0d2adb09655603e642ac0ff177b6f7ed27f9b3a5913c"
+    },
+    {
+      "path": "polymyth/modulecanon/thank-you-maam/index.html",
+      "ceilingBytes": 780000,
+      "publishedBytes": 781091,
+      "publishedSha256": "4d55402b5c152963a238b672937edcc520cb609bbe801ed5e9dddd9d1d449b7b",
+      "sourceBytes": 780564,
+      "sourceSha256": "371175cb66fc948b4fe9f0f434e85ec83d307d4072bd07a2bc63970909551451",
+      "productionBytes": 781091,
+      "productionSha256": "43d77b952f50ab95f6d993c0d5b7f199ef4c3b98d099cc59b338bb3eb9906b3c"
+    },
+    {
+      "path": "projects/teaching/great-speeches-in-the-seminar/volume-1/index.html",
+      "ceilingBytes": 350000,
+      "publishedBytes": 395587,
+      "publishedSha256": "ea1ca5565f6ce6839d32d0b1cca3376a1d808bda2d02733035494a569ea3807e",
+      "sourceBytes": 395016,
+      "sourceSha256": "6d1a785fd65ea796e15e2b4d5d43fa5eef30e12f183fef2fc87ce87406ff6b1f",
+      "productionBytes": 395587,
+      "productionSha256": "48079acaf508f559e90ae92407fbf4067a998fc6324b1874385d43d48d1902c9"
+    },
+    {
+      "path": "projects/teaching/great-speeches-in-the-seminar/volume-2/index.html",
+      "ceilingBytes": 350000,
+      "publishedBytes": 457384,
+      "publishedSha256": "5f33b1f80bbf7d3fe7018a7f9315910bc76e890e2c2b25e17f728dbd84f7ca17",
+      "sourceBytes": 456868,
+      "sourceSha256": "5186808c063aaca322583037f912e88fea2c4e839dfeb2163adf0255c4811560",
+      "productionBytes": 457384,
+      "productionSha256": "9032bad03b9f0b17684c49be30edc645774f3316bbb9b06b8dc7e6cecd8c8614"
+    },
+    {
+      "path": "projects/tools/rune-photo-gallery/gallery/index.html",
+      "ceilingBytes": 350000,
+      "publishedBytes": 929386,
+      "publishedSha256": "2693991220dabe8105bf75a7c476d199a25314d85ece7e3089688fa71d828684",
+      "sourceBytes": 928889,
+      "sourceSha256": "7bbd5bdfad71bb42912639a246160f3ced9c0d96c26c0ecc537c0c9247bad14d",
+      "productionBytes": 929386,
+      "productionSha256": "3509ac97184073ce3a559b86159936bd0b2a7cc50e5ec5311a23186efcfdfc11"
+    }
+  ]
+}

@@ -96,15 +96,21 @@ for (const target of [...new Set(files)].sort()) {
     throw error;
   }
   const staleAssets = [...previousAssets].filter(asset => before.includes(asset));
-  if (!staleAssets.length) continue;
   const relative = path.relative(ROOT, target).split(path.sep).join('/');
+  // The compact About feed is a governed asset even when its last-encoded
+  // cache token predates this build's previous-manifest record.
+  const feedToken = /\/polymythseminars\/featured\.json\?v=\d{8}-[a-z0-9-]+(?=['"])/g;
+  const freshFeed = relative === 'about/index.html'
+    ? before.replace(feedToken, '/polymythseminars/featured.json?v='+currentAsset)
+    : before;
+  if (!staleAssets.length && freshFeed === before) continue;
   if (CHECK) {
     stale.push(relative);
     continue;
   }
   const after = staleAssets.reduce(
     (source, asset) => source.split(asset).join(currentAsset),
-    before,
+    freshFeed,
   );
   const temporary = `${target}.audit49-tmp`;
   const priorStat = fs.statSync(target);

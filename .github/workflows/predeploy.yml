@@ -97,8 +97,10 @@ jobs:
             requirements-readers.lock
       - name: Install audit dependencies
         run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
-      - name: Generate public once
-        run: npm run build:public-deploy
+      # Use the already restored, byte-verified public release as the legacy
+      # fixture. An editable build has not finalized asset identity here yet.
+      - name: Verify restored public fixture
+        run: node scripts/verify-prebuilt-site.cjs
       - name: Reproduce legacy repository state
         shell: bash
         run: |

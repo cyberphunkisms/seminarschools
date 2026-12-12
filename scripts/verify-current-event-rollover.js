@@ -342,7 +342,7 @@ function main() {
   const canonicalSource = read('scripts/build-polymythcal-audit13.py');
   const finalizeSource = read('scripts/finalize-polymythcal-publication.py');
   const packageJson = JSON.parse(read('package.json'));
-  const buildCommand = packageJson.scripts?.build || '';
+  const buildCommand = packageJson.scripts?.['build:locked'] || '';
   const canonicalStep = 'node scripts/run-python.js scripts/build-polymythcal-audit13.py';
   const searchStep = 'node scripts/build-search-pages.js';
   if (

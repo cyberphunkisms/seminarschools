@@ -14,6 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const {isGeneratedDependencyDirectory} = require('./repository-walk-policy');
 
+const {expectedPublicHtml} = require('./lib/expected-public-html.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 const REPORT = path.join(
@@ -143,7 +144,7 @@ for (const relative of EXPECTED_INTERVAL_FILES) {
   const publicFile = path.join(PUBLIC, relative);
   check(fs.existsSync(publicFile), `${relative} is absent from public`);
   if (fs.existsSync(publicFile)) {
-    const identical = sha256(sourceFile) === sha256(publicFile);
+    const identical = expectedPublicHtml(ROOT, relative, fs.readFileSync(sourceFile)).equals(fs.readFileSync(publicFile));
     check(identical, `${relative} differs from its public mirror`);
     if (identical) metrics.public_runtime_mirrors_identical += 1;
   }

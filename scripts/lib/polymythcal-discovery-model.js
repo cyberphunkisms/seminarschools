@@ -3,6 +3,7 @@
 
 const crypto = require('crypto');
 const POLICY = require('../../js/polymythcal-policy');
+const { expandTaxonomyAliases } = require('../../js/polymythcal-discovery-core');
 const { projectSubmission } = require('./polymythcal-submissions');
 
 /**
@@ -90,7 +91,8 @@ const PUBLIC_EVENT_KEYS = Object.freeze([
   'actions',
   'relations',
   'facets',
-  'search'
+  'search',
+  'aliases_from_taxonomy'
 ]);
 
 const PUBLIC_WATCHLIST_KEYS = Object.freeze([
@@ -966,9 +968,26 @@ function persistedSearchGroups(search) {
   ]));
 }
 
+// Repeat labels already in the shared taxonomy only in the browser's memory.
+function compactTaxonomyAliases(record, taxonomy) {
+  const derived = expandTaxonomyAliases(
+    {...record, aliases_from_taxonomy: true, search: {...record.search, aliases: []}},
+    taxonomy
+  ).search.aliases;
+  const known = new Set(derived);
+  const candidate = {...record, aliases_from_taxonomy: true,
+    search: {...record.search, aliases: record.search.aliases.filter(value => !known.has(value))},
+  };
+  const restored = expandTaxonomyAliases(candidate, taxonomy).search.aliases;
+  // Preserve exact matching, ordering, and any labels absent from the taxonomy.
+  if (JSON.stringify(restored) !== JSON.stringify(record.search.aliases)
+    || Buffer.byteLength(JSON.stringify(candidate)) >= Buffer.byteLength(JSON.stringify(record))) return record;
+  return candidate;
+}
+
 function deriveSearchGroups(eventOrSearch) {
-  const event = eventOrSearch && eventOrSearch.search ? eventOrSearch : {};
-  const stored = eventOrSearch && eventOrSearch.search ? eventOrSearch.search : eventOrSearch;
+  const event = eventOrSearch && eventOrSearch.search ? expandTaxonomyAliases(eventOrSearch, TAXONOMY) : {};
+  const stored = event.search || eventOrSearch;
   return {
     title: normalizedList(list(stored?.title).length ? stored.title : [event.title]),
     description: normalizedList(list(stored?.description).length ? stored.description : [event.description]),
@@ -1151,10 +1170,10 @@ function buildDiscoveryPayloads(canonical, options = {}) {
   const researchRecords = [];
   for (const event of events) {
     if (watchlistIds.has(event.id)) {
-      watchlist.push(projectWatchlistEvent(event, seriesIndex));
+      watchlist.push(compactTaxonomyAliases(projectWatchlistEvent(event, seriesIndex), TAXONOMY));
     } else {
       const projected = projectChronologyEvent(event, seriesIndex);
-      chronology.push(projected);
+      chronology.push(compactTaxonomyAliases(projected, TAXONOMY));
       researchRecords.push(projectResearchEvent(event, projected));
     }
   }

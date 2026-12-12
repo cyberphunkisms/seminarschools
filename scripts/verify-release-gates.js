@@ -1252,10 +1252,11 @@ for (const staleWriter of [
 
 const buildEntrypoint = pkg.scripts?.build || '';
 const build = pkg.scripts?.['build:locked'] || '';
-const expectedBuildEntrypoint = 'node scripts/assert-canonical-build-delegation.js "node scripts/run-python.js scripts/build-polymythcal-audit13.py" "node scripts/build-search-pages.js" && node scripts/run-python.js scripts/run-with-build-lock.py -- npm run build:locked';
+const expectedBuildEntrypoint = 'node scripts/run-python.js scripts/run-with-build-lock.py -- npm run build:canonical';
+const expectedBuildCanonical = 'node scripts/run-python.js scripts/assert-build-lock.py && node scripts/restore-upload-source.cjs && node scripts/assert-canonical-build-delegation.js "node scripts/run-python.js scripts/build-polymythcal-audit13.py" "node scripts/build-search-pages.js" && npm run build:locked && node scripts/refresh-prebuilt-inventory.cjs';
 check(
-  buildEntrypoint === expectedBuildEntrypoint,
-  'canonical build is not routed through the repository-wide single-writer lock',
+  buildEntrypoint === expectedBuildEntrypoint && pkg.scripts?.['build:canonical'] === expectedBuildCanonical,
+  'editable restore, build, and final inventory are not routed through the repository-wide single-writer lock',
 );
 check(
   fs.existsSync(path.join(ROOT, 'scripts/assert-canonical-build-delegation.js')),

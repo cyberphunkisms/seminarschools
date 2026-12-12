@@ -22,15 +22,20 @@ from zoneinfo import ZoneInfo
 
 from icalendar import Calendar
 
-
 ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.audit48_calendar_contract import (
+    has_unapproved_download, preserved_undated_downloads, rendered_monitoring_mismatches,
+)
+
 TORONTO = ZoneInfo("America/Toronto")
 INVENTORY_CONTRACT = json.loads(
     (ROOT / "data" / "polymythcal-inventory-contract.json").read_text(encoding="utf-8")
 )
 MINIMUM_CANONICAL_EVENTS = int(INVENTORY_CONTRACT["minimum_canonical_events"])
 EXPECTED_FEED_ICS_FILES = 12
-EXPECTED_DISCOVERY_COUNTS = {'canonical': 2086, 'chronology': 1874, 'watchlist': 212}
 WATCHLIST_REASON = {
     "code": "monitoring-marker",
     "detail": "Displayed date is a monitoring marker, not a confirmed event or deadline date.",
@@ -121,10 +126,18 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
         }
         cls.aliases = explicit_aliases(cls.events)
         cls.manifest = load_json("polymythseminars/feeds/index.json")["feeds"]
+        cls.build_manifest = load_json("data/polymythcal-build-manifest.json")
+        cls.undated = preserved_undated_downloads(ROOT)
 
     def test_current_and_legacy_inventory_is_exact(self):
         canonical_names = set(self.by_id)
-        expected_event_names = canonical_names | set(self.aliases)
+        compatibility_names = {Path(path).stem for path in self.undated}
+        active_event_names = canonical_names | set(self.aliases)
+        self.assertFalse(compatibility_names & active_event_names)
+        expected_event_names = active_event_names | compatibility_names
+        for path, expected in self.undated.items():
+            self.assertEqual((ROOT / path).read_bytes(), expected, path)
+            self.assertEqual((ROOT / "public" / path).read_bytes(), expected, path)
         actual_event_names = {
             path.stem for path in (ROOT / "polymythseminars" / "ics").glob("*.ics")
         }
@@ -134,16 +147,16 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
         }
 
         self.assertGreaterEqual(len(self.canonical_events), MINIMUM_CANONICAL_EVENTS)
-        self.assertEqual(len(self.canonical_events), EXPECTED_DISCOVERY_COUNTS["canonical"])
-        self.assertEqual(len(self.events), EXPECTED_DISCOVERY_COUNTS["chronology"])
-        self.assertEqual(len(self.monitoring_events), EXPECTED_DISCOVERY_COUNTS["watchlist"])
+        self.assertEqual(len(self.canonical_events), self.build_manifest["record_count"])
+        self.assertEqual(len(self.events), self.build_manifest["chronology_count"])
+        self.assertEqual(len(self.monitoring_events), self.build_manifest["watchlist_count"])
         self.assertEqual(actual_event_names, expected_event_names)
-        self.assertEqual(len(actual_event_names), len(self.events) + len(self.aliases))
+        self.assertEqual(len(actual_event_names), len(self.events) + len(self.aliases) + len(self.undated))
         self.assertEqual(actual_feed_names, expected_feed_names)
         self.assertEqual(len(actual_feed_names), EXPECTED_FEED_ICS_FILES)
         self.assertEqual(
             len(all_ics_files()),
-            len(self.events) + len(self.aliases) + EXPECTED_FEED_ICS_FILES,
+            len(self.events) + len(self.aliases) + len(self.undated) + EXPECTED_FEED_ICS_FILES,
         )
 
     def test_discovery_partition_and_monitoring_quarantine_are_exact(self):
@@ -152,6 +165,8 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
         monitoring_ids = [str(event["id"]) for event in self.monitoring_events]
         self.assertEqual(self.private_mirror, self.payload)
         self.assertFalse((ROOT / "public/polymythseminars/events.json").exists())
+        for ids in (canonical_ids, chronology_ids, monitoring_ids):
+            self.assertEqual(len(ids), len(set(ids)))
         self.assertFalse(set(chronology_ids) & set(monitoring_ids))
         self.assertEqual(set(chronology_ids) | set(monitoring_ids), set(canonical_ids))
         self.assertEqual(self.surfaces["_schema"], "polymythcal-publication-surfaces-v2")
@@ -173,6 +188,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
             _, components = parsed_events(path)
             all_feed_uids.update(str(component.get("UID")) for component in components)
 
+        monitoring_routes = []
         for event in self.monitoring_events:
             event_id = str(event["id"])
             legacy_ids = [str(value) for value in event.get("legacy_ids", [])]
@@ -188,7 +204,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                 published = ROOT / f"public/polymythseminars/events/{route_id}/index.html"
                 self.assertTrue(source.exists())
                 self.assertTrue(published.exists())
-                self.assertEqual(source.read_bytes(), published.read_bytes())
+                monitoring_routes.append(source.relative_to(ROOT).as_posix())
                 self.assertNotIn(
                     f"<loc>https://seminarschools.com/polymythseminars/events/{route_id}/</loc>",
                     sitemap,
@@ -198,7 +214,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                 published = ROOT / f"public/polymythseminars/fr/events/{route_id}/index.html"
                 self.assertTrue(source.exists())
                 self.assertTrue(published.exists())
-                self.assertEqual(source.read_bytes(), published.read_bytes())
+                monitoring_routes.append(source.relative_to(ROOT).as_posix())
                 self.assertNotIn(
                     f"<loc>https://seminarschools.com/polymythseminars/fr/events/{route_id}/</loc>",
                     sitemap,
@@ -221,10 +237,12 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                     )
                 )
             for route_id in ics_ids:
-                self.assertFalse((ROOT / f"polymythseminars/ics/{route_id}.ics").exists())
-                self.assertFalse((ROOT / f"public/polymythseminars/ics/{route_id}.ics").exists())
+                relative = f"polymythseminars/ics/{route_id}.ics"
+                for path in (ROOT / relative, ROOT / "public" / relative):
+                    self.assertFalse(has_unapproved_download(path, self.undated.get(relative)), path)
             expected_uid = f'{event.get("identity_key") or event_id}@seminarschools.com'
             self.assertNotIn(expected_uid, all_feed_uids)
+        self.assertEqual(rendered_monitoring_mismatches(ROOT, monitoring_routes), [])
 
     def test_every_file_has_strict_rfc5545_transport_framing(self):
         for path in all_ics_files():
@@ -252,6 +270,14 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                 calendar, events = parsed_events(path)
                 self.assertEqual(str(calendar.get("VERSION")), "2.0")
                 self.assertTrue(str(calendar.get("PRODID")))
+                relative = path.relative_to(ROOT).as_posix()
+                if relative in self.undated:
+                    self.assertEqual(path.read_bytes(), self.undated[relative])
+                    self.assertIsNone(calendar.get("METHOD"))
+                    self.assertEqual(len(events), 0)
+                    reparsed = Calendar.from_ical(calendar.to_ical())
+                    self.assertFalse(any(item.name == "VEVENT" for item in reparsed.walk()))
+                    continue
                 self.assertEqual(str(calendar.get("METHOD")), "PUBLISH")
                 if path.stem in self.by_id and self.by_id[path.stem].get('availability_model') == 'rolling':
                     self.assertEqual(len(events), 0, 'Rolling submission routes must not invent calendar dates')

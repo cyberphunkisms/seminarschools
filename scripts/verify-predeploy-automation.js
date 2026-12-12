@@ -7,6 +7,7 @@
  * efficiency layer carried forward into the current sitewide stability patch.
  */
 const fs = require('fs');
+const {createHash} = require('node:crypto');
 const path = require('path');
 const { loadInventoryContract } = require('./lib/polymythcal-inventory-contract');
 
@@ -365,14 +366,38 @@ check(
 );
 
 const netlify = read('netlify.toml');
-const requiredNetlifyBuild = [
+const requiredNetlifySteps = [
   'node scripts/restore-upload-source.cjs',
   'node scripts/verify-prebuilt-site.cjs',
   'node scripts/prepare-protected-learning.mjs',
-  'python3 -m pip install --disable-pip-version-check -r scripts/requirements-pdf-qr.txt',
+  'python3 -m pip install --disable-pip-version-check -r scripts/requirements-pdf-qr.txt -r scripts/requirements-teaching.txt',
+  'node scripts/release-teaching.cjs',
+  'node scripts/publish-books.cjs',
+  'node scripts/verify-home-map.js --projects-only',
+  'python3 release/december/publish.py',
   'npm run verify:qr-all',
-].join(' && ');
-check(netlify.includes(`command = "${requiredNetlifyBuild}"`), 'Netlify does not verify the restored public release before publishing');
+  'python3 release/december/workbooks.py',
+  'python3 release/photos/publish.py',
+  'python3 release/december/record.py',
+];
+const overlay = 'release/verified-auto-r118';
+const overlayPins = {
+  'manifest.json': '1ffe283641e9cb329797d47ca1742e5cf126594ccd634510bea0172073b4bef6',
+  'publish.cjs': '73b757d31269d0b7b5922e0c4b5fcde2efc9dca8a0d74c0c7afe6573f8b80fa6',
+};
+if (Object.keys(overlayPins).some(file => exists(overlay + '/' + file))) {
+  for (const [file, digest] of Object.entries(overlayPins)) {
+    check(createHash('sha256').update(read(overlay + '/' + file)).digest('hex') === digest,
+      'Reviewed R118 Netlify release input differs: ' + file);
+  }
+  requiredNetlifySteps.push('node ' + overlay + '/publish.cjs');
+}
+// Compare the actual command in [build], not text in a comment or another section.
+const buildSection = netlify.split(/^\s*\[build\][ \t]*\r?$/m)[1]?.split(/^\s*\[/m)[0] || '';
+const buildCommands = buildSection.split(/\r?\n/).filter(line => /^\s*command\s*=/.test(line));
+const command = buildCommands[0]?.match(/^\s*command\s*=\s*"([^"]*)"\s*$/)?.[1];
+check(buildCommands.length === 1 && command === requiredNetlifySteps.join(' && '),
+  'Netlify build does not match the verified restore, protection, QR and release sequence');
 check(/NODE_VERSION\s*=\s*"24\.14\.0"/.test(netlify), 'Netlify Node version is not pinned to 24.14.0');
 check(/PYTHON_VERSION\s*=\s*"3\.12\.13"/.test(netlify), 'Netlify Python version is not pinned to 3.12.13');
 check(/PYTHON_BIN\s*=\s*"python3"/.test(netlify), 'Netlify Python command is not coupled to scripts/run-python.js');
@@ -466,6 +491,16 @@ for (const token of [
 ]) {
   check(predeploy.includes(token), `predeploy omits ${token}`);
 }
+const trackedPublicJob = predeploy.split('\n  tracked-public-regression:\n')[1]
+  ?.split('\n  full-audit:\n')[0] || '';
+const fixtureRestore = trackedPublicJob.indexOf('run: node scripts/restore-upload-source.cjs');
+const fixtureVerification = trackedPublicJob.indexOf('run: node scripts/verify-prebuilt-site.cjs');
+const trackedSeed = trackedPublicJob.indexOf('git add -f public');
+const canonicalAfterSeed = trackedPublicJob.search(/^ +run: npm run build[ \t]*$/m);
+check(fixtureRestore >= 0 && fixtureRestore < fixtureVerification
+  && fixtureVerification < trackedSeed && trackedSeed < canonicalAfterSeed
+  && !trackedPublicJob.includes('npm run build:public-deploy'),
+  'legacy tracked-public test must verify the restored public release before staging it and running the canonical build');
 const npmInstallCommands = predeploy.match(/\bnpm\s+(?:ci|install)\b/g) || [];
 check(
   npmInstallCommands.length === 1 && npmInstallCommands[0] === 'npm ci',
