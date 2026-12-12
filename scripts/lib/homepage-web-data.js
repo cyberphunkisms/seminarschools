@@ -75,7 +75,7 @@ function buildHomeWeb(catalogue, teachingGroups) {
     ['research-reading-guide','jesus-research','medusa-research','language-and-comparison','human-bottlenecks','historical-research','polymyth-in-the-wild','film-and-case-research','nutrition','critical-research-archives','research-in-development'], '/projects/research/');
   if (byId.has('upcoming-book')) {
     place('public-reading', ['devils-notebook', 'devils-diary', 'florilegium', 'marginalia']);
-    group('group-book-projects', 'Books and manuscripts in development', byId.get('carrying-over-the-burdens-of-trace').label + ' and ' + byId.get('upcoming-book').label, 'section-books',
+    group('group-book-projects', 'Books and manuscripts in development', '', 'section-books',
       ['carrying-over-the-burdens-of-trace', 'upcoming-book'], '/projects/books/#books-in-development');
   } else {
     // Preserve the byte-verified R105 predecessor during release restoration.
