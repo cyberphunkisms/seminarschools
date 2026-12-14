@@ -138,7 +138,8 @@
   function restore(){
     if(strong)strong.checked=read('ss.hide-strong')==='1';
     const hash=/^#module-(\d+)$/.exec(location.hash);
-    if(hash&&onlyQuery){clear();search.value='Lesson '+hash[1]}
+    // A return link uses the fragment to scroll within the filtered list.
+    if(hash && onlyQuery && !controls.some(el=>el.value.trim())) search.value='Lesson '+hash[1];
     compatible(null);loadProgress();update();
     if(hash)document.getElementById('module-'+hash[1])?.scrollIntoView();
   }
