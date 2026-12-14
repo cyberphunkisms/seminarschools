@@ -500,6 +500,7 @@ def mainpage(h, k, x, r, sub=False):
             context = h.new_tag("div", attrs={"class": "printcontext"})
             for line in [
                 x["title"],
+                "Don’s letter · “Why I’m Quitting Tobacco”" if k == "71" else "",
                 x.get("note"),
                 ("Part A · " + x["partA"]) if x.get("partA") else "",
                 ("Part B · " + x["partB"]) if x.get("partB") else "",
@@ -633,6 +634,10 @@ if __name__ == "__main__":
     for path in [
         "modules/index.html",
         "modules/cgc1w/index.html",
+        "modules/video-lessons/index.html",
+        "modules/cgc1w/lessons/index.html",
+        "modules/cgc1w/sustainability-lens/index.html",
+        "modules/cgc1w/sources/index.html",
         "teaching/index.html",
         *["modules/" + s + "/index.html" for s in libs["subjects"]],
     ]:
@@ -654,6 +659,7 @@ if __name__ == "__main__":
                     k,
                     r["source"],
                     x["title"],
+                    x.get("previousTitle", ""),
                     x["lead"],
                     x["task"],
                     li.get("data-words", ""),
@@ -662,6 +668,9 @@ if __name__ == "__main__":
             tally[path] += 1
         finish(h, path)
     assert tally["modules/index.html"] == 303
+    assert tally["modules/video-lessons/index.html"] == 89
+    assert tally["modules/cgc1w/lessons/index.html"] == 28
+    assert tally["modules/cgc1w/sustainability-lens/index.html"] == 27
     index = L(base / "js/teaching-index.json")
     for row in index:
         if row["kind"] != "Lesson":
@@ -672,7 +681,7 @@ if __name__ == "__main__":
         row["words"] += " " + row["title"] + " " + k
         row["title"] = (r["source"] + " · " if k not in geo else "") + x["title"]
         row["info"] = x["lead"]
-        row["words"] += " " + x["task"]
+        row["words"] += " " + x["task"] + " " + x.get("previousTitle", "")
     (dest / "js").mkdir(exist_ok=True)
     (dest / "js/teaching-index.json").write_text(dump(index), encoding="utf-8")
 
@@ -694,6 +703,12 @@ if __name__ == "__main__":
             '<a class="" href="' + r["url"] + '">' + html.escape(r["source"] + " · ")
         )
         pairs[prefix + html.escape(old) + "</a>"] = (
+            prefix + html.escape(ed[k]["title"]) + "</a>"
+        )
+    for k in geo:
+        r = d[k]
+        prefix = '<a class="" href="' + r["url"] + '">'
+        pairs[prefix + html.escape(r["title"]) + "</a>"] = (
             prefix + html.escape(ed[k]["title"]) + "</a>"
         )
     links = 0

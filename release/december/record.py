@@ -8,7 +8,7 @@ import re
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-RELEASE = 'seminar-schools-lessons-2026-12-13'
+RELEASE = 'seminar-schools-lesson-titles-2026-12-13'
 
 
 def make_record(public):
@@ -45,10 +45,10 @@ def make_record(public):
         for name in sorted(names) if (public / name).is_file()
     }
     if record['release_id'] != RELEASE:
-        record['predecessor_release_id'] = record['release_id']
+        record['predecessor_release_id'] = 'seminar-schools-lessons-2026-12-13'
     record['release_id'] = RELEASE
     record['generated_at'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
-    record['note'] = 'Revised titles, seminar questions and student activities for 303 lessons.'
+    record['note'] = 'Lesson titles revised across the 303 lesson catalogue. Earlier titles remain searchable.'
     record['learning_modules'].update(practice_lessons=len(lessons), practice_routes=len(routes))
     record['withdrawn_answer_routes'] = len(withdrawn)
     ref = os.environ.get('COMMIT_REF', '')
