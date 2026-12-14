@@ -8,7 +8,7 @@ import re
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-RELEASE = 'seminar-schools-r107-2026-12-12'
+RELEASE = 'seminar-schools-lessons-2026-12-13'
 
 
 def make_record(public):
@@ -48,8 +48,7 @@ def make_record(public):
         record['predecessor_release_id'] = record['release_id']
     record['release_id'] = RELEASE
     record['generated_at'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
-    record['note'] = ('Lesson practice, art comparisons, personality pilot, Dominus Mundi map '
-                      'and revised student workbooks.')
+    record['note'] = 'Revised titles, seminar questions and student activities for 303 lessons.'
     record['learning_modules'].update(practice_lessons=len(lessons), practice_routes=len(routes))
     record['withdrawn_answer_routes'] = len(withdrawn)
     ref = os.environ.get('COMMIT_REF', '')

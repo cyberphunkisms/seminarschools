@@ -1,0 +1,16 @@
+.ss-title .seminar-question,.lesson-intro .seminar-question{font:normal clamp(1.08rem,1.2vw + .55rem,1.42rem)/1.45 Georgia,serif;max-width:58ch;margin:.75em 0 1em;letter-spacing:normal;text-transform:none;text-wrap:pretty;color:inherit}
+#workshop details[hidden]{display:none!important}
+@media print{
+ body.only-practice,body.only-practice main,body.only-practice #workshop{margin:0!important;padding:0!important;width:100%!important;max-width:none!important;min-height:0!important;background:white!important;display:block!important}
+ body.only-practice #workshop :is(.stage,.intro){margin:0!important;padding:5pt 0!important;break-after:auto!important}
+ body.only-practice #workshop .stage>p.focus-task{font:11.5pt/1.35 Georgia,serif!important;margin:4pt 0!important;max-width:none}
+ body.only-practice #workshop .stage label{font-size:10pt;line-height:1.25;margin:5pt 0!important;break-after:auto!important}
+ body.only-practice #workshop .printdraft{font:10.5pt/1.35 system-ui!important;min-height:25pt!important}
+ body.only-practice #workshop .stage>summary{font-size:11pt!important;line-height:1.25;min-height:0;padding:1pt 0}
+ body.only-practice #workshop .stage details[open]{margin:3pt 0!important;padding:2pt 7pt!important}
+ body.only-practice #workshop .stage details[open] :is(p,summary){font-size:10pt;line-height:1.3;margin:2pt 0;padding:0}
+ body.only-practice #workshop .orientation{font-size:10pt;line-height:1.35;margin:3pt 0}
+ body.only-practice #workshop .intro .eyeline{margin:0 0 4pt}
+ body.only-practice #workshop .intro h2{font-size:14pt}
+ body.only-practice #workshop .printcontext p{max-width:none}
+}
