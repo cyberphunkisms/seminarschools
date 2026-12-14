@@ -1,0 +1,106 @@
+.study-page .ismo-say {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ss-rule);
+  font: 400 1rem/1.5 system-ui,sans-serif;
+}
+.study-page .ismo-say p { margin: 0 0 .65rem; font-size: 1rem }
+.ismo-say .voice-tools:not([hidden]), .ismo-say .phrases {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .65rem;
+}
+.ismo-say .voice-tools:not([hidden]) {
+  justify-content: space-between;
+  margin-bottom: .4rem;
+  font-size: .92rem;
+}
+.ismo-say .voice-tools label { display: inline-flex; align-items: center; gap: .42rem; cursor: pointer; min-height: 2rem }
+.ismo-say .voice-tools input, #workshop .ismo-quiz input[type=radio] {
+  flex: none;
+  width: 1.12rem;
+  height: 1.12rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--study-accent);
+  cursor: pointer;
+}
+.study-page .ismo-say .phrases button {
+  padding: .45rem .75rem;
+  max-width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--study-accent);
+  border-radius: .25rem;
+  background: transparent;
+  font: 600 .94rem/1.4 system-ui,sans-serif;
+  color: var(--study-accent);
+  cursor: pointer;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.study-page .ismo-say .phrases button:hover { background: var(--ss-tint) }
+.study-page .ismo-say .phrases button[data-playing] { background: var(--study-accent); color: var(--study-accent-ink) }
+.study-page .ismo-say .phrases button:disabled { color: inherit; opacity: 1; cursor: auto; padding: 0; min-height: 0; border: 0 }
+.ismo-say .voice-note:not(:empty) { display: block; margin-top: .5rem }
+#workshop .ismo-quiz { margin: 1rem 0 }
+#workshop .ismo-quiz fieldset {
+  min-width: 0;
+  max-width: 72ch;
+  border: 0;
+  padding: 0;
+  margin: 1.5rem 0;
+}
+#workshop .ismo-quiz legend {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 .55rem;
+  padding: 0;
+  line-height: 1.5;
+  font-weight: 650;
+  color: inherit;
+  white-space: normal;
+}
+#workshop .ismo-quiz label {
+  display: flex;
+  align-items: flex-start;
+  padding: .55rem .65rem;
+  min-height: 44px;
+  margin: .35rem 0;
+  gap: .65rem;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 400;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+#workshop .ismo-quiz input[type=radio] { margin-top: .22rem; accent-color: var(--deep) }
+#workshop .ismo-quiz label:hover, #workshop .ismo-quiz label:has(:checked) { background: var(--cool); border-color: var(--deep) }
+#workshop .ismo-quiz .check-choice { margin-top: .45rem; color: var(--deep); background: transparent }
+#workshop .ismo-quiz .reply:empty, #workshop .ismo-quiz .choice-storage:empty { margin: 0; padding: 0 }
+#workshop .ismo-quiz .reply:not(:empty) {
+  margin: .6rem 0 0;
+  padding: .55rem .8rem;
+  border-left: 3px solid var(--deep);
+  background: var(--cool);
+}
+#workshop .ismo-quiz [data-result=retry] .reply { border-color: var(--gold); background: #fbf4df }
+@media print {
+  .ismo-say .voice-tools, .ismo-say .voice-note, #workshop .ismo-quiz .reply, #workshop .ismo-quiz .choice-storage { display: none !important }
+  .study-page .ismo-say .phrases button { display: inline !important; border: 0; padding: 0; min-height: 0; color: inherit; background: none }
+  body.only-practice #workshop .ismo-quiz, body.only-practice #workshop .ismo-quiz fieldset { margin: .7em 0 }
+  body.only-practice #workshop .ismo-quiz fieldset { break-inside: avoid }
+  body.only-practice #workshop .ismo-quiz legend { font-size: 10.5pt; margin: 0 0 .2em }
+  body.only-practice #workshop .ismo-quiz label {
+    background: transparent;
+    font-size: 10pt;
+    border: 0;
+    border-radius: 0;
+    min-height: 0;
+    padding: .1em 0;
+    margin: 0;
+  }
+  body.only-practice #workshop .ismo-quiz input[type=radio] { display: inline-block; height: .85em; width: .85em; margin-top: .3em }
+}

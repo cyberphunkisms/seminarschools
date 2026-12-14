@@ -1,0 +1,552 @@
+[
+  {
+    "id": "pounds",
+    "level": "A2",
+    "topic": "Prices and weights",
+    "title": "How can two pounds of potatoes be three pounds?",
+    "goal": "Ask how heavy a bag is and how much it costs.",
+    "hear": "Listen for the number the shopper asks for and the number the seller gives back.",
+    "setup": "ISMO asks for potatoes by weight. The seller gives a price, and ISMO thinks the order has changed.",
+    "rule": "In a British shop, pounds can tell you the weight or the price. Look for lb after a weight and £ before a price. Ask “How much does it weigh?” or “How much does it cost?” to make the question clear.",
+    "pair": [
+      "The bag weighs four pounds.",
+      "The scale reads 4 lb.",
+      "The bag costs five pounds.",
+      "The price tag says £5."
+    ],
+    "quiz": [
+      [
+        "A London market sign reads “Apples, 3 lb for £2”. What will you pay for the whole bag?",
+        "Two pounds",
+        "Three pounds",
+        "Six pounds",
+        "The £ sign marks the price. The whole bag costs £2.",
+        "Look at the letters after 3. Do they tell you what to pay?",
+        "The sign gives a price for the bag. Does it say £2 for each pound?"
+      ],
+      [
+        "A Toronto grocery receipt gives the price in dollars. You want to know the weight of the rice. What do you ask?",
+        "How much does it weigh?",
+        "How much did it cost?",
+        "How much is it per pound?",
+        "Weigh asks how heavy the rice is.",
+        "The receipt already tells you how much money you spent.",
+        "Per pound asks for a price for one unit. You need the weight of the whole bag."
+      ]
+    ],
+    "task": "Your cousin in England asks about a box of pears marked 6 lb and £8. Send a voice message using the word pounds twice.",
+    "nudge": "Can your cousin tell what each number means without seeing the label? Check the verbs.",
+    "model": "The box weighs six pounds and costs eight pounds.",
+    "say": [
+      "a pound of rice",
+      "It weighs two pounds.",
+      "It costs three pounds."
+    ],
+    "refs": [
+      [
+        "Cambridge · Pound",
+        "https://dictionary.cambridge.org/dictionary/essential-british-english/pound"
+      ],
+      [
+        "Cambridge · The abbreviation lb",
+        "https://dictionary.cambridge.org/dictionary/english/lb"
+      ]
+    ],
+    "number": 30,
+    "g": 3,
+    "category": "Words in context",
+    "clip": [
+      "v373d556wkY",
+      "Pounds vs Pounds"
+    ],
+    "start": 0,
+    "end": 61,
+    "tag": [
+      "2 lb",
+      "£3"
+    ],
+    "warn": "",
+    "drill": "A bag of apples weighs 3 lb and costs £2. Say just “two pounds”. What question would make that answer clear?"
+  },
+  {
+    "id": "dob",
+    "level": "A2",
+    "topic": "Forms and abbreviations",
+    "title": "What goes in a box marked DOB?",
+    "goal": "Read a date field and put the day, month and year in the right order.",
+    "hear": "Listen for the three letters on the form and the funny words ISMO invents for them.",
+    "setup": "The form asks for DOB. ISMO points out that “dead on the beach” fits the letters just as well as “date of birth”.",
+    "rule": "DOB stands for date of birth. Check the order beside the box before writing. DD means two digits for the day, MM means two for the month, and YYYY means four for the year. Different forms may ask for different orders.",
+    "pair": [
+      "Write 2012-09-04 for YYYY-MM-DD.",
+      "The year comes first for September 4, 2012.",
+      "Write 04/09/2012 for DD/MM/YYYY.",
+      "The same birthday starts with the day."
+    ],
+    "quiz": [
+      [
+        "A fictional swimmer was born on March 8, 2010. The swim club asks for DOB in MM/DD/YYYY. What goes in the box?",
+        "03/08/2010",
+        "08/03/2010",
+        "2010/03/08",
+        "March is month 03. The day is 08. This box puts the month first.",
+        "Your first number would mean August in this box. Which month do you need?",
+        "Look for YYYY in the printed order. Where does the year belong?"
+      ],
+      [
+        "A library card form asks for DOB. You have three dates for a character in a story. Which one belongs here?",
+        "The day the character was born",
+        "The day the character joined the library",
+        "The day the character’s card expires",
+        "The B stands for birth. Only the birthday belongs in this field.",
+        "That is the start of the membership. What does the B in DOB stand for?",
+        "An expiry date tells you when the card stops working. Whose date does DOB ask for?"
+      ]
+    ],
+    "task": "A fictional player was born on November 6, 2009. The team wants YYYY-MM-DD. Write the entry, then say the date in words to a partner.",
+    "nudge": "Is November in the middle? Did you use two digits for the day?",
+    "model": "2009-11-06. The player was born on November sixth, two thousand nine.",
+    "say": [
+      "date of birth",
+      "day, month, year",
+      "month, day, year",
+      "year, month, day"
+    ],
+    "refs": [
+      [
+        "Cambridge · Date of birth",
+        "https://dictionary.cambridge.org/dictionary/english/date-of-birth?q=dob"
+      ],
+      [
+        "Language Portal of Canada · Dates",
+        "https://our-languages.canada.ca/en/writing-tips-plus/date-how-to-write-the-date-correctly"
+      ]
+    ],
+    "number": 31,
+    "g": 3,
+    "category": "Words in context",
+    "clip": [
+      "-ZphEISCVRI",
+      "Acronyms According to ISMO"
+    ],
+    "start": 86,
+    "end": 127,
+    "tag": [
+      "D.O.B.",
+      "… / … / …"
+    ],
+    "warn": "The longer set includes swearing.",
+    "drill": "Read 04/05/2010 as a British day-first date and then as a month-first date. Ask which order a form needs before you write."
+  },
+  {
+    "id": "initials",
+    "level": "B1",
+    "topic": "Initialisms and acronyms",
+    "title": "Why do we spell out FBI and say NASA as a word?",
+    "goal": "Find out what a group of letters means in conversation.",
+    "hear": "Listen for two groups of letters in ISMO’s airport example. Try to write the letters down as you hear them.",
+    "setup": "ISMO studied English for years, then heard someone talk about getting through TSA at JFK. He had learned the words. Now he needed a lesson in letters.",
+    "rule": "An initialism uses letter names, as in FBI. An acronym like NASA sounds like a word. If you heard the letters clearly, ask what they stand for. If you missed a letter, ask the speaker to spell it again.",
+    "pair": [
+      "Could you repeat those letters?",
+      "I missed part of what you said.",
+      "What does KFC stand for?",
+      "I heard the letters and want the full name."
+    ],
+    "quiz": [
+      [
+        "A classmate tells you to take the TTC. You heard all three letters. You want the full name. What do you ask?",
+        "What does TTC stand for?",
+        "Could you spell TTC again?",
+        "Which TTC route do I take?",
+        "Stand for asks for the full name behind the letters.",
+        "You have already written the letters down. What information is missing?",
+        "A route helps you travel. You still need the name."
+      ],
+      [
+        "Your partner reads a poster aloud. They say NASA as one word and DVD as three letter names. Which description fits?",
+        "NASA is an acronym. DVD is an initialism.",
+        "DVD is an acronym. NASA is an initialism.",
+        "Both are initialisms.",
+        "The sound tells you which label to use. You hear each letter of DVD separately.",
+        "Which one did your partner read as a single word?",
+        "Capital letters look alike on paper. Listen to how each group is read."
+      ]
+    ],
+    "task": "Your manager says to send the report by EOD. You heard the E and the D. Write a short reply checking the middle letter and asking for the exact time.",
+    "nudge": "Will the reply give you a clock time even if your manager uses another abbreviation?",
+    "model": "Did you say E, O, D? What time do you need the report today?",
+    "say": [
+      "F B I",
+      "NASA",
+      "D V D",
+      "What does that stand for?"
+    ],
+    "refs": [
+      [
+        "Language Portal of Canada · Acronyms and initialisms",
+        "https://our-languages.canada.ca/en/writing-tips-plus/abbreviations-acronyms-and-initialisms"
+      ],
+      [
+        "Cambridge · Acronym",
+        "https://dictionary.cambridge.org/dictionary/english/acronym/"
+      ]
+    ],
+    "number": 32,
+    "g": 3,
+    "category": "Words in context",
+    "clip": [
+      "-ZphEISCVRI",
+      "Acronyms According to ISMO"
+    ],
+    "start": 7,
+    "end": 55,
+    "tag": [
+      "FBI",
+      "NASA"
+    ],
+    "warn": "The longer set includes swearing.",
+    "drill": "Someone says “Meet at the YMCA.” First ask them to repeat the letters. Then ask what those letters mean. Which question would help you spell the name?"
+  },
+  {
+    "id": "tip",
+    "level": "B1",
+    "topic": "Words with several meanings",
+    "title": "If someone gives you a tip, do you get paid?",
+    "goal": "Tell when a tip is advice, money or the end of an object.",
+    "hear": "How many different meanings of “tip” can you hear? Name two.",
+    "setup": "You ask a customer for a tip. They could pay you extra or offer advice on how to do your job. ISMO asks how one little word ended up doing both jobs.",
+    "rule": "A tip about how to do something is advice. A tip left for someone who served you is extra money. The tip of a pencil is its pointed end. Look at the words around tip to choose the meaning.",
+    "pair": [
+      "The guide gave us a tip about parking.",
+      "We learned where to park.",
+      "We gave the guide a tip after the tour.",
+      "We paid the guide something extra."
+    ],
+    "quiz": [
+      [
+        "Your art teacher says, “Use the tip of the brush for the whiskers.” What should touch the paper?",
+        "The narrow end of the brush",
+        "The metal band on the brush",
+        "The wide side of the brush",
+        "The narrow end makes the fine lines the teacher wants.",
+        "The band holds the brush together. Which part makes a fine line?",
+        "The wide side covers more paper. How thin should a whisker be?"
+      ],
+      [
+        "A neighbour asks, “Any tips for keeping my bike dry?” What would help?",
+        "Try a waterproof cover.",
+        "I usually leave ten per cent.",
+        "The pointed end faces down.",
+        "Tips for doing something are pieces of advice. The cover is a practical suggestion.",
+        "A percentage could make sense after a service. Who has provided one here?",
+        "Look at the words after tips. Is your neighbour asking about the end of an object?"
+      ]
+    ],
+    "task": "A new coworker at a café asks for a tip on carrying drinks. Give one suggestion. Then say where customers can leave a cash tip.",
+    "nudge": "Can a listener tell which tip is money even if they miss the start of your reply?",
+    "model": "Here’s a tip for carrying drinks. Put the heaviest cup in the centre of the tray. Customers can leave a tip in the jar by the till.",
+    "say": [
+      "a useful tip",
+      "leave a tip",
+      "the tip of a pen"
+    ],
+    "refs": [
+      [
+        "Cambridge · Three meanings of tip",
+        "https://dictionary.cambridge.org/dictionary/learner-english/tip"
+      ],
+      [
+        "Merriam-Webster · the original clip",
+        "https://www.merriam-webster.com/video/ismo-comedy-tipping-tip"
+      ]
+    ],
+    "number": 33,
+    "g": 3,
+    "category": "Words in context",
+    "clip": [
+      "jTE48vM0GvA",
+      "People Tipping",
+      "Merriam-Webster"
+    ],
+    "start": 0,
+    "end": 0,
+    "tag": [
+      "a tip",
+      "the tip"
+    ],
+    "warn": "",
+    "drill": "Finish “Thanks for the tip” with a reason. Make the first speaker a waiter and the next speaker a tourist who was given directions."
+  },
+  {
+    "id": "boot",
+    "level": "B1",
+    "topic": "Regional vocabulary",
+    "title": "Why would a suitcase fit in a boot?",
+    "goal": "Find the luggage space in a car when someone uses a different word for it.",
+    "hear": "Listen for each new meaning of trunk, starting with the car.",
+    "setup": "ISMO finds an American word for the British car boot. The same word turns up on a tree, a person and an elephant.",
+    "rule": "A car’s luggage space is usually called the boot in Britain and the trunk in Canada and the US. Trunk can also mean a tree’s main stem, a person’s torso or an elephant’s long nose. Listen for whose trunk it is.",
+    "pair": [
+      "Can you put the bags in the boot?",
+      "A British driver is asking you to load the car.",
+      "Can you put the bags in the trunk?",
+      "A Canadian driver is asking for the same help."
+    ],
+    "quiz": [
+      [
+        "Your British host keeps a spare tire under the floor of the boot. Where should you look?",
+        "Under the panel in the trunk",
+        "Under the mat by the driver’s feet",
+        "Under the hood beside the engine",
+        "The host means the storage space at the back of the car.",
+        "The mat is where the driver’s feet go. Where would your host put a suitcase?",
+        "The hood covers the engine on this car. Which end of the car has the luggage space?"
+      ],
+      [
+        "In a nature film, an elephant lifts a branch with its trunk. What lifts the branch?",
+        "The elephant’s long nose",
+        "The tree’s main stem",
+        "The elephant’s whole body",
+        "The word “its” points back to the elephant. The elephant can wrap its long nose around a branch.",
+        "A tree has a trunk too. Which one is doing the lifting?",
+        "When trunk means torso, it covers just the middle of the body. What can the elephant wrap around a branch?"
+      ]
+    ],
+    "task": "A friend from Leeds asks you to put a hockey bag in the boot. Check that you mean the same place and offer to help.",
+    "nudge": "Did you use a second word for boot so your friend can confirm the meaning?",
+    "model": "Do you mean the trunk? I’ll lift the bag in for you.",
+    "say": [
+      "the boot of the car",
+      "open the trunk",
+      "the trunk of a tree",
+      "an elephant’s trunk"
+    ],
+    "refs": [
+      [
+        "Cambridge · Boot and trunk",
+        "https://dictionary.cambridge.org/dictionary/essential-british-english/boot"
+      ],
+      [
+        "Cambridge · Four uses of trunk",
+        "https://dictionary.cambridge.org/dictionary/english/trunk?topic=the-human-torso"
+      ]
+    ],
+    "number": 34,
+    "g": 3,
+    "category": "Words in context",
+    "clip": [
+      "ceffy6BbEhU",
+      "Junk in the Trunk",
+      "Merriam-Webster"
+    ],
+    "start": 44,
+    "end": 76,
+    "tag": [
+      "boot",
+      "trunk"
+    ],
+    "warn": "The later part includes body slang.",
+    "drill": "Start a sentence with “The trunk is…” Give enough detail for a listener to picture a car, then a tree, then an elephant."
+  },
+  {
+    "id": "restart",
+    "level": "B1",
+    "topic": "Nouns and verbs",
+    "title": "Does a computer need a shoe to boot up?",
+    "goal": "Work out what ‘boot’ means in a shoe shop, on a soccer field and in a computer lab.",
+    "hear": "Listen for the two ways ISMO suggests you could boot a computer.",
+    "setup": "ISMO turns a piece of footwear into an action. If a computer refuses to start, he jokes that a kick is another way to boot it.",
+    "rule": "‘A boot’ can be a shoe that covers your ankle. As a verb, ‘boot’ can mean kick a ball hard. A computer ‘boots up’ when it starts and gets ready to use. Look for the object or the subject to decide which meaning fits.",
+    "pair": [
+      "I booted the ball across the field.",
+      "I kicked the ball hard.",
+      "I booted up the laptop before class.",
+      "I started the computer."
+    ],
+    "quiz": [
+      [
+        "The goalkeeper booted the ball past the halfway line. Which word could replace ‘booted’ here?",
+        "kicked",
+        "caught",
+        "carried",
+        "‘Booted’ describes a strong kick that sends the ball across the field.",
+        "Catching stops the ball. What sent it forward?",
+        "Carrying means keeping the ball with you. What did the goalkeeper do with a foot?"
+      ],
+      [
+        "A classmate says, ‘Give me a minute. My computer is still booting up.’ What are they waiting for?",
+        "The computer to finish starting.",
+        "A classmate to bring a charger.",
+        "A document to finish printing.",
+        "The computer is getting ready to use.",
+        "A charger adds power. Did your classmate ask for one?",
+        "The sentence names the computer. Does it mention a document or printer?"
+      ]
+    ],
+    "task": "A friend sends the message ‘I lost a boot and my tablet won’t boot up.’ Explain both problems to a teacher. Keep the name of the missing item and replace the verb.",
+    "nudge": "Did you mention one missing item and one problem with a device? Check that neither meaning got lost.",
+    "model": "My friend can’t find one of her boots. Her tablet won’t start either.",
+    "say": [
+      "a pair of boots",
+      "boot the ball",
+      "boot up the computer"
+    ],
+    "refs": [
+      [
+        "Cambridge Dictionary · boot",
+        "https://dictionary.cambridge.org/us/dictionary/english/boot"
+      ]
+    ],
+    "number": 35,
+    "g": 3,
+    "category": "Words in context",
+    "clip": [
+      "ceffy6BbEhU",
+      "Junk in the Trunk",
+      "Merriam-Webster"
+    ],
+    "start": 7,
+    "end": 44,
+    "tag": [
+      "a boot",
+      "boot up"
+    ],
+    "warn": "The later part includes body slang.",
+    "drill": "Say “I need a boot” and “I need to boot up the computer.” Which small word before “boot” tells you that it names an object?"
+  },
+  {
+    "id": "spot",
+    "level": "B1",
+    "topic": "Food idioms",
+    "title": "If lunch hit the spot, where is the spot?",
+    "goal": "Tell a host why a meal was exactly what you needed.",
+    "hear": "Listen for the question ISMO asks when he hears someone praise a meal.",
+    "setup": "When someone says a meal “hit the spot”, ISMO wonders where this mysterious spot is and why he never knew he had one.",
+    "rule": "Say a meal or drink ‘hit the spot’ when it gave you exactly what you wanted at that moment. The same food might taste good on any day. ‘Hit the spot’ tells us how well it suited you just then.",
+    "pair": [
+      "I love hot chocolate.",
+      "I usually enjoy this drink.",
+      "That hot chocolate really hit the spot after skating.",
+      "It was just what I needed after being out in the cold."
+    ],
+    "quiz": [
+      [
+        "You hand a thirsty runner some cold water. She says, ‘That hit the spot!’ What does she mean?",
+        "That was just what I needed.",
+        "That was a little too cold.",
+        "That was more than I could drink.",
+        "The water satisfied her thirst at just the right moment.",
+        "She is reacting to getting a drink. Does she complain about the temperature?",
+        "Did she mention the size of the drink?"
+      ],
+      [
+        "Which message says the meal satisfied you today, even though you rarely eat it?",
+        "I seldom eat soup, but today it hit the spot.",
+        "I always order soup. It’s my favourite.",
+        "I hardly ever eat soup. Today I skipped it again.",
+        "‘Seldom’ means rarely. The second half tells us why today was different.",
+        "How often does a person who always orders soup have it?",
+        "If you skipped it, did you get to taste it today?"
+      ]
+    ],
+    "task": "A friend packed you a sandwich for a long train ride. Text your friend when you finish eating. Use ‘hit the spot’ and explain why.",
+    "nudge": "Could your friend tell why you were so glad to have that sandwich at that moment?",
+    "model": "Thanks for the sandwich! I’d missed breakfast, so it really hit the spot.",
+    "say": [
+      "That hit the spot.",
+      "Just what I needed.",
+      "That really hit the spot."
+    ],
+    "refs": [
+      [
+        "Cambridge Dictionary · hit the spot",
+        "https://dictionary.cambridge.org/dictionary/english/hits-the-spot"
+      ]
+    ],
+    "number": 36,
+    "g": 3,
+    "category": "Words in context",
+    "clip": [
+      "scb_eDhM3-8",
+      "Finger Licking Good"
+    ],
+    "start": 0,
+    "end": 25,
+    "tag": [
+      "hit",
+      "the spot"
+    ],
+    "warn": "The word “hell” occurs here. Pause before the later adult joke.",
+    "drill": "Picture coming in from the cold. Name something that would hit the spot. Now imagine finishing a run on a hot day. How does your choice change?"
+  },
+  {
+    "id": "licking",
+    "level": "B1",
+    "topic": "Choosing a compliment",
+    "title": "Can a movie be finger-licking good?",
+    "goal": "Pick words that tell someone what you enjoyed about a meal or a film.",
+    "hear": "Listen for the first time ISMO uses a food compliment to describe something you cannot eat.",
+    "setup": "ISMO likes “finger-licking good” so much that he tries using it to recommend a film. Suddenly the listener has a strange picture of the cinema.",
+    "rule": "‘Finger-licking good’ suggests the food tastes so good you want every last bit. It sounds playful. For a movie that held your attention, try ‘gripping’. A food phrase in a film review might sound like a deliberate joke.",
+    "pair": [
+      "Those sticky ribs were finger-licking good.",
+      "I loved the flavour.",
+      "That mystery was gripping.",
+      "I wanted to know what happened next."
+    ],
+    "quiz": [
+      [
+        "A friend asks why you had to know the ending of a detective series. Which reply best explains the suspense?",
+        "It was gripping. I had to find out who lied.",
+        "It was hilarious. I laughed at the detective’s hat.",
+        "It was beautiful. I loved the winter scenes.",
+        "The unanswered question gave you a reason to watch the next episode.",
+        "A funny hat might make you laugh. Which reply explains the need to keep watching?",
+        "Which reply tells us about the story rather than the scenery?"
+      ],
+      [
+        "A café wants a playful line about the taste of its new maple doughnuts. Which fits?",
+        "Our maple doughnuts are finger-licking good.",
+        "Our maple doughnuts are selling fast.",
+        "Our maple doughnuts are ready by seven.",
+        "The image of licking maple syrup off your fingers suggests a delicious treat.",
+        "Sales tell us how popular the doughnuts are. What do they taste like?",
+        "This tells customers when to come in. Where is the clue about flavour?"
+      ]
+    ],
+    "task": "You had dinner and saw a thriller with a friend. Send a classmate two short recommendations, one about the meal and one about the film. Say what made each worth trying.",
+    "nudge": "Swap the two compliments. Would the words still sound natural? Add a detail that belongs to just one experience.",
+    "model": "Try the dumplings. The ginger sauce was delicious. The film was gripping because the main suspect kept changing his story.",
+    "say": [
+      "finger-licking good",
+      "a delicious meal",
+      "a gripping film"
+    ],
+    "refs": [
+      [
+        "Cambridge Dictionary · delicious",
+        "https://dictionary.cambridge.org/dictionary/english/delicious"
+      ],
+      [
+        "Cambridge Dictionary · gripping",
+        "https://dictionary.cambridge.org/dictionary/english/gripping"
+      ]
+    ],
+    "number": 37,
+    "g": 3,
+    "category": "Words in context",
+    "clip": [
+      "scb_eDhM3-8",
+      "Finger Licking Good"
+    ],
+    "start": 25,
+    "end": 63,
+    "tag": [
+      "tasty",
+      "gripping"
+    ],
+    "warn": "This Short contains mild swearing and a later adult joke.",
+    "drill": "Recommend a soup and a thriller. Add a detail to each compliment. Can a listener tell which you mean without hearing the words “soup” or “thriller”?"
+  }
+]

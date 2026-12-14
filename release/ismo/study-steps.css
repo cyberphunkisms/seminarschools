@@ -1,0 +1,114 @@
+/* Lesson navigation uses the reading palette of the parent subject. */
+.study-page :is(.lesson-steps,.lesson-finish,.study-tools,.ismo-pick) {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.55rem 1.25rem;
+  font:500 .93rem/1.55 var(--study-text,system-ui); color:var(--study-accent);min-width:0;
+}
+.study-page :is(.lesson-steps,.lesson-finish,.study-tools,.ismo-pick) a {font:inherit;color:inherit;text-decoration:underline;text-underline-offset:.22rem}
+.study-page .lesson-steps {margin:.9rem 0 0}
+.study-page .lesson-steps [data-resume],.study-page [data-continue]{font-weight:700}
+.study-page .lesson-finish {padding:.95rem 0;border-block:1px solid var(--ss-rule,var(--study-line));margin-block:1.5rem;justify-content:space-between;}
+.lesson-finish [role=status]:empty,[data-lesson-state]:empty,[data-state-name]:empty{display:none}
+.study-page .lesson-finish [role=status]:not(:empty){flex-basis:100%;color:var(--study-ink)}
+.study-page .lesson-finish button,.study-page .ss-actions [data-hear-writing] {background:var(--study-panel);border:1px solid var(--study-accent);border-radius:.25rem;color:var(--study-accent);font:600 .94rem/1.3 system-ui;padding:.55rem .85rem;min-height:44px;cursor:pointer;}
+.study-page [data-state-name]:not(:empty),.study-page [data-lesson-state] {color:var(--study-accent);font:600 .86rem/1.5 system-ui;}
+.study-page [data-state-name]:not(:empty)::before{content:" · ";}
+.study-page .study-tools {margin:.6rem auto;justify-content:space-between;align-items:baseline}
+.study-page .study-tools:has([hidden]):has([data-progress-summary]:empty){display:none}
+.study-page .study-tools [data-progress-summary]{color:var(--study-muted)}
+.study-page .study-search .study-more {min-width:0;grid-column:1/-1;background:none;padding:0;border:0;margin:0;box-shadow:none;}
+.study-page .study-more summary {font:600 .93rem/1.6 system-ui;cursor:pointer;padding:.3rem 0;list-style:revert;color:var(--study-accent);}
+.study-page .study-more .study-choices {display:flex;gap:.65rem 1.15rem;align-items:end;flex-wrap:wrap;padding:.4rem 0}
+.study-page .study-more .study-choices label{flex:1 1 10rem;}
+.study-page .study-more .study-choices label:has(input){display:flex;align-items:center;gap:.55rem;padding-block:.25rem;min-height:44px;flex-basis:13rem;}
+.study-page .study-more .study-choices input[type=checkbox]{width:1.12rem;height:1.12rem;min-height:0;flex:none;accent-color:var(--study-accent)}
+.study-page :is(.ismo-pick,.study-more) button {border:0;cursor:pointer;background:transparent;padding:.35rem 0;min-height:38px;color:var(--study-accent);font:600 .93rem/1.45 system-ui;text-decoration:underline;text-underline-offset:.22em}
+.study-page .ismo-pick {margin:.5rem 0 .9rem}
+.study-page .study-search output:empty{display:none}
+.study-page .study-search:has(select[name=series]):not(:has(select[name=subject])) {grid-template-columns:2fr 1fr}
+.study-page .study-search:not(:has([name=subject])):has([data-study-options]){grid-template-columns:2fr 1fr}
+.study-page .study-search,.study-page .ismo-pick,.study-page :is(#quick-response,#workshop,#more-practice,.cgc-layout) {scroll-margin-top:1rem}
+.study-page [data-ismo] :is(.ss-brief,.lesson-visual){min-width:0}
+.study-page .ss-intro[data-ismo]{align-items:start}
+.study-page [data-ismo] .lesson-visual {align-self:center;}
+.study-page [data-ismo] .lesson-visual figcaption {font:400 .92rem/1.55 system-ui,sans-serif;color:var(--study-muted)}
+.study-page [data-ismo] .lesson-visual figcaption a {color:var(--study-accent)}
+.study-page [data-ismo] .ss-brief details {border:0;padding:.55rem 0;margin:.25rem 0;background:none;box-shadow:none}
+.study-page [data-ismo] .ss-brief summary {font:600 1rem/1.45 system-ui;cursor:pointer;color:var(--study-accent);padding:.3rem 0}
+.study-page [data-ismo] .ss-brief .listening-note,.study-page .lesson-caution {font-size:.95rem;line-height:1.5;color:var(--study-focus);font-weight:550}
+.study-page .lesson-caution {font-size:.86rem!important}
+.study-page [data-ismo] .clip-cue {font:600 .87rem/1.5 ui-monospace,monospace;color:var(--study-accent);letter-spacing:normal;margin:0 0 .6rem}
+.study-page [data-ismo] .lesson-visual .clip-poster {position:relative;display:grid;align-content:center;min-height:11rem;padding:clamp(.55rem,2vw,1.5rem);background:var(--study-quiet-panel);border-block:1px solid var(--study-line);text-align:center;overflow-wrap:anywhere;text-decoration:none}
+.study-page .clip-poster span {position:relative;display:block;color:var(--study-accent);font:500 clamp(1.85rem,3.7vw,3.35rem)/1.15 var(--study-heading);letter-spacing:-.04em;padding:.45rem .7rem;}
+.study-page .clip-poster span+span::before{content:"";display:block;background:var(--study-line);height:1px;width:2.4rem;margin:-.45rem auto .45rem}
+.study-page .clip-poster:hover span {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.study-page .lesson-visual .clip-preview {position:relative;display:block;overflow:hidden;}
+.study-page .lesson-visual .clip-preview img {width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;}
+.study-page [data-ismo] .clip-preview:has(img[hidden]){display:none}
+.study-page [data-ismo] .clip-preview:has(img:not([hidden]))+.clip-poster{display:none}
+#workshop .ismo-examples {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:.35rem 0 .7rem}
+#workshop .ismo-examples p {margin:.15rem 0;font-size:.97rem}
+#workshop .ismo-examples strong {font:600 1.25rem/1.35 Georgia,serif;color:var(--deep)}
+#workshop .ismo-examples>div{padding-left:1rem;border-left:2px solid var(--deep);}
+#workshop .ismo-say {margin-bottom:1.4rem;color:var(--text)}
+#workshop .ismo-say .phrases button{color:var(--deep);border:1px solid var(--deep);background:white;padding:.45rem .7rem}
+#workshop .ismo-say .phrases button:disabled {cursor:default;opacity:1}
+#workshop .ismo-say .phrases button[aria-pressed=true]{color:white;background:var(--deep)}
+#workshop .ismo-say .voice-tools label {display:flex;align-items:center;margin:0}
+#workshop .ismo-say .voice-tools input{min-height:0}
+#workshop .ismo-say p{margin:.5rem 0;}
+#workshop [hidden],.study-page :is(.ss-actions,.lesson-finish,.lesson-steps,.study-tools) [hidden]{display:none!important}
+@media(max-width:650px){
+ .study-page .study-search:has([data-study-options]){grid-template-columns:minmax(0,1fr)!important}
+ .study-page .study-more .study-choices label{flex-basis:100%}
+ .study-page .lesson-steps{gap:.38rem 1rem}
+ .study-page .lesson-steps a{padding:.23rem 0}
+ #workshop .ismo-examples{grid-template-columns:1fr}
+}
+@media print {
+ body.study-page :is(.lesson-steps,.lesson-finish,.study-tools,.ismo-pick,.study-search,.ismo-say .voice-tools,.ismo-say .phrases,.ismo-say .voice-note){display:none!important}
+ body.only-practice #workshop .ismo-examples {display:grid;grid-template-columns:1fr 1fr;break-inside:avoid}
+ body.only-practice #workshop .ismo-examples :is(strong,p){font-size:10pt;margin:.1rem 0}
+ body.only-practice #workshop .ismo-say{margin:.25rem 0}
+ body.only-practice #workshop :is(.ismo-rule,.ismo-say p){font:10pt/1.35 Georgia,serif}
+ body.ss-print-task .study-lesson .ss-title,body.ss-print-task .study-lesson .ss-title h1{display:block!important;}
+ body.ss-print-task .study-lesson .ss-title h1{font:600 17pt/1.2 Georgia,serif!important}
+ body.ss-print-task .study-lesson .ss-on-paper{min-height:12em}
+}
+.study-page [data-ismo] .clip-preview:not(:has(img)) {display:none}
+.study-page .study-search,.study-page .study-search *{box-sizing:border-box}
+.study-page .study-search select,.study-page .study-search input {max-width:100%}
+.study-page .study-search .study-choices select {padding:.45rem .55rem;min-height:2.75rem;}
+.study-page .lesson-steps {padding-inline:0;margin-inline:0;}
+.study-page [data-ismo] .ss-brief p.clip-cue{font-size:.94rem;line-height:1.55;font-weight:600}
+.study-page .study-more:not([open])>div{display:none}
+@media print {
+ body.study-reading:not(.ss-print-task):not(.only-practice) #more-practice[open] {display:block!important}
+ body.study-reading:not(.ss-print-task):not(.only-practice) #more-practice[open] .study-heading {display:block!important}
+ body.study-reading:not(.ss-print-task):not(.only-practice) #more-practice[open] .study-heading .study-links{display:none}
+}
+/* Keep the shared field legible while the paper and text stay unchanged. */
+body.study-page[data-geometry] #indraLayer {opacity:var(--indra-opacity-resolved,.115)!important}
+.study-page .parallel-lessons {margin:1.5rem 0;max-width:68ch;color:var(--study-ink)}
+.study-page .parallel-lessons h2 {font:500 1.38rem/1.3 Georgia,serif;margin-bottom:.75rem}
+.study-page .parallel-lessons :is(p,li){font:400 1rem/1.45 var(--study-text,system-ui);margin:0 0 .75rem}
+.study-page .parallel-lessons a{font-weight:600;color:var(--study-accent);text-decoration:underline;text-underline-offset:.18em}
+.study-page .parallel-lessons ul{list-style:none;padding:0}
+.study-page .parallel-lessons:not(:has(li:not([hidden]))){display:none}
+@media print {body.study-page .parallel-lessons{display:none!important}}
+.study-page .lesson-jumps{display:flex;gap:.45rem 1.25rem;flex-wrap:wrap;padding:0;margin:.6rem 0 1rem}
+.study-page .lesson-jumps a{font-weight:600;color:var(--study-accent);text-underline-offset:.2em}
+.study-page #find{margin:1.2rem 0 2rem}
+.study-page .lesson-finish a{flex:1 1 18rem;max-width:34ch;text-wrap:pretty}
+.study-page .lesson-finish [data-next]{text-align:end}
+.study-page .study-search .clip-flag{display:flex;grid-column:1/-1;flex-direction:row;align-items:center;gap:.6rem;min-height:2.1rem;font-size:.9rem;}
+.study-page .study-search .clip-flag input{width:1.1rem;height:1.1rem;min-height:0;flex-shrink:0;accent-color:var(--study-accent)}
+.study-page .study-search .study-more,.study-page .study-search [data-reset-study]{grid-column:1/-1}
+.study-page .study-search [data-reset-study]{background:transparent;border:none;color:var(--study-accent);cursor:pointer;text-decoration:underline;text-underline-offset:.2em;justify-self:start;padding:.35rem 0;font-weight:600}
+.study-page .study-search [data-reset-study][hidden]{display:none!important}
+.study-page .ismo-pick button:not([aria-pressed=true]){font-weight:450}
+.study-page .ismo-pick button[aria-pressed=true]{text-decoration-thickness:2px}
+.study-page .ss-folder section h3{color:var(--study-accent);font:600 1rem/1.5 system-ui;margin:1rem 0 .3rem}
+.study-page .lesson-steps a:first-child[href*="?"]{font-weight:650}
+.study-page .ss-shelf,.study-page #subjects{scroll-margin-top:1.25rem}
+@media(max-width:680px){.study-page .lesson-finish a{flex-basis:100%;max-width:none}.study-page .lesson-finish [data-next]{text-align:start}}
+@media print{.lesson-jumps{display:none!important}}

@@ -1,0 +1,350 @@
+[
+  {
+    "id": "shit",
+    "level": "B1",
+    "topic": "Articles in slang",
+    "title": "How does “the” turn “shit” into praise?",
+    "goal": "Tell whether a friend loved or hated something and report the opinion politely.",
+    "hear": "Listen for the tiny word just before the swear word when the opinion turns positive.",
+    "setup": "ISMO thinks he can recognize a terrible review. Then he hears someone slip “the” before the same swear word, and the review becomes a recommendation.",
+    "rule": "In casual North American slang, ‘is shit’ means something is awful. ‘Is the shit’ can mean it is excellent. Both expressions are vulgar. Listen for the whole phrase, then choose a cleaner word when you pass on the opinion.",
+    "pair": [
+      "That sound system is shit.",
+      "The speaker thinks it sounds terrible.",
+      "That sound system is the shit.",
+      "The speaker thinks it sounds fantastic."
+    ],
+    "quiz": [
+      [
+        "A friend texts, ‘This bakery is the shit!’ Which reply shows you understood the recommendation?",
+        "What should I try there?",
+        "Where should we go instead?",
+        "What went wrong with your order?",
+        "Your friend is praising the bakery. Asking what to order follows that recommendation.",
+        "Look for the little word after ‘is’ before suggesting a different bakery.",
+        "Read the full phrase again. Does your friend sound disappointed?"
+      ],
+      [
+        "A classmate writes, ‘The new bus app is shit.’ What can you tell the transit office without adding a detail?",
+        "One rider thinks the app is terrible.",
+        "One rider thinks the app is excellent.",
+        "One rider says the app keeps crashing.",
+        "There is no ‘the’ after ‘is’. The rider is unhappy and gives no reason.",
+        "Check where ‘the’ appears. The one before ‘new bus app’ belongs to the subject.",
+        "A crash could explain a bad review. Did the rider actually say that happened?"
+      ]
+    ],
+    "task": "A friend texts, ‘The band was the shit. The seats were shit.’ Give both opinions in one sentence for a school concert review.",
+    "nudge": "Underline the word that praises the band and circle the word that criticizes the seats. Have you kept the strength of both opinions?",
+    "model": "The band was brilliant, but the seats were awful.",
+    "say": [
+      "It was awful.",
+      "It was amazing.",
+      "The food was excellent."
+    ],
+    "refs": [
+      [
+        "Merriam-Webster · shit, especially sense 7a",
+        "https://www.merriam-webster.com/dictionary/shit"
+      ]
+    ],
+    "number": 44,
+    "g": 5,
+    "category": "Strong language",
+    "clip": [
+      "igh9iO5BxBo",
+      "I Didn’t Know Sh*t"
+    ],
+    "start": 15,
+    "end": 40,
+    "tag": [
+      "shit",
+      "the shit"
+    ],
+    "warn": "Frequent strong language. Practise the neutral versions.",
+    "drill": "Imagine reading two restaurant reviews. One says the food is awful. The other calls it excellent. Point to the matching example above for each opinion. Say only the polite versions."
+  },
+  {
+    "id": "know",
+    "level": "B2",
+    "topic": "Knowledge and negation",
+    "title": "Does ‘she knows her shit’ mean she needs help?",
+    "goal": "Recognize a claim about expertise and explain it in professional English.",
+    "hear": "Listen for the negative verb when ISMO admits how little he understood.",
+    "setup": "ISMO thought he knew the meaning of “shit”. He admits he “didn’t know shit”, using the very word that confused him to say he knew nothing.",
+    "rule": "‘She doesn’t know shit about bikes’ dismisses her knowledge. Compare a different expression, ‘She knows her shit.’ The possessive ‘her’ goes with ‘she’ and the phrase praises her skill. Both are vulgar. ‘She knows her stuff’ is a milder compliment.",
+    "pair": [
+      "I don’t know shit about cameras.",
+      "I know almost nothing about cameras.",
+      "I know my shit when it comes to cameras.",
+      "I know a lot about cameras."
+    ],
+    "quiz": [
+      [
+        "Your neighbour says, ‘Ask Ren about the leak. He knows his shit.’ Why does she suggest Ren?",
+        "She trusts his skill with plumbing.",
+        "She thinks he needs practice.",
+        "She thinks he caused the leak.",
+        "‘He knows his’ introduces praise here. Ren is someone she would ask for advice.",
+        "Compare ‘he knows his’ with ‘he doesn’t know’. Which one did she use?",
+        "She explains why Ren could help. Does she say who caused the leak?"
+      ],
+      [
+        "A volunteer says, ‘I don’t know shit about gardening.’ Which introduction keeps the point and suits a meeting?",
+        "I know very little about gardening.",
+        "I have little interest in gardening.",
+        "I know quite a bit about gardening.",
+        "The volunteer is admitting a lack of knowledge. ‘Very little’ keeps that meaning politely.",
+        "Someone can love a subject and still be a beginner. Which idea does ‘know’ express?",
+        "Listen for ‘don’t’. It changes how much the volunteer claims to know."
+      ]
+    ],
+    "task": "A colleague says, ‘Priya knows her shit when it comes to spreadsheets.’ Write a polite email asking Priya for help with a budget formula. Mention why you chose her.",
+    "nudge": "Would Priya know both what you need and what skill you value? Replace any swear word with a specific skill.",
+    "model": "Hi Priya, I hear you’re great with spreadsheets. Could you help me fix the formula for our monthly total?",
+    "say": [
+      "She knows her stuff.",
+      "He knows his stuff.",
+      "I know very little about it."
+    ],
+    "refs": [
+      [
+        "Merriam-Webster · shit, sense 7b",
+        "https://www.merriam-webster.com/dictionary/shit"
+      ],
+      [
+        "Radosław Dylewski · knowledge and experience, page 527",
+        "https://repozytorium.amu.edu.pl/server/api/core/bitstreams/833f7084-0211-499c-8429-8a83ef1bfd81/content#page=17"
+      ]
+    ],
+    "number": 45,
+    "g": 5,
+    "category": "Strong language",
+    "clip": [
+      "igh9iO5BxBo",
+      "I Didn’t Know Sh*t"
+    ],
+    "start": 0,
+    "end": 15,
+    "tag": [
+      "don’t know",
+      "know my…"
+    ],
+    "warn": "Frequent strong language. Practise the neutral versions.",
+    "drill": "A colleague says “Ask Kim. She really knows her stuff.” Recommend Kim to someone else. Name the skill you think the speaker has in mind."
+  },
+  {
+    "id": "care",
+    "level": "B2",
+    "topic": "Caring and criticism",
+    "title": "Does giving someone shit mean you care?",
+    "goal": "Tell concern from criticism and explain a disagreement without swearing.",
+    "hear": "Which version includes the word ‘a’? Listen for the person receiving the criticism.",
+    "setup": "Giving someone shit can mean telling them off. ISMO puts “a” in the phrase and drops the person. Now he’s telling us he cares.",
+    "rule": "“I give a shit about it” means I care. “I don’t give a shit” sounds dismissive. “They gave me shit” and “They gave shit to me” can both mean they criticized or teased me. Listen for the person after “gave” or “to”.",
+    "pair": [
+      "I give a shit about the deadline.",
+      "Meeting it matters to me.",
+      "Jo gave me shit about the deadline.",
+      "Jo gave me a hard time about it."
+    ],
+    "quiz": [
+      [
+        "‘I’m the only one here who gives a shit about the garden.’ What bothers this speaker?",
+        "Nobody else seems to care.",
+        "Everyone else criticizes me.",
+        "Everyone insists on helping.",
+        "‘Gives a shit about’ tells you the garden matters to the speaker.",
+        "Which word would show that the speaker received criticism?",
+        "How many people does the speaker say care?"
+      ],
+      [
+        "‘My teammates gave me shit for leaving early.’ What could go in an email to the coach?",
+        "My teammates criticized me for leaving early.",
+        "My teammates worried that I might leave early.",
+        "I criticized my teammates for leaving early.",
+        "‘Me’ receives the criticism. ‘For leaving early’ gives the reason.",
+        "The speaker describes a reaction to something that already happened.",
+        "Who comes before the verb ‘gave’?"
+      ]
+    ],
+    "task": "A classmate texts, ‘I give a shit about the play. I just hate getting shit for forgetting a line.’ Explain both feelings to the director in neutral words.",
+    "nudge": "Would the director know what your classmate cares about and what upset them?",
+    "model": "The play matters to them. They hate being criticized for forgetting a line.",
+    "say": [
+      "It matters to me.",
+      "They gave me a hard time."
+    ],
+    "refs": [
+      [
+        "Merriam-Webster · shit",
+        "https://www.merriam-webster.com/dictionary/shit"
+      ],
+      [
+        "Cambridge · criticism and expressions",
+        "https://dictionary.cambridge.org/dictionary/english/shit"
+      ]
+    ],
+    "number": 46,
+    "g": 5,
+    "category": "Strong language",
+    "clip": [
+      "igh9iO5BxBo",
+      "I Didn’t Know Sh*t"
+    ],
+    "start": 40,
+    "end": 64,
+    "tag": [
+      "give a…",
+      "give me…"
+    ],
+    "warn": "Frequent strong language. Practise the neutral versions.",
+    "drill": "Read the two examples silently. Explain which person cares and which person complained. Retell both lines without the swear word."
+  },
+  {
+    "id": "list",
+    "level": "B2",
+    "topic": "Vague lists",
+    "title": "How much does ‘and shit’ add to a list?",
+    "goal": "Recognize when a list trails off and ask for the details you need.",
+    "hear": "Listen for the one hobby ISMO mentions. Does he actually name a second one?",
+    "setup": "Someone says they like travelling “and shit”. ISMO jokes that the extra words make the list longer without adding a single new hobby.",
+    "rule": "‘And shit’ is a vulgar way to leave a list open. ‘And stuff’ is casual. Both can suggest similar items without naming them. The joke goes further than the evidence. You can’t tell how many other items there are.",
+    "pair": [
+      "I brought glue and stuff.",
+      "You know about the glue. The rest is unclear.",
+      "I brought glue, scissors and tape.",
+      "The speaker names three supplies."
+    ],
+    "quiz": [
+      [
+        "‘We’ll cover rent and stuff.’ You need to know whether electricity is included. What do you know so far?",
+        "Rent is covered. Electricity is unclear.",
+        "Electricity and rent are both covered.",
+        "Rent is the only cost covered.",
+        "The speaker names rent and leaves the rest open.",
+        "Which word in the message names electricity?",
+        "Can an unfinished list rule out every other cost?"
+      ],
+      [
+        "‘I took photos and shit at the game.’ Which sentence can you put in a report with no further evidence?",
+        "They took photos at the game.",
+        "They took photos and recorded interviews.",
+        "All they did was take photos.",
+        "Only the photographs are confirmed. The other activities remain open.",
+        "Which activity did the speaker actually name?",
+        "Does the speaker say there were no other activities?"
+      ]
+    ],
+    "task": "A teammate writes, ‘Bring paper and stuff.’ Ask about two specific supplies you might need for a poster. Use language suitable for the whole class.",
+    "nudge": "Could your teammate give you a clear answer about each item?",
+    "model": "I’ll bring the paper. Should I bring markers too? Who’s bringing the tape?",
+    "say": [
+      "and stuff",
+      "and so on",
+      "What else should I bring?"
+    ],
+    "refs": [
+      [
+        "Cambridge · vague expressions",
+        "https://dictionary.cambridge.org/us/grammar/british-grammar/vague-expressions"
+      ],
+      [
+        "Cambridge · stuff",
+        "https://dictionary.cambridge.org/grammar/british-grammar/stuff"
+      ],
+      [
+        "Merriam-Webster · shit",
+        "https://www.merriam-webster.com/dictionary/shit"
+      ]
+    ],
+    "number": 47,
+    "g": 5,
+    "category": "Strong language",
+    "clip": [
+      "igh9iO5BxBo",
+      "I Didn’t Know Sh*t"
+    ],
+    "start": 153,
+    "end": 182,
+    "tag": [
+      "and…",
+      "what else?"
+    ],
+    "warn": "Frequent strong language. Practise the neutral versions.",
+    "drill": "Imagine a shopping list that says “fruit and stuff”. Ask a question that will help you buy the right items. Then replace the vague ending with two named items."
+  },
+  {
+    "id": "ass",
+    "level": "B2",
+    "topic": "Emphasis and insults",
+    "title": "Why can ‘badass’ be a compliment and ‘dumbass’ an insult?",
+    "goal": "Recognize praise, insults and emphasis, then choose a neutral way to respond.",
+    "hear": "Listen for the word before ‘ass’. Decide whether the speaker admires someone or makes fun of them.",
+    "setup": "ISMO discovers that “badass” can be praise. He tests the same trick on “dumbass” and finds the insult is still there.",
+    "rule": "‘Badass’ can express admiration for someone tough or skilled. ‘Dumbass’ insults someone’s intelligence. In ‘a big-ass bag’, the ending simply stresses the size. These are rough, informal expressions. Consider the situation before deciding whether you heard praise or criticism.",
+    "pair": [
+      "What a badass! She finished the climb in a storm.",
+      "The speaker admires her toughness.",
+      "What a dumbass! She left the map at home.",
+      "The speaker calls her foolish."
+    ],
+    "quiz": [
+      [
+        "A roommate says, ‘There’s a huge-ass spider in the kitchen.’ What does the ending emphasize?",
+        "The spider’s size",
+        "The spider’s danger",
+        "The spider’s speed",
+        "The ending adds force to ‘huge’. It describes how big the spider looks.",
+        "A spider may be frightening. Which word actually describes it here?",
+        "Look at ‘huge’. Would that word tell you how fast a spider moves?"
+      ],
+      [
+        "A fan cheers, ‘Our goalie’s a badass!’ after a difficult save. Which line fits a school sports report?",
+        "Our goalie showed incredible skill.",
+        "Our goalie played a dirty game.",
+        "Our goalie made a foolish mistake.",
+        "The cheering and the save make this praise. ‘Incredible skill’ captures it in a suitable tone.",
+        "The first three letters can mislead you. What happened just before the cheer?",
+        "Which word starts with ‘dumb’? Did you hear that one here?"
+      ]
+    ],
+    "task": "Someone in a group chat calls the lighting technician a ‘dumbass’ because the stage went dark. Write a calm message to the technician that reports the problem and asks for help.",
+    "nudge": "Can the technician tell what went wrong without feeling accused? Remove any claim about who caused it.",
+    "model": "The stage lights just went out. Could you check them before the next song?",
+    "say": [
+      "She’s incredibly skilled.",
+      "That was a foolish mistake.",
+      "It’s a really big bag."
+    ],
+    "refs": [
+      [
+        "Merriam-Webster · ass, third entry",
+        "https://www.merriam-webster.com/dictionary/ass"
+      ],
+      [
+        "Merriam-Webster · badass",
+        "https://www.merriam-webster.com/dictionary/badass"
+      ],
+      [
+        "Merriam-Webster · dumbass",
+        "https://www.merriam-webster.com/dictionary/dumbass"
+      ]
+    ],
+    "number": 48,
+    "g": 5,
+    "category": "Strong language",
+    "clip": [
+      "1P0Z1yq-2FQ",
+      "The Word ASS (new & extended version)"
+    ],
+    "start": 155,
+    "end": 181,
+    "tag": [
+      "bad",
+      "badass"
+    ],
+    "warn": "Strong language and adult humour. Practise the neutral versions.",
+    "drill": "Read the two examples silently. Tell a friend what the climber achieved and what went wrong, leaving out the labels."
+  }
+]
