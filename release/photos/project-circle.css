@@ -1,0 +1,112 @@
+/* Keep the original tree in flow. Its dimensions hold the surrounding page still. */
+.home-branches .branch-explorer.has-circle { container: projectviews / inline-size; overflow:clip }
+.project-strip { position:relative; width:100%; touch-action:pan-y pinch-zoom; overscroll-behavior-inline:contain; isolation:isolate; }
+.project-strip a { -webkit-user-drag:none }
+.project-strip :is(a,button),.project-strip.morphing { user-select:none; -webkit-user-select:none }
+.project-strip.morphing :is(.project-orbit,.project-linear) { pointer-events:none }
+.project-linear { position:relative; }
+.project-orbit { position:absolute; inset:0; visibility:hidden; }
+.project-strip:is(.morphing,.opened) .project-orbit { visibility:visible }
+.project-strip.opened:not(.morphing) .project-linear { visibility:hidden }
+.project-strip.morphing :is(.project-linear,.petal-background,.petal-vines) { will-change:opacity }
+.project-strip.morphing :is(.petal-section,.petal-hub,.petal-project,.petal-links) { will-change:translate,scale,opacity }
+.project-strip.morphing .branch-control .branch-bloom { transition:none!important }
+.petal-scene { position:sticky; top:1rem; width:100%; height:min(100%,clamp(33rem,88svh,49rem)); display:flex; flex-direction:column }
+.petal-sky { position:relative; flex:1; min-height:0 }
+.petal-vines { position:absolute; display:block; left:0; top:0; width:100%; pointer-events:none; }
+.project-orbit .petal-back { position:absolute; top:50%; left:50%; translate:-50% -50%; width:20%; height:var(--flower-size,5rem); font:500 clamp(.9rem,1.8cqi,1.12rem)/1.2 var(--serif); color:#ffe1a0; border-radius:50% }
+.petal-back span { position:absolute; text-align:center; left:50%; translate:-50% 0; top:100%; width:100%; padding:.26rem 0; text-shadow:0 1px 4px #0a1817,0 2px 9px #0a1817 }
+.petal-back:is(:hover,:focus-visible) { box-shadow:0 0 26px #fce49a16,inset 0 0 28px #fce49a0a }
+.project-strip .petal-links { flex:none }
+.project-strip.morphing .petal-family:hover .petal-hub { box-shadow:none }
+@media (prefers-reduced-motion:reduce) {
+ .project-strip .petal-icon {transition:none}
+}
+@media (forced-colors:active) {
+ .project-strip .petal-next::before {content:"✿"; align-self:center}
+}
+
+
+.project-orbit a.petal-project[data-project-id="ultimate-safe-cleaner"] { max-width:12.4% }
+.project-orbit a.petal-project:is([data-project-id="book-collector"],[data-project-id="florilegium"],[data-project-id="learning-modules"],[data-project-id="archipelagos"]) { max-width:13.6% }
+.project-strip .petal-hub { z-index:1 }
+.project-strip .petal-back { z-index:2 }
+.project-strip.morphing .petal-back { box-shadow:none }
+.project-strip.opened .petal-project:focus-visible {z-index:3}
+@media print {
+  .project-strip .project-linear { visibility:visible!important; opacity:1!important }
+}
+
+.project-orbit a.petal-project:is([data-project-id="teacher-resources"],[data-project-id="dominus-mundi"],[data-project-id="the-grammar-logic"],[data-project-id="bookworm-burrows"]) { max-width:13.45%; }
+.project-strip .petal-next,.project-strip .petal-back,.project-strip .petal-section { appearance:none; background:transparent; border:0; padding:0; cursor:pointer; text-align:center; color:var(--orbit-gold); }
+.project-linear .petal-next { position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center; border-radius:1.2rem; }
+.project-linear .petal-next span { position:absolute; top:100%; padding:.48rem .22rem; font:500 .79rem/1.3 var(--sans); white-space:nowrap; }
+.project-linear .petal-next:hover span,.petal-back:hover span { text-decoration:underline; text-underline-offset:.25em }
+.project-linear .branch-root:has(.petal-next:hover) .branch-root-bloom { box-shadow:0 0 38px #fbe0a526, inset 0 0 22px #ffe7b419 }
+.project-strip :is(.petal-next,.petal-back,.petal-section,.petal-hub,.petal-project,.petal-choice,.petal-all):focus-visible { outline:2px solid #fff0b9; outline-offset:3px; border-radius:10px }
+.petal-background { position:absolute; inset:0; opacity:0; background:
+ radial-gradient(ellipse at center,#6871423b,transparent 54%),
+ radial-gradient(ellipse at 86% 10%,#a3874724,transparent 48%),
+ radial-gradient(ellipse at 14% 93%,#444f8730,transparent 54%),
+ radial-gradient(circle,#eccf9850 .7px,transparent 1.1px) 17px 8px/103px 89px,
+ radial-gradient(circle,#cae4ae42 .6px,transparent 1px) 9px 36px/67px 113px,
+ radial-gradient(circle,#badaff34 .6px,transparent 1px) 2px 11px/137px 91px,
+ #0c1b19b8; }
+.project-orbit :is(.petal-project,.petal-hub,.petal-section) { position:absolute; left:var(--px); top:var(--py); translate:-50% -50%; margin:0; text-decoration:none; text-align:center; text-wrap:balance; color:var(--tint); }
+.project-orbit :is(.petal-hub,.petal-section) { border-radius:1rem; border:1px solid color-mix(in srgb,var(--tint) 40%,transparent); background:#152420; font:500 clamp(.92rem,1.87cqi,1.16rem)/1.13 var(--serif); padding:.48em .75em; max-width:17.5%; }
+.project-orbit .petal-project { display:flex; flex-direction:column; align-items:center; width:max-content; max-width:14.7%; gap:.31rem; translate:-50% calc(-1 * var(--radius)); --radius:clamp(.92rem,min(2.1cqi,var(--max-node-r,1.1rem)),1.36rem); transform-origin:50% var(--radius); font:500 clamp(.78rem,1.52cqi,.95rem)/1.17 var(--sans); }
+.project-orbit .petal-name { color:#fbf3d9; overflow-wrap:anywhere; text-shadow:0 1px 5px #0b1614,0 1px 6px #07130e; }
+.petal-icon { display:grid; place-items:center; height:calc(var(--radius)*2); width:calc(var(--radius)*2); border-radius:50%; color:var(--tint); border:1.3px solid currentColor; background:radial-gradient(circle at 38% 25%,color-mix(in srgb,var(--tint) 29%,#18211d),#0e1a17 85%); box-shadow:0 0 16px color-mix(in srgb,var(--tint) 25%,transparent),inset 0 0 0 3px #14211f; transition:transform .2s ease,box-shadow .2s ease; }
+.petal-icon svg { width:61%; height:61%; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+.petal-family:focus-within .petal-hub,.petal-family:hover .petal-hub,.petal-section[aria-pressed="true"] { border-color:var(--tint); box-shadow:0 0 24px color-mix(in srgb,var(--tint) 17%,transparent); }
+.project-orbit :is(.petal-project,.petal-choice):is(:focus-visible,:hover) .petal-icon { transform:scale(1.12); box-shadow:0 0 22px color-mix(in srgb,var(--tint) 50%,transparent); }
+.project-orbit :is(.petal-project,.petal-choice):is(:focus-visible,:hover) .petal-name { color:var(--tint); text-decoration:underline; text-underline-offset:.19em; }
+.project-orbit :is(.petal-section,.petal-links) { display:none }
+@container projectviews (max-width:45rem) {
+ .project-orbit .petal-sky { min-height:15.5rem }
+ .project-orbit :is(.petal-project,.petal-hub) { display:none }
+
+
+ .project-orbit .petal-section { display:block; max-width:31%; min-height:44px; width:max-content; left:calc(50% + (var(--px) - 50%) * 1.42); top:calc(50% + (var(--py) - 50%) * 1.6); padding:.42rem .48rem; font-size:clamp(.85rem,3.8cqi,1.08rem); overflow-wrap:anywhere; }
+ .project-orbit .petal-section[aria-pressed=true] { background:color-mix(in srgb,var(--tint) 87%,white); color:#16211c; }
+ .project-orbit .petal-back { width:27%; font-size:clamp(.81rem,3.56cqi,1.17rem) }
+
+ .project-orbit .petal-links { display:grid; border-top:1px solid #b4af813c; margin:0 .85rem; padding:.5rem 0 .8rem }
+ .project-orbit :is(.petal-choice,.petal-all) { display:flex; align-items:center; gap:.83rem; min-height:44px; text-decoration:none; color:var(--tint); font:500 .96rem/1.3 var(--sans); --radius:.97rem; }
+ .project-orbit .petal-all { font:500 1.14rem/1.15 var(--serif); }
+ .petal-choice .petal-icon { flex-shrink:0 }
+ .petal-all::after,.petal-choice::after { content:""; display:block; width:.58rem; height:.58rem; flex-shrink:0; border:solid var(--tint); border-width:1.5px 1.5px 0 0; background:linear-gradient(135deg,transparent 44%,var(--tint) 45% 55%,transparent 56%) }
+ .petal-choice::after { margin-left:auto }
+}
+@container projectviews (max-width:20rem) {
+ .project-orbit .petal-section { padding-inline:.18rem; font-size:.8125rem; }
+ .project-orbit .petal-back { font-size:.76rem; width:30%; }
+ .petal-back span { text-align:center; text-wrap:balance; }
+}
+@container home-body (max-width:46rem) {
+ .project-linear .branch-root { min-height:2.75rem; padding-right:6.4rem; }
+ .project-linear .petal-next { align-items:center; justify-content:flex-end }
+ .project-linear .petal-next span { position:static; font-size:.76rem; padding-inline:0 }
+}
+@media (forced-colors:active) {
+ .petal-back::before { content:"✿"; font-size:2rem; }
+ .project-orbit .petal-section[aria-pressed=true] { outline:3px solid Highlight }
+}
+@media print {
+ .project-strip { display:block; height:auto!important; overflow:visible }
+ .petal-next,.project-orbit { display:none!important }
+}
+
+/* Keep the original image intact at every width. */
+@media screen {
+ body.home #examination.page-epigraph { min-block-size:0; aspect-ratio:3/2; padding-block:min(13%,12rem) min(3%,3rem); }
+ body.home #examination .shore { object-fit:contain; object-position:center; }
+ body.home #examination::before { background:radial-gradient(ellipse 65% 46% at 10% 60%,#071411cf 2%,#0a1411a6 43%,transparent 86%); }
+}
+@media screen and (max-width:48rem) {
+ body.home #examination.page-epigraph { aspect-ratio:auto; min-block-size:0; padding:0 0 1.4rem; }
+ body.home #examination .shore { position:static; width:100%; height:auto; z-index:auto; margin-bottom:1.18rem; }
+ body.home #examination::before { display:none }
+ body.home #examination :is(blockquote,figcaption) { max-inline-size:none; margin-inline:1.27rem; }
+ body.home #examination blockquote { font-size:clamp(1.45rem,5.5vw,2.25rem); margin-bottom:.72rem; }
+}

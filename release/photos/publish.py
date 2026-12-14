@@ -1,4 +1,4 @@
-"""Install the two photographic features after the reviewed site has been built."""
+"""Install the photographs and the optional homepage project circle."""
 from hashlib import sha256
 from pathlib import Path
 
@@ -23,6 +23,14 @@ def publish():
     digest = sha256(b''.join(assets.values())).hexdigest()[:12]
     url = f'/img/places/{digest}/'
     stylesheet = f'\n<link rel="stylesheet" href="{url}photographs.css" media="screen">'
+    # Only the two homepage copies receive the optional second project view.
+    # Keep the existing portfolio and photograph fingerprints independent.
+    branches = {f'project-circle.{ext}': (HERE / f'project-circle.{ext}').read_bytes()
+                for ext in ('css', 'js')}
+    version = sha256(b''.join(branches.values())).hexdigest()[:12]
+    project_url = f'/project-circle/{version}/'
+    project_head = (f'\n<link rel="stylesheet" href="{project_url}project-circle.css">'
+                    f'\n<script defer src="{project_url}project-circle.js"></script>')
     gallery = (HERE / 'gallery.html').read_text(encoding='utf-8').replace('@images/', url)
     if gallery.count('loading="lazy"') != len(GALLERY):
         raise ValueError('Incomplete travel photographs')
@@ -59,6 +67,17 @@ def publish():
             new = once(new, '<link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>', stylesheet) if 'data-page-epigraph-style' in new else once(new, '<head>', stylesheet)
             if new.count(url+'photographs.css') != 1 or 'data-geometry="indra-web"' not in new:
                 raise ValueError(f'Invalid photo layout on {page}')
+            if page == 'index.html':
+                if 'id="branch-explorer"' not in new or 'id="home-web-data"' not in new:
+                    raise ValueError('Expected the existing project tree')
+                if new.count('</head>') != 1:
+                    raise ValueError('Expected one homepage head')
+                if project_head not in new:
+                    new = new.replace('</head>', project_head.lstrip() + '\n</head>')
+                if new.count('project-circle.js') != 1 or new.count('project-circle.css') != 1:
+                    raise ValueError('Unexpected project circle edition')
+                for name, data in branches.items():
+                    paths[folder / project_url.strip('/') / name] = data
             paths[path] = new.encode()
         for name, data in assets.items():
             path = folder / url.strip('/') / name

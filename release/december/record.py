@@ -8,7 +8,7 @@ import re
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-RELEASE = 'seminar-schools-lesson-titles-2026-12-13'
+RELEASE = 'seminar-schools-project-circle-2026-12-14'
 
 
 def make_record(public):
@@ -35,7 +35,14 @@ def make_record(public):
     if len(lessons) != 303 or len(routes) != 606:
         raise ValueError('Unexpected practice inventory')
 
-    names = set(record['asset_digests']) | set(checked) | {
+    home = (public / 'index.html').read_text(encoding='utf-8')
+    circle = re.findall(r'"/(project-circle/[0-9a-f]{12}/project-circle[.](?:css|js))"', home)
+    if len(circle) != 2 or len(set(circle)) != 2 or 'id="branch-explorer"' not in home:
+        raise ValueError('Homepage tree or circle missing')
+    for path in circle:
+        if (public / path).read_bytes() != (HERE.parent / 'photos' / Path(path).name).read_bytes():
+            raise ValueError('Unexpected homepage asset ' + path)
+    names = {'index.html', *circle} | set(record['asset_digests']) | set(checked) | {
         'saul/index.html', 'modules/index.html', 'sitemap.xml',
         'grammarlogic/books/English_Grammar_and_Vocabulary_Workbook.pdf',
         'teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Workbook.pdf',
@@ -45,10 +52,10 @@ def make_record(public):
         for name in sorted(names) if (public / name).is_file()
     }
     if record['release_id'] != RELEASE:
-        record['predecessor_release_id'] = 'seminar-schools-lessons-2026-12-13'
+        record['predecessor_release_id'] = 'seminar-schools-lesson-titles-2026-12-13'
     record['release_id'] = RELEASE
     record['generated_at'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
-    record['note'] = 'Lesson titles revised across the 303 lesson catalogue. Earlier titles remain searchable.'
+    record['note'] = 'The homepage flower opens a circle of featured projects. The cave photograph shows its full frame.'
     record['learning_modules'].update(practice_lessons=len(lessons), practice_routes=len(routes))
     record['withdrawn_answer_routes'] = len(withdrawn)
     ref = os.environ.get('COMMIT_REF', '')
