@@ -19,7 +19,7 @@ PUB = ROOT / 'public'
 ORIGIN = "https://seminarschools.com"
 BLOG = "/cyberphunkisms/"
 ASSETS = BLOG + "assets/"
-RELEASE = "seminar-schools-cyberphunkisms-2026-12-14"
+RELEASE = "seminar-schools-cyberphunkisms-index-2026-12-14"
 paths = set()
 
 
@@ -142,10 +142,60 @@ def layout(p):
     return '<div class="prose">' + '\n'.join(parts) + '</div>'
 
 
-def render(p, number, all_posts, by_url, home=False):
-    url = ORIGIN + (BLOG if home else p['postUrl'])
-    title = 'Cyberphunkisms · Saul Nassau' if home else p['title'] + ' | Cyberphunkisms'
-    description = p['title'] if home else (p['excerpt'] or p.get('video',{}).get('title') or p['title'])
+def shell(title, description, content, structured):
+    listing = structured['@type'] == 'Blog'
+    structured.update({'@context':'https://schema.org',
+                       'author':{'@type':'Person', 'name':'Saul Nassau', 'url':ORIGIN+'/saul/'}})
+    player = '' if listing else f'<script src="{ASSETS}projection.js?v={digest(HERE/"assets/projection.js")[:12]}" defer></script>'
+    return Template((HERE / 'print.html').read_text(encoding='utf8')).substitute(
+        pageTitle=esc(title), address=structured['url'], description=esc(description), image=structured['image'],
+        type='website' if listing else 'article', structured=dump(structured).replace('<',r'\u003c'),
+        skip='Skip to all posts' if listing else 'Skip to the post',
+        returnLink='' if listing else f'<a href="{BLOG}">All posts</a>',
+        content=content, projection=player, styleVersion=digest(HERE/'assets/print.css')[:12],
+        footerVersion=digest(PUB/'js/footer.js')[:12])
+
+
+def display_date(post):
+    return date.fromisoformat(post['date']).strftime('%d %B %Y')
+
+
+def contents(posts):
+    # The collection lists every published post once, including the newest.
+    rows, items = [], []
+    for number, post in zip(range(len(posts), 0, -1), posts):
+        items.append({'@type':'BlogPosting', 'headline':post['title'], 'datePublished':post['date'],
+                      'url':ORIGIN+post['postUrl']})
+        thumb = ''
+        if post.get('cover'):
+            thumb = f'<img src="{ASSETS}{esc(post["cover"])}" alt="" loading="lazy" width="1536" height="1024">'
+        title = esc(post['title'])
+        if post.get('layout') == 'perspective':
+            a, b, c, rest = title.split(' ', 3)
+            title = f'{a} <strong>{b}</strong> <em>{c}</em> {rest}'
+        rows.append(f'''<li>
+          <a class="entry-link" href="{post['postUrl']}">
+            {thumb}
+            <div class="entry-copy">
+              <div class="entry-meta"><span>Nº {number:02d}</span><time datetime="{post['date']}">{display_date(post)}</time></div>
+              <h2>{title}</h2>
+              <span class="open-post">Open post {arrow("entry-arrow")}</span>
+            </div>
+          </a>
+        </li>''')
+    body = f'''<header class="folio contents-head">
+        <h1>All posts</h1><a rel="author" href="/saul/">Saul Nassau</a>
+      </header>
+      <ol class="contents" role="list">{''.join(rows)}</ol>'''
+    return shell('Cyberphunkisms · Saul Nassau', 'All posts by Saul Nassau on Cyberphunkisms.', body,
+                 {'@type':'Blog', 'name':'Cyberphunkisms', 'url':ORIGIN+BLOG,
+                  'image':ORIGIN+'/og-image.png', 'blogPost':items})
+
+
+def render(p, number, all_posts, by_url):
+    url = ORIGIN + p['postUrl']
+    title = p['title'] + ' | Cyberphunkisms'
+    description = p['excerpt'] or p.get('video',{}).get('title') or p['title']
     cover = p.get('cover')
     if cover and (not re.fullmatch(r'[a-z0-9._-]+', cover) or not (HERE / 'assets' / cover).is_file()):
         raise ValueError('Missing cover')
@@ -162,19 +212,18 @@ def render(p, number, all_posts, by_url, home=False):
         links=''.join(f'<li><a href="{row["postUrl"]}"><time>{row["date"]}</time>{esc(row["title"])}</a></li>'
                       for row in all_posts if row['slug'] != p['slug'])
         archive = f'<nav class="archive" aria-label="More posts"><h2>More Cyberphunkisms</h2><ol>{links}</ol></nav>'
-    structured = {'@context':'https://schema.org', '@type':'Blog' if home else 'BlogPosting',
-                  'name':title, 'url':url, 'image':image,
-                  'author':{'@type':'Person','name':'Saul Nassau','url':ORIGIN+'/saul/'}}
-    if not home:
-        structured.update(headline=p['title'], datePublished=p['date'], isPartOf={'@type':'Blog','url':ORIGIN+BLOG})
-    body = Template((HERE / 'print.html').read_text(encoding='utf8')).substitute(
-        pageTitle=esc(title), address=url, description=esc(description), image=image,
-        type='website' if home else 'article', structured=dump(structured).replace('<',r'\u003c'),
-        number=str(number).zfill(2), date=p['date'], displayDate=date.fromisoformat(p['date']).strftime('%d %B %Y'),
-        post=layout(p), related=related, archive=archive, permalink=p['postUrl'],
-        styleVersion=digest(HERE/'assets/print.css')[:12], scriptVersion=digest(HERE/'assets/projection.js')[:12],
-        footerVersion=digest(PUB/'js/footer.js')[:12])
-    return body
+    structured = {'@type':'BlogPosting', 'name':title, 'url':url, 'image':image,
+                  'headline':p['title'], 'datePublished':p['date'], 'isPartOf':{'@type':'Blog', 'url':ORIGIN+BLOG}}
+    body = f'''<article>
+    <header class="folio">
+      <div><a href="{p['postUrl']}" title="Permanent link to this post">Nº {number:02d}</a><span class="pip" aria-hidden="true"></span><a rel="author" href="/saul/">Saul Nassau</a></div>
+      <time datetime="{p['date']}">{display_date(p)}</time>
+    </header>
+    {layout(p)}
+    {related}
+  </article>
+  {archive}'''
+    return shell(title, description, body, structured)
 
 
 def pages(posts, feed):
@@ -182,7 +231,7 @@ def pages(posts, feed):
     for asset in sorted((HERE / 'assets').iterdir()):
         if asset.is_file() and not asset.name.startswith('.'):
             emit('cyberphunkisms/assets/' + asset.name, asset.read_bytes())
-    html = {'cyberphunkisms/index.html': render(posts[0], len(posts), posts, by_url, True)}
+    html = {'cyberphunkisms/index.html': contents(posts)}
     for number, entry in enumerate(reversed(posts), 1):
         html[entry['postUrl'][1:] + 'index.html'] = render(entry, number, posts, by_url)
     script = """const {applyGeometryToHtml} = require('./scripts/apply-visible-geometry');
@@ -273,8 +322,17 @@ def record(posts, feed):
     assert index.select_one('#collection-flower')
     assert 'cyberphunkisms' in (PUB / 'index.html').read_text(encoding='utf8')
     assert not re.search(r'^/cyberphunkisms/?\s+/saul', (PUB/'_redirects').read_text(), re.M)
+    listing = BeautifulSoup((PUB/'cyberphunkisms/index.html').read_text(encoding='utf8'), 'html.parser')
+    assert listing.select_one('link[rel=canonical]')['href'] == ORIGIN + BLOG
+    assert not listing.select_one('article, .cue, iframe, .related, .stage')
+    routes = [p['postUrl'] for p in posts]
+    assert [a['href'] for a in listing.select('.contents .entry-link')] == routes
+    assert [h.get_text() for h in listing.select('.contents h2')] == [p['title'] for p in posts]
+    assert [a['href'] for a in index.select('li[data-section="cyberphunkisms"] .post-title a')] == routes
     for p in posts:
         doc = BeautifulSoup((PUB/p['postUrl'][1:]/'index.html').read_text(encoding='utf8'), 'html.parser')
+        assert doc.select_one('link[rel=canonical]')['href'] == ORIGIN + p['postUrl']
+        assert doc.select_one('nav a[href="/cyberphunkisms/"]').get_text(strip=True) == 'All posts'
         assert doc.h1.get_text(' ',strip=True) == p['title']
         if (video := p.get('video')):
             assert doc.select_one('.cue')['href'] == f'https://youtu.be/{video["id"]}?t={video["start"]}'
@@ -283,7 +341,7 @@ def record(posts, feed):
     if data['release_id'] != RELEASE:
         data['predecessor_release_id'] = data['release_id']
     data['release_id'] = RELEASE
-    data['note'] = 'Cyberphunkisms and the combined Florilegium reading list.'
+    data['note'] = 'A separate Cyberphunkisms index with permanent links to individual posts.'
     data['writing'] = dict(cyberphunkisms=len(posts), florilegium=len(feed))
     files = ['_redirects','index.html','projects/index.html','projects/books/index.html','projects/books/public-reading/index.html',
              'polymyth/sitemap/index.html','js/teaching-index.json','search/index.html','js/footer.js','sitemap.xml']

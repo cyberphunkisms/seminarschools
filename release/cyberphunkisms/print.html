@@ -23,7 +23,7 @@
 <script type="application/ld+json">$structured</script>
 </head>
 <body data-route-type="publication" data-indra-intensity="0.065">
-<a class="skip" href="#main-content">Skip to the post</a>
+<a class="skip" href="#main-content">$skip</a>
 <div class="paper">
 <header class="mast">
   <a class="wordmark" href="/cyberphunkisms/" aria-label="Cyberphunkisms home">
@@ -37,21 +37,13 @@
     </svg>
     <span>Cyberphunkisms</span>
   </a>
-  <nav aria-label="Collections">
+  <nav aria-label="Collections">$returnLink
     <a href="/florilegium/">Florilegium <svg class="offsite" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 39 39 5M6 5h33v33"/></svg></a>
     <a href="/">Seminar Schools <svg class="offsite" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 39 39 5M6 5h33v33"/></svg></a>
   </nav>
 </header>
 <main id="main-content">
-  <article>
-    <header class="folio">
-      <div><a href="$permalink" title="Permanent link to this post">Nº $number</a><span class="pip" aria-hidden="true"></span><a rel="author" href="/saul/">Saul Nassau</a></div>
-      <time datetime="$date">$displayDate</time>
-    </header>
-    $post
-    $related
-  </article>
-  $archive
+  $content
 </main>
 </div>
 <!-- page-epigraph:start -->
@@ -60,7 +52,7 @@
   <figcaption>Marshall McLuhan and Quentin Fiore, <a href="https://www.themediumisthemassage.com/the-book/"><cite>The Medium is the Massage</cite></a>, 1967, p. 111</figcaption>
 </figure>
 <!-- page-epigraph:end -->
-<script src="/cyberphunkisms/assets/projection.js?v=$scriptVersion" defer></script>
+$projection
 <script src="/js/footer.js?v=$footerVersion" defer></script>
 </body>
 </html>
