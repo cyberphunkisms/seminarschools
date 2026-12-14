@@ -93,7 +93,7 @@ def catalogue(site,route,records,counts):
                 item.select_one('.study-meta').string=f'{total} lessons'
                 if subject=='history':
                     item.p.clear()
-                    item.p.append(soup('Put a historical claim to the test in <a href="/modules/history/?series=historyvs">TED-Ed’s History vs.</a> or compare a film with the record.'))
+                    item.p.append(soup('Put a historical claim to the test in <a style="position:relative;z-index:1;display:inline-block" href="/modules/history/?series=historyvs">TED-Ed’s History vs.</a> or compare a film with the record.'))
     if route=='/modules/politics/':
         used={skill for node in region.select('[data-skills]') for skill in node['data-skills'].split('|')}
         for opt in h.select('[name=topic] option[value]'):
