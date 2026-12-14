@@ -20,7 +20,7 @@ def fragment(text):return B(text,'html.parser')
 def a(url,txt,more=''):return f'<a href="{E(url)}"{more}>{E(txt)}</a>'
 def lessoninfo(d):
     n=225+d['number']
-    return dict(n=n,title=d['title'],alias='esl/ismo-'+d['id'],url=f'/modules/{n}/',desc=d['goal'],subject='esl',source='ISMO · '+d['topic'],series='ISMO · '+d['category'],skills=['Speaking and listening','Vocabulary']+(['Writing and revision'] if d['g'] in [2,5] else []),download={p:f'/modules/{n}/{p}' for p in ['worksheet.pdf','lesson.pdf']},raw_tags='ISMO '+d['category']+' '+d['level'],strong=d['g']==5 or d['id'] in ['down','spot'])
+    return dict(n=n,title=d['title'],alias='esl/ismo-'+d['id'],url=f'/modules/{n}/',desc=d['goal'],subject='esl',source='ISMO · '+d['topic'],series='ISMO · '+d['category'],skills=['Speaking and listening','Vocabulary']+(['Writing and revision'] if d['g'] in [2,5] else []),download={p:f'/modules/{n}/{p}' for p in ['worksheet.pdf','lesson.pdf']},raw_tags='ISMO '+d['category']+' '+d['level'],strong=d['g']==5 or d['id'] in ['down','spot','licking'])
 def words(d,r):
     return ' '.join([str(r['n']),'Lesson '+str(r['n']), 'ESL English as a Second Language',r['source'],r['series'],r['title'],d['goal'],d['level'],d['clip'][1],d['rule'],d['task'],*d['say'],*r['skills']])
 def clock(s):return f'{s//60}:{s%60:02d}'
@@ -103,9 +103,9 @@ def new_page(template,r,d,opener):
     notes=f'''<details class="ss-extra" id="more-practice"><summary>More practice, notes and worksheets</summary>
 <header class="study-heading"><p class="study-meta">Lesson {n} · ISMO · {d['level']}</p><h2>{E(title)}</h2>
 <div class="study-links">{a(url+'worksheet.pdf','Worksheet PDF')}{a(url+'lesson.pdf','Lesson PDF')}</div></header>
-<section id="short-lesson"><h2>Practise with a partner</h2><label for="q1">{prompt1} Write the line you practised.</label>
+<section id="short-lesson"><h2>Practise with a partner</h2><label for="q1">{prompt1}</label>
 <textarea data-note="" name="q1" id="q1" rows="2"></textarea><p class="noteprint" id="print-q1"></p>
-<label for="q2">{prompt2} Write a revised version for someone who missed the joke.</label>
+<label for="q2">{prompt2}</label>
 <textarea data-note="" name="q2" id="q2" rows="3"></textarea><p class="noteprint" id="print-q2"></p></section>
 <section><h2>Check the language</h2><ul>{refs}</ul></section>{keep}</details>'''
     old.replace_with(fragment(notes))

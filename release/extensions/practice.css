@@ -1,0 +1,43 @@
+/* Shared styles for the catalogue, reading page and field workbook. */
+.practice-set,.practice-trail,.topic-list{color:var(--study-ink,inherit);font-family:var(--study-text,inherit);min-width:0;overflow-wrap:anywhere}
+.practice-set,.practice-trail{border-top:1px solid var(--ss-rule,var(--study-line,#a1aca7));margin:1.8rem 0;padding:1.3rem 0 .2rem;scroll-margin-top:1rem}
+.practice-set h2,.practice-trail h2{margin:.25rem 0 .65rem;line-height:1.18;font-size:clamp(1.55rem,2.5vw,2.15rem)}
+.practice-set p,.practice-trail p{margin:.45rem 0;max-width:77ch;font-size:1rem;line-height:1.58}
+.practice-set .practice-label,.practice-trail .practice-label,.topic-list .practice-label{color:var(--study-accent,inherit);font-size:.83rem;font-weight:650;letter-spacing:.045em;line-height:1.5;margin:0;text-transform:uppercase}
+.practice-links,.topic-links,.practice-actions,.sound-keys{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.25rem;margin:.8rem 0}
+.practice-set :is(a,button),.topic-list a,.practice-trail a,.practice-pdf,.study-card a.practice-pdf{color:var(--study-accent,inherit);text-decoration:underline;text-underline-offset:.2em;font-weight:550}
+.practice-set .practice-pdf,.topic-list .practice-pdf{font-weight:700}
+.practice-set details.lesson-step{margin:0;background:none;padding:0;border:0;border-radius:0;border-top:1px solid var(--ss-rule,var(--study-line,#a1aca7));scroll-margin-top:1rem;box-shadow:none}
+.practice-set details.lesson-step>summary,.practice-set .practice-check>summary{cursor:pointer;padding:.8rem 0;line-height:1.45;font-size:1.05rem;font-weight:600;list-style:disclosure-closed}
+.practice-set details[open]>summary{list-style:disclosure-open}
+.practice-set .lesson-step>summary span{color:var(--study-accent,inherit);font-variant-numeric:tabular-nums;margin-right:.7rem;font-size:.91rem}
+.practice-set .lesson-step label{display:block;font-size:1rem;font-weight:400;line-height:1.6;max-width:78ch;padding:.15rem 0 .75rem}
+.practice-set .lesson-step textarea{display:block;box-sizing:border-box;width:100%;max-width:75ch;border:1px solid var(--study-line,#879d90);border-radius:.18rem;color:inherit;padding:.7rem;background:transparent;font:inherit;font-size:1rem;line-height:1.55;min-height:5.3em;resize:vertical}
+.practice-set .lesson-step .practice-check{margin:.25rem 0 .75rem;padding:0;border:0;background:none;box-shadow:none}
+.practice-set .practice-check>summary{color:var(--study-accent,inherit);font-size:.95rem;padding:.6rem 0}
+.practice-set .practice-check>p{padding-left:1rem;border-left:2px solid var(--study-accent,currentColor);margin:.1rem 0 1.1rem}
+.practice-set button{cursor:pointer;border:1px solid currentColor;border-radius:.2rem;background:none;font:inherit;font-size:.93rem;padding:.45rem .8rem;text-decoration:none}
+.practice-set .practice-files{border-block:1px solid var(--ss-rule,var(--study-line,#a1aca7));padding:.65rem 0}
+.practice-set .practice-files p,.practice-set .practice-status,.practice-set .practice-plan,.practice-trail ul li{font-size:.93rem}
+.practice-set .practice-status{min-height:1.5em}
+.practice-trail ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem 1.8rem;list-style:none;padding:0}
+.practice-trail li{padding-left:0;line-height:1.5}
+.practice-trail li span{display:block;line-height:1.4;margin-top:.3rem}
+.topic-list{margin:1.25rem 0 1rem;line-height:1.5}
+.topic-list .topic-links{display:flex;margin:.45rem 0 0;gap:.45rem 1.2rem;font-size:.96rem}
+.topic-list .topic-links a{display:inline-block;padding:.28rem 0}
+.topic-list .topic-links a[aria-current=true]{text-decoration-thickness:3px}
+.topic-list summary{cursor:pointer}
+.study-card .practice-topic{font-size:.9rem;line-height:1.45;font-weight:550}
+.study-card .study-downloads{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+.practice-set [hidden],.practice-trail [hidden],.topic-list [hidden]{display:none!important}
+.practice-set :is(summary,a,button,textarea):focus-visible,.topic-list a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media print{
+ .practice-set,.practice-trail,.topic-list{display:none!important}
+}
+
+.practice-set .lesson-step>summary,.practice-set .lesson-step .practice-check>summary{list-style-position:inside}
+.practice-set .lesson-step>summary::marker{color:var(--study-accent,inherit)}
+.practice-set details.lesson-step>summary{padding-inline:.15rem}
+.practice-set details.lesson-step[open]>summary{padding-bottom:.4rem}
+.study-page .practice-files a{overflow-wrap:anywhere}

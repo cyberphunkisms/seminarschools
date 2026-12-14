@@ -1,0 +1,3356 @@
+{
+  "CGC1W-001": {
+    "topic": "Checking a sketch against landmarks",
+    "intro": "A sketch can distort distances while preserving order. If three towns lie west to east as A, B, C, putting C between A and B changes their relationship.",
+    "tasks": [
+      [
+        "Build the shore",
+        "On a practice grid, put a harbour at (1, 2), a beach at (5, 2) and a pier at (3, 2). East is right. Read them west to east.",
+        "Harbour, pier, beach. Read the first coordinates in increasing order."
+      ],
+      [
+        "Add a landmark",
+        "A lighthouse sits two squares north of the pier. Mark it.",
+        "The lighthouse is at (3, 4). Its eastward position stays fixed."
+      ],
+      [
+        "Catch a swap",
+        "A visitor’s map puts the beach west of the lighthouse and the harbour east. Repair it.",
+        "Interchange the two shore labels. The pier still belongs below the lighthouse."
+      ],
+      [
+        "Give directions",
+        "Guide a partner from the harbour to the lighthouse via the pier without numbers for coordinates.",
+        "Go two squares east, then two north."
+      ],
+      [
+        "Test your memory",
+        "Hide the grid, draw it again and check it using two relationships.",
+        "The pier must lie between the shore stops and directly south of the lighthouse."
+      ]
+    ],
+    "related": [
+      "CGC1W-002",
+      "CGC1W-004"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Compare the map’s shoreline labels with your sketch. Identify a lake you could place using a neighbouring city."
+      ]
+    ]
+  },
+  "CGC1W-002": {
+    "topic": "Compass directions and net travel",
+    "intro": "A walk can end due north after several turns. Two blocks east and two west cancel each other, though you walked four blocks.",
+    "tasks": [
+      [
+        "Walk the grid",
+        "Starting at a school, draw three blocks east, four north and three west. Use equal blocks.",
+        "The last point is directly above the school."
+      ],
+      [
+        "Compare lengths",
+        "Count the blocks walked and the shortest straight distance back.",
+        "Ten blocks walked. The endpoint is four blocks north."
+      ],
+      [
+        "Reverse the trip",
+        "Tell a classmate how to retrace the same streets from the finish.",
+        "Travel three east, four south and three west. Reverse both the order and directions."
+      ],
+      [
+        "Move the finish",
+        "The last three blocks west become two. Which two directions describe the new endpoint relative to school?",
+        "One block east and four north. The endpoint lies northeast of school."
+      ],
+      [
+        "Build a challenge",
+        "Invent a seven-block walk with two turns that ends three blocks south of its start.",
+        "Two west, three south and two east work. Both sideways legs cancel."
+      ]
+    ],
+    "related": [
+      "CGC1W-001",
+      "CGC1W-039"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Find the compass on the lesson map and describe the route twice, first by its bends and then by the direction between its endpoints."
+      ]
+    ]
+  },
+  "CGC1W-003": {
+    "topic": "Locating places from sensory clues",
+    "intro": "A clue narrows a search when at least one possible location fails to match it. A river helps little if every candidate has one.",
+    "tasks": [
+      [
+        "Read three lines",
+        "“Wheat brushes the fence. A train speaks at dusk. The river turns north.” List the features a map might show.",
+        "Farmland, railway and a northward bend. Sound and time may need other evidence."
+      ],
+      [
+        "Eliminate a site",
+        "A has wheat and a river. B has wheat, river and railway. C has river and railway only. Which fits all three clues?",
+        "B fits the listed features. The exact bend still needs checking."
+      ],
+      [
+        "Test the poet",
+        "Suppose the train sound carries across town. Could A return to the list?",
+        "Yes. Hearing a train need not put the speaker beside the track."
+      ],
+      [
+        "Strengthen one line",
+        "Rewrite the train line so its position is easier to test.",
+        "“Rails cross the river beside the gate” gives a crossing to locate."
+      ],
+      [
+        "Trade clues",
+        "Write two lines for C that rule out B using the given information.",
+        "“Tracks beside the river. No wheat on this bank.” Check the absence with a land-use source."
+      ]
+    ],
+    "related": [
+      "CGC1W-020",
+      "CGC1W-022"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Test one line from the prairie clip against a regional map. Identify a clue the map’s legend cannot check."
+      ]
+    ]
+  },
+  "CGC1W-004": {
+    "topic": "Label placement on a crowded map",
+    "intro": "A dot can locate a city while a line carries its name into empty space. Moving the dot to fit the text moves the city.",
+    "tasks": [
+      [
+        "Sketch an island",
+        "Draw an oval three squares wide. Mark a town on its eastern shore and a lighthouse at its northern tip.",
+        "Both marks should touch the correct edge of the oval."
+      ],
+      [
+        "Fit the names",
+        "Write “Harbour Point” outside the oval. Connect it to the town without touching the lighthouse.",
+        "A short line from the town to the right keeps both landmarks visible."
+      ],
+      [
+        "Separate categories",
+        "Use a symbol and lettering convention to distinguish the island, town and lighthouse.",
+        "Try an italic island name, a dot for town and a star for lighthouse. Explain both symbols."
+      ],
+      [
+        "Shrink the map",
+        "Redraw the map at half size. Which label becomes ambiguous first?",
+        "Check whether the town’s line still ends at the dot. Adjust the label position before moving any feature."
+      ],
+      [
+        "Send it out",
+        "Ask a partner to circle the lighthouse without your help. Revise a confusing mark.",
+        "A reader should find the northern symbol using the key alone."
+      ]
+    ],
+    "related": [
+      "CGC1W-001",
+      "CGC1W-005"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Audit the title, orientation and legend of your finished Canada map. Check that one small island and its city can be distinguished."
+      ]
+    ]
+  },
+  "CGC1W-005": {
+    "topic": "Making map symbols survive photocopying",
+    "intro": "If both a trail and a creek become the same grey line, their colours have carried more information than the printout can keep. Line shape can preserve the difference.",
+    "tasks": [
+      [
+        "Invent a key",
+        "Draw symbols for a creek, trail, bridge and lookout. Use only a pencil.",
+        "A wavy line, dashed line, double bar and triangle give four distinct marks."
+      ],
+      [
+        "Draw a crossing",
+        "Run the trail north through a creek flowing east. Mark where a walker crosses.",
+        "The bridge sits at the intersection. Neither line should disappear before it reaches the bridge."
+      ],
+      [
+        "Place the lookout",
+        "Place the lookout west of the bridge on the same bank as the trail entrance south of the creek.",
+        "The triangle belongs southwest of the crossing."
+      ],
+      [
+        "Stress test",
+        "Reduce the key to half size. Which two marks might merge?",
+        "Tiny dashes can merge into a solid line. Leave larger spaces between them."
+      ],
+      [
+        "Change the medium",
+        "Describe your route over the phone to someone with the key.",
+        "Follow the dashed line north to the double bars. The triangle lies back on the south bank, west of the bridge."
+      ]
+    ],
+    "related": [
+      "CGC1W-004",
+      "CGC1W-015"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Use the legend questions to test two line symbols on a black-and-white copy of your map."
+      ]
+    ]
+  },
+  "CGC1W-006": {
+    "topic": "Latitude, longitude and hemispheres",
+    "intro": "Latitude describes position north or south of the equator. Longitude locates points east or west of the prime meridian. In 20° N, 15° W the first coordinate gives latitude.",
+    "tasks": [
+      [
+        "Place four points",
+        "Draw crossing reference lines. Put A at 30° N, 40° E, B at 30° N, 40° W, C at 30° S, 40° W and D at 30° S, 40° E.",
+        "Clockwise from the upper right, the labels read A, D, C, B."
+      ],
+      [
+        "Match lines",
+        "Which pairs share a latitude? Which share a longitude?",
+        "A and B, C and D share latitudes. A and D, B and C share longitudes."
+      ],
+      [
+        "Restore a letter",
+        "A note gives 30° N, 40° and says “west of the prime meridian.” Which point fits?",
+        "B. Restore W after 40°."
+      ],
+      [
+        "Trace a move",
+        "From C cross the equator while keeping longitude fixed. Stop at 30° N.",
+        "You arrive at B. The W stays put."
+      ],
+      [
+        "Test a new case",
+        "A message reports 45° S and 20° longitude. Ask a single question to remove the ambiguity.",
+        "“Is that 20 degrees east or west?” Either answer selects one side."
+      ]
+    ],
+    "related": [
+      "CGC1W-002",
+      "CGC1W-007"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Find the location labels or grid on your reference map and record which information you still need to distinguish east from west."
+      ]
+    ]
+  },
+  "CGC1W-007": {
+    "topic": "Time zones and day changes",
+    "intro": "Use the offsets given for the date of the call. When a clock two hours ahead reads 00:30 Saturday, the starting clock reads 22:30 Friday.",
+    "tasks": [
+      [
+        "Draw three clocks",
+        "For this call, West is three hours behind Central. Harbour is one hour and thirty minutes ahead of Central. Central reads 23:10 Friday. Set all three.",
+        "West reads 20:10 Friday. Harbour reads 00:40 Saturday."
+      ],
+      [
+        "Reverse the question",
+        "Harbour receives a message at 08:20 Saturday. What time is it in Central?",
+        "06:50 Saturday. Subtract 90 minutes."
+      ],
+      [
+        "Find the overlap",
+        "All three groups accept calls between 09:00 and 17:00 local time. Can Central start a call at 11:30?",
+        "West still reads 08:30. Central must wait until at least noon."
+      ],
+      [
+        "Choose a slot",
+        "Set a one-hour call that ends by 17:00 in all three places.",
+        "Central 13:00 to 14:00 gives West 10:00 to 11:00 and Harbour 14:30 to 15:30."
+      ],
+      [
+        "Write the invitation",
+        "State a Saturday start for each group. Explain why “tomorrow morning” could fail.",
+        "“Saturday at 10:00 West, 13:00 Central and 14:30 Harbour.” At 23:10 Central on Friday it is already Saturday in Harbour."
+      ]
+    ],
+    "related": [
+      "CGC1W-006",
+      "CGC1W-039"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Read a Canadian time-zone map. Identify the symbols or boundaries needed to place two cities in different zones."
+      ]
+    ]
+  },
+  "CGC1W-008": {
+    "topic": "Tracing a household supply network",
+    "intro": "A network links places by the movement of materials, energy or information. A water tap depends on a supply route and may depend on electricity for pumping.",
+    "tasks": [
+      [
+        "Draw two routes",
+        "In a model town, water moves from a lake to a treatment plant, pump and home. Electricity moves from a station to the pump. Draw both with arrows.",
+        "Three water arrows and one electricity arrow meet the description. Label the two flows differently."
+      ],
+      [
+        "Find the junction",
+        "A station outage stops the pump. Which part of the route has lost its input?",
+        "The pump has water available but lacks electricity."
+      ],
+      [
+        "Add storage",
+        "A full tank after the pump holds 600 L. Homes together take 100 L per hour. How long can it supply them?",
+        "Six hours at the stated constant use, with no refill."
+      ],
+      [
+        "Challenge a claim",
+        "“Our water comes from the tank.” What part of the story is missing?",
+        "The tank stores treated lake water and gives no explanation of how it reaches storage."
+      ],
+      [
+        "Trace another product",
+        "Sketch three stages behind a classroom light and mark one link you need to verify.",
+        "A possible route runs from a generator through the grid to school. Check which supplier serves the building."
+      ]
+    ],
+    "related": [
+      "CGC1W-028",
+      "CGC1W-072"
+    ],
+    "pdf": [
+      [
+        "Canadian Geographic · Home energy audit",
+        "https://energy-iq.s3.ca-central-1.amazonaws.com/cangeo/energyiq/current/wp-content/uploads/2021/11/26095144/CGEO-142-Energy-IQ-LessonPlan-Secondary-HomeEnergyAudit-v3.0.pdf",
+        6,
+        "Follow steps 1–4 with a classroom list of appliances. Trace one high-use item back to the source supplying it."
+      ]
+    ]
+  },
+  "CGC1W-009": {
+    "topic": "Mapping a community by access time",
+    "intro": "A service area can change by the hour. A library within a 20-minute bus ride may fall outside the same time limit after the last departure.",
+    "tasks": [
+      [
+        "Give a daytime answer",
+        "Three homes reach a rink in 8, 17 and 24 minutes by transit. Map the homes within 20 minutes.",
+        "The first two homes qualify. Draw the boundary between the second and third."
+      ],
+      [
+        "Read the night map",
+        "After 21:00, walks from the same homes take 18, 34 and 27 minutes. Who remains inside?",
+        "Only the first home. The second loses access under the time rule."
+      ],
+      [
+        "Change the measure",
+        "The rink offers a shuttle taking 15 minutes plus a 10-minute wait. Does it solve the problem?",
+        "The total is 25 minutes even before any walk to the stop."
+      ],
+      [
+        "Listen to a user",
+        "A resident says, “I still belong to the club.” Does that conflict with your boundary?",
+        "Club membership and travel time measure different relationships."
+      ],
+      [
+        "Redraw the rule",
+        "Raise the walking limit to 30 minutes and describe the change.",
+        "The first and third homes are now inside. The second remains outside."
+      ]
+    ],
+    "related": [
+      "CGC1W-019",
+      "CGC1W-050"
+    ],
+    "pdf": [
+      [
+        "City of Windsor · Walkability and bikeability audit",
+        "https://www.citywindsor.ca/documents/residents/traffic-and-parking/transportation-planning/Walkability%2C%20Bikeability%20Assessment%20Checklist.pdf",
+        1,
+        "Use the sidewalk and visibility questions to compare the route to a daytime stop and the longer walk after service ends."
+      ]
+    ]
+  },
+  "CGC1W-010": {
+    "topic": "Comparing perspectives on a street",
+    "intro": "Two observers may agree about a parked truck and disagree over whether it is in the way. A useful comparison begins with what each can actually see.",
+    "tasks": [
+      [
+        "Read a record",
+        "A photograph shows four fruit crates, a truck by a ramp and two people beside a stall. Sort these as objects, people and inferred activities.",
+        "Crates and truck are objects. Two people are visible. Loading is an inference without further evidence."
+      ],
+      [
+        "Write two captions",
+        "Describe the same scene to a driver delivering fruit and to someone pushing a stroller.",
+        "A driver might note the short carry to the stall. A stroller user might ask whether the ramp is clear."
+      ],
+      [
+        "Find a blind spot",
+        "The truck hides the pavement behind it. Can you call the entire sidewalk blocked?",
+        "The photograph leaves that section hidden. A second angle would help."
+      ],
+      [
+        "Add a count",
+        "Seven of eight photographs show stalls open. The eighth was taken at dawn. What pattern might timing explain?",
+        "Opening hours could explain the exception. Compare images at the same hour."
+      ],
+      [
+        "Ask a precise question",
+        "Write one question that could settle a dispute about access.",
+        "“How much clear pavement remains beside the truck during delivery?” specifies a measurement and a time."
+      ]
+    ],
+    "related": [
+      "CGC1W-041",
+      "CGC1W-063"
+    ],
+    "pdf": [
+      [
+        "National Archives · Examine a photograph",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-photograph-intermediate.pdf",
+        1,
+        "Use the people, objects and activities columns with the market photograph. Check a delivery driver’s claim against visible details."
+      ]
+    ]
+  },
+  "CGC1W-011": {
+    "topic": "Comparing speaking time with reported influence",
+    "intro": "In a four-minute discussion, one minute of speech takes 90° on the chart. Agreement with a suggestion needs a separate record.",
+    "tasks": [
+      [
+        "Chart the meeting",
+        "A, B, C and D speak for 120, 60, 40 and 20 seconds. Draw and label the sectors.",
+        "180°, 90°, 60°, 30°. Multiply each time by 360/240."
+      ],
+      [
+        "Share the floor",
+        "A second round gives each speaker 60 seconds. Which person gains the most time?",
+        "D gains 40 seconds. Every slice now covers a quarter of the circle."
+      ],
+      [
+        "Test the chair’s note",
+        "The chair writes “Everyone felt heard.” C writes “My ramp proposal got no reply.” What needs correction?",
+        "The equal-time chart is accurate. C’s comment challenges the claim about everyone’s experience."
+      ],
+      [
+        "Practise a reply",
+        "Respond to C in a way a recorder could mark as acknowledging the idea.",
+        "“You want a ramp by the west gate. Could we check the space there?”"
+      ],
+      [
+        "Run a new trial",
+        "A further round lasts 300 seconds. One person speaks for 75. Record two separate results you would seek.",
+        "That speaker gets 25%. Ask privately whether anyone addressed their suggestion."
+      ]
+    ],
+    "related": [
+      "CGC1W-043",
+      "CGC1W-064"
+    ],
+    "pdf": [
+      [
+        "National Archives · Identify perspective",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/understanding-perspective-in-primary-sources.pdf",
+        1,
+        "Use the chair’s note below as your source. Which participant would you ask to check the chair’s impression?"
+      ]
+    ]
+  },
+  "CGC1W-012": {
+    "topic": "Repairing a map scale after resizing",
+    "intro": "At 1 to 50,000, one centimetre on paper represents 500 m. A copy enlarged to twice the width shows the same 500 m over 2 cm.",
+    "tasks": [
+      [
+        "Walk a line",
+        "On the original, a path measures 3 cm east and 5 cm north. Find the walking distance.",
+        "8 × 500 m = 4 km. Add the legs because the path turns."
+      ],
+      [
+        "Draw a bar",
+        "Draw a bar for 2 km with ticks every 500 m.",
+        "Make it 4 cm long with four equal spaces."
+      ],
+      [
+        "Enlarge the map",
+        "Copy everything at 200% width and height. Write the new ratio.",
+        "1 to 25,000. A centimetre now covers half as much ground."
+      ],
+      [
+        "Expose an error",
+        "Someone applies the old ratio to the enlarged 16 cm path. How far off is the result?",
+        "They get 8 km, an overestimate of 4 km. The copied bar still gives 4 km."
+      ],
+      [
+        "Work backwards",
+        "A trail known to be 900 m measures 3 cm on a different print. Supply both scales.",
+        "1 cm represents 300 m, so the ratio is 1 to 30,000."
+      ]
+    ],
+    "related": [
+      "CGC1W-002",
+      "CGC1W-035"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Examine the lesson map twice, before and after copying. Mark the scale features that still measure correctly."
+      ]
+    ]
+  },
+  "CGC1W-013": {
+    "topic": "Diagnosing what lifts moist air",
+    "intro": "As moist air rises and cools, water vapour can condense. A hillside can lift air, but so can heating from below or a wedge of colder air.",
+    "tasks": [
+      [
+        "Trace a ridge",
+        "Wind blows west to east over a north–south ridge. Draw the rising air and mark a likely cloud zone.",
+        "Draw the arrow up the west slope. Clouds may form there if the air cools enough."
+      ],
+      [
+        "Read the clock",
+        "On flat farmland, towers of cloud grow above sunlit fields at 3 p.m. Suggest a mechanism.",
+        "Heated air rises by convection. The timing and lack of high ground support this explanation."
+      ],
+      [
+        "Find the boundary",
+        "Cool, dense air advances beneath warm, humid air. Which parcel rises?",
+        "The warm parcel rides over the cooler wedge. Label the meeting zone a front."
+      ],
+      [
+        "Question the clue",
+        "A photograph shows heavy rain alone. Can you choose among the three mechanisms?",
+        "All three can produce rain. Ask for terrain, temperature contrasts or recent heating."
+      ],
+      [
+        "Combine clues",
+        "A summer storm begins over a sunny hillside facing the wind. Sketch two possible contributions.",
+        "Wind forces air upslope and ground heating can add rising currents."
+      ]
+    ],
+    "related": [
+      "CGC1W-014",
+      "CGC1W-033"
+    ],
+    "pdf": [
+      [
+        "OAGEE · Climate graph",
+        "https://oagee.org/wp-content/uploads/2023/04/SPRING-MONOGRAPH-F.pdf",
+        30,
+        "Read the wettest month on the graph. Sketch two ways air might have risen and identify the missing evidence."
+      ]
+    ]
+  },
+  "CGC1W-014": {
+    "topic": "Separating lake effects from elevation",
+    "intro": "Compare sites that differ in one main way. If a lakeside station is also lower than an inland one, either difference could help explain a warmer January.",
+    "tasks": [
+      [
+        "Choose a pair",
+        "A sits beside a lake at 400 m. B is inland at 400 m. C is inland at 900 m. Which pair best tests lake proximity?",
+        "A and B keep elevation fixed. Check their latitude and exposure too."
+      ],
+      [
+        "Read January",
+        "The three January means are −2, −5 and −8 °C respectively. Calculate each matched difference.",
+        "A is 3 °C warmer than B. B is 3 °C warmer than C."
+      ],
+      [
+        "Read July",
+        "A averages 19 °C and B averages 23 °C. Compare their January-to-July swings.",
+        "A changes by 21 °C, B by 28 °C. The lakeside swing is smaller."
+      ],
+      [
+        "Challenge a limit",
+        "Does this establish where the lake’s influence ends uphill?",
+        "C lacks a lakeside counterpart at 900 m. Add one before comparing heights."
+      ],
+      [
+        "Plan a test",
+        "An orchard owner wants to know about spring frost. Replace the monthly average with a useful measure.",
+        "Compare nights below freezing at matched orchard sites over several springs."
+      ]
+    ],
+    "related": [
+      "CGC1W-013",
+      "CGC1W-033"
+    ],
+    "pdf": [
+      [
+        "OAGEE · Climate graph",
+        "https://oagee.org/wp-content/uploads/2023/04/SPRING-MONOGRAPH-F.pdf",
+        30,
+        "Use the monthly temperatures to calculate the annual range. List two station details needed to interpret it."
+      ]
+    ]
+  },
+  "CGC1W-015": {
+    "topic": "Mapping hazard potential and missing observations",
+    "intro": "A flood map can describe low ground, recorded flooding or damage claims. A flooded meadow with no buildings might appear in only the first two layers.",
+    "tasks": [
+      [
+        "Build a key",
+        "Use separate marks for low ground, observed flooding, property damage and an unsurveyed area.",
+        "Try blue shading, a wave, a triangle and diagonal lines. Allow marks to overlap."
+      ],
+      [
+        "Map the reports",
+        "West is low, flooded and empty. East is low and unsurveyed. Hill has a damaged shed from wind. Apply the key.",
+        "West gets shading and a wave. East gets shading and lines. Label Hill’s triangle “wind”."
+      ],
+      [
+        "Check a claim",
+        "A neighbour reads East as dry. Write the map correction.",
+        "The field team never visited East. Its flood status remains unknown."
+      ],
+      [
+        "Design a follow-up",
+        "Name evidence that would put a wave on East for this event.",
+        "A dated photograph showing water across the normally dry field would support that mark."
+      ],
+      [
+        "Transfer to heat",
+        "A heat map uses calls from residents. A vacant industrial block has none. What measurement belongs there?",
+        "A temperature reading taken at the same time and height as neighbouring readings."
+      ]
+    ],
+    "related": [
+      "CGC1W-013",
+      "CGC1W-048"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Inspect the hazard map’s key. Add entries for reported damage and places where no survey occurred."
+      ]
+    ]
+  },
+  "CGC1W-016": {
+    "topic": "Tracing reasons for migration in personal accounts",
+    "intro": "A pressure at the place of departure is a push. An attraction elsewhere is a pull. “Our mill closed and my cousin offered a room” gives one of each.",
+    "tasks": [
+      [
+        "Read a letter",
+        "In a fictional letter, Jo writes “The rent doubled. My aunt in Halifax has a spare bed.” Label each factor.",
+        "Higher rent pushes Jo away. The offer of housing draws Jo to Halifax."
+      ],
+      [
+        "Compare a second voice",
+        "Ari writes “I kept my job until a college accepted me.” Which factor is explicit?",
+        "The college place is a pull. Ari gives no clear pressure to leave."
+      ],
+      [
+        "Remove a reason",
+        "The aunt’s room becomes unavailable. Does Jo’s original pressure change?",
+        "The rent remains high. Jo may now consider a different destination."
+      ],
+      [
+        "Interview a partner",
+        "Ask a question that tests which factor mattered most without suggesting the answer.",
+        "“What would have made you stay where you were?”"
+      ],
+      [
+        "Track an effect",
+        "Imagine three households join relatives on one street. Predict a change and choose evidence.",
+        "More people may share homes. Compare household sizes before and after arrival."
+      ]
+    ],
+    "related": [
+      "CGC1W-031",
+      "CGC1W-036"
+    ],
+    "pdf": [
+      [
+        "National Archives · Identify perspective",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/understanding-perspective-in-primary-sources.pdf",
+        1,
+        "Compare the intended reader of one Pier 21 account with the audience for a recruitment poster. Mark one difference in emphasis."
+      ]
+    ]
+  },
+  "CGC1W-017": {
+    "topic": "Comparing settlement costs with household priorities",
+    "intro": "Use a common currency and time period. A $200 monthly rent increase can leave a household $50 ahead if travel costs fall by $250.",
+    "tasks": [
+      [
+        "Set a budget",
+        "Three fictional offers pay $3,200 monthly after deductions. Rent and travel are A $1,500 and $500, B $1,750 and $150, C $1,400 and $350. Find balances.",
+        "A leaves $1,200, B $1,300 and C $1,450 before other costs."
+      ],
+      [
+        "Add a condition",
+        "The household needs a bus after 9 p.m. Only A and B qualify. Choose the larger balance.",
+        "B leaves $100 more than A despite higher rent."
+      ],
+      [
+        "Change the job",
+        "B now requires an extra $180 in monthly fares. Revise the ranking among eligible homes.",
+        "B leaves $1,120. A now leads by $80."
+      ],
+      [
+        "Negotiate",
+        "One partner values a shorter commute. B saves 20 hours a month. State the cost per hour saved after the change.",
+        "$80 divided by 20 gives $4 per hour saved."
+      ],
+      [
+        "Compare abroad",
+        "What would you standardize before adding an overseas offer?",
+        "Convert take-home pay and expenses into the same currency using one dated rate."
+      ]
+    ],
+    "related": [
+      "CGC1W-016",
+      "CGC1W-056"
+    ],
+    "pdf": [
+      [
+        "City of Windsor · Walkability and bikeability audit",
+        "https://www.citywindsor.ca/documents/residents/traffic-and-parking/transportation-planning/Walkability%2C%20Bikeability%20Assessment%20Checklist.pdf",
+        1,
+        "Score the walk from one potential home to a bus stop. Use one failed item to revise your shortlist."
+      ]
+    ]
+  },
+  "CGC1W-018": {
+    "topic": "Tracing ingredients beyond the packing address",
+    "intro": "A jar can carry several origins. “Packed in Town A” identifies one step. A separate line such as “berries grown in Town B” locates another.",
+    "tasks": [
+      [
+        "Sort the labels",
+        "A jar names berries from 40 km away, a kitchen 8 km away and sugar of unknown origin. Make three labelled arrows.",
+        "Berries to kitchen, sugar from an unknown source to kitchen, finished jar from kitchen to shop. Distances to home do not give route lengths."
+      ],
+      [
+        "Rank a basket",
+        "Compare those berries with apples grown 25 km away and oats packed 12 km away. Rank by growing distance.",
+        "Apples are closer than berries. The oats’ growing distance is unknown."
+      ],
+      [
+        "Build breakfast",
+        "Combine the three foods into a meal. Which missing origin would you ask about first?",
+        "Oats with apples and jam. Ask where the oats grew or where the sugar came from."
+      ],
+      [
+        "Test a claim",
+        "A shop calls everything in the jar local within 50 km. What remains to prove?",
+        "The sugar’s growing location must meet the same limit."
+      ],
+      [
+        "Redesign a label",
+        "Write separate fields for bread made nearby from distant wheat.",
+        "“Wheat grown 600 km away. Bread baked 3 km away.”"
+      ]
+    ],
+    "related": [
+      "CGC1W-054",
+      "CGC1W-060"
+    ],
+    "pdf": [
+      [
+        "National Archives · Examine an object",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-an-artifact-intermediate.pdf",
+        1,
+        "Examine a food container. Copy the exact place wording and distinguish where the food grew from where the container was filled."
+      ]
+    ]
+  },
+  "CGC1W-019": {
+    "topic": "Measuring access along a street network",
+    "intro": "A straight line ignores fences and entrances. A gate 100 m down a fence can add 200 m if you walk back the same distance on the other side.",
+    "tasks": [
+      [
+        "Trace two walks",
+        "Home A is 300 m from school, with a 250 m detour each way along a fence. B has a direct 650 m route. Compare walks.",
+        "A takes 800 m and B takes 650 m. B saves 150 m."
+      ],
+      [
+        "Relocate the gate",
+        "Move A’s gate so the detour becomes 100 m each way. Recalculate.",
+        "A now takes 500 m, saving 300 m from the original walk."
+      ],
+      [
+        "Place the park",
+        "A park should lie within 600 m of both homes. North has routes of 450 and 700 m. South has 580 and 560 m. Choose.",
+        "South meets both limits. North excludes B."
+      ],
+      [
+        "Close a street",
+        "Add 90 m to the longer South route. Does South still qualify?",
+        "670 m exceeds the limit by 70 m."
+      ],
+      [
+        "Brief a designer",
+        "A new link saves 80 m on that route. State the result and a condition.",
+        "590 m qualifies if the link is open when people use the park."
+      ]
+    ],
+    "related": [
+      "CGC1W-012",
+      "CGC1W-062"
+    ],
+    "pdf": [
+      [
+        "City of Windsor · Walkability and bikeability audit",
+        "https://www.citywindsor.ca/documents/residents/traffic-and-parking/transportation-planning/Walkability%2C%20Bikeability%20Assessment%20Checklist.pdf",
+        1,
+        "Rate the approach to a school entrance. Record a barrier that would force a longer route on your map."
+      ]
+    ]
+  },
+  "CGC1W-020": {
+    "topic": "Locating a lake through geographic clues",
+    "intro": "A clue about location narrows a search faster than a general description. “Near the school” helps only a reader who knows which school you mean.",
+    "tasks": [
+      [
+        "Make a word bank",
+        "Sort these words into features, activities and protective measures. Lake, island, reeds, bay, creek, fishing, boating, camping, swimming, hiking, buffers, signs, bins, limits, patrols.",
+        "The first five describe features, the next five activities and the last five possible measures."
+      ],
+      [
+        "Select three",
+        "Emphasize three words that explain how a shoreline could be protected.",
+        "Reeds, boating and limits connect sensitive vegetation with a possible restriction on boat access."
+      ],
+      [
+        "Test uniqueness",
+        "Could these fifteen words identify one specific lake? Explain the weakness.",
+        "Many lakes have reeds and boating. No named neighbour or direction fixes a location."
+      ],
+      [
+        "Replace four",
+        "A practice map has three lakes. Only Birch lies north of Elm and west of Pine. Include two directional clues while keeping fifteen words.",
+        "Replace bay, creek, signs and bins with Elm, south, Pine and east. Place Elm below Birch and Pine to its right on a north-up sketch."
+      ],
+      [
+        "Trade maps",
+        "A partner puts Birch east of Pine. Explain the repair.",
+        "Move Birch left of Pine on a north-up map and keep it above Elm."
+      ]
+    ],
+    "related": [
+      "CGC1W-001",
+      "CGC1W-045"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Use the legend to distinguish a shoreline from a political boundary. Find a lake where both appear together."
+      ]
+    ]
+  },
+  "CGC1W-021": {
+    "topic": "Mapping a reported journey without inventing a route",
+    "intro": "A report can establish two endpoints without identifying the road between them. Use a dashed connector for a journey whose precise path is unknown.",
+    "tasks": [
+      [
+        "Extract locations",
+        "A practice bulletin reads “Tuesday, 90 crates left Orchard. Depot received 84 on Wednesday. Friday, Market sold 70 from this shipment.” Label three points.",
+        "Orchard dispatched 90, Depot received 84, Market sold 70. Keep the three dates."
+      ],
+      [
+        "Draw the journey",
+        "Which arrows could be drawn as exact highway routes?",
+        "Neither. The bulletin names stops only. Use dashed links and explain them in the key."
+      ],
+      [
+        "Reconcile counts",
+        "Can a reader call 20 crates spoiled? Account for the differences.",
+        "Six were unaccounted for at receipt. Fourteen received crates were outside Friday’s sales. Neither difference establishes spoilage."
+      ],
+      [
+        "Add a record",
+        "A signed delivery note lists the first trip via Pine Bridge. Change the map.",
+        "Add Pine Bridge between Orchard and Depot. Keep other uncertain segments dashed."
+      ],
+      [
+        "Write a follow-up",
+        "Ask a question tied to a particular place and date.",
+        "“Did Depot’s Wednesday log record any crates held back at Orchard?”"
+      ]
+    ],
+    "related": [
+      "CGC1W-012",
+      "CGC1W-059"
+    ],
+    "pdf": [
+      [
+        "National Archives · Read a document",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-written-document-intermediate.pdf",
+        1,
+        "Read the article as a document. Underline the wording that supports each map arrow and name another record that could confirm the route."
+      ]
+    ]
+  },
+  "CGC1W-022": {
+    "topic": "Comparing field observations across two habitats",
+    "intro": "Separate what you see from what you hear. Three calls from a hidden bird might come from one bird, so count calls and sightings separately.",
+    "tasks": [
+      [
+        "Record two stops",
+        "In a practice survey, Shore has sand, two visible birds and seven calls. Grove has leaves, no visible birds and twelve calls. Make parallel notes.",
+        "Keep ground cover, sightings and calls in separate columns. Enter zero sightings at Grove."
+      ],
+      [
+        "Check a comparison",
+        "A student reports five more birds at Grove. Correct the unit.",
+        "Grove had five more calls. Only Shore has confirmed sightings."
+      ],
+      [
+        "Control the clock",
+        "Shore was observed for one minute and Grove for three. Compare calls per minute.",
+        "Shore had seven per minute. Grove had four. The ranking reverses."
+      ],
+      [
+        "Explain visibility",
+        "Suggest why a bird might be heard but missed at Grove. Design a check.",
+        "Dense foliage could hide birds. Repeat equal observation periods from an existing clearing and a wooded viewpoint."
+      ],
+      [
+        "Return after rain",
+        "Which observations could help test whether the two surfaces drain differently?",
+        "Compare standing water and damp ground at fixed times after the same shower."
+      ]
+    ],
+    "related": [
+      "CGC1W-023",
+      "CGC1W-045"
+    ],
+    "pdf": [
+      [
+        "National Archives · Examine a photograph",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-photograph-intermediate.pdf",
+        1,
+        "Pause at one stop. Record visible plants and ground cover, then set aside any identification that depends on sound."
+      ]
+    ]
+  },
+  "CGC1W-023": {
+    "topic": "Testing competing readings of a public space",
+    "intro": "A photograph can show that a path crosses a court. To decide whether players and walkers interfere with one another, observe how often both use the crossing.",
+    "tasks": [
+      [
+        "Mark the evidence",
+        "Imagine a court beside a wetland, a bench, a narrow path and a sign facing away. List two things a visitor can confirm and one they cannot.",
+        "The bench and path are visible. The sign’s message is hidden."
+      ],
+      [
+        "Change roles",
+        "Write one question each for a player, walker and habitat volunteer.",
+        "“Where can we practise?” “Can I pass during games?” “Do balls enter the reeds?”"
+      ],
+      [
+        "Measure attention",
+        "Of 20 visitors watching a clip, 14 mention basketball and four mention plants. Can you conclude two mention neither?",
+        "Only if nobody mentions both. Ask whether responses overlapped."
+      ],
+      [
+        "Count interactions",
+        "During ten games, people cross the court 24 times. Four crossings pause play. Find the share.",
+        "Four of 24 crossings, or one sixth, interrupt play."
+      ],
+      [
+        "Try a change",
+        "A marked bypass cuts interruptions to two in eight crossings. Did the interruption rate fall?",
+        "It rose to one quarter. Compare counts and rates before recommending the bypass."
+      ]
+    ],
+    "related": [
+      "CGC1W-022",
+      "CGC1W-064"
+    ],
+    "pdf": [
+      [
+        "National Archives · Examine a photograph",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-photograph-intermediate.pdf",
+        1,
+        "Pick one feature in the second photograph. Use the observation boxes before interpreting it from two users’ viewpoints."
+      ]
+    ]
+  },
+  "CGC1W-024": {
+    "topic": "Testing how sound changes a recruitment message",
+    "intro": "A fast beat can turn a train departure into a promise of excitement. The same shot with a slow farewell song may draw attention to separation.",
+    "tasks": [
+      [
+        "Write two captions",
+        "A worker boards a train with a suitcase. Caption the image for an upbeat and a reflective soundtrack.",
+        "“A new job begins” and “A family says goodbye” are readings. Only the boarding is visible."
+      ],
+      [
+        "Design a comparison",
+        "Two groups see the same footage. What should change and what should stay fixed?",
+        "Change the soundtrack only. Keep pictures, length, text, volume level and survey question comparable."
+      ],
+      [
+        "Read the responses",
+        "Eight of ten listeners to the bright score expect secure work. Three of ten listeners to the quieter score agree. Find the gap.",
+        "80% versus 30%, a gap of 50 percentage points in this trial."
+      ],
+      [
+        "Check the promise",
+        "What record would support a claim about job security?",
+        "A contract stating duration and guaranteed hours would help assess that claim."
+      ],
+      [
+        "Produce a fairer version",
+        "Add one line about pay and one question about treatment without inventing facts.",
+        "“Check the wage and deductions in writing. Who handles complaints from workers?”"
+      ]
+    ],
+    "related": [
+      "CGC1W-025",
+      "CGC1W-057"
+    ],
+    "pdf": [
+      [
+        "National Archives · Study a video",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-video-intermediate.pdf",
+        1,
+        "Play an advertisement once muted and once with sound. Complete the sound and audience sections using one precise cue."
+      ]
+    ]
+  },
+  "CGC1W-025": {
+    "topic": "Distinguishing visible participation from belonging",
+    "intro": "A camera records a moment. A speaker can describe what happened earlier or how an event felt. An empty chair alone cannot explain someone’s absence.",
+    "tasks": [
+      [
+        "Describe a scene",
+        "In a fictional clip, Lin stands outside a community hall as others enter. Write a caption limited to visible action.",
+        "“Lin stands beside the entrance while three people go inside.”"
+      ],
+      [
+        "Hear a voice",
+        "Lin says “I organized tonight’s meeting and I’m waiting for the interpreter.” Revise your first interpretation.",
+        "Standing outside is part of hosting. The account challenges a guess that Lin was excluded."
+      ],
+      [
+        "Test a wider claim",
+        "Does one organizer’s account establish that every guest felt welcome?",
+        "Other guests can describe their own experience. Lin speaks about one role."
+      ],
+      [
+        "Change the edit",
+        "Cut the waiting shot immediately before a locked door at a different building. What inference might viewers draw?",
+        "The cut could imply that Lin was locked out. Label the locations or separate the scenes."
+      ],
+      [
+        "Design an interview",
+        "Ask an open question about participation at the next meeting.",
+        "“What helped or limited your ability to take part tonight?”"
+      ]
+    ],
+    "related": [
+      "CGC1W-024",
+      "CGC1W-067"
+    ],
+    "pdf": [
+      [
+        "National Archives · Identify perspective",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/understanding-perspective-in-primary-sources.pdf",
+        1,
+        "Use one speaker’s account from the film. Explain what their experience adds to the view offered by the camera."
+      ]
+    ]
+  },
+  "CGC1W-026": {
+    "topic": "Separating price shares from profit",
+    "intro": "A $1 payment from a $5 sale is a 20% price share. If that recipient spent 80 cents, only 20 cents remain after those costs.",
+    "tasks": [
+      [
+        "Split a sale",
+        "A $4 bar pays a grower $0.60, maker $1.40, carrier $0.40 and shop $1.60. Convert each to a percentage.",
+        "15%, 35%, 10% and 40%. Together they account for the full $4."
+      ],
+      [
+        "Subtract costs",
+        "The grower spends $0.50 and the shop spends $1.55 on their shares. Compare the amounts left.",
+        "The grower retains $0.10 and the shop $0.05 despite its larger receipt."
+      ],
+      [
+        "Try equal shares",
+        "Give each participant $1. What happens to the shop at existing costs?",
+        "It loses $0.55 per bar. Equal receipts need a cost check."
+      ],
+      [
+        "Negotiate a rule",
+        "Transfer three cents from shop to grower while holding price and costs fixed. Calculate both remainders.",
+        "The shop retains two cents and the grower thirteen cents."
+      ],
+      [
+        "Test another product",
+        "A coffee grower receives $0.90 on a $6 drink. Compare the price share with the original bar.",
+        "Both growers receive 15%. Coffee production costs remain unknown."
+      ]
+    ],
+    "related": [
+      "CGC1W-027",
+      "CGC1W-054"
+    ],
+    "pdf": [
+      [
+        "National Archives · Examine an object",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-an-artifact-intermediate.pdf",
+        1,
+        "Read a wrapper for the named producer and distributor. Identify which costs or payments you would need other records to establish."
+      ]
+    ]
+  },
+  "CGC1W-027": {
+    "topic": "Finding the resource that limits production",
+    "intro": "Each model shelter needs three sticks and two paper panels. Nine sticks and four panels can finish only two shelters because a third lacks panels.",
+    "tasks": [
+      [
+        "Inventory two teams",
+        "Red has 15 sticks and four panels. Blue has six sticks and ten panels. Calculate each team’s output before trading.",
+        "Both make two. Red has nine spare sticks and Blue has six spare panels."
+      ],
+      [
+        "Plan a trade",
+        "Exchange six of Red’s sticks for two of Blue’s panels. Recalculate both outputs.",
+        "Red has nine sticks and six panels for three shelters. Blue has twelve sticks and eight panels for four."
+      ],
+      [
+        "Prove the limit",
+        "Could cooperation produce eight shelters from these supplies?",
+        "Eight need 24 sticks and 16 panels. Combined supplies are 21 and 14, enough for seven."
+      ],
+      [
+        "Reduce waste",
+        "Each team loses one panel during cutting after the trade. Calculate the new output.",
+        "Red completes two and Blue three. Pooling the twelve usable panels would allow six."
+      ],
+      [
+        "Change the design",
+        "A smaller model needs two sticks and two panels. Using the original combined supply, what limits production?",
+        "Fourteen panels still cap production at seven. Five sticks remain."
+      ]
+    ],
+    "related": [
+      "CGC1W-026",
+      "CGC1W-072"
+    ],
+    "pdf": [
+      [
+        "Canadian Geographic · Home energy audit",
+        "https://energy-iq.s3.ca-central-1.amazonaws.com/cangeo/energyiq/current/wp-content/uploads/2021/11/26095144/CGEO-142-Energy-IQ-LessonPlan-Secondary-HomeEnergyAudit-v3.0.pdf",
+        6,
+        "Use the appliance table to compare two devices doing the same job. Which device needs less energy per finished job?"
+      ]
+    ]
+  },
+  "CGC1W-028": {
+    "topic": "Converting household water use to daily shares",
+    "intro": "One 84 L wash per week averages 12 L per day for a household. Four equal shares work out to 3 L per person per day.",
+    "tasks": [
+      [
+        "Count loads",
+        "Four residents run five 70 L laundry loads and seven 12 L dishwasher loads in one week. Find the total.",
+        "Laundry uses 350 L and dishes 84 L, for 434 L."
+      ],
+      [
+        "Share the total",
+        "Express the combined use per household day and per person per day.",
+        "434 ÷ 7 = 62 L each day. Divide by four to get 15.5 L per person."
+      ],
+      [
+        "Add personal use",
+        "One resident takes a six-minute shower at 8 L per minute each day. Find their daily total for these activities.",
+        "48 L plus 15.5 L gives 63.5 L."
+      ],
+      [
+        "Test a change",
+        "Which saves more each week, skipping one laundry load or shortening all four residents’ daily showers by one minute?",
+        "The laundry saves 70 L. Shorter showers save 224 L."
+      ],
+      [
+        "Vary occupancy",
+        "A visitor stays three nights. Use 31 person-days to share the unchanged 434 L.",
+        "434 ÷ 31 gives 14 L per person-day."
+      ]
+    ],
+    "related": [
+      "CGC1W-029",
+      "CGC1W-053"
+    ],
+    "pdf": [
+      [
+        "Region of Peel · Home water audit",
+        "https://peelregion.ca/sites/default/files/2024-04/home-water-audit.pdf",
+        1,
+        "Use the dishwasher row to total seven days at the worksheet’s rate. Divide by seven and by the number of residents."
+      ]
+    ]
+  },
+  "CGC1W-029": {
+    "topic": "Handling missing values in a water survey",
+    "intro": "A zero means an activity did not occur. A blank may mean the recorder forgot. Averaging 10, 20 and one unknown gives 15 for the two known observations.",
+    "tasks": [
+      [
+        "Convert times",
+        "A tap runs at 6 L per minute. Four daily logs show 2 minutes, 0 minutes, blank and 4 minutes. Convert the known entries.",
+        "12 L, 0 L, unknown and 24 L. Keep the confirmed zero."
+      ],
+      [
+        "Find the mean",
+        "Calculate daily use across the complete entries. How far is the fourth result above it?",
+        "36 ÷ 3 = 12 L. The fourth entry is 12 L above that mean."
+      ],
+      [
+        "Expose the bias",
+        "Replace the blank with zero. How much does the mean change?",
+        "36 ÷ 4 = 9 L. The unsupported zero lowers the mean by 3 L."
+      ],
+      [
+        "Recover the entry",
+        "The missing person recalls three one-minute uses. Recalculate.",
+        "Add 18 L to get 54 L across four people, averaging 13.5 L."
+      ],
+      [
+        "Compare an activity",
+        "Two people each flush a 5 L toilet four times. One flushes twice. Find the mean.",
+        "50 ÷ 3 gives about 16.7 L per person for those three respondents."
+      ]
+    ],
+    "related": [
+      "CGC1W-028",
+      "CGC1W-053"
+    ],
+    "pdf": [
+      [
+        "Region of Peel · Home water audit",
+        "https://peelregion.ca/sites/default/files/2024-04/home-water-audit.pdf",
+        1,
+        "Mark each blank as unknown or unused before calculating totals. Keep time and frequency in separate notes."
+      ]
+    ]
+  },
+  "CGC1W-030": {
+    "topic": "Ranking population change by count and rate",
+    "intro": "For each thousand residents, a gain of 15 in a town of 5,000 equals 3. Use the starting population for every rate in this practice.",
+    "tasks": [
+      [
+        "Build a balance",
+        "North starts with 10,000 residents. It has 150 births, 90 deaths, 210 arrivals and 170 departures. Separate the two changes.",
+        "Natural increase is 60. Net migration adds 40. Total growth is 100."
+      ],
+      [
+        "Convert to rates",
+        "Find the two components and the total per thousand for North.",
+        "Divide by ten to get 6, 4 and 10 per thousand."
+      ],
+      [
+        "Compare towns",
+        "South starts with 100,000 and gains 600. Which town gains more people? Which grows faster?",
+        "South adds 500 more people. North’s 10 per thousand exceeds South’s 6."
+      ],
+      [
+        "Reverse the calculation",
+        "West gains 8 per thousand from a base of 25,000. Find its new population.",
+        "25 × 8 = 200 additional people, so West reaches 25,200."
+      ],
+      [
+        "Diagnose decline",
+        "East has natural change of +5 and net migration of −7 per thousand. Describe the result.",
+        "East loses 2 per thousand because departures outweigh the natural increase."
+      ]
+    ],
+    "related": [
+      "CGC1W-032",
+      "CGC1W-073"
+    ],
+    "pdf": [
+      [
+        "Statistics Canada · Census quiz",
+        "https://www.statcan.gc.ca/en/census/census-engagement/educator/2026-teachers-kit/2026-census-teachers-kit-activity-5.pdf",
+        7,
+        "Answer the first four quiz questions. Explain why the date and coverage of a population count matter when calculating a rate."
+      ]
+    ]
+  },
+  "CGC1W-031": {
+    "topic": "Showing uncertainty in a chart of motives",
+    "intro": "A chart of motives can show the reader’s interpretation. If an author never assigns numbers, label a 60% slice as an estimate and explain the judgement behind it.",
+    "tasks": [
+      [
+        "Read a postcard",
+        "“I came mainly to join my sister. A bakery job helped. I also wanted evening classes.” Rank three reasons.",
+        "Family comes first by the writer’s own wording. The relative weight of work and classes is less clear."
+      ],
+      [
+        "Draw one reading",
+        "Allocate 60%, 25% and 15% to those reasons. Find the angles.",
+        "216°, 90° and 54°. They total 360°."
+      ],
+      [
+        "Defend another reading",
+        "Make classes as important as the job while preserving the family share.",
+        "60%, 20%, 20% fits the statement. It leaves family clearly first."
+      ],
+      [
+        "Add a voice",
+        "The sister says “The bakery paid for the ticket.” Does that settle which motive mattered most?",
+        "The job made travel possible. The writer may still have valued reunion most."
+      ],
+      [
+        "Switch units",
+        "In a survey, twelve of twenty people name family first. Explain this new 60%.",
+        "It counts respondents choosing one main reason, unlike the estimated weight in one person’s story."
+      ]
+    ],
+    "related": [
+      "CGC1W-016",
+      "CGC1W-068"
+    ],
+    "pdf": [
+      [
+        "National Archives · Identify perspective",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/understanding-perspective-in-primary-sources.pdf",
+        1,
+        "Identify who speaks in the chosen migration account. Contrast the speaker’s priorities with those of a relative left behind."
+      ]
+    ]
+  },
+  "CGC1W-032": {
+    "topic": "Following an age group through a population pyramid",
+    "intro": "On a split pyramid, calculate both bars against the same population total. Two bars of 4% each represent an age band containing 8% of residents.",
+    "tasks": [
+      [
+        "Plot a band",
+        "In a practice town of 5,000, the two sides of ages 10–14 contain 240 and 260. Find both percentages.",
+        "4.8% and 5.2%. Together they make 10%."
+      ],
+      [
+        "Compare neighbours",
+        "Ages 15–19 contain 180 and 220. How much larger is the younger band?",
+        "It has 100 extra residents, a difference of two percentage points of the town total."
+      ],
+      [
+        "Move time forward",
+        "Where would today’s 10–14 group appear in five years?",
+        "They would be 15–19. Migration and deaths could change the size of the band."
+      ],
+      [
+        "Plan a service",
+        "One in five of the projected 500 teens may join a programme with 80 places. Find the gap.",
+        "100 expected participants leave a shortage of 20 places."
+      ],
+      [
+        "Recheck the forecast",
+        "Only 375 teens live there when enrolment opens. Use the same participation estimate.",
+        "75 expected participants leave five spaces. Update the plan using actual registrations."
+      ]
+    ],
+    "related": [
+      "CGC1W-046",
+      "CGC1W-030"
+    ],
+    "pdf": [
+      [
+        "U.S. Census Bureau · Population pyramids",
+        "https://www2.census.gov/programs-surveys/sis/activities/geography/hg-1_student.pdf",
+        2,
+        "Use questions 1–4 with the two U.S. diagrams on pages 11–12. Compare how an older age band changes before returning to Canada’s chart."
+      ]
+    ]
+  },
+  "CGC1W-033": {
+    "topic": "Reading seasonal clues on climate graphs",
+    "intro": "A cold January can occur at high elevation or far inland. Annual temperature range and the season of peak precipitation give two more clues.",
+    "tasks": [
+      [
+        "Set the axes",
+        "Station A reads −12 °C and 45 mm in January, 21 °C and 95 mm in July. Explain how to plot both quantities.",
+        "Place temperature points against the °C axis and precipitation bars against a separate mm axis. Label both."
+      ],
+      [
+        "Find the range",
+        "January and July are the coldest and warmest months. B has extremes of 4 °C and 18 °C. Compare ranges.",
+        "A spans 33 °C. B spans 14 °C, a difference of 19 °C."
+      ],
+      [
+        "Place the stations",
+        "The choices are a sheltered coast and an inland plain at similar latitude and elevation. Suggest a match.",
+        "B’s smaller range supports the coastal site. A fits the inland plain better."
+      ],
+      [
+        "Check the rainfall",
+        "B receives 180 mm in January and 30 mm in July. Can you report annual precipitation?",
+        "Those months total 210 mm. The other ten months are missing."
+      ],
+      [
+        "Challenge the match",
+        "A third station has B’s January reading but reaches 32 °C in July. What changes?",
+        "Its 28 °C swing weakens a location match based on January alone."
+      ]
+    ],
+    "related": [
+      "CGC1W-013",
+      "CGC1W-014"
+    ],
+    "pdf": [
+      [
+        "OAGEE · Climate graph",
+        "https://oagee.org/wp-content/uploads/2023/04/SPRING-MONOGRAPH-F.pdf",
+        30,
+        "Use the monthly table and graph. Calculate the wettest-to-driest month difference and defend one location clue."
+      ]
+    ]
+  },
+  "CGC1W-034": {
+    "topic": "Calculating electricity generated over time",
+    "intro": "Power measures the rate of energy delivery. A generator operating steadily at 3 megawatts for two hours supplies 6 megawatt-hours.",
+    "tasks": [
+      [
+        "Compare machines",
+        "A supplies 8 MW for three hours. B supplies 5 MW for six hours. Which delivers more energy?",
+        "A supplies 24 MWh and B supplies 30 MWh. B delivers 6 MWh more."
+      ],
+      [
+        "Find a ceiling",
+        "A has an 8 MW maximum. Find its largest possible output over a full day.",
+        "8 × 24 = 192 MWh if it runs at maximum throughout."
+      ],
+      [
+        "Measure use",
+        "The day’s meter actually reads 96 MWh generated. Express this as a share of the ceiling.",
+        "96 ÷ 192 = 50%. The daily total cannot tell us which hours it ran."
+      ],
+      [
+        "Check a claim",
+        "A town consumes 320 MWh that day. All 96 MWh reach the town. What share came from A?",
+        "30% of the town’s daily use. The denominator has changed."
+      ],
+      [
+        "Switch units",
+        "A hall uses 2,500 kWh that day. Compare it with A’s actual production.",
+        "2,500 kWh equals 2.5 MWh, about 2.6% of A’s 96 MWh."
+      ]
+    ],
+    "related": [
+      "CGC1W-072",
+      "CGC1W-048"
+    ],
+    "pdf": [
+      [
+        "Canadian Geographic · Home energy audit",
+        "https://energy-iq.s3.ca-central-1.amazonaws.com/cangeo/energyiq/current/wp-content/uploads/2021/11/26095144/CGEO-142-Energy-IQ-LessonPlan-Secondary-HomeEnergyAudit-v3.0.pdf",
+        6,
+        "Record one appliance’s watts and hours used. Convert its daily watt-hours to kilowatt-hours before comparing devices."
+      ]
+    ]
+  },
+  "CGC1W-035": {
+    "topic": "Comparing slopes with contour intervals",
+    "intro": "Contour lines connect equal elevations. Crossing four 10 m intervals means a 40 m rise if you climb continuously. Shorter horizontal distance makes the same rise steeper.",
+    "tasks": [
+      [
+        "Read the hill",
+        "A walker passes lines labelled 40, 50, 60, 70 and 80 m. Count intervals and total rise.",
+        "Five lines make four intervals. The walker gains 40 m."
+      ],
+      [
+        "Compare paths",
+        "Path A gains 40 m over 200 horizontal metres. Path B gains 40 m over 500. Calculate rise per 100 m.",
+        "A gains 20 m per 100 m. B gains 8 m, so A is steeper on average."
+      ],
+      [
+        "Find a saddle",
+        "A route crosses elevations 80, 70, 60, 70, 80 m. Compare net change with total climbing.",
+        "Net change is zero. The second half still requires 20 m of climbing."
+      ],
+      [
+        "Guide a partner",
+        "On a north-up grid, start at B2, move east two squares then north one. Letters increase east and numbers north.",
+        "Reach D2, then D3. Give the turning point as well as the destination."
+      ],
+      [
+        "Check a summit",
+        "The highest closed contour is 120 m with 10 m intervals and no spot height. Estimate the summit on a complete map.",
+        "At least 120 m and below the next contour at 130 m."
+      ]
+    ],
+    "related": [
+      "CGC1W-012",
+      "CGC1W-045"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Inspect the island map for the contour interval. Circle one closely spaced set of lines and mark the direction of ascent."
+      ]
+    ]
+  },
+  "CGC1W-036": {
+    "topic": "Comparing accounts to improve a welcome programme",
+    "intro": "A service can reach two people in different ways. Compare what each needed, what was offered and what happened next before recommending a change.",
+    "tasks": [
+      [
+        "Read two notes",
+        "Sam writes “The tour helped me find class. The lunch line confused me.” Lee writes “I missed the tour but a classmate showed me lunch.” Find the shared issue.",
+        "Both needed help with lunch. Only Lee describes getting that help."
+      ],
+      [
+        "Check coverage",
+        "A report says both students completed the tour. Correct it.",
+        "Sam attended and Lee missed it. Lee received informal help instead."
+      ],
+      [
+        "Ask a follow-up",
+        "Write a question that could explain Lee’s absence without guessing why.",
+        "“What made the tour easy or difficult to attend?”"
+      ],
+      [
+        "Revise the offer",
+        "Keep one feature and fill one gap in the programme.",
+        "Keep the room tour and add a repeat lunchtime walk with an optional peer guide."
+      ],
+      [
+        "Test the change",
+        "Six of eight participants can find lunch afterwards. Three nonparticipants were never asked. State a fair result.",
+        "75% of participants succeeded. Ask nonparticipants separately before judging school-wide access."
+      ]
+    ],
+    "related": [
+      "CGC1W-038",
+      "CGC1W-052"
+    ],
+    "pdf": [
+      [
+        "National Archives · Identify perspective",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/understanding-perspective-in-primary-sources.pdf",
+        1,
+        "Choose one newcomer’s account and mark the audience, the help described and a detail the other account could challenge."
+      ]
+    ]
+  },
+  "CGC1W-037": {
+    "topic": "Building a timeline around gaps in the record",
+    "intro": "A record dated 1910 and another from 1930 can connect a family to a place twice. The twenty years between them need their own evidence.",
+    "tasks": [
+      [
+        "Locate the entries",
+        "In a fictional archive, a 1910 school register lists Ada at Harbour Road. A 1930 directory lists Ada at Mill Street. Plot both in time.",
+        "Use two dated points with different street labels. Leave the intervening years open."
+      ],
+      [
+        "Check identity",
+        "Both entries have the same surname. What else could help match them?",
+        "Compare age, relatives and other identifying details. Two people may share a name."
+      ],
+      [
+        "Add an absence",
+        "A 1920 register omits Ada. Does that establish a move?",
+        "The register may cover schoolchildren only. Check who qualified for inclusion that year."
+      ],
+      [
+        "Test ownership",
+        "A deed names a different owner at Harbour Road. Could Ada still have lived there?",
+        "A tenant or relative might live on land owned by someone else."
+      ],
+      [
+        "Broaden the map",
+        "A community history describes a seasonal gathering nearby. How should it appear?",
+        "Add a separately attributed place and season. Preserve any uncertainty about its precise boundary."
+      ]
+    ],
+    "related": [
+      "CGC1W-057",
+      "CGC1W-067"
+    ],
+    "pdf": [
+      [
+        "National Archives · Read a document",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-written-document-intermediate.pdf",
+        1,
+        "Use one dated document about the community. Note the person or institution it actually places there and identify an intervening record to seek."
+      ]
+    ]
+  },
+  "CGC1W-038": {
+    "topic": "Matching assistance to a person’s stated needs",
+    "intro": "A useful offer leaves choices open. If a student asks for a quiet study space, an invitation to tell the whole class about the move serves a different purpose.",
+    "tasks": [
+      [
+        "Identify the constraint",
+        "In a fictional move, a family must leave its home quickly. The student can choose two books to bring. Which decision remains open?",
+        "The student can choose books. Leaving home is outside their control."
+      ],
+      [
+        "Read the request",
+        "“I need the bus schedule now. Later I want to finish my science project.” Put the two needs in order.",
+        "Offer travel information first and arrange project support afterwards."
+      ],
+      [
+        "Assign roles",
+        "Suggest one response from a school and one a national programme could fund.",
+        "The school could offer a route walkthrough. A national programme could fund translation of local service information."
+      ],
+      [
+        "Offer a choice",
+        "Rewrite “Your partner will introduce you and tell your story.”",
+        "“Would you like to introduce yourself, ask a partner to read your words or pass?”"
+      ],
+      [
+        "Measure usefulness",
+        "Which result better tests route help, ten guides handed out or eight students locating their stop?",
+        "Locating the stop tests the intended skill. Ask how many students tried before reporting a success rate."
+      ]
+    ],
+    "related": [
+      "CGC1W-036",
+      "CGC1W-051"
+    ],
+    "pdf": [
+      [
+        "National Archives · Identify perspective",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/understanding-perspective-in-primary-sources.pdf",
+        1,
+        "Read a profile in the lesson. Separate what the person asks for from the help a narrator recommends."
+      ]
+    ]
+  },
+  "CGC1W-039": {
+    "topic": "Planning routes that meet an appointment time",
+    "intro": "A route can be short and still miss a deadline. Include waiting, transfers and the walk from the stop. A 12-minute ride plus an eight-minute wait takes at least 20 minutes.",
+    "tasks": [
+      [
+        "Time three journeys",
+        "All leave at 8:30 for a 9:00 meeting. A walks 24 minutes. B waits 12, rides 15 and walks six. C walks ten and rides 18. Find arrivals.",
+        "A arrives at 8:54, B at 9:03 and C at 8:58."
+      ],
+      [
+        "Build a buffer",
+        "Who arrives at least five minutes early?",
+        "Only A. C has two minutes to spare."
+      ],
+      [
+        "Read a timetable",
+        "B can catch an earlier bus at 8:32 instead of 8:42. When will B arrive?",
+        "The ride and walk take 21 minutes, giving an 8:53 arrival."
+      ],
+      [
+        "Write a card",
+        "B gets off at Oak, walks east past the library and enters on Pine. Give a partner the key details.",
+        "“Take the 8:32 bus to Oak. Walk east past the library. Use the Pine entrance.”"
+      ],
+      [
+        "Respond to a closure",
+        "The Pine entrance closes and the detour adds eight minutes. Recheck B.",
+        "Arrival becomes 9:01. Ask for another entrance or arrange an earlier trip."
+      ]
+    ],
+    "related": [
+      "CGC1W-019",
+      "CGC1W-050"
+    ],
+    "pdf": [
+      [
+        "City of Windsor · Walkability and bikeability audit",
+        "https://www.citywindsor.ca/documents/residents/traffic-and-parking/transportation-planning/Walkability%2C%20Bikeability%20Assessment%20Checklist.pdf",
+        1,
+        "Check one route to a public office. Record a crossing or entrance that might alter the directions card."
+      ]
+    ]
+  },
+  "CGC1W-040": {
+    "topic": "Linking demand to forest regrowth",
+    "intro": "In a model forest, stock next year equals this year’s stock plus new growth minus removals. With 100 trees, six additions and ten removals, 96 remain.",
+    "tasks": [
+      [
+        "Translate demand",
+        "A fictional workshop makes five scarves per tree. Orders reach 85 scarves. How many trees does one batch require?",
+        "85 ÷ 5 = 17 trees if every tree gives the stated yield."
+      ],
+      [
+        "Update the forest",
+        "The forest begins with 250 usable trees. Twelve reach usable size this year. Find the closing stock.",
+        "250 + 12 − 17 = 245 usable trees."
+      ],
+      [
+        "Find a limit",
+        "How many scarves could be made without shrinking usable stock under these assumptions?",
+        "Twelve trees supply 60 scarves. That leaves 25 orders unfilled."
+      ],
+      [
+        "Change production",
+        "A new cutting pattern yields eight scarves per tree. Whole trees must be harvested. Recalculate for 85 orders.",
+        "Eleven trees yield up to 88 scarves. Stock rises to 251."
+      ],
+      [
+        "Question the model",
+        "Name a forest condition this count cannot measure and a way to observe it.",
+        "Tree counts miss habitat changes. Compare nesting sites in harvested and unharvested plots."
+      ]
+    ],
+    "related": [
+      "CGC1W-045",
+      "CGC1W-074"
+    ],
+    "pdf": [
+      [
+        "National Archives · Examine an object",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-an-artifact-intermediate.pdf",
+        1,
+        "Examine a wood or paper item. Identify the material you can see and one production detail a supplier would need to confirm."
+      ]
+    ]
+  },
+  "CGC1W-041": {
+    "topic": "Distinguishing temporary closure from land use change",
+    "intro": "A locked shop at 7 a.m. gives evidence about that moment. A later photograph of the same address converted into flats offers a different kind of evidence.",
+    "tasks": [
+      [
+        "Classify the signs",
+        "Shop A says “Back Tuesday”. B says “Lease available”. C has no lights. Rank the evidence for a lasting vacancy.",
+        "B gives the strongest lead. A suggests a short closure. C needs a visit during posted hours."
+      ],
+      [
+        "Revisit a site",
+        "At noon on Tuesday, A trades and C is still dark. Update your map key.",
+        "Mark A open at noon. C remains unresolved. Keep both observation times."
+      ],
+      [
+        "Trace connections",
+        "A bus stop lies west of A and a library lies east. Sketch one walking trip linking all three.",
+        "Draw the stop, shop and library in that order with arrows pointing east."
+      ],
+      [
+        "Propose a change",
+        "A bench outside A would occupy the narrowest part of the path. Suggest a compromise.",
+        "Test a spot beside the library where waiting would leave a clearer walking route."
+      ],
+      [
+        "Find stronger evidence",
+        "What could confirm that B’s retail use has ended?",
+        "A dated site visit showing an occupied replacement use, supported by an updated building record."
+      ]
+    ],
+    "related": [
+      "CGC1W-049",
+      "CGC1W-065"
+    ],
+    "pdf": [
+      [
+        "National Archives · Examine a photograph",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-photograph-intermediate.pdf",
+        1,
+        "Study a storefront or street photograph. Record the visible clues before dating any change in use."
+      ]
+    ]
+  },
+  "CGC1W-042": {
+    "topic": "Distinguishing public use from decision authority",
+    "intro": "Using a place, speaking about it and approving construction are different actions. A posted invitation to comment identifies an opportunity to speak. Approval requires separate evidence.",
+    "tasks": [
+      [
+        "Map three levels",
+        "A practice drawing shows trains above, a market underneath and a bus stop beside a bridge. Mark one connection.",
+        "Trace passengers walking from the bus stop into the market. Show the rail line on the upper level."
+      ],
+      [
+        "Locate the barrier",
+        "The route includes stairs. A ramp begins 180 m beyond them. Compare access for two visitors.",
+        "A visitor who uses the ramp must travel farther. Map the full approach and exit before estimating the detour."
+      ],
+      [
+        "Assign roles",
+        "A notice says “Merchants propose stalls. Residents send comments. The board votes.” Who decides under this notice?",
+        "The board votes. The other groups propose and comment."
+      ],
+      [
+        "Question a claim",
+        "“Only frequent market customers have an interest here.” Name a missing perspective.",
+        "Nearby residents may experience noise even if they never shop there."
+      ],
+      [
+        "Check authority",
+        "A community statement requests a meeting about the site. What must be verified before describing its rights?",
+        "Consult its own account and the applicable agreements. A meeting request alone leaves the scope of authority open."
+      ]
+    ],
+    "related": [
+      "CGC1W-043",
+      "CGC1W-077"
+    ],
+    "pdf": [
+      [
+        "National Archives · Read a document",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-written-document-intermediate.pdf",
+        1,
+        "Read a local organization’s own account. Underline the action it says it can take and any decision it asks another body to make."
+      ]
+    ]
+  },
+  "CGC1W-043": {
+    "topic": "Finding gaps in a public consultation",
+    "intro": "More replies can repeat the same blind spot. If both meetings take place during an evening shift, holding a larger second meeting may still miss those workers.",
+    "tasks": [
+      [
+        "Count replies",
+        "A weekday meeting draws 24 responses. An evening repeat draws 72. Neither includes a night worker. Compare volume and reach.",
+        "Replies triple, while recorded participation from night workers stays at zero."
+      ],
+      [
+        "Check duplicates",
+        "Eighteen first-round respondents also attend round two. How many distinct people reply across both rounds?",
+        "24 + 72 − 18 = 78 people, assuming one reply per person each round."
+      ],
+      [
+        "Read a result",
+        "Fifty-four people in round two support new lights. Express the result accurately.",
+        "75% of second-round respondents support lights. The neighbourhood’s overall preference is unknown."
+      ],
+      [
+        "Change the method",
+        "Design a third opportunity for people unavailable at both meetings and without internet access.",
+        "Offer paper forms at transit stops across several shifts with a staffed return point."
+      ],
+      [
+        "Check improvement",
+        "Six shift workers return forms. What additional count would allow a response rate for those invited?",
+        "Count the distinct shift workers offered forms. Six of thirty invited would be 20%."
+      ]
+    ],
+    "related": [
+      "CGC1W-011",
+      "CGC1W-064"
+    ],
+    "pdf": [
+      [
+        "National Archives · Identify perspective",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/understanding-perspective-in-primary-sources.pdf",
+        1,
+        "Use a park consultation notice. Identify the intended audience and one feature that might prevent a group from replying."
+      ]
+    ]
+  },
+  "CGC1W-044": {
+    "topic": "Negotiating a fixed street width",
+    "intro": "A 20 m street remains 20 m wide when one use expands. Adding 2 m to a footpath requires finding 2 m elsewhere within that boundary.",
+    "tasks": [
+      [
+        "Audit the plan",
+        "A fictional cross-section has 5 m for walking, 4 m for cycling, 8 m for vehicles and 3 m for loading. Check the total.",
+        "The four uses occupy all 20 m. There is no unassigned width."
+      ],
+      [
+        "Try two designs",
+        "Increase walking to 7 m. Show two ways to balance the plan.",
+        "Reduce loading to 1 m, or reduce vehicle space to 7 m and loading to 2 m. Both require a feasibility check."
+      ],
+      [
+        "Represent a shop",
+        "A delivery needs a 2.5 m bay in this model. What problem occurs?",
+        "Neither proposal keeps enough loading width. A nearby side-street bay could be tested."
+      ],
+      [
+        "Interview a designer",
+        "Ask a question that identifies whose evidence changed a choice.",
+        "“Which deliveries did you observe, and how did those observations affect the bay location?”"
+      ],
+      [
+        "Reconsider the trade",
+        "A side bay adds 70 m each way to four deliveries. Calculate the extra walking.",
+        "Eight one-way trips add 560 m. Include that cost in the comparison."
+      ]
+    ],
+    "related": [
+      "CGC1W-063",
+      "CGC1W-076"
+    ],
+    "pdf": [
+      [
+        "City of Windsor · Walkability and bikeability audit",
+        "https://www.citywindsor.ca/documents/residents/traffic-and-parking/transportation-planning/Walkability%2C%20Bikeability%20Assessment%20Checklist.pdf",
+        1,
+        "Complete the sidewalk and separation items for a street segment. Use one observation to defend a proposed width change."
+      ]
+    ]
+  },
+  "CGC1W-045": {
+    "topic": "Tracing runoff from a trail to a lake",
+    "intro": "Water moving downhill can carry loose soil into a lake. A trail beside the water may contribute little if a ridge directs the flow inland.",
+    "tasks": [
+      [
+        "Trace the slope",
+        "A practice trail lies at 118 m, a ditch at 114 m and a shore at 110 m. Draw a possible flow path.",
+        "Trail to ditch to shore is downhill throughout if no barrier interrupts the route."
+      ],
+      [
+        "Compare another site",
+        "A second trail at 112 m has a continuous 115 m ridge between it and the lake. Which path is more direct for runoff?",
+        "The first path. The ridge blocks a downhill route straight across from the second trail."
+      ],
+      [
+        "Read a rain log",
+        "After rain, a marked tube stays clear for 30 cm upstream and 12 cm near the outlet. Where is visibility lower?",
+        "At the outlet by 18 cm. This does not identify the material’s source."
+      ],
+      [
+        "Connect livelihoods",
+        "A canoe rental depends on visitors using the shore. Suggest a protection measure that keeps access.",
+        "Install a maintained crossing over the eroding section and retain the launch route."
+      ],
+      [
+        "Test the measure",
+        "How could you check for improvement after several storms?",
+        "Repeat paired visibility readings after similar rainfall and photograph the same trail edge."
+      ]
+    ],
+    "related": [
+      "CGC1W-035",
+      "CGC1W-040"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Mark the high and low points on the lake map. Draw a possible runoff path and identify the observations needed to confirm it."
+      ]
+    ]
+  },
+  "CGC1W-046": {
+    "topic": "Converting age shares to service demand",
+    "intro": "Ten per cent of 50,000 is 5,000. Fifteen per cent of 20,000 is 3,000. A larger percentage can describe a smaller group.",
+    "tasks": [
+      [
+        "Calculate two cohorts",
+        "In practice regions A and B, ages 15–19 represent 12% of 40,000 and 16% of 25,000. Find the counts.",
+        "A has 4,800 and B has 4,000. A has 800 more teenagers."
+      ],
+      [
+        "Describe the gap",
+        "Compare the same groups in percentage points.",
+        "B’s share is four percentage points higher. Give the direction explicitly."
+      ],
+      [
+        "Plan a programme",
+        "One in eight teenagers is expected to enrol. Each site offers 540 places. Compare the shortfall.",
+        "A expects 600 and needs 60 more places. B expects 500 and has 40 spare."
+      ],
+      [
+        "Question a transfer",
+        "Could B’s spare places solve A’s shortage?",
+        "Even if travel were possible, the combined sites would still lack 20 places."
+      ],
+      [
+        "Reverse the task",
+        "Region C reports 3,600 teenagers, representing 9% of residents. Find the whole.",
+        "3,600 ÷ 0.09 gives 40,000 residents."
+      ]
+    ],
+    "related": [
+      "CGC1W-032",
+      "CGC1W-047"
+    ],
+    "pdf": [
+      [
+        "U.S. Census Bureau · Population pyramids",
+        "https://www2.census.gov/programs-surveys/sis/activities/geography/hg-1_student.pdf",
+        2,
+        "Compare the two U.S. age diagrams using questions 1–4. Identify a percentage comparison that would need population totals to become a headcount."
+      ]
+    ]
+  },
+  "CGC1W-047": {
+    "topic": "Writing a household rule that avoids double counting",
+    "intro": "A household survey needs a shared rule for people who stay at two addresses. Test a classroom rule using fictional households before interpreting any totals.",
+    "tasks": [
+      [
+        "Test loose wording",
+        "Home A has two adults. Home B has one. Jo stays at both and each home lists Jo. How many entries and distinct people are there?",
+        "Five entries represent four people. Jo appears twice."
+      ],
+      [
+        "Write a rule",
+        "Use the home with more overnight stays last week. Jo stayed four nights in A and three in B. Count each home.",
+        "A counts three and B counts one. The total is four."
+      ],
+      [
+        "Handle a tie",
+        "A two-week version gives seven nights in each home. Add a tie-breaker that both households can apply.",
+        "If two addresses tie, use whichever of those addresses Jo slept at most recently."
+      ],
+      [
+        "Check coverage",
+        "Lee slept in neither surveyed home during the period. Can this survey say where Lee belongs?",
+        "It needs information from outside these two homes. Flag the unresolved case."
+      ],
+      [
+        "Improve the form",
+        "Rewrite “Who lives here?” for the one-week classroom survey.",
+        "“Who spent more nights here than at any other home from Monday through Sunday? For ties count the most recent stay among tied homes.”"
+      ]
+    ],
+    "related": [
+      "CGC1W-046",
+      "CGC1W-073"
+    ],
+    "pdf": [
+      [
+        "Statistics Canada · Census quiz",
+        "https://www.statcan.gc.ca/en/census/census-engagement/educator/2026-teachers-kit/2026-census-teachers-kit-activity-5.pdf",
+        7,
+        "Answer questions 1–4. Compare the population the census aims to count with the group covered by the practice survey."
+      ]
+    ]
+  },
+  "CGC1W-048": {
+    "topic": "Distinguishing electricity accounts from affected residents",
+    "intro": "One account may serve a household, a business or an entire building. Multiplying accounts by a typical household size works only when the assumptions fit.",
+    "tasks": [
+      [
+        "Draw the outage chart",
+        "Areas A, B and C report 60, 30 and 10 affected accounts. Find pie angles.",
+        "216°, 108° and 36°. The whole is 100 accounts."
+      ],
+      [
+        "Look inside A",
+        "Fifty accounts serve two residents each. Ten serve stores. Estimate residents directly represented.",
+        "The homes account for 100 residents. Keep business closures separate."
+      ],
+      [
+        "Compare B",
+        "Each of B’s 30 accounts serves four residents. Which area has more affected residents?",
+        "B has 120, exceeding A by 20 despite having half as many accounts."
+      ],
+      [
+        "Bound C",
+        "C’s ten accounts serve homes of one to five people each. Give a range for the three areas combined.",
+        "C adds 10 to 50 residents, so the total ranges from 230 to 270."
+      ],
+      [
+        "Update the report",
+        "A store reopens while five homes remain without power. Write a sentence that preserves the units.",
+        "“One business reopened. Five residential accounts remain without service, with household sizes still to be checked.”"
+      ]
+    ],
+    "related": [
+      "CGC1W-034",
+      "CGC1W-049"
+    ],
+    "pdf": [
+      [
+        "Canadian Geographic · Home energy audit",
+        "https://energy-iq.s3.ca-central-1.amazonaws.com/cangeo/energyiq/current/wp-content/uploads/2021/11/26095144/CGEO-142-Energy-IQ-LessonPlan-Secondary-HomeEnergyAudit-v3.0.pdf",
+        6,
+        "Inventory devices in two rooms. Explain why a single electricity account can cover several people and uses."
+      ]
+    ]
+  },
+  "CGC1W-049": {
+    "topic": "Measuring recovery on separate timelines",
+    "intro": "Power restoration, reopening and full staffing can occur on different dates. A store powered on Monday and trading on Thursday has a three-day gap.",
+    "tasks": [
+      [
+        "Build a timeline",
+        "In a practice town, electricity returns on day 3, roads reopen on day 5, a shop opens on day 6 and all employees return on day 9. Put each on a separate row.",
+        "Record service on 3, transport on 5, trade on 6 and full staffing on 9."
+      ],
+      [
+        "Measure delays",
+        "How long after power returns do sales restart and full staffing resume?",
+        "Sales restart three days later. Full staffing takes six more days from restoration."
+      ],
+      [
+        "Read opening hours",
+        "The shop normally opens ten hours daily. On day 6 it trades for four. Express the recovery in hours.",
+        "Four of ten hours equals 40% of normal daily opening time."
+      ],
+      [
+        "Test a cause",
+        "Can you prove that road closure caused the delay until day 6?",
+        "The timing fits. Delivery logs or staff accounts could distinguish access problems from other delays."
+      ],
+      [
+        "Write a bulletin",
+        "Summarize day 6 in one sentence without implying full recovery.",
+        "“Roads and power are back, and the shop is trading for four of its usual ten hours.”"
+      ]
+    ],
+    "related": [
+      "CGC1W-041",
+      "CGC1W-048"
+    ],
+    "pdf": [
+      [
+        "National Archives · Read a document",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-written-document-intermediate.pdf",
+        1,
+        "Use the storm report to date one service restoration and one return to ordinary activity. Mark any gaps in the evidence."
+      ]
+    ]
+  },
+  "CGC1W-050": {
+    "topic": "Measuring access from departure to completed service",
+    "intro": "A five-minute walk to an office can involve a second trip if the counter closes early. Compare the full time required to complete the same request.",
+    "tasks": [
+      [
+        "Time two offices",
+        "A takes five minutes to reach, a 45-minute wait and ten minutes at the desk. B takes 25 minutes to reach, ten waiting and ten at the desk. Compare.",
+        "A takes 60 minutes and B takes 45. B saves 15 minutes before the return trip."
+      ],
+      [
+        "Include the return",
+        "Assume equal travel time in both directions. Recalculate.",
+        "A takes 65 minutes overall. B takes 70, reversing the ranking."
+      ],
+      [
+        "Add a condition",
+        "Only B provides the interpretation a visitor requests on Tuesday. Which can complete the visit that day?",
+        "B meets the stated need. A’s shorter round trip omits the required service."
+      ],
+      [
+        "Change the offer",
+        "A begins offering interpretation by appointment with a 15-minute wait. Recalculate its round trip.",
+        "Five each way plus 15 waiting and ten at the desk totals 35 minutes."
+      ],
+      [
+        "Write a useful listing",
+        "Identify three details missing from “Office A is nearby.”",
+        "State the route, current opening hours and how to book interpretation."
+      ]
+    ],
+    "related": [
+      "CGC1W-039",
+      "CGC1W-052"
+    ],
+    "pdf": [
+      [
+        "City of Windsor · Walkability and bikeability audit",
+        "https://www.citywindsor.ca/documents/residents/traffic-and-parking/transportation-planning/Walkability%2C%20Bikeability%20Assessment%20Checklist.pdf",
+        1,
+        "Check the last stretch from a transit stop to an office door. Record where a visitor might need extra time or directions."
+      ]
+    ]
+  },
+  "CGC1W-051": {
+    "topic": "Comparing choices under a fictional restriction",
+    "intro": "In a fictional town, public music is banned. A hall owner can offer a room, yet only the town board in this story can change the rule. Distinguish an offer from an outcome.",
+    "tasks": [
+      [
+        "Read the offers",
+        "A teacher offers lessons, a neighbouring town invites a concert and a board agrees to hear a complaint. Who controls each offer?",
+        "The teacher controls instruction, the host controls its invitation and the board controls its hearing."
+      ],
+      [
+        "Check the scope",
+        "The invitation covers performers alone. A player needs to travel with a caregiver. Which detail is unresolved?",
+        "The host has yet to confirm whether the caregiver can join."
+      ],
+      [
+        "Rank evidence",
+        "Compare “They always say yes” with a dated letter confirming a hearing next week.",
+        "The letter supports a scheduled hearing. Neither statement establishes the result."
+      ],
+      [
+        "Change a condition",
+        "The host postpones the concert for six months. Which choice could address a request for lessons this week?",
+        "The teacher’s offer could fit if the lesson is permitted and available."
+      ],
+      [
+        "Write an ending",
+        "Write two possible outcomes for the hearing without claiming either occurred.",
+        "The board could amend the rule or leave it in place. The story must supply the decision."
+      ]
+    ],
+    "related": [
+      "CGC1W-038",
+      "CGC1W-067"
+    ],
+    "pdf": [
+      [
+        "National Archives · Identify perspective",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/understanding-perspective-in-primary-sources.pdf",
+        1,
+        "Choose a speaker in the music story. Identify the decision they control and a consequence they cannot predict."
+      ]
+    ]
+  },
+  "CGC1W-052": {
+    "topic": "Designing an invitation with a genuine choice",
+    "intro": "A student can join a class activity without explaining a family move. “Choose a favourite place on this fictional map” lets everyone practise directions with the same materials.",
+    "tasks": [
+      [
+        "Edit the invitation",
+        "Rewrite “Every newcomer must tell the class why they came.” Keep the goal of meeting classmates.",
+        "“Join a map game with a partner, watch a round or pass. Everyone is welcome.”"
+      ],
+      [
+        "Make it usable",
+        "Add Room 8, Wednesday lunch and a way to get help.",
+        "“Meet in Room 8 at lunch on Wednesday. Ask the library desk for directions.”"
+      ],
+      [
+        "Check the alternative",
+        "Students who pass must explain why on a public sheet. What would you change?",
+        "Remove the explanation box. Offer the same map for individual work."
+      ],
+      [
+        "Design feedback",
+        "Ask one optional question that checks whether students can find help.",
+        "“Could you point to a place to ask for directions? Yes, unsure, or skip.”"
+      ],
+      [
+        "Interpret replies",
+        "Nine students choose yes, three choose unsure and eight skip. Report the result fairly.",
+        "Nine of twelve respondents say yes. The eight skipped answers leave their experiences unknown."
+      ]
+    ],
+    "related": [
+      "CGC1W-036",
+      "CGC1W-064"
+    ],
+    "pdf": [
+      [
+        "National Archives · Read a document",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-written-document-intermediate.pdf",
+        1,
+        "Read a welcome notice. Locate the invitation, any request for personal information and the way a student can decline."
+      ]
+    ]
+  },
+  "CGC1W-053": {
+    "topic": "Testing a water price against actual access",
+    "intro": "A cheaper rate helps people who can buy at that rate. A household outside the pipe network may still pay a vendor for every container.",
+    "tasks": [
+      [
+        "Compare prices",
+        "Two fictional households each use 1,000 L. Piped water costs $2 per 1,000 L. A vendor charges $0.20 per 20 L. Compare bills.",
+        "Fifty containers cost $10. The piped household pays $2."
+      ],
+      [
+        "Cut the rate",
+        "The piped rate falls by half. The vendor price stays fixed. Find the new gap.",
+        "The bills are $1 and $10, a $9 gap."
+      ],
+      [
+        "Add a connection",
+        "A connection costs $90 upfront. At the new rates, how many months of savings would equal that cost at 1,000 L monthly?",
+        "Ten months at $9 saved per month, assuming unchanged use and no other charges."
+      ],
+      [
+        "Propose a bridge",
+        "A household cannot pay upfront. Suggest an option and name who carries the initial cost.",
+        "The provider could advance the fee and collect monthly repayments below $9."
+      ],
+      [
+        "Answer an objection",
+        "A vendor says a public tap threatens their income. Name a test for a revised plan.",
+        "Compare earnings from a paid delivery service for households unable to reach the tap with previous earnings."
+      ]
+    ],
+    "related": [
+      "CGC1W-028",
+      "CGC1W-054"
+    ],
+    "pdf": [
+      [
+        "Region of Peel · Home water audit",
+        "https://peelregion.ca/sites/default/files/2024-04/home-water-audit.pdf",
+        1,
+        "Total the water used for one activity from the audit. Apply both fictional prices to that same volume."
+      ]
+    ]
+  },
+  "CGC1W-054": {
+    "topic": "Tracing waste through a bottle’s life cycle",
+    "intro": "A shorter delivery route reduces kilometres for the same trip. Waste depends on how many containers enter use and what happens to them afterwards.",
+    "tasks": [
+      [
+        "Count the stream",
+        "A school receives 600 single-use bottles. It collects 420 for recycling and sends the rest to disposal. Calculate both shares.",
+        "70% are collected and 30%, or 180 bottles, go directly to disposal."
+      ],
+      [
+        "Change the route",
+        "A supplier cuts the trip from 120 km to 45 km. Collection stays the same. What changes?",
+        "The delivery is 75 km shorter. Direct disposal remains 180 bottles."
+      ],
+      [
+        "Follow the rejects",
+        "A sorting plant rejects 30 of the 420 collected bottles and discards them. Update final disposal.",
+        "180 + 30 = 210 bottles, or 35% of those supplied."
+      ],
+      [
+        "Try refilling",
+        "A working refill station replaces 200 purchases. Assume the same final disposal rate on the rest. Estimate discarded bottles.",
+        "400 × 35% = 140, a reduction of 70."
+      ],
+      [
+        "Protect access",
+        "A student forgets a bottle. Offer a practical response and identify one cost.",
+        "Provide washed loan bottles. Budget for collection and washing before expanding the scheme."
+      ]
+    ],
+    "related": [
+      "CGC1W-018",
+      "CGC1W-053"
+    ],
+    "pdf": [
+      [
+        "National Archives · Examine an object",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-an-artifact-intermediate.pdf",
+        1,
+        "Inspect a bottle for material, refill and return information. Separate what the label promises from what happens after use."
+      ]
+    ]
+  },
+  "CGC1W-055": {
+    "topic": "Converting crop shares into hectares",
+    "intro": "A crop’s share equals its hectares divided by all farmland in the same place and year. The share can rise when other farmland disappears.",
+    "tasks": [
+      [
+        "Calculate the baseline",
+        "In a practice region, 20% of 10,000 ha grows oats in year one. Find the planted area.",
+        "0.20 × 10,000 gives 2,000 ha."
+      ],
+      [
+        "Shrink the denominator",
+        "Year two has 8,000 ha of farmland and oats occupy 25%. Report the area and share changes.",
+        "Oats still occupy 2,000 ha. Their share rises five percentage points."
+      ],
+      [
+        "Compare a neighbour",
+        "A second region goes from 10% of 6,000 ha to 15% of 8,000 ha. Compare with the first.",
+        "The same five-point increase now represents a rise from 600 to 1,200 ha."
+      ],
+      [
+        "Trace two sales",
+        "A mill buys 80 tonnes of oats and a stable buys 20. Sketch two possible uses.",
+        "Draw one branch to rolled oats for food and the other to animal feed."
+      ],
+      [
+        "Catch a unit error",
+        "Can the sales alone reveal hectares planted? Name the missing quantities.",
+        "You need yield per hectare and the portion of the total harvest sold to those buyers."
+      ]
+    ],
+    "related": [
+      "CGC1W-030",
+      "CGC1W-060"
+    ],
+    "pdf": [
+      [
+        "National Archives · Examine an object",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-an-artifact-intermediate.pdf",
+        1,
+        "Check two products for a common crop. Identify a processing step and one missing detail about the growing region."
+      ]
+    ]
+  },
+  "CGC1W-056": {
+    "topic": "Comparing household gains and effects on two towns",
+    "intro": "A pay rise can increase spending in one town and reduce it in another. Compare the same time period and say whose money you are tracking.",
+    "tasks": [
+      [
+        "Set the baseline",
+        "Before a move, monthly take-home pay is $2,700. Rent is $1,050 and travel $150. Find the balance.",
+        "$1,500 remains before other expenses."
+      ],
+      [
+        "Follow the change",
+        "Afterwards, pay is $3,200, rent $1,470 and travel $260. Compare the new balance.",
+        "$1,470 remains. An extra $500 in pay accompanies $530 more in costs."
+      ],
+      [
+        "Map a transfer",
+        "The worker sends $120 monthly to a relative in the first town. Mark both ends of the flow.",
+        "Draw an arrow from the new town to the former town. The worker retains $1,350 before other expenses."
+      ],
+      [
+        "Measure duration",
+        "The transfers last eight months. The relative spends half locally. Find local spending from these payments.",
+        "Eight transfers total $960. Local spending accounts for $480."
+      ],
+      [
+        "Revise a claim",
+        "A former shopkeeper reports lost sales of $90 per month. What changes in your judgement?",
+        "The family and shop experience different effects. Track the shop’s losses separately from the relative’s spending."
+      ]
+    ],
+    "related": [
+      "CGC1W-017",
+      "CGC1W-075"
+    ],
+    "pdf": [
+      [
+        "National Archives · Identify perspective",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/understanding-perspective-in-primary-sources.pdf",
+        1,
+        "Identify whose experience the historical briefing describes. Test one claim about a move against the viewpoint of someone who stayed."
+      ]
+    ]
+  },
+  "CGC1W-057": {
+    "topic": "Linking temporary work to later settlement",
+    "intro": "A payroll places a worker on a job. To connect that job with a later neighbourhood, look for records of residence and evidence explaining the move.",
+    "tasks": [
+      [
+        "Order three records",
+        "A fictional archive has a 1907 shop licence, a 1901 crew roll and a 1904 rental agreement in the same name. Build a timeline.",
+        "The job comes first, then the rental and finally the shop licence. Check that the names identify one person."
+      ],
+      [
+        "Map the places",
+        "The crew worked at Ridge. The rental and shop were in Bay. Draw only the link supported by the records.",
+        "Mark Ridge and Bay with dates. Use a dashed line because the intervening route is unknown."
+      ],
+      [
+        "Weigh a claim",
+        "“The railway company helped this worker open a shop.” What is missing?",
+        "A loan record, correspondence or testimony connecting the employer with the shop."
+      ],
+      [
+        "Trace a response",
+        "A letter describes housing refusals and a group renting rooms together. Separate challenge and response.",
+        "Refused rentals limited options. The group arranged shared accommodation."
+      ],
+      [
+        "Test a wider pattern",
+        "What evidence would justify describing a settlement pattern across a crew?",
+        "Compare several matched work and residence histories, including workers who moved elsewhere."
+      ]
+    ],
+    "related": [
+      "CGC1W-037",
+      "CGC1W-068"
+    ],
+    "pdf": [
+      [
+        "National Archives · Read a document",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-written-document-intermediate.pdf",
+        1,
+        "Read a passage about railway work. Record the date and place it establishes and name a separate source for later residence."
+      ]
+    ]
+  },
+  "CGC1W-058": {
+    "topic": "Testing whether work explains a coastal move",
+    "intro": "Two events in sequence may have several explanations. A family could move for work or find work after moving to join relatives.",
+    "tasks": [
+      [
+        "Read the dates",
+        "A fictional diary records arrival at Cove in May, a first fishing shift in June and a boat purchase in September. Which came first?",
+        "Arrival precedes the first recorded shift by about a month."
+      ],
+      [
+        "Test a motive",
+        "Does the June start rule out a job-related move?",
+        "An offer could have arrived earlier. Look for correspondence dated before May."
+      ],
+      [
+        "Add a letter",
+        "In April a cousin wrote “Our room is ready. A crew may hire in June.” Identify a firm offer and a possibility.",
+        "The room is promised. Employment remains uncertain."
+      ],
+      [
+        "Trace a disruption",
+        "The wharf closes for repairs in July. The family temporarily sorts produce inland. Mark immediate and later responses.",
+        "Fishing access is disrupted. The inland work provides an alternative during repairs."
+      ],
+      [
+        "Compare another family",
+        "A second household signs a crew contract in March and arrives in May. Which case gives stronger evidence of work as a motive?",
+        "The signed contract predates arrival. Other motives could still matter."
+      ]
+    ],
+    "related": [
+      "CGC1W-057",
+      "CGC1W-031"
+    ],
+    "pdf": [
+      [
+        "National Archives · Identify perspective",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/understanding-perspective-in-primary-sources.pdf",
+        1,
+        "Read one family account from the Japan briefing. Distinguish the narrator’s explanation from a conclusion drawn from the family’s address."
+      ]
+    ]
+  },
+  "CGC1W-059": {
+    "topic": "Testing a historical route against a stated condition",
+    "intro": "Read a travel condition word by word. In a fictional exercise, “remain aboard the same vessel” allows a stop where nobody changes ships. “Make no stops” sets a different test.",
+    "tasks": [
+      [
+        "Sketch three routes",
+        "A sails directly from Cove to Bay. B stops at Port on the same vessel. C changes vessels at Port. Draw the routes and mark the transfer.",
+        "A has one segment. B and C have two. Mark the transfer only on C."
+      ],
+      [
+        "Apply the first rule",
+        "Which routes meet the same-vessel condition?",
+        "A and B meet it. C requires a change."
+      ],
+      [
+        "Apply the second rule",
+        "Which routes meet the no-stop condition?",
+        "Only A. B now fails despite staying on board."
+      ],
+      [
+        "Test availability",
+        "No direct sailing is offered this month. What practical effect does the second rule have on these choices?",
+        "None of the available voyages can meet it. A timetable matters as much as the route drawing."
+      ],
+      [
+        "Separate the evidence",
+        "A passenger later opened a shop. Can that record establish how they travelled?",
+        "It supports a later activity. Use a dated passenger list or ship log to investigate the voyage."
+      ]
+    ],
+    "related": [
+      "CGC1W-021",
+      "CGC1W-071"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Trace the voyage in the historical account. Identify the port and segment needed to assess the stated requirement."
+      ]
+    ]
+  },
+  "CGC1W-060": {
+    "topic": "Comparing distance and boundary definitions of local food",
+    "intro": "A radius and a political boundary answer different questions. A farm across a border can lie within 50 km while a farm in the same province lies farther away.",
+    "tasks": [
+      [
+        "Classify three farms",
+        "A is 35 km away across a border. B is 90 km away in the same province. C is 45 km away in the same province. Apply both tests.",
+        "A passes distance only, B province only and C both."
+      ],
+      [
+        "Check the road",
+        "A’s actual driving route is 80 km. Would a 50 km road-distance rule change the result?",
+        "A would fail. The original circle measured straight-line distance."
+      ],
+      [
+        "Compare full loads",
+        "A truck carries 400 kg over 80 km. Another carries 900 kg over 90 km. Allocate one trip’s kilometres equally per kilogram.",
+        "A gives 0.20 km per kg and B gives 0.10. The larger load changes the ranking."
+      ],
+      [
+        "Question a conclusion",
+        "Can you conclude B produces fewer emissions overall?",
+        "You still need vehicle fuel use, growing methods, storage and return travel."
+      ],
+      [
+        "Make a label",
+        "Write one accurate shelf label for A that avoids the ambiguous word “local”.",
+        "“Grown 35 km away across the border. Road journey 80 km.”"
+      ]
+    ],
+    "related": [
+      "CGC1W-018",
+      "CGC1W-055"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Use the scale to draw a food radius around your community. Mark a boundary that cuts through the circle."
+      ]
+    ]
+  },
+  "CGC1W-061": {
+    "topic": "Comparing housing capacity and farmland conversion",
+    "intro": "At 20 homes per hectare, 200 homes require 10 ha for housing. A new road or school may increase the total site area.",
+    "tasks": [
+      [
+        "Calculate land needs",
+        "A fictional town wants 600 homes at 30 homes per residential hectare. Roads need another 5 ha. Find the total site.",
+        "600 ÷ 30 = 20 residential hectares. The whole site needs 25 ha."
+      ],
+      [
+        "Reuse existing sites",
+        "Existing blocks can take 240 homes. Keep the same outer density and road allowance for the rest. Recalculate.",
+        "360 homes need 12 residential hectares plus 5 for roads, or 17 ha altogether."
+      ],
+      [
+        "Check the trade",
+        "All outer land is farmed. How much farmland does the mixed plan preserve compared with the first plan?",
+        "Eight hectares, or 32% of the original 25 ha."
+      ],
+      [
+        "Hear an objection",
+        "A resident says the local school cannot accommodate new pupils. What evidence could test that claim?",
+        "Compare current spare places with expected enrolment from the added homes."
+      ],
+      [
+        "State a condition",
+        "Write a conditional recommendation that names both the land and service effects.",
+        "“I favour the mixed plan to retain eight hectares if the school can accommodate the projected enrolment.”"
+      ]
+    ],
+    "related": [
+      "CGC1W-055",
+      "CGC1W-076"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Mark the development boundary on the lesson map. Distinguish new building land from existing neighbourhoods that might take more homes."
+      ]
+    ]
+  },
+  "CGC1W-062": {
+    "topic": "Planning a school route across a barrier",
+    "intro": "A railway can separate places that look close on a map. Count the walk to a public crossing, the crossing itself and the walk back along the other side.",
+    "tasks": [
+      [
+        "Build a grid",
+        "A home lies directly south of a school across the tracks. The marked underpass lies 350 m east of both. Its passage is 80 m. Draw the route.",
+        "Walk east, north through the underpass and west to school. All three segments matter."
+      ],
+      [
+        "Measure the detour",
+        "Find the walking distance and compare it with the 80 m straight separation.",
+        "780 m total, including 700 m of travel parallel to the tracks."
+      ],
+      [
+        "Add an errand",
+        "A shop is 100 m west of the north exit. Does visiting it add distance?",
+        "It lies on the westbound leg to school. No extra walking is required."
+      ],
+      [
+        "Model a closure",
+        "Flooding closes the underpass. A marked bridge 600 m west has a 120 m crossing. Recalculate from home.",
+        "600 + 120 + 600 = 1,320 m, or 540 m farther."
+      ],
+      [
+        "Change land use",
+        "Where could a park go to serve families south of the tracks during the closure?",
+        "A site near the southern homes keeps their park route independent of either crossing."
+      ]
+    ],
+    "related": [
+      "CGC1W-019",
+      "CGC1W-066"
+    ],
+    "pdf": [
+      [
+        "City of Windsor · Walkability and bikeability audit",
+        "https://www.citywindsor.ca/documents/residents/traffic-and-parking/transportation-planning/Walkability%2C%20Bikeability%20Assessment%20Checklist.pdf",
+        1,
+        "Assess the approach to a marked crossing. Record the distance added by using that crossing on the way to school."
+      ]
+    ]
+  },
+  "CGC1W-063": {
+    "topic": "Testing competing uses of a loading bay",
+    "intro": "A curb can serve several purposes at different hours. A loading bay available for 30 minutes can handle three consecutive ten-minute deliveries only if the changeovers take no time.",
+    "tasks": [
+      [
+        "Read a schedule",
+        "Van A arrives at 8:00 for 15 minutes, B at 8:10 for ten and C at 8:20 for ten. Find the overlap at one bay.",
+        "A and B overlap for five minutes. If B waits, it then overlaps C’s booking."
+      ],
+      [
+        "Reschedule",
+        "Keep the order and give each its full time. When does C finish?",
+        "A ends at 8:15, B at 8:25 and C at 8:35."
+      ],
+      [
+        "Check the street",
+        "The bay becomes a bus stop at 8:30. Can all three fit if loading begins at 8:00?",
+        "They need 35 minutes in a 30-minute window. At least five minutes must move."
+      ],
+      [
+        "Protect a route",
+        "A second bay lies 60 m away across a cycle path. Explain one benefit and one concern.",
+        "It frees the bus stop. Goods would cross the cycle path, so observe conflicts at that crossing."
+      ],
+      [
+        "Test a revision",
+        "What would you count before and after moving C to a later window?",
+        "Record blocked minutes for buses, interrupted cycle trips and delivery delays over comparable mornings."
+      ]
+    ],
+    "related": [
+      "CGC1W-044",
+      "CGC1W-066"
+    ],
+    "pdf": [
+      [
+        "City of Windsor · Walkability and bikeability audit",
+        "https://www.citywindsor.ca/documents/residents/traffic-and-parking/transportation-planning/Walkability%2C%20Bikeability%20Assessment%20Checklist.pdf",
+        1,
+        "Check whether a cyclist’s path remains clear during a delivery. Mark any place where the route changes abruptly."
+      ]
+    ]
+  },
+  "CGC1W-064": {
+    "topic": "Writing a park survey people can answer",
+    "intro": "A survey should let people disagree with one proposal while supporting another. “Do you want lights and benches?” hides the views of someone who wants only benches.",
+    "tasks": [
+      [
+        "Split a question",
+        "Rewrite the example as two questions with the same answer choices.",
+        "Ask separately whether to add lights and whether to add benches. Offer yes, no and unsure for each."
+      ],
+      [
+        "Remove a hint",
+        "Rewrite “Should we finally fix this terrible entrance?” The actual choice is east or west.",
+        "“Which entrance should be improved first, east, west, either or neither?”"
+      ],
+      [
+        "Write the invitation",
+        "Voting closes Friday at noon. Replies can go to the library desk or an online form. Include the choice.",
+        "“Choose which park entrance to improve first. Submit the form online or at the library desk by noon Friday.”"
+      ],
+      [
+        "Test access",
+        "A resident works during library hours and has no internet. Add an alternative.",
+        "Offer a clearly marked outdoor return box and printed forms available outside opening hours."
+      ],
+      [
+        "Read the replies",
+        "Nine choose east, seven west, three either and one neither. Does east have a majority?",
+        "East leads with 9 of 20, or 45%. It falls short of a majority."
+      ]
+    ],
+    "related": [
+      "CGC1W-011",
+      "CGC1W-043"
+    ],
+    "pdf": [
+      [
+        "National Archives · Identify perspective",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/understanding-perspective-in-primary-sources.pdf",
+        1,
+        "Examine a meeting invitation as a source. Identify the intended readers and revise one line for a person unable to attend."
+      ]
+    ]
+  },
+  "CGC1W-065": {
+    "topic": "Comparing street photographs under matched conditions",
+    "intro": "Two pictures can reveal a new curb or a removed tree. A claim about typical foot traffic requires observations over comparable periods.",
+    "tasks": [
+      [
+        "Align the views",
+        "A clock tower and a corner doorway appear in both photographs. A bench appears in only one. What should you check?",
+        "Confirm that both frames include the same patch of pavement before calling the bench new."
+      ],
+      [
+        "Compare periods",
+        "A count records 30 walkers in ten minutes at noon and 48 in twenty minutes at 5 p.m. Convert to rates.",
+        "Three walkers per minute at noon and 2.4 at 5 p.m. The larger count comes from a longer observation."
+      ],
+      [
+        "Match the hour",
+        "A follow-up counts 36 in ten minutes at noon after construction. Compare with the earlier noon count.",
+        "Six more walkers in ten minutes, a 20% increase for those periods."
+      ],
+      [
+        "Challenge a cause",
+        "A festival was underway during the follow-up. How might it affect the result?",
+        "Festival visitors may explain some additional walkers. Repeat on ordinary weekdays."
+      ],
+      [
+        "Verify the goal",
+        "The plan promised shade for people waiting. Choose a better measure than pedestrian totals.",
+        "Record how many waiting spaces lie in shade at the same summer hour."
+      ]
+    ],
+    "related": [
+      "CGC1W-041",
+      "CGC1W-023"
+    ],
+    "pdf": [
+      [
+        "National Archives · Examine a photograph",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-photograph-intermediate.pdf",
+        1,
+        "Complete the observation boxes for both images using the same building as an anchor. Record when each photograph was made."
+      ]
+    ]
+  },
+  "CGC1W-066": {
+    "topic": "Checking whether an accessible route works end to end",
+    "intro": "A continuous route depends on every connection. A smooth approach can end at a step that prevents a traveller from using the entrance independently.",
+    "tasks": [
+      [
+        "Follow the trip",
+        "A library route has 400 m of smooth path, a level crossing and a single entrance step. Mark the first barrier for a stroller needing level access.",
+        "The entrance step breaks the route after the crossing. Record it at the doorway."
+      ],
+      [
+        "Trace a second route",
+        "A level entrance is 140 m farther around the building. Calculate the one-way and return distances from home.",
+        "540 m each way gives 1,080 m for the round trip."
+      ],
+      [
+        "Check the hours",
+        "The level door opens at 10 a.m. A family arrives at 9:30. What is the access gap?",
+        "They must wait 30 minutes if no other level entrance is available."
+      ],
+      [
+        "Design a repair",
+        "Compare opening both doors earlier with rebuilding the front approach.",
+        "The first addresses waiting. The second could remove the 140 m detour if the entrance becomes usable."
+      ],
+      [
+        "Test with travellers",
+        "Name two users to consult and a result to record during a trial.",
+        "Invite stroller and wheelchair users. Record whether each can complete the whole trip independently during opening hours."
+      ]
+    ],
+    "related": [
+      "CGC1W-019",
+      "CGC1W-062"
+    ],
+    "pdf": [
+      [
+        "City of Windsor · Walkability and bikeability audit",
+        "https://www.citywindsor.ca/documents/residents/traffic-and-parking/transportation-planning/Walkability%2C%20Bikeability%20Assessment%20Checklist.pdf",
+        1,
+        "Complete the path and crossing checks for both parts of one trip. Mark exactly where a stroller would need to turn back."
+      ]
+    ]
+  },
+  "CGC1W-067": {
+    "topic": "Separating silence from contradictory testimony",
+    "intro": "A contradiction requires incompatible claims about the same event. “I left at four” can coexist with another person’s account of a five o’clock meeting.",
+    "tasks": [
+      [
+        "Order the accounts",
+        "In a fictional case, K reports a meeting at 5 p.m. L saw the hall at 4 p.m. and left. Is L contradicting K?",
+        "No. L’s observation ends before the reported meeting."
+      ],
+      [
+        "Add a witness",
+        "M writes “I was in that hall from four to six. No meeting took place.” What needs checking?",
+        "The accounts conflict if the hall, date and meaning of meeting match. Confirm all three."
+      ],
+      [
+        "Inspect a record",
+        "A booking sheet lists K at five. How far does it support K?",
+        "It supports a planned booking. Attendance remains uncertain."
+      ],
+      [
+        "Hear an objection",
+        "A partner says the booking proves the meeting happened. Give a counterexample.",
+        "A group could reserve a room and cancel after the sheet was printed."
+      ],
+      [
+        "Revise the judgement",
+        "A dated attendance sheet signed by three people appears. State a provisional conclusion.",
+        "The meeting now has stronger support. Verify the room and time and ask M whether a smaller gathering could have gone unnoticed."
+      ]
+    ],
+    "related": [
+      "CGC1W-025",
+      "CGC1W-071"
+    ],
+    "pdf": [
+      [
+        "National Archives · Read a document",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-written-document-intermediate.pdf",
+        1,
+        "Use one account in the case. Underline exactly what the witness claims and list an event the account does not address."
+      ]
+    ]
+  },
+  "CGC1W-068": {
+    "topic": "Distinguishing a job offer from freedom to choose",
+    "intro": "A worker can prefer one job while facing limits on other choices. Compare the offer, the cost of travelling and the practical ability to decline.",
+    "tasks": [
+      [
+        "Read an offer",
+        "In a fictional contract, a recruiter advances $120 for travel and deducts $20 monthly. How many months repay it without interest?",
+        "Six months. Check separately whether the worker can leave before repayment."
+      ],
+      [
+        "Compare earnings",
+        "Job A pays $90 monthly before that deduction. Job B pays $75 with no deduction. Compare the first six months.",
+        "A leaves $70 monthly, or $420 total. B leaves $450, a $30 advantage."
+      ],
+      [
+        "Extend the period",
+        "Both jobs last twelve months. Recalculate after A’s debt ends.",
+        "A leaves $960 for the year. B leaves $900. The longer comparison reverses the ranking."
+      ],
+      [
+        "Examine a condition",
+        "A worker cannot afford the fare to reach B. What changes about the comparison?",
+        "B’s early financial advantage may be unavailable without travel help."
+      ],
+      [
+        "Map the effects",
+        "The worker sends $15 monthly to relatives for a year. Trace the payments from the work location to the family’s home.",
+        "The work location sends out $180. The relatives’ location receives $180 before any transfer fees."
+      ]
+    ],
+    "related": [
+      "CGC1W-031",
+      "CGC1W-057"
+    ],
+    "pdf": [
+      [
+        "National Archives · Identify perspective",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/understanding-perspective-in-primary-sources.pdf",
+        1,
+        "Identify who describes recruitment on pages 43–44. Compare what a recruiter emphasizes with what a worker might need to know."
+      ]
+    ]
+  },
+  "CGC1W-069": {
+    "topic": "Comparing park visits with trail crowding",
+    "intro": "Total park visits and visitors per kilometre can move in opposite directions. When 80 people share 8 km of trail, the average is ten people per kilometre at that moment.",
+    "tasks": [
+      [
+        "Calculate two days",
+        "A practice park has 120 walkers spread over 12 km on Saturday. On Sunday 90 walkers share 6 km. Compare densities.",
+        "Saturday averages ten per km. Sunday averages fifteen, despite 30 fewer walkers."
+      ],
+      [
+        "Find the change",
+        "Express the fall in walkers and rise in density as percentages.",
+        "Walkers fall by 25%. Density rises by 50%."
+      ],
+      [
+        "Locate a bottleneck",
+        "On Sunday, 45 people occupy a 1 km lookout trail. The rest share 5 km. Compare the sections.",
+        "The lookout has 45 per km and the remaining trails average nine per km."
+      ],
+      [
+        "Connect a climate risk",
+        "Heavy rain closes the shoreline loop. What information would help redirect visitors?",
+        "Map open paths, their length, slope and available connections. Confirm closures before suggesting a route."
+      ],
+      [
+        "Compare another park",
+        "A second park reports 600 visits per day. Can you rank it against Sunday’s snapshot?",
+        "A daily total counts visits over time. Request simultaneous counts and open trail lengths for both parks."
+      ]
+    ],
+    "related": [
+      "CGC1W-045",
+      "CGC1W-046"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Mark open and closed trail sections on a park map. Compare the length available to visitors at two different times."
+      ]
+    ]
+  },
+  "CGC1W-070": {
+    "topic": "Distinguishing a migration pattern from its causes",
+    "intro": "An origin map shows where recorded journeys began. Adjacent shaded places can form a cluster even when people leave for different reasons.",
+    "tasks": [
+      [
+        "Set the legend",
+        "A fictional yearbook records 60 arrivals from North, 45 from neighbouring East and 15 from distant West. Use one dot per 15 arrivals.",
+        "North gets four dots, East three and West one. Label them as arrivals in the yearbook’s reporting year."
+      ],
+      [
+        "Describe the cluster",
+        "Find the share from the two neighbouring places.",
+        "105 of 120 arrivals, or 87.5%, came from North and East combined."
+      ],
+      [
+        "Test a cause",
+        "A newspaper reports drought in North. Does that explain all 105 journeys?",
+        "The report concerns North alone and supplies no individual motives. Further accounts are needed."
+      ],
+      [
+        "Compare sources",
+        "A person from North describes leaving to join family after a poor harvest. Separate the two details.",
+        "The poor harvest gives context. Joining family is an explicitly stated aim."
+      ],
+      [
+        "Change the map",
+        "A second table counts current residents by birthplace. Can its totals simply replace arrivals?",
+        "Birthplace counts include people who arrived in many years. Give that table its own title and legend."
+      ]
+    ],
+    "related": [
+      "CGC1W-016",
+      "CGC1W-059"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Identify the year, mapped group and symbol values on your origin map. List a second source that could help explain one concentration."
+      ]
+    ]
+  },
+  "CGC1W-071": {
+    "topic": "Checking whether evidence meets every stated condition",
+    "intro": "Practise with invented club rules. If a club requires both a form and a reference, an unmentioned reference leaves the decision open. A confirmed missing requirement gives a different result.",
+    "tasks": [
+      [
+        "Read the rules",
+        "Club A requires a signed form and two completed projects. Club B requires a reference and one completed project. Create a two-row checklist.",
+        "A has two checks, signature and two projects. B has two checks, reference and one project."
+      ],
+      [
+        "Try one file",
+        "Toni has a signed form and one completed project. There is no information about a reference. Assess both clubs.",
+        "A’s project threshold is unmet. B’s decision remains open pending the reference."
+      ],
+      [
+        "Request evidence",
+        "Which single question could resolve Club B’s decision?",
+        "“Has a reference been submitted for Toni?” The project requirement is already met."
+      ],
+      [
+        "Change a fact",
+        "Toni completes another project and confirms no reference was sent. Reassess.",
+        "A’s listed requirements are now met. B still lacks a reference."
+      ],
+      [
+        "Separate decisions",
+        "A club offers a neighbourhood tour to everyone. Does taking the tour prove membership?",
+        "Anyone may attend the tour. The separate membership criteria still apply."
+      ]
+    ],
+    "related": [
+      "CGC1W-051",
+      "CGC1W-067"
+    ],
+    "pdf": [
+      [
+        "National Archives · Read a document",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-written-document-intermediate.pdf",
+        1,
+        "Choose a programme description linked in the lesson. Record its date, exact conditions and one document needed to evaluate the fictional applicant."
+      ]
+    ]
+  },
+  "CGC1W-072": {
+    "topic": "Comparing generated and delivered electricity",
+    "intro": "At 10% delivery loss, 100 MWh generated leaves 90 MWh for users. Multiply generation by the fraction that arrives.",
+    "tasks": [
+      [
+        "Compare two sites",
+        "A generates 120 MWh and loses 20%. B generates 110 MWh and loses 5%. Find each delivered amount.",
+        "A delivers 96 MWh. B delivers 104.5 MWh, an advantage of 8.5 MWh."
+      ],
+      [
+        "Meet a target",
+        "Users require 100 MWh. Calculate each site’s surplus or shortfall.",
+        "A falls short by 4 MWh. B has 4.5 MWh spare."
+      ],
+      [
+        "Improve a connection",
+        "An upgrade reduces A’s losses to 10%. Recalculate its position.",
+        "A delivers 108 MWh, exceeding B by 3.5 MWh."
+      ],
+      [
+        "Compare costs",
+        "After the upgrade, A costs $5,400 per day and B costs $5,225. Compare cost per delivered MWh for the stated daily output.",
+        "Both cost $50 per delivered MWh. Compare additional effects before choosing."
+      ],
+      [
+        "Stress the model",
+        "A dry period reduces A’s generation to 90 MWh while losses remain 10%. Check the target.",
+        "Only 81 MWh arrives, leaving a 19 MWh gap. A single day’s comparison misses seasonal variation."
+      ]
+    ],
+    "related": [
+      "CGC1W-034",
+      "CGC1W-040"
+    ],
+    "pdf": [
+      [
+        "Canadian Geographic · Home energy audit",
+        "https://energy-iq.s3.ca-central-1.amazonaws.com/cangeo/energyiq/current/wp-content/uploads/2021/11/26095144/CGEO-142-Energy-IQ-LessonPlan-Secondary-HomeEnergyAudit-v3.0.pdf",
+        6,
+        "Estimate a device’s daily consumption on the audit. Work backwards to the energy required at a source with 10% delivery losses."
+      ]
+    ]
+  },
+  "CGC1W-073": {
+    "topic": "Separating demographic change from changed wording",
+    "intro": "A comparison needs the same definition in both years. “Uses a language most often” and “ever uses a language” can produce different figures in the same household.",
+    "tasks": [
+      [
+        "Read the counts",
+        "A fictional neighbourhood reports 300 regular library visitors in 2020 and 450 people who visited at least once in 2025. Find the numerical difference.",
+        "The newer figure is 150 larger. The questions identify different groups."
+      ],
+      [
+        "Match the wording",
+        "A second 2025 table counts 330 regular visitors using the 2020 wording. Estimate comparable growth.",
+        "330 − 300 = 30 more regular visitors, a 10% increase."
+      ],
+      [
+        "Classify an example",
+        "A person visited once in the year. Regular means at least monthly. Which 2025 total includes them?",
+        "They appear in the 450 annual visitors only."
+      ],
+      [
+        "Check a map",
+        "The 2025 study area includes two new blocks with 20 regular visitors. Recalculate for the original boundary.",
+        "310 regular visitors remain, ten above the original count."
+      ],
+      [
+        "Connect a source",
+        "A neighbourhood history credits longer opening hours. What would strengthen the explanation?",
+        "Compare visit logs before and after the schedule change, including visits during the added hours."
+      ]
+    ],
+    "related": [
+      "CGC1W-047",
+      "CGC1W-030"
+    ],
+    "pdf": [
+      [
+        "Statistics Canada · Census quiz",
+        "https://www.statcan.gc.ca/en/census/census-engagement/educator/2026-teachers-kit/2026-census-teachers-kit-activity-5.pdf",
+        7,
+        "Use the census quiz to establish purpose and timing. Draft two versions of a household question and identify who would answer differently."
+      ]
+    ]
+  },
+  "CGC1W-074": {
+    "topic": "Tracing a production decision to a landscape change",
+    "intro": "A factory and a changing riverbank can appear in the same drawing without a clear connection. Show the action between them, such as extending a loading yard onto vegetation.",
+    "tasks": [
+      [
+        "Storyboard the chain",
+        "A fictional paper mill receives more orders, rents a riverside lot, clears shrubs and stores logs there. Arrange the four panels.",
+        "Orders lead to a land decision, clearing and storage. Draw the same shoreline in each panel."
+      ],
+      [
+        "Name the decision",
+        "Where could a manager change the outcome before shrubs are cleared?",
+        "At the site choice. Compare using an existing paved yard."
+      ],
+      [
+        "Draw two voices",
+        "Invent a line for a driver and one for a neighbour. Mark both as invented.",
+        "Driver, “The closer yard shortens my route.” Neighbour, “The shrubs used to screen the road.” Label both as fictional dialogue."
+      ],
+      [
+        "Check an inference",
+        "A final panel shows cloudy water. What evidence would connect it to clearing?",
+        "Compare runoff paths and water observations before and after clearing, including a site farther upstream."
+      ],
+      [
+        "Revise the ending",
+        "The paved yard adds 3 km each way for four return trips. Show the trade.",
+        "The riverbank keeps its shrubs while vehicle travel increases by 24 km."
+      ]
+    ],
+    "related": [
+      "CGC1W-040",
+      "CGC1W-054"
+    ],
+    "pdf": [
+      [
+        "National Archives · Examine an object",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-an-artifact-intermediate.pdf",
+        1,
+        "Examine a manufactured object. Name a likely raw material and identify the missing evidence needed to trace it to a specific site."
+      ]
+    ]
+  },
+  "CGC1W-075": {
+    "topic": "Evaluating outcomes for different groups",
+    "intro": "A programme can fill vacancies without keeping every worker in a job. Decide whether the outcome being measured is hiring, retention or another stated goal.",
+    "tasks": [
+      [
+        "Read a model programme",
+        "A fictional scheme aims to fill 100 vacancies for a year. Ninety people start and 72 stay the full year. Calculate both shares against the target.",
+        "90% of vacancies are filled initially. 72% are filled for the full year by the original hires."
+      ],
+      [
+        "Change the denominator",
+        "What percentage of starters stay for the year?",
+        "72 ÷ 90 = 80%. This measures retention among starters."
+      ],
+      [
+        "Compare regions",
+        "Region A retains 40 of 50 starters. Region B retains 32 of 40. Which rate is higher?",
+        "Both retain 80%, though A retains eight more people."
+      ],
+      [
+        "Include families",
+        "A family survey receives 30 replies and 21 report steadier income. State the result and its limit.",
+        "70% of responding families report steadier income. The other families’ outcomes remain unknown."
+      ],
+      [
+        "Answer an objection",
+        "“The scheme succeeded because hiring reached 90%.” Respond using the original goal.",
+        "Hiring was substantial, but only 72 original hires stayed a full year. Check replacement records before judging continuous coverage."
+      ]
+    ],
+    "related": [
+      "CGC1W-056",
+      "CGC1W-068"
+    ],
+    "pdf": [
+      [
+        "National Archives · Identify perspective",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/understanding-perspective-in-primary-sources.pdf",
+        1,
+        "Read a policy account from one participant’s viewpoint. Identify an outcome that would matter to a second group and look for evidence about it."
+      ]
+    ]
+  },
+  "CGC1W-076": {
+    "topic": "Balancing seating, clear space and shade",
+    "intro": "A bench occupies more space when in use. If the seat projects 0.5 m and a seated person needs another 0.4 m, subtract 0.9 m from the available width.",
+    "tasks": [
+      [
+        "Check two sites",
+        "Site A has a 2.4 m path and B a 3.0 m path. Calculate the remaining widths with an occupied bench.",
+        "A leaves 1.5 m and B leaves 2.1 m."
+      ],
+      [
+        "Apply a design goal",
+        "The class chooses 1.8 m of clear space for this model. Which site meets it?",
+        "B qualifies. A needs another 0.3 m of clear width."
+      ],
+      [
+        "Consider heat",
+        "A is shaded at noon and B is in direct sun. Suggest one change for each site.",
+        "Recess A’s bench by at least 0.3 m if space permits. Seek shade at B without narrowing its path."
+      ],
+      [
+        "Hear a concern",
+        "Someone points out that A is beside the bus stop and B is 140 m away. What changes?",
+        "B adds 280 m for a return walk from the stop. Test whether riders would use it."
+      ],
+      [
+        "Pilot a decision",
+        "Plan a temporary test before choosing permanently.",
+        "Mark both footprints, simulate seated users and compare passing room, shade and use during bus arrivals."
+      ]
+    ],
+    "related": [
+      "CGC1W-044",
+      "CGC1W-077"
+    ],
+    "pdf": [
+      [
+        "City of Windsor · Walkability and bikeability audit",
+        "https://www.citywindsor.ca/documents/residents/traffic-and-parking/transportation-planning/Walkability%2C%20Bikeability%20Assessment%20Checklist.pdf",
+        1,
+        "Use the clear-path items to assess a possible bench location. Record how people would pass someone seated there."
+      ]
+    ]
+  },
+  "CGC1W-077": {
+    "topic": "Revising a scaled site plan after objections",
+    "intro": "At a scale of 1 cm to 5 m, a 15 m entrance shift takes 3 cm on paper. Measure every option from the same fixed corner.",
+    "tasks": [
+      [
+        "Draw the frontage",
+        "A frontage runs 60 m east from a corner. The entrance is 10 m from that corner. Draw both at the stated scale.",
+        "Use a 12 cm line. Mark the entrance 2 cm from the west end."
+      ],
+      [
+        "Meet a condition",
+        "For this model, the entrance must be at least 25 m from the corner. Find the smallest shift.",
+        "Move 15 m east, or 3 cm on paper, to the 25 m mark."
+      ],
+      [
+        "Protect drainage",
+        "A drain occupies the stretch from 24 to 29 m. Entrances are permitted at whole metres outside that stretch. Revise.",
+        "30 m is the first suitable position. Shift 20 m from the original, or 4 cm."
+      ],
+      [
+        "Check service access",
+        "The bus stop is at 45 m. Compare walking distances along the frontage.",
+        "The original entrance is 35 m away. The revised one is 15 m away."
+      ],
+      [
+        "Answer council",
+        "What should remain visible on the revised drawing?",
+        "Keep the drain, corner, stop and original door position. Distinguish the proposed entrance with a separate symbol."
+      ]
+    ],
+    "related": [
+      "CGC1W-042",
+      "CGC1W-078"
+    ],
+    "pdf": [
+      [
+        "National Archives · Analyse a map",
+        "https://www.archives.gov/files/education/lessons/document-analysis/english/analyze-a-map-intermediate.pdf",
+        1,
+        "Compare your original and revised drawings. Verify identical scales, north arrows and symbols before measuring the entrance shift."
+      ]
+    ]
+  },
+  "CGC1W-078": {
+    "topic": "Making a council recommendation from limited observations",
+    "intro": "One family can demonstrate that a barrier exists on a particular trip. Estimating how many people face it requires a wider set of observations.",
+    "tasks": [
+      [
+        "Compare three measures",
+        "Route A is 480 m, crosses three roads and has one step. Route B is 620 m, crosses one road and is level. Make a two-row comparison.",
+        "B adds 140 m, avoids two crossings and removes the step from the journey."
+      ],
+      [
+        "Set priorities",
+        "A family needs a level route. Which option can it use now, and what extra distance does a return trip involve?",
+        "B meets the requirement and adds 280 m over a return trip."
+      ],
+      [
+        "Face a challenge",
+        "A councillor asks “Does everyone prefer B?” Give a precise answer.",
+        "“Our family needs level access. We have no preference data from other households.”"
+      ],
+      [
+        "Revise the drawing",
+        "A new ramp makes A level but adds 40 m. Compare the revised one-way distances and crossings.",
+        "A now takes 520 m, saving 100 m against B. It still has two more crossings."
+      ],
+      [
+        "Close the hearing",
+        "Make a conditional recommendation and name the evidence that could change it.",
+        "“I favour revised A for the shorter level walk if crossing observations show acceptable delays. I would reconsider after timing both routes at dismissal.”"
+      ]
+    ],
+    "related": [
+      "CGC1W-076",
+      "CGC1W-077"
+    ],
+    "pdf": [
+      [
+        "City of Windsor · Walkability and bikeability audit",
+        "https://www.citywindsor.ca/documents/residents/traffic-and-parking/transportation-planning/Walkability%2C%20Bikeability%20Assessment%20Checklist.pdf",
+        1,
+        "Use the same checklist for both proposed walks. Bring one measured difference and one unresolved access question to the hearing."
+      ]
+    ]
+  }
+}
