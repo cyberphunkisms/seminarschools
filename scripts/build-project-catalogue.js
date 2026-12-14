@@ -130,6 +130,18 @@ function listedBooks(catalogue) {
     const trace = section.entries.find(entry => entry.id === 'carrying-over-the-burdens-of-trace');
     if (!trace || trace.page !== '/polymyth/trace/') throw new Error('Missing Trace reading link');
     const collections = section.entries.filter(entry => entry !== trace && entry.status !== 'in-development');
+    // Keep the locked predecessor intact. Register the personal blog only
+    // in the current books catalogue, including its homepage branch.
+    const feed = collections.find(entry => entry.id === 'florilegium');
+    if (!feed) throw new Error('Florilegium collection is missing');
+    const route = '/cyberphunkisms/';
+    collections.splice(1, 0, {
+      id: 'cyberphunkisms', title: 'Cyberphunkisms', type: 'writing', typeLabel: 'Personal blog',
+      summary: 'Saul Nassau’s personal blog. A post might be a single sentence, a film clip or an essay.',
+      path: route, page: route, status: 'available', parentId: 'public-reading',
+      audiences: feed.audiences, keywords: ['Saul Nassau', 'blog', 'writing', 'video'],
+      links: [], details: [],
+    });
     const path = '/projects/books/#books-in-development';
     const upcoming = {
       id: 'upcoming-book', title: 'polymophousmythology', summary: '', access: 'Upcoming',

@@ -1,0 +1,104 @@
+#collection-flower {
+  width: min(160px, 100%);
+  justify-self: center;
+  align-self: center;
+}
+#collection-flower button, #flower-collections button, .flower-summary button {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  min-height: 44px;
+}
+#collection-flower button {
+  width: 100%;
+  display: block;
+  touch-action: pan-y pinch-zoom;
+  font: 500 .77rem/1.55 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+#collection-flower canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(.76) rotate(-9deg);
+  transition: transform .56s cubic-bezier(.22,.72,.22,1);
+}
+#collection-flower button::after {
+  content: "";
+  display: inline-block;
+  width: .45em;
+  height: .45em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.2em) rotate(45deg);
+  margin-left: .65em;
+}
+#collection-flower button[aria-expanded="true"]::after {
+  transform: translateY(.05em) rotate(225deg);
+}
+#collection-flower button:is(:hover,:focus-visible) canvas { transform: scale(.89); }
+#collection-flower button[aria-expanded="true"] canvas { transform: scale(1); }
+#flower-collections[hidden], .flower-summary[hidden], li.post-entry[hidden] { display: none !important; }
+#flower-collections, .flower-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 1.35rem;
+  margin: .6rem 0 1.3rem;
+  border-block: 1px solid var(--rule);
+}
+#flower-collections {
+  justify-content: space-evenly;
+  padding: .45rem 0;
+  animation: petals-open .32s ease-out both;
+}
+@keyframes petals-open {
+  from { opacity: 0; transform: translateY(-.5rem); }
+  to { opacity: 1; transform: none; }
+}
+#flower-collections button {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  text-align: left;
+  line-height: 1.2;
+  padding: .6rem 0;
+}
+#flower-collections button::before {
+  content: "";
+  width: .52rem;
+  height: .85rem;
+  flex-shrink: 0;
+  border: 1px solid var(--petal);
+  border-radius: 100% 0;
+}
+#flower-collections button[aria-pressed="true"]::before { background: var(--petal); }
+#flower-collections button[aria-pressed="true"], .flower-summary button {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  text-decoration-color: var(--petal, currentColor);
+}
+#flower-collections button span { font: .8rem/1 var(--mono); color: var(--fg-soft); }
+#flower-collections button:hover { color: var(--petal); }
+.flower-summary { justify-content: space-between; }
+.flower-summary button { font: .82rem/1.4 var(--mono); }
+:is(#collection-flower,#flower-collections,.flower-summary) button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 610px) {
+  #flower-collections { flex-direction: column; align-items: stretch; }
+  #flower-collections button span { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #collection-flower canvas { transition: none; }
+  #flower-collections { animation: none; }
+}
+@media print {
+  #collection-flower, #flower-collections, .flower-summary button { display: none; }
+}

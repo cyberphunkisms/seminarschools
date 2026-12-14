@@ -1,0 +1,66 @@
+body .wrap {max-width:61rem;padding-inline:clamp(1rem,5vw,3.4rem)}
+body .topbar {margin-bottom:1rem}
+body .project-nav {margin-block:1rem 1.8rem;display:flex;flex-wrap:wrap;gap:.3rem 1.3rem}
+body .project-nav a {min-height:2.65rem;display:inline-flex;align-items:center}
+.garden-intro {display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:1.25rem;align-items:center;padding:.8rem 0 1.7rem}
+.garden-intro h1 {font:400 clamp(2.1rem,6.4vw,4.7rem)/1.12 var(--display);letter-spacing:-.048em;margin:0 0 .64rem}
+.garden-intro .lede {font:normal 1.2rem/1.45 var(--body);margin:0}
+#feed {margin-top:.5rem}
+#florilegium-posts {padding:0;margin:0;list-style:none}
+#feed .post-entry {padding:1.55rem 0;border-bottom:0;border-top:1px solid var(--rule)}
+#feed .post-entry[hidden] {display:none!important}
+#feed .post-title {font:500 clamp(1.4rem,3.8vw,2rem)/1.17 var(--display);letter-spacing:-.02em;text-wrap:pretty;margin:.25em 0}
+#feed .post-meta {font:normal .8rem/1.5 var(--mono);letter-spacing:.035em;gap:1.25em}
+#feed .post-section {border:0;padding:.45rem 0;text-decoration:underline;text-underline-offset:.23rem;color:var(--fg);font-weight:600}
+#feed .post-section:hover {background:none;color:var(--accent)}
+#feed .post-excerpt {font:400 1.13rem/1.5 var(--body);margin:.45rem 0;max-width:43rem}
+body main .more-replies {margin-top:2rem;text-align:center}
+body .post-title a:focus-visible,body .post-section:focus-visible {outline:2px solid;outline-offset:3px}
+@media(max-width:660px){
+ .garden-intro {display:flex;flex-direction:column-reverse;text-align:center;gap:.35rem;padding:.25rem 0 .8rem}
+ .garden-intro h1 {font-size:clamp(1.9rem,9.6vw,3.5rem)}
+ body .project-nav {gap:.15rem .85rem;margin-block:.6rem;font-size:.86rem;justify-content:center}
+ #feed .post-meta {gap:.2rem .8rem;font-size:.76rem}
+ body .topbar {padding-top:3.3rem}
+}
+/* Keep the foreground and the photographic ground together when the site changes theme. */
+html body[data-route-type="archive"] {
+  --bg:#101612; --bg-rgb:16,22,18; --fg:#fff3dc; --fg-soft:#e1d6c2; --fg-fade:#d5c9ad;
+  --accent:#f0b69e; --muted:#c4bca9; --rule:#948a76; --rule-soft:#534d46;
+  color:var(--fg);
+}
+html.light body[data-route-type="archive"] {
+  --bg:#faf5e8; --bg-rgb:250,245,232; --fg:#241e18; --fg-soft:#534538; --fg-fade:#604a3b;
+  --accent:#873726; --muted:#5e5146; --rule:#a99c84; --rule-soft:#c0b297;
+}
+html.light body[data-route-type="archive"]::before {
+  background:linear-gradient(180deg,rgba(250,245,232,.91),rgba(250,245,232,.97));
+}
+html.light #collection-flower canvas {filter:saturate(1.65) contrast(1.1) brightness(.77)}
+html.light #flower-collections button::before {border-color:var(--accent)}
+html.light #flower-collections button[aria-pressed="true"]::before {background:var(--accent)}
+html.light #flower-collections button {text-decoration-color:currentColor}
+html.light #flower-collections button:hover {color:var(--accent)}
+body[data-route-type="archive"] .topbar {color:var(--fg);background:transparent;position:relative}
+body[data-route-type="archive"] .project-nav a {font-size:.78rem;opacity:1}
+@media(max-width:660px) {
+ body[data-route-type="archive"] .project-nav {flex-wrap:wrap;white-space:normal}
+ body[data-route-type="archive"] .project-nav a {min-height:2.3rem;letter-spacing:.055em}
+}
+/* The archive's text controls scroll away with the masthead. */
+html body[data-route-type="archive"] > .ss-fz {
+ position:absolute!important;top:calc(.55rem + env(safe-area-inset-top,0px))!important;
+ right:max(5vw,calc((100vw - 54rem)/2))!important;left:auto!important;bottom:auto!important;
+ box-shadow:none!important;background:transparent!important;border-color:transparent!important;
+ color:var(--fg)!important
+}
+html body[data-route-type="archive"] > .ss-fz button {
+ color:var(--fg)!important;background:var(--bg)!important
+}
+html body[data-route-type="archive"] .ss-fz button[data-fz="reset"]:not(.is-active) {display:none!important}
+body[data-route-type="archive"] .topbar {padding-block:1.55rem;min-height:4.6rem}
+body[data-route-type="archive"] .topbar .right {display:none}
+@media(max-width:570px) {
+ body[data-route-type="archive"] .topbar {padding-top:4.6rem;padding-bottom:.7rem;justify-content:center}
+ html body[data-route-type="archive"] > .ss-fz {right:50%!important;transform:translateX(50%)!important}
+}

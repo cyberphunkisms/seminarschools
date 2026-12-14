@@ -10,7 +10,7 @@ const path = require('path');
 const HTML_ROUTE_ROOTS = [
   'Archipelagos', 'dominusmundi', 'games', 'projects', 'rome', 'maps',
   '.well-known', 'agora', 'aitr', 'aa', 'bb', 'bbinvite', 'bookwormcard', 'campaigns',
-  'cfps', 'fellowships', 'florilegium', 'grammarlogic', 'humanities', 'lectures', 'leizu',
+  'cfps', 'cyberphunkisms', 'fellowships', 'florilegium', 'grammarlogic', 'humanities', 'lectures', 'leizu',
   'about', 'main', 'marginalia', 'nutrition', 'ohm-dome', 'philosophy',
   'polymyth', 'polymythcal', 'polymythpersonalitytest', 'polymythcommons', 'polymythlib',
   'polymythseminars', 'reviews', 'saul', 'seminars', 'sitemap',
