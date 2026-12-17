@@ -1,22 +1,30 @@
 #!/usr/bin/env node
 'use strict';
-const fs=require('fs');const path=require('path');const ROOT=path.resolve(__dirname,'..');
-const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
-const lock=JSON.parse(fs.readFileSync(path.join(ROOT,'package-lock.json'),'utf8'));
-const failures=[];const fail=m=>failures.push(m);
-const declared=pkg.dependencies?.['@netlify/blobs'];
-const rootDeclared=lock.packages?.['']?.dependencies?.['@netlify/blobs'];
-const entry=lock.packages?.['node_modules/@netlify/blobs'];
-const exact=/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
-if(!exact.test(declared||'')) fail(`package.json must pin @netlify/blobs to an exact semver; found ${declared||'missing'}`);
-if(rootDeclared!==declared) fail(`package-lock root declaration ${rootDeclared||'missing'} does not match package.json ${declared||'missing'}`);
-if(!entry) fail('package-lock entry for @netlify/blobs is missing');
-else{
-  if(entry.version!==declared) fail(`locked version ${entry.version} does not match declared version ${declared}`);
-  if(!/^https:\/\/registry\.npmjs\.org\//.test(entry.resolved||'')) fail('locked package is not resolved from the public npm registry');
-  if(!/^sha512-/.test(entry.integrity||'')) fail('locked package lacks SHA-512 integrity metadata');
+const fs = require('node:fs');
+const path = require('node:path');
+const read = file => JSON.parse(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'));
+const pkg = read('package.json');
+const lock = read('package-lock.json');
+const required = ['@netlify/blobs', '@netlify/identity'];
+const exact = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+const failures = [];
+for (const [name, deps] of [['package.json', pkg.dependencies], ['package-lock.json', lock.packages?.['']?.dependencies]]) {
+  if (JSON.stringify(Object.keys(deps || {}).sort()) !== JSON.stringify(required)) {
+    failures.push(name + ' must declare exactly ' + required.join(' and '));
+  }
 }
-const prod=Object.keys(pkg.dependencies||{});
-if(prod.length!==1||prod[0]!=='@netlify/blobs') fail(`expected one production dependency (@netlify/blobs); found ${prod.join(', ')||'none'}`);
-if(failures.length){console.error('DEPENDENCY HEALTH CONTRACT FAILED');failures.forEach(x=>console.error(' - '+x));process.exit(1);}
-console.log(`DEPENDENCY HEALTH CONTRACT PASSED — @netlify/blobs ${declared} is exactly pinned, lock-aligned, public-registry resolved, integrity protected, and the sole production dependency.`);
+for (const name of required) {
+  const declared = pkg.dependencies?.[name];
+  const entry = lock.packages?.['node_modules/' + name];
+  if (!exact.test(declared || '')) failures.push(name + ' must use an exact version');
+  if (lock.packages?.['']?.dependencies?.[name] !== declared) failures.push(name + ' differs in the lockfile root');
+  if (!entry || entry.version !== declared) failures.push(name + ' must match its installed version');
+  if (!/^https:\/\/registry\.npmjs\.org\//.test(entry?.resolved || '')) failures.push(name + ' must resolve from the public npm registry');
+  if (!/^sha512-[A-Za-z0-9+/]{86}==$/.test(entry?.integrity || '')) failures.push(name + ' must have a SHA-512 integrity digest');
+}
+if (failures.length) {
+  console.error('DEPENDENCY HEALTH CONTRACT FAILED');
+  for (const failure of failures) console.error(' - ' + failure);
+  process.exit(1);
+}
+console.log('DEPENDENCY HEALTH CONTRACT PASSED — ' + required.map(k => k + ' ' + pkg.dependencies[k]).join(', '));
