@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-CA" data-edition="studio">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Pick and draw · Little Kids · Bookworm Burrows</title><link rel="icon" href="/bb/portal/book.svg"><link rel="stylesheet" href="hero.css"><script defer src="hero.js"></script></head>
+<body>
+<header><nav><a href="/bb/portal/" class="brand"><img alt="" width="42" height="42" src="/bb/portal/book.svg"> Bookworm Burrows</a><a href="/bb/opening/">The Rainbow Letter</a><a href="/modules/practice/">Learning modules</a><a href="/bb/play/account/">Sign in</a></nav></header>
+<main>
+<div class="intro"><div><div class="cap">Little Kids · Character workshop</div><h1>Pick and draw</h1><p>Choose a shape. Draw its face. Give it a gift that could help a friend.</p></div><button id="open">Open a saved file</button><input type="file" accept=".json,application/json" hidden id="file"></div>
+<p class="hint" id="status" role="status">Create a hero who can enter a book. This draft lasts until you leave. Download a copy to keep it.</p>
+<section id="ideas" hidden><h2>Ideas you brought with you</h2><p>Pick any idea to add it to your moves.</p><div class="tools"></div></section>
+<div class="layout">
+<div class="form">
+<section><h2><span>01</span> Who steps into the book?</h2>
+<label for="name">An invented name</label><input id="name" maxlength="96" placeholder="e.g. Pip" autocomplete="off">
+<p class="small">Keep your real name and contact details private.</p>
+<div class="tools" id="boards"></div><p id="ask"></p><div id="choices"></div><p class="small">Choose several or write your own idea. You can edit every answer.</p>
+<div id="writing"></div></section>
+<section><h2><span>02</span> Draw a portrait</h2><p>Use a finger, a pen or a mouse. A written description works too.</p>
+<canvas id="draw" width="440" height="440" aria-label="Optional drawing space"></canvas>
+<div class="tools" id="pens"></div><div class="tools"><button id="undo">Undo</button><button id="clear">Clear drawing</button></div>
+<label for="signature">A line, sound or gesture</label><input id="signature" maxlength="512" placeholder="What gives your hero away?"></section>
+<section><h2><span>03</span> What goes in the bag?</h2><div class="bag" id="items"></div>
+<label for="scene">Your first scene</label><p id="encounter"></p>
+<textarea id="scene" maxlength="2600" rows="5" placeholder="I try…"></textarea>
+<p class="small">Read your move aloud. Someone else can describe what happens next using clues in the story. Your scene stays with the downloaded file.</p></section>
+</div>
+<aside><section class="card" id="card"><div class="cap">Bookworm Burrows · Little Kids</div>
+<img id="face" alt="Your drawing" hidden><h2 id="heroName">Your hero</h2>
+<div id="preview"></div>
+</section>
+<div class="actions"><button class="main" id="send">Continue to my account →</button>
+<div class="tools"><button id="download">Download JSON</button><button id="print">Print or save PDF</button><button id="reset">Start over</button></div>
+<p class="small">Check your character text on the account screen before saving. Download JSON to keep your drawing and first scene too.</p>
+<p role="status" id="msg"></p><a id="next" href="/modules/practice/">Take your hero into a worksheet →</a></div>
+</aside></div></main></body></html>
