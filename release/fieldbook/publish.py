@@ -146,3 +146,7 @@ def publish(site):
 
 if __name__=='__main__':
     publish(sys.argv[1])
+
+    # Preserve the generated catalogue, original activity URLs and existing protected build.
+    import subprocess
+    subprocess.run([sys.executable, '-B', str(Path(__file__).resolve().parents[1]/'multiverse'/'publish.py'), sys.argv[1]], check=True)
