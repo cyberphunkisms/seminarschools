@@ -65,3 +65,9 @@
 }
 @media print {#ss-work-credit {display:none}}
 
+@media screen and (max-width:720px) {
+  /* Keep the bottom link clear of the creative mode button, including at 320px. */
+  body:has(button.mode-toggle) > #ss-work-credit:not([data-ss-surface="cloud"]) {
+    padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px));
+  }
+}
