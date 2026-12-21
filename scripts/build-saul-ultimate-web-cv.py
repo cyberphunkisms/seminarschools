@@ -66,7 +66,6 @@ def experience_section(section: dict) -> str:
         accessible = (
             f"{record['role']}; {record['description']}; "
             f"{record['organization']}; {record['dates']}."
-            + (f" {detail}" if detail else "")
         )
         detail_html = (
             f'<p class="cv-ultimate__row-detail">{esc(detail)}</p>'
