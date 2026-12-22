@@ -27,6 +27,14 @@ pdf=s.pdf
 args.out.mkdir(parents=True,exist_ok=True)
 order=json.loads(args.order.read_text())
 inquiry=json.loads(args.inquiry.read_text())
+openings=json.loads((args.inquiry.parent/'invitations.json' if (args.inquiry.parent/'invitations.json').is_file() else BASE.parent/'invitations.json').read_text())
+def entry(b,c):
+ d=openings[b]
+ if c=='complete':
+  return dict(title=d['title'],lead=d['lead'],task=d['task'],support=d['easier'],evidence='Date your first entry in your paper notebook. The pre-reading handout lets you choose an opening from every course and bring a question to your teacher.')
+ return next(x['opening'] for x in d['questions'] if x['code']==c)
+def suffix(edition):
+ return '' if edition=='complete' else '/'+edition.lower()
 codes=list(s.reading['courses'])
 ranks=['','Observation','Comprehension','Interpretation','Analysis','Argument','Synthesis','Independent inquiry']
 tone=['','#9b332c','#8a410e','#715807','#2d6b41','#135b77','#4a4894','#773d74']
@@ -71,8 +79,8 @@ essay_questions={
  'k':('Whose judgment of Klara’s life do you trust most, and what can that person see from where they stand?',
       'How does the view from the Yard change what you see in the shop window?')}
 essay_entries={
- 'p':'Reread your description of sunrise and underline a word the person who slept through it would have to take on trust. What could you show a stranger who doubted your account?',
- 'k':'Find your caption for the girl in the doorway. Read it twice, once with the word she might cross out and once without it. Which version gives her more room to speak for herself?'}
+ 'p':'Return to your first notebook entry about the sun and mark a detail someone else could check. Where does Pi ask a listener to take a similar step from evidence to belief?',
+ 'k':'As you reread the page in your notebook about the shop, which word would the girl in the doorway question, and where does Klara take a similar risk in describing someone?'}
 essay_steps=('Choose a question','Draft and revise')
 def topics():
  return [title for title,_ in s.seminars['units']['k46']['seminar'][2:11]]
@@ -124,6 +132,36 @@ class Shared(s.Book):
   c.restoreState();self.end();c.linkURL(u,(498,28,575,101))
   self.block(497,728,str(self.pg),30,'SB',11,s.ink,align='right',tag='Artifact')
   self.closepage(u)
+ def cover(self):
+  b=self.b;d=openings[b];o=entry(b,self.edition)
+  self.bookmark(self.title,'cover')
+  self.tagstrip(34,'Seminar Schools     /     '+self.course+'     /     Reading notebook',w=444)
+  self.tag('Figure','Seminar Schools');self.c.drawImage(s.logo,500,690,68,68,mask='auto');self.end()
+  self.block(44,59,self.title,443,'H',48,s.ink,tag='H1',maxrows=1)
+  self.block(45,126,self.author+'    /    '+self.date,500,'S',15,s.ac)
+  self.ink(161)
+  width=222 if b=='p' else 247
+  self.plate(self.opening_art(),44,182,width,293)
+  x=44+width+21;w=568-x
+  self.block(x,183,'BEFORE YOU READ',w,'B',10,s.ac)
+  t=self.block(x,202,o['title'],w,'SB',17,s.ink,tag='H2',maxrows=2)
+  t=self.block(x,t+7,o['lead'],w,'S',11.5,s.ink,maxrows=7)
+  t=self.block(x,t+8,o['support'],w,'I',10.8,s.mid,maxrows=5)
+  self.hline(t+7,x,w,s.ac,1)
+  h=t+14
+  t=self.block(x,h,d['source'],w,'B',9,s.ac,maxrows=2)
+  self.c.linkURL(d['url'],at(x,h,w,t-h+1))
+  t=self.block(x,t+3,d['credit'],w,'D',9,s.mid,maxrows=2)
+  if d.get('recordUrl'):
+   h=t+5;t=self.block(x,h,'Wonderwerk Cave research record',w,'B',9,s.ac)
+   self.c.linkURL(d['recordUrl'],at(x,h,w,t-h))
+  assert t<481,(self.course,b,t)
+  self.balloon(44,491,524,70,fill=s.light)
+  self.block(60,501,o['task'],493,'SB',11.8,s.ink,maxrows=3)
+  self.block(45,583,'YOUR PAPER NOTEBOOK',510,'B',9.5,s.ac,tag='H2')
+  self.block(45,602,o['evidence'],518,'D',11,s.ink,maxrows=3)
+  self.block(44,687,'Name',50,'B',10,s.ac);self.hline(699,83,218);self.block(317,687,'Edition',65,'B',10,s.ac);self.hline(699,368,200)
+  self.footer()
  def footer(self):
   if self.stage!='cover':
    self.hline(726)
@@ -137,7 +175,7 @@ class Shared(s.Book):
   self.chip(404,662,164,22,'Essay workshop  /  p. '+str(self.essay_start),'essay1')
   invite=workshop_url(self.b,self.edition,'invite')
   self.hline(718,w=440)
-  self.block(44,729,simple(self.b),397,'B',9.3,s.ac,maxrows=1)
+  self.block(44,729,simple(self.b)+suffix(self.edition),397,'B',9.3,s.ac,maxrows=1)
   self.c.linkURL(invite,at(42,724,396,23))
   self.block(44,748,'Online reading ledger',180,'B',9.1,s.ac)
   self.c.linkURL(self.home,at(42,748,150,17))
@@ -233,7 +271,7 @@ class Shared(s.Book):
   u=self.url(r['id']);self.hline(690,w=444)
   self.block(44,700,tip or 'Scan for the reading or continue on paper.',437,'B',10,s.ac,maxrows=2)
   if curriculum_link:self.c.linkURL(self.ex['url'],at(44,697,439,29))
-  self.block(44,731,simple(self.b)+("/reading/" if self.mode=="main" else "/close/")+str(self.idx),380,'D',8.9,s.mid,maxrows=1)
+  self.block(44,731,simple(self.b)+("/reading/" if self.mode=="main" else "/close/")+str(self.idx)+suffix(self.edition),380,'D',8.9,s.mid,maxrows=1)
   self.c.linkURL(u,at(44,728,370,19))
   self.block(421,731,'Contents',49,'B',8.9,s.ac)
   self.go('shortIndex' if self.mode=='earlier' else tocpart(self.b,self.idx),418,728,49,19,'Contents')
@@ -347,7 +385,7 @@ class Shared(s.Book):
   self.chip(44,699,112,23,'Reading ledger','front1')
   self.chip(166,699,114,23,'My first note','cover')
   self.chip(290,699,187,23,essay_steps[2-i],'essay'+str(3-i))
-  self.block(44,733,simple(self.b)+"/essay",433,'B',9.5,s.ac,maxrows=1)
+  self.block(44,733,simple(self.b)+"/essay"+suffix(self.edition),433,'B',9.5,s.ac,maxrows=1)
   self.c.linkURL(u,at(42,729,443,22))
   self.quick(u)
  def essay(self,i):
@@ -423,7 +461,7 @@ class Shared(s.Book):
   self.block(44,340,'Give that reader the strongest objection you can hear in the words you copied. Underline the word that makes it hardest to answer.',524,'D',11.2,s.ink,maxrows=2)
   self.writearea(369,420)
   self.label(436,'Draft your essay in a notebook or online')
-  self.block(44,455,'Open with the question that led you here and your answer to it. As you bring the passages together, show how '+author+' uses a voice, an image or a pause to guide your reading. Once you’ve answered the objection, return to '+('your account of sunrise. What would you tell the sleeper now?' if is_pi else 'your caption. Would you let the girl have the last word?'),524,'S',11.5,s.ink,maxrows=4)
+  self.block(44,455,'Open with the question that led you here and your answer to it. As you bring the passages together, show how '+author+' uses a voice, an image or a pause to guide your reading. Once you’ve answered the objection, return to '+('your first notebook entry and explain what you see differently now.' if is_pi else 'the shop photograph and decide whose account you trust now.'),524,'S',11.5,s.ink,maxrows=4)
   self.label(527,'A note to your reader')
   self.block(44,545,'Keep your draft. Copy one sentence beside its revision and explain which detail led you to change the wording. If you stand by your answer, show why it survives the objection.',524,'D',11.1,s.ink,maxrows=3)
   self.writearea(587,635)
@@ -498,7 +536,7 @@ def verify(b,code,src):
      assert handout_url(b,code) in uris and 'Pre-reading handout' in txt and len(f)-2 in goto,(src,ix,uris,goto)
      assert not any(normalized(q) in norm for q in essay_questions[b]),(src,ix)
     if stage=='cover':
-     assert course_url(b,'main',None,code) in uris and normalized(s.frames[b]['task']) in norm
+     assert course_url(b,'main',None,code) in uris and all(normalized(entry(b,code)[key]) in norm for key in ('title','lead','support','task','evidence'))
     if stage=='essay':
      assert 0 in goto and (len(f)-1 if i==1 else len(f)-2) in goto,(src,ix,goto)
      assert normalized(essay_steps[i-1]) in norm,(src,ix)

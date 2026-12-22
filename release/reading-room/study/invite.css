@@ -98,3 +98,54 @@ a.tab[data-study]{display:inline-flex;align-items:center;text-decoration:none}
  #welcomeStudy .viewButtons button{font-size:.85rem}
 }
 @media print{#welcomeStudy .firstTop{break-inside:auto}#welcomeStudy .artQuestions section,#welcomeStudy .artColumn{break-inside:avoid}}
+
+/* Keep the opening and artwork on a single row, regardless of picture height. */
+#welcomeStudy .firstTop{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:start;gap:1.5rem}
+#welcomeStudy .firstTop>.openingGuide{grid-area:1/1/2/2;align-self:start;min-width:0}
+#welcomeStudy .firstTop>.artColumn{grid-area:1/2/2/3;align-self:start;min-width:0}
+.firstComic .openingGuide h2{margin:.43em 0 .25em}
+#firstFrame .openingTask{font:normal 1.22rem/1.39 var(--h);color:var(--ink);margin:.72em 0}
+#firstFrame .pencilNote{padding:.72rem .9rem;border-left:4px solid var(--accent);background:var(--paperwash,#fff1cb);color:var(--ink);font-size:1rem;line-height:1.48}
+#firstFrame .pencilNote strong{display:block;color:var(--accent);font-size:.88rem;margin-bottom:.23rem}
+#firstFrame .openingGuide>details{margin:.6rem 0;padding:.35rem 0;border:0}
+#firstFrame .openingGuide .sourceRow{display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin-top:.32rem}
+#firstFrame .openingGuide .sourceRow details{margin:0}
+#firstFrame .homeworkSteps{min-width:0;border-top:2px solid var(--ink);margin-top:.98rem;padding-top:.84rem}
+#firstFrame .homeworkSteps h3{margin:0;font:normal 1.31rem/1.24 var(--h)}
+#firstFrame .homeworkSteps p{line-height:1.51;margin:.54em 0;font-size:.98rem}
+#firstFrame .readingVoice{margin:1rem 0 0;padding:.75rem 1rem;background:radial-gradient(#8d5b2e17 .8px,transparent .95px) 0 0/5px 5px,#f9f1dd;border:1.5px solid var(--ink);box-shadow:3px 3px var(--ink);min-width:0}
+#firstFrame .readingVoice blockquote{padding:0;margin:0 0 .25rem;border:0;background:none;color:var(--ink);font:italic 1.2rem/1.33 var(--h);white-space:normal}
+#firstFrame .readingVoice a{font-size:.86rem}
+#firstFrame .readingVoice p{font-size:.96rem;margin:.38rem 0 0;line-height:1.45}
+#welcomeStudy .firstReply{margin:0 1.35rem 1rem;display:grid;grid-template-columns:minmax(170px,.7fr) minmax(0,1.3fr);column-gap:1.15rem;align-items:start}
+#welcomeStudy .firstReply .digitalAside{grid-area:1/1/3/2;font-size:.96rem;line-height:1.5;margin:.25rem 0}
+#welcomeStudy .firstReply .field{grid-column:2}
+#welcomeStudy .firstReply button{grid-column:2;justify-self:start}
+#welcomeStudy .firstReply details{grid-column:1/-1}
+#welcomeStudy .firstReply textarea{min-height:64px}
+#welcomeStudy .artColumn .preImage [data-preview-image] img{max-width:100%;display:block}
+#welcomeStudy .artColumn .doorOnly [data-preview-image] img{max-width:none}
+#welcomeStudy .firstComic>details:not(#nextFrame){margin:.5rem 1.35rem .9rem}
+#welcomeStudy .artStrip button.artCard{min-width:0;max-width:100%;white-space:normal}
+#welcomeStudy .artStrip .artCard img{max-width:100%;min-width:0}
+#welcomeStudy .artQuestions{margin-top:1.2rem}
+#welcomeStudy .starterChoice .railPin{min-height:42px}
+#firstFrame .firstTop>.readingVoice,#firstFrame .firstTop>.homeworkSteps{margin:0;align-self:start}
+@media(max-width:780px){
+ #welcomeStudy .firstTop{display:flex;flex-direction:column;gap:.8rem}
+ #welcomeStudy .firstTop>.openingGuide,#welcomeStudy .firstTop>.artColumn{min-width:0;width:100%;align-self:stretch}
+ #welcomeStudy .firstTop>.openingGuide{display:contents}
+ #welcomeStudy .openingGuide>.ticket{order:-6;align-self:flex-start;margin:0}
+ #welcomeStudy .openingGuide>h2{order:-5;margin:0}
+ #welcomeStudy .openingLead{order:-4;margin:0}
+ #welcomeStudy .openingTask{order:-3;margin:0}
+ #welcomeStudy .pencilNote{order:-2;margin:0}
+ #welcomeStudy .artColumn{order:-1}
+ #welcomeStudy .firstReply{display:block;margin:0 .9rem .9rem}
+ #welcomeStudy .firstReply .digitalAside{margin:0 0 .68rem}
+ #welcomeStudy .homeworkSteps{margin:.35rem 0 0}
+ #welcomeStudy .firstComic>details:not(#nextFrame){margin:.5rem .9rem}
+ #welcomeStudy .firstTop p{max-width:100%}
+ #welcomeStudy .firstTop .openingTask{font-size:1.14rem}
+}
+@media print{#welcomeStudy .digitalAside{display:none}#firstFrame .readingVoice,#firstFrame .homeworkSteps{break-inside:avoid}}

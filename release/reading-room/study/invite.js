@@ -3,7 +3,13 @@ const preReading=__INVITATIONS__,essayTexts=__ESSAYS__;
 const studyRoots={p:'lifeofpi',k:'klara'};
 function studyParams(){
  const v=new URLSearchParams(local&&location.hash.startsWith('#b=')?location.hash.slice(1):location.search);
- if(local||initial==='f')return v;
+ if(local)return v;
+ const [rootName,part,level,track]=location.pathname.split('/').filter(Boolean);
+ const short=Object.keys(studyRoots).find(k=>studyRoots[k]===rootName);
+ const guided=rootName==='modules'&&part==='novelstudy'&&Object.keys(studyRoots).find(k=>slug[k]===level);
+ const canonical=rootName==='modules'&&part==='novels'&&Object.keys(slug).find(k=>slug[k]===level);
+ const active=short||guided||canonical;
+ if(active)v.set('b',active);
  if(!document.querySelector('base')){
   const base=document.createElement('base');
   base.href='/modules/novels/'+slug[initial]+'/';
@@ -11,16 +17,17 @@ function studyParams(){
  }
  const skip=document.querySelector('a.skip');
  if(skip)skip.href=location.pathname+location.search+'#main';
- const [rootName,part,level]=location.pathname.split('/').filter(Boolean);
- const short=rootName===studyRoots[initial];
- if(!short&&!(rootName==='modules'&&part==='novelstudy'&&level===slug[initial]))return v;
- const pathCourse=short&&(level||part||'').toUpperCase();
+ if(!short&&!guided)return v;
+ const pathCourse=short&&(track||level||part||'').toUpperCase();
  if(!v.has('c')&&valid(D.courses,pathCourse))v.set('c',pathCourse);
  if(['lesson','s','invite','essay'].some(k=>v.has(k)))return v;
- if(short&&part==='start')v.set('lesson',list(initial)[0]);
- else if(short&&part==='reading')v.set('lesson',list(initial)[Number(level)-1]);
+ if(short&&part==='start')v.set('lesson',list(active)[0]);
+ else if(short&&part==='reading')v.set('lesson',list(active)[Number(level)-1]);
  else if(short&&part==='close')v.set('s',level);
- else v.set(short&&part==='essay'?'essay':'invite','1');
+ else {
+  v.set(short&&part==='essay'?'essay':'invite','1');
+  if(part==='own')v.set('try','own');
+ }
  return v;
 }
 const studyView=()=>book==='f'||id?'':studyParams().get('invite')==='1'?'invite':studyParams().get('essay')==='1'?'essay':'';
@@ -40,6 +47,33 @@ function invitePaper(c){
  return '<a class="withicon '+(c==='complete'?'plain':'outline')+'" data-invite-paper="'+c+'" href="'+esc(src)+'" download="'+slug[book]+'-before-reading-'+c+'.pdf">'+icon('down',15)+(c==='complete'?'All levels PDF':c+' PDF')+'</a>'
 }
 const paperChoices=()=>invitePaper(course)+invitePaper('complete');
+function firstActivity(code){
+ const d=preReading[book],row=d.questions.find(x=>x.code===code),o=row.opening;
+ const left=$('#firstFrame .firstTop>div'),reply=$('#firstFrame .firstReply'),source=left.querySelector('.sourceRow');
+ left.classList.add('openingGuide');
+ left.querySelector('.ticket').textContent='01   /   '+(code==='own'?'Open inquiry':code)+'   /   Before you read';
+ left.querySelector('h2').textContent=o.title;
+ const lead=left.querySelector('p');
+ lead.className='openingLead';lead.textContent=o.lead;
+ lead.insertAdjacentHTML('afterend','<p class="openingTask">'+esc(o.task)+'</p><p class="pencilNote"><strong>Your first entry on paper</strong> '+esc(o.evidence)+'</p>'+detail('A way to begin','<p>'+esc(o.support)+'</p>'));
+ if(book==='k')source.remove();
+ else source.querySelector('details p').textContent='Archaeologists found burned bone and plant ash in a layer about a million years old. Where you sat and what you might have said at dawn belong to our imagined scene, since the remains cannot tell us what anyone believed.';
+ const label=reply.querySelector('label');
+ label.firstChild.textContent='Optional online copy of my notebook entry';
+ if(code==='own'){
+  const input=label.querySelector('textarea');
+  input.dataset.field='ownOpening';input.value=form.ownOpening||'';
+  const earlier=$('#myFrame');earlier.textContent=form.ownOpening||'';earlier.hidden=!form.ownOpening;
+ }
+ return o;
+}
+function voicePanel(o){
+ const quote=o.quote;
+ return '<aside class="readingVoice"><blockquote>“'+esc(quote.text)+'”</blockquote>'+link(quote.url,esc(quote.by))+'<p>'+esc(quote.ask)+'</p></aside>';
+}
+function homeworkText(d){
+ return '<section class="homeworkSteps"><h3>Choose your own homework</h3>'+d.notebook.map(t=>'<p>'+esc(t)+'</p>').join('')+'</section>';
+}
 function invitationHome(){
  if(book==='f')return;
  if(id){
@@ -49,6 +83,11 @@ function invitationHome(){
   return;
  }
  if(!$('#firstFrame')||$('#welcomeStudy'))return;
+ if(!$('#firstFrame .openingGuide')){
+  const o=firstActivity(course);
+  $('#firstFrame .firstReply').insertAdjacentHTML('beforebegin',voicePanel(o));
+  $('#firstFrame .firstReply').insertAdjacentHTML('afterend',homeworkText(preReading[book]));
+ }
  const primary=$('.hero .flex');
  const open=primary.querySelector('[data-action=openPage]');
  if(open){open.outerHTML=studyLink('invite','Before you read '+icon('arrow'),'action withicon')}
@@ -62,7 +101,7 @@ function introQuestion(code){
  const region=$('#starterReply');
  for(const bt of $$('[data-start]'))bt.setAttribute('aria-pressed',String(bt.dataset.start===item.code));
  region.innerHTML='<p class="ticket">'+steps[item.rank]+' · '+(item.code==='own'?'Open inquiry':item.code)+(item.code===course?' · Suggested':'')+'</p><h3 id="inviteQuestion" tabindex="-1">'+esc(item.text)+'</h3>'+field('pre'+item.code,item.code==='own'?'My question and how I could test it':'My response',3)+
- '<div class="secondLook"><p>'+esc(item.further)+'</p>'+field('more'+item.code,'What I would add or reconsider',2)+'</div><div class="flex">'+(item.url?link(item.url,esc(item.code+' · '+item.ref)):'')+(item.code===course?'':'<button type="button" data-suggest>Return to '+course+'</button>')+'</div>';
+ '<div class="secondLook"><p>'+esc(item.further)+'</p>'+field('more'+item.code,'What I would add or reconsider',2)+'</div><div class="flex">'+(item.url?link(item.url,esc(item.code+' · '+item.ref)):'')+(item.code===course?'':(item.code==='own'?'':'<a class="plain" data-new-opening="'+item.code+'" href="'+esc(studyURL('invite',item.code))+'">Try the '+item.code+' opening</a>')+'<button type="button" data-suggest>Return to '+course+'</button>')+'</div>';
 }
 function renderIntro(){
  key=book+'.opening.'+course;form=work[key]||{};
@@ -71,23 +110,21 @@ function renderIntro(){
  $('#main').innerHTML='<article class="studyDoor" id="welcomeStudy"><header class="starterHead"><div><span class="ticket">Before you read · '+D.books[book][1]+'</span><h1>'+info[book].name+'</h1></div><div class="tools">'+courses()+paperChoices()+'</div></header>'+
  invitation(book)+
  '<section class="starterChoice" id="chooseLevel"><span class="ticket">02 &nbsp; / &nbsp; Choose a question</span><h2>'+ (p?'How much can you see in a gesture?':'What would you put under the photograph?')+'</h2>'+
- '<p>You can begin with the question for '+course+' or follow the colours from a detail in the picture to a question of your own, keeping a separate response each time.</p>'+
+ '<p>You can explore any of these questions in your paper notebook, beginning with the suggestion for '+course+' or following the colours from a detail in the picture to a question of your own.</p>'+
  '<div class="rainRail" role="group" aria-label="Pre-reading questions from easiest to hardest">'+d.questions.map((x,i)=>'<button type="button" class="railPin" data-tone="'+x.rank+'" data-start="'+x.code+'" aria-label="'+esc((i+1)+' · '+steps[x.rank]+' · '+(x.code==='own'?'Open inquiry':x.code))+'">'+(i+1)+'</button>').join('')+'</div>'+
  '<div id="starterReply" aria-live="polite"></div>'+detail('Compare all 10 questions',d.questions.map((q,i)=>'<button type="button" class="allBefore" data-choose-intro="'+q.code+'"><b>'+pad(i+1)+' · '+(q.code==='own'?'Open inquiry':q.code)+'</b><span>'+esc(q.text)+'</span></button>').join(''),all?'open':'')+'</section>'+
  '<section class="echoFrame"><span class="ticket">03 &nbsp; / &nbsp; '+(p?'On the air':'Across the threshold')+'</span><h2>'+(p?'Who is listening now?':'What changes on the other side of the glass?')+'</h2><p>'+esc(d.make)+'</p>'+field('preExperiment',p?'My two lines and the pause I heard':'What I had to invent for the second panel',3)+detail('Try a harder version','<p>'+esc(d.harder)+'</p>')+'</section>'+
- '<section class="nextBook"><span class="ticket">When you open the book</span><p>'+esc(d.return)+'</p><div class="flex">'+goButton(first,'First seminar · '+esc(lessonLabel(first))+' '+icon('arrow'),'action withicon')+studyLink('','Table of contents')+moduleShelf()+'</div><p class="note">If you’re writing as a guest, export a copy from My notebook before you leave so you can return to your first impressions when you plan your essay.</p></section></article>';
- const left=$('.firstTop>div'),reply=$('.firstReply'),keep=reply.querySelector('[data-action=keepFrame]');
- left.querySelector('.ticket').textContent='01   /   Your first impression';
- left.querySelector('h2').textContent=d.title;
- left.querySelector('p').textContent=d.task;
- left.querySelector('p').insertAdjacentHTML('beforebegin','<p>'+esc(d.lead)+'</p>');
- left.querySelector('.sourceRow').insertAdjacentHTML('beforebegin',detail('A little help getting started','<p>'+esc(d.easier)+'</p>'));
+ '<section class="nextBook"><span class="ticket">When you open the book</span><p>'+esc(d.return)+'</p><div class="flex">'+goButton(first,'First seminar · '+esc(lessonLabel(first))+' '+icon('arrow'),'action withicon')+studyLink('','Table of contents')+moduleShelf()+'</div><p class="note">When you open the novel, leave space beside your first notebook entry for a passage that makes you reconsider it. Include the page or chapter so that your teacher can read it with you.</p></section></article>';
+ const reply=$('.firstReply'),keep=reply.querySelector('[data-action=keepFrame]');
+ const choice=params.get('try')==='own'?'own':course;
+ const o=firstActivity(choice),left=$('#welcomeStudy .openingGuide');
+ left.insertAdjacentHTML('beforeend',homeworkText(d));
  const img=embedded?window.inviteImages[book]:'../workshop/'+d.image;
  const artCards=d.plates.map((art,i)=>'<button class="artCard" type="button" data-art-open="'+i+'" aria-label="Enlarge '+esc(art.title)+'"><img src="'+esc(collectiveImage(art.file))+'" alt="'+esc(art.alt)+'"><span>'+esc(art.title)+'</span></button>').join('');
  const views=p?['Without the title','With the title']:['The whole shop','The doorway'];
  const toggle=views.map((name,i)=>'<button type="button" data-perspective="'+i+'" aria-pressed="'+(!i)+'">'+name+'</button>').join('');
- left.insertAdjacentHTML('afterend','<div class="artColumn"><figure class="preImage"><button type="button" data-preview-image aria-label="Enlarge the '+(p?'print':'photograph')+'"><img src="'+img+'" alt="'+esc(d.alt)+'">'+icon('lens')+'</button><figcaption><div class="viewButtons" role="group" aria-label="Change the view">'+toggle+'</div><div class="artCredit" aria-live="polite"></div></figcaption></figure><div class="artStrip">'+artCards+'</div></div>');
- const prompts=p?['As you look at the man’s hands, what would you say he is doing?','When you read the title, which word in your description would you be tempted to change?']:['What does the shop window lead you to imagine about the girl in the doorway?','Now that the shop window is out of sight, which word in your caption seems hardest to defend?'];
+ left.insertAdjacentHTML('afterend','<div class="artColumn"><figure class="preImage"><button type="button" data-preview-image aria-label="Enlarge the '+(p?'print':'photograph')+'"><img src="'+img+'" alt="'+esc(d.alt)+'">'+icon('lens')+'</button><figcaption><div class="viewButtons" role="group" aria-label="Change the view">'+toggle+'</div><div class="artCredit" aria-live="polite"></div></figcaption></figure><div class="artStrip">'+artCards+'</div>'+voicePanel(o)+'</div>');
+ const prompts=p?['As you look at the man’s hands, what would you say he is doing?','When you read the title, which word in your description would you be tempted to change?']:['What does the shop window lead you to imagine about the girl in the doorway?','Now that the shop window is out of sight, which part of your first impression seems hardest to defend?'];
  const showView=i=>{
   const fig=$('.preImage');
   fig.classList.toggle('doorOnly',!p&&i===1);
@@ -98,10 +135,15 @@ function renderIntro(){
  for(const bt of $$('[data-perspective]'))bt.onclick=()=>showView(Number(bt.dataset.perspective));
  showView(0);
  $('#nextFrame').insertAdjacentHTML('beforebegin','<div class="artQuestions">'+d.plates.map((v,i)=>'<section><h3>'+esc(v.title)+'</h3><p>'+esc(v.ask)+'</p>'+link(v.url,esc(v.credit))+'</section>').join('')+'</div><div class="reconsider"><p>'+esc(d.rethink)+'</p>'+field('preRevision','What I see differently now',2)+'</div>');
- if(!p)left.querySelector('.sourceRow').remove();
- if(form.initialEntry)reply.insertAdjacentHTML('beforeend',detail('My first version','<blockquote>'+esc(form.initialEntry)+'</blockquote>'));
+ const firstBox=$('#welcomeStudy .firstTop');
+ firstBox.insertAdjacentElement('afterend',reply);
+ const common=detail('The shared opening for all courses','<p>'+esc(d.lead)+'</p><p>'+esc(d.task)+'</p><p>'+esc(d.easier)+'</p>');
+ reply.insertAdjacentHTML('afterend',common);
+ reply.insertAdjacentHTML('afterbegin','<p class="digitalAside">If you would like a digital copy as well, you can type here and export your notes from My notebook. Your teacher will check the page you bring to class.</p>');
+ if(choice==='own')keep.setAttribute('data-own-first','true');
+ if(choice!=='own'&&form.initialEntry)reply.insertAdjacentHTML('beforeend',detail('My first version','<blockquote>'+esc(form.initialEntry)+'</blockquote>'));
  keep.innerHTML='Keep my first impression '+icon('arrow',16);
- introQuestion(course);
+ introQuestion(choice);
 }
 function essayMaterial(){
  const saved=[];
@@ -109,7 +151,7 @@ function essayMaterial(){
   const [b,c,n,variant]=k.split('.');
   if(b!==book)continue;
   if(c==='opening'){
-   const pre=[...preReading[b].questions.flatMap(t=>[['pre'+t.code,t.text],['more'+t.code,t.further]]),['preRevision',preReading[b].rethink],['preExperiment',preReading[b].make],['begin','Earlier opening note']];
+   const pre=[...preReading[b].questions.flatMap(t=>[['pre'+t.code,t.text],['more'+t.code,t.further]]),['ownOpening','My independent opening'],['preRevision',preReading[b].rethink],['preExperiment',preReading[b].make],['begin','Earlier opening note']];
    if(v.initialEntry&&v.initialEntry!==v[frameKey(b)])pre.unshift(['initialEntry','My first version']);
    for(const [name,label] of pre)if(v[name]?.trim())saved.push(detail(esc(n+' · '+label),'<blockquote>'+esc(v[name])+'</blockquote>'));
    continue;
@@ -125,7 +167,7 @@ function essayMaterial(){
   }
   if(bits.length)saved.push(detail(esc(c+' · '+sectionName(which,prior)+' · '+labels[variant]),bits.join('')+goButton(which,'Reread this passage','plain',b,prior,variant,c)));
  }
- return saved.join('')||'<p>You can work from a paper copy too. Mark the pages you want to compare in the space below.</p>'
+ return saved.join('')||'<p>As you leaf through your paper notebook, mark two pages that pull your first idea in different directions and bring them to the discussion.</p>'
 }
 function renderEssay(){
  key=book+'.opening.'+course;form=work[key]||{};
@@ -142,8 +184,9 @@ function renderEssay(){
  initCanvas();
 }
 document.addEventListener('click',e=>{
- const el=e.target.closest('a[data-study],button[data-start],button[data-choose-intro],button[data-suggest],button[data-preview-image],button[data-art-open]');
+ const el=e.target.closest('a[data-study],a[data-new-opening],button[data-start],button[data-choose-intro],button[data-suggest],button[data-preview-image],button[data-art-open]');
  if(!el||book==='f'||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ if(el.dataset.newOpening){e.preventDefault();enterStudy('invite',el.dataset.newOpening);return}
  if(el.hasAttribute('data-study')){e.preventDefault();enterStudy(el.dataset.study);return}
  if(el.hasAttribute('data-art-open')){
   const a=preReading[book].plates[Number(el.dataset.artOpen)];

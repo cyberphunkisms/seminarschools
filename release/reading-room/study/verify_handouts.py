@@ -33,8 +33,9 @@ def qr(page,x,y,url,filename):
     region=fitz.Rect(x-6,y-6,x+42,y+42)
     check(any(a.get('uri')==url and a['from'].contains(region) for a in page.get_links()),filename,'QR link',url)
     for dpi in DPI:
-        p=page.get_pixmap(clip=region,dpi=dpi,colorspace=fitz.csGRAY)
+        p=page.get_pixmap(dpi=dpi,colorspace=fitz.csGRAY)
         image=Image.frombytes('L',(p.width,p.height),p.samples)
+        image=image.crop(tuple(round(x*dpi/72) for x in region))
         match=zxingcpp.read_barcode(image,formats=zxingcpp.BarcodeFormat.QRCode)
         check(match and match.text==url,filename,dpi,'QR',url,match and match.text)
 
@@ -71,7 +72,7 @@ def one(data,path,b,code):
     suffix='' if all_levels else code.lower()+'/'
     invite=root+suffix
     seminar=root+'start/'+suffix
-    expected=3 if all_levels else 2
+    expected=7 if all_levels else 2
     with fitz.open(path) as pdf:
         check(len(pdf)==len(pdf.get_toc())==expected,name,'pages')
         check(pdf.metadata['author']=='Seminar Schools' and book in pdf.metadata['title'] and
@@ -85,51 +86,78 @@ def one(data,path,b,code):
         txt='\n'.join(texts)
         check(not re.search(r'\bXP\b|://|www\.|/workspace/|127\.0\.0\.1|localhost|\ufffd|[?&]\w+=|\bQR\b',txt,flags=re.I),name,'copy')
         for i,text in enumerate(texts):
-            check([line for line in text.splitlines() if '.com' in line]==[site],name,i,'printed address')
+            url=seminar if i==expected-1 else invite
+            label=url[8:-1]
+            check([line for line in text.splitlines() if '.com' in line]==[label],name,i,'printed address')
             require(text,scope,name)
             require(text,book,name)
-            printed=pdf[i].search_for(site)
-            check(len(printed)==1 and any(a['uri']==invite and a['from'].contains(printed[0]) for a in pdf[i].get_links()),name,i,'address does not link to class')
-        for key in ('title','lead','task','change','credit','source'):
+            printed=pdf[i].search_for(label)
+            check(len(printed)==1 and any(a['uri']==url and a['from'].contains(printed[0]) for a in pdf[i].get_links()),name,i,'address does not link to correct class')
+        for key in ('change','credit','source'):
             require(texts[0],item[key],name)
+        if all_levels:
+            for key in ('title','lead','task'):
+                require(texts[0],item[key],name)
         for plate in item['plates']:
             for key in ('title','credit','ask'):
                 require(texts[0],plate[key],name)
         for key in ('make','easier','harder','return','rethink'):
             require(texts[-1],item[key],name)
-        for label in ('Save for your essay','A place to begin','A harder question','Find more modules','Start '+book,'First seminar · '+scope):
+        for label in ('Save for your essay','A place to begin','A harder question','Find more modules','Start '+book,'First seminar · '+scope,'paper notebook','teacher','work from the pictures on paper'):
             require(texts[-1],label,name)
-        starts=0
-        urls=Counter([item['url'],item['url'],BASE,seminar]+[invite]*(expected+1))
+        for phrase in item['notebook']:
+            require(texts[-1],phrase,name)
+        urls=Counter([item['url'],item['url'],BASE,seminar,seminar]+[invite]*(2*(expected-1)))
         for p in item['plates']:
             urls.update([p['url'],p['url']])
         if item.get('recordUrl'):
             urls.update([item['recordUrl']])
-        qpage=pdf[1]
-        spans=[s for block in qpage.get_text('dict',flags=fitz.TEXTFLAGS_TEXT)['blocks'] for line in block.get('lines',[]) for s in line['spans']]
-        body=normal(''.join(s['text'] for s in spans if s['size']>=10.49))
+        body=[]
+        for page in pdf:
+            spans=[s for block in page.get_text('dict',flags=fitz.TEXTFLAGS_TEXT)['blocks'] for line in block.get('lines',[]) for s in line['spans']]
+            body.append(normal(''.join(s['text'] for s in spans if s['size']>=10.49)))
         check(len(item['questions'])==10 and {q['code'] for q in item['questions']}=={'own',*CODES},name,'choices')
-        for q in item['questions']:
+        for field in ('lead','task','evidence'):
+            check(len({normal(q['opening'][field]) for q in item['questions']})==10,name,'repeated',field)
+        for i,q in enumerate(item['questions']):
             selected=all_levels or q['code']==scope
-            for key in ('text','further'):
-                prompt=normal(q[key])
+            open_page=1+i//2 if all_levels else 0
+            qpage=1+i//2 if all_levels else 1
+            intro=q['opening']
+            quote=intro['quote']
+            for record,key,index in ((intro,'lead',open_page),(intro,'task',open_page),(intro,'evidence',open_page),(q,'text',qpage),(q,'further',qpage)):
+                prompt=normal(record[key])
                 check(normal(txt).count(prompt)==int(selected),name,q['code'],key,'scope')
                 if selected:
-                    check(prompt in body and body.index(prompt)>=starts,name,q['code'],key,'body size/order')
-                    starts=body.index(prompt)+len(prompt)
-            if selected:
-                if q['url']:
-                    require(qpage.get_text(),q['code']+q['ref'],name)
-                    urls.update([q['url']])
-                if all_levels:
-                    urls.update([root+q['code'].lower()+'/' if q['code']!='own' else invite])
+                    check(prompt in body[index],name,q['code'],key,'body size or page')
+            if not selected:
+                continue
+            check(body[qpage].index(normal(q['text']))<body[qpage].index(normal(q['further'])),name,'question order')
+            require(texts[open_page],intro['title'],name)
+            require(body[qpage],intro['support'],name)
+            for k in ('text','ask'):
+                require(body[qpage],quote[k],name)
+            require(texts[qpage],quote['by'],name)
+            urls.update([quote['url']])
+            check(any(a['uri']==quote['url'] and normal(quote['by']) in normal(pdf[qpage].get_textbox(a['from']))
+                      for a in pdf[qpage].get_links()),name,'quotation credit link',q['code'])
+            if q['url']:
+                require(texts[qpage],q['code']+q['ref'],name)
+                urls.update([q['url']])
+            if all_levels:
+                branch=root+q['code'].lower()+'/'
+                urls.update([branch])
+                check(any(a['uri']==branch and normal(intro['title']) in normal(pdf[qpage].get_textbox(a['from']))
+                          for a in pdf[qpage].get_links()),name,'course mismatch',q['code'])
         found=Counter(url for pg in pdf for url in check_layout(pg,name))
         check(found==urls,name,'links',found-urls,urls-found)
-        qr(pdf[0],520,702,invite,name)
+        for i in range(expected-1):
+            qr(pdf[i],520,702,invite,name)
         qr(pdf[-1],248,680,seminar,name)
         qr(pdf[-1],518,680,BASE,name)
+        decoded=[invite]*(expected-1)+[seminar,BASE]
         return {'file':name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
-                'pages':len(pdf),'link_annotations':sum(found.values()),'qr':[invite,BASE,seminar]}
+                'pages':len(pdf),'link_annotations':sum(found.values()),'qr':decoded}
 
 def verify(json_path,folder,inventory=None):
     data=json.loads(json_path.read_text(encoding='utf-8'))
@@ -137,9 +165,10 @@ def verify(json_path,folder,inventory=None):
     actual={f.name for f in folder.glob('[pk]-invite-*.pdf')}
     check(actual==set(expected),'inventory',actual.symmetric_difference(expected))
     files=[one(data,folder/name,b,code) for name,(b,code) in sorted(expected.items())]
+    symbols=sum(len(f['qr']) for f in files)
     summary={'files':len(files),'pages':sum(f['pages'] for f in files),'bytes':sum(f['bytes'] for f in files),
-             'external_link_annotations':sum(f['link_annotations'] for f in files),'qr_symbols':3*len(files),
-             'dpi':DPI,'successful_scans':3*len(files)*len(DPI)}
+             'external_link_annotations':sum(f['link_annotations'] for f in files),'qr_symbols':symbols,
+             'dpi':DPI,'successful_scans':symbols*len(DPI)}
     print(json.dumps(summary))
     if inventory:
         inventory.write_text(json.dumps({'summary':summary,'files':files},indent=2)+'\n',encoding='utf-8')

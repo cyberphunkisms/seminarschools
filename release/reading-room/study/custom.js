@@ -63,7 +63,7 @@ async function downloadSelection(btn){
    }
    page.pushOperators(...blocks,PDFLib.fill(),PDFLib.popGraphicsState());
    href(url,516,9,60,60);
-   line(40,747,572,ink,1);text('seminarschools.com/'+(b==='p'?'lifeofpi':'klara')+(prior?'/close/'+Number(n.slice(1)):'/reading/'+(list(b).indexOf(n)+1)),40,755,bold,10,accent);href(url,40,749,250,23);
+   line(40,747,572,ink,1);text('seminarschools.com/'+(b==='p'?'lifeofpi':'klara')+(prior?'/close/'+Number(n.slice(1)):'/reading/'+(list(b).indexOf(n)+1))+'/'+c.toLowerCase(),40,755,bold,10,accent);href(url,40,749,250,23);
    text(String(doc.getPageCount()),548,755,bold,10);
    let y=write(group.name,40,90,532,head,21,ink,25);
    y=write(group.limit,40,y+4,532,bold,10,accent,14)+10;
