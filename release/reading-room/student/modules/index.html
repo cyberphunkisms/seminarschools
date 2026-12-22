@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1324">
+
+<title>Module Multiverse | Seminar Schools</title>
+<link rel="canonical" href="https://seminarschools.com/modules/">
+<link rel="stylesheet" href="/css/alive.css">
+<link rel="stylesheet" href="universe.css">
+<script defer src="progress.js"></script>
+<script defer src="universe.sky.js"></script>
+<script defer src="universe.js?v=seminars-198"></script>
+<style>
+.globe[data-novel]{--rim:#ffc55d}
+.globe[data-novel="p"]{--rim:#63dcd1}
+.globe[data-novel="f"]{--rim:#cca5fa}
+.globe .book-orbit{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;box-sizing:border-box;border:2px solid var(--rim);box-shadow:0 0 17px color-mix(in srgb,var(--rim) 40%,transparent)}
+.globe[data-novel]:before{content:"";position:absolute;inset:-1px;border-radius:50%;box-shadow:inset -10px -10px 17px #0c112380;pointer-events:none}
+.next-reading{display:flex;gap:1em;flex-wrap:wrap}
+#info .next-reading a{flex:1;text-align:center;min-width:5em}
+#info details{margin-block:.6rem}
+#info summary{cursor:pointer}
+</style></head>
+<body data-front-facing="general-audience" data-geometry="indra-web" data-geometry-key="/modules/" data-geometry-motion-preset="reading" data-geometry-profile="dual-field" data-geometry-register="quiet" data-geometry-role="relation return" data-geometry-seed="43f5e5914c68aa22" data-indra-fade-source="page" data-indra-intensity="0.115">
+<a href="#browse" class="jump">Skip to worlds</a>
+<div class="atlas">
+<header class="mast">
+ <a href="/" class="brand">
+ <svg viewBox="0 0 54 48" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M4 19v20q13-3 23 4 10-7 23-4V19M27 39c-4-5-11-7-18-6V15q9 0 18 8 8-8 18-8v18c-7-1-14 1-18 6V23"/>
+ <path d="M14 3q8 4 9 12" stroke="#ff8562"/><path d="M27 2v13" stroke="#ffd356"/><path d="M40 4q-7 2-9 11" stroke="#9edfdc"/><path d="M22 29l-9-6m9 10-9-5m19 1 9-6m-9 10 9-5" stroke-width="1.2"/>
+ </svg>Seminar Schools</a>
+ <nav aria-label="Your Bookworm">
+ <a href="/bb/">Bookworm Burrows</a>
+ <a href="/modules/multiverse/#bag">My work</a>
+ <a href="/bb/play/account/#login?from=%2Fmodules%2F">Sign in</a>
+ </nav>
+</header>
+<main>
+ <div class="head">
+   <h1>Module <em>Multiverse</em></h1>
+   <div class="toggle" role="group" aria-label="View">
+   <button id="galaxy" aria-pressed="true"><svg viewBox="0 0 22 22" aria-hidden="true"><ellipse cx="11" cy="11" rx="11" ry="5.6" transform="rotate(-37 11 11)"/><circle cx="11" cy="11" r="3"/><circle cx="5" cy="9" r="1.6" fill="currentColor"/></svg>Galaxy</button>
+   <button id="list" aria-pressed="false"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M8 5h12M8 11h12M8 17h12M2 5h2M2 11h2M2 17h2"/></svg>List</button>
+   </div>
+ </div>
+ <form id="filters" role="search">
+  <div class="searchbox"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14 14l6 6"/></svg><input id="search" type="search" title="Search by work, theme, course, skill or number" aria-label="Search all worlds" placeholder="Search a title, skill or course" autocomplete="off" maxlength="140"></div>
+  <select aria-label="Subject" id="subject"><option value="">All subjects</option></select>
+  <button type="button" id="more" aria-controls="filterPanel" aria-expanded="false"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M1 6h6m4 0h10M1 16h10m4 0h6"/><circle cx="9" cy="6" r="2"/><circle cx="13" cy="16" r="2"/></svg>Filters<span id="filterCount"></span></button>
+  <button type="button" id="clear" hidden>Reset</button>
+  <div id="filterPanel" hidden>
+   <label>Grade<select id="grade"></select></label>
+   <label>Course<select id="course"></select></label>
+   <label>Activity<select id="kind"></select></label>
+   <label>Difficulty<select id="difficulty"><option value="">Any difficulty</option><option value="1">Easier</option><option value="2">Standard</option><option value="3">Harder</option></select></label>
+   <label>Progress<select id="status"><option value="">Any progress</option><option value="new">Unexplored</option><option value="discovered">Discovered</option><option value="started">Started</option><option value="completed">Completed</option><option value="submitted">Submitted</option><option value="returned">Returned</option><option value="approved">Approved</option></select></label>
+   <p>Open any reading with or without a BB character. Choose your course to match the questions and printed pages.</p>
+  </div>
+ </form>
+ <noscript><p>To explore without scripts, <a href="/modules/catalogue.html">visit the subject catalogue</a>.</p></noscript>
+ <section id="browse" tabindex="-1" aria-label="Browse the universe">
+  <div class="way">
+   <nav id="trail" aria-label="Location"></nav>
+   <p id="results" role="status">Finding the stars…</p>
+  </div>
+  <div class="layout">
+   <div class="left">
+    <div id="space" class="sky" role="group" aria-label="Galaxy" aria-describedby="how">
+     <div id="field">
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <div id="sun" aria-hidden="true"></div>
+      <div id="bodies"></div>
+     </div>
+     <div class="zoom">
+      <button id="out" title="Zoom out" aria-label="Zoom out">−</button>
+      <button id="fit" aria-label="Fit whole system" title="Fit whole system">100%</button>
+      <button id="in" title="Zoom in" aria-label="Zoom in">+</button>
+     </div>
+     <button id="guide" aria-expanded="false" aria-controls="how" title="How to explore" aria-label="How to explore">?</button>
+     <div id="how" hidden>Choose a star to see its worlds. Use the arrow keys to travel or Tab to move between buttons. Use + and − to zoom and 0 to fit. Drag a magnified map. Escape returns one level. The List shows the same destinations.</div>
+    </div>
+    <div id="rows" hidden></div>
+    <div class="empty" id="empty" hidden></div>
+    <nav class="pages" aria-label="More worlds" id="pages"></nav>
+   </div>
+   <aside id="info" aria-label="Field notes" tabindex="-1"></aside>
+  </div>
+ </section>
+ <nav class="doors" aria-label="Bookworm journeys">
+  <a href="/modules/multiverse/#home">Board the Rainbowship</a>
+  <a href="/modules/novels/">Novel studies</a>
+  <a href="/bb/portal/">Character creators</a>
+  <a href="/modules/polymyth-pet/">Polymyth Pet</a>
+  <a href="/bb/library/">Assignments</a>
+  <a href="/teacherresources/quests/#print">Print resources</a>
+ </nav>
+ <details id="quick"><summary>Grade shortcuts and study tools</summary>
+ <nav class="grades" aria-label="Choose a grade">
+ <a href="/modules/multiverse/#grade/1">1</a><a href="/modules/multiverse/#grade/2">2</a><a href="/modules/multiverse/#grade/3">3</a><a href="/modules/multiverse/#grade/4">4</a><a href="/modules/multiverse/#grade/5">5</a><a href="/modules/multiverse/#grade/6">6</a><a href="/modules/multiverse/#grade/7">7</a><a href="/modules/multiverse/#grade/8">8</a><a href="/modules/multiverse/#grade/9">9</a><a href="/modules/multiverse/#grade/10">10</a><a href="/modules/multiverse/#grade/11">11</a><a href="/modules/multiverse/#grade/12">12</a>
+ </nav>
+ <nav class="doors" aria-label="Classroom tools">
+ <a href="/modules/multiverse/#MV-MAT-01">Try as a guest</a><a href="/bb/play/account/#signup?from=%2Fmodules%2F">Create account</a><a href="/modules/multiverse/#hero">Choose a character</a><a href="/bb/study/">Worksheets</a><a href="/modules/multiverse/#library">Lesson finder</a><a href="/modules/practice/#browse?t=studio">Planning notes</a><a href="/teacherresources/">Teacher resources</a>
+ </nav></details>
+</main>
+<footer><a href="/modules/catalogue.html">Original subject catalogue ↗</a><a href="https://buymeacoffee.com/cyberphunk">Support the work ↗</a></footer>
+</div>
+<script src="/js/mandala.js"></script>
+<script src="/js/indra.js"></script>
+<script src="/js/footer.js"></script>
+</body>
+</html>

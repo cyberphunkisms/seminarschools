@@ -1,0 +1,75 @@
+"""Install the illustrated reading rooms after the existing module catalogue."""
+from pathlib import Path
+from datetime import datetime,timezone
+import json,hashlib,os,sys,re,subprocess,shutil
+import illustrations
+
+HERE=Path(__file__).resolve().parent
+ID='seminar-schools-illustrated-readers-2026-12-21'
+BASE='seminar-schools-rainbow-novels-2026-12-21'
+def read(path):return json.loads(path.read_text())
+def dump(data):return json.dumps(data,ensure_ascii=False,separators=(',',':'))
+def publish(path):
+ root=Path(path).resolve(strict=True)
+ changed=set()
+ def target(name):
+  f=root/name
+  if f.is_symlink() or not f.resolve().is_relative_to(root):raise ValueError(str(f))
+  changed.add(f)
+  return f
+ manifest=root/'site-release.json'
+ info=read(manifest)
+ assert info['release_id'] in (BASE,ID)
+ registry=target('modules/directory.json')
+ catalogue=read(registry)
+ delta=read(HERE/'directory.json')
+ ids={item['id']:item for item in catalogue['items']}
+ assert len(ids)==len(catalogue['items']) and len(ids) in [4710,4774]
+ ids.update({item['id']:item for item in delta['items']})
+ assert len(ids)==4774==len(delta['order']) and set(ids)==set(delta['order'])
+ catalogue['items']=[ids[k] for k in delta['order']]
+ registry.write_text(dump(catalogue)+'\n')
+ client=target('bb/play/account/assignments.js')
+ script=client.read_text()
+ prefix=script[:script.index('{')]
+ assert prefix.strip()=='window.BB_DATA='
+ assignments=json.loads(script[len(prefix):].strip().rstrip(';'))
+ tasks=assignments['tasks']
+ extra=read(HERE/'client.json')
+ assert len(extra)==64 and all(k.startswith('seminar-') and k in ids and (k not in tasks or tasks[k]==row) for k,row in extra.items())
+ tasks.update(extra)
+ assert len(tasks)==3641
+ client.write_text(prefix+dump(assignments)+';\n')
+ for book in ['klara','shelley']:
+  original=target('bb/books/'+book+'/workbook/index.html')
+  html=original.read_text()
+  start=html.index('function update(){',html.index("const panel=document.getElementById('studio-panel')"))
+  stop=html.index("sel.addEventListener('change',update);",start)
+  original.write_text(html[:start]+(HERE/(book+'-links.js')).read_text()+html[stop:])
+ for source in sorted((HERE/'student').rglob('*')):
+  if source.is_dir():continue
+  relative=source.relative_to(HERE/'student')
+  assert not source.is_symlink() and relative.parts[0] in ['modules','bb'] and source.suffix in ['.css','.txt','.js','.html']
+  out=target(relative)
+  out.parent.mkdir(exist_ok=True,parents=True)
+  shutil.copyfile(source,out)
+ room=root/'modules/novels'
+ for folder in ['art','type','pdf','pdf/legacy']:
+  assert not (room/folder).is_symlink()
+ illustrations.install(room)
+ subprocess.run([sys.executable,'-B',str(HERE/'books.py'),str(room)],check=True)
+ for folder,ext in [('art','jpg'),('type','ttf'),('pdf','pdf'),('pdf/legacy','pdf')]:
+  changed.update((room/folder).glob('*.'+ext))
+ for b in 'kpf':
+  for course in info['novel_studies']['courses']:
+   for directory in [room/'pdf',room/'pdf/legacy']:
+    with (directory/(b+'-'+course+'.pdf')).open('rb') as f:assert f.read(5)==b'%PDF-'
+ for path in changed:
+  info['asset_digests'][str(path.relative_to(root))]=hashlib.sha256(path.read_bytes()).hexdigest()
+ info['novel_studies'].update(readings=100,seminars=64,legacy_readings=36,course_questions=900,illustrations=79,media_inquiries=14,student_pdfs=54,qr_destinations=1692)
+ info.update(release_id=ID,predecessor_release_id=BASE,generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),note='Illustrated novel studies, course notebooks, subject navigation and character-based Tablet review.')
+ commit=os.environ.get('COMMIT_REF','')
+ if re.fullmatch('[0-9a-f]{40}',commit):info['commit']=commit
+ manifest.write_text(json.dumps(info,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
+ print('Verified',ID,len(changed),'student files',flush=True)
+if __name__=='__main__':publish(sys.argv[1])

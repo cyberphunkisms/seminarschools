@@ -315,7 +315,8 @@ export async function schoolRun(store,user,input) {
     if (petActions.includes(input.action)) {
       const hero = book.heroes.find(h => h.id === input.hero)
       const state = await petAccount(store, who, hero, input,
-        info => notebookGrants(store, scope, who, hero, adult, input.tasks, info),
+        // Existing pets and meals remain. New claims enter only through the BB ledger.
+        () => ({claims:[]}),
         (key, bank, guard) => store.set(key, JSON.stringify(bank), guard))
       return reply(200, state)
     }

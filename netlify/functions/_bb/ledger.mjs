@@ -1,6 +1,6 @@
 // Authenticated player and guide records. The only points calculation is BB-RUBRIC-7.2.
 import {createHash,randomUUID} from 'node:crypto'
-import catalogue from './assignments.mjs'
+import catalogue from './novel-assignments.mjs'
 import notebookTasks from './notebook-tasks.mjs'
 import {notebookAction,notebookIndex,canOpenPages,submittedPages,selection,verifySelection,setShared,clearShared} from './notebook.mjs'
 // Check the source IDs before spreading. Otherwise an exact collision would
@@ -79,9 +79,100 @@ function displayResource(row,submission){
 // It never participates in the stored score until that guide signs the decision.
 const schedule = Object.freeze({easy:0, standard:1, hard:2})
 const scheduleId = 'char-034/2026-12-21'
+// Authority stays in the signed ledger. Course labels and user-provided text are
+// context for review. Neither is the source of the rubric, proof or award.
+import {skills as bands, pairings, lessons, abilityRoutes} from './review-tablet.mjs'
+const novelTask=id=>/^seminar-[kp]\d{2}$|^novel-[fkp]-\d{2}$/.test(id)
+const routeRules=Object.freeze({
+  easy:['easy','Q3'],standard:['standard','J2'],peer:['standard','M3'],
+  hard:['hard','J4'],transfer:['hard','M5'],own:['standard','Q1']
+})
+const alias={hint:'easy',practice:'peer',challenge:'hard',course:'standard',question:'own'}
+const courseCode=v=>/^(?:ESLDO|ENG2[DP]|ENG[34][UCE])$/.test(v)
+function routeInfo(id,challenge){
+  if(!novelTask(id))return {}
+  const tier=challenge?.tier||'easy'
+  // For a paper or notebook entry, use the assignment the guide will verify.
+  const variant=challenge?.variant
+  const fallback=!variant||variant==='BB account or signed paper'
+  const route=fallback?tier:known(alias,variant)?alias[variant]:variant
+  requireThat(known(routeRules,route)&&routeRules[route][0]===tier,
+    'Reopen the assigned question and check its level.')
+  const course=challenge?.course||''
+  requireThat(!course||courseCode(course),'Check the course on the assigned question.')
+  const assigned=lessons[id]
+  const official=route==='standard'?assigned.courses?.[course]:
+    route==='own'?'What would you ask someone who disagrees with you about “'+assigned.title+'”? Give them your strongest reason for changing their mind.':
+    route==='easy'?assigned.hint:assigned[route==='peer'?'practice':route==='hard'?'challenge':route]
+  return {route,routeCriterion:routeRules[route][1],official:official||assigned.opening}
+}
+function reviewRequirements(id,challenge){
+  const primary=tasks[id].targets
+  const {routeCriterion,route,official}=routeInfo(id,challenge)
+  const codes=[...new Set([primary,routeCriterion].filter(Boolean))]
+  requireThat((id===coreId&&!codes.length)||(codes.length>0&&codes.every(c=>known(bands,c))), 'The assigned Tablet criteria need review.',409)
+  return {edition:tablet.EDITION,codes,revision:taskVersion(id),route,official,
+    participation:id===coreId,proposedAbility:challenge?.ability||''}
+}
+// Descriptors, eligibility and grading bands come from the frozen Tablet.
+// A score of zero after a full review is different from no review.
+function reviewedTask(input,who,doc,id,hero,submitted,guide){
+  const owned=find(doc.heroes,hero)
+  requireThat(guide!==who&&owned&&neat(owned.name)&&submitted.hero===hero&&submitted.task===id,
+    'The assignment must belong to this player and a saved character.',409)
+  requireThat(neat(plain(input.evidence,1600,true))&&neat(plain(input.initials,30,true)),
+    'Record the evidence and your signature.')
+  requireThat(neat(plain(submitted.response,12000,true)),'An attributable submission is required.')
+  const r=reviewRequirements(id,submitted.rainbow),a=input.tablet
+  requireThat(record(a)&&a.checked===true&&a.edition===r.edition&&a.revision===r.revision&&
+    Array.isArray(a.rows)&&a.rows.length===r.codes.length,
+    'Review the current Tablet and verify the assignment, character and individual contribution before confirming.')
+  const decision={edition:r.edition,revision:r.revision,participant:who,hero,task:id,checked:true,guide,
+    demand:input.authorizedTier||'original',route:r.route||'original'}
+  if(r.participation){
+    // This completion-only task must never disclose or grade personality data.
+    requireThat(input.sawCompletion===true&&submitted.response===declaration&&a.privateCompletion===true,
+      'Verify completion without sharing personal answers.')
+    return {...decision,participation:true,rows:[]}
+  }
+  const result=a.rows.map((v,i)=>{
+    const code=r.codes[i]
+    requireThat(record(v)&&v.code===code&&Number.isInteger(v.rating)&&v.rating>=0&&v.rating<=4&&
+      (i||v.rating===input.band),'Choose a valid Tablet descriptor for each assigned skill.')
+    const reason=plain(v.reason,480,true)
+    requireThat(neat(reason),'Describe the observed action that supports each descriptor.')
+    return {code,rating:v.rating,descriptor:bands[code].levels[v.rating],reason}
+  })
+  requireThat(new Set(result.map(v=>neat(v.reason).toLowerCase())).size===result.length,
+    'Explain the separate observation that supports each Tablet judgment.')
+  const assessment=tablet.form(r.codes,Object.fromEntries(result.map(v=>[v.code,v.rating])),Object.keys(bands))
+  const ability=r.proposedAbility
+  if(ability)requireThat(result.some(v=>abilityRoutes[v.code]?.includes(ability)),
+    'This ability needs evidence from a related Tablet skill.')
+  return {...decision,rows:result,mean:assessment.exact,ability}
+}
+function soundDecision(row,a,who){
+  const t=a.tablet
+  if(!t)return a.reviewVersion===undefined&&!row.id.startsWith('seminar-') // older, already-posted records
+  const required=t.route==='original'?undefined:routeRules[t.route]?.[1]
+  const codes=[...new Set([tasks[row.id].targets,required].filter(Boolean))]
+  if(!(a.reviewVersion===2&&t.checked===true&&t.edition===tablet.EDITION&&t.participant===who&&t.task===row.id&&
+      t.hero===row.hero&&t.guide===a.guide&&label(a.guide)&&label(t.revision)&&Array.isArray(t.rows)))return false
+  if(row.id===coreId)return t.participation===true&&a.sawCompletion===true&&t.rows.length===0
+  return (!novelTask(row.id)||!!required)&&codes.length===t.rows.length&&t.rows.every((v,i)=>
+    v?.code===codes[i]&&Number.isInteger(v.rating)&&v.rating>=0&&v.rating<=4&&
+    (i||v.rating===a.band)&&label(v.descriptor)&&label(v.reason))
+}
+function publicReview(a){
+  if(!a?.tablet)return {}
+  const {edition,rows,ability,participation}=a.tablet
+  return {tablet:{edition,rows,ability,participation}}
+}
+const sameLesson=(a,b)=>pairings[a]?.includes(b)||pairings[b]?.includes(a)
+
 function taskVersion(id) {
   const {task,proof,targets,flagged}=tasks[id]
-  return createHash('sha256').update(JSON.stringify([scheduleId,id,task,proof,targets,!!flagged])).digest('hex')
+  return createHash('sha256').update(JSON.stringify([scheduleId,id,task,proof,targets,!!flagged,...(novelTask(id)?[lessons[id],routeRules,tablet.EDITION]:[])])).digest('hex')
 }
 function challengeRecord(input, row) {
   if(input.rainbow === undefined)return {}
@@ -91,7 +182,11 @@ function challengeRecord(input, row) {
   requireThat(p.revision===taskVersion(row.task), 'This task has changed. Reopen its instructions.',409)
   // A course, photo, character, variant or difficulty cannot create a second key.
   const question=plain(p.question,3000), course=plain(p.course,80), variant=plain(p.variant,100)
-  return {rainbow:{tier:p.tier,revision:p.revision,course,variant,question,criterion:tasks[row.task].targets}}
+  const {routeCriterion,route}=routeInfo(row.task,{tier:p.tier,course,variant})
+  const codes=[...new Set([tasks[row.task].targets,routeCriterion].filter(Boolean))]
+  const ability=plain(p.ability,6)
+  requireThat(!ability||codes.some(c=>abilityRoutes[c]?.includes(ability)), 'Choose a skill connected to your selected task.')
+  return {rainbow:{tier:p.tier,revision:p.revision,course,variant,question,criterion:codes.join(' · '),route,ability}}
 }
 function verifyTier(input, current, challenge, extra) {
   requireThat(challenge.revision===taskVersion(current.task) && known(schedule,challenge.tier),
@@ -146,7 +241,7 @@ function checkAward(work,replaced,extra){
 // would disclose edits the player has never submitted to this guide.
 const submittedName=row=>row.submittedName||'Earlier character'
 function shared(a){
-  return a?{at:a.at,extra:a.extra,band:a.band,strength:a.strength,next:a.next,upgrade:a.upgrade,
+  return a?{...publicReview(a),at:a.at,extra:a.extra,band:a.band,strength:a.strength,next:a.next,upgrade:a.upgrade,
     ...(a.authorizedTier?{authorizedTier:a.authorizedTier,awardReason:a.awardReason}:{}),
     ...(a.photoAward?{initials:a.initials,photoAward:true}:{}),
     ...(a.withdrawn?{withdrawn:true}:{}),
@@ -260,6 +355,7 @@ function checkPlayer(doc,who){
       codes.add(code)
     }
     if(!a)continue
+    intact(soundDecision(row,a,who))
     const extra=a.extra??0
     intact(label(a.initials)&&label(a.evidence)&&Number.isSafeInteger(extra)&&extra>=0&&(!extra||label(a.why)))
     intact(row.id!==coreId||extra===0)
@@ -363,7 +459,7 @@ async function duplicateEvidence(store,who,work,current,text){
       // A changed caption cannot conceal reuse of identical notebook pages.
       const samePhoto=pool=>current.photoHashes?.some(hash=>pool?.includes(hash))
       if(index.earlier.includes(key)||samePhoto(other.earlierPhotos))privateMatch=true
-      if((other.accepted&&readerPracticePair(other.task,current.task))||index.current.includes(key)||samePhoto(other.pastPhotos)||samePhoto(other.photoHashes)){
+      if((other.accepted&&(readerPracticePair(other.task,current.task)||sameLesson(other.task,current.task)))||index.current.includes(key)||samePhoto(other.pastPhotos)||samePhoto(other.photoHashes)){
         if(other.group===current.group)matches.add(other.task)
         else privateMatch=true
       }
@@ -381,7 +477,7 @@ async function checkSourceSupport(store,who,row){
   requireThat(row.accepted.checkedSource===resource.id&&(!resource.attemptFirst||row.accepted.checkedAttempt===true),
     'Ask your guide to check the source conditions before proposing an upgrade.',409)
 }
-const validSupport=(source,group)=>source?.group===group&&source.accepted&&!source.priorAward
+const validSupport=(source,group)=>source?.group===group&&source.accepted?.tablet?.checked&&!source.priorAward
 // Keep the account record and its committed history. Only the new submission
 // belongs to the destination class. Even a move back opens a new history segment.
 async function transfer(store,who,doc,row,group,input,user,now,revision){
@@ -410,7 +506,7 @@ async function transfer(store,who,doc,row,group,input,user,now,revision){
   const {name,role,purpose,signature,moves,limits,items,edition}=h
   const snapshot=assessment?{character:{name,role,purpose,signature,moves,limits,items,edition}}:
     {disclosed:completion?{name}:{name,role,moves,limits}}
-  const submission=await event(store,who,{...snapshot,...resourceRecord(row,input,response),at:now,response,proposal,task:row.task,hero:h.id,transfer:true,previous:row.history||null})
+  const submission=await event(store,who,{...snapshot,...resourceRecord(row,input,response),...challengeRecord(input,row),at:now,response,proposal,task:row.task,hero:h.id,transfer:true,previous:row.history||null})
   const priorPhotos=submittedHashes(row)
   if(priorPhotos.length){
     row.earlierPhotos=[...new Set([...(row.earlierPhotos||[]),...priorPhotos])]
@@ -511,6 +607,7 @@ async function inbox(store,start,scope,revision){
 export async function operate(store,user,input,trustedGroups,revision=localRevision(trustedGroups),previous=null){
   requireThat(typeof user?.id==='string'&&user.id.length>0,'Please sign in again.',401)
   requireThat(input&&typeof input==='object'&&!Array.isArray(input))
+  requireThat(approved(user),'Open your verified BB account first.',403)
   const scope=reviewScope(user,trustedGroups),admin=scope.isGuide
   const me=pupil(user.id),act=input.action,guide=['inbox','inspect','review','guideHistory','reconcileReading'].includes(act)
   if(input.actor!==undefined)requireThat(input.actor===me,'The signed-in account has changed. Open your characters again.',409)
@@ -586,7 +683,11 @@ export async function operate(store,user,input,trustedGroups,revision=localRevis
     const heroes=doc.heroes.filter(h=>(!prior||prior.hero===h.id)&&(!restricted||h.edition==='teen'))
       .map(({name,id})=>({name,id}))
     return {who,version:doc.version,id,heroes,restricted,proof:task.proof,criterion:task.targets,
-      revision:taskVersion(id),status:prior?.status||'new',credit:prior?.accepted?1+prior.accepted.extra:0}
+      revision:taskVersion(id),status:prior?.status||'new',
+      ...(prior?.accepted&&heroes.some(h=>h.id===prior.hero)&&!prior.priorAward?{
+        credit:1+(prior.accepted.extra||0),hero:prior.hero,
+        explanation:prior.accepted.awardReason||prior.accepted.strength||'',
+        ...publicReview(prior.accepted)}:{})}
   }
   if(pageActions.has(act)){
     if(!['notebookList','notebookIndex'].includes(act))intact(doc.version<Number.MAX_SAFE_INTEGER)
@@ -617,6 +718,13 @@ export async function operate(store,user,input,trustedGroups,revision=localRevis
       result.photos=await submittedPages(store,who,doc,current,revision,group,requireThat)
     }
     if(!guide)return result
+    if(current.kind==='task'){
+      result.requirements=reviewRequirements(current.task,submission.rainbow?.revision===taskVersion(current.task)?submission.rainbow:undefined)
+      if(submission.rainbow?.revision&&submission.rainbow.revision!==result.requirements.revision)
+        result.requirements.needsRenewal=true
+    }
+    if(current.task!==coreId)result.restoration=Object.fromEntries(Object.keys(tasks)
+      .filter(id=>/^bb-read-a(?:0[1-9]|1[0-9]|2[0-3])$/.test(id)).map(id=>[id,reviewRequirements(id)]))
     const hero=submission.character||submission.disclosed||{name:submittedName(current)}
     const linked=current.kind==='upgrade'?find(doc.work,current.task):null
     const source=validSupport(linked,group)?linked.accepted:null
@@ -797,6 +905,8 @@ export async function operate(store,user,input,trustedGroups,revision=localRevis
     const evidence=plain(input.evidence,1600,true),initials=plain(input.initials,30,true)
     const checkedDate=plain(input.completedOn,10,true)
     requireThat(/^\d{4}-\d{2}-\d{2}$/.test(checkedDate)&&Number.isFinite(Date.parse(checkedDate))&&new Date(checkedDate).toISOString().slice(0,10)===checkedDate&&checkedDate<=now.slice(0,10),'Use the date of the original decision.')
+    const registerTablet=reviewedTask({...input,band:input.tablet?.rows?.[0]?.rating},who,doc,task,current.hero,
+      {hero:current.hero,task,response:evidence},me)
     checkAward(doc.work,null,0)
     const name=submittedName(current)
     if(moving){
@@ -808,7 +918,7 @@ export async function operate(store,user,input,trustedGroups,revision=localRevis
     const storedWork=await event(store,who,{at:now,task,hero:current.hero,disclosed:{name},prior,proposal:'',previous:null,
       ...(moving?{correctedFrom:current.task,withdrawal:current.history}:{}),
       response:'Earlier Grade 6 work confirmed against the original register. Original decision dated '+checkedDate+'.'})
-    const entry={guide:me,at:now,initials,submission:storedWork,band:null,extra:0,why:'',evidence,
+    const entry={guide:me,at:now,initials,submission:storedWork,band:registerTablet.rows[0].rating,tablet:registerTablet,reviewVersion:2,extra:0,why:'',evidence,
       correction:'',strength:'',next:'',upgrade:'',sawRegister:true,completedOn:checkedDate}
     const history=await event(store,who,{...entry,previous:storedWork,decision:'confirm'})
     doc.work.push({id:task,group,kind:'task',task,hero:current.hero,submittedName:name,prior,status:'confirmed',at:now,registerSubmission:storedWork,
@@ -862,13 +972,28 @@ export async function operate(store,user,input,trustedGroups,revision=localRevis
       if(isSheet&&ok){
         try{grading=grade(input)}catch(error){throw new Problem(400,error.message)}
       }
-      let contribution='',verifiedTier
+      let contribution='',verifiedTier,tabletDecision
       if(ok&&current.kind==='task'){
         const submitted=await getEvent(store,who,current.submission)
         if(submitted.rainbow)verifiedTier=verifyTier(input,current,submitted.rainbow,extra)
         else requireThat(!input.authorizedTier&&!input.tierChecked,'This assignment follows its original award conditions.')
+        if(novelTask(current.task)&&!submitted.rainbow)requireThat(extra===0,
+          'Use the registered question or signed paper route to request a different challenge.')
+        tabletDecision=reviewedTask(input,who,doc,current.task,current.hero,submitted,me)
+        if(current.task!==coreId){
+          requireThat(neat(plain(input.strength,480,true))&&neat(plain(input.next,480,true)),
+            'Give a strength and a next step the player can use.')
+        }
         checkAward(doc.work,current,extra)
         if(current.task!==coreId&&!autoNote(current,current)){
+          const key=responseKey(who,submitted.response)
+          for(const other of doc.work){
+            if(!other.accepted||other.kind!=='task'||other===current||
+              !(sameLesson(other.task,current.task)||readerPracticePair(other.task,current.task)))continue
+            const earlier=await evidenceIndex(store,who,other)
+            requireThat(!earlier.current.includes(key)&&!earlier.earlier.includes(key),
+              'These linked assignments repeat the same answer. Return for an independently assigned contribution.',409)
+          }
           const submission=await getEvent(store,who,current.submission)
           const match=await duplicateEvidence(store,who,doc.work,current,submission.response)
           if(match.privateMatch||match.duplicateEvidence.length){
@@ -881,6 +1006,7 @@ export async function operate(store,user,input,trustedGroups,revision=localRevis
         band:upgrade?null:band,evidence:plain(input.evidence,1600,true),extra,why:plain(input.why,400,extra>0),
         correction:plain(input.correction,400,correcting||!!(ok&&current.kind==='task'&&current.priorAward)),strength:plain(input.strength,480,ok&&(isSheet||!upgrade&&band!==null)),
         next:plain(input.next,480,!ok||isSheet||(!upgrade&&band!==null)),upgrade:upgrade&&ok?plain(input.upgrade,220,true):''}
+      if(tabletDecision){entry.tablet=tabletDecision;entry.reviewVersion=2}
       if(verifiedTier)Object.assign(entry,verifiedTier)
       if(current.photoHashes?.length)entry.photoAward=true
       if(verifiedSource)Object.assign(entry,verifiedSource)
@@ -1145,7 +1271,8 @@ const petError = (status, message) => new Problem(status, message)
 function ledgerGrants(doc, hero, user, { task, redeemed }) {
   const claims = []
   for (const row of doc.work) {
-    if (row.hero !== hero.id || row.kind !== 'task' || !row.accepted || row.accepted.withdrawn ||
+    if (row.hero !== hero.id || row.kind !== 'task' || !row.accepted?.tablet?.checked ||
+        row.priorAward || row.accepted.withdrawn ||
         !known(tasks, row.id) || (task && task !== row.id) || redeemed.has(row.id)) continue
     if (flagged(row.id, tasks[row.id]) && !(adult(user) && hero.edition === 'teen')) continue
     claims.push({ task: row.id, subject: petSubjectNames[petSubjects[row.id]] || tasks[row.id].subject || '',
