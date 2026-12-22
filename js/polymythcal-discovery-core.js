@@ -63,6 +63,19 @@
       : '';
   }
 
+  function expandTaxonomyAliases(record, taxonomy) {
+    if (!record?.aliases_from_taxonomy) return record;
+    const labels = ['kind', 'places', 'audiences', 'statuses'].flatMap(key =>
+      (record.facets?.[key] || []).flatMap(value => {
+        const option = taxonomy?.axes?.[key]?.values?.[value];
+        return option ? [option.en, option.fr] : [];
+      })
+    );
+    return {...record, search: {...record.search,
+      aliases: normalizedArray([...labels, ...(record.search?.aliases || [])]),
+    }};
+  }
+
   function buildSearchFields(record) {
     const display = record && record.display && typeof record.display === 'object' ? record.display : (record || {});
     const persisted = record && record.search && typeof record.search === 'object' ? record.search : {};
@@ -158,6 +171,55 @@
     return termMatchNormalized(normalizeText(text), term, labels);
   }
 
+  // Whole, unquoted grade queries need a grade label, not a free number
+  // fetched from another field (for example, a clock time in a deadline).
+  function standaloneGradeNumber(terms) {
+    if (terms.length !== 2 || terms.some(term => term.field || term.phrase)) return 0;
+    if (/^grades?$/.test(terms[0].value) && /^(?:1[0-2]|[1-9])$/.test(terms[1].value)) return Number(terms[1].value);
+    if (!/^annees?$/.test(terms[1].value)) return 0;
+    const ordinal = terms[0].value.match(/^(1[0-2]|[1-9])(?:re|ere|e|eme)$/);
+    return ordinal ? Number(ordinal[1]) : 0;
+  }
+
+  function labelledGradeMatch(record, fields, grade, options) {
+    if (asArray(record?.facets?.grades).includes('g' + grade)) {
+      return {matched: true, score: 12,
+        reason: {field: options.fieldLabels?.eligibility || 'eligibility', source: 'Grade ' + grade,
+          kind: options.matchLabels?.exact || 'exact wording'}};
+    }
+    for (const field of ['title', 'aliases', 'eligibility', 'description', 'place']) {
+      for (const source of asArray(fields.display[field])) {
+        // Preserve range punctuation and keep each source span independent.
+        const normalized = source.normalize('NFKD').toLocaleLowerCase('und').replace(/\p{M}+/gu, '');
+        const english = /\bgrades?\s+((?:1[0-2]|[1-9])\b(?:\s*(?:to|through|[-–—])\s*(?:grades?\s+)?(?:1[0-2]|[1-9])\b)?(?:\s*(?:and|or)\s+(?:grades?\s+)?(?:1[0-2]|[1-9])\b(?:\s*(?:to|through|[-–—])\s*(?:grades?\s+)?(?:1[0-2]|[1-9])\b)?)*)/gu;
+        const french = /\b(1[0-2]|[1-9])(?:re|ere|e|eme)(?:\s*(?:a|[-–—])\s*(?:la\s+)?(1[0-2]|[1-9])(?:re|ere|e|eme))?\s+annees?\b/gu;
+        const gradeIn = (first, last = first) => grade >= first && grade <= last;
+        const englishMatch = [...normalized.matchAll(english)].some(match => {
+          const parts = match[1].split(/\s+(?:and|or)\s+/gu);
+          const plural = /^grades\b/u.test(match[0]);
+          const after = normalized.slice(match.index + match[0].length);
+          const clock = /^\s*(?:[:.]\d{2}\s*)?(?:[ap]\.?m\.?\b|h\b)/u.test(after);
+          return parts.some((part, index) => {
+            if (index > 0 && !plural && !/^grades?\b/u.test(part)) return false;
+            if (clock && index === parts.length - 1) return false;
+            const [first, last] = (part.match(/\d+/g) || []).map(Number);
+            return gradeIn(first, last);
+          });
+        });
+        const frenchMatch = [...normalized.matchAll(french)].some(match => gradeIn(Number(match[1]), match[2] ? Number(match[2]) : undefined));
+        const kindergartenMatch = [...normalized.matchAll(/\b(?:jk|sk|kindergarten)\s*(?:to|through|[-–—])\s*grades?\s+(1[0-2]|[1-9])\b/gu)].some(match => gradeIn(0, Number(match[1])));
+        const found = englishMatch || frenchMatch || kindergartenMatch;
+        if (found) {
+          return {matched: true, score: field === 'title' ? 13 : field === 'aliases' ? 12 : 9,
+            reason: {field: options.fieldLabels?.[field] || field,
+              source: source.length > 120 ? source.slice(0, 117).trim() + '…' : source,
+              kind: options.matchLabels?.phrase || 'phrase'}};
+        }
+      }
+    }
+    return {matched: false, score: 0, reason: null};
+  }
+
   function searchMatch(eventOrSearch, queryOrTerms, options = {}) {
     const terms = Array.isArray(queryOrTerms) ? queryOrTerms : queryTerms(queryOrTerms);
     const scope = ['prompt', 'brief', 'consigne'].includes(options.scope) ? 'prompt' : '';
@@ -170,7 +232,21 @@
     const built = eventOrSearch?.search && eventOrSearch?._searchDisplay
       ? { search: eventOrSearch.search, display: eventOrSearch._searchDisplay }
       : buildSearchFields(eventOrSearch);
+    const requestedGrade = scope ? 0 : standaloneGradeNumber(terms);
+    if (requestedGrade) return labelledGradeMatch(eventOrSearch, built, requestedGrade, options);
     const termMatches = [];
+    // Reviewed grade findability aliases are full phrases, not freestanding
+    // grade or number tokens. Keep normal eligibility and full-text search.
+    const gradeAliasAt = (label) => {
+      const parts = label.split(' ');
+      return terms.some((term, index) => !term.field && (
+        (term.phrase && term.value === label) ||
+        (!term.phrase && term.value === parts[0] && terms[index + 1]?.value === parts[1]
+          && !terms[index + 1].field && !terms[index + 1].phrase)
+      ));
+    };
+    const grade4English = gradeAliasAt('grade 4');
+    const grade4French = gradeAliasAt('4e annee');
     for (const term of terms) {
       let best = null;
       for (const field of SEARCH_FIELDS) {
@@ -182,6 +258,8 @@
           // `buildSearchFields()` guarantees that every value in `search` is
           // normalized. Avoid repeating Unicode normalization for every
           // record, field, and keystroke in the production query loop.
+          if (field === 'aliases' && ((values[index] === 'grade 4' && !grade4English)
+            || (values[index] === '4e annee' && !grade4French))) continue;
           const found = termMatchNormalized(values[index], term, options.matchLabels);
           if (!found) continue;
           const fieldBoost = field === 'title' ? 4 : field === 'aliases' ? 3 : (field === 'people' || field === 'organizer' ? 2 : 0);
@@ -423,18 +501,20 @@
     const instant = new Date(raw);
     if (Number.isNaN(instant.getTime())) return null;
     const zone = String(temporal?.timezone || '').trim();
+    const exactSeconds = instant.getUTCSeconds();
+    const precision = exactSeconds ? { second: '2-digit' } : {};
     if (validTimeZone(zone)) {
       return {
         text: dateFormatter(locale, {
-          hour: 'numeric', minute: '2-digit', timeZone: zone, timeZoneName: 'short'
+          hour: 'numeric', minute: '2-digit', ...precision, timeZone: zone, timeZoneName: 'short'
         }).format(instant),
         timeZone: zone
       };
     }
-    const match = /T(\d{2}):(\d{2})(?::\d{2})?(Z|[+-]\d{2}:\d{2})$/.exec(raw);
+    const match = /T(\d{2}):(\d{2})(?::\d{2}(?:\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.exec(raw);
     if (!match) return null;
-    const clock = new Date(Date.UTC(2000, 0, 1, Number(match[1]), Number(match[2])));
-    const time = dateFormatter(locale, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).format(clock);
+    const clock = new Date(Date.UTC(2000, 0, 1, Number(match[1]), Number(match[2]), exactSeconds));
+    const time = dateFormatter(locale, { hour: 'numeric', minute: '2-digit', ...precision, timeZone: 'UTC' }).format(clock);
     const offset = match[3].toUpperCase();
     return {
       text: `${time} ${offset === 'Z' || offset === '+00:00' ? 'UTC' : `UTC${offset.replace('-', '−')}`}`,
@@ -479,6 +559,7 @@ function browseTransport(p,encode){
     decodeBrowseTransport: v => browseTransport(v, false),
     SEARCH_FIELDS,
     normalizeText,
+    expandTaxonomyAliases,
     buildSearchFields,
     queryTerms,
     queryIsInvalid,

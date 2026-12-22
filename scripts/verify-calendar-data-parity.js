@@ -22,7 +22,8 @@ const surfaces = JSON.parse(read('data/polymythcal-publication-surfaces.json'));
 const html = read('polymythseminars/index.html');
 const app = read('js/polymythcal-discovery.js');
 check(html.includes(`data-pmd-browse-transport="${browseTransferUrl}"`), 'Discovery shell failed to select the compact transfer.');
-check(app.includes('CORE.decodeBrowseTransport(fetched[0])'), 'Browser did not hydrate its actual transfer before rendering.');
+const decodeGuard = 'if (browseTransportUrl) candidate = CORE.decodeBrowseTransport(candidate);';
+check(app.split(decodeGuard).length === 3 && /await fetchPair\(cacheMode\);\s*if \(generation !== loadGeneration \|\| pageIsHiding\) return;\s*if \(browseTransportUrl\) candidate = CORE\.decodeBrowseTransport\(candidate\);\s*validatePayload\(candidate\);/.test(app) && /await fetchPair\('reload', 1\);\s*if \(generation !== loadGeneration \|\| pageIsHiding\) return;\s*if \(browseTransportUrl\) candidate = CORE\.decodeBrowseTransport\(candidate\);\s*validatePayload\(candidate\);/.test(app), 'Browser did not hydrate both initial and reloaded transports before validating or rendering.');
 
 check(canonicalText === masterText, 'The two private canonical mirrors are not byte-identical.');
 check(Array.isArray(canonical.events), 'Canonical calendar data lacks an events array.');

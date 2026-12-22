@@ -398,7 +398,7 @@
     const recorded = hasPrompt(event);
     const prompt = recorded ? (full || item.prompt.length < 280 ? item.prompt : item.prompt.slice(0, 277).trim() + '…') : '';
     const facts = [['eligibility', tr('Who', 'Pour qui')], ['fee', tr('Fee', 'Frais')], ['limits', tr('Length / format', 'Longueur / format')], ['genres',tr('Forms and categories','Formes et catégories')], ['themes',tr('Themes','Thèmes')], ['exclusions',tr('Exclusions','Exclusions')]];
-    return `${recorded ? `<div class="pmd-prompt-excerpt"><strong>${escapeHtml(submissionValueLabel('promptStatus', item.prompt_status))}</strong> <small>${tr('Brief checked', 'Consigne vérifiée le')} ${escapeHtml(item.checked_on)}</small><p>${escapeHtml(prompt)}</p></div>` : `<p class="pmd-prompt-unknown">${tr('Brief not yet recorded. Check the official call.', 'Consigne non enregistrée. Consultez l’appel officiel.')}</p>`}<div class="pmd-submission-facts">${facts.filter(([key]) => item[key]).map(([key, label]) => `<span><strong>${label}</strong> ${escapeHtml(item[key])}</span>`).join('')}</div>`;
+    return `${recorded ? `<div class="pmd-prompt-excerpt"><strong>${escapeHtml(submissionValueLabel('promptStatus', item.prompt_status))}</strong> <small>${tr('Brief checked', 'Consigne vérifiée le')} ${escapeHtml(item.checked_on)}</small>${promptMarkup(item,prompt,true)}</div>` : `<p class="pmd-prompt-unknown">${tr('Brief not yet recorded. Check the official call.', 'Consigne non enregistrée. Consultez l’appel officiel.')}</p>`}<div class="pmd-submission-facts">${facts.filter(([key]) => item[key]).map(([key, label]) => `<span><strong>${label}</strong> ${escapeHtml(item[key])}</span>`).join('')}</div>`;
   }
 
   function domainMarkup(event) {
@@ -520,7 +520,7 @@
     const group = resultGroups.find(group => group.type === 'series' && group.events.some(item => item.id === id));
     const occurrences = group?.occurrences?.length ? `<section class="pmd-preview-occurrences"><h3>${tr('Occurrences','Séances')}</h3><ul>${group.occurrences.map(item => `<li>${titleMarkup(item)}<p>${escapeHtml(displayDate(item))} · ${escapeHtml(displayTime(item))}</p>${previewButton(item)}</li>`).join('')}</ul></section>` : '';
     const source = hasPrompt(event) ? safeUrl(item.source_url) : '';
-    dialog.innerHTML = `<div class="pmd-preview-head"><span>${tr('Quick look', 'Aperçu')}</span><button type="button" class="pmd-preview-close" data-close-preview aria-label="${tr('Close preview', 'Fermer l’aperçu')}">×</button></div><article class="pmd-preview-body pm-event-card pmd-preview-record" data-event-id="${escapeHtml(event.id)}"><h2 id="pmdPreviewTitle">${escapeHtml(event.title)}</h2><p>${escapeHtml(displayDate(event))} · ${escapeHtml(displayTime(event))}</p><p>${escapeHtml(displayPlace(event))}</p>${submissionMarkup(event, true)}${descriptionMarkup(event, event.description)}${decisionSummary(event)}<p class="pmd-card-trust">${escapeHtml(trustLine(event))}</p>${source ? `<p><a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${tr('Brief source', 'Source de la consigne')} ↗</a> · ${tr('Checked', 'Vérifié le')} ${escapeHtml(item.checked_on)}</p>` : ''}${eventActions(event)}${occurrences}</article>`;
+    dialog.innerHTML = `<div class="pmd-preview-head"><span>${tr('Quick look', 'Aperçu')}</span><button type="button" class="pmd-preview-close" data-close-preview aria-label="${tr('Close preview', 'Fermer l’aperçu')}">×</button></div><article class="pmd-preview-body pm-event-card pmd-preview-record" data-event-id="${escapeHtml(event.id)}"><h2 id="pmdPreviewTitle">${escapeHtml(event.title)}</h2><p>${escapeHtml(displayDate(event))} · ${escapeHtml(displayTime(event))}</p><p>${escapeHtml(displayPlace(event))}</p>${submissionMarkup(event, true)}${descriptionMarkup(event, ...eventDescription(event))}${decisionSummary(event)}<p class="pmd-card-trust">${escapeHtml(trustLine(event))}</p>${source ? `<p><a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${tr('Brief source', 'Source de la consigne')} ↗</a> · ${tr('Checked', 'Vérifié le')} ${escapeHtml(item.checked_on)}</p>` : ''}${eventActions(event)}${occurrences}</article>`;
     dialog.dataset.eventId = event.id;
     document.dispatchEvent(new CustomEvent('polymythcal:preview',{detail:{id:event.id}}));
     if (!dialog.open) dialog.showModal();
@@ -1143,7 +1143,10 @@
 
   function displayTime(event) {
     if (event.time_precision === 'all-day') return COPY.allDay;
-    if (POLICY.isOpportunity(event) && event.time_precision !== 'exact') return locale === 'fr' ? 'Heure limite non publiée' : 'Closing time unpublished';
+    if (POLICY.isOpportunity(event) && event.time_precision !== 'exact') {
+      const declared = locale === 'fr' ? event.decision?.deadline_clock_fr : event.decision?.deadline_clock;
+      return declared || tr('Exact closing time not confirmed', 'Heure limite exacte non confirmée');
+    }
     if (event.time_precision === 'not-applicable') return COPY.timeNotApplicable;
     if (event.time_precision === 'unknown') return COPY.timePending;
     const clock = CORE.temporalClock(event.date, event.temporal || {}, UI_LOCALE);
@@ -1160,9 +1163,28 @@
     return [venue, city, event.country].filter(Boolean).filter((value, index, all) => all.indexOf(value) === index).join(' · ') || COPY.placePending;
   }
 
-  function descriptionMarkup(event, description) {
+  function eventDescription(event) {
+    return locale === 'fr' && event.description_fr
+      ? [event.description_fr, 'fr-CA']
+      : [event.description, event.description_language || 'und'];
+  }
+
+  function promptMarkup(item, prompt, inPreview = false) {
+    if (!prompt) return '';
+    const tag = String(item.prompt_language || '');
+    const language = /^[a-z]{2,3}(?:-[a-z]{4})?(?:-[a-z]{2}|-\d{3})?$/iu.test(tag) ? tag : 'und';
+    let notice = '';
+    if (locale === 'fr' && !/^fr(?:-|$)/iu.test(language)) {
+      notice = '<p class="pm-description-language pmd-prompt-language">' +
+        (language === 'und' ? 'Langue de la consigne non indiquée.'
+          : /^en(?:-|$)/iu.test(language) ? 'Consigne en anglais; traduction française non validée.'
+          : 'Traduction française de la consigne non validée.') + '</p>';
+    }
+    return notice + `<p class="${inPreview ? 'pmd-brief-copy' : 'pmd-card-description'}" lang="${escapeHtml(language)}">${escapeHtml(prompt)}</p>`;
+  }
+
+  function descriptionMarkup(event, description, language = event.description_language || 'und') {
     if (!description) return '';
-    const language = event.description_language || 'und';
     const notice = locale === 'fr' && !/^fr(?:-|$)/.test(language) ? '<p class="pm-description-language">Description originale; traduction française non validée.</p>' : '';
     return notice + `<p class="pmd-card-description" lang="${escapeHtml(language)}">${escapeHtml(description)}</p>`;
   }
@@ -1249,10 +1271,11 @@
   }
 
   function rowContent(event) {
-    const text = hasPrompt(event) ? event.submission.prompt : event.description;
+    const showPrompt = hasPrompt(event);
+    const [text, language] = showPrompt ? [event.submission.prompt, null] : eventDescription(event);
     const excerpt = text.length > 190 ? text.slice(0,187).trim() + '…' : text;
     const reason = state.q && event._match ? `<p class="pmd-match-reason">${escapeHtml(COPY.matched(event._match.field,event._match.source))}</p>` : '';
-    return `<p class="pmd-card-meta">${escapeHtml([event.speaker_or_director,displayPlace(event)].filter(Boolean).join(' · '))}</p>${descriptionMarkup(event,excerpt)}${reason}`;
+    return `<p class="pmd-card-meta">${escapeHtml([event.speaker_or_director,displayPlace(event)].filter(Boolean).join(' · '))}</p>${showPrompt ? promptMarkup(event.submission,excerpt) : descriptionMarkup(event,excerpt,language)}${reason}`;
   }
 
   function eventCard(event) {
@@ -1835,11 +1858,17 @@
     return collection;
   }
 
-  function validateResearchPayload(candidate, discovery) {
+  function validateResearchEnvelope(candidate, discovery) {
     if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) throw new Error('Research payload is not an object');
-    if (!POLICY.researchCompatible(discovery, candidate)) throw new Error('Research and calendar data versions differ. Refresh to load matching data.');
     if (candidate._schema !== 'polymythcal-research-v1') throw new Error(`Unexpected Research schema: ${String(candidate._schema || 'missing')}`);
     if (!Array.isArray(candidate.records) || !Number.isInteger(candidate.count) || candidate.count !== candidate.records.length) throw new Error('Research payload count does not match its public records');
+    const validHash = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
+    if (!validHash(discovery?.freshness?.content_hash) || !validHash(candidate.base_content_hash)) throw new Error('Research or calendar data has no valid release fingerprint');
+  }
+
+  function validateResearchPayload(candidate, discovery) {
+    validateResearchEnvelope(candidate, discovery);
+    if (!POLICY.researchCompatible(discovery, candidate)) throw new Error('Research and calendar data versions differ. Retry to load matching data.');
     const chronology = new Map((discovery?.events || []).map(item => [String(item.id), item]));
     if (candidate.records.length !== chronology.size) throw new Error('Research payload does not cover the chronology projection');
     const seen = new Set();
@@ -1870,9 +1899,9 @@
     return (params.get('purpose') === 'sky' && ['moon','eclipse','meteor'].includes(params.get('sky'))) || RESEARCH_ONLY_AXES.some(key => String(params.get(key) || '').split(',').some(Boolean));
   }
 
-  async function fetchPayload(url, generation) {
+  async function fetchPayload(url, generation, cacheMode = 'default', attempts = FETCH_ATTEMPTS) {
     let finalError = null;
-    for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt += 1) {
+    for (let attempt = 1; attempt <= attempts; attempt += 1) {
       if (generation !== loadGeneration || pageIsHiding) throw new DOMException('Discovery load superseded', 'AbortError');
       const controller = new AbortController();
       activeFetchController = controller;
@@ -1881,7 +1910,7 @@
       try {
         const response = await fetch(url, {
           credentials: 'same-origin',
-          cache: 'default',
+          cache: cacheMode,
           signal: controller.signal,
           headers: { Accept: 'application/json' },
         });
@@ -1899,26 +1928,39 @@
     throw finalError || new Error('Discovery payload could not be loaded');
   }
 
-  async function loadData() {
+  async function loadData({cacheMode = 'default'} = {}) {
     const results = $('#pmdResults');
     const generation = ++loadGeneration;
     for (const controller of activeFetchControllers) controller.abort();
     results?.setAttribute('aria-busy', 'true');
     try {
       const needsResearch = urlNeedsResearchProjection();
-      const fetched = await Promise.all([fetchPayload(dataUrl, generation), needsResearch ? fetchPayload(researchDataUrl, generation) : Promise.resolve(null)]);
-      if (generation !== loadGeneration) return;
-      let candidate = browseTransportUrl ? CORE.decodeBrowseTransport(fetched[0]) : fetched[0];
+      const fetchPair = (mode, attempts) => Promise.all([
+        fetchPayload(dataUrl, generation, mode, attempts),
+        needsResearch ? fetchPayload(researchDataUrl, generation, mode, attempts) : Promise.resolve(null),
+      ]);
+      let [candidate, researchCandidate] = await fetchPair(cacheMode);
+      if (generation !== loadGeneration || pageIsHiding) return;
+      if (browseTransportUrl) candidate = CORE.decodeBrowseTransport(candidate);
       validatePayload(candidate);
       if (needsResearch) {
-        const researchCandidate = fetched[1];
-        if (generation !== loadGeneration) return;
+        validateResearchEnvelope(researchCandidate, candidate);
+        // A returning visitor can have cached one half of the previous release.
+        // Refresh both once, or fail without merging two different catalogues.
+        if (cacheMode === 'default' && !POLICY.researchCompatible(candidate, researchCandidate)) {
+          [candidate, researchCandidate] = await fetchPair('reload', 1);
+          if (generation !== loadGeneration || pageIsHiding) return;
+          if (browseTransportUrl) candidate = CORE.decodeBrowseTransport(candidate);
+          validatePayload(candidate);
+        }
         validateResearchPayload(researchCandidate, candidate);
         candidate = CORE.mergeResearchProjection(candidate, researchCandidate);
       }
       payload = candidate;
       const collection = validatePayload(payload);
-      events = collection.map(item => normalizeEvent(item, surface === 'monitoring'));
+      events = collection.map(item => normalizeEvent(
+        CORE.expandTaxonomyAliases(item, payload.taxonomy), surface === 'monitoring'
+      ));
       axes = taxonomyFromPayload(payload);
       registerFacetSearchAliases();
       readStateFromUrl();
@@ -1964,7 +2006,7 @@
         $('#pmdResultsCount').textContent = COPY.unavailableHelp;
         const fallback = $('#pmdFallback'); if (fallback) fallback.hidden = false;
         if (list) list.innerHTML = `<div class="pmd-empty"><h3>${COPY.unavailable}</h3><p>${COPY.unavailableHelp}</p><button type="button" id="pmdRetry">${COPY.retry}</button></div>`;
-        $('#pmdRetry')?.addEventListener('click', loadData, { once: true });
+        $('#pmdRetry')?.addEventListener('click', () => loadData({cacheMode: 'reload'}), { once: true });
       }
       console.error('Polymythcal discovery data failed to load.', error);
     }
