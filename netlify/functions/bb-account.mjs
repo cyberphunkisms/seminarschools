@@ -282,7 +282,10 @@ async function classReview(store,scope,who,book,adult,input) {
 }
 
 
+import handleBBView from './_bb/gateway.mjs'
 export default async function notebook(request, context) {
+  // Legacy readers omit X-BB-View. Their original notebook never awards XP.
+  if (request.headers.has('x-bb-view')) return handleBBView(request, context)
   if (request.method !== 'POST') return reply(405, { error: 'Use POST.' })
   const headers = request.headers
   if (headers.get('origin') !== new URL(request.url).origin ||
