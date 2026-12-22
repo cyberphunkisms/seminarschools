@@ -325,6 +325,7 @@ body[data-book=p]{--paperwash:#dff1ee}
 .firstReply .field{margin:0 0 .72em}
 .firstReply textarea{border:1.7px solid var(--ink);background:#fffef9;min-height:86px;border-radius:16px 16px 16px 3px}
 .firstReply .outline{background:var(--white);font-size:.92em}
+.firstReply .outline:is(:hover,:focus-visible){background:var(--ink);color:var(--white);border-color:var(--ink)}
 .sourceRow,.sourceRow summary,.firstComic figcaption,.meeting figcaption{font-size:.87rem;line-height:1.43;color:var(--muted)}
 .sourceRow details,.firstComic .sourceRow summary{margin:.45rem 0 0;padding:0;border:0}
 #nextFrame{margin:0;border-top:2px solid var(--ink);padding:0}
