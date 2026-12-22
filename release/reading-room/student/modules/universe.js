@@ -133,6 +133,10 @@
  function item(r){
    return {key:r.id,kind:'planet',subject:r.subject,title:mapTitle(r),meta:nameOf(r)||cap(stateOf(r.id))||'Explore',target:{planet:r.id,from:''},record:r}
  }
+ // Keep the catalogue preference intact when a reader leaves the novel shelf.
+ function novelList(){
+  return state.group==='Novel Studies'||(matched.length>0&&matched.every(r=>r.kind==='Novel'));
+ }
  function select(){
    const words=fold(state.q).split(/\s+/g).filter(Boolean);
    matched=index.filter(r=>pass(state.subject,r.subject)&&pass(state.group,r.group)&&pass(state.kind,r.kind)
@@ -146,7 +150,7 @@
     const q=fold(state.q),score=x=>x.key.toLowerCase()===q?0:fold(x.title)===q?1:fold(x.title).startsWith(q)?2:fold(x.title).includes(q)?3:4;
     worlds.sort((a,b)=>score(a)-score(b));
    }
-   size=state.mode==='list'?32:8;
+   size=novelList()||state.mode==='list'?32:8;
    if(state.planet&&active){
     const i=worlds.findIndex(w=>w.record===active);
     if(i>=0)state.page=String(1+Math.floor(i/size));
@@ -229,15 +233,16 @@
  function render(focus=false){
   active=all.get(state.planet);
   if(active)discover(active.id);
-  const {total,page}=select(),list=state.mode==='list',empty=!shown.length;
+  const {total,page}=select(),booksOnly=novelList(),list=booksOnly||state.mode==='list',empty=!shown.length;
   const flt=F.slice(1).filter(k=>state[k]).length;
   $('filterCount').textContent=flt?String(flt):'';
   for(const k of F)$(k).value=state[k];
   if($('search').value.trim()!==state.q)$('search').value=state.q;
   $('clear').hidden=!(state.q||state.subject||state.group||flt||state.planet);
-  for(const k of ['galaxy','list'])$(k).setAttribute('aria-pressed',String(k===state.mode));
+  $('galaxy').parentElement.hidden=booksOnly;
+  for(const k of ['galaxy','list'])$(k).setAttribute('aria-pressed',String(k===(list?'list':'galaxy')));
   $('space').hidden=list||empty;$('rows').hidden=!list||empty;$('empty').hidden=!empty;
-  $('results').textContent=(stage==='subject'?plural(worlds.length,'system')+' · ':'')+plural(matched.length,'world');
+  $('results').textContent=booksOnly?plural(matched.length,'result'):(stage==='subject'?plural(worlds.length,'system')+' · ':'')+plural(matched.length,'world');
   document.title=((active&&mapTitle(active))||state.subject||'Module Multiverse')+' | Seminar Schools';
   breadcrumb();
   $('bodies').replaceChildren();$('rows').replaceChildren();
@@ -262,6 +267,10 @@
   return a
  }
  function guide(info){
+  if(novelList()){
+   info.append(el('h2','','Novel studies'),el('p','','Choose a title to see its seminars and printable workbooks.'),link('/modules/novels/','Novel studies','lead'));
+   return;
+  }
   const art=el('div','illustration');art.setAttribute('role','img');art.setAttribute('aria-label','The Rainbow Spirit rises from the pages behind a sailing ship.');
   const msg=state.mode==='galaxy'?'“See those stars? A moment ago, they were full stops.”':'“I folded the sky between the lines. Switch to Galaxy to see it.”';
   info.append(art,el('div','speech',msg),el('div','caption','The Rainbow Spirit'));
