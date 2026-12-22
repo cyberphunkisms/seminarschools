@@ -812,7 +812,7 @@
     const options = key === 'kind'
       ? [{ value: 'all', label: TEXT.allListings, group: '' }, ...axis.options]
       : axis.options;
-    return options;
+    return options.filter(option => optionIsSelected(key, option.value) || optionCount(key, option.value) > 0);
   }
 
   function axisSelectionCount(key) {
@@ -822,6 +822,7 @@
 
   function renderOption(key, option, count, inputType = 'checkbox') {
     const checked = optionIsSelected(key, option.value);
+    if (count === 0 && !checked) return '';
     const name = key === 'date' ? 'pmd-date' : `pmd-${key}`;
     const id = `pmd-${key}-${option.value}`.replace(/[^a-zA-Z0-9_-]/g, '-');
     return `<label class="pmd-option" for="${escapeHtml(id)}"><input id="${escapeHtml(id)}" type="${inputType}" name="${escapeHtml(name)}" value="${escapeHtml(option.value)}" data-axis="${escapeHtml(key)}" data-value="${escapeHtml(option.value)}"${checked ? ' checked' : ''}><span>${escapeHtml(option.label)}</span><span class="pmd-option-count" aria-label="${escapeHtml(TEXT.countLabel(count))}">${count.toLocaleString(UI_LOCALE)}</span></label>`;
