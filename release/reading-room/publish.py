@@ -6,7 +6,7 @@ import illustrations
 
 HERE=Path(__file__).resolve().parent
 PREVIOUS='seminar-schools-illustrated-readers-2026-12-21'
-ID='seminar-schools-two-novels-panels-2026-12-22'
+ID='seminar-schools-invitations-2026-12-22'
 BASE='seminar-schools-rainbow-novels-2026-12-21'
 def read(path):return json.loads(path.read_text())
 def dump(data):return json.dumps(data,ensure_ascii=False,separators=(',',':'))
@@ -20,7 +20,7 @@ def publish(path):
   return f
  manifest=root/'site-release.json'
  info=read(manifest)
- assert info['release_id'] in (BASE,PREVIOUS,ID,'seminar-schools-two-novels-stories-2026-12-22','seminar-schools-english-first-readers-2026-12-22')
+ assert info['release_id'] in (BASE,PREVIOUS,ID,'seminar-schools-two-novels-panels-2026-12-22','seminar-schools-collective-novels-2026-12-22','seminar-schools-two-novels-stories-2026-12-22','seminar-schools-english-first-readers-2026-12-22')
  registry=target('modules/directory.json')
  catalogue=read(registry)
  delta=read(HERE/'directory.json')
@@ -107,10 +107,26 @@ def publish(path):
   for course in info['novel_studies']['courses']:
    for directory in [room/'pdf',room/'pdf/legacy']:
     with (directory/(b+'-'+course+'.pdf')).open('rb') as f:assert f.read(5)==b'%PDF-'
+ # Preserve the historical course files above. The shared books and the new
+ # handouts are generated only after validating those original PDFs.
+ study=HERE/'study'
+ paper=room/'workshop'/'print'
+ assert not paper.is_symlink() and not paper.parent.is_symlink()
+ paper.mkdir(exist_ok=True)
+ def run(script,*args):
+  subprocess.run([sys.executable,'-B',str(study/script),*map(str,args)],check=True)
+ run('reader.py',room)
+ run('handouts.py',room,study/'invitations.json',paper)
+ run('verify_handouts.py',study/'invitations.json',paper)
+ run('collective.py','--source',room,'--builder',HERE/'studies.py','--order',study/'order.json','--inquiry',study/'inquiry.json','--out',paper)
+ names={b+'-'+prefix+c+'.pdf' for b in 'kp' for prefix in ('','invite-') for c in [*info['novel_studies']['courses'],'complete']}
+ assert len(names)==40 and names=={item.name for item in paper.glob('*.pdf')}
+ for name in names:
+  with target('modules/novels/workshop/print/'+name).open('rb') as file:assert file.read(5)==b'%PDF-'
  for path in changed:
   info['asset_digests'][str(path.relative_to(root))]=hashlib.sha256(path.read_bytes()).hexdigest()
- info['novel_studies'].update(readings=100,seminars=64,legacy_readings=36,course_questions=900,illustrations=79,media_inquiries=14,student_pdfs=54,qr_destinations=1692,worksheet_question_additions=176,optional_scenes=64,student_worksheet_supplements=4,comparison_images=len(frames["art"]),art_workbooks=2)
- info.update(release_id=ID,predecessor_release_id=PREVIOUS,generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),note='Life of Pi and Klara and the Sun. Illustrated seminars, course books, fillable worksheets and art workbooks.')
+ info['novel_studies'].update(readings=100,seminars=64,legacy_readings=36,course_questions=900,illustrations=79,media_inquiries=14,student_pdfs=54,qr_destinations=1692,worksheet_question_additions=176,optional_scenes=64,student_worksheet_supplements=4,comparison_images=len(frames["art"]),art_workbooks=2,collective_workbooks=2,course_sections=18,collective_prompts=880,independent_inquiries=88,invitations=20,invitation_questions=20,essay_workshops=2)
+ info.update(release_id=ID,predecessor_release_id=PREVIOUS,generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),note='Life of Pi and Klara and the Sun. Pre-reading invitations, nine course sections per novel, collective workbooks, essay workshops and prior editions.')
  commit=os.environ.get('COMMIT_REF','')
  if re.fullmatch('[0-9a-f]{40}',commit):info['commit']=commit
  manifest.write_text(json.dumps(info,ensure_ascii=False,sort_keys=True,indent=2)+'\n')

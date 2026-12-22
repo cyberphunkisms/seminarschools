@@ -53,6 +53,10 @@ a:focus-visible{outline:3px solid #0e6567;outline-offset:5px}
  #hall .intro{margin:.7rem 0 1.4rem}
  #return a:last-child{margin-left:0}
 }
+#books li{flex-direction:column}#books li>a:first-child{flex:1}
+#books a.openBook{display:inline-flex;align-self:flex-start;color:var(--tone);font-size:.94rem;font-weight:bold;margin-top:.85rem;padding:.55rem .8rem;box-shadow:2px 2px var(--tone);border:1.5px solid;width:auto;border-radius:3px}
+#books a.openBook:hover,#books a.openBook:focus-visible{color:white;background:var(--tone)}
+@media(max-width:760px){#books a.openBook{margin-left:calc(28% + .6rem)}}
 </style>
 </head>
 <body>
@@ -62,8 +66,8 @@ a:focus-visible{outline:3px solid #0e6567;outline-offset:5px}
 <h1>Novel <em>studies</em></h1>
 <p class="intro">Choose a book to find a seminar for the chapter you’re reading. You can write in your browser or print a workbook, whichever suits your class.</p>
 <ul id="books">
-<li><a href="klara-and-the-sun/"><img alt="" src="art/k00.jpg"><small>Kazuo Ishiguro · 2021</small><h2>Klara and the Sun</h2><p>If the girl in an old shop photograph could read your caption, which word would she cross out?</p><strong>Table of contents <span aria-hidden="true">→</span></strong></a></li>
-<li><a href="life-of-pi/"><img alt="" src="art/k02.jpg"><small>Yann Martel · 2001</small><h2>Life of Pi</h2><p>How would you describe the warmth of the first sunlight to someone who slept through it?</p><strong>Table of contents <span aria-hidden="true">→</span></strong></a></li>
+<li><a href="klara-and-the-sun/"><img alt="" src="art/k00.jpg"><small>Kazuo Ishiguro · 2021</small><h2>Klara and the Sun</h2><p>If the girl in an old shop photograph could read your caption, which word would she cross out?</p><strong>Table of contents <span aria-hidden="true">→</span></strong></a><a class="openBook" href="klara-and-the-sun/?invite=1">Before you read</a></li>
+<li><a href="life-of-pi/"><img alt="" src="art/k02.jpg"><small>Yann Martel · 2001</small><h2>Life of Pi</h2><p>How would you describe the warmth of the first sunlight to someone who slept through it?</p><strong>Table of contents <span aria-hidden="true">→</span></strong></a><a class="openBook" href="life-of-pi/?invite=1">Before you read</a></li>
 <li><a href="frankenstein/"><img alt="" src="art/f00.jpg"><small>Mary Shelley · 1818 &amp; 1831</small><h2>Frankenstein</h2><p>By the time Walton’s sister hears the Creature’s story, how many people have had a chance to change it?</p><strong>Table of contents <span aria-hidden="true">→</span></strong></a></li>
 </ul>
 </main>

@@ -1,0 +1,66 @@
+/* One shared reading. Choice and the section for printing are independent. */
+.frontCourse{display:flex;align-items:center;gap:1.5rem;justify-content:space-between;padding:1.18rem 0;border-bottom:1.8px solid var(--ink)}
+.frontCourse p{max-width:51ch;margin:.28em 0 0;line-height:1.47;font-size:1rem}
+.frontCourse .tiny{font:700 .78rem var(--s);text-transform:uppercase;letter-spacing:.07em;color:var(--accent)}
+.frontCourse .tools{margin:0;min-width:0;gap:.75rem;justify-content:flex-end}
+.frontCourse .tools select,.folio .tools select{border-color:var(--ink)}
+.frontCourse .tools .plain{font-size:.91rem}
+.frontCourse+.firstComic{margin-top:1.65rem}
+a[data-paper]{text-decoration:none!important;box-shadow:2px 2px 0 var(--ink);padding:.62em 1em}
+a[data-paper]:is(:hover,:focus-visible){background:var(--glow);color:var(--ink)}
+.oldEdition[hidden],button[hidden],a[hidden]{display:none!important}
+[data-tone="1"]{--hue:#ac3434}[data-tone="2"]{--hue:#b3541e}[data-tone="3"]{--hue:#aa770e}[data-tone="4"]{--hue:#3e7058}[data-tone="5"]{--hue:#166784}[data-tone="6"]{--hue:#535095}[data-tone="7"]{--hue:#803c76}
+.pageLine,.railTop,.railLinks,.questionActions,.stepRow,.oldTools{display:flex;flex-wrap:wrap;align-items:center;gap:.55em 1.05em}
+.pageLine,.railTop,.railLinks,.qcode,.snip,.stepName,.backQuestion button{font:700 .87rem/1.35 var(--s)}
+.pageLine,.railTop,.railLinks{justify-content:space-between}
+.pageLine{margin:0 0 .36rem;color:var(--muted)}
+.pageLine button,.qjump,.backQuestion button{min-height:38px;color:var(--accent);display:inline-flex;gap:.4em;align-items:center}
+#rankNav{scroll-margin-top:1rem;border-top:1.8px solid var(--ink);padding-top:.8rem}
+.railTop{margin-bottom:.69rem}
+.railTop strong,.stepName{border-left:7px solid var(--hue);padding-left:.52em}
+.railTop strong{font-size:1.07rem}
+.rainRail{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin-bottom:8px}
+.railPin{background:var(--white);color:var(--ink);border-radius:3px;min-height:44px;font:700 1.05rem var(--s);border:1.5px solid var(--ink);border-top:5px solid var(--hue);position:relative;padding:0 0 3px;box-shadow:1.5px 2px var(--ink)}
+.railPin span{position:absolute;width:6px;height:6px;left:calc(50% - 3px);bottom:3px;background:currentColor;border-radius:100%}
+.railPin:hover{background:var(--glow);color:var(--ink)}
+.railPin[aria-pressed=true]{background:var(--ink);color:var(--white);box-shadow:none;transform:translate(1px,2px)}
+.railLinks{border-bottom:1px solid var(--border);padding-bottom:.13em;gap:.3em 1em}
+#coreAsk{scroll-margin:1rem}
+.english .questionActions{align-items:center;gap:.2rem 1rem;margin-bottom:.74rem}
+.english .questionActions details,.english .questionActions details[open]{margin:0;padding:0;border:0;max-width:100%;background:transparent}
+.english .questionActions details[open]{flex:1 0 100%;width:100%}
+.english .questionActions summary{font-size:.95rem;text-transform:none;min-height:42px;line-height:1.35;padding:.6em 0!important;letter-spacing:0}
+#range summary{color:var(--accent)}
+#questionSupport,.gather{font:400 .98rem/1.5 var(--s);padding:.85rem .9rem;margin-bottom:.5rem;background:var(--white);border:1.6px solid var(--ink);box-shadow:2px 3px var(--ink);color:var(--ink)}
+.gather p,#questionSupport p{margin:.15em 0 .7em;font:400 1rem/1.47 var(--s);color:var(--muted)}
+.stepName{font:700 .85rem/1.4 var(--s)!important;margin:1.36rem 0 .52rem!important;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+.stepRow{gap:.12rem;display:block;border-top:1px solid var(--border);padding:.38em .6em .1em}
+.stepRow.now{background:#fff0cc;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.stepRow>button{display:grid;grid-template-columns:1.95em minmax(0,1fr);width:100%;text-align:left;align-items:start;line-height:1.45;padding:.45rem 0}
+.stepRow .num{font:700 1.1em var(--h);color:var(--accent)}
+.stepRow .words,.stepRow .qcode{display:block;overflow-wrap:anywhere}
+.stepRow .qcode{color:var(--accent);margin:0 0 .28rem}
+.stepRow .snip{margin-left:2.15em}
+.gather .outline{margin-top:1rem}
+.snip,.customArea label{display:inline-flex;align-items:center;gap:.5em;cursor:pointer;min-height:40px}
+.snip input,.customArea input{height:18px;width:18px;flex:none;margin:0}
+.backQuestion{border-left:4px solid var(--accent);padding:0 .2rem 0 1rem;margin:1.5rem 0}
+.backQuestion p{font:1.13rem/1.4 var(--h);margin:0}
+.printMenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.printMenu section,.customArea{padding:1.1rem;border:1.5px solid var(--ink);border-radius:3px;box-shadow:2px 3px var(--ink)}
+.printMenu section{display:flex;flex-direction:column;align-items:flex-start}
+.printMenu p,.customArea p,.customArea label{font:400 .96rem/1.44 var(--s)}
+.printMenu section a{margin-top:auto}
+.printMenu h3,.customArea h3{margin:0;font:1.36rem/1.17 var(--h)}
+.customArea{margin:1.15rem 0;background:#fbf2dd}
+#pickedList{max-height:215px;overflow-y:auto}
+.chosenTitle{font-weight:700;margin:.9em 0 .32em}
+.customArea label{display:flex;border-top:1px solid var(--border)}
+.customArea .flex{gap:.45em .8em}
+.oldTools{margin:1rem 0}
+.quiet .railPin,.quiet .printMenu section,.quiet .customArea,.quiet .gather{box-shadow:none;transform:none}
+@media(max-width:960px){.frontCourse{display:block}.frontCourse .tools{justify-content:flex-start;margin-top:.55rem}.frontCourse .tools label{margin:0}.frontCourse p{max-width:none}}
+@media(max-width:580px){.rainRail{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.frontCourse .tools{gap:.45em .8em}.tools.orderTools label>span{display:inline}.frontCourse p{font-size:.94rem}.frontCourse .tools select{padding-inline:.46em}.printMenu{grid-template-columns:1fr}.printMenu section,.customArea{padding:.85rem}.stepRow{padding:.35em .36em}#questionSupport,.gather{padding:.65rem}.railLinks{justify-content:flex-start}.pageLine{font-size:.8rem}.frontCourse{padding:.92em 0}#rankNav{padding-top:.66rem}.questionActions{font-size:1rem}}
+@media print{.railLinks,.pageLine,.frontCourse,.questionActions,.rainRail,.backQuestion button,.oldTools,.snip{display:none!important}}
+.rainRail .railPin{display:grid;place-items:center;text-align:center}
+#drawer .printMenu a{max-width:100%;overflow-wrap:anywhere}
