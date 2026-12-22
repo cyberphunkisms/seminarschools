@@ -57,9 +57,11 @@ def course_url(b,mode,k,code):
  parts.append('c='+('ENG4U' if code=='complete' else code))
  if code=='complete' and k:parts.append('all=1')
  return home+'?'+'&'.join(parts)
+def simple(b):
+ return 'seminarschools.com/'+{'p':'lifeofpi','k':'klara'}[b]
 def workshop_url(b,edition,view):
  assert view in ('invite','essay')
- return course_url(b,'main',None,edition).replace('?c=',f'?{view}=1&c=')
+ return 'https://'+simple(b)+'/'+('essay/' if view=='essay' else '')+('' if edition=='complete' else edition.lower()+'/')
 def handout_url(b,edition):
  return f'https://seminarschools.com/modules/novels/workshop/print/{b}-invite-{edition}.pdf'
 module_url='https://seminarschools.com/modules/'
@@ -135,7 +137,7 @@ class Shared(s.Book):
   self.chip(404,662,164,22,'Essay workshop  /  p. '+str(self.essay_start),'essay1')
   invite=workshop_url(self.b,self.edition,'invite')
   self.hline(718,w=440)
-  self.block(44,729,invite[8:],397,'B',9.3,s.ac,maxrows=1)
+  self.block(44,729,simple(self.b),397,'B',9.3,s.ac,maxrows=1)
   self.c.linkURL(invite,at(42,724,396,23))
   self.block(44,748,'Online reading ledger',180,'B',9.1,s.ac)
   self.c.linkURL(self.home,at(42,748,150,17))
@@ -231,7 +233,7 @@ class Shared(s.Book):
   u=self.url(r['id']);self.hline(690,w=444)
   self.block(44,700,tip or 'Scan for the reading or continue on paper.',437,'B',10,s.ac,maxrows=2)
   if curriculum_link:self.c.linkURL(self.ex['url'],at(44,697,439,29))
-  self.block(44,731,u[8:],380,'D',8.9,s.mid,maxrows=1)
+  self.block(44,731,simple(self.b)+("/reading/" if self.mode=="main" else "/close/")+str(self.idx),380,'D',8.9,s.mid,maxrows=1)
   self.c.linkURL(u,at(44,728,370,19))
   self.block(421,731,'Contents',49,'B',8.9,s.ac)
   self.go('shortIndex' if self.mode=='earlier' else tocpart(self.b,self.idx),418,728,49,19,'Contents')
@@ -345,7 +347,7 @@ class Shared(s.Book):
   self.chip(44,699,112,23,'Reading ledger','front1')
   self.chip(166,699,114,23,'My first note','cover')
   self.chip(290,699,187,23,essay_steps[2-i],'essay'+str(3-i))
-  self.block(44,733,u[8:],433,'B',9.5,s.ac,maxrows=1)
+  self.block(44,733,simple(self.b)+"/essay",433,'B',9.5,s.ac,maxrows=1)
   self.c.linkURL(u,at(42,729,443,22))
   self.quick(u)
  def essay(self,i):
@@ -466,6 +468,7 @@ def verify(b,code,src):
    assert not re.search(r'better story|replacement|second account',title[1],re.I),title
   for ix,(stage,mode,i,r) in enumerate(sequences):
    page=f[ix];txt=page.get_text();norm=normalized(txt)
+   assert not re.search(r"seminarschools[.]com/[^\s]*[?&=]",txt),(src,ix)
    uris=[x.get('uri') for x in page.get_links() if 'uri' in x]
    goto=[int(x['page'])-1 if isinstance(x['page'],str) else x.get('page') for x in page.get_links() if 'page' in x]
    internal+=len(goto)

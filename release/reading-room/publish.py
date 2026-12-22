@@ -6,10 +6,30 @@ import illustrations
 
 HERE=Path(__file__).resolve().parent
 PREVIOUS='seminar-schools-illustrated-readers-2026-12-21'
-ID='seminar-schools-invitations-2026-12-22'
+ID='seminar-schools-invitation-art-2026-12-22'
 BASE='seminar-schools-rainbow-novels-2026-12-21'
 def read(path):return json.loads(path.read_text())
 def dump(data):return json.dumps(data,ensure_ascii=False,separators=(',',':'))
+def invitation_routes(target,room,units,courses):
+ def write(prefix,body):
+  path=target(prefix+'/index.html')
+  path.parent.mkdir(exist_ok=True,parents=True)
+  if path.exists() and '<!-- novel invitation -->' not in path.read_text():raise ValueError('Unexpected page at '+prefix)
+  path.write_text(body.replace('<head>','<head><!-- novel invitation -->',1))
+ shelf=(room/'index.html').read_text().replace('<head>','<head><base href="/modules/novels/">').replace('href="#hall"','href="/modules/novelstudy/#hall"')
+ write('modules/novelstudy',shelf)
+ for key,book,short in [('p','life-of-pi','lifeofpi'),('k','klara-and-the-sun','klara')]:
+  html=(room/book/'index.html').read_text().replace('<head>','<head><base href="/modules/novels/'+book+'/">')
+  assert '../workshop/studio.js' in html
+  def page(prefix):
+   write(prefix,html.replace('href="#main"','href="/'+prefix+'/#main"'))
+  page('modules/novelstudy/'+book)
+  for part in ('','start/','essay/'):
+   for course in ['',*courses]:
+    page((short+'/'+part+course.lower()).rstrip('/'))
+  for mode,count in [('reading',sum(n[0]==key for n in units)),('close',12)]:
+   for index in range(1,count+1):page(short+'/'+mode+'/'+str(index))
+
 def publish(path):
  root=Path(path).resolve(strict=True)
  changed=set()
@@ -20,7 +40,7 @@ def publish(path):
   return f
  manifest=root/'site-release.json'
  info=read(manifest)
- assert info['release_id'] in (BASE,PREVIOUS,ID,'seminar-schools-two-novels-panels-2026-12-22','seminar-schools-collective-novels-2026-12-22','seminar-schools-two-novels-stories-2026-12-22','seminar-schools-english-first-readers-2026-12-22')
+ assert info['release_id'] in (BASE,PREVIOUS,ID,'seminar-schools-invitations-2026-12-22','seminar-schools-two-novels-panels-2026-12-22','seminar-schools-collective-novels-2026-12-22','seminar-schools-two-novels-stories-2026-12-22','seminar-schools-english-first-readers-2026-12-22')
  registry=target('modules/directory.json')
  catalogue=read(registry)
  delta=read(HERE/'directory.json')
@@ -123,6 +143,7 @@ def publish(path):
  assert len(names)==40 and names=={item.name for item in paper.glob('*.pdf')}
  for name in names:
   with target('modules/novels/workshop/print/'+name).open('rb') as file:assert file.read(5)==b'%PDF-'
+ invitation_routes(target,room,units,info['novel_studies']['courses'])
  for path in changed:
   info['asset_digests'][str(path.relative_to(root))]=hashlib.sha256(path.read_bytes()).hexdigest()
  info['novel_studies'].update(readings=100,seminars=64,legacy_readings=36,course_questions=900,illustrations=79,media_inquiries=14,student_pdfs=54,qr_destinations=1692,worksheet_question_additions=176,optional_scenes=64,student_worksheet_supplements=4,comparison_images=len(frames["art"]),art_workbooks=2,collective_workbooks=2,course_sections=18,collective_prompts=880,independent_inquiries=88,invitations=20,invitation_questions=20,essay_workshops=2)

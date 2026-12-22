@@ -5,6 +5,7 @@ python -B handouts.py SOURCE_NOVELS_DIR JSON_PATH OUTPUT_DIR
 from pathlib import Path
 import functools
 import io
+import hashlib
 import json
 import os
 import re
@@ -59,6 +60,14 @@ def lines(words, width, font, size):
         if line:
             check(stringWidth(line, font, size) <= width, ('Unbreakable text', line))
             result.append(line)
+    # Keep a closing phrase together when left alone on a new line.
+    if len(result) > 1 and stringWidth(result[-1],font,size) < .26*width:
+        while stringWidth(result[-1],font,size) < .32*width:
+            previous, _, word = result[-2].rpartition(' ')
+            last = word+' '+result[-1]
+            if stringWidth(previous,font,size) < .52*width or stringWidth(last,font,size)>width:
+                break
+            result[-2:] = [previous, last]
     return result
 
 @functools.lru_cache(maxsize=128)
@@ -80,9 +89,10 @@ class Invitation:
         self.all = code == 'complete'
         self.edition = 'All levels' if self.all else code
         self.course = 'ENG4U' if self.all else code
-        self.base = MODULES + 'novels/' + self.slug + '/'
-        self.home = self.invite(self.course) + ('&all=1' if self.all else '')
-        self.read = self.base + '?lesson=' + first + '&c=' + self.course
+        self.site = 'seminarschools.com/' + ('lifeofpi' if b=='p' else 'klara')
+        self.base = 'https://' + self.site + '/'
+        self.home = self.base if self.all else self.invite(code)
+        self.read = self.base+'start/'+('' if self.all else code.lower()+'/')
         self.out = dst / (b + '-invite-' + code + '.pdf')
         self.c = Canvas(str(self.out), pagesize=(612,792), invariant=1,
                         pageCompression=1, pdfVersion=(1,7), lang='en-CA')
@@ -102,7 +112,7 @@ class Invitation:
         self.total = 3 if self.all else 2
 
     def invite(self, code):
-        return self.base + '?invite=1&c=' + code
+        return self.base+code.lower()+'/'
 
     def tag(self, role='P', alt=None):
         if role == 'Artifact':
@@ -165,15 +175,15 @@ class Invitation:
         self.c.roundRect(x,792-y-h,w,h,rad,fill=1,stroke=1)
         self.end()
 
-    def balloon(self,y,h):
-        self.panel(44,y,524,h,self.pale,15,0)
+    def balloon(self,x,y,w,h):
+        self.panel(x,y,w,h,self.pale,12,0)
         self.tag('Artifact')
         base=792-y-h
         self.c.setStrokeColor(HexColor(INK))
         self.c.setLineWidth(1.25)
         self.c.setFillColor(HexColor(self.pale))
         p=self.c.beginPath()
-        p.moveTo(84,base+.6);p.lineTo(74,base-10);p.lineTo(100,base+.6)
+        p.moveTo(x+29,base+.6);p.lineTo(x+22,base-8);p.lineTo(x+44,base+.6)
         self.c.drawPath(p,fill=1,stroke=1)
         self.end()
 
@@ -192,10 +202,10 @@ class Invitation:
         self.c.addOutlineEntry(label,key)
 
     def qr(self,url,x,y,caption):
-        side=44
+        side=36
         n,path=qr_path(url)
         self.rect(x-6,y-6,side+12,side+12,PAPER)
-        self.tag('Figure',caption + '. ' + url)
+        self.tag('Figure',caption)
         self.c.saveState()
         self.c.translate(x,792-y-side)
         self.c.scale(side/n,side/n)
@@ -204,9 +214,8 @@ class Invitation:
         self.c.restoreState()
         self.end()
 
-    def picture(self,x,y,w,h):
-        data=self.item
-        self.panel(x,y,w,h,self.pale,shadow=3)
+    def picture(self,x,y,w,h,data):
+        self.panel(x,y,w,h,PALE,shadow=2)
         self.tag('Artifact')
         c=self.c
         c.saveState()
@@ -227,24 +236,25 @@ class Invitation:
         c.restoreState()
         self.end()
         self.tag('Figure',data['alt'])
-        c.drawImage(str(self.art / data['image']),x+4,792-y-h+4,w-8,h-8,
+        c.drawImage(str(self.art / (data.get('image') or data['file'])),x+4,792-y-h+4,w-8,h-8,
                     preserveAspectRatio=True,anchor='c')
         self.end()
         self.link(data['url'],x,y,w,h)
 
     def footer(self,invite=True):
         if invite:
-            self.line(697,w=443)
-            self.block(44,706,'Open the invitation and try any level',405,'B',11,self.ac,limit=1)
-            self.block(44,727,self.home[8:],425,'D',9,SLATE,limit=1)
-            self.link(self.home,44,702,425,40)
-            self.qr(self.home,514,702,'Open the invitation')
-            self.link(self.home,507,695,58,58)
-            self.block(481,725,str(self.page)+' / '+str(self.total),41,'B',10,INK,align='right',role='Artifact')
+            self.line(696,w=464)
+            self.block(44,704,self.site,384,'B',12,self.ac,limit=1)
+            self.block(44,723,self.book+'   /   '+self.edition,390,'D',9.3,SLATE,limit=1)
+            self.link(self.home,44,700,400,42)
+            self.qr(self.home,520,702,self.book+' · '+self.edition)
+            self.link(self.home,513,695,54,54)
+            self.block(494,715,str(self.page)+' / '+str(self.total),42,'B',9.4,INK,align='right',role='Artifact')
         else:
-            self.line(731)
-            self.block(44,740,'SEMINAR SCHOOLS     /     '+self.edition.upper(),300,'B',9,self.ac,role='Artifact')
-            self.block(568,738,str(self.page)+' / '+str(self.total),44,'B',10,INK,align='right',role='Artifact')
+            self.line(730)
+            self.block(44,736,self.site,310,'B',10,self.ac,role='Artifact',limit=1)
+            self.link(self.home,44,732,328,20)
+            self.block(568,736,self.edition.upper()+'   /   '+str(self.page)+' OF '+str(self.total),172,'B',9.4,SLATE,align='right',role='Artifact')
         self.parents.extend([self.page-1,A(self.marked)])
         self.marked=[]
         self.c.showPage()
@@ -256,95 +266,103 @@ class Invitation:
 
     def opening(self):
         f=self.item
+        pi=self.b=='p'
         self.mark('opening',f['title'])
-        self.strip('Seminar Schools    /    '+self.edition+'    /    Before you read',444)
+        self.strip('Seminar Schools    /    '+self.edition+'    /    Before you read',456)
         self.tag('Figure','Seminar Schools')
-        self.c.drawImage(self.seal,502,694,66,66,mask='auto')
+        self.c.drawImage(self.seal,515,708,53,53,mask='auto')
         self.end()
-        self.block(44,55,self.book,446,'H',40,role='H1',limit=1)
-        self.block(45,108,self.author+'    /    '+self.year,440,'S',13,self.ac,limit=1)
-        self.band(138)
-        width=195 if self.b=='p' else 288
-        self.picture(44,156,width,228)
-        x=44+width+22
-        w=568-x
-        y=self.block(x,153,f['title'],w,'SB',17.5,INK,role='H2',limit=2)
-        y=self.block(x,y+7,f['lead'],w,'S',11.9,INK,limit=8)
-        note=('If you prefer, let an imaginary traveller describe the morning.' if self.b=='p' else
-              'When you cross out a word, use a single line so you can still read it later.')
-        y=self.block(x,y+5,note,w,'D',10.7,SLATE,limit=3)
-        self.line(y+7,x,w,self.ac,.8)
-        y+=13
-        top=y
-        y=self.block(x,y,f['source'],w,'B',9.8,self.ac,limit=2)
-        y=self.block(x,y+2,f['credit'],w,'D',9.3,SLATE,limit=2)
-        self.link(f['url'],x,top,w,y-top+1)
+        self.block(44,52,self.book,282,'H',27,role='H1',limit=1)
+        self.block(498,66,self.author+'   ·   '+self.year,160,'S',10.6,self.ac,align='right',limit=1)
+        self.band(90)
+        w=152 if pi else 207
+        self.picture(44,106,w,174 if pi else 158,f)
+        top=286 if pi else 271
+        y=self.block(44,top,f['source'],w,'B',9.1,self.ac,limit=2)
+        y=self.block(44,y+1,f['credit'],w,'D',8.7,SLATE,limit=2)
+        self.link(f['url'],44,top,w,y-top)
         if f.get('recordUrl'):
-            y+=6
-            label='Wonderwerk Cave research record'
-            self.link(f['recordUrl'],x,y-1,stringWidth(label,'B',9.6),15)
-            y=self.block(x,y,label,w,'B',9.6,self.ac,limit=1)
-            self.line(y+1,x,stringWidth(label,'B',9.6),self.ac,.65)
-        check(y<=389,(self.b,'Artwork caption overflow',y))
-        task_lines=lines(f['task'],488,'SB',12.7)
-        check(len(task_lines)<=3,'Long first response prompt')
-        self.balloon(403,65)
-        self.block(62,403+(65-len(task_lines)*16.3)/2-1,f['task'],488,'SB',12.7,leading=16.3)
-        if self.all:
-            for i in range(4):
-                self.line(503+24*i)
-            self.block(44,596,'Which word would you keep?',524,'SB',14,self.ac,role='H2')
-            text=('Circle one word that would help your listener feel the morning. On the next page, choose a question that might make you change it.' if self.b=='p' else
-                  'Circle the word in your caption you would most like to ask the girl about. On the next page, choose a question that might change your caption.')
-            self.block(44,623,text,524,'D',11.9,INK,limit=3)
-            self.c.linkAbsolute('Choose a question','choices',annotation(44,592,524,88))
-        else:
-            for i in range(3):
-                self.line(498+22*i)
-            q=next(n for n in f['questions'] if n['code']==self.course)
-            level=q['rank']
-            self.rect(44,558,524,22,TINT[level])
-            self.rect(44,558,5,22,TONE[level])
-            self.block(55,562,str(level)+'   '+STEPS[level],285,'B',10.5,TONE[level],role='H2')
-            self.block(557,562,self.course+'    /    '+q['ref'],190,'B',10.5,INK,align='right')
-            self.link(q['url'],410,558,158,22)
-            bottom=self.block(44,588,q['text'],524,'D',12.1,INK,limit=3)
-            for y in [654,676]:
-                if y>bottom+13:
-                    self.line(y)
+            label='Wonderwerk Cave research'
+            y+=4
+            self.link(f['recordUrl'],44,y-1,w,15)
+            y=self.block(44,y,label,w,'B',9.2,self.ac,limit=1)
+        check(y<=351,(self.b,'Artwork caption overflow',y))
+        x=44+w+18
+        width=568-x
+        bottom=self.block(x,101,f['title'],width,'SB',15.7,INK,role='H2',limit=2)
+        bottom=self.block(x,bottom+5,f['lead'],width,'S',10.8,INK,leading=14.3,limit=6)
+        height=14.9*len(lines(f['task'],width-24,'SB',11.1))+15
+        self.balloon(x,bottom+10,width,height)
+        bottom=self.block(x+12,bottom+17,f['task'],width-24,'SB',11.1,leading=14.9,limit=5)+8
+        ruled=[y for y in [bottom+30,bottom+49,bottom+68,bottom+87] if y<=336]
+        for y in ruled:
+            self.line(y,x,width)
+        check(ruled,(self.b,'No room for first words',bottom))
+        # In print, moving a hand across a source or rereading aloud changes
+        # what a reader can see or hear before the comparison gallery.
+        y=self.block(44,351,f['change'],524,'D',10.8,INK,leading=13.6,limit=3)
+        self.line(y+7,44,524,self.ac,1)
+        label='How would you picture a god if you had to give one a body?' if pi else 'How would you caption these three paintings?'
+        y=self.block(44,y+13,label,524,'SB',13.8,self.ac,role='H2',limit=1)+8
+        self.gallery(y)
+
         self.footer()
+
+    def gallery(self,y):
+        p=self.item['plates']
+        col=166
+        starts=[44,223,402]
+        cap=9.3
+        credit=8.6
+        ask=10.5
+        info=[len(lines(a['title'],col,'B',cap))*11.6+len(lines(a['credit'],col,'D',credit))*10.4+3 for a in p]
+        bottom=max(info)
+        measure=max(len(lines(a['ask'],col,'D',ask))*13.1 for a in p)
+        h=min(156,678-y-bottom-measure-14)
+        check(h>=100,(self.b,'Comparison pictures too small',h))
+        for x,a in zip(starts,p):
+            self.picture(x,y,col,h,a)
+            t=y+h+6
+            t=self.block(x,t,a['title'],col,'B',cap,self.ac,leading=11.6,role='H3')
+            t=self.block(x,t+2,a['credit'],col,'D',credit,SLATE,leading=10.4)
+            self.link(a['url'],x,y+h+5,col,bottom)
+            qy=y+h+bottom+13
+            self.line(qy-3,x,col)
+            t=self.block(x,qy,a['ask'],col,'D',ask,leading=13.1)
+            check(t<688,(self.b,a['title'],'Gallery margin',t))
 
     def choices(self):
         self.mark('choices','Questions at every level')
         self.strip(self.book+'    /    All levels    /    Before you read')
-        self.block(44,60,'Which question would you like to try?',524,'H',24,role='H1',limit=1)
-        self.block(44,103,'Start anywhere and write your answer in your notebook. The numbers show the level of the question. Each course code links to its Ontario curriculum guide.',524,'D',11.4,SLATE,limit=2)
+        self.block(44,57,'Which question would you like to try?',524,'H',19.5,role='H1',limit=1)
+        self.block(44,90,'Choose a question you would like to discuss, then see whether the second question changes your answer. Each course code opens the Ontario curriculum guide.',524,'D',10.5,SLATE,leading=13.2,limit=2)
         questions=self.item['questions']
-        for tenths in range(119,104,-1):
+        w=437
+        for tenths in range(110,104,-1):
             fs=tenths/10
-            step=1.24*fs
-            heights=[max(34,step*len(lines(q['text'],405,'D',fs))) for q in questions]
-            gap=(566-sum(heights))/len(heights)
-            if gap>=7:
+            step=1.205*fs
+            heights=[max(31,step*(len(lines(q['text'],w,'D',fs))+len(lines(q['further'],w,'D',fs)))+2) for q in questions]
+            gap=(592-sum(heights))/len(heights)
+            if gap>=4.3:
                 break
-        check(gap>=7,'Question group needs more space')
-        y=148
+        check(gap>=4.3,('Question group needs more space',self.b,gap,heights))
+        y=126
         for q,h in zip(questions,heights):
             rank=q['rank']
             code=q['code']
             rh=h+gap
             self.line(y)
             self.rect(44,y+1,4,rh-2,TONE[rank])
-            self.rect(49,y+1,99,rh-2,TINT[rank])
-            self.block(54,y+(rh-28)/2,str(rank)+'  '+(STEPS[rank] if rank!=7 else 'Inquiry'),
-                       92,'B',9.3,TONE[rank],role='H2',limit=1)
-            self.block(54,y+(rh-28)/2+15,code+'   ·   '+q['ref'] if code!='own' else 'Your question',
-                       92,'B',9.7,INK,limit=1)
+            self.rect(49,y+1,76,rh-2,TINT[rank])
+            self.block(53,y+(rh-25)/2,STEPS[rank] if rank!=7 else 'Inquiry',
+                       69,'B',8.7,TONE[rank],role='H2',limit=1)
+            self.block(53,y+(rh-25)/2+13,code+'   ·   '+q['ref'] if code!='own' else 'Your question',
+                       66,'B',9.15,INK,limit=1)
             if q.get('url'):
-                self.link(q['url'],49,y+1,99,rh-2)
-            count=len(lines(q['text'],405,'D',fs))
-            self.block(158,y+(rh-step*count)/2-.3,q['text'],405,'D',fs,INK,leading=step)
-            self.link(self.invite(code) if code!='own' else self.home,154,y+1,413,rh-2)
+                self.link(q['url'],49,y+1,76,rh-2)
+            t=self.block(131,y+(rh-h)/2-.4,q['text'],w,'D',fs,INK,leading=step)
+            self.block(131,t+2,q['further'],w,'D',fs,self.ac,leading=step)
+            self.link(self.invite(code) if code!='own' else self.home,126,y+1,442,rh-2)
             y+=rh
         self.line(y)
         self.footer(invite=False)
@@ -352,39 +370,59 @@ class Invitation:
     def closing(self):
         f=self.item
         pi=self.b=='p'
-        title='What changes when you speak?' if pi else 'Which side of the window are you on?'
+        title='What changes when the sun is your listener?' if pi else 'Which side of the window are you on?'
         self.mark('making',title)
         self.strip(self.book+'    /    '+self.edition+'    /    Before you read')
-        self.block(44,60,title,524,'H',24,role='H1',limit=1)
-        self.block(44,104,f['make'],524,'S',12.1,INK,limit=3)
+        if self.all:
+            y=self.block(44,58,'Which words would you keep from your first answer?',524,'SB',15,self.ac,role='H2',limit=1)
+            y=self.block(44,y+5,f['rethink'],524,'D',11.1,INK,limit=3)
+            for i in range(4):
+                self.line(y+22+i*19)
+        else:
+            q=next(n for n in f['questions'] if n['code']==self.course)
+            level=q['rank']
+            self.rect(44,64,524,22,TINT[level])
+            self.rect(44,64,5,22,TONE[level])
+            self.block(55,68,STEPS[level],285,'B',10.2,TONE[level],role='H2')
+            self.block(557,68,self.course+'    /    '+q['ref'],190,'B',10.2,INK,align='right')
+            self.link(q['url'],410,64,158,22)
+            y=self.block(44,94,q['text'],524,'S',11,INK,leading=14.2,limit=3)
+            y=self.block(44,y+5,q['further'],524,'D',10.8,self.ac,leading=13.8,limit=3)
+            y=self.block(44,y+5,f['rethink'],524,'D',10.5,INK,leading=13,limit=3)
+            check(y<=191,(self.b,'First response overflow',y))
+            for t in [177,197]:
+                if t>y+12:
+                    self.line(t)
+        self.block(44,206,title,524,'H',19.5,role='H1',limit=1)
+        self.block(44,239,f['make'],524,'S',10.9,INK,leading=14,limit=3)
         for j,label in enumerate(('On the radio','Speaking to the sun') if pi else ('From the street','Inside the shop')):
             x=44+j*270
-            self.panel(x,170,253,139)
-            self.rect(x+.75,170.75,251.5,23,self.pale)
-            self.block(x+10,175,label,226,'B',10.6,self.ac,role='H2')
+            self.panel(x,292,253,119)
+            self.rect(x+.75,292.75,251.5,21,self.pale)
+            self.block(x+10,296,label,226,'B',10.3,self.ac,role='H2')
             if pi:
                 for k in range(4):
-                    self.line(222+k*23,x+12,229)
-        for j,(key,label) in enumerate((('easier','Try this first'),('harder','Try a harder question'))):
+                    self.line(336+k*20,x+12,229)
+        for j,(key,label) in enumerate((('easier','A place to begin'),('harder','A harder question'))):
             x=44+j*270
-            self.rect(x,333,253,120,TINT[1 if j==0 else 6])
-            self.rect(x,333,4,120,TONE[1 if j==0 else 6])
-            self.block(x+13,341,label,229,'SB',12.7,TONE[1 if j==0 else 6],role='H2')
-            self.block(x+13,367,f[key],228,'D',11.3,INK,limit=5)
-        self.block(44,470,'Save for your essay',524,'SB',15,self.ac,role='H2')
-        self.block(44,496,f['return'],524,'D',11.8,INK,limit=3)
-        self.line(570)
-        self.line(593)
-        self.block(44,607,'Where will you go next?',524,'H',19,INK,role='H2')
-        self.block(44,637,'Choose a link or scan its code to explore another module or begin the first seminar.',524,'D',11.1,SLATE,limit=1)
-        for j,(label,url,sub) in enumerate((('Find more modules',MODULES,'seminarschools.com/modules/'),
-                                          ('Start '+self.book,self.read,'First seminar   ·   '+self.course))):
+            self.rect(x,428,253,96,TINT[1 if j==0 else 6])
+            self.rect(x,428,4,96,TONE[1 if j==0 else 6])
+            self.block(x+12,434,label,229,'SB',11.5,TONE[1 if j==0 else 6],role='H2')
+            self.block(x+12,454,f[key],229,'D',10.6,INK,leading=12.9,limit=5)
+        self.block(44,537,'Save for your essay',524,'SB',13.8,self.ac,role='H2')
+        y=self.block(44,562,f['return'],524,'D',10.9,INK,leading=13.9,limit=4)
+        for t in [612,632]:
+            if t>y+10:
+                self.line(t)
+        self.block(44,642,'Where will you go next?',524,'H',16.6,INK,role='H2')
+        for j,(label,url,sub) in enumerate((('Start '+self.book,self.read,'First seminar   ·   '+self.edition),
+                                          ('Find more modules',MODULES,'Seminar Schools'))):
             x=44+j*270
-            self.panel(x,662,253,58,self.pale if j==0 else PAPER)
-            self.qr(url,x+201,669,label)
-            self.block(x+10,671,label,180,'SB',13.5,self.ac,role='H2',limit=1)
-            self.block(x+10,697,sub,179,'D',9.8,INK,limit=1)
-            self.link(url,x,662,253,58)
+            self.panel(x,673,253,50,self.pale if j==0 else PAPER)
+            self.qr(url,x+204,680,label)
+            self.block(x+10,679,label,180,'SB',11.9,self.ac,role='H2',limit=1)
+            self.block(x+10,699,sub,179,'D',9.7,INK,limit=1)
+            self.link(url,x,673,253,50)
         self.footer(invite=False)
 
     def run(self):
@@ -419,6 +457,13 @@ def build(source, data, output):
         check(sorted(q['rank']for q in questions)==[q['rank'] for q in questions],'Level order')
         check(set(q['rank']for q in questions)==set(range(1,8)),'Missing level')
         check(len(set(q['text'] for q in questions))==10,'Repeated question')
+        plates=info['plates']
+        expected=('p14','p02','p05') if b=='p' else ('k01','k14','k20')
+        check([a['file'] for a in plates]==['comparisons/'+n+'.jpg' for n in expected],'Artwork order')
+        for a in plates:
+            img=art/a['file']
+            check(not img.is_symlink() and hashlib.sha256(img.read_bytes()).hexdigest()==a['sha256'],'Artwork has changed')
+            check(a['alt'] and a['url'].startswith('https://') and a['rights'] in ('CC0','Public Domain'),'Source')
         for code in ['complete',*COURSES]:
             filename=output/(b+'-invite-'+code+'.pdf')
             check(not filename.is_symlink(),'Unexpected destination')

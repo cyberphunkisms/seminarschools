@@ -1,9 +1,32 @@
 // Invitations and essays share each course's existing opening notebook.
 const preReading=__INVITATIONS__,essayTexts=__ESSAYS__;
-const studyParams=()=>new URLSearchParams(local?location.hash.slice(1):location.search);
+const studyRoots={p:'lifeofpi',k:'klara'};
+function studyParams(){
+ const v=new URLSearchParams(local&&location.hash.startsWith('#b=')?location.hash.slice(1):location.search);
+ if(local||initial==='f')return v;
+ if(!document.querySelector('base')){
+  const base=document.createElement('base');
+  base.href='/modules/novels/'+slug[initial]+'/';
+  document.head.prepend(base);
+ }
+ const skip=document.querySelector('a.skip');
+ if(skip)skip.href=location.pathname+location.search+'#main';
+ const [rootName,part,level]=location.pathname.split('/').filter(Boolean);
+ const short=rootName===studyRoots[initial];
+ if(!short&&!(rootName==='modules'&&part==='novelstudy'&&level===slug[initial]))return v;
+ const pathCourse=short&&(level||part||'').toUpperCase();
+ if(!v.has('c')&&valid(D.courses,pathCourse))v.set('c',pathCourse);
+ if(['lesson','s','invite','essay'].some(k=>v.has(k)))return v;
+ if(short&&part==='start')v.set('lesson',list(initial)[0]);
+ else if(short&&part==='reading')v.set('lesson',list(initial)[Number(level)-1]);
+ else if(short&&part==='close')v.set('s',level);
+ else v.set(short&&part==='essay'?'essay':'invite','1');
+ return v;
+}
 const studyView=()=>book==='f'||id?'':studyParams().get('invite')==='1'?'invite':studyParams().get('essay')==='1'?'essay':'';
 const moduleShelf=()=>link('https://seminarschools.com/modules/','Find more modules '+icon('arrow',15),'plain withicon');
 function studyURL(view,c=course){
+ if(!local&&view&&studyRoots[book])return '/'+studyRoots[book]+'/'+(view==='essay'?'essay/':'')+c.toLowerCase()+'/';
  const p=new URLSearchParams();if(local)p.set('b',book);if(view)p.set(view,'1');p.set('c',c);return bookURL(book,p)
 }
 const studyLink=(view,label,cls='plain withicon')=>'<a data-study="'+view+'" class="'+cls+'" href="'+esc(studyURL(view))+'">'+label+'</a>';
@@ -14,7 +37,7 @@ function enterStudy(view,c=course){
 }
 function invitePaper(c){
  const name=book+'-invite-'+c+'.pdf',src=window.collectivePDF?window.collectivePDF(name):'../workshop/print/'+name;
- return '<a class="withicon '+(c==='complete'?'plain':'outline')+'" data-invite-paper="'+c+'" href="'+esc(src)+'" download="'+slug[book]+'-before-reading-'+c+'.pdf">'+icon('down',15)+(c==='complete'?'All levels PDF':c+' pre-reading PDF')+'</a>'
+ return '<a class="withicon '+(c==='complete'?'plain':'outline')+'" data-invite-paper="'+c+'" href="'+esc(src)+'" download="'+slug[book]+'-before-reading-'+c+'.pdf">'+icon('down',15)+(c==='complete'?'All levels PDF':c+' PDF')+'</a>'
 }
 const paperChoices=()=>invitePaper(course)+invitePaper('complete');
 function invitationHome(){
@@ -39,7 +62,7 @@ function introQuestion(code){
  const region=$('#starterReply');
  for(const bt of $$('[data-start]'))bt.setAttribute('aria-pressed',String(bt.dataset.start===item.code));
  region.innerHTML='<p class="ticket">'+steps[item.rank]+' · '+(item.code==='own'?'Open inquiry':item.code)+(item.code===course?' · Suggested':'')+'</p><h3 id="inviteQuestion" tabindex="-1">'+esc(item.text)+'</h3>'+field('pre'+item.code,item.code==='own'?'My question and how I could test it':'My response',3)+
- '<div class="flex">'+(item.url?link(item.url,esc(item.code+' · '+item.ref)):'')+(item.code===course?'':'<button type="button" data-suggest>Return to '+course+'</button>')+'</div>';
+ '<div class="secondLook"><p>'+esc(item.further)+'</p>'+field('more'+item.code,'What I would add or reconsider',2)+'</div><div class="flex">'+(item.url?link(item.url,esc(item.code+' · '+item.ref)):'')+(item.code===course?'':'<button type="button" data-suggest>Return to '+course+'</button>')+'</div>';
 }
 function renderIntro(){
  key=book+'.opening.'+course;form=work[key]||{};
@@ -48,17 +71,33 @@ function renderIntro(){
  $('#main').innerHTML='<article class="studyDoor" id="welcomeStudy"><header class="starterHead"><div><span class="ticket">Before you read · '+D.books[book][1]+'</span><h1>'+info[book].name+'</h1></div><div class="tools">'+courses()+paperChoices()+'</div></header>'+
  invitation(book)+
  '<section class="starterChoice" id="chooseLevel"><span class="ticket">02 &nbsp; / &nbsp; Choose a question</span><h2>'+ (p?'How much can you see in a gesture?':'What would you put under the photograph?')+'</h2>'+
- '<p>Try the question for '+course+' or choose another. The questions begin with what you can see and build toward an inquiry of your own. You can keep a separate answer to each one.</p>'+
+ '<p>You can begin with the question for '+course+' or follow the colours from a detail in the picture to a question of your own, keeping a separate response each time.</p>'+
  '<div class="rainRail" role="group" aria-label="Pre-reading questions from easiest to hardest">'+d.questions.map((x,i)=>'<button type="button" class="railPin" data-tone="'+x.rank+'" data-start="'+x.code+'" aria-label="'+esc((i+1)+' · '+steps[x.rank]+' · '+(x.code==='own'?'Open inquiry':x.code))+'">'+(i+1)+'</button>').join('')+'</div>'+
  '<div id="starterReply" aria-live="polite"></div>'+detail('Compare all 10 questions',d.questions.map((q,i)=>'<button type="button" class="allBefore" data-choose-intro="'+q.code+'"><b>'+pad(i+1)+' · '+(q.code==='own'?'Open inquiry':q.code)+'</b><span>'+esc(q.text)+'</span></button>').join(''),all?'open':'')+'</section>'+
  '<section class="echoFrame"><span class="ticket">03 &nbsp; / &nbsp; '+(p?'On the air':'Across the threshold')+'</span><h2>'+(p?'Who is listening now?':'What changes on the other side of the glass?')+'</h2><p>'+esc(d.make)+'</p>'+field('preExperiment',p?'My two lines and the pause I heard':'What I had to invent for the second panel',3)+detail('Try a harder version','<p>'+esc(d.harder)+'</p>')+'</section>'+
- '<section class="nextBook"><span class="ticket">When you open the book</span><p>'+esc(d.return)+'</p><div class="flex">'+goButton(first,'First seminar · '+esc(lessonLabel(first))+' '+icon('arrow'),'action withicon')+studyLink('','Table of contents')+moduleShelf()+'</div><p class="note">If you’re writing here as a guest, use My notebook to export a copy before you leave. You can bring it back when you write your essay.</p></section></article>';
+ '<section class="nextBook"><span class="ticket">When you open the book</span><p>'+esc(d.return)+'</p><div class="flex">'+goButton(first,'First seminar · '+esc(lessonLabel(first))+' '+icon('arrow'),'action withicon')+studyLink('','Table of contents')+moduleShelf()+'</div><p class="note">If you’re writing as a guest, export a copy from My notebook before you leave so you can return to your first impressions when you plan your essay.</p></section></article>';
  const left=$('.firstTop>div'),reply=$('.firstReply'),keep=reply.querySelector('[data-action=keepFrame]');
  left.querySelector('.ticket').textContent='01   /   Your first impression';
+ left.querySelector('h2').textContent=d.title;
+ left.querySelector('p').textContent=d.task;
  left.querySelector('p').insertAdjacentHTML('beforebegin','<p>'+esc(d.lead)+'</p>');
  left.querySelector('.sourceRow').insertAdjacentHTML('beforebegin',detail('A little help getting started','<p>'+esc(d.easier)+'</p>'));
  const img=embedded?window.inviteImages[book]:'../workshop/'+d.image;
- left.insertAdjacentHTML('afterend','<figure class="preImage"><button type="button" data-preview-image aria-label="Enlarge the '+(p?'print':'photograph')+'"><img src="'+img+'" alt="'+esc(d.alt)+'">'+icon('lens')+'</button><figcaption>'+link(d.url,esc(d.source))+'<br>'+esc(d.credit)+'</figcaption></figure>');
+ const artCards=d.plates.map((art,i)=>'<button class="artCard" type="button" data-art-open="'+i+'" aria-label="Enlarge '+esc(art.title)+'"><img src="'+esc(collectiveImage(art.file))+'" alt="'+esc(art.alt)+'"><span>'+esc(art.title)+'</span></button>').join('');
+ const views=p?['Without the title','With the title']:['The whole shop','The doorway'];
+ const toggle=views.map((name,i)=>'<button type="button" data-perspective="'+i+'" aria-pressed="'+(!i)+'">'+name+'</button>').join('');
+ left.insertAdjacentHTML('afterend','<div class="artColumn"><figure class="preImage"><button type="button" data-preview-image aria-label="Enlarge the '+(p?'print':'photograph')+'"><img src="'+img+'" alt="'+esc(d.alt)+'">'+icon('lens')+'</button><figcaption><div class="viewButtons" role="group" aria-label="Change the view">'+toggle+'</div><div class="artCredit" aria-live="polite"></div></figcaption></figure><div class="artStrip">'+artCards+'</div></div>');
+ const prompts=p?['As you look at the man’s hands, what would you say he is doing?','When you read the title, which word in your description would you be tempted to change?']:['What does the shop window lead you to imagine about the girl in the doorway?','Now that the shop window is out of sight, which word in your caption seems hardest to defend?'];
+ const showView=i=>{
+  const fig=$('.preImage');
+  fig.classList.toggle('doorOnly',!p&&i===1);
+  fig.querySelector('img').alt=!p&&i?'A closer view of the girl in the doorway, with the shop window hidden.':d.alt;
+  fig.querySelector('.artCredit').innerHTML='<p>'+esc(prompts[i])+'</p>'+(p&&!i?'':link(d.url,esc(d.source))+' · ')+esc(d.credit);
+  for(const bt of $$('[data-perspective]'))bt.setAttribute('aria-pressed',String(Number(bt.dataset.perspective)===i));
+ };
+ for(const bt of $$('[data-perspective]'))bt.onclick=()=>showView(Number(bt.dataset.perspective));
+ showView(0);
+ $('#nextFrame').insertAdjacentHTML('beforebegin','<div class="artQuestions">'+d.plates.map((v,i)=>'<section><h3>'+esc(v.title)+'</h3><p>'+esc(v.ask)+'</p>'+link(v.url,esc(v.credit))+'</section>').join('')+'</div><div class="reconsider"><p>'+esc(d.rethink)+'</p>'+field('preRevision','What I see differently now',2)+'</div>');
  if(!p)left.querySelector('.sourceRow').remove();
  if(form.initialEntry)reply.insertAdjacentHTML('beforeend',detail('My first version','<blockquote>'+esc(form.initialEntry)+'</blockquote>'));
  keep.innerHTML='Keep my first impression '+icon('arrow',16);
@@ -70,7 +109,7 @@ function essayMaterial(){
   const [b,c,n,variant]=k.split('.');
   if(b!==book)continue;
   if(c==='opening'){
-   const pre=[...preReading[b].questions.map(t=>['pre'+t.code,t.text]),['preExperiment',preReading[b].make],['begin','Earlier opening note']];
+   const pre=[...preReading[b].questions.flatMap(t=>[['pre'+t.code,t.text],['more'+t.code,t.further]]),['preRevision',preReading[b].rethink],['preExperiment',preReading[b].make],['begin','Earlier opening note']];
    if(v.initialEntry&&v.initialEntry!==v[frameKey(b)])pre.unshift(['initialEntry','My first version']);
    for(const [name,label] of pre)if(v[name]?.trim())saved.push(detail(esc(n+' · '+label),'<blockquote>'+esc(v[name])+'</blockquote>'));
    continue;
@@ -103,12 +142,17 @@ function renderEssay(){
  initCanvas();
 }
 document.addEventListener('click',e=>{
- const el=e.target.closest('a[data-study],button[data-start],button[data-choose-intro],button[data-suggest],button[data-preview-image]');
+ const el=e.target.closest('a[data-study],button[data-start],button[data-choose-intro],button[data-suggest],button[data-preview-image],button[data-art-open]');
  if(!el||book==='f'||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  if(el.hasAttribute('data-study')){e.preventDefault();enterStudy(el.dataset.study);return}
+ if(el.hasAttribute('data-art-open')){
+  const a=preReading[book].plates[Number(el.dataset.artOpen)];
+  modal(a.title,'<img class="largeArt" alt="'+esc(a.alt)+'" src="'+esc(collectiveImage(a.file))+'"><p>'+esc(a.ask)+'</p>'+link(a.url,esc(a.credit+' · '+a.rights)));return;
+ }
  if(el.hasAttribute('data-preview-image')){
   const d=preReading[book];
-  modal(d.source,'<img class="largeArt" alt="'+esc(d.alt)+'" src="'+$('.preImage img').src+'"><p>'+esc(d.alt)+'</p>'+link(d.url,esc(d.credit)));return;
+  const unlabelled=book==='p'&&$('[data-perspective="0"]').getAttribute('aria-pressed')==='true';
+  modal(unlabelled?'The print without its title':d.source,'<img class="largeArt" alt="'+esc(d.alt)+'" src="'+$('.preImage img').src+'"><p>'+esc(d.alt)+'</p>'+(unlabelled?esc(d.credit):link(d.url,esc(d.credit))));return;
  }
  introQuestion(el.dataset.start||el.dataset.chooseIntro||course);
  if(el.dataset.chooseIntro){el.closest('details').open=false;$('#inviteQuestion').focus()}
