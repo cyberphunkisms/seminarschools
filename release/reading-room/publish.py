@@ -5,7 +5,8 @@ import json,hashlib,os,sys,re,subprocess,shutil
 import illustrations
 
 HERE=Path(__file__).resolve().parent
-ID='seminar-schools-illustrated-readers-2026-12-21'
+PREVIOUS='seminar-schools-illustrated-readers-2026-12-21'
+ID='seminar-schools-english-first-readers-2026-12-22'
 BASE='seminar-schools-rainbow-novels-2026-12-21'
 def read(path):return json.loads(path.read_text())
 def dump(data):return json.dumps(data,ensure_ascii=False,separators=(',',':'))
@@ -19,7 +20,7 @@ def publish(path):
   return f
  manifest=root/'site-release.json'
  info=read(manifest)
- assert info['release_id'] in (BASE,ID)
+ assert info['release_id'] in (BASE,PREVIOUS,ID)
  registry=target('modules/directory.json')
  catalogue=read(registry)
  delta=read(HERE/'directory.json')
@@ -59,6 +60,12 @@ def publish(path):
   out=target(relative)
   out.parent.mkdir(exist_ok=True,parents=True)
   shutil.copyfile(source,out)
+ for name in ('388060.jpg','37815.jpg','k-ENG3U.pdf','k-ENG4U.pdf','p-ENG3U.pdf','p-ENG4U.pdf'):
+  source=HERE/'workshop'/name
+  assert source.is_file() and not source.is_symlink()
+  out=target('modules/novels/workshop/'+name)
+  out.parent.mkdir(exist_ok=True,parents=True)
+  shutil.copyfile(source,out)
  room=root/'modules/novels'
  for folder in ['art','type','pdf','pdf/legacy']:
   assert not (room/folder).is_symlink()
@@ -72,10 +79,11 @@ def publish(path):
     with (directory/(b+'-'+course+'.pdf')).open('rb') as f:assert f.read(5)==b'%PDF-'
  for path in changed:
   info['asset_digests'][str(path.relative_to(root))]=hashlib.sha256(path.read_bytes()).hexdigest()
- info['novel_studies'].update(readings=100,seminars=64,legacy_readings=36,course_questions=900,illustrations=79,media_inquiries=14,student_pdfs=54,qr_destinations=1692)
- info.update(release_id=ID,predecessor_release_id=BASE,generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),note='Illustrated novel studies, course notebooks, subject navigation and character-based Tablet review.')
+ info['novel_studies'].update(readings=100,seminars=64,legacy_readings=36,course_questions=900,illustrations=79,media_inquiries=14,student_pdfs=54,qr_destinations=1692,worksheet_question_additions=200,student_worksheet_supplements=4)
+ info.update(release_id=ID,predecessor_release_id=PREVIOUS,generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),note='Illustrated novel studies, course notebooks, subject navigation and character-based Tablet review.')
  commit=os.environ.get('COMMIT_REF','')
  if re.fullmatch('[0-9a-f]{40}',commit):info['commit']=commit
  manifest.write_text(json.dumps(info,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
  print('Verified',ID,len(changed),'student files',flush=True)
 if __name__=='__main__':publish(sys.argv[1])
+

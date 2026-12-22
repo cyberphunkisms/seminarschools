@@ -29,6 +29,8 @@ function referencedScripts(command) {
 
 const productionScripts = new Set([
   'scripts/run-with-build-lock.py',
+  'scripts/restore-upload-source.cjs',
+  'scripts/refresh-prebuilt-inventory.cjs',
   ...steps.flatMap(referencedScripts),
 ]);
 const forbiddenBoundaryPatterns = [
@@ -40,7 +42,8 @@ const forbiddenBoundaryPatterns = [
 ];
 const boundaryFailures = [];
 for (const relative of productionScripts) {
-  if (relative === 'scripts/verify-polymyth-entry-points.js') continue;
+  // This read-only checker contains the exclusion regexes as literal source.
+  if (relative === 'scripts/assert-canonical-build-delegation.js' || relative === 'scripts/verify-polymyth-entry-points.js') continue;
   const target = path.join(root, relative);
   if (!fs.existsSync(target)) {
     boundaryFailures.push(`missing production script ${relative}`);

@@ -66,6 +66,9 @@
 /polymythseminars/browse.json
   Cache-Control: public, max-age=300, must-revalidate
 
+/polymythseminars/browse-compact-v1.json
+  Cache-Control: public, max-age=300, must-revalidate
+
 /polymythseminars/watchlist.json
   Cache-Control: public, max-age=300, must-revalidate
 

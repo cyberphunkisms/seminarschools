@@ -352,6 +352,24 @@ function copyDir(srcDir, relBase=''){
   }
 }
 acquireBuildLock();
+// A direct public-only build may run before the full source generators, e.g.
+// the legacy tracked-public CI fixture. Derive the same transfer from the
+// already-reviewed legacy projection while holding the repository writer lease.
+const { encodeBrowseTransport, decodeBrowseTransport } = require('../js/polymythcal-discovery-core');
+const legacyChronology = path.join(ROOT, 'polymythseminars', 'browse.json');
+const compactChronology = path.join(ROOT, 'polymythseminars', 'browse-compact-v1.json');
+const legacyObject = JSON.parse(fs.readFileSync(legacyChronology, 'utf8'));
+const compactBytes = Buffer.from(JSON.stringify(encodeBrowseTransport(legacyObject)) + '\n', 'utf8');
+if (JSON.stringify(decodeBrowseTransport(JSON.parse(compactBytes))) !== JSON.stringify(legacyObject)) {
+  throw new Error('PUBLIC DEPLOY BUILD FAILED — chronology transport roundtrip differs');
+}
+if (fs.existsSync(compactChronology)) {
+  if (!fs.readFileSync(compactChronology).equals(compactBytes)) {
+    throw new Error('PUBLIC DEPLOY BUILD FAILED — chronology transport is stale; run the source build');
+  }
+} else {
+  fs.writeFileSync(compactChronology, compactBytes, {flag: 'wx'});
+}
 prepareBuildOutput();
 for (const file of ROOT_PUBLIC_FILES) {
   const src = path.join(ROOT, file);
