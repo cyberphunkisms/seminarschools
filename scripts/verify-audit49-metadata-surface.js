@@ -544,6 +544,17 @@ const releaseForAudit=JSON.parse(read('RELEASE_MANIFEST.json'));
 const preservedSizes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/audit49-preserved-page-baseline-2026-10-27.json'), 'utf8'));
 for (const page of documentRecords) {
   if (page.bytes <= ACTIVE_HTML_RAW_LIMIT_BYTES && page.compressed_bytes <= 1280*1024) continue;
+  if (page.file === 'polymyth/methodologylist/index.html') {
+    const html=read(page.file);
+    const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)]
+      .map(match=>match[1]).sort((a,b)=>b.length-a.length);
+    const corpus=require('./lib/parse-seed-with-addenda').parseSeedWithAddenda(html);
+    console.log('METHODOLOGY SIZE OUTPUT '+JSON.stringify({
+      bytes:page.bytes,gzip:page.compressed_bytes,sha256:digest(Buffer.from(html)),
+      principalScriptSha256:digest(Buffer.from(scripts[0]||'')),
+      corpusSha256:digest(Buffer.from(JSON.stringify(corpus))),entries:corpus.length
+    }));
+  }
   const preserved = preservedSizes.pages.find(item => item.file === page.file);
   const exact = preserved && crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT,page.file))).digest('hex') === require('./lib/audit-repair-release-binding').currentAuditArtifactHash(releaseForAudit,page.file,preserved.source_sha256);
   const authorized = require('./lib/technical-repair-size-receipt').exactAsset(releaseForAudit,page.file,page.bytes) || require('./lib/ml-writing-reconciliation-release-binding').authorizedPublicAsset(releaseForAudit,page.file,page.bytes);

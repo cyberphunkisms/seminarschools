@@ -1036,7 +1036,14 @@ function generateSitemap(generated, previousManifest = {}) {
       const canonicals = [...head.matchAll(/<link\b[^>]*>/gi)].map(match => match[0])
         .filter(tag => attrValue(tag, 'rel').toLowerCase() === 'canonical');
       const route = SITE + '/' + relative.replace(/\/index\.html$/, '/');
-      return canonicals.length === 1 && attrValue(canonicals[0], 'href') === route ? [route] : [];
+      if (canonicals.length !== 1) return [];
+      const canonical = attrValue(canonicals[0], 'href');
+      if (canonical === route) return [route];
+      // Metadata hygiene normalizes these reviewed reader index documents
+      // later in the build; register that exact final canonical now.
+      if (/^grammarlogic\/pages\/[A-Za-z0-9.-]+\/index\.html$/.test(relative)
+          && canonical === route + 'index.html') return [route];
+      return [];
     });
   const grammarHtml = new Set(grammarPages);
   // These two AP URLs belong to the separately reviewed R105 prebuilt
@@ -1154,6 +1161,26 @@ function main(){
 
     const methodHtml=read('polymyth/methodologylist/index.html');
     const seed=parseSeedWithAddenda(methodHtml);
+    // Read-only provenance for the existing over-budget methodology page.
+    // Keep the size gate unchanged; show which already-reviewed bytes the
+    // canonical generator started from and what authored corpus it parsed.
+    if (!CHECK) {
+      const methodPath='polymyth/methodologylist/index.html';
+      const digest=value=>crypto.createHash('sha256').update(value).digest('hex');
+      const profile=html=>{
+        const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)]
+          .map(match=>match[1]).sort((a,b)=>b.length-a.length);
+        return {bytes:Buffer.byteLength(html),sha256:digest(html),
+          gzip:require('node:zlib').gzipSync(html,{level:9}).length,
+          principalScriptSha256:digest(scripts[0]||''),
+          corpusSha256:digest(JSON.stringify(parseSeedWithAddenda(html)))};
+      };
+      const prior=exists('public/'+methodPath)?profile(read('public/'+methodPath)):null;
+      const inventory=exists('PUBLIC_FILES_SHA256.json')?JSON.parse(read('PUBLIC_FILES_SHA256.json')):null;
+      const reviewed=inventory?.files?.find(row=>row.path==='public/'+methodPath)||null;
+      console.log('METHODOLOGY SIZE INPUT '+JSON.stringify({source:profile(methodHtml),prior,reviewed,
+        priorMatchesReviewed:!!prior&&prior.sha256===reviewed?.sha256&&prior.bytes===reviewed?.bytes,entries:seed.length}));
+    }
     injectMethodologyRoot(seed);
     const methodology=generateMethodologyPages(seed);
     const methodologyPrefixes=[...new Set(methodology.map(item=>item.url))];
