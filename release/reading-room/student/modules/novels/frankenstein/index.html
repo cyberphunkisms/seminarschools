@@ -2,7 +2,14 @@
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Frankenstein · Novel studies · Seminar Schools</title>
-<link rel="stylesheet" href="../studio.css"></head><body data-book="f">
+<link rel="stylesheet" href="../studio.css"><style>
+/* Until there is a full novel catalogue, use the book links as a reading list. */
+#top a.galaxy,#foot a[href*="mode=galaxy"]{display:none}
+#drawer .orbits{display:grid;justify-content:stretch;gap:0;padding:0;background:none}
+#drawer .orbits .world{width:100%;padding:.75em 0;text-align:left;font:inherit;border-bottom:1px solid var(--border);color:var(--accent)}
+#drawer .orbits .world span{display:none}
+#drawer .orbits .world:is(:hover,:focus-visible){text-decoration:underline}
+</style></head><body data-book="f">
 <a class="skip" href="#main">Skip to the book</a><header id="top"></header><main id="main" tabindex="-1"></main>
 <footer id="foot"></footer><div role="status" id="toast"></div><dialog id="drawer" aria-labelledby="drawer-title"></dialog>
 <noscript>Open the <a href="../pdf/f-ENG4U.pdf">Grade 12 course PDF</a> to read and write on paper. The interactive notebook requires JavaScript.</noscript>

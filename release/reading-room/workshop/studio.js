@@ -42,9 +42,8 @@ function setRoom(){
  document.body.dataset.book=book;document.title=(id?unit.title+' · ':'')+title(book)+' · Seminar Schools';
 }
 function navBar(){
- const gal='/modules/?mode=galaxy&planet='+(id?(old?'novel-'+book+'-'+id.slice(1):'seminar-'+id):slug[book])+'&course='+encodeURIComponent(course)+'&variant='+encodeURIComponent(q);
- $('#top').innerHTML='<nav class="wrap">'+click('shelf','<img class="schoolSeal" width="49" height="49" alt="Seminar Schools" src="../workshop/school.png"><span class="schoolName" aria-hidden="true">Seminar Schools</span>','brand')+click('shelf','Novel studies','plain shelf')+(embedded?click('galaxy',icon('planet')+'Galaxy','withicon galaxy'):'<a href="'+(file?'../../index.html?mode=galaxy':gal)+'" class="withicon galaxy">'+icon('planet')+'Galaxy</a>')+'<div class="right">'+click('notes',icon('pen')+' My notebook','withicon')+click('quiet',quiet?'Illustrated view':'Quiet view','quiet-icon withicon')+'</div></nav>';
- $('#foot').innerHTML='<span>Seminar Schools &nbsp; / &nbsp; '+title(book)+'</span><div class="flex">'+click('sources','Sources & credits')+click('help','Using this book')+click('galaxy','Reading paths')+(embedded?'':link(gal,'Galaxy')+link('/bb/play/account/','My BB')+link('/modules/novels/','All novels')+link('https://buymeacoffee.com/cyberphunk','Support the work'))+'</div>';
+ $('#top').innerHTML='<nav class="wrap">'+click('shelf','<img class="schoolSeal" width="49" height="49" alt="Seminar Schools" src="../workshop/school.png"><span class="schoolName" aria-hidden="true">Seminar Schools</span>','brand')+click('shelf','Novel studies','plain shelf')+click('paths','Reading paths','plain galaxy')+'<div class="right">'+click('notes',icon('pen')+' My notebook','withicon')+click('quiet',quiet?'Illustrated view':'Quiet view','quiet-icon withicon')+'</div></nav>';
+ $('#foot').innerHTML='<span>Seminar Schools &nbsp; / &nbsp; '+title(book)+'</span><div class="flex">'+click('sources','Sources & credits')+click('help','Using this book')+click('paths','Reading paths')+(embedded?'':link('/modules/','Module Multiverse')+link('/bb/play/account/','My BB')+link('/modules/novels/','All novels')+link('https://buymeacoffee.com/cyberphunk','Support the work'))+'</div>';
 }
 function savedFor(n,prior){
  let root=entryKey(n,prior).split('.').slice(0,3).join('.')+'.';
@@ -223,8 +222,8 @@ function labUpdate(){
  if($('#letter'))$('#letter').textContent=form.fold?'Dear Margaret, '+(form.editVoice||'…'):'Original note · '+(form.voice||'…');
  if($('#viewpane')&&form.pane){const k=+form.pane-1;$('#viewpane').innerHTML='<div role="img" aria-label="'+esc(pickArt(art).alt)+'" style="background-image:url('+paint(pickArt(art).file)+');background-position:'+((k%3)*50)+'% '+(k<3?'0':'100')+'%"></div>'}
 }
-function schoolMap(){
- modal('Novel studies','<p class="meta">English & literature &nbsp; / &nbsp; '+esc(title(book))+(id?' &nbsp; / &nbsp; '+esc(unit.title):'')+'</p><p>Choose a book or follow a question between them.</p><div class="orbits">'+['k','p','f'].map(b=>goButton('','<span>'+pic(b+'00')+'</span>'+title(b)+(book===b?' · You are here':''),'world',b)).join('')+'</div>'+detail('Chapters of '+title(book),books[book].map(([g,ar])=>'<p><b>'+esc(g)+'</b></p><div class="flex">'+ar.map(n=>goButton(n,pic(n,'thumb')+esc(hiddenTitle[n]||findUnit(n,book==='f').title),'plain withicon',book,book==='f')).join('')+'</div>').join(''))+'<h3>Follow a question</h3>'+[
+function readingPaths(){
+ modal('Reading paths','<p class="meta">'+esc(title(book))+(id?' &nbsp; / &nbsp; '+esc(unit.title):'')+'</p>'+detail('Chapters of '+title(book),books[book].map(([g,ar])=>'<p><b>'+esc(g)+'</b></p><div class="flex">'+ar.map(n=>goButton(n,pic(n,'thumb')+esc(hiddenTitle[n]||findUnit(n,book==='f').title),'plain withicon',book,book==='f')).join('')+'</div>').join(''))+'<h3>Across the novels</h3><p>Choose a question to explore in another book, or return to the one you’re reading to see how your answer changes.</p>'+[
  ['Who gets to speak for someone else?','k14','p17','f07'],['When does an observation become evidence?','k02','p09','f02'],['Can you owe someone a farewell?','k35','p08','f11']].map(([t,...a])=>'<section class="connection"><p>'+t+'</p><div class="flex">'+a.map(k=>goButton(k,title(k[0])+' '+icon('arrow'),'plain withicon',k[0],k[0]==='f')).join('')+'</div></section>').join(''));
 }
 
@@ -407,7 +406,7 @@ function display(s){
  switch(s){
  case 'whole':put('pane',0);$('#viewpane').innerHTML='';break;
  case 'flip':case 'fold':put(s,!form[s]);labUpdate();break;
- case 'galaxy':schoolMap();break;
+ case 'paths':case 'galaxy':readingPaths();break;
  case 'shelf':showShelf();break;
  case 'close':d.close();break;case 'proceed':if(!reachedBoundary())break;cleared.add(key);render();$('#main').focus();break;
  case 'cover':modal('On the cover',(book==='p'?['p06','p00']:book==='k'?['k00','k02']:['f00']).map(k=>pic(k)+sourceDetails(pickArt(k))).join(''));break;
