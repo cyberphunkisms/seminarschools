@@ -27,7 +27,7 @@ D=doc.PDFDictionary; A=doc.PDFArray; PN=doc.PDFName; PS=doc.PDFString
 ink='#162833'; mid='#415467'; rule='#899ca3'
 prism=['#a22f35','#ca6327','#d5910c','#368265','#2c71a1','#624982']
 pal={'k':('#914019','#f9e9c3','#db9313'),'p':('#105a69','#e3f2ee','#137680'),'f':('#503862','#efe8f0','#735887')}
-front={'k':('Can love be programmed?', 'Klara learns to read faces from behind a shop window. The children on the street can see her too. Whenever you think you know what someone feels, cross to the other side of the glass. Which part of your answer still holds?', 'The window book'),'p':('Who gets to choose the better story?', 'A writer, a survivor and two investigators have different reasons to want an answer. Keep a log of details you could check. Beside it, keep the story you make from them. Find the first place the two part company.', 'A witness log'),'f':('Who can answer a letter?', 'An explorer writes home from the ice. Inside his letters, other voices begin to speak. Follow a claim from one mouth to the next. As the story travels, who acquires the power to speak for someone else?', 'Letters from the ice')}
+front={'k':('Can love be programmed?', 'As Klara watches a girl pause outside the shop window, which of them is choosing the other? Try describing the meeting from the pavement, where all you can see of Klara is what the girl sees. How much of Klara’s account would you have guessed?', 'The window book'),'p':('Who gets to choose the better story?', 'By the time Pi Patel begins to tell us about his life, somebody else has already made a promise about his story. As you read the Author’s Note, consider what you might expect of Pi if you had met him before you heard that promise.', 'A witness log'),'f':('Who can answer a letter?', 'An explorer writes home from the ice. Inside his letters, other voices begin to speak. Follow a claim from one mouth to the next. As the story travels, who acquires the power to speak for someone else?', 'Letters from the ice')}
 slug={'k':'klara-and-the-sun','p':'life-of-pi','f':'frankenstein'}
 orders={'k':list(range(1,7))+list(range(8,23))+[7]+list(range(23,47)), 'p':[12,11,3,13,14,2,1,4,15,5,6,16,7,8,17,9,10,18], 'f':list(range(1,13))}
 @functools.lru_cache(None)
@@ -189,7 +189,7 @@ class Book:
   self.credit(self.hero,44,463,524)
   self.block(44,519,q,524,'SB',21,ac,tag='H2',maxrows=1)
   self.block(44,558,para,521,'S',13,ink,maxrows=5)
-  self.block(44,638,{'k':'If the girl looked up, which one of you would be on display?', 'p':'You have the pen. Which details will make it into the log?', 'f':'This letter has reached you. Whom will you let answer?'}[b],524,'Pen',15,ac,maxrows=1)
+  self.block(44,638,{'k':'If the girl looked up, which one of you would be on display?', 'p':'What would you ask Pi before he began his story?', 'f':'This letter has reached you. Whom will you let answer?'}[b],524,'Pen',15,ac,maxrows=1)
   self.block(44,675,'Name',50,'B',10,ac);self.hline(687,83,218);self.block(317,675,'Edition',65,'B',10,ac);self.hline(687,368,200)
   self.footer()
  def index(self):
@@ -199,7 +199,7 @@ class Book:
    self.bookmark('Contents'+(' continued' if part else ''),'index'+str(part));self.ink(34)
    self.block(44,50,self.title.upper()+'     /     '+self.course,420,'B',9,ac)
    self.block(44,73,'Reading ledger' if not part else 'Reading ledger, continued',520,'H',28,ink,tag='H1')
-   self.block(44,120,'Read only as far as the assigned scene. Mark the page you want to revisit. Later titles may reveal events.' if part==0 else 'Compare your first entry with one you wrote near the end. Identify the detail that changed your reading or made it stronger.',524,'D',11,mid,maxrows=2)
+   self.block(44,120,'If you’re reading for the first time, stop at the scene your group has reached so the later titles won’t give away what happens.' if part==0 else 'Compare your first entry with one you wrote near the end. Identify the detail that changed your reading or made it stronger.',524,'D',11,mid,maxrows=2)
    seps={ids[0]:title for title,ids in parts[part]}
    ids=[k for t,a in parts[part] for k in a]; y=159
    subset=[r for r in self.rows if r['id'] in ids]
@@ -232,9 +232,8 @@ class Book:
  def reading(self,r,i):
   h=self.header(r,i,'First reading'); art=r['art']; d=study(r,self.typ)
   if r['id']=='p02':
-   art=dict(file='workshop/37815.jpg',alt='Krishna and Radha face one another. A figure stands between them.',ask='Where do the hands and eyes lead you? Compare that gesture with one intervention on the esplanade. What would change if you moved the speaker?',url='https://www.metmuseum.org/art/collection/search/37815',title='Krishna and Radha, page from a dispersed Rasikapriya',credit='The Met, 1990.23',rights='Public domain')
+   art=dict(file='workshop/37815.jpg',alt='Krishna and Radha face one another. A figure stands between them.',ask='Which gesture draws your eye to the figure between Krishna and Radha? Who takes on a similar role when the three teachers meet Pi’s family?',url='https://www.metmuseum.org/art/collection/search/37815',title='Krishna and Radha, page from a dispersed Rasikapriya',credit='The Met, 1990.23',rights='Public domain')
   h=self.block(44,h,r['opening'],524,'SB',16,ink,maxrows=3)
-  h=self.block(44,h+7,d['reply'],524,'D',10,mid,maxrows=2)
   self.writearea(h,265)
   self.hline(289,c=ac,weight=1);self.image(art,44,307,227,181)
   self.block(292,306,'LOOK AGAIN',274,'B',9.5,ac,tag='H2')
@@ -244,20 +243,21 @@ class Book:
   h=self.credit(art,44,497,524)
   left,right,activity=d['left'],d['right'],d['practice']
   h=self.block(44,h+8,activity,524,'D',11,ink,maxrows=3)
-  self.writearea(h+8,671,True)
+  self.writearea(h+8,639,True)
   for x,lab in ((44,left),(315,right)):
    self.rect(x+.5,h+8.5,252,17,light)
    self.block(x+6,h+10,lab,239,'B',9,ac,maxrows=1)
+  self.block(44,648,d['reply'],524,'D',10,mid,maxrows=2)
   self.bottom(r,d['exit'])
  def response(self,r,i):
   h=self.header(r,i,'The seminar',False);d=study(r,self.typ)
   h=self.block(44,h,prompt(r,self.course,self.typ),524,'SB',15,ink,maxrows=4)
-  h=self.block(44,h+8,d['after'],524,'D',11,mid,maxrows=2)
-  self.writearea(h+3,363,self.course=='ENG2P')
-  h=self.block(44,380,r['word']+'    /    '+r['gloss'],524,'I',11,ac,maxrows=3)
+  self.writearea(h+3,350,self.course=='ENG2P')
+  h=self.block(44,365,r['word']+'    /    '+r['gloss'],524,'I',11,ac,maxrows=3)
   h=self.label(h+10,d['title'])
   h=self.block(44,h+8,d['scene'],524,'S',11.3,ink,maxrows=5)
-  h=self.block(44,h+12,'Choose a connection',524,'B',10,ac,tag='H2')
+  h=self.block(44,h+4,d['after'],524,'D',10,mid,maxrows=2)
+  h=self.block(44,h+8,'Choose a connection',524,'B',10,ac,tag='H2')
   for suffix in ('','2'):
    h=self.block(44,h+6,d['subject'+suffix]+'    /    '+d['planet'+suffix],524,'D',10.3,ink,maxrows=2)
   if r['id']=='k46':
