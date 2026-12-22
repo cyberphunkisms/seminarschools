@@ -1021,10 +1021,31 @@ function generateSitemap(generated, previousManifest = {}) {
   ];
   const projectRoutes=require('./build-project-catalogue').sitemapRoutes();
   const grammarRoot = SITE + '/grammarlogic/';
-  const grammarIndex = JSON.parse(read('grammarlogic/pages/index.json'));
-  const grammarPages = grammarIndex.documents.flatMap(({pages}) => [
-    grammarRoot + path.posix.dirname(pages[0].html) + '/index.html',
-    ...pages.map(page => grammarRoot + page.html),
+  // The document index is not a complete route inventory: it omits games,
+  // standalone activities and newer worksheets. Use only the canonical,
+  // indexable HTML already selected for the legacy public build.
+  const grammarPages = require('./lib/source-html-inventory').sourceHtmlDocuments(ROOT)
+    .filter(relative => relative.startsWith('grammarlogic/'))
+    .flatMap(relative => {
+      const head = read(relative).match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1] || '';
+      const attrValue = (tag, name) => tag.match(new RegExp(`\\b${name}\\s*=\\s*(["'])(.*?)\\1`, 'i'))?.[2] || '';
+      const metas = [...head.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+      if (metas.some(tag => attrValue(tag, 'http-equiv').toLowerCase() === 'refresh')) return [];
+      if (metas.some(tag => attrValue(tag, 'name').toLowerCase() === 'robots'
+        && /(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(attrValue(tag, 'content')))) return [];
+      const canonicals = [...head.matchAll(/<link\b[^>]*>/gi)].map(match => match[0])
+        .filter(tag => attrValue(tag, 'rel').toLowerCase() === 'canonical');
+      const route = SITE + '/' + relative.replace(/\/index\.html$/, '/');
+      return canonicals.length === 1 && attrValue(canonicals[0], 'href') === route ? [route] : [];
+    });
+  const grammarHtml = new Set(grammarPages);
+  // These two AP URLs belong to the separately reviewed R105 prebuilt
+  // publisher; the legacy editable-source projection has neither route.
+  // Preserve the reviewed hosted sitemap, but do not advertise its absent
+  // routes in this generated, standalone legacy sitemap.
+  const latePublishedRoutes = new Set([
+    SITE + '/aparthistory/',
+    SITE + '/modules/aparthistory/gallery/',
   ]);
   const tabletDirectory=path.join(ROOT,'bookwormcard','tablet');
   const tabletRoutes=fs.existsSync(tabletDirectory)
@@ -1032,7 +1053,7 @@ function generateSitemap(generated, previousManifest = {}) {
       .filter(entry=>entry.isFile()&&(entry.name==='index.html'||/^0[1-8]_[A-Za-z_]+\.html$/.test(entry.name)))
       .map(entry=>SITE+'/bookwormcard/tablet/'+(entry.name==='index.html'?'':entry.name))
     : [];
-  const keep=existingUrls.filter(u=> !u.startsWith(SITE+'/projects/') && !u.startsWith(grammarRoot+'pages/') && !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
+  const keep=existingUrls.filter(u=> !u.startsWith(SITE+'/projects/') && !latePublishedRoutes.has(u) && !(u.startsWith(grammarRoot) && (!/\.[a-z0-9]{1,12}$/i.test(u) || /\.html?$/i.test(u)) && !grammarHtml.has(u)) && !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
   const bilingualEvents=generated.events.flatMap(item=>[
     item.url,
     item.url.replace('/polymythseminars/events/','/polymythseminars/fr/events/'),

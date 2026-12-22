@@ -15,6 +15,9 @@ const zlib = require('zlib');
 const {isGeneratedDependencyDirectory} = require('./repository-walk-policy');
 const {exactPreservedV84Page} = require('./lib/preserved-v84-page-sizes');
 const {epigraphPageKind, withPageEpigraph} = require('./lib/page-epigraphs.mjs');
+const {PUBLIC_RELEASE_ASSET_PATHS} = require('./lib/release-asset-identity');
+const governedSources = new Map(Object.entries(PUBLIC_RELEASE_ASSET_PATHS)
+  .filter(([, target]) => target).map(([source,target]) => [target,source]));
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -403,9 +406,13 @@ for (const relative of documents) {
     // The canonical public builder intentionally adds a deterministic, cited
     // epigraph after the copy. Verify every output byte against exactly the
     // same transformation as verify-public-deploy-parity.js.
-    const expectedBytes = epigraphPageKind(relative, html) === 'page'
-      ? Buffer.from(withPageEpigraph(html, relative), 'utf8')
-      : sourceBytes;
+    // Governed release-identity assets are copied last, after epigraph
+    // generation, precisely as the canonical parity verifier documents.
+    const expectedBytes = governedSources.has(relative)
+      ? fs.readFileSync(file(governedSources.get(relative)))
+      : epigraphPageKind(relative, html) === 'page'
+        ? Buffer.from(withPageEpigraph(html, relative), 'utf8')
+        : sourceBytes;
     if (publicBytes.equals(expectedBytes)) {
       metrics.source_public_exact_render += 1;
     } else {
