@@ -6,7 +6,7 @@ import illustrations
 
 HERE=Path(__file__).resolve().parent
 PREVIOUS='seminar-schools-illustrated-readers-2026-12-21'
-ID='seminar-schools-two-novels-stories-2026-12-22'
+ID='seminar-schools-two-novels-panels-2026-12-22'
 BASE='seminar-schools-rainbow-novels-2026-12-21'
 def read(path):return json.loads(path.read_text())
 def dump(data):return json.dumps(data,ensure_ascii=False,separators=(',',':'))
@@ -20,7 +20,7 @@ def publish(path):
   return f
  manifest=root/'site-release.json'
  info=read(manifest)
- assert info['release_id'] in (BASE,PREVIOUS,ID,'seminar-schools-english-first-readers-2026-12-22')
+ assert info['release_id'] in (BASE,PREVIOUS,ID,'seminar-schools-two-novels-stories-2026-12-22','seminar-schools-english-first-readers-2026-12-22')
  registry=target('modules/directory.json')
  catalogue=read(registry)
  delta=read(HERE/'directory.json')
@@ -28,10 +28,22 @@ def publish(path):
  assert len(ids)==len(catalogue['items']) and len(ids) in [4710,4774]
  units=json.loads((HERE/'workshop/seminars.js').read_text().split('=',1)[1].strip().rstrip(';'))['units']
  assert len(units)==64
+ frames=read(HERE/'workshop/frames.json')
  for row in delta['items']:
   if row['id'].startswith('seminar-'):
    lesson=units[row['id'][8:]]
-   row.update(title=lesson['title'],summary=lesson['anchor'])
+   k=row['id'][8:]
+   row.update(title=frames['safe'].get(k,lesson['title']),summary=lesson['anchor'].split('·')[0].strip())
+   row['mapTitle']=row['title']
+   row['mapLimit']=row['summary']
+  elif row['id']=='life-of-pi':row['summary']='What could you tell someone who slept through the sunrise?'
+  elif row['id']=='klara-and-the-sun':row['summary']='What can a photograph tell you about the girl at the shop?'
+  elif row['id'].startswith(('novel-p-','novel-k-')):
+   alias=frames['short'].get(row['id'][6]+row['id'][-2:])
+   if alias:row.update(title=alias,mapTitle=alias,summary='Close reading · '+alias,mapLimit=alias)
+  for rel in row.get('related',[]):
+   if rel['id']=='novel-p-11' and 'second account' in rel.get('reason','').lower():rel['reason']='Continue with the interview.'
+   if row['id']=='seminar-k23' and 'replacement' in rel.get('reason','').lower():rel['reason']='Compare the words Paul and Capaldi use.'
  ids.update({item['id']:item for item in delta['items']})
  assert len(ids)==4774==len(delta['order']) and set(ids)==set(delta['order'])
  catalogue['items']=[ids[k] for k in delta['order']]
@@ -60,7 +72,16 @@ def publish(path):
   out=target(relative)
   out.parent.mkdir(exist_ok=True,parents=True)
   shutil.copyfile(source,out)
- for name in ('school.png','studio.js','studio.css','seminars.js','readings.js','388060.jpg','37815.jpg','k-ENG3U.pdf','k-ENG4U.pdf','p-ENG3U.pdf','p-ENG4U.pdf'):
+ for asset in frames['art'].values():
+  name=asset['file']
+  assert re.fullmatch(r'comparisons/[kp]\d{2}\.jpg',name)
+  source=HERE/'workshop'/name
+  assert not source.is_symlink() and hashlib.sha256(source.read_bytes()).hexdigest()==asset['sha256']
+  assert asset['rights'] in ['Public Domain','CC0'] and asset['url'].startswith(('https://www.metmuseum.org/','https://www.nga.gov/','https://www.clevelandart.org/'))
+  out=target('modules/novels/workshop/'+name)
+  out.parent.mkdir(exist_ok=True,parents=True)
+  shutil.copyfile(source,out)
+ for name in ('frames.json','dawn.jpg','doorway.jpg','k-gallery.pdf','p-gallery.pdf','school.png','studio.js','studio.css','seminars.js','readings.js','388060.jpg','37815.jpg','k-ENG3U.pdf','k-ENG4U.pdf','p-ENG3U.pdf','p-ENG4U.pdf'):
   source=HERE/'workshop'/name
   assert source.is_file() and not source.is_symlink()
   out=target('modules/novels/workshop/'+name)
@@ -88,8 +109,8 @@ def publish(path):
     with (directory/(b+'-'+course+'.pdf')).open('rb') as f:assert f.read(5)==b'%PDF-'
  for path in changed:
   info['asset_digests'][str(path.relative_to(root))]=hashlib.sha256(path.read_bytes()).hexdigest()
- info['novel_studies'].update(readings=100,seminars=64,legacy_readings=36,course_questions=900,illustrations=79,media_inquiries=14,student_pdfs=54,qr_destinations=1692,worksheet_question_additions=176,optional_scenes=64,student_worksheet_supplements=4)
- info.update(release_id=ID,predecessor_release_id=PREVIOUS,generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),note='Life of Pi and Klara and the Sun. Reading notebooks, seminar scenes and fillable worksheets.')
+ info['novel_studies'].update(readings=100,seminars=64,legacy_readings=36,course_questions=900,illustrations=79,media_inquiries=14,student_pdfs=54,qr_destinations=1692,worksheet_question_additions=176,optional_scenes=64,student_worksheet_supplements=4,comparison_images=len(frames["art"]),art_workbooks=2)
+ info.update(release_id=ID,predecessor_release_id=PREVIOUS,generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),note='Life of Pi and Klara and the Sun. Illustrated seminars, course books, fillable worksheets and art workbooks.')
  commit=os.environ.get('COMMIT_REF','')
  if re.fullmatch('[0-9a-f]{40}',commit):info['commit']=commit
  manifest.write_text(json.dumps(info,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
