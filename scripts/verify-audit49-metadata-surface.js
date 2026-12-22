@@ -14,6 +14,7 @@ const path = require('path');
 const zlib = require('zlib');
 const {isGeneratedDependencyDirectory} = require('./repository-walk-policy');
 const {exactPreservedV84Page} = require('./lib/preserved-v84-page-sizes');
+const {epigraphPageKind, withPageEpigraph} = require('./lib/page-epigraphs.mjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -75,6 +76,7 @@ const metrics = {
   hreflang_links: 0,
   hreflang_documents: 0,
   source_public_byte_identical: 0,
+  source_public_exact_render: 0,
   generated_teacher_resource_documents: 0,
   generated_event_documents: 0,
   documents_with_one_title: 0,
@@ -397,10 +399,17 @@ for (const relative of documents) {
   } else {
     const publicBytes = fs.readFileSync(publicPath);
     metrics.public_html_documents += 1;
-    if (sourceBytes.length === publicBytes.length && digest(sourceBytes) === digest(publicBytes)) {
-      metrics.source_public_byte_identical += 1;
+    if (sourceBytes.equals(publicBytes)) metrics.source_public_byte_identical += 1;
+    // The canonical public builder intentionally adds a deterministic, cited
+    // epigraph after the copy. Verify every output byte against exactly the
+    // same transformation as verify-public-deploy-parity.js.
+    const expectedBytes = epigraphPageKind(relative, html) === 'page'
+      ? Buffer.from(withPageEpigraph(html, relative), 'utf8')
+      : sourceBytes;
+    if (publicBytes.equals(expectedBytes)) {
+      metrics.source_public_exact_render += 1;
     } else {
-      addIssue('source_public', relative, 'public mirror differs from source');
+      addIssue('source_public', relative, 'public mirror differs from canonical rendered source');
     }
   }
 
@@ -537,7 +546,7 @@ for (const page of documentRecords) {
     && page.bytes === 4442745
     && page.compressed_bytes <= 1366185
     && crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT,page.file))).digest('hex') === '753d937c097b2dfd7aa3cbc0dd5f6c28db64551ba3099e0868f05488dbd5887a';
-  check(Boolean(authorized || retainedVersion54 || retainedVersion84 || (exact && page.bytes <= (releaseForAudit.audit_repair_2026_10_29?.page_size_outliers?.find(x=>x.path===page.file)?.bytes||preserved.bytes) && page.compressed_bytes <= (releaseForAudit.audit_repair_2026_10_29?.page_size_outliers?.find(x=>x.path===page.file)?.gzip_bytes||preserved.gzip_bytes)+32)), `active HTML size budget exceeded outside exact preserved baseline: ${page.file}`);
+  check(Boolean(authorized || retainedVersion54 || retainedVersion84 || (exact && page.bytes <= (releaseForAudit.audit_repair_2026_10_29?.page_size_outliers?.find(x=>x.path===page.file)?.bytes||preserved.bytes) && page.compressed_bytes <= (releaseForAudit.audit_repair_2026_10_29?.page_size_outliers?.find(x=>x.path===page.file)?.gzip_bytes||preserved.gzip_bytes)+32)), `active HTML size budget exceeded outside exact preserved baseline: ${page.file} (${page.bytes} raw, ${page.compressed_bytes} gzip, SHA-256 ${digest(fs.readFileSync(file(page.file)))})`);
   if (retainedVersion84) console.warn(`KNOWN PRESERVED SIZE OUTLIER — ${page.file}: ${page.bytes} raw, ${page.compressed_bytes} gzip bytes (exact canonical version 84 content).`);
   else if (retainedVersion54) console.warn(`KNOWN PRESERVED SIZE OUTLIER — ${page.file}: exact canonical version 54 bytes.`);
   else if (authorized) console.warn(`KNOWN SIZE DEBT — ${page.file}: ${page.bytes} raw, ${page.compressed_bytes} gzip bytes; exact authorized source update, original ceilings unchanged.`);
@@ -600,11 +609,32 @@ console.log(
 );
 console.log(
   `${metrics.source_public_byte_identical}/${metrics.source_html_documents} source/public byte-identical; `
+    + `${metrics.source_public_exact_render}/${metrics.source_html_documents} exact rendered mirrors; `
     + `${metrics.sitemap_urls} sitemap URLs; ${metrics.schema_blocks} JSON-LD blocks; `
     + `${metrics.hreflang_links} hreflang links.`,
 );
 if (failures.length) {
   for (const failure of failures) console.error(`FAIL ${failure}`);
+  // Keep the complete report, and expose a bounded sample per cause in CI
+  // so a failed ephemeral runner does not hide the actionable evidence.
+  for (const [group, entries] of Object.entries(issues)) {
+    const buckets = new Map();
+    for (const entry of entries) {
+      const message = entry.issue || group;
+      const urlPattern = /https?:\/\/[^\s]+/g;
+      const routeFamily = entry.file === 'sitemap.xml'
+        ? (message.match(/https?:\/\/seminarschools\.com\/([^/\s]+)/)?.[1] || 'sitemap')
+        : (entry.file || '').split('/')[0];
+      const cause = message.replace(urlPattern, '<url>') + (group === 'crawl' ? ` [${routeFamily}]` : '');
+      if (!buckets.has(cause)) buckets.set(cause, {count: 0, samples: []});
+      const bucket = buckets.get(cause);
+      bucket.count++;
+      if (bucket.samples.length < 4) bucket.samples.push(entry.file || entry.files?.join(', ') || group);
+    }
+    for (const [cause, bucket] of [...buckets.entries()].sort((a,b) => b[1].count-a[1].count).slice(0,12)) {
+      console.error(`DETAIL ${group}: ${bucket.count} × ${cause}; examples: ${bucket.samples.join(', ')}`);
+    }
+  }
   console.error(`See ${posix(path.relative(ROOT, REPORT))} for exact files.`);
   process.exit(1);
 }
