@@ -76,6 +76,10 @@ def publish(path):
   for asset in ('studio.css','readings.js','seminars.js','studio.js'):
    assert html.count('"../'+asset+'"')==1
    html=html.replace('"../'+asset+'"','"../workshop/'+asset+'"')
+  if os.getenv('CONTEXT')=='deploy-preview':
+   # Printed handouts should stay useful after a preview expires.
+   notice='<aside aria-label="Classroom preview" style="padding:.5rem 6%;font-size:.9rem;background:#142f38;color:#fff;text-align:center">Classroom preview · Share the address of an open lesson to invite another reader. Printed QR codes open the edition at seminarschools.com.</aside>'
+   html=html.replace('<main id="main"',notice+'<main id="main"')
   page.write_text(html)
  for key in 'kp':
   subprocess.run([sys.executable,'-B',str(HERE/'studies.py'),str(room),key],check=True)
