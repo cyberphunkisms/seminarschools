@@ -1,47 +1,72 @@
 <!doctype html>
-<html lang="en-CA"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Read Klara and the Sun, Life of Pi or Frankenstein through illustrated seminars, close readings and printable course notebooks.">
 <title>Novel studies · Seminar Schools</title>
 <link rel="stylesheet" href="studio.css">
 <style>
-body{background:#faf5e7;color:#162f32}
-header#lobby,footer#return{display:flex;gap:1.35em;flex-wrap:wrap;align-items:center;padding:1em 5vw;font-size:.95rem}
-#lobby a:first-child{margin-right:auto;font-weight:bold;text-decoration:none}
-#lobby a,#return a{color:inherit}
-#hall{width:100%;max-width:none;padding:0}
-#night{isolation:isolate;position:relative;background:radial-gradient(ellipse at 18% 136%,#315758,transparent 67%),#112731;color:#fff6dc;text-align:center;padding:clamp(2.2em,5vw,5em) 4vw 3.5em;overflow:hidden}
-#night:before{content:"";position:absolute;inset:0;opacity:.4;background:radial-gradient(#fbfee4 1px,transparent 1.4px) 23px 32px/157px 129px,radial-gradient(#fff9d4 1px,transparent 1.4px) 0 0/91px 163px;z-index:-2}
-#night:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:5px;background:var(--rain)}
-#night h1{font:normal clamp(3.2rem,7.5vw,6.8rem)/1.12 Book,serif;letter-spacing:-.045em;margin:.1em 0;color:inherit}
-#night em{color:#ffcf81}#night p{margin:.4em auto;max-width:42ch}
-#hall .planets{max-width:1180px;margin:2.3em auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:3vw}
-#hall .planets a{color:inherit;text-decoration:none;display:flex;align-items:center;flex-direction:column;gap:.55em;padding:.7em}
-#hall .planets a:focus-visible{outline:3px solid #ffc063}
-#hall .nameplate{font:clamp(1.6rem,2.3vw,2.3rem)/1.08 Book,serif;color:#fff5de}
-#hall .ball{width:clamp(138px,16vw,260px);aspect-ratio:1;position:relative;margin-bottom:1.3rem;transition:transform .25s ease;border-radius:50%;background:#fff3ba;box-shadow:0 0 45px #e3a54130}
-#hall .ball img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
-#hall .ball:before,#hall .ball:after{content:"";position:absolute;inset:0;box-shadow:inset -25px -14px 32px #061932ac,inset 3px 4px 14px #fff1b2;border-radius:50%}
-#hall .ball:after{inset:34% -18%;border:1.5px solid #ffcb79;transform:rotate(-17deg);box-shadow:none;clip-path:polygon(0 0,11% 0,18% 46%,83% 46%,90% 0,100% 0,100% 100%,0 100%)}
-#hall .planets a:nth-child(2) .ball:after{transform:rotate(13deg);border-color:#8ee5df}
-#hall .planets a:nth-child(3) .ball:after{transform:rotate(-31deg);border-color:#c8adf9}
-#hall .planets a:is(:hover,:focus-visible) .ball{transform:translateY(-7px)}
-#hall small{font:bold .76rem Text,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#ffd597}
-#hall .call{max-width:28ch;color:#e0ebe6}
-#return{justify-content:center}
-@media(max-width:740px){#hall .planets{grid-template-columns:1fr;gap:1em}#hall .planets a{display:grid;grid-template-columns:29% 1fr;column-gap:7%;text-align:left}#hall .ball{width:100%;grid-row:1/4;margin:0}#hall .planets small{font-size:.68rem;letter-spacing:.06em}#hall .call{font-size:.94rem}header#lobby{gap:.85em;font-size:.85rem}}
-@media(prefers-reduced-motion:reduce){#hall .ball{transition:none!important;transform:none!important}}
+body{margin:0;background:#faf6eb;color:#192d34;font-family:Text,system-ui,sans-serif}
+#lobby,#hall,#return{width:min(90%,1120px);margin-inline:auto;padding:0}
+#lobby,#return{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;font-size:.91rem}
+#lobby{padding:1rem 0;border-bottom:1px solid #cdbfa6}
+#lobby a,#return a{color:inherit;text-decoration:none}
+#lobby a:first-child{margin-right:auto;display:flex;align-items:center;gap:.7rem;font:1.28rem Book,Georgia,serif}
+#lobby a:hover,#return a:hover{text-decoration:underline}
+#hall{margin-block:clamp(2rem,4vw,3.3rem) 2rem}
+#hall h1{font:400 clamp(2.9rem,6.3vw,5.35rem)/1.06 Book,Georgia,serif;letter-spacing:-.05em}
+#hall h1 em{color:#904724}
+#hall .intro{font-size:clamp(1rem,1.5vw,1.15rem);max-width:63ch;margin:.85rem 0 1.9rem}
+#books{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.45rem);position:relative}
+#books:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--rain)}
+#books li{margin:0;display:flex;padding-top:1.65rem;--tone:#92401d}
+#books li:nth-child(2){--tone:#0c6662}
+#books li:nth-child(3){--tone:#664573}
+#books a{color:inherit;text-decoration:none;display:flex;flex-flow:column;width:100%}
+#books img{display:block;width:100%;height:clamp(140px,16vw,218px);object-fit:cover;object-position:50% 44%;background:#eee5d4;border:1px solid #b9ab90}
+#books li:last-child img{object-position:center 60%}
+#books small{font:700 .8rem/1.4 Text,sans-serif;color:var(--tone);letter-spacing:.035em;margin-top:1rem}
+#books h2{font:normal clamp(1.55rem,2.55vw,2.25rem)/1.12 Book,Georgia,serif;letter-spacing:-.04em;margin:.3rem 0 .55rem}
+#books p{font-size:1rem;line-height:1.48;margin:0 0 1.2rem}
+#books strong{margin-top:auto;display:flex;justify-content:space-between;font-size:.93rem;color:var(--tone);border-top:1px solid #cdbfa6;padding-top:.72rem;align-items:center}
+#books a:is(:hover,:focus-visible) h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+a:focus-visible{outline:3px solid #0e6567;outline-offset:5px}
+#return{padding:1.05rem 0 2rem;border-top:1px solid #cdbfa6;gap:1rem 1.5rem;line-height:1.5}
+#return a:last-child{margin-left:auto}
+@media(max-width:760px){
+ #books{grid-template-columns:1fr;gap:0}
+ #books li{padding:1.15rem 0;border-bottom:1px solid #cdbfa6}
+ #books li:last-child{border:0;padding-bottom:0}
+ #books a{display:grid;grid-template-columns:clamp(75px,24vw,152px) 1fr;grid-template-rows:auto auto auto 1fr;gap:.3rem .95rem}
+ #books img{height:auto;aspect-ratio:.75;grid-row:1/5;align-self:start}
+ #books li:first-child img{object-position:left center}
+ #books li:nth-child(2) img{object-position:25% center}
+ #books h2,#books small,#books p,#books strong{margin:0;grid-column:2}
+ #books p{font-size:.94rem;line-height:1.38}
+ #books small{font-size:.73rem;letter-spacing:0}
+ #books strong{align-self:end;font-size:.85rem;border:0;padding-top:.25rem}
+ #lobby{gap:.8rem;font-size:.82rem}
+ #lobby a:first-child{font-size:1.02rem;gap:.45rem}
+ #lobby img{width:38px;height:38px}
+ #hall{margin-block:1.5rem}
+ #hall .intro{margin:.7rem 0 1.4rem}
+ #return a:last-child{margin-left:0}
+}
 </style>
-</head><body>
-<header id="lobby"><a href="/modules/">Seminar Schools</a><a href="/modules/?mode=galaxy">Galaxy</a><a href="/bb/play/account/">My BB</a></header>
-<main id="hall"><section id="night">
-<small>English &amp; literature</small>
+</head>
+<body>
+<a class="skip" href="#hall">Skip to the books</a>
+<header id="lobby"><a href="/"><img src="workshop/school.png" width="46" height="46" alt="">Seminar Schools</a><a href="/modules/">Module Multiverse</a></header>
+<main id="hall">
 <h1>Novel <em>studies</em></h1>
-<p>Choose a book. Bring your own copy and a pencil. You can write here or print a course notebook.</p>
-<div class="planets">
-<a href="klara-and-the-sun/"><span class="ball"><img alt="" src="art/k00.jpg"></span><small>Kazuo Ishiguro · 2021</small><span class="nameplate">Klara and the Sun</span><span class="call">Two faces at a shop window. Who gets the better view?</span></a>
-<a href="life-of-pi/"><span class="ball"><img alt="" src="art/p00.jpg"></span><small>Yann Martel · 2001</small><span class="nameplate">Life of Pi</span><span class="call">What could a witness on the lifeboat have proved?</span></a>
-<a href="frankenstein/"><span class="ball"><img alt="" src="art/f00.jpg"></span><small>Mary Shelley · 1818 &amp; 1831</small><span class="nameplate">Frankenstein</span><span class="call">One letter holds three voices. Whose account reaches home?</span></a>
-</div></section></main>
-<footer id="return"><a href="/modules/">All modules</a><a href="/bb/books/">Bookroom</a><a href="/bb/">Bookworm Burrows</a><a href="https://buymeacoffee.com/cyberphunk">Support the work</a></footer>
-<script>const s=location.search,k=new URLSearchParams(s).get('b'),map={k:'klara-and-the-sun',p:'life-of-pi',f:'frankenstein'};if(Object.hasOwn(map,k))location.replace(map[k]+'/'+s+location.hash)</script></body></html>
+<p class="intro">Choose a book to find a seminar for the chapter you’re reading. You can write in your browser or print a workbook, whichever suits your class.</p>
+<ul id="books">
+<li><a href="klara-and-the-sun/"><img alt="" src="art/k00.jpg"><small>Kazuo Ishiguro · 2021</small><h2>Klara and the Sun</h2><p>As Klara watches a girl pause outside the shop window, which of them is choosing the other?</p><strong>Table of contents <span aria-hidden="true">→</span></strong></a></li>
+<li><a href="life-of-pi/"><img alt="" src="art/p00.jpg"><small>Yann Martel · 2001</small><h2>Life of Pi</h2><p>If you had spent 227 days at sea with a Bengal tiger, where would you begin when someone on shore asked you what happened?</p><strong>Table of contents <span aria-hidden="true">→</span></strong></a></li>
+<li><a href="frankenstein/"><img alt="" src="art/f00.jpg"><small>Mary Shelley · 1818 &amp; 1831</small><h2>Frankenstein</h2><p>By the time Walton’s sister hears the Creature’s story, how many people have had a chance to change it?</p><strong>Table of contents <span aria-hidden="true">→</span></strong></a></li>
+</ul>
+</main>
+<footer id="return"><a href="/bb/books/">Bookroom</a><a href="/bb/">Bookworm Burrows</a><a href="/bb/play/account/">My BB</a><a href="https://buymeacoffee.com/cyberphunk">Support the work</a></footer>
+<script>const s=location.search,k=new URLSearchParams(s).get('b'),map={k:'klara-and-the-sun',p:'life-of-pi',f:'frankenstein'};if(Object.hasOwn(map,k))location.replace(map[k]+'/'+s+location.hash)</script>
+</body></html>
