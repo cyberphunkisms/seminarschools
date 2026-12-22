@@ -16,9 +16,10 @@ const forbid = (source, expression, label) => { if (expression.test(source)) fai
 
 const app = read('js/polymythcal-discovery.js');
 const css = read('css/polymythcal-discovery.css');
-const browseText = read('polymythseminars/browse.json');
+const browseTransfer = 'polymythseminars/browse-compact-v1.json';
+const browseText = read(browseTransfer);
 const watchText = read('polymythseminars/watchlist.json');
-const browse = JSON.parse(browseText);
+const browse = JSON.parse(read('polymythseminars/browse.json'));
 const watchlist = JSON.parse(watchText);
 const surfaces = [
   ['polymythseminars/index.html', 'en-CA', 'main'],
@@ -164,7 +165,7 @@ for (const [pattern, label] of [
 const budgets = [
   ['js/polymythcal-discovery.js', Buffer.byteLength(app), 100000],
   ['css/polymythcal-discovery.css', Buffer.byteLength(css), 26000],
-  ['polymythseminars/browse.json', Buffer.byteLength(browseText), 3200000],
+  [browseTransfer, Buffer.byteLength(browseText), 3200000],
   ['polymythseminars/watchlist.json', Buffer.byteLength(watchText), 240000],
 ];
 for (const [relative, size, ceiling] of budgets) if (size > ceiling && !require('./lib/technical-repair-size-receipt').exactAsset(JSON.parse(read('RELEASE_MANIFEST.json')),relative,size)) failures.push(`${relative} exceeds its efficiency ceiling: ${size}/${ceiling} bytes`);

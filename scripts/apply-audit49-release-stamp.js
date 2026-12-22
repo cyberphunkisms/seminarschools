@@ -95,17 +95,27 @@ for (const target of [...new Set(files)].sort()) {
     if (error?.code === 'ENOENT') continue;
     throw error;
   }
-  const staleAssets = [...previousAssets].filter(asset => before.includes(asset));
-  if (!staleAssets.length) continue;
   const relative = path.relative(ROOT, target).split(path.sep).join('/');
+  const staleAssets = [...previousAssets].filter(asset => before.includes(asset));
+  let after = staleAssets.reduce(
+    (source, asset) => source.split(asset).join(currentAsset),
+    before,
+  );
+  // The restored About teaser may reference a token from a different
+  // reviewed release than the immediately preceding build manifest.
+  // Bind only its compact featured-feed URL to the authoritative stamp.
+  if (relative === 'about/index.html') {
+    const featured = /\/polymythseminars\/featured\.json\?v=\d{8}-[a-z0-9-]+(?=['"])/g;
+    if ([...after.matchAll(featured)].length !== 1) {
+      throw new Error('About page must reference exactly one versioned compact featured feed');
+    }
+    after = after.replace(featured, `/polymythseminars/featured.json?v=${currentAsset}`);
+  }
+  if (after === before) continue;
   if (CHECK) {
     stale.push(relative);
     continue;
   }
-  const after = staleAssets.reduce(
-    (source, asset) => source.split(asset).join(currentAsset),
-    before,
-  );
   const temporary = `${target}.audit49-tmp`;
   const priorStat = fs.statSync(target);
   fs.writeFileSync(temporary, after, {mode: priorStat.mode});

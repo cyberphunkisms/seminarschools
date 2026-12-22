@@ -122,10 +122,11 @@ class Book:
   self.c.linkURL(pic['url'],(x,792-y-h,x+w,792-y),relative=0)
  def url(self,id):
   return f'https://seminarschools.com/modules/novels/{slug[self.b]}/?'+('s='+str(int(id[1:])) if self.typ=='legacy' or self.b=='f' else 'lesson='+id)+f'&c={self.course}'
- def bottom(self,r,tip=None):
+ def bottom(self,r,tip=None,*,curriculum_link=False):
   u=self.url(r['id']);self.hline(690);self.block(44,702,tip or 'Scan for the seminar. You can also work entirely on paper.',407,'B',10,ac,maxrows=2)
   self.block(44,732,u[8:] if self.typ=='legacy' else f"seminarschools.com/modules/novels/{slug[self.b]}/   ·   {r['id'].upper()}   ·   {self.course}",412,'D',9,mid,maxrows=1)
-  self.c.linkURL(u,(42,42,448,94))
+  # On pages with a curriculum reference, leave a two-point gap between the two links.
+  self.c.linkURL(u,(42,42,448,68 if curriculum_link else 94))
   n,geom=qrdata(u);side=65;self.tag('Figure','Open this reading. '+u);self.c.saveState();self.c.translate(503,31);self.c.scale(side/n,side/n);self.c.setFillColor(HexColor('#000000'));self.c.addLiteral(geom);self.c.restoreState();self.end()
   self.c.linkURL(u,(493,25,576,103))
   self.block(477,728,str(self.pg),40,'SB',11,ink,align='right',tag='Artifact')
@@ -243,7 +244,7 @@ class Book:
   assert h<679,(r['id'],h)
   if h<640:self.writearea(h+2,673)
   self.c.linkURL(self.ex['url'],(42,70,450,94))
-  self.bottom(r,f"Ontario · {self.course}   /   {self.ex['label']}   /   Cite your edition and page.")
+  self.bottom(r,f"Ontario · {self.course}   /   {self.ex['label']}   /   Cite your edition and page.",curriculum_link=True)
  def older(self,r,i):
   h=self.header(r,i,'Companion reading')
   h=self.block(44,h,r['opening'],524,'I',12,ac,maxrows=2)
@@ -257,7 +258,7 @@ class Book:
   self.writearea(h+7,645,self.course=='ENG2P')
   self.block(44,654,'Name  _________________________________    Edition and page  _________________________________',524,'D',10,mid,maxrows=1)
   self.c.linkURL(self.ex['url'],(42,70,450,94))
-  self.bottom(r,'Companion '+str(i)+'   /   '+self.ex['label']+'   /   Bring this page to the discussion.')
+  self.bottom(r,'Companion '+str(i)+'   /   '+self.ex['label']+'   /   Bring this page to the discussion.',curriculum_link=True)
  def run(self):
   if self.typ=='student':self.cover();self.index()
   for i,r in enumerate(self.rows,1):
@@ -269,7 +270,11 @@ class Book:
   self.c.save()
   with pdf.open(self.out) as p:
    assert len(p)==len(self.urls);assert p.xref_get_key(p.pdf_catalog(),'StructTreeRoot')[0]=='xref'
+   from itertools import combinations
    for i,pg in enumerate(p):
+    for a,b in combinations(pg.get_links(),2):
+     if a.get('uri')!=b.get('uri') and a['from'].intersects(b['from']):
+      raise ValueError(('Overlapping link targets',self.out,i+1,a['from'],b['from']))
     raw=pg.get_text()
     assert not re.search(r'(?<![A-Za-z])XP(?![A-Za-z])',raw) and 'chatgpt.com' not in raw and '\ufffd' not in raw, (self.out,i,raw)
     if self.urls[i]:

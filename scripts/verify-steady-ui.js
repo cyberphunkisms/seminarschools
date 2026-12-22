@@ -13,10 +13,6 @@ const GEOMETRY_CONTRACTS = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'data', 'geometry-route-contracts.json'), 'utf8'),
 );
 assertGeometryVersionScheme(GEOMETRY_CONTRACTS);
-const SOURCE_SKIP = new Set([
-  '.git', 'node_modules', '.netlify', 'public', 'fixtures',
-  '.public-build-staging', '.public-build-previous',
-]);
 const PUBLIC_SKIP = new Set(['.git', 'node_modules', '.netlify']);
 const errors = [];
 const warnings = [];
@@ -33,6 +29,30 @@ function walk(dir, skip, exts, out = []) {
 }
 function rel(base, file) { return path.relative(base, file).replace(/\\/g, '/'); }
 function read(file) { return fs.readFileSync(file, 'utf8'); }
+// The public publisher adds the canonical quotation and its strictly scoped
+// stylesheet after the source calm layer. Accept that exact reviewed CSS only;
+// an arbitrary page style or a modified quotation stylesheet remains an error.
+const EPIGRAPH_LINK = '<link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>';
+const EPIGRAPH_CSS_SHA256 = '26af1c62fa8705dd6ff0672d9e97c40685fd870d5af658691f3283f20a1bfc5e';
+let epigraphCssVerified;
+function isReviewedPublishedEpigraph(tag, styles, html, label) {
+  if (label !== 'public' || tag !== EPIGRAPH_LINK
+      || styles.filter(style => style.tag === EPIGRAPH_LINK).length !== 1
+      || html.split('<!-- page-epigraph:start -->').length !== 2
+      || html.split('<!-- page-epigraph:end -->').length !== 2) return false;
+  if (epigraphCssVerified === undefined) {
+    const sourceFile = path.join(ROOT, 'css/page-epigraph.css');
+    const publicFile = path.join(PUBLIC, 'css/page-epigraph.css');
+    epigraphCssVerified = false;
+    if (fs.existsSync(sourceFile) && fs.existsSync(publicFile)) {
+      const source = fs.readFileSync(sourceFile);
+      const published = fs.readFileSync(publicFile);
+      const hash = require('node:crypto').createHash('sha256').update(source).digest('hex');
+      epigraphCssVerified = hash === EPIGRAPH_CSS_SHA256 && source.equals(published);
+    }
+  }
+  return epigraphCssVerified;
+}
 function inspectHtml(files, base, label) {
   for (const file of files) {
     const r = rel(base, file);
@@ -82,19 +102,32 @@ function inspectHtml(files, base, label) {
     const styles = [...head.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/ig)]
       .map(match => ({ index: match.index, tag: match[0] }));
     const laterStyles = styles.filter(style => style.index > calmPos);
-    if (
-      calmPos >= 0
-      && laterStyles.some(style => !style.tag.includes('/css/audit45-localization.css'))
-    ) {
-      errors.push(`${label}:${r}: only Audit 45 language/font overrides may follow calm-ux.css`);
+    if (calmPos >= 0 && laterStyles.some(style =>
+      !style.tag.includes('/css/audit45-localization.css')
+      && !isReviewedPublishedEpigraph(style.tag, styles, html, label)
+    )) {
+      errors.push(`${label}:${r}: only Audit 45 language/font overrides and the exact reviewed public epigraph stylesheet may follow calm-ux.css`);
     }
   }
 }
 
-const sourceHtml = walk(ROOT, SOURCE_SKIP, ['.html']);
+// Verify the canonical source route inventory used by the geometry finalizer
+// and both geometry checks. Staged student/reader publisher inputs are not
+// legacy source routes and are checked by their own release publishers.
+// Every actual public HTML page remains within this gate.
+const sourceHtml = require('./lib/current-html-files').currentHtmlFiles(ROOT);
 const publicHtml = walk(PUBLIC, PUBLIC_SKIP, ['.html']);
 inspectHtml(sourceHtml, ROOT, 'source');
 inspectHtml(publicHtml, PUBLIC, 'public');
+const sourceRoutes = new Set(sourceHtml.map(file => rel(ROOT, file)).filter(r => !/^google.*\.html$/i.test(path.basename(r))));
+const publicRoutes = new Set(publicHtml.map(file => rel(PUBLIC, file)).filter(r => !/^google.*\.html$/i.test(path.basename(r))));
+for (const r of publicRoutes) {
+  if (!sourceRoutes.has(r)) errors.push(`public:${r}: no canonical source route`);
+}
+for (const r of sourceRoutes) {
+  const sourceOnlyControl = geometryExemptionForRelativeHtmlPath(GEOMETRY_CONTRACTS, r) === GEOMETRY_CONTRACTS.coverage.control_page_exemption_value;
+  if (!sourceOnlyControl && !publicRoutes.has(r)) errors.push(`source:${r}: no public route`);
+}
 
 const activeRoots = ['index.html', '404.html', 'aa', 'about', 'agora', 'aitr', 'bb', 'bbinvite', 'bookwormcard', 'campaigns', 'cfps', 'css', 'dashboard', 'fellowships', 'florilegium', 'humanities', 'js', 'lectures', 'leizu', 'main', 'marginalia', 'nutrition', 'ohm-dome', 'philosophy', 'polymyth', 'polymythcal', 'polymythseminars', 'reviews', 'saul', 'seminars', 'sitemap', 'teacherresources', 'university', 'writingclub', 'writinggrads', 'writingjuniors', 'writingkids', 'writingteens'];
 const runtimeFiles = [];

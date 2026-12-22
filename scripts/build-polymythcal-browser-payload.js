@@ -28,6 +28,8 @@ const {
   parentId
 } = require('./lib/polymythcal-discovery-model');
 
+const {encodeBrowseTransport, decodeBrowseTransport} = require('../js/polymythcal-discovery-core');
+const COMPACT_BROWSER_RELATIVE = 'polymythseminars/browse-compact-v1.json';
 const ROOT = path.resolve(__dirname, '..');
 const CANONICAL_PATH = path.join(ROOT, 'data', 'polymyth-seminar-events.json');
 const RELEASE_MANIFEST_PATH = path.join(ROOT, 'RELEASE_MANIFEST.json');
@@ -161,7 +163,9 @@ function buildReport(canonicalBytes, payloads, outputBytes) {
     generated_at: payloads.browse._generated_at,
     schema: payloads.browse._schema,
     canonical_path: 'data/polymyth-seminar-events.json',
-    browser_path: 'polymythseminars/browse.json',
+    browser_path: COMPACT_BROWSER_RELATIVE,
+    legacy_browser_path: 'polymythseminars/browse.json',
+    legacy_browser_sha256: sha256(outputBytes.legacyBrowser),
     watchlist_path: 'polymythseminars/watchlist.json',
     research_path: 'polymythseminars/research.json',
     publication_surfaces_path: 'data/polymythcal-publication-surfaces.json',
@@ -237,17 +241,21 @@ function main() {
     writeIfChanged(RELEASE_MANIFEST_PATH, `${JSON.stringify(releaseManifest, null, 2)}\n`);
   }
 
-  const browserText = serializeBrowserPayload(payloads.browse);
+  const legacyBrowserText = serializeBrowserPayload(payloads.browse);
+  const browserText = serializeBrowserPayload(encodeBrowseTransport(payloads.browse));
+  if (serializeBrowserPayload(decodeBrowseTransport(JSON.parse(browserText))) !== legacyBrowserText) throw new Error('Lossless chronology roundtrip failed');
   const watchlistText = serializeWatchlistPayload(payloads.watchlist);
   const researchText = serializeResearchPayload(payloads.research);
   const manifestText = serializeSurfaceManifest(payloads.manifest);
   const outputBytes = {
     browser: Buffer.from(browserText),
+    legacyBrowser: Buffer.from(legacyBrowserText),
     watchlist: Buffer.from(watchlistText),
     research: Buffer.from(researchText),
     manifest: Buffer.from(manifestText)
   };
   const report = buildReport(canonicalBytes, payloads, outputBytes);
+  if (report.browser_raw_bytes > 3250000 || report.browser_gzip_bytes > 360000) throw new Error(`Browser chronology exceeds transport budget: ${report.browser_raw_bytes}/3250000 raw; ${report.browser_gzip_bytes}/360000 gzip`);
   if (report.missing_exact_external_action_count
       || report.mismatched_external_action_count
       || report.broad_source_projection_count) {
@@ -265,7 +273,8 @@ function main() {
   }
 
   const changes = {
-    browse: writeIfChanged(BROWSER_PATH, browserText),
+    browse: writeIfChanged(BROWSER_PATH, legacyBrowserText),
+    compactBrowse: writeIfChanged(path.join(ROOT, COMPACT_BROWSER_RELATIVE), browserText),
     watchlist: writeIfChanged(WATCHLIST_PATH, watchlistText),
     research: writeIfChanged(RESEARCH_PATH, researchText),
     surfaces: writeIfChanged(SURFACE_MANIFEST_PATH, manifestText)

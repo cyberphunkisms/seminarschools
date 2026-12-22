@@ -41,8 +41,57 @@ FOCUSED = (
     "writinggrads", "university", "philosophy", "humanities", "cfps",
     "lectures", "fellowships",
 )
-# The verified R28 website and the R42 event inventory preserve the same 38 alias-to-event mappings.
-FRENCH_LEGACY_ALIAS_COUNT = 38
+# The 38 historical alias targets were recovered from the December 5 source
+# at commit 1a6d095e9cfc65c04816cf5f61bf34e7d512f190, then compared with
+# earlier archived 32- and 34-alias inventories. The December 11 reviewed
+# identity migrations add six explicit predecessor/identity-key aliases.
+# Protect the exact mappings, not just a count that can hide substitutions.
+FRENCH_LEGACY_ALIAS_TARGETS = {
+    "0cc0dee6936c": "tifa-2026-festival",
+    "1dfccacbd0ee4c6787eb": "jessamy-stursberg-poetry-prize-2027",
+    "22f33e9649f13bf1aac5": "edb124435d99",
+    "4b607ac0260d4e0bf7a0": "275a3d6c2cb5",
+    "4fb85a6fa478ef04860b": "world-historian-student-essay-prize-2027",
+    "5a34126e195202c2490a": "fdc0f440490c",
+    "92de21e054230cc057f4": "119d86af47de",
+    "98410ad8a93b": "3018f2437e1f",
+    "9da10dbbb785": "3018f2437e1f",
+    "b62fe9ac2e56": "the-impressionist-revolution-monet-to-matisse-2026-07-07",
+    "c5886c8e117e20ec199f": "3018f2437e1f",
+    "caribana-grand-parade-2026-08-01": "119d86af47de",
+    "caribana-official-launch-2026-2026-06-13": "edb124435d99",
+    "dbb45255a1edd481a7ec": "harbourfront-dancing-on-square-2026",
+    "e7281bb31dadf79e4da0": "tifa-2026-festival",
+    "f46b0f677f7714a686a8": "river-of-words-poetry-and-art-contest-2027",
+    "f6d0075d3bf54d90044d": "the-impressionist-revolution-monet-to-matisse-2026-07-07",
+    "fb6901af262e552fff4a": "bees-a-story-of-survival-2026-05-16",
+    "fec4b1adf01c0d1256cb": "3018f2437e1f",
+    "ffe0a53620f99856f294": "nour-abuhusan-phd-qualifying-exam-women-under-the--2026-04-21",
+    "guelph-jazz-colloquium-2026": "guelph-jazz-festival-colloquium-2026-artists-on-of-2026-09-10",
+    "guelph-jazz-festival-colloquium-2026-artists-on-off-the-record-2026-09-1": "guelph-jazz-festival-colloquium-2026-artists-on-of-2026-09-10",
+    "health-policy-symposium-and-sinclair-lecture-aging-in-communities-2026-0": "f0c0fc6d67a3",
+    "hughlings-jackson-lecture-2026-behaviour-brain-computation-and-evolution": "285112aa8a67",
+    "jessamy-stursberg-poetry-prize-youth-2027": "jessamy-stursberg-poetry-prize-2027",
+    "mcgill-hughlings-jackson-lecture-2026": "285112aa8a67",
+    "nour-abuhusan-phd-qualifying-exam-women-under-the--2026-04-20": "nour-abuhusan-phd-qualifying-exam-women-under-the--2026-04-21",
+    "queens-health-policy-symposium-2026": "f0c0fc6d67a3",
+    "research-54ecc2f1065b": "bees-a-story-of-survival-2026-05-16",
+    "research-90988e54ea05": "fdc0f440490c",
+    "research-c84ae4435173": "harbourfront-dancing-on-square-2026",
+    "river-of-words-2027-watch": "river-of-words-poetry-and-art-contest-2027",
+    "toronto-caribbean-carnival-2026-caribana-59th-year-2026-07-30": "275a3d6c2cb5",
+    "toronto-cologne-graduate-student-colloquium-2026-2026-10-29": "toronto-cologne-graduate-colloquium-2026",
+    "toronto-international-festival-of-authors-2026-tif-2026-10-27": "tifa-2026-festival",
+    "university-lecture-series-catherine-fogerty-on-the-ethics-of-storytellin": "2c6865c009bf",
+    "university-lecture-series-esme-fuller-thomson-on-optimal-aging-2026-10-0": "a9cf2946cd6e",
+    "university-lecture-series-w-david-ward-alan-toff-lecturer-eyes-of-societ": "8d9bc31ec525",
+    "university-of-toronto-philosophy-graduate-conference-2026-2026-10-16": "university-of-toronto-philosophy-graduate-conferen-2026-10-16",
+    "utoronto-philosophy-graduate-conference-2026": "university-of-toronto-philosophy-graduate-conferen-2026-10-16",
+    "utoronto-uls-ethics-of-storytelling-2026-10-22": "2c6865c009bf",
+    "utoronto-uls-eyes-of-society-2026-11-12": "8d9bc31ec525",
+    "utoronto-uls-optimal-aging-2026-10-08": "a9cf2946cd6e",
+    "wha-world-historian-essay-2027-watch": "world-historian-student-essay-prize-2027"
+}
 
 failures: list[str] = []
 assertions = 0
@@ -330,8 +379,10 @@ for event in events:
         )
         legacy_alias_targets[alias_id] = str(event["id"])
 check(
-    len(legacy_alias_targets) == FRENCH_LEGACY_ALIAS_COUNT,
-    f"French legacy event alias count changed: {len(legacy_alias_targets)}/{FRENCH_LEGACY_ALIAS_COUNT}",
+    legacy_alias_targets == FRENCH_LEGACY_ALIAS_TARGETS,
+    "French legacy event alias mappings changed: "
+    f"missing or retargeted {sorted(set(FRENCH_LEGACY_ALIAS_TARGETS.items()) - set(legacy_alias_targets.items()))}; "
+    f"unexpected {sorted(set(legacy_alias_targets.items()) - set(FRENCH_LEGACY_ALIAS_TARGETS.items()))}",
 )
 french_event_directories = {
     path.name for path in french_event_root.iterdir() if path.is_dir()

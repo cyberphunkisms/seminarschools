@@ -1021,10 +1021,38 @@ function generateSitemap(generated, previousManifest = {}) {
   ];
   const projectRoutes=require('./build-project-catalogue').sitemapRoutes();
   const grammarRoot = SITE + '/grammarlogic/';
-  const grammarIndex = JSON.parse(read('grammarlogic/pages/index.json'));
-  const grammarPages = grammarIndex.documents.flatMap(({pages}) => [
-    grammarRoot + path.posix.dirname(pages[0].html) + '/index.html',
-    ...pages.map(page => grammarRoot + page.html),
+  // The document index is not a complete route inventory: it omits games,
+  // standalone activities and newer worksheets. Use only the canonical,
+  // indexable HTML already selected for the legacy public build.
+  const grammarPages = require('./lib/source-html-inventory').sourceHtmlDocuments(ROOT)
+    .filter(relative => relative.startsWith('grammarlogic/'))
+    .flatMap(relative => {
+      const head = read(relative).match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1] || '';
+      const attrValue = (tag, name) => tag.match(new RegExp(`\\b${name}\\s*=\\s*(["'])(.*?)\\1`, 'i'))?.[2] || '';
+      const metas = [...head.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+      if (metas.some(tag => attrValue(tag, 'http-equiv').toLowerCase() === 'refresh')) return [];
+      if (metas.some(tag => attrValue(tag, 'name').toLowerCase() === 'robots'
+        && /(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(attrValue(tag, 'content')))) return [];
+      const canonicals = [...head.matchAll(/<link\b[^>]*>/gi)].map(match => match[0])
+        .filter(tag => attrValue(tag, 'rel').toLowerCase() === 'canonical');
+      const route = SITE + '/' + relative.replace(/\/index\.html$/, '/');
+      if (canonicals.length !== 1) return [];
+      const canonical = attrValue(canonicals[0], 'href');
+      if (canonical === route) return [route];
+      // Metadata hygiene normalizes these reviewed reader index documents
+      // later in the build; register that exact final canonical now.
+      if (/^grammarlogic\/pages\/[A-Za-z0-9.-]+\/index\.html$/.test(relative)
+          && canonical === route + 'index.html') return [route];
+      return [];
+    });
+  const grammarHtml = new Set(grammarPages);
+  // These two AP URLs belong to the separately reviewed R105 prebuilt
+  // publisher; the legacy editable-source projection has neither route.
+  // Preserve the reviewed hosted sitemap, but do not advertise its absent
+  // routes in this generated, standalone legacy sitemap.
+  const latePublishedRoutes = new Set([
+    SITE + '/aparthistory/',
+    SITE + '/modules/aparthistory/gallery/',
   ]);
   const tabletDirectory=path.join(ROOT,'bookwormcard','tablet');
   const tabletRoutes=fs.existsSync(tabletDirectory)
@@ -1032,7 +1060,7 @@ function generateSitemap(generated, previousManifest = {}) {
       .filter(entry=>entry.isFile()&&(entry.name==='index.html'||/^0[1-8]_[A-Za-z_]+\.html$/.test(entry.name)))
       .map(entry=>SITE+'/bookwormcard/tablet/'+(entry.name==='index.html'?'':entry.name))
     : [];
-  const keep=existingUrls.filter(u=> !u.startsWith(SITE+'/projects/') && !u.startsWith(grammarRoot+'pages/') && !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
+  const keep=existingUrls.filter(u=> !u.startsWith(SITE+'/projects/') && !latePublishedRoutes.has(u) && !(u.startsWith(grammarRoot) && (!/\.[a-z0-9]{1,12}$/i.test(u) || /\.html?$/i.test(u)) && !grammarHtml.has(u)) && !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
   const bilingualEvents=generated.events.flatMap(item=>[
     item.url,
     item.url.replace('/polymythseminars/events/','/polymythseminars/fr/events/'),
@@ -1133,6 +1161,26 @@ function main(){
 
     const methodHtml=read('polymyth/methodologylist/index.html');
     const seed=parseSeedWithAddenda(methodHtml);
+    // Read-only provenance for the existing over-budget methodology page.
+    // Keep the size gate unchanged; show which already-reviewed bytes the
+    // canonical generator started from and what authored corpus it parsed.
+    if (!CHECK) {
+      const methodPath='polymyth/methodologylist/index.html';
+      const digest=value=>crypto.createHash('sha256').update(value).digest('hex');
+      const profile=html=>{
+        const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)]
+          .map(match=>match[1]).sort((a,b)=>b.length-a.length);
+        return {bytes:Buffer.byteLength(html),sha256:digest(html),
+          gzip:require('node:zlib').gzipSync(html,{level:9}).length,
+          principalScriptSha256:digest(scripts[0]||''),
+          corpusSha256:digest(JSON.stringify(parseSeedWithAddenda(html)))};
+      };
+      const prior=exists('public/'+methodPath)?profile(read('public/'+methodPath)):null;
+      const inventory=exists('PUBLIC_FILES_SHA256.json')?JSON.parse(read('PUBLIC_FILES_SHA256.json')):null;
+      const reviewed=inventory?.files?.find(row=>row.path==='public/'+methodPath)||null;
+      console.log('METHODOLOGY SIZE INPUT '+JSON.stringify({source:profile(methodHtml),prior,reviewed,
+        priorMatchesReviewed:!!prior&&prior.sha256===reviewed?.sha256&&prior.bytes===reviewed?.bytes,entries:seed.length}));
+    }
     injectMethodologyRoot(seed);
     const methodology=generateMethodologyPages(seed);
     const methodologyPrefixes=[...new Set(methodology.map(item=>item.url))];

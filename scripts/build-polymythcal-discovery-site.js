@@ -310,7 +310,7 @@ function page(surface, locale) {
 ${locale === 'fr' ? `${localizationStyle}\n` : ''}<link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43">
 <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
 </head>
-<body ${geometry} data-page-weight="light" data-pm-app="discovery-v2" data-pmd-surface="${surface}" data-pmd-source="${dataUrl}"${surface === 'main' ? ' data-pmd-landing="local-agenda"' : ''}${surface === 'research' ? ' data-pmd-research-source="/polymythseminars/research.json"' : ''}>
+<body ${geometry} data-page-weight="light" data-pm-app="discovery-v2" data-pmd-surface="${surface}" data-pmd-source="${dataUrl}"${isMonitoring ? '' : ' data-pmd-browse-transport="/polymythseminars/browse-compact-v1.json"'}${surface === 'main' ? ' data-pmd-landing="local-agenda"' : ''}${surface === 'research' ? ' data-pmd-research-source="/polymythseminars/research.json"' : ''}>
 <a class="skip-link" href="#pmdResultsTitle">${t.skip}</a>
 <button class="theme-toggle" type="button" aria-label="${t.theme}" aria-pressed="false"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button>
 <main class="pmd-shell" id="main-content">
