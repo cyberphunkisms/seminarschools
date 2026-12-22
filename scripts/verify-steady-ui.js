@@ -29,6 +29,30 @@ function walk(dir, skip, exts, out = []) {
 }
 function rel(base, file) { return path.relative(base, file).replace(/\\/g, '/'); }
 function read(file) { return fs.readFileSync(file, 'utf8'); }
+// The public publisher adds the canonical quotation and its strictly scoped
+// stylesheet after the source calm layer. Accept that exact reviewed CSS only;
+// an arbitrary page style or a modified quotation stylesheet remains an error.
+const EPIGRAPH_LINK = '<link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>';
+const EPIGRAPH_CSS_SHA256 = '26af1c62fa8705dd6ff0672d9e97c40685fd870d5af658691f3283f20a1bfc5e';
+let epigraphCssVerified;
+function isReviewedPublishedEpigraph(tag, styles, html, label) {
+  if (label !== 'public' || tag !== EPIGRAPH_LINK
+      || styles.filter(style => style.tag === EPIGRAPH_LINK).length !== 1
+      || html.split('<!-- page-epigraph:start -->').length !== 2
+      || html.split('<!-- page-epigraph:end -->').length !== 2) return false;
+  if (epigraphCssVerified === undefined) {
+    const sourceFile = path.join(ROOT, 'css/page-epigraph.css');
+    const publicFile = path.join(PUBLIC, 'css/page-epigraph.css');
+    epigraphCssVerified = false;
+    if (fs.existsSync(sourceFile) && fs.existsSync(publicFile)) {
+      const source = fs.readFileSync(sourceFile);
+      const published = fs.readFileSync(publicFile);
+      const hash = require('node:crypto').createHash('sha256').update(source).digest('hex');
+      epigraphCssVerified = hash === EPIGRAPH_CSS_SHA256 && source.equals(published);
+    }
+  }
+  return epigraphCssVerified;
+}
 function inspectHtml(files, base, label) {
   for (const file of files) {
     const r = rel(base, file);
@@ -78,11 +102,11 @@ function inspectHtml(files, base, label) {
     const styles = [...head.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/ig)]
       .map(match => ({ index: match.index, tag: match[0] }));
     const laterStyles = styles.filter(style => style.index > calmPos);
-    if (
-      calmPos >= 0
-      && laterStyles.some(style => !style.tag.includes('/css/audit45-localization.css'))
-    ) {
-      errors.push(`${label}:${r}: only Audit 45 language/font overrides may follow calm-ux.css`);
+    if (calmPos >= 0 && laterStyles.some(style =>
+      !style.tag.includes('/css/audit45-localization.css')
+      && !isReviewedPublishedEpigraph(style.tag, styles, html, label)
+    )) {
+      errors.push(`${label}:${r}: only Audit 45 language/font overrides and the exact reviewed public epigraph stylesheet may follow calm-ux.css`);
     }
   }
 }
