@@ -1,5 +1,6 @@
 // Invitations and essays share each course's existing opening notebook.
 const preReading=__INVITATIONS__,essayTexts=__ESSAYS__;
+const sunStudy=__SUN_TRADITIONS__;
 const studyRoots={p:'lifeofpi',k:'klara'};
 function studyParams(){
  const v=new URLSearchParams(local&&location.hash.startsWith('#b=')?location.hash.slice(1):location.search);
@@ -18,6 +19,7 @@ function studyParams(){
  const skip=document.querySelector('a.skip');
  if(skip)skip.href=location.pathname+location.search+'#main';
  if(!short&&!guided)return v;
+ if(short==='k'&&part==='sun')v.set('theme','sun');
  const pathCourse=short&&(track||level||part||'').toUpperCase();
  if(!v.has('c')&&valid(D.courses,pathCourse))v.set('c',pathCourse);
  if(['lesson','s','invite','essay'].some(k=>v.has(k)))return v;
@@ -33,6 +35,7 @@ function studyParams(){
 const studyView=()=>book==='f'||id?'':studyParams().get('invite')==='1'?'invite':studyParams().get('essay')==='1'?'essay':'';
 const moduleShelf=()=>link('https://seminarschools.com/modules/','Find more modules '+icon('arrow',15),'plain withicon');
 function studyURL(view,c=course){
+ if(view==='invite'&&sunActive())return sunPath(c);
  if(!local&&view&&studyRoots[book])return '/'+studyRoots[book]+'/'+(view==='essay'?'essay/':'')+c.toLowerCase()+'/';
  const p=new URLSearchParams();if(local)p.set('b',book);if(view)p.set(view,'1');p.set('c',c);return bookURL(book,p)
 }
@@ -46,7 +49,7 @@ function invitePaper(c){
  const name=book+'-invite-'+c+'.pdf',src=window.collectivePDF?window.collectivePDF(name):'../workshop/print/'+name;
  return '<a class="withicon '+(c==='complete'?'plain':'outline')+'" data-invite-paper="'+c+'" href="'+esc(src)+'" download="'+slug[book]+'-before-reading-'+c+'.pdf">'+icon('down',15)+(c==='complete'?'All levels PDF':c+' PDF')+'</a>'
 }
-const paperChoices=()=>invitePaper(course)+invitePaper('complete');
+const paperChoices=()=>sunActive()?sunPDF(course)+sunPDF('complete'):invitePaper(course)+invitePaper('complete');
 function firstActivity(code){
  const d=preReading[book],row=d.questions.find(x=>x.code===code),o=row.opening;
  const left=$('#firstFrame .firstTop>div'),reply=$('#firstFrame .firstReply'),source=left.querySelector('.sourceRow');
@@ -88,6 +91,7 @@ function invitationHome(){
   $('#firstFrame .firstReply').insertAdjacentHTML('beforebegin',voicePanel(o));
   $('#firstFrame .firstReply').insertAdjacentHTML('afterend',homeworkText(preReading[book]));
  }
+ if(book==='k'&&!local&&!$('.sunSwitch'))$('#firstFrame').insertAdjacentHTML('beforebegin',sunSwitch(false));
  const primary=$('.hero .flex');
  const open=primary.querySelector('[data-action=openPage]');
  if(open){open.outerHTML=studyLink('invite','Before you read '+icon('arrow'),'action withicon')}
@@ -106,9 +110,10 @@ function introQuestion(code){
 function renderIntro(){
  key=book+'.opening.'+course;form=work[key]||{};
  const d=preReading[book],p=book==='p',params=studyParams(),all=params.get('all')==='1',first=list(book)[0];
+ if(sunActive())return renderSun(params);
  document.title='Before you read · '+title(book)+' · Seminar Schools';
  $('#main').innerHTML='<article class="studyDoor" id="welcomeStudy"><header class="starterHead"><div><span class="ticket">Before you read · '+D.books[book][1]+'</span><h1>'+info[book].name+'</h1></div><div class="tools">'+courses()+paperChoices()+'</div></header>'+
- invitation(book)+
+ (book==='k'&&!local?sunSwitch(false):'')+invitation(book)+
  '<section class="starterChoice" id="chooseLevel"><span class="ticket">02 &nbsp; / &nbsp; Choose a question</span><h2>'+ (p?'How much can you see in a gesture?':'What would you put under the photograph?')+'</h2>'+
  '<p>You can explore any of these questions in your paper notebook, beginning with the suggestion for '+course+' or following the colours from a detail in the picture to a question of your own.</p>'+
  '<div class="rainRail" role="group" aria-label="Pre-reading questions from easiest to hardest">'+d.questions.map((x,i)=>'<button type="button" class="railPin" data-tone="'+x.rank+'" data-start="'+x.code+'" aria-label="'+esc((i+1)+' · '+steps[x.rank]+' · '+(x.code==='own'?'Open inquiry':x.code))+'">'+(i+1)+'</button>').join('')+'</div>'+
@@ -152,6 +157,7 @@ function essayMaterial(){
   if(b!==book)continue;
   if(c==='opening'){
    const pre=[...preReading[b].questions.flatMap(t=>[['pre'+t.code,t.text],['more'+t.code,t.further]]),['ownOpening','My independent opening'],['preRevision',preReading[b].rethink],['preExperiment',preReading[b].make],['begin','Earlier opening note']];
+   if(b==='k')pre.push(['sunDraft','Sun traditions · First entry'],['sunReturn','Sun traditions · Second reading'],['sunOwnDraft','Sun traditions · My question'],['sunOwnReturn','Sun traditions · Revised question']);
    if(v.initialEntry&&v.initialEntry!==v[frameKey(b)])pre.unshift(['initialEntry','My first version']);
    for(const [name,label] of pre)if(v[name]?.trim())saved.push(detail(esc(n+' · '+label),'<blockquote>'+esc(v[name])+'</blockquote>'));
    continue;
@@ -199,4 +205,87 @@ document.addEventListener('click',e=>{
  }
  introQuestion(el.dataset.start||el.dataset.chooseIntro||course);
  if(el.dataset.chooseIntro){el.closest('details').open=false;$('#inviteQuestion').focus()}
+});
+
+// The two paths share a course, while each keeps its own notebook fields.
+function sunActive(){
+ return !local && book==='k' && studyParams().get('theme')==='sun';
+}
+function sunPath(c,own=false){
+ return '/klara/sun/'+c.toLowerCase()+'/'+(own?'?try=own':'');
+}
+function sunSwitch(on){
+ const option=(url,label,active)=>'<a data-klara-path href="'+url+'"'+(active?' aria-current="page"':'')+'>'+label+'</a>';
+ return '<nav class="sunSwitch" aria-label="Choose a Klara introduction"><strong>Before you read</strong>'+
+  option('/klara/'+course.toLowerCase()+'/','The shop window',!on)+option(sunPath(course),'Sun traditions',on)+'</nav>';
+}
+function sunPDF(code){
+ return '<a class="withicon '+(code==='complete'?'plain':'outline')+'" href="../workshop/print/k-sun-'+code+'.pdf" data-sun-pdf="'+code+'" download="Klara-and-the-Sun-Traditions-'+code+'.pdf">'+icon('down',15)+(code==='complete'?'All levels PDF':code+' PDF')+'</a>';
+}
+function renderSun(params){
+ const d=sunStudy,own=params.get('try')==='own',pick=own?'own':course;
+ const q=d.questions.find(a=>a.code===pick),ref=preReading.k.questions.find(a=>a.code===pick);
+ const art=d.art,statue=preReading.p.plates.find(a=>a.id==='p14');
+ const intro=own?'Open inquiry':course+' · '+steps[q.rank];
+ const labels=d.questions.map(x=>{
+  const name=x.code==='own'?'Open inquiry':x.code;
+  return '<a data-klara-path class="sunLevel" data-tone="'+x.rank+'" href="'+sunPath(x.code==='own'?course:x.code,x.code==='own')+'"'+(x===q?' aria-current="page"':'')+'><b>'+name+'</b>'+esc(x.title)+'</a>';
+ }).join('');
+ const papers=own?sunPDF('complete'):sunPDF(course)+sunPDF('complete');
+ const card=(v,i)=>'<section class="sunPanel"><div><span class="ticket">'+['Stone','Song','Cave','Sky'][i]+'</span><h3>'+esc(v.name)+'</h3>'+
+  '<p>'+esc(i===0?v.text.replace('Cover the body with a slip of paper','Cover the sculpture with the slider').replace('draw the paper down','move the slider to the right'):v.text)+'</p><p class="sunAsk">'+esc(v.question)+'</p>'+link(v.url,esc(v.by),'sunCredit')+'</div></section>';
+ document.title='Sun traditions · '+title('k')+' · '+course+' · Seminar Schools';
+ $('#main').innerHTML=`<article id="welcomeStudy" class="studyDoor sunPage">
+  <header class="starterHead"><div><span class="ticket">Before you read · ${esc(D.books.k[1])}</span><h1>${info.k.name}</h1></div>
+   <div class="tools">${courses()}${papers}</div></header>${sunSwitch(true)}
+  <section class="sunEntry">
+   <div class="sunStart" data-tone="${q.rank}"><span class="ticket">${esc(intro)}</span>
+    <h2>${esc(q.title)}</h2><p>${esc(q.lead)}</p><p class="sunAsk">${esc(q.task)}</p>
+    <p class="pencilNote">${esc(q.evidence)}</p>
+    ${detail('A way to begin','<p>'+esc(q.support)+'</p>')}
+    ${detail('Explore all nine courses or ask your own question','<div class="sunLevels">'+labels+'</div>')}
+    ${own?'':link(ref.url,esc(course+' · Ontario English · '+ref.ref),'sunCredit')}
+   </div>
+   <figure class="preImage"><button type="button" id="sunZoom" aria-label="Enlarge the engraving"><img src="${paint('art/k02.jpg')}" alt="${esc(art.alt)}">${icon('lens',20)}</button>
+    <figcaption>${link(art.url,esc(art.title))} · ${esc(art.credit)}</figcaption></figure>
+  </section>
+  <div class="sunReply">${field(own?'sunOwnDraft':'sunDraft','Optional online copy of my first notebook entry',2,'You can save a copy from My notebook before you leave.')}</div>
+  <section class="sunEncounter"><span class="ticket">Sun traditions</span>
+   <h2>Who might be listening if you spoke to the Sun?</h2>
+   <p>Choose a detail from the engraving to carry with you as you read. Where does that detail begin to mean something different?</p>
+   <div class="sunPair">
+    <figure class="sunFigure"><div><img src="${collectiveImage(statue.file)}" alt="${esc(statue.alt)}"></div>
+     <label for="sunCover">How much of the sculpture can you see?</label>
+     <input id="sunCover" type="range" min="6" max="100" value="100" aria-label="Percentage of sculpture visible">
+     <button class="plain" id="sunMask" type="button">Cover the sculpture</button>
+     <figcaption>${link(statue.url,esc(statue.title))} · The Met · Public domain</figcaption></figure>
+    ${card(d.sources[0],0)}${card(d.sources[1],1)}
+   </div>
+   <div class="sunRopes"><h2>What holds the Sun in place?</h2>
+    <p>Draw a single rope across two pages of your notebook. As you read each account, decide who holds the rope on that page and what would happen if they let go.</p>
+    <div class="sunStories">${card(d.sources[2],2)}${card(d.sources[3],3)}</div>
+   </div>
+  </section>
+  <section class="sunReply sunBack"><span class="ticket">${esc(intro)} · Back to your notebook</span><h2>${esc(q.return)}</h2>
+   ${field(own?'sunOwnReturn':'sunReturn','What I would keep or change after reading',3)}
+   <h3>Choose your own homework</h3><p>${esc(d.notebook)}</p>
+  </section>
+  <section class="nextBook"><span class="ticket">When you open the book</span><p>${esc(d.bridge)}</p>
+   <div class="flex">${goButton(list(book)[0],'First seminar · '+esc(lessonLabel(list(book)[0]))+' '+icon('arrow'),'action withicon')+studyLink('','Table of contents')+moduleShelf()}</div>
+  </section>
+ </article>`;
+ $('#sunZoom').onclick=()=>modal(art.title,'<img class="largeArt" src="'+paint('art/k02.jpg')+'" alt="'+esc(art.alt)+'"><p>'+esc(art.alt)+'</p>'+link(art.url,esc(art.credit)));
+ const slider=$('#sunCover'),mask=$('#sunMask');
+ slider.oninput=()=>{
+  $('.sunFigure img').style.clipPath='inset(0 0 '+(100-slider.value)+'% 0)';
+  mask.textContent=slider.value==='100'?'Cover the sculpture':'Reveal the whole sculpture';
+ };
+ mask.onclick=()=>{slider.value=slider.value==='100'?6:100;slider.oninput();slider.focus({preventScroll:true})};
+}
+document.addEventListener('click',event=>{
+ const el=event.target.closest('a[data-klara-path]');
+ if(!el||event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ if(recording){msg('Stop your recording before moving.');return}
+ history.pushState(null,'',el.href);tab='read';render();window.scrollTo(0,0);$('#main').focus({preventScroll:true});
 });
