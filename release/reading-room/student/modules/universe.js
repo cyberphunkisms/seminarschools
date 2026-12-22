@@ -304,7 +304,7 @@
   panel.append(link(href,book?'Open the book →':r.parent?'Open '+nameOf(r).toLowerCase()+' →':'Open world →','lead'));
   const chapters=book&&index.filter(t=>t.group===book&&t.subject===r.subject);
   if(chapters?.length)panel.append(nav({...defaults,subject:r.subject,group:book,course:state.course,difficulty:state.difficulty},'Browse '+plural(chapters.length,'reading')+' →','suggest'));
-  if(safe(pdf))panel.append(link(pdf,r.plate?'Open '+(r.courses.includes(state.course)?state.course:'ENG4U')+' PDF'+(pdf.includes('#page=')?' · p. '+pdf.split('#page=')[1]:'')+' ↗':'Open printable material ↗','suggest'));
+  if(safe(pdf))panel.append(link(pdf,r.plate?'Open '+(r.courses.includes(state.course)?state.course:'ENG4U')+' PDF'+(pdf.includes('#page=')?' · p. '+pdf.split('#page=')[1]:''):'Open printable material ↗','suggest'));
   if(r.parent){
    const siblings=index.filter(o=>o.parent===r.parent&&(o.id.startsWith('seminar-')===r.id.startsWith('seminar-')));
    const step=siblings.indexOf(r);
@@ -431,7 +431,7 @@
  window.addEventListener('rainbow-status',e=>{if(e.detail?.status!=='discovered'&&index.length)render(false)});
  const old=/^#(module-\d+|subjects|novel-workbooks|start|explore-canada|catalogue|bb-everyday|module-query|module-results|best-hit|find)$/;
  if(old.test(location.hash)){location.replace('/modules/catalogue.html'+location.search+location.hash);return}
- fetch('directory.json?v=seminars-198',{credentials:'same-origin'}).then(res=>{if(!res.ok)throw Error('Directory unavailable');return res.json()}).then(load).catch(error=>{
+ fetch('directory.json?v=seminars-198b',{credentials:'same-origin'}).then(res=>{if(!res.ok)throw Error('Directory unavailable');return res.json()}).then(load).catch(error=>{
     $('results').textContent='Directory unavailable';$('space').hidden=true;$('empty').hidden=false;
     $('empty').replaceChildren(el('p','','The map could not be loaded. Your work is unchanged.'),link('/modules/catalogue.html','Open the original subject catalogue'));
     for(const b of document.querySelectorAll('#filters button,#filters select,#filters input,.toggle button'))b.disabled=true;

@@ -25,6 +25,12 @@ def publish(path):
  delta=read(HERE/'directory.json')
  ids={item['id']:item for item in catalogue['items']}
  assert len(ids)==len(catalogue['items']) and len(ids) in [4710,4774]
+ units=json.loads((HERE/'student/modules/novels/seminars.js').read_text().split('=',1)[1].strip().rstrip(';'))['units']
+ assert len(units)==64
+ for row in delta['items']:
+  if row['id'].startswith('seminar-'):
+   lesson=units[row['id'][8:]]
+   row.update(title=lesson['title'],summary=lesson['anchor'])
  ids.update({item['id']:item for item in delta['items']})
  assert len(ids)==4774==len(delta['order']) and set(ids)==set(delta['order'])
  catalogue['items']=[ids[k] for k in delta['order']]
