@@ -156,34 +156,36 @@ if (!same('polymythseminars/watchlist.json', 'public/polymythseminars/watchlist.
 
 const pkg = JSON.parse(read('package.json'));
 const build = String(pkg.scripts?.['build:locked'] || '');
-const firstPayloadIndex = build.indexOf('build-polymythcal-browser-payload.js');
-const secondPayloadIndex = build.lastIndexOf('build-polymythcal-browser-payload.js');
+// Evaluate executed pipeline steps. The delegation assertion quotes two
+// producer commands as arguments; those strings do not execute the producers.
+const lockedSteps = build.split(' && ');
+const firstPayloadIndex = lockedSteps.indexOf('node scripts/build-polymythcal-browser-payload.js');
+const secondPayloadIndex = lockedSteps.lastIndexOf('node scripts/build-polymythcal-browser-payload.js');
 const finalLocalizationIndex = Math.max(
-  build.lastIndexOf('build-audit45-localized-routes.py'),
-  build.lastIndexOf('apply-audit49-metadata-hygiene.js'),
+  lockedSteps.lastIndexOf('node scripts/run-python.js scripts/build-audit45-localized-routes.py'),
+  lockedSteps.lastIndexOf('node scripts/apply-audit49-metadata-hygiene.js'),
 );
 const orderedBuildIndexes = [
-  build.indexOf('apply-audit45-language-model.py'),
+  lockedSteps.indexOf('node scripts/run-python.js scripts/apply-audit45-language-model.py'),
   firstPayloadIndex,
-  build.indexOf('build-polymythcal-audit13.py'),
-  build.indexOf('build-search-pages.js'),
-  build.indexOf('build-polymythcal-feeds.py'),
+  lockedSteps.indexOf('node scripts/run-python.js scripts/build-polymythcal-audit13.py'),
+  lockedSteps.indexOf('node scripts/build-search-pages.js'),
+  lockedSteps.indexOf('node scripts/run-python.js scripts/build-polymythcal-feeds.py'),
   secondPayloadIndex,
   finalLocalizationIndex,
-  build.lastIndexOf('build-polymythcal-discovery-site.js'),
-  build.lastIndexOf('build-writing-shortcuts.js'),
-  build.lastIndexOf('build-academic-shortcuts.js'),
-  build.lastIndexOf('update-release-asset-identity.js'),
-  build.lastIndexOf('update-polymythcal-build-manifest.js'),
-  build.lastIndexOf('build-public-deploy.js'),
+  lockedSteps.lastIndexOf('node scripts/build-polymythcal-discovery-site.js'),
+  lockedSteps.lastIndexOf('node scripts/build-writing-shortcuts.js'),
+  lockedSteps.lastIndexOf('node scripts/build-academic-shortcuts.js'),
+  lockedSteps.lastIndexOf('node scripts/update-release-asset-identity.js'),
+  lockedSteps.lastIndexOf('node scripts/update-polymythcal-build-manifest.js'),
+  lockedSteps.lastIndexOf('node scripts/build-public-deploy.js'),
 ];
 if (orderedBuildIndexes.some((index, position) => index < 0 || (position && index <= orderedBuildIndexes[position - 1]))) {
   fail('canonical build omits or misorders the Discovery v2 truth/site/identity/public sequence');
 }
-if ((build.match(/build-polymythcal-browser-payload\.js/g) || []).length !== 2 || firstPayloadIndex === secondPayloadIndex) fail('canonical build must generate the safe projection before pages and again at fixed point');
+if (lockedSteps.filter(step => step === 'node scripts/build-polymythcal-browser-payload.js').length !== 2 || firstPayloadIndex === secondPayloadIndex) fail('canonical build must generate the safe projection before pages and again at fixed point');
 if (!build.includes('verify-polymythcal-discovery-v2.js')) fail('canonical build lacks the Discovery v2 release gate');
 const expectedEntrypoint = 'node scripts/run-python.js scripts/run-with-build-lock.py -- npm run build:locked';
-const lockedSteps = build.split(' && ');
 const lockedPrefix = [
   'node scripts/run-python.js scripts/assert-build-lock.py',
   'node scripts/restore-upload-source.cjs',
