@@ -40,6 +40,8 @@ jobs:
           cache-dependency-path: |
             requirements-audit.lock
             requirements-readers.lock
+      - name: Install locked JavaScript dependencies
+        run: npm ci --include=dev --no-audit --no-fund
       - name: Install calendar test dependencies
         run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
       - name: Test payment recovery and selection handoff
@@ -95,6 +97,8 @@ jobs:
           cache-dependency-path: |
             requirements-audit.lock
             requirements-readers.lock
+      - name: Install locked JavaScript dependencies
+        run: npm ci --include=dev --no-audit --no-fund
       - name: Install audit dependencies
         run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
       - name: Generate public once
@@ -132,7 +136,7 @@ jobs:
             requirements-audit.lock
             requirements-readers.lock
       - name: Install locked JavaScript dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --include=dev --no-audit --no-fund
       - name: Verify production function dependency resolution
         run: npm run verify:function-dependencies
       - name: Install audit dependencies
