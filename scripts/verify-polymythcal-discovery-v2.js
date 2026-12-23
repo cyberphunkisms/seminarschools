@@ -28,6 +28,7 @@ const {
   temporalType
 } = require('./lib/polymythcal-discovery-model');
 const core = require('../js/polymythcal-discovery-core');
+const {hasAliasedClass} = require('./lib/polymythcal-compact-css.cjs');
 require('./test-polymythcal-discovery-core');
 require('node:child_process').execFileSync(process.execPath,[require('node:path').join(__dirname,'test-polymythcal-bilingual-search.cjs')],{stdio:'inherit'});
 require('./test-polymythcal-browse-transport');
@@ -670,7 +671,7 @@ for (const token of [
 ]) check(controllerSource.includes(token), `Production runtime is not wired to tested core behavior ${token}.`);
 
 for (const [relative, html] of shellHtml) {
-  check(html.includes('id="pmdSearch"') && html.includes('aria-describedby="pmdSearchStatus"') && html.includes('class="pmd-search-tips"'), `${relative} search help is not programmatically connected.`);
+  check(html.includes('id="pmdSearch"') && html.includes('aria-describedby="pmdSearchStatus"') && hasAliasedClass(html,'details','pmd-search-tips'), `${relative} search help is not programmatically connected.`);
   check(html.includes('id="pmdSearchStatus"') && html.includes('role="status" aria-live="polite"'), `${relative} lacks a polite search status.`);
   check(html.includes('id="pmdResults" aria-busy="true" aria-labelledby="pmdResultsTitle"'), `${relative} results have no accessible name/busy state.`);
   check(html.includes('id="pmdResultsTitle" tabindex="-1"'), `${relative} results heading cannot receive restored focus.`);

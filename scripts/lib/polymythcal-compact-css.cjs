@@ -57,4 +57,12 @@ function assertSharedSafe(sources){
   for(const tag of tags)for(const k of aliases.keys())if(new RegExp('(^|[^a-zA-Z0-9_-])'+k+'([^a-zA-Z0-9_-]|$)').test(tag))throw Error('Shared asset creates mapped calendar class outside compiler: '+label+' '+k);
  }
 }
-module.exports={compileCss,aliasMarkup,aliasApp,assertDeadUnreferenced,assertSharedSafe,aliases,reverse};
+// Test actual compiled HTML by class token and its exact CSS alias, never
+// by an obsolete single-class attribute string or a substring of a class.
+function hasAliasedClass(html,tag,original){
+ if(!/^[a-z][a-z0-9-]*$/.test(tag)||!aliases.has(original))throw Error('Unknown mapped class '+original);
+ const alias=aliases.get(original);
+ const re=new RegExp('<'+tag+'\\b[^>]*\\bclass=["\']([^"\']*)["\'][^>]*>','gi');
+ return [...html.matchAll(re)].some(m=>{const tokens=new Set(m[1].split(/\s+/));return tokens.has(original)&&tokens.has(alias)});
+}
+module.exports={compileCss,aliasMarkup,aliasApp,assertDeadUnreferenced,assertSharedSafe,aliases,reverse,hasAliasedClass};
