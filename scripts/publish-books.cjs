@@ -68,6 +68,9 @@ function publish(root) {
     if (read(file) !== text) fs.writeFileSync(path.join(root, file), text);
     assert.equal(read(file), text, file);
   }
+  const {verifyBookTitle} = require('./verify-book-title.cjs');
+  verifyBookTitle(root);
+  verifyBookTitle(path.join(root, 'public'));
   console.log('Verified both books on the writing page, in the catalogue, in search and on the homepage.');
 }
 

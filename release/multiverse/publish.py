@@ -1,7 +1,7 @@
 """Publish the student and teaching additions after Field Book generation."""
 from pathlib import Path
 import sys, json, tempfile, hashlib, zipfile, re
-import install, support, related, lesson_copy
+import install, support, related, lesson_copy, notebook_gallery
 HERE = Path(__file__).resolve().parent
 BUNDLES = {
     'books.zip': (3,r'bb/opening/(index\.html|journey-[0-9a-f]{14}\.json)|modules/multiverse/index\.html'),
@@ -32,6 +32,8 @@ def publish(root):
             for path in z.namelist():
                 require(re.fullmatch(rule,path),path)
                 save(path,z.read(path))
+    # The standalone Field Book scenes own the notebook cues.
+    notebook_gallery.join(root)
     for name in ('Teaching-Cards.pdf','Quest-Worksheets.pdf'):
         save('teacherresources/quests/'+name,(HERE/name).read_bytes())
     for key in checks:

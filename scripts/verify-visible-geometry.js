@@ -10,6 +10,7 @@
  * remove shapes.
  */
 const fs = require('fs');
+const crypto = require('node:crypto');
 const path = require('path');
 const { isGeneratedDependencyDirectory } = require('./repository-walk-policy');
 const {
@@ -130,7 +131,14 @@ function geometryHideRules(css) {
   for (const match of screen.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const declarations = match[2];
     for (const selector of match[1].split(',')) {
-      const targetsGeometry = /#indraLayer\b|\.indra-field\b|\.indra-camera\b/.test(selector);
+      // The language-alternative gate hides all other direct body children.
+      // Its one exact corrected selector explicitly excludes the Indra layer;
+      // the earlier selector without that exclusion DOES match the layer even
+      // though it never names it. Reject the latter, not the repair.
+      const normalized = selector.trim().replace(/\s+/g,' ');
+      const languageGate = 'html body:not([data-bb-original]) > :not(#bb-language)';
+      if (normalized === languageGate + ':not(#indraLayer)') continue;
+      const targetsGeometry = normalized === languageGate || /#indraLayer\b|\.indra-field\b|\.indra-camera\b/.test(selector);
       if (!targetsGeometry || /\.indra-definition-bank\b/.test(selector)) continue;
       if (/(?:^|;)\s*display\s*:\s*(?:none|contents)\b/i.test(declarations)) failures.push('display');
       if (/(?:^|;)\s*visibility\s*:\s*(?:hidden|collapse)\b/i.test(declarations)) failures.push('visibility');
@@ -164,16 +172,40 @@ function geometryHideRules(css) {
   return [...new Set(failures)];
 }
 
+// Counterexamples cover both the previously invisible broad selector and
+// superficially similar rules that actually hide the canonical field.
+const languageGateProbe='html body:not([data-bb-original]) > :not(#bb-language)';
+if (!geometryHideRules(languageGateProbe+'{display:none!important}').includes('display')
+    || geometryHideRules(languageGateProbe+':not(#indraLayer){display:none!important}').length
+    || !geometryHideRules('#indraLayer{display:none!important}').includes('display')
+    || !geometryHideRules('#indraLayer:not(#other){visibility:hidden}').includes('visibility')) {
+  throw new Error('Language geometry selector guard negative controls failed');
+}
 const cssCache = new Map();
 function inspectLinkedCss(html, base, route, label, errors) {
+  const pageUrl = new URL('/'+route, 'https://seminarschools.com/');
+  const baseTags = [...html.matchAll(/<base\b[^>]*>/ig)];
+  if (baseTags.length > 1) { errors.push(`${label}:${route}: ambiguous base element`); return; }
+  let assetBase = pageUrl;
+  if (baseTags.length === 1) {
+    const href = attr(baseTags[0][0], 'href');
+    try {
+      if (!href) throw new Error('missing href');
+      assetBase = new URL(href, pageUrl);
+      if (assetBase.origin !== pageUrl.origin || assetBase.username || assetBase.password) throw new Error('external base');
+    } catch (error) { errors.push(`${label}:${route}: invalid same-origin base element`); return; }
+  }
   const hrefs = [...html.matchAll(/<link\b[^>]*\brel=["'][^"']*stylesheet[^"']*["'][^>]*\bhref=["']([^"']+)["'][^>]*>|<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\brel=["'][^"']*stylesheet[^"']*["'][^>]*>/ig)]
     .map(match => match[1] || match[2]);
   for (const href of hrefs) {
     if (/^(?:[a-z]+:)?\/\//i.test(href) || /^(?:data:|blob:)/i.test(href)) continue;
-    const clean = href.split(/[?#]/, 1)[0];
-    const file = clean.startsWith('/')
-      ? path.join(base, clean.slice(1))
-      : path.resolve(path.dirname(path.join(base, route)), clean);
+    let file;
+    try {
+      const resolved = new URL(href, assetBase);
+      if (resolved.origin !== pageUrl.origin) throw new Error('external asset');
+      file = path.resolve(base, '.'+decodeURIComponent(resolved.pathname));
+      if (!file.startsWith(path.resolve(base)+path.sep)) throw new Error('path escape');
+    } catch (error) { errors.push(`${label}:${route}: invalid local stylesheet ${href}`); continue; }
     const key = `${base}:${file}`;
     if (!cssCache.has(key)) cssCache.set(key, fs.existsSync(file) ? geometryHideRules(fs.readFileSync(file, 'utf8')) : ['missing']);
     const defects = cssCache.get(key);
@@ -272,6 +304,58 @@ function inspect(files, base, label, errors, stats) {
 const errors = [];
 verifyGoogleToken(errors);
 const source = require('./lib/current-html-files').currentHtmlFiles(ROOT);
+const ownerReceiptPath = path.join(ROOT,'release/extensions/geometry-continuity/owner-receipt.json');
+const generatedOwners = new Map();
+// Late reader-wrap normalization has a separate exact inverse proof. Its
+// predecessor must match the reviewed geometry owner's digest; only then
+// may the final public byte hash be the wrapping successor.
+const layoutPath=path.join(ROOT,'release/extensions/layout-continuity/manifest.json');
+const layoutFixed=fs.existsSync(layoutPath)?require('../release/extensions/layout-continuity/validate.cjs').validateFinal(ROOT):new Map();
+const runtimeFixPath=path.join(ROOT,'release/extensions/runtime-fixes/receipt.json');
+const runtimeFixed=fs.existsSync(runtimeFixPath)
+  ? require('../release/extensions/runtime-fixes/publish.cjs').validateFinal(ROOT,layoutFixed)
+  : new Map();
+const readerWrapPath=path.join(ROOT,'release/extensions/reader-wrap/receipt.json');
+const readerWrapped=fs.existsSync(readerWrapPath)
+  ? require('../release/extensions/reader-wrap/publish.cjs').validateFinal(ROOT,runtimeFixed,layoutFixed)
+  : new Map();
+
+if (fs.existsSync(ownerReceiptPath)) {
+  const receipt = JSON.parse(fs.readFileSync(ownerReceiptPath,'utf8'));
+  if (receipt.schema !== 'geometry-reviewed-generated-source-owners-v1' || !/^[a-f0-9]{40}$/.test(receipt.base_commit || '') ||
+      receipt.unresolved.length || receipt.total !== Object.keys(receipt.covered).length ||
+      new Set(receipt.rawSources).size !== receipt.rawSources.length) throw new Error('Unverified generated geometry owner receipt');
+  const sourceHashes = new Map();
+  function verifiedPath(base, relative) {
+    if (typeof relative !== 'string' || relative.startsWith('/') || relative.includes('\\') || relative.split('/').some(x=>!x||x==='.'||x==='..')) throw new Error('Unsafe geometry owner route');
+    const file=path.resolve(base,relative);
+    if (!file.startsWith(path.resolve(base)+path.sep) || !fs.existsSync(file) || !fs.lstatSync(file).isFile() || fs.realpathSync(file)!==file) throw new Error('Missing/linked geometry owner file '+relative);
+    return file;
+  }
+  const raw = new Set(receipt.rawSources);
+  for (const [route,owner] of Object.entries(receipt.covered)) {
+    const owned=verifiedPath(ROOT,owner.source),generated=verifiedPath(PUBLIC,route);
+    if (typeof owner.record!=='string'||!owner.record||!/^[a-f0-9]{64}$/.test(owner.source_sha256)||!/^[a-f0-9]{64}$/.test(owner.public_sha256)) throw new Error('Incomplete source-owner proof '+route);
+    if (!sourceHashes.has(owned)) sourceHashes.set(owned,crypto.createHash('sha256').update(fs.readFileSync(owned)).digest('hex'));
+    if(sourceHashes.get(owned)!==owner.source_sha256) throw new Error('Generated source owner changed '+route);
+    const readerSuccessor=readerWrapped.get('public/'+route);
+    if(readerSuccessor && readerSuccessor.before!==owner.public_sha256) throw new Error('Reader wrapping predecessor is not the exact reviewed geometry owner '+route);
+    const readerExpected=readerSuccessor ? readerSuccessor.after : owner.public_sha256;
+    const runtimeSuccessor=runtimeFixed.get('public/'+route);
+    if(runtimeSuccessor && runtimeSuccessor.before!==readerExpected) throw new Error('Runtime predecessor is not the exact prior reviewed geometry/reader owner '+route);
+    const priorExpected=runtimeSuccessor ? runtimeSuccessor.after : readerExpected;
+    const layoutSuccessor=layoutFixed.get('public/'+route);
+    if(layoutSuccessor && layoutSuccessor.before!==priorExpected) throw new Error('Layout predecessor is not the exact reviewed owner '+route);
+    const publicExpected=layoutSuccessor ? layoutSuccessor.after : priorExpected;
+    if(crypto.createHash('sha256').update(fs.readFileSync(generated)).digest('hex')!==publicExpected) throw new Error('Generated geometry output changed '+route);
+    if(raw.has(route)!==owner.rawSource)throw new Error('Raw source classification differs '+route);
+    if(owner.rawSource){
+      if(route!==owner.source)throw new Error('Raw source route is not its own exact owner '+route);
+      if(!source.includes(owned))source.push(owned);
+    }else generatedOwners.set(route,owner);
+  }
+  for(const route of raw) if(!receipt.covered[route])throw new Error('Unknown raw source '+route);
+}
 const deployed = walk(PUBLIC, PUBLIC_SKIP);
 const sourceStats = { pages: 0, starPages: 0, controlPages: 0, redirects: 0, noindex: 0 };
 const publicStats = { pages: 0, starPages: 0, controlPages: 0, redirects: 0, noindex: 0 };
@@ -279,8 +363,19 @@ inspect(source, ROOT, 'source', errors, sourceStats);
 inspect(deployed, PUBLIC, 'public', errors, publicStats);
 const sourceRoutes = new Set(source.map(file => rel(ROOT, file)).filter(route => route !== GOOGLE_TOKEN));
 const publicRoutes = new Set(deployed.map(file => rel(PUBLIC, file)).filter(route => route !== GOOGLE_TOKEN));
-for (const route of sourceRoutes) if (geometryExemptionForRelativeHtmlPath(CONTRACTS, route) !== CONTROL_EXEMPTION && !publicRoutes.has(route)) errors.push(`public:${route}: source route has no deploy twin`);
-for (const route of publicRoutes) if (!sourceRoutes.has(route)) errors.push(`source:${route}: public route has no source twin`);
+const withdrawnFile = path.join(ROOT,'release/december/withdraw.json');
+const reviewedWithdrawals = JSON.parse(fs.readFileSync(withdrawnFile,'utf8'));
+const withdrawnRoutes = new Set();
+if (!reviewedWithdrawals || typeof reviewedWithdrawals!=='object' || Array.isArray(reviewedWithdrawals)) throw new Error('Invalid reviewed withdrawal digest map');
+for (const name of Object.keys(reviewedWithdrawals)) {
+  if (typeof name !== 'string' || !name.startsWith('public/') || name.split('/').some(part => !part || part==='..' || part==='.') || name.includes('\\')) throw new Error('Unsafe reviewed withdrawal');
+  const rel = name.slice('public/'.length);
+  if (withdrawnRoutes.has(rel)) throw new Error('Duplicate reviewed withdrawal');
+  withdrawnRoutes.add(rel);
+  if (fs.existsSync(path.join(PUBLIC,rel))) errors.push(`public:${rel}: withdrawn answer route remains published`);
+}
+for (const route of sourceRoutes) if (geometryExemptionForRelativeHtmlPath(CONTRACTS, route) !== CONTROL_EXEMPTION && !withdrawnRoutes.has(route) && !publicRoutes.has(route)) errors.push(`public:${route}: source route has no deploy twin`);
+for (const route of publicRoutes) if (!sourceRoutes.has(route) && !generatedOwners.has(route)) errors.push(`source:${route}: public route has no source twin or verified generator owner`);
 const expectedStarPages = Number(CONTRACTS.coverage.expected_current_star_pages);
 const expectedControlPages = Number(CONTRACTS.coverage.expected_current_control_pages_source);
 const expectedPublicControls = Number(CONTRACTS.coverage.expected_current_control_pages_public);

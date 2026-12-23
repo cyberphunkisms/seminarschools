@@ -318,7 +318,11 @@ requireRaw('scripts/verify-front-facing-overlap-browser.js', [
   "document.documentElement.setAttribute('data-motion', motionAttribute)",
   'chromeCandidateCache',
   'new MutationObserver',
-  'fixtureWorkerCount',
+  'const workerCount=1',
+  'browser=await playwright.chromium.launch',
+  "bounded(browser.close(),'browser cleanup',30000)",
+  'fixture incomplete',
+  'dynamic references',
   'right.bytes - left.bytes',
   'freezeRedirectFallbackHtml',
   'data-route-type=["\'](?:redirect|cv-redirect)',
@@ -655,11 +659,23 @@ forbidRaw('js/site.js', ['SITE_BUILD', 'cl91 · 2026-06-25']);
 
 // Deliberate manuals and game/operator surfaces retain substantive AI and
 // facilitation language; these focused checks protect their public boundary.
-requireVisible('bb/index.html', [
-  'Run a burrow with wormcards.',
-  'AI-assisted BB is the priority workflow.',
-  'Let time matter.',
-]);
+// The general-audience entry page now uses the approved plainer guide
+// wording, while the manual checks below still protect the priority workflow.
+for (const entry of ['bb/index.html','public/bb/index.html']) {
+  requireVisible(entry, [
+    'Guide a group through a story.',
+    'Use the AI board to track the group’s decisions, or keep your own notes on paper.',
+    'Make a character on paper',
+    'Let time matter.',
+  ]);
+  requireRaw(entry, [
+    'href="/polymyth/dmboard/"',
+    '/bookwormcard/pdf/books/quick-character-sheet.pdf',
+    '/bookwormcard/pdf/books/character-class-workbook.pdf',
+    '/bookwormcard/pdf/books/first-letters-writing-edition.pdf'
+  ]);
+}
+requireRaw('public/bb/index.html', ['href="/bb/opening/"','href="/bb/portal/"','href="/bb/play/account/"','href="/bb/library/"']);
 requireVisible('bookwormcard/about/index.html', [
   'teacher manual workflow',
   'AI-assisted BB is the priority workflow',

@@ -63,7 +63,8 @@ function mountDiscovery(locale='en-CA',surface='main') {
   const env=makeEnv(locale==='fr-CA'?'/polymythseminars/fr/':'/polymythseminars/',locale);
   Object.assign(env.document.body.dataset,{pmdSurface:surface});
   for(const id of ['pmdList','pmdPagination','pmdLiveStatus','pmdCalendar']) { const e=new Element('div');e.id=id;env.document.body.appendChild(e); }
-  let src=fs.readFileSync(path.join(ROOT,'js/polymythcal-discovery.js'),'utf8');const cut=src.lastIndexOf('\n  bindEvents();');assert.ok(cut>0);
+  const compact=process.env.POLYMYTHCAL_TEST_COMPILED==='1';
+  let src=fs.readFileSync(path.join(ROOT,compact?'js/polymythcal-discovery.min.js':'js/polymythcal-discovery.js'),'utf8');const cut=src.lastIndexOf(compact?'bindEvents();':'\n  bindEvents();');assert.ok(cut>0);
   src=src.slice(0,cut)+`\n globalThis.api={state,normalizeEvent,eventActions,eventCard,calendarMonth,clearFilters,optionCount,axisMarkup,taxonomyFromPayload,renderCommonFilters,bindEvents,readStateFromUrl,renderAll,setRoute(v){routeScope=v;},referenceCount(key,value){if(key==='date'){return events.reduce((n,event)=>{if(!eventPasses(event,'date'))return n;const prior=state.date;state.date=value;const match=eventMatchesDate(event);state.date=prior;return n+(match?1:0)},0)}const eligible=events.filter(event=>routeMatches(event)&&eventMatchesDate(event)&&(!state.q||event._queryMatched));if(key==='kind'&&value==='all')return eligible.filter(event=>CORE.matchesFacets(event,state.facets,key)).length;return CORE.facetCounts(eligible,state.facets,key).get(value)||0},eventOccursOnDay,isDateRange,dayInSelectedWindow,detailHref,rangeList,renderList,renderCalendar,calendarMonthEvents,dayValue,buildResultGroups,setRows(rows){events=rows;filteredEvents=rows;resultGroups=buildResultGroups(rows);activeToday=dayValue('2026-09-07');},setAxes(v){axes=v;}};\n})();`;
   vm.runInContext(src,env,{filename:'production-discovery.js'});return env;
 }
@@ -132,4 +133,26 @@ function mountFeatures(url='/polymythseminars/events/test-event/',lang='en-CA') 
  const env=mountFeatures('/polymythseminars/correct/?event='+encodeURIComponent('https://evil.example/polymythseminars/events/x/'));env.document.body.attrs={};const input=new Element('input');input.id='listing_url';input.value='';env.document.body.appendChild(input);env.api.init();assert.equal(input.value,'');console.log('PASS correction prefill rejects external event route');
 }
 
+if(process.env.POLYMYTHCAL_TEST_COMPILED==='1'){
+ const map=new Map(JSON.parse(fs.readFileSync(path.join(ROOT,'scripts/lib/polymythcal-css-aliases.json'),'utf8')).classes);
+ const reverse=new Map([...map].map(([k,v])=>[v,k]));let pairs=0,rows=0,blocks=0;
+ function strip(html){
+  return html.replace(/\bclass="([^"]*)"/g,(_,value)=>{
+   const tokens=value.split(/\s+/),set=new Set(tokens);
+   for(const k of tokens){if(map.has(k)){assert.ok(set.has(map.get(k)),'Missing alias for '+k);pairs++;}if(reverse.has(k))assert.ok(set.has(reverse.get(k)),'Orphan alias '+k);}
+   return 'class="'+value.replace(/ pd[0-9a-z]{1,2}(?=\s|$)/g,m=>reverse.has(m.trim())?'':m)+'"';
+  });
+ }
+ function pair(lang,surface){process.env.POLYMYTHCAL_TEST_COMPILED='0';const a=mountDiscovery(lang,surface);process.env.POLYMYTHCAL_TEST_COMPILED='1';return [a,mountDiscovery(lang,surface)]}
+ for(const lang of ['en-CA','fr-CA'])for(const surface of ['main','monitoring']){
+  const doc=JSON.parse(fs.readFileSync(path.join(ROOT,'polymythseminars',surface==='main'?'browse.json':'watchlist.json'),'utf8'));
+  const [a,b]=pair(lang,surface),source=doc.events||doc.items;
+  const left=source.map(x=>a.api.normalizeEvent(x,surface==='monitoring')),right=source.map(x=>b.api.normalizeEvent(x,surface==='monitoring'));
+  for(let i=0;i<left.length;i++){assert.equal(strip(b.api.eventCard(right[i])),a.api.eventCard(left[i]),source[i].id+' card');rows++;}
+  a.api.setRows(left);b.api.setRows(right);a.api.setAxes(a.api.taxonomyFromPayload(doc));b.api.setAxes(b.api.taxonomyFromPayload(doc));
+  for(const key of ['kind','date','places','topics','audiences','formats']){assert.equal(strip(b.api.axisMarkup(key)),a.api.axisMarkup(key),key);blocks++;}
+  if(surface==='main'){for(const month of ['2026-01','2026-09','2026-12','2027-01']){a.api.state.month=month;b.api.state.month=month;a.api.renderCalendar();b.api.renderCalendar();assert.equal(strip(b.document.querySelector('#pmdCalendar').innerHTML),a.document.querySelector('#pmdCalendar').innerHTML,month);blocks++;}}
+ }
+ console.log('PASS exact original markup after reversing style aliases:',rows,'real bilingual cards and',blocks,'filter/calendar blocks;',pairs,'class pair checks');
+}
 console.log("COMPREHENSIVE CALENDAR REGRESSIONS PASSED — storage, migrations, monitoring, language, correction context, month reset, cache invalidation and keyboard removal.");

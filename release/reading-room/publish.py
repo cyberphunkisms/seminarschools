@@ -27,8 +27,29 @@ def invitation_routes(target,room,units,courses):
   original.write_text(body)
   html=body.replace('<head>','<head><base href="/modules/novels/'+book+'/">')
   assert '../workshop/studio.js?v=' in html and '../workshop/studio.css?v=' in html
+  # A selected course must keep its identity even without JavaScript. The
+  # short illustrated-opening aliases lead to the matching one-page PDF;
+  # other selected-course modes keep their full booklet and earlier materials.
+  course_codes=set(courses)
+  old_fallback='<noscript>Open the <a href="../pdf/'+key+'-ENG4U.pdf">Grade 12 course PDF</a> to read and write on paper. The interactive notebook requires JavaScript.</noscript>'
+  assert html.count(old_fallback)==1, ('Unexpected novel paper fallback',key)
   def page(prefix):
-   write(prefix,html.replace('href="#main"','href="/'+prefix+'/#main"'))
+   result=html.replace('href="#main"','href="/'+prefix+'/#main"')
+   selected=prefix.rsplit('/',1)[-1].upper()
+   if selected in course_codes:
+    is_sun=key=='k' and prefix=='klara/sun/'+selected.lower()
+    is_pi=key=='p' and prefix=='lifeofpi/'+selected.lower()
+    if is_sun or is_pi:
+     pdf=prefix+'/introduction.pdf'
+     label=selected+' introduction PDF'
+    else:
+     pdf='modules/novels/pdf/'+key+'-'+selected+'.pdf'
+     label=selected+' course PDF'
+    assert target(pdf).is_file(), ('Selected-course paper fallback missing',pdf)
+    replacement='<noscript>Open the <a href="/'+pdf+'">'+label+'</a> to read and write on paper. The interactive notebook requires JavaScript.</noscript>'
+    assert result.count(old_fallback)==1
+    result=result.replace(old_fallback,replacement,1)
+   write(prefix,result)
   page('modules/novelstudy/'+book)
   page(short+'/own')
   if key=='k':
@@ -168,6 +189,8 @@ def publish(path):
  for name in names:
   with target('modules/novels/workshop/print/'+name).open('rb') as file:assert file.read(5)==b'%PDF-'
  invitation_routes(target,room,units,info['novel_studies']['courses'])
+ import media_access
+ changed.update(media_access.apply(root))
  for path in changed:
   info['asset_digests'][str(path.relative_to(root))]=hashlib.sha256(path.read_bytes()).hexdigest()
  info['novel_studies'].update(readings=100,seminars=64,legacy_readings=36,course_questions=900,illustrations=79,media_inquiries=14,student_pdfs=54,qr_destinations=1692,worksheet_question_additions=176,optional_scenes=64,student_worksheet_supplements=4,comparison_images=len(frames["art"]),art_workbooks=2,collective_workbooks=2,course_sections=18,collective_prompts=880,independent_inquiries=88,invitations=20,invitation_questions=20,differentiated_openings=18,open_inquiries=2,essay_workshops=2)

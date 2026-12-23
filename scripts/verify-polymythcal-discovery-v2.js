@@ -29,6 +29,12 @@ const {
 } = require('./lib/polymythcal-discovery-model');
 const core = require('../js/polymythcal-discovery-core');
 require('./test-polymythcal-discovery-core');
+require('node:child_process').execFileSync(process.execPath,[require('node:path').join(__dirname,'test-polymythcal-bilingual-search.cjs')],{stdio:'inherit'});
+require('./test-polymythcal-browse-transport');
+require('./test-polymythcal-watchlist-transport');
+require('node:child_process').execFileSync(process.execPath,[require('node:path').join(__dirname,'build-polymythcal-browser-assets.js'),'--check'],{stdio:'inherit'});
+require('node:child_process').execFileSync(process.execPath,[require('node:path').join(__dirname,'test-polymythcal-compiled-loader.js')],{stdio:'inherit'});
+require('node:child_process').execFileSync(process.execPath,[require('node:path').join(__dirname,'test-polymythcal-comprehensive-flows.js')],{stdio:'inherit',env:{...process.env,POLYMYTHCAL_TEST_COMPILED:'1'}});
 const { assertPublicSubmissionEvidence } = require('./test-polymythcal-data-truth');
 require('./test-polymythcal-discovery-shell');
 require('./test-polymythcal-minimal-flow');
@@ -43,7 +49,12 @@ const textFile = relative => read(relative).toString('utf8');
 const json = relative => JSON.parse(read(relative));
 const canonical = json('data/polymyth-seminar-events.json');
 const browse = json('polymythseminars/browse.json');
+const browseTransportPath = 'polymythseminars/browse-compact-v2.json';
+const browseTransport = json(browseTransportPath);
 const watchlist = json('polymythseminars/watchlist.json');
+const watchTransferPath='polymythseminars/watchlist-compact-v3.json';
+const watchCompact=read(watchTransferPath);
+const watchCompactGzip=zlib.gzipSync(watchCompact,{level:9}).length;
 const research = json('polymythseminars/research.json');
 const surfaces = json('data/polymythcal-publication-surfaces.json');
 const report = json('scripts/reports/polymythcal-browser-payload-report.json');
@@ -81,6 +92,8 @@ const mergedResearchById = new Map(mergedResearchRecords.map(event => [event.id,
 
 check(browse._schema === 'polymythcal-discovery-v2', 'browse.json has the wrong discovery schema.');
 check(watchlist._schema === 'polymythcal-watchlist-v2', 'watchlist.json has the wrong schema.');
+check(JSON.stringify(require('../js/polymythcal-discovery-core').decodeWatchlistTransport(JSON.parse(watchCompact)))===JSON.stringify(watchlist),'Compact watchlist differs from canonical legacy projection.');
+check(watchCompact.length<=240000&&watchCompactGzip<=40000,'Compact watchlist exceeds budget.');
 check(research._schema === 'polymythcal-research-v1', 'research.json has the wrong schema.');
 check(surfaces._schema === 'polymythcal-publication-surfaces-v2', 'publication surface _schema is missing or stale.');
 check(surfaces.schema === 'polymythcal-publication-surfaces-v2', 'publication surface schema is missing or stale.');
@@ -130,10 +143,14 @@ for (const field of ['polymythcal_discovery_release_id', 'polymythcal_discovery_
   check(publicRelease[field] === release[field], `public/site-release.json does not preserve ${field}.`);
   check(buildManifest[field] === release[field], `Polymythcal build manifest does not preserve ${field}.`);
 }
-check(buildManifest.browser_payload_path === 'polymythseminars/browse.json', 'Build manifest browse projection path is stale.');
+check(buildManifest.browser_payload_path === browseTransportPath, 'Build manifest browse projection path is stale.');
 check(buildManifest.watchlist_payload_path === 'polymythseminars/watchlist.json', 'Build manifest watchlist projection path is stale.');
+check(buildManifest.watchlist_transport_path===watchTransferPath&&buildManifest.watchlist_transport_sha256===sha256(watchCompact)&&buildManifest.watchlist_transport_raw_bytes===watchCompact.length&&buildManifest.watchlist_transport_gzip_bytes===watchCompactGzip,'Build manifest compact watchlist stale.');
 check(buildManifest.research_payload_path === 'polymythseminars/research.json', 'Build manifest Research projection path is stale.');
-check(buildManifest.browser_payload_sha256 === sha256(read('polymythseminars/browse.json')), 'Build manifest browse hash is stale.');
+check(JSON.stringify(core.decodeBrowseTransport(browseTransport)) === JSON.stringify(browse), 'Decoded transfer differs from legacy public chronology.');
+check(JSON.stringify(core.encodeBrowseTransport(browse)) === JSON.stringify(browseTransport), 'Chronology transfer is not deterministic.');
+check(buildManifest.legacy_browser_payload_path === 'polymythseminars/browse.json' && buildManifest.legacy_browser_payload_sha256 === sha256(read('polymythseminars/browse.json')), 'Legacy browse manifest entry is stale.');
+check(buildManifest.browser_payload_sha256 === sha256(read(browseTransportPath)), 'Build manifest browse hash is stale.');
 check(buildManifest.watchlist_payload_sha256 === sha256(read('polymythseminars/watchlist.json')), 'Build manifest watchlist hash is stale.');
 check(buildManifest.research_payload_sha256 === sha256(read('polymythseminars/research.json')), 'Build manifest Research hash is stale.');
 check(buildManifest.chronology_count === chronology.length && buildManifest.watchlist_count === watched.length && buildManifest.research_count === researchRecords.length, 'Build manifest discovery surface counts are stale.');
@@ -576,11 +593,13 @@ for (const [relative, shellSurface, language, canonicalUrl] of shellSpecs) {
   if (exists(publicRelative)) check(read(relative).equals(read(publicRelative)), `${publicRelative} is not a byte-identical deploy mirror.`);
   check(html.includes(`<html lang="${language}">`), `${relative} has the wrong document language.`);
   check(html.includes(`data-pmd-surface="${shellSurface}"`), `${relative} has the wrong discovery surface.`);
+  check(html.includes('data-pmd-browse-transport="/polymythseminars/browse-compact-v2.json"') === (shellSurface !== 'monitoring'), `${relative} has the wrong browser transport binding.`);
+  check(html.includes('data-pmd-watch-transport="/polymythseminars/watchlist-compact-v3.json"') === (shellSurface === 'monitoring'), `${relative} has the wrong monitoring transport binding.`);
   check(html.includes(`<link rel="canonical" href="${canonicalUrl}">`), `${relative} has the wrong canonical URL.`);
   check(sitemapSource.includes(`<loc>${canonicalUrl}</loc>`), `${relative} is absent from the canonical sitemap.`);
   check(html.includes(`name="ss-build" content="${release.polymythcal_discovery_asset_version}"`), `${relative} is not bound to the Discovery asset version.`);
   const coreAsset = `/js/polymythcal-discovery-core.js?v=${release.polymythcal_discovery_asset_version}`;
-  const runtimeAsset = `/js/polymythcal-discovery.js?v=${release.polymythcal_discovery_asset_version}`;
+  const runtimeAsset = `/js/polymythcal-discovery.min.js?v=${release.polymythcal_discovery_asset_version}`;
   check(html.indexOf(coreAsset) >= 0 && html.indexOf(coreAsset) < html.indexOf(runtimeAsset), `${relative} does not load the tested core before the runtime.`);
   const schemas = jsonLdBlocks(html, relative);
   const pageSchema = schemas.find(item => item?.['@type'] === 'CollectionPage');
@@ -718,14 +737,14 @@ check(exists('polymythseminars/events.json'), 'Build-only canonical events mirro
 check(read('polymythseminars/events.json').equals(read('data/polymyth-seminar-events.json')), 'Build-only events mirror differs from the canonical corpus.');
 check(!exists('public/polymythseminars/events.json'), 'Full internal events.json leaked into public/.');
 for (const relative of [
-  'polymythseminars/browse.json', 'polymythseminars/watchlist.json', 'polymythseminars/research.json',
-  'js/polymythcal-discovery-core.js', 'js/polymythcal-discovery.js', 'css/polymythcal-discovery.css',
+  'polymythseminars/browse.json', browseTransportPath, 'polymythseminars/watchlist.json', watchTransferPath, 'polymythseminars/research.json',
+  'js/polymythcal-discovery-core.js', 'js/polymythcal-discovery.js', 'js/polymythcal-discovery.min.js', 'css/polymythcal-discovery.css', 'css/polymythcal-discovery.min.css',
 ]) {
   check(exists(`public/${relative}`), `public/${relative} is missing.`);
   if (exists(`public/${relative}`)) check(read(relative).equals(read(`public/${relative}`)), `public/${relative} differs from its source projection/runtime.`);
 }
 check(
-  ['/polymythseminars/browse.json', '/polymythseminars/watchlist.json', '/polymythseminars/research.json']
+  ['/polymythseminars/browse.json', `/${browseTransportPath}`, '/polymythseminars/watchlist.json', `/${watchTransferPath}`, '/polymythseminars/research.json']
     .every(route => headersSource.includes(`${route}\n  Cache-Control: public, max-age=300, must-revalidate`)),
   'Safe discovery projections do not share the bounded 300-second cache policy.'
 );
@@ -990,7 +1009,10 @@ for (const label of ["registration: 'S’inscrire'", "application: 'Postuler'", 
   check(controllerSource.includes(label), `French typed-action label is missing: ${label}.`);
 }
 
-const browserBytes = read('polymythseminars/browse.json');
+const browserBytes = read(browseTransportPath);
+check(browserBytes.length <= 3250000, `Main discovery payload raw budget exceeded (${browserBytes.length}/3250000).`);
+check(report.browser_path === browseTransportPath && report.browser_sha256 === sha256(browserBytes), 'Browser transfer report path/hash is stale.');
+check(report.legacy_browser_path === 'polymythseminars/browse.json' && report.legacy_browser_sha256 === sha256(read('polymythseminars/browse.json')), 'Legacy browser report path/hash is stale.');
 const browserGzipBytes = zlib.gzipSync(browserBytes, { level: 9 }).length;
 const watchlistBytes = read('polymythseminars/watchlist.json');
 const researchBytes = read('polymythseminars/research.json');
@@ -1008,6 +1030,7 @@ check(report.series_occurrence_count === canonicalChildren.length, 'Discovery re
 check(report.browser_raw_bytes === browserBytes.length, 'Discovery report browser size is stale.');
 check(report.browser_gzip_bytes === browserGzipBytes, 'Discovery report browser gzip size is stale.');
 check(report.watchlist_raw_bytes === watchlistBytes.length, 'Discovery report watchlist size is stale.');
+check(report.watchlist_transport_path===watchTransferPath&&report.watchlist_transport_raw_bytes===watchCompact.length&&report.watchlist_transport_gzip_bytes===watchCompactGzip&&report.watchlist_transport_sha256===sha256(watchCompact),'Discovery report compact watchlist is stale.');
 check(report.watchlist_gzip_bytes === watchlistGzipBytes, 'Discovery report watchlist gzip size is stale.');
 check(report.research_raw_bytes === researchBytes.length, 'Discovery report Research size is stale.');
 check(report.research_gzip_bytes === researchGzipBytes, 'Discovery report Research gzip size is stale.');

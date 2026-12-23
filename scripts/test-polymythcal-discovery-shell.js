@@ -31,9 +31,9 @@ for (const [relative, route, language, kind] of surfaces) {
   const html = read(relative);
   assert.match(html, /data-pm-app="discovery-v2"/, `${relative} mounts Discovery v2`);
   assert.doesNotMatch(html, /polymythcal-revamp\.(?:js|css)/, `${relative} has no legacy assets`);
-  assert.ok(html.includes(`/css/polymythcal-discovery.css?v=${assetVersion}`));
+  assert.ok(html.includes(`/css/polymythcal-discovery.min.css?v=${assetVersion}`));
   const coreAt = html.indexOf(`/js/polymythcal-discovery-core.js?v=${assetVersion}`);
-  const runtimeAt = html.indexOf(`/js/polymythcal-discovery.js?v=${assetVersion}`);
+  const runtimeAt = html.indexOf(`/js/polymythcal-discovery.min.js?v=${assetVersion}`);
   const policyAt = html.indexOf(`/js/polymythcal-policy.js?v=${assetVersion}`);
   assert.ok(policyAt >= 0 && coreAt > policyAt && runtimeAt > coreAt, `${relative} loads core before runtime`);
   assert.match(html, new RegExp(`<html lang="${language}"`));

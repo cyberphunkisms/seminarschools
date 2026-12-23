@@ -68,7 +68,7 @@ for (const rel of browsePages) {
     continue;
   }
   const html = fs.readFileSync(file, 'utf8');
-  if (!html.includes('data-pmd-source="/polymythseminars/browse.json"') || !html.includes('/js/polymythcal-discovery.js')) {
+  if (!html.includes('data-pmd-source="/polymythseminars/browse.json"') || !html.includes('/js/polymythcal-discovery.min.js')) {
     failures.push(`${rel}: does not render chronology trust data through Discovery`);
   }
 }

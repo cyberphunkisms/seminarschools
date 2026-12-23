@@ -225,8 +225,8 @@ function shellContract() {
     check(new RegExp(`<html\\b[^>]*lang=["']${shell.lang}["']`, 'i').test(html), `${shell.path} declares ${shell.lang}`);
     check(html.includes(`data-pmd-surface="${shell.surface}"`), `${shell.path} declares the ${shell.surface} surface`);
     check(html.includes(`data-pmd-source="${shell.source}"`), `${shell.path} uses the correct public projection`);
-    check(html.includes('/js/polymythcal-discovery.js'), `${shell.path} loads the discovery-v2 controller`);
-    check(html.includes('/css/polymythcal-discovery.css'), `${shell.path} loads discovery-v2 CSS`);
+    check(html.includes('/js/polymythcal-discovery.min.js'), `${shell.path} loads the discovery-v2 controller`);
+    check(html.includes('/css/polymythcal-discovery.min.css'), `${shell.path} loads discovery-v2 CSS`);
     for (const id of ['pmdSearch', 'pmdSearchStatus', 'pmdResults', 'pmdResultsTitle', 'pmdResultsCount', 'pmdSelected', 'pmdLiveStatus', 'pmdList', 'pmdPagination']) {
       check(html.includes(`id="${id}"`), `${shell.path} exposes #${id}`);
     }
@@ -438,7 +438,7 @@ async function browserDiscovery(browser, base, data) {
     {route: 'cfps', matches: event => (event.academic_bands || []).includes('cfps'), kind: 'apply'},
   ]) {
     const routePath = path.join(ROOT, routeCase.route, 'index.html');
-    if (!fs.existsSync(routePath) || !read(`${routeCase.route}/index.html`).includes('/js/polymythcal-discovery.js')) {
+    if (!fs.existsSync(routePath) || !read(`${routeCase.route}/index.html`).includes('/js/polymythcal-discovery.min.js')) {
       failures.push(`${routeCase.route} focused route has not been rebuilt onto discovery-v2`);
       continue;
     }

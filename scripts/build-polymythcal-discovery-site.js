@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { geometryBodyAttributes, geometryAssetVersion } = require('./lib/geometry-asset-version');
+const { aliasMarkup } = require('./lib/polymythcal-compact-css.cjs');
 const { refreshTranslationGovernance } = require('./lib/translation-governance');
 const { SITEWIDE_TYPE_ZOOM_VERSION } = require('./lib/sitewide-type-zoom-version');
 
@@ -306,11 +307,11 @@ function page(surface, locale) {
 <link rel="stylesheet" href="/css/alive.css?v=${esc(geometryVersion)}">
 <link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=${esc(SITEWIDE_TYPE_ZOOM_VERSION)}" data-site-wide-type-zoom="${esc(SITEWIDE_TYPE_ZOOM_VERSION)}">
 <link rel="stylesheet" href="/css/polymythcal-features.css?v=${esc(siteAssetVersion)}">
-<link rel="stylesheet" href="/css/polymythcal-discovery.css?v=${esc(discoveryAssetVersion)}">
+<link rel="stylesheet" href="/css/polymythcal-discovery.min.css?v=${esc(discoveryAssetVersion)}">
 ${locale === 'fr' ? `${localizationStyle}\n` : ''}<link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43">
 <link rel="stylesheet" href="/css/calm-ux.css?v=20260723-steady">
 </head>
-<body ${geometry} data-page-weight="light" data-pm-app="discovery-v2" data-pmd-surface="${surface}" data-pmd-source="${dataUrl}"${surface === 'main' ? ' data-pmd-landing="local-agenda"' : ''}${surface === 'research' ? ' data-pmd-research-source="/polymythseminars/research.json"' : ''}>
+<body ${geometry} data-page-weight="light" data-pm-app="discovery-v2" data-pmd-surface="${surface}" data-pmd-source="${dataUrl}"${isMonitoring ? ' data-pmd-watch-transport="/polymythseminars/watchlist-compact-v3.json"' : ' data-pmd-browse-transport="/polymythseminars/browse-compact-v2.json"'}${surface === 'main' ? ' data-pmd-landing="local-agenda"' : ''}${surface === 'research' ? ' data-pmd-research-source="/polymythseminars/research.json"' : ''}>
 <a class="skip-link" href="#pmdResultsTitle">${t.skip}</a>
 <button class="theme-toggle" type="button" aria-label="${t.theme}" aria-pressed="false"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button>
 <main class="pmd-shell" id="main-content">
@@ -326,7 +327,7 @@ ${fallbackListings(surface, locale)}
 <div class="pmd-mobile-bar" id="pmdMobileBar" hidden><button id="pmdMobileFilters" type="button" ${mobileFilterAttributes}>${t.filters} <span id="pmdMobileFilterCount">0</span></button><a id="pmdMobileResults" href="#pmdResults">${t.viewResults}</a></div>
 <script defer src="/js/polymythcal-policy.js?v=${esc(discoveryAssetVersion)}"></script>
 <script defer src="/js/polymythcal-discovery-core.js?v=${esc(discoveryAssetVersion)}"></script>
-<script defer src="/js/polymythcal-discovery.js?v=${esc(discoveryAssetVersion)}"></script>
+<script defer src="/js/polymythcal-discovery.min.js?v=${esc(discoveryAssetVersion)}"></script>
 <script defer src="/js/polymythcal-features.js?v=${esc(siteAssetVersion)}"></script>
 <script defer src="/js/theme.js?v=cl91"></script>
 <script src="/js/mandala.js?v=${esc(geometryVersion)}" defer></script>
@@ -341,7 +342,7 @@ let changed = 0;
 for (const surface of Object.keys(surfaces)) {
   for (const locale of ['en', 'fr']) {
     const cfg = surfaces[surface][locale];
-    const output = `${page(surface, locale)}\n`;
+    const output = aliasMarkup(page(surface, locale)) + '\n';
     const target = path.join(ROOT, cfg.relative);
     changed += Number(writeOutput(target, output));
   }
@@ -381,7 +382,7 @@ function methodPage(locale) {
   html = html.replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${title} · Polymythcal">`);
   html = html.replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${SITE}${route}">`);
   html = html.replace(/<main[\s\S]*?<\/main>/, `<main id="main-content" class="pmd-shell pmd-method"><nav class="pmd-context-nav"><a href="/polymythseminars/${fr ? 'fr/' : ''}">Polymythcal</a><a href="/polymythseminars/${fr ? '' : 'fr/'}method/">${fr ? 'English' : 'Français'}</a></nav><h1>${title}</h1>${paragraphs.map(([heading,body]) => `<section><h2>${heading}</h2><p>${body}</p></section>`).join('')}<p><a href="/about/">${fr ? 'Contacter Seminar Schools' : 'Contact Seminar Schools'}</a></p></main>`);
-  html = html.replace(/<script defer src="\/js\/polymythcal-(?:discovery-core|discovery|policy|features)\.js[^>]*><\/script>/g, '');
+  html = html.replace(/<script defer src="\/js\/polymythcal-(?:discovery-core|discovery(?:\.min)?|policy|features)\.js[^>]*><\/script>/g, '');
   html = html.replace(/<div class="pmd-mobile-bar"[\s\S]*?<\/div>/, '');
   html = html.replace(/ data-pm-app="discovery-v2"| data-pmd-surface="main"/g, '');
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name:title,description,url:SITE+route,inLanguage:fr?'fr-CA':'en-CA'})}</script>`);
@@ -389,9 +390,10 @@ function methodPage(locale) {
 }
 for (const locale of ['en','fr']) {
   const relative = `polymythseminars/${locale === 'fr' ? 'fr/' : ''}method/index.html`;
-  writeOutput(path.join(ROOT, relative), methodPage(locale) + '\n');
+  writeOutput(path.join(ROOT, relative), aliasMarkup(methodPage(locale)) + '\n');
 }
 
+require('node:child_process').execFileSync(process.execPath,[path.join(ROOT,'scripts/build-polymythcal-browser-assets.js')],{cwd:ROOT,stdio:'inherit'});
 refreshTranslationGovernance(ROOT, ['/polymythseminars/fr/']);
 
 console.log(`POLYMYTHCAL DISCOVERY SITE BUILT — ${Object.keys(surfaces).length * 2} bilingual routes, ${changed} changed.`);

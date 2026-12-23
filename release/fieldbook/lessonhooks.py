@@ -991,7 +991,7 @@ LANG_JS = r'''(() => {
   window.addEventListener('pageshow',e=>{if(e.persisted)reset()});
 })();
 '''
-LANG_CSS = r'''html body:not([data-bb-original]) > :not(#bb-language),
+LANG_CSS = r'''html body:not([data-bb-original]) > :not(#bb-language):not(#indraLayer),
 html body[data-bb-original] #bb-alternative,
 html body #bb-language [hidden]{display:none!important}
 html body:not([data-bb-original]){display:block!important;overflow:auto!important;background:#f9f3e6;color:#262624}

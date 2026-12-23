@@ -352,6 +352,38 @@ function copyDir(srcDir, relBase=''){
   }
 }
 acquireBuildLock();
+// A direct public-only build may run before the full source generators, e.g.
+// the legacy tracked-public CI fixture. Derive the same transfer from the
+// already-reviewed legacy projection while holding the repository writer lease.
+const { encodeBrowseTransport, decodeBrowseTransport, encodeWatchlistTransport, decodeWatchlistTransport } = require('../js/polymythcal-discovery-core');
+const legacyChronology = path.join(ROOT, 'polymythseminars', 'browse.json');
+const compactChronology = path.join(ROOT, 'polymythseminars', 'browse-compact-v2.json');
+const legacyObject = JSON.parse(fs.readFileSync(legacyChronology, 'utf8'));
+const compactBytes = Buffer.from(JSON.stringify(encodeBrowseTransport(legacyObject)) + '\n', 'utf8');
+if (JSON.stringify(decodeBrowseTransport(JSON.parse(compactBytes))) !== JSON.stringify(legacyObject)) {
+  throw new Error('PUBLIC DEPLOY BUILD FAILED — chronology transport roundtrip differs');
+}
+const transportGzipBytes = require('node:zlib').gzipSync(compactBytes, {level:9}).length;
+if (compactBytes.length > 3200000 || transportGzipBytes > 350000) {
+  throw new Error(`PUBLIC DEPLOY BUILD FAILED — chronology exceeds UX transport budget: ${compactBytes.length}/3200000 raw; ${transportGzipBytes}/350000 gzip`);
+}
+if (fs.existsSync(compactChronology)) {
+  if (!fs.readFileSync(compactChronology).equals(compactBytes)) {
+    throw new Error('PUBLIC DEPLOY BUILD FAILED — chronology transport is stale; run the source build');
+  }
+} else {
+  fs.writeFileSync(compactChronology, compactBytes, {flag: 'wx'});
+}
+const legacyMonitoring = path.join(ROOT, 'polymythseminars', 'watchlist.json');
+const compactMonitoring = path.join(ROOT, 'polymythseminars', 'watchlist-compact-v3.json');
+const legacyWatch = JSON.parse(fs.readFileSync(legacyMonitoring,'utf8'));
+const compactWatchBytes = Buffer.from(JSON.stringify(encodeWatchlistTransport(legacyWatch))+'\n','utf8');
+if(JSON.stringify(decodeWatchlistTransport(JSON.parse(compactWatchBytes)))!==JSON.stringify(legacyWatch))throw Error('PUBLIC DEPLOY BUILD FAILED — monitoring transport differs');
+if(compactWatchBytes.length>240000||require('node:zlib').gzipSync(compactWatchBytes,{level:9}).length>40000)throw Error('PUBLIC DEPLOY BUILD FAILED — monitoring exceeds transport budget');
+if(fs.existsSync(compactMonitoring)){
+ if(!fs.readFileSync(compactMonitoring).equals(compactWatchBytes))throw Error('PUBLIC DEPLOY BUILD FAILED — monitoring transport stale; run source build');
+}else fs.writeFileSync(compactMonitoring,compactWatchBytes,{flag:'wx'});
+require('node:child_process').execFileSync(process.execPath,[path.join(ROOT,'scripts/build-polymythcal-browser-assets.js')],{cwd:ROOT,stdio:'inherit'});
 prepareBuildOutput();
 for (const file of ROOT_PUBLIC_FILES) {
   const src = path.join(ROOT, file);

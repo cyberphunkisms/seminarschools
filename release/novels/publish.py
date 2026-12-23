@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 from tempfile import TemporaryDirectory,NamedTemporaryFile
 from hashlib import sha256
 import io,json,os,re,sys,tarfile
-import install,wire
+import install,wire,geo_reflection
 
 HERE=Path(__file__).resolve().parent
 SLUGS=('frankenstein','klara-and-the-sun','life-of-pi')
@@ -80,6 +80,8 @@ def publish(root):
             save(page,wire.support(page.read_bytes(),key))
         printed=printpatch.apply(root)
         print('Public activity coverage',counts,account,printed['paths'],flush=True)
+    reflection=geo_reflection.apply(root,HERE.parent)
+    print('Late geography reflection',reflection,flush=True)
     book=root/'modules/novels'
     data=json.loads((book/'readings.js').read_text().split('=',1)[1].strip().rstrip(';'))
     must(len(data['courses'])==9 and len(data['levels'])==6 and len(data['books'])==3,'Course coverage')
@@ -104,9 +106,10 @@ def publish(root):
     commit=os.environ.get('COMMIT_REF','')
     if re.fullmatch('[a-f0-9]{40}',commit):obj['commit']=commit
     assets=obj.setdefault('asset_digests',{})
-    for name in set(assets)|set(k+'index.html' for k in urls)|{'modules/directory.json','modules/universe.js','modules/novels/studio.js','modules/novels/readings.js','modules/novels/studio.css','modules/catalogue.html','bb/play/account/rainbow.js','modules/shared/crossing.js'}:
+    for name in set(assets)|set(reflection['paths'])|set(k+'index.html' for k in urls)|{'modules/directory.json','modules/universe.js','modules/novels/studio.js','modules/novels/readings.js','modules/novels/studio.css','modules/catalogue.html','bb/play/account/rainbow.js','modules/shared/crossing.js'}:
         p=safe(root,name)
         if p.is_file():assets[name]=digest(p)
+    obj['geography_reflection']={k:reflection[k] for k in ('lesson_paths','catalogue_rows','search_records')}
     obj['novel_studies']={'routes':['/'+k for k in urls[-3:]],'courses':list(data['courses']),'readings':36,'activity_coverage':counts,'printed_material':printed['paths']}
     save(rec,json.dumps(obj,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
     print('Installed',len(files),'student assets',RELEASE)

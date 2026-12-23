@@ -10,6 +10,7 @@ on:
       - scripts/*merge*
       - scripts/*scanner*
       - scripts/*polymythcal*.py
+      - scripts/*polymythcal-replay-receipt.cjs
       - scripts/sources.json
       - scripts/upsert-manual-calendar-events.js
       - requirements-audit.lock
@@ -42,6 +43,7 @@ jobs:
           python -m unittest scripts.test_scanner_intake_regressions scripts.test_festival_pipeline scripts.test_polymythcal_protest_harvest
           node scripts/test-merge-seminar-occurrences.js
           node scripts/test-merge-festival-occurrences.js
+          node --test scripts/test-polymythcal-replay-receipt.cjs
       - name: Validate the current calendar and recorded sources
         run: |
           python scripts/validate_polymythcal_sources.py

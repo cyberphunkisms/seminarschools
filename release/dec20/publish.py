@@ -70,7 +70,7 @@ def publish(root):
  obj.update(release_id=ident,generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),note='Shareable silent loops, direct catalogue search and accessibility corrections.')
  if re.fullmatch('[a-f0-9]{40}',os.environ.get('COMMIT_REF','')):obj['commit']=os.environ['COMMIT_REF']
  assets=obj.setdefault('asset_digests',{})
- for k in set(assets)|set(files)|{'index.html','modules/index.html','saul/index.html','js/footer.js','search/index.html'}:
+ for k in set(assets)|set(files)|{'index.html','modules/index.html','saul/index.html','js/footer.js','search/index.html','polymythpersonalitytest/index.html','polymythpersonalitytest/pilot/index.html','polymythpersonalitytest/pilot/pilot.js'}:
   p=root/k
   if p.is_file() and p.resolve().is_relative_to(root):assets[k]=digest(p)
  writejson(rec,obj)

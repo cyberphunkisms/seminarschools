@@ -16,9 +16,12 @@ const forbid = (source, expression, label) => { if (expression.test(source)) fai
 
 const app = read('js/polymythcal-discovery.js');
 const css = read('css/polymythcal-discovery.css');
-const browseText = read('polymythseminars/browse.json');
+const browseTransfer = 'polymythseminars/browse-compact-v2.json';
+const browseText = read(browseTransfer);
 const watchText = read('polymythseminars/watchlist.json');
-const browse = JSON.parse(browseText);
+const watchTransfer='polymythseminars/watchlist-compact-v3.json';
+const watchCompactText=read(watchTransfer);
+const browse = JSON.parse(read('polymythseminars/browse.json'));
 const watchlist = JSON.parse(watchText);
 const surfaces = [
   ['polymythseminars/index.html', 'en-CA', 'main'],
@@ -39,8 +42,8 @@ for (const [relative, lang, surface] of surfaces) {
     ['class="skip-link" href="#pmdResultsTitle"', 'focusable results skip target'],
     ['id="pmdResults"', 'results region'],
     ['id="pmdPagination"', 'URL pagination'],
-    ['/js/polymythcal-discovery.js', 'shared discovery app'],
-    ['/css/polymythcal-discovery.css', 'shared discovery CSS'],
+    ['/js/polymythcal-discovery.min.js', 'shared discovery app'],
+    ['/css/polymythcal-discovery.min.css', 'shared discovery CSS'],
     ['/js/mandala.js', 'mandala geometry'],
     ['/js/indra.js', 'Indra geometry'],
     ['/css/alive.css', 'alive surface'],
@@ -66,7 +69,8 @@ for (const [relative, lang, surface] of surfaces) {
     if (!mobileButton.includes('aria-controls="pmdFilterDrawer"') || !mobileButton.includes('aria-expanded="false"')) failures.push(`${relative} mobile drawer control lacks its initial relationship/state`);
   }
   if (surface === 'monitoring') {
-    need(html, 'data-pmd-source="/polymythseminars/watchlist.json"', `${relative} monitoring projection`);
+    need(html, 'data-pmd-source="/polymythseminars/watchlist.json"', `${relative} monitoring fallback`);
+    need(html, 'data-pmd-watch-transport="/polymythseminars/watchlist-compact-v3.json"', `${relative} compact monitoring projection`);
     if (html.includes('id="pmdCalendar"')) failures.push(`${relative} renders monitoring markers as calendar dates`);
     need(html, '<option value="relevance">', `${relative} visible search-relevance sort`);
   } else {
@@ -162,12 +166,16 @@ for (const [pattern, label] of [
 ]) if (!pattern.test(css)) failures.push(`discovery CSS missing ${label}`);
 
 const budgets = [
-  ['js/polymythcal-discovery.js', Buffer.byteLength(app), 100000],
-  ['css/polymythcal-discovery.css', Buffer.byteLength(css), 26000],
-  ['polymythseminars/browse.json', Buffer.byteLength(browseText), 3200000],
-  ['polymythseminars/watchlist.json', Buffer.byteLength(watchText), 240000],
+  ['js/polymythcal-discovery.min.js', Buffer.byteLength(read('js/polymythcal-discovery.min.js')), 100000],
+  ['css/polymythcal-discovery.min.css', Buffer.byteLength(read('css/polymythcal-discovery.min.css')), 26000],
+  [browseTransfer, Buffer.byteLength(browseText), 3200000],
+  [watchTransfer, Buffer.byteLength(watchCompactText), 240000],
 ];
 for (const [relative, size, ceiling] of budgets) if (size > ceiling && !require('./lib/technical-repair-size-receipt').exactAsset(JSON.parse(read('RELEASE_MANIFEST.json')),relative,size)) failures.push(`${relative} exceeds its efficiency ceiling: ${size}/${ceiling} bytes`);
+if (Buffer.byteLength(watchCompactText)>240000) failures.push('compact monitoring exceeds 240 KB transport budget');
+if(JSON.stringify(require('../js/polymythcal-discovery-core').decodeWatchlistTransport(JSON.parse(watchCompactText)))!==JSON.stringify(watchlist))failures.push('compact monitoring differs from legacy');
+if (Buffer.byteLength(read('css/polymythcal-discovery.min.css'))>26000) failures.push('compact calendar stylesheet exceeds 26 KB');
+if (Buffer.byteLength(read('js/polymythcal-discovery.min.js'))>100000) failures.push('compact calendar controller exceeds 100 KB');
 const browseGzip = zlib.gzipSync(Buffer.from(browseText), {level: 9}).length;
 if (browseGzip > 350000) failures.push(`browse payload gzip exceeds 350 KB: ${browseGzip}`);
 if (!Array.isArray(browse.events) || browse.events.length !== browse.count) failures.push('browse chronology count is inconsistent');
@@ -430,8 +438,9 @@ for (const [route, mode] of Object.entries(routes)) {
     ['Browse all Polymythcal listings', 'escape path'],
     ['id="pmdSearch"', 'shared search'],
     ['id="pmdResults"', 'shared results'],
-    ['/js/polymythcal-discovery.js', 'discovery-v2 controller'],
-    ['/css/polymythcal-discovery.css', 'discovery-v2 CSS'],
+    ['/js/polymythcal-discovery.min.js', 'discovery-v2 controller'],
+    ['data-pmd-browse-transport="/polymythseminars/browse-compact-v2.json"','focused compact chronology'],
+    ['/css/polymythcal-discovery.min.css', 'discovery-v2 CSS'],
   ]) need(html, token, `${relative} ${label}`);
   if (Buffer.byteLength(html, 'utf8') >= 100000) failures.push(`${relative} exceeds 100 KB`);
   forbid(html, /id="(?:pmQuickStarts|pmJumpResults|eventsContainer|watchlistPanel)"|data-preset=/, `${relative} restores legacy discovery controls`);

@@ -13,10 +13,16 @@ const canonicalText = read('polymythseminars/events.json');
 const masterText = read('data/polymyth-seminar-events.json');
 const canonical = JSON.parse(canonicalText);
 const browse = JSON.parse(read('polymythseminars/browse.json'));
+const browseTransferUrl = '/polymythseminars/browse-compact-v2.json';
+const transferredBrowse = JSON.parse(read(browseTransferUrl.slice(1)));
+const {decodeBrowseTransport} = require('../js/polymythcal-discovery-core');
+check(JSON.stringify(decodeBrowseTransport(transferredBrowse)) === JSON.stringify(browse), 'Decoded browser chronology differs from compatible JSON.');
 const watchlist = JSON.parse(read('polymythseminars/watchlist.json'));
 const surfaces = JSON.parse(read('data/polymythcal-publication-surfaces.json'));
 const html = read('polymythseminars/index.html');
 const app = read('js/polymythcal-discovery.js');
+check(html.includes(`data-pmd-browse-transport="${browseTransferUrl}"`), 'Discovery shell failed to select the compact transfer.');
+check(app.includes('CORE.decodeBrowseTransport(fetched[0])'), 'Browser did not hydrate its actual transfer before rendering.');
 
 check(canonicalText === masterText, 'The two private canonical mirrors are not byte-identical.');
 check(Array.isArray(canonical.events), 'Canonical calendar data lacks an events array.');
@@ -33,7 +39,7 @@ check(JSON.stringify([...watchlistIds]) === JSON.stringify(surfaces.watchlist_id
 check(watchlist.items.every(item => !('date' in item) && !('end_date' in item)), 'Monitoring projection exposes invented chronology dates.');
 
 check(html.includes('id="pmdList"'), 'Calendar lacks the Discovery v2 result mount.');
-check(html.includes('/js/polymythcal-discovery.js'), 'Calendar lacks the Discovery v2 controller.');
+check(html.includes('/js/polymythcal-discovery.min.js'), 'Calendar lacks the Discovery v2 controller.');
 check(!html.includes('id="eventsContainer"') && !html.includes('id="events-fallback"'), 'Calendar embeds a legacy event corpus.');
 check(/<noscript>[\s\S]*calendar feeds[\s\S]*site map/i.test(html), 'Calendar lacks useful non-JavaScript routes.');
 check(app.includes('/polymythseminars/browse.json'), 'Discovery controller does not use the safe chronology projection.');

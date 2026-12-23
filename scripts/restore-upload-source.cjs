@@ -5,6 +5,8 @@ const crypto = require('node:crypto');
 const zlib = require('node:zlib');
 
 const root = path.resolve(__dirname, '..');
+const transport = require('./lib/restore-release-transport.cjs')(root);
+console.log('Reviewed binary transport:', transport.verified, 'exact owners /', transport.parts, 'parts /', transport.restored, 'restored.');
 const revisions = [
   ['r105-course-revision', 'scripts/apply-r105-course-revision.py'],
   ['r105-subject-library', 'scripts/apply-r105-subject-library.py'],

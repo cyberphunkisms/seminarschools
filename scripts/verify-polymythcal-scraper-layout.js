@@ -44,8 +44,8 @@ for (const [relative, surface, source] of shellSpecs) {
     ['id="pmdResultsTitle" tabindex="-1"', 'focusable results heading'],
     ['id="pmdSelected"', 'selected-filter summary'],
     ['id="pmdPagination"', 'pagination mount'],
-    ['/js/polymythcal-discovery.js', 'shared discovery controller'],
-    ['/css/polymythcal-discovery.css', 'shared discovery layout'],
+    ['/js/polymythcal-discovery.min.js', 'shared discovery controller'],
+    ['/css/polymythcal-discovery.min.css', 'shared discovery layout'],
   ]) if (!html.includes(token)) problems.push(`${relative} missing ${label}`);
   if ((html.match(/id="pmdSearch"/g) || []).length !== 1) problems.push(`${relative} must contain one search field`);
   if (Buffer.byteLength(html, 'utf8') >= 100000) problems.push(`${relative} exceeds 100 KB`);
