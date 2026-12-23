@@ -19,6 +19,8 @@
   # same interpreter whose dependencies were installed by the build command.
   PYTHON_BIN = "python3"
   NPM_CONFIG_REGISTRY = "https://registry.npmjs.org/"
+  # Native calendar rendering uses build-only minifiers, not function dependencies.
+  NPM_FLAGS = "--include=dev"
 
 [functions]
   directory = "netlify/functions"
