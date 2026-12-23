@@ -25,7 +25,9 @@ const {
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'public');
 const {loadPreservedDownloads, verifyPreservedDownloads} = require('./lib/preserved-public-downloads');
-const PRESERVED_DOWNLOADS = loadPreservedDownloads(ROOT);
+const {loadWithdrawnPublicRoutes, activePreservedDownloads} = require('./lib/withdrawn-public-routes.cjs');
+const WITHDRAWN_ROUTES = loadWithdrawnPublicRoutes(ROOT);
+const PRESERVED_DOWNLOADS = activePreservedDownloads(loadPreservedDownloads(ROOT), WITHDRAWN_ROUTES);
 const BUILD_OUT = path.join(ROOT, '.public-build-staging');
 const PREVIOUS_OUT = path.join(ROOT, '.public-build-previous');
 const RELEASE_LOCK_TOKEN_ENV = 'SS_RELEASE_BUILD_LOCK_TOKEN';
@@ -317,6 +319,7 @@ function pruneBlockedArtifactsAfterCommit(){
     fs.unlinkSync(target);
   };
   for (const rel of BLOCKED_EXACT) if (!PRESERVED_DOWNLOADS.has(rel)) removeBlockedFile(rel);
+  for (const {route} of WITHDRAWN_ROUTES.values()) removeBlockedFile(route);
   const icsDir = path.join(OUT, 'polymythseminars', 'ics');
   if (!fs.existsSync(icsDir)) return;
   for (const entry of fs.readdirSync(icsDir, { withFileTypes: true })) {
@@ -328,7 +331,7 @@ function pruneBlockedArtifactsAfterCommit(){
 function shouldSkip(rel, name){
   rel = posix(rel);
   if (publicationPathBlocked(rel)) return true;
-  if (BLOCKED_EXACT.has(rel)) return true;
+  if (BLOCKED_EXACT.has(rel) || WITHDRAWN_ROUTES.has(rel.toLowerCase())) return true;
   if (rel.startsWith('teacherresources/') && /\.md$/i.test(name)) return true;
   if (rel === 'marginalia/posts/example-review.md') return true;
   if (name.startsWith('.DS_Store')) return true;

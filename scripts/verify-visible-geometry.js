@@ -303,24 +303,18 @@ function inspect(files, base, label, errors, stats) {
 
 const errors = [];
 verifyGoogleToken(errors);
+const { authoring } = require('./lib/release-artifact-profile.cjs').releaseArtifactProfile(ROOT);
 const source = require('./lib/current-html-files').currentHtmlFiles(ROOT);
 const ownerReceiptPath = path.join(ROOT,'release/extensions/geometry-continuity/owner-receipt.json');
 const generatedOwners = new Map();
 // Late reader-wrap normalization has a separate exact inverse proof. Its
 // predecessor must match the reviewed geometry owner's digest; only then
 // may the final public byte hash be the wrapping successor.
-const layoutPath=path.join(ROOT,'release/extensions/layout-continuity/manifest.json');
-const layoutFixed=fs.existsSync(layoutPath)?require('../release/extensions/layout-continuity/validate.cjs').validateFinal(ROOT):new Map();
-const runtimeFixPath=path.join(ROOT,'release/extensions/runtime-fixes/receipt.json');
-const runtimeFixed=fs.existsSync(runtimeFixPath)
-  ? require('../release/extensions/runtime-fixes/publish.cjs').validateFinal(ROOT,layoutFixed)
-  : new Map();
-const readerWrapPath=path.join(ROOT,'release/extensions/reader-wrap/receipt.json');
-const readerWrapped=fs.existsSync(readerWrapPath)
-  ? require('../release/extensions/reader-wrap/publish.cjs').validateFinal(ROOT,runtimeFixed,layoutFixed)
-  : new Map();
+const layoutFixed=authoring ? new Map() : require('../release/extensions/layout-continuity/validate.cjs').validateFinal(ROOT);
+const runtimeFixed=authoring ? new Map() : require('../release/extensions/runtime-fixes/publish.cjs').validateFinal(ROOT,layoutFixed);
+const readerWrapped=authoring ? new Map() : require('../release/extensions/reader-wrap/publish.cjs').validateFinal(ROOT,runtimeFixed,layoutFixed);
 
-if (fs.existsSync(ownerReceiptPath)) {
+if (!authoring) {
   const receipt = JSON.parse(fs.readFileSync(ownerReceiptPath,'utf8'));
   if (receipt.schema !== 'geometry-reviewed-generated-source-owners-v1' || !/^[a-f0-9]{40}$/.test(receipt.base_commit || '') ||
       receipt.unresolved.length || receipt.total !== Object.keys(receipt.covered).length ||

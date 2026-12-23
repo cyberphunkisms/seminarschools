@@ -58,6 +58,8 @@ def main():
     if args.plan:
         print(json.dumps({'stage_count':len(stages),'netlify_command_sha256':digest,'stages':stages},indent=2))
         return
+    if os.environ.get('SS_RELEASE_ARTIFACT_PROFILE','native') != 'native':
+        raise ValueError('Native host build cannot use the editable source projection profile')
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     if not re.fullmatch('[a-f0-9]{40}',commit):raise ValueError('Invalid checked-out Git commit')
     if os.environ.get('COMMIT_REF',commit)!=commit:raise ValueError('COMMIT_REF does not match the checked-out source')

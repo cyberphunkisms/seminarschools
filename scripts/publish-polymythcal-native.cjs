@@ -19,10 +19,15 @@ function project(root,check=false){
  try{
   execFileSync('python3',[path.join(KIT,'extract.py'),work],{stdio:'inherit'});
   const plan=new Map(),original=new Map();
-  function propose(n,expectedFrozen,expectedLive,out){
+  function propose(n,expectedFrozen,expectedLive,out,reviewedPredecessor){
    assert(!plan.has(n),'Duplicate plan '+n);
    const old=read(root,n);
-   assert([expectedFrozen,expectedLive,sha(out)].includes(sha(old)),'Divergent newer public path; reconcile '+n);
+   const allowed=[expectedFrozen,expectedLive,sha(out)];
+   if(reviewedPredecessor!==undefined){
+    assert(n==='js/polymythcal-discovery.min.js'&&/^[a-f0-9]{64}$/.test(reviewedPredecessor),'Unexpected reviewed compiled-asset predecessor');
+    allowed.push(reviewedPredecessor);
+   }
+   assert(allowed.includes(sha(old)),'Divergent newer public path; reconcile '+n);
    plan.set(n,out);original.set(n,old);
   }
   for(const row of manifest.files){
@@ -51,7 +56,7 @@ function project(root,check=false){
    const b=read(SRC,a.path);assert.equal(sha(b),a.source,'Unreviewed source asset '+a.path);
    if(a.path==='js/polymythcal-discovery.min.js')assert(b.length<=100000);
    if(a.path==='css/polymythcal-discovery.min.css')assert(b.length<=26000);
-   propose(a.path,a.frozen,a.live,b);
+   propose(a.path,a.frozen,a.live,b,a.reviewed_predecessor);
   }
   const hdr=read(root,'_headers');assert(hdr);let hs=hdr.toString();
   for(const [legacy,compact] of [['browse','browse-compact-v2'],['watchlist','watchlist-compact-v3']]){

@@ -506,10 +506,23 @@ for (const [, name, job] of jobs) {
       && installs[0][1] === 'npm ci --include=dev --no-audit --no-fund'
       && (job.match(/\bnpm\s+(?:ci|install)\b/g) || []).length === 1
       && restore >= 0 && firstBuild >= 0
-      && installs[0].index > restore && installs[0].index < firstBuild,
-    `predeploy ${name} must install locked build dependencies once after source restore and before its build`,
+      && installs[0].index > restore && installs[0].index < firstBuild
+      && (job.match(/^      SS_RELEASE_ARTIFACT_PROFILE: editable-authoring$/gm) || []).length === 1
+      && job.includes('run: node scripts/test-release-artifact-profiles.cjs'),
+    `predeploy ${name} must install locked build dependencies once and explicitly identify the editable source projection`,
   );
 }
+// The independent native browser assurance workflow is the production
+// gate, and it must never inherit the editable-source exception.
+const nativeAssurance = read('.github/workflows/browser-assurance.yml');
+check(
+  !nativeAssurance.includes('SS_RELEASE_ARTIFACT_PROFILE')
+    && (nativeAssurance.match(/run: python scripts\/run-native-release-build\.py/g) || []).length === 3
+    && nativeAssurance.includes('--tier changed')
+    && nativeAssurance.includes('--tier family')
+    && nativeAssurance.includes('--tier full'),
+  'Native browser assurance must run the exact host build with the full native boundary, in all three tiers',
+);
 for (const staleCurrentCommand of [
   'python scripts/audit43-approved-browser.py',
   'npm run verify:audit43-current-browser-evidence',

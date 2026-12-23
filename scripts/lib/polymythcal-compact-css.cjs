@@ -39,7 +39,7 @@ function addTokens(value){
 function aliasMarkup(source){return source.replace(/\bclass="([^"]*)"/g,(_,v)=>'class="'+addTokens(v)+'"').replace(/\bclass='([^']*)'/g,(_,v)=>"class='"+addTokens(v)+"'");}
 function aliasApp(source){
  let result=aliasMarkup(source);
- for(const k of ['pmd-preview-dialog','pmd-outside','pmd-today','pmd-purpose-list']){
+ for(const k of ['pmd-preview-dialog','pmd-outside','pmd-today','pmd-purpose-list','pmd-brief-copy','pmd-card-description']){
   const orig="'"+k+"'";
   if(result.split(orig).length!==2)throw Error('Dynamic calendar class source changed: '+k);
   if(aliases.has(k))result=result.replace(orig,"'"+k+" "+aliases.get(k)+"'");

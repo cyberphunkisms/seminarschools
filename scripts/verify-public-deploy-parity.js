@@ -13,7 +13,9 @@ const {PublicBuildLock} = require('./lib/public-build-lock');
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 const {loadPreservedDownloads, verifyPreservedDownloads} = require('./lib/preserved-public-downloads');
-const PRESERVED_DOWNLOADS = loadPreservedDownloads(ROOT);
+const {loadWithdrawnPublicRoutes, activePreservedDownloads} = require('./lib/withdrawn-public-routes.cjs');
+const WITHDRAWN_ROUTES = loadWithdrawnPublicRoutes(ROOT);
+const PRESERVED_DOWNLOADS = activePreservedDownloads(loadPreservedDownloads(ROOT), WITHDRAWN_ROUTES);
 // build-public-deploy writes these governed mirrors after applying page epigraphs.
 // They must match their final source file byte for byte.
 const {PUBLIC_RELEASE_ASSET_PATHS} = require('./lib/release-asset-identity');
@@ -224,7 +226,7 @@ function digest(file) {
 function shouldSkip(rel, name) {
   rel = posix(rel);
   if (publicationPathBlocked(rel)) return true;
-  if (BLOCKED_EXACT.has(rel)) return true;
+  if (BLOCKED_EXACT.has(rel) || WITHDRAWN_ROUTES.has(rel.toLowerCase())) return true;
   if (rel.startsWith('teacherresources/') && /\.md$/i.test(name)) return true;
   if (rel === 'marginalia/posts/example-review.md') return true;
   if (name.startsWith('.DS_Store')) return true;
@@ -311,6 +313,7 @@ for (const rel of expected) {
 const actual = collectFiles(PUBLIC, PUBLIC);
 for (const rel of actual) {
   if (rel === 'site-release.json') continue;
+  if (WITHDRAWN_ROUTES.has(rel.toLowerCase())) failures.push('public/' + rel + ' is a withdrawn answer route');
   if (!expected.has(rel)) failures.push(`public/${rel} is outside the deploy allowlist`);
 }
 

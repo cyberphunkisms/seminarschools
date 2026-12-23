@@ -657,25 +657,60 @@ requireRaw('scripts/polymythcal-route-shell.js', ['Browse all Polymythcal listin
 forbidRaw('scripts/polymythcal-route-shell.js', ['Showing <strong>']);
 forbidRaw('js/site.js', ['SITE_BUILD', 'cl91 · 2026-06-25']);
 
-// Deliberate manuals and game/operator surfaces retain substantive AI and
-// facilitation language; these focused checks protect their public boundary.
-// The general-audience entry page now uses the approved plainer guide
-// wording, while the manual checks below still protect the priority workflow.
-for (const entry of ['bb/index.html','public/bb/index.html']) {
-  requireVisible(entry, [
-    'Guide a group through a story.',
-    'Use the AI board to track the group’s decisions, or keep your own notes on paper.',
-    'Make a character on paper',
-    'Let time matter.',
-  ]);
-  requireRaw(entry, [
-    'href="/polymyth/dmboard/"',
-    '/bookwormcard/pdf/books/quick-character-sheet.pdf',
-    '/bookwormcard/pdf/books/character-class-workbook.pdf',
-    '/bookwormcard/pdf/books/first-letters-writing-edition.pdf'
-  ]);
+// The source-authoring projection is the older repository rebuild and is not
+// a publishable release. The native Netlify pipeline then installs reviewed
+// student routes and presentation layers; those must pass the full current
+// boundary in the default (production) profile. Never infer a profile from a
+// missing link or otherwise fall back to the historical contract.
+const {authoring, nativeRoutes: bbNativeRoutes} = require('./lib/release-artifact-profile.cjs').releaseArtifactProfile(ROOT);
+if (authoring) {
+  // Preserve the original guide and print pathways within this specific
+  // projection. Its public output is deliberately not accepted as production.
+  for (const entry of ['bb/index.html','public/bb/index.html']) {
+    requireVisible(entry, [
+      'Make your wormcard.',
+      'Run a burrow with wormcards.',
+      'AI-assisted BB is the priority workflow.',
+      'The human Dimensional Master and AI work together',
+      'A paper or document version remains playable.',
+      'Let time matter.',
+      'Take the books to your table',
+    ]);
+    requireRaw(entry, [
+      'href="/polymyth/dmboard/"',
+      'href="/bookwormcard/"',
+      'href="/bookwormcard/pdf/#illustrated-books"',
+    ]);
+  }
+  for (const target of ['bookwormcard/index.html','bookwormcard/pdf/index.html','polymyth/dmboard/index.html']) {
+    if (!exists(target) || !exists('public/' + target)) fail('Editable BB pathway is missing: ' + target);
+  }
+} else {
+  for (const entry of ['bb/index.html','public/bb/index.html']) {
+    requireVisible(entry, [
+      'Guide a group through a story.',
+      'Use the AI board to track the group’s decisions, or keep your own notes on paper.',
+      'Make a character on paper',
+      'Let time matter.',
+    ]);
+    requireRaw(entry, [
+      'href="/polymyth/dmboard/"',
+      '/bookwormcard/pdf/books/quick-character-sheet.pdf',
+      '/bookwormcard/pdf/books/character-class-workbook.pdf',
+      '/bookwormcard/pdf/books/first-letters-writing-edition.pdf'
+    ]);
+  }
+  requireRaw('public/bb/index.html', bbNativeRoutes.map(route => 'href="' + route + '"'));
+  for (const route of bbNativeRoutes) {
+    if (!exists('public' + route + 'index.html')) fail('Native BB route target is missing: ' + route);
+  }
+  for (const file of ['quick-character-sheet','character-class-workbook','first-letters-writing-edition']) {
+    const location = 'public/bookwormcard/pdf/books/' + file + '.pdf';
+    if (!exists(location) || !fs.readFileSync(path.join(ROOT, location)).subarray(0,5).equals(Buffer.from('%PDF-'))) {
+      fail('Native BB printable booklet is missing or is not a PDF: ' + location);
+    }
+  }
 }
-requireRaw('public/bb/index.html', ['href="/bb/opening/"','href="/bb/portal/"','href="/bb/play/account/"','href="/bb/library/"']);
 requireVisible('bookwormcard/about/index.html', [
   'teacher manual workflow',
   'AI-assisted BB is the priority workflow',
@@ -736,5 +771,5 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log('FRONT-FACING BOUNDARY CHECK PASSED');
+console.log('FRONT-FACING BOUNDARY CHECK PASSED — ' + (authoring ? 'editable source projection only; not a deployable artifact' : 'native production release'));
 console.log(`Coverage: ${coverage}.`);

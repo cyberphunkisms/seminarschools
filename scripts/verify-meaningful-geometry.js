@@ -133,7 +133,12 @@ inspect(source, ROOT, 'source', errors, sourceStats);
 inspect(deployed, PUBLIC, 'public', errors, publicStats);
 const sourceRoutes = new Set(source.map(file => rel(ROOT, file)).filter(route => route !== GOOGLE_TOKEN));
 const publicRoutes = new Set(deployed.map(file => rel(PUBLIC, file)).filter(route => route !== GOOGLE_TOKEN));
-for (const route of sourceRoutes) if (geometryExemptionForRelativeHtmlPath(CONTRACTS, route) !== CONTROL_EXEMPTION && !publicRoutes.has(route)) errors.push(`public:${route}: missing deploy twin`);
+const withdrawn = require('./lib/withdrawn-public-routes.cjs').loadWithdrawnPublicRoutes(ROOT);
+for (const {route} of withdrawn.values()) {
+  if (fs.existsSync(path.join(PUBLIC, route))) errors.push(`public:${route}: withdrawn answer route remains published`);
+}
+for (const route of sourceRoutes) if (geometryExemptionForRelativeHtmlPath(CONTRACTS, route) !== CONTROL_EXEMPTION && !withdrawn.has(route.toLowerCase()) && !publicRoutes.has(route)) errors.push(`public:${route}: missing deploy twin`);
+for (const route of publicRoutes) if (withdrawn.has(route.toLowerCase())) errors.push(`public:${route}: withdrawn answer route remains published`);
 for (const route of publicRoutes) if (!sourceRoutes.has(route)) errors.push(`source:${route}: missing source twin`);
 const expectedStarPages = Number(CONTRACTS.coverage.expected_current_star_pages);
 const expectedControlPages = Number(CONTRACTS.coverage.expected_current_control_pages_source);
