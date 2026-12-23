@@ -50,7 +50,7 @@ invites=json.loads(text('invitations.json'))
 essay=text('collective.py')
 qs=ast.literal_eval(essay.split('essay_questions=',1)[1].split('essay_entries=',1)[0])
 es=ast.literal_eval(essay.split('essay_entries=',1)[1].split('essay_steps=',1)[0])
-add+=text('invite.js').replace('__SUN_TRADITIONS__',dump(json.loads(text('sun.json')))).replace('__INVITATIONS__',dump(invites)).replace('__ESSAYS__',dump({b:dict(questions=qs[b],opening=es[b])for b in 'pk'}))+'\n'
+add+=text('invite.js').replace('__ILLUSTRATED_PAGES__',dump(json.loads(text('notebook-pages.json')))).replace('__SUN_TRADITIONS__',dump(json.loads(text('sun.json')))).replace('__INVITATIONS__',dump(invites)).replace('__ESSAYS__',dump({b:dict(questions=qs[b],opening=es[b])for b in 'pk'}))+'\n'
 css=text('collective.css')+'\n'+text('invite.css')
 def upgrade(js):
  def change(a,b):
@@ -64,7 +64,7 @@ def upgrade(js):
  change("const short=q==='standard'&&!(form.answer&&!form.verdict);","const qrParams=new URLSearchParams(local?location.hash.slice(1):location.search);const short=(q==='standard'&&!(form.answer&&!form.verdict))||qrParams.has('try')||qrParams.get('all')==='1';")
  change('const forms=Object.keys(work).sort(',"const forms=Object.keys(work).filter(k=>Object.keys(work[k]).some(p=>p!=='pdfChoices'&&p!=='touched')).sort(")
  change("!['photo','sound','gauge'].includes(z)","!['photo','sound','gauge','pdfChoices','inquiryReviewed'].includes(z)")
- change("return ({doorEntry:","if(/^(recorded|inquiryDraft)Copy/.test(k))return 'Earlier draft '+k.match(/[0-9]+$/)?.[0];return ({sunDraft:'Sun traditions · First entry',sunReturn:'Sun traditions · Second reading',sunOwnDraft:'Sun traditions · My question',sunOwnReturn:'Sun traditions · Revised question',inquiryAnswer:'My inquiry',inquiryEvidence:'My evidence',inquiryDraft:'First draft',inquiryRevision:'Reconsidering my inquiry',doorEntry:")
+ change("return ({doorEntry:","if(/^(recorded|inquiryDraft)Copy/.test(k))return 'Earlier draft '+k.match(/[0-9]+$/)?.[0];if(/^illustrated[1-4]$/.test(k))return 'Illustrated question '+k.slice(-1);return ({sunDraft:'Sun traditions · First entry',sunReturn:'Sun traditions · Second reading',sunOwnDraft:'Sun traditions · My question',sunOwnReturn:'Sun traditions · Revised question',inquiryAnswer:'My inquiry',inquiryEvidence:'My evidence',inquiryDraft:'First draft',inquiryRevision:'Reconsidering my inquiry',doorEntry:")
  change("return detail(esc(title(b)+' · '+(opening?", """const qs=!opening&&b!=='f'?bundle(x,prior):null, details=qs?.find(t=>t.code===c);
  const showInquiry=qs&&(v.inquiryEvidence||v.inquiryAnswer||v.inquiryDraft);
  const prompt=showInquiry?'<p>'+esc(qs.at(-1).text)+'</p><button type="button" class="plain" data-inquire="'+qs.at(-1).uid+'">Return to my inquiry</button>':'';

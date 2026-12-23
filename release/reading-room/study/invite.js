@@ -50,6 +50,39 @@ function invitePaper(c){
  return '<a class="withicon '+(c==='complete'?'plain':'outline')+'" data-invite-paper="'+c+'" href="'+esc(src)+'" download="'+slug[book]+'-before-reading-'+c+'.pdf">'+icon('down',15)+(c==='complete'?'All levels PDF':c+' PDF')+'</a>'
 }
 const paperChoices=()=>sunActive()?sunPDF(course)+sunPDF('complete'):invitePaper(course)+invitePaper('complete');
+
+// The printed sheets and this optional notebook use the same ordered panels.
+// Keep the earlier invitations and the independent paths intact.
+const illustratedPages=__ILLUSTRATED_PAGES__;
+function pageLinks(){
+ const meta=illustratedPages.books[book];
+ const section=(path,label,kind,cls)=>'<a class="withicon '+cls+'" data-page-pdf="'+kind+'" href="/'+esc(path)+'" download="'+slug[book]+'-'+esc(kind==='pair'?meta.pair.join('-'):kind==='all'?'all-courses':course)+'.pdf">'+icon('down',15)+esc(label)+'</a>';
+ return section(meta.base+'/'+course.toLowerCase()+'/introduction.pdf',course+' PDF','course','outline')+
+        section(meta.paired,meta.pair.join(' + ')+' PDF','pair','plain')+
+        section(meta.base+'/introduction.pdf','All 9 courses PDF','all','plain');
+}
+function illustratedEntry(){
+ const meta=illustratedPages.books[book],page=meta.pages[course];
+ if(local||!page)return '';
+ const section=page.panels.map(([name,heading,lead,first,second,help],idx)=>{
+  const [src,credit,by,alt,url]=illustratedPages.art[name];
+  const image='<figure><a href="/modules/novels/'+esc(src)+'" target="_blank" rel="noopener" aria-label="Enlarge '+esc(credit)+'"><img loading="lazy" src="/modules/novels/'+esc(src)+'" alt="'+esc(alt)+'"></a><figcaption>'+link(url,esc(credit)+' · '+esc(by))+'</figcaption></figure>';
+  const questions=[first,second].map((text,n)=>{
+   const number=idx*2+n+1;
+   return '<li><p>'+esc(text)+'</p>'+detail('Add a notebook entry',field('illustrated'+number,'Optional notes for question '+number,3,'Use My notebook to save a copy before you leave. On a private device, you can also choose Save on this browser.'))+'</li>';
+  }).join('');
+  const content='<section class="paperScene">'+image+'<div><h3>'+esc(heading)+'</h3><p>'+esc(lead)+'</p><ol start="'+(2*idx+1)+'">'+questions+'</ol><p class="paperTry">'+esc(help)+'</p></div></section>';
+  return idx?detail('Reveal the second picture and questions 3 and 4',content,'class="paperReveal"'):content;
+ }).join('');
+ const ref=preReading[book].questions.find(x=>x.code===course);
+ const guide=page.guide.replace('cover everything below the line between the pictures','leave the second picture closed').replace('cover the lower half of this page','leave the second picture closed');
+ return detail('Explore four illustrated questions · '+esc(course),
+  '<div class="paperBody"><p>'+esc(page.intro)+'</p><p>'+esc(guide)+'</p>'+section+
+  '<h3>Back to your notebook</h3><p>'+esc(page.return)+'</p>'+
+  '<p>As you read, choose your own homework from the table of contents. You can skip any module and work without signing in.</p>'+
+  '<div class="flex">'+studyLink('','Table of contents')+moduleShelf()+link(ref.url,esc(course)+' · Ontario Reading '+esc(ref.ref))+'</div></div>','class="paperStudy"');
+}
+
 function firstActivity(code){
  const d=preReading[book],row=d.questions.find(x=>x.code===code),o=row.opening;
  const left=$('#firstFrame .firstTop>div'),reply=$('#firstFrame .firstReply'),source=left.querySelector('.sourceRow');
@@ -112,13 +145,14 @@ function renderIntro(){
  const d=preReading[book],p=book==='p',params=studyParams(),all=params.get('all')==='1',first=list(book)[0];
  if(sunActive())return renderSun(params);
  document.title='Before you read · '+title(book)+' · Seminar Schools';
- $('#main').innerHTML='<article class="studyDoor" id="welcomeStudy"><header class="starterHead"><div><span class="ticket">Before you read · '+D.books[book][1]+'</span><h1>'+info[book].name+'</h1></div><div class="tools">'+courses()+paperChoices()+'</div></header>'+
- (book==='k'&&!local?sunSwitch(false):'')+invitation(book)+
+ $('#main').innerHTML='<article class="studyDoor" id="welcomeStudy"><header class="starterHead"><div><span class="ticket">Before you read · '+D.books[book][1]+'</span><h1>'+info[book].name+'</h1></div><div class="tools">'+courses()+(p&&!local?pageLinks():paperChoices())+'</div></header>'+
+ (book==='k'&&!local?sunSwitch(false):'')+(p&&!local?illustratedEntry():'')+invitation(book)+
  '<section class="starterChoice" id="chooseLevel"><span class="ticket">02 &nbsp; / &nbsp; Choose a question</span><h2>'+ (p?'How much can you see in a gesture?':'What would you put under the photograph?')+'</h2>'+
  '<p>You can explore any of these questions in your paper notebook, beginning with the suggestion for '+course+' or following the colours from a detail in the picture to a question of your own.</p>'+
  '<div class="rainRail" role="group" aria-label="Pre-reading questions from easiest to hardest">'+d.questions.map((x,i)=>'<button type="button" class="railPin" data-tone="'+x.rank+'" data-start="'+x.code+'" aria-label="'+esc((i+1)+' · '+steps[x.rank]+' · '+(x.code==='own'?'Open inquiry':x.code))+'">'+(i+1)+'</button>').join('')+'</div>'+
  '<div id="starterReply" aria-live="polite"></div>'+detail('Compare all 10 questions',d.questions.map((q,i)=>'<button type="button" class="allBefore" data-choose-intro="'+q.code+'"><b>'+pad(i+1)+' · '+(q.code==='own'?'Open inquiry':q.code)+'</b><span>'+esc(q.text)+'</span></button>').join(''),all?'open':'')+'</section>'+
  '<section class="echoFrame"><span class="ticket">03 &nbsp; / &nbsp; '+(p?'On the air':'Across the threshold')+'</span><h2>'+(p?'Who is listening now?':'What changes on the other side of the glass?')+'</h2><p>'+esc(d.make)+'</p>'+field('preExperiment',p?'My two lines and the pause I heard':'What I had to invent for the second panel',3)+detail('Try a harder version','<p>'+esc(d.harder)+'</p>')+'</section>'+
+ (p&&!local?'<div class="suppPapers"><b>More pre-reading activities</b>'+paperChoices()+'</div>':'')+
  '<section class="nextBook"><span class="ticket">When you open the book</span><p>'+esc(d.return)+'</p><div class="flex">'+goButton(first,'First seminar · '+esc(lessonLabel(first))+' '+icon('arrow'),'action withicon')+studyLink('','Table of contents')+moduleShelf()+'</div><p class="note">When you open the novel, leave space beside your first notebook entry for a passage that makes you reconsider it. Include the page or chapter so that your teacher can read it with you.</p></section></article>';
  const reply=$('.firstReply'),keep=reply.querySelector('[data-action=keepFrame]');
  const choice=params.get('try')==='own'?'own':course;
@@ -157,6 +191,8 @@ function essayMaterial(){
   if(b!==book)continue;
   if(c==='opening'){
    const pre=[...preReading[b].questions.flatMap(t=>[['pre'+t.code,t.text],['more'+t.code,t.further]]),['ownOpening','My independent opening'],['preRevision',preReading[b].rethink],['preExperiment',preReading[b].make],['begin','Earlier opening note']];
+   const panels=illustratedPages.books[b]?.pages[n]?.panels;
+   if(panels)panels.forEach((pair,i)=>pre.push(['illustrated'+(2*i+1),pair[3]],['illustrated'+(2*i+2),pair[4]]));
    if(b==='k')pre.push(['sunDraft','Sun traditions · First entry'],['sunReturn','Sun traditions · Second reading'],['sunOwnDraft','Sun traditions · My question'],['sunOwnReturn','Sun traditions · Revised question']);
    if(v.initialEntry&&v.initialEntry!==v[frameKey(b)])pre.unshift(['initialEntry','My first version']);
    for(const [name,label] of pre)if(v[name]?.trim())saved.push(detail(esc(n+' · '+label),'<blockquote>'+esc(v[name])+'</blockquote>'));
@@ -237,7 +273,8 @@ function renderSun(params){
  document.title='Sun traditions · '+title('k')+' · '+course+' · Seminar Schools';
  $('#main').innerHTML=`<article id="welcomeStudy" class="studyDoor sunPage">
   <header class="starterHead"><div><span class="ticket">Before you read · ${esc(D.books.k[1])}</span><h1>${info.k.name}</h1></div>
-   <div class="tools">${courses()}${papers}</div></header>${sunSwitch(true)}
+   <div class="tools">${courses()}${own?papers:pageLinks()}</div></header>${sunSwitch(true)}
+  ${own?'':illustratedEntry()}
   <section class="sunEntry">
    <div class="sunStart" data-tone="${q.rank}"><span class="ticket">${esc(intro)}</span>
     <h2>${esc(q.title)}</h2><p>${esc(q.lead)}</p><p class="sunAsk">${esc(q.task)}</p>
@@ -266,6 +303,7 @@ function renderSun(params){
     <div class="sunStories">${card(d.sources[2],2)}${card(d.sources[3],3)}</div>
    </div>
   </section>
+  ${own?'':'<div class="suppPapers"><b>More Sun traditions activities</b>'+papers+'</div>'}
   <section class="sunReply sunBack"><span class="ticket">${esc(intro)} · Back to your notebook</span><h2>${esc(q.return)}</h2>
    ${field(own?'sunOwnReturn':'sunReturn','What I would keep or change after reading',3)}
    <h3>Choose your own homework</h3><p>${esc(d.notebook)}</p>
