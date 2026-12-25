@@ -72,9 +72,17 @@ function check(name,condition,detail){checks.push({name,passed:Boolean(condition
   check('Module contents start collapsed',await page.locator('.module-contents').getAttribute('open')===null);
   check('Module introduction has no conversation-dependent authorization claim',!(await page.locator('main').innerText()).includes('The request authorizes'));
   await page.screenshot({path:path.join(__dirname,'reports/teacher-bb-fixes-20260927-module-375.png'),animations:'disabled'});
+  // Link activation and hashchange are separate browser tasks. Await the actual
+  // destination and keyboard focus, not the completion of Playwright's click.
+  const sourceId='cc-cmp001-sp-anchor-text';
+  const sourceReady=(id)=>{const e=document.getElementById(id);return location.hash==='#'+id&&!!e&&e.open&&e.contains(document.activeElement);};
+  const sourceState=()=>page.evaluate(id=>{const e=document.getElementById(id);return {hash:location.hash,open:!!e?.open,focus:!!e?.contains(document.activeElement),active:document.activeElement?.tagName};},sourceId);
   await page.locator('.preparation-links a').first().click();
-  check('Preparation link opens its source record',await page.locator('#cc-cmp001-sp-anchor-text').evaluate(e=>e.open&&e.contains(document.activeElement)));
-  await page.reload();check('Module source fragment survives reload',await page.locator('#cc-cmp001-sp-anchor-text').evaluate(e=>e.open));
+  const sourceSettled=await page.waitForFunction(sourceReady,sourceId,{timeout:3000}).then(()=>true,()=>false);
+  check('Preparation link opens its source record',sourceSettled&&await page.evaluate(sourceReady,sourceId),await sourceState());
+  await page.reload();
+  const reloadSettled=await page.waitForFunction(id=>{const e=document.getElementById(id);return location.hash==='#'+id&&!!e&&e.open;},sourceId,{timeout:3000}).then(()=>true,()=>false);
+  check('Module source fragment survives reload',reloadSettled&&(await sourceState()).open,await sourceState());
   check('Module has no phone overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   check('No runtime errors',errors.length===0,errors);
   const report={schema:'seminar-schools-teacher-bb-fixes-v3',status:checks.every(x=>x.passed)?'passed':'failed',browser:browser.version(),checks};
