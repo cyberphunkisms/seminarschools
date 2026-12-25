@@ -70,11 +70,13 @@ const data = dataOf(home);
 const { createNavigator } = require('../js/homepage-web');
 const { getHomeData, readCatalogue, renderHomeData } = require('./build-project-catalogue');
 const nav = createNavigator(data);
-const { catalogue } = readCatalogue({r105: process.argv.includes('--r105')});
+const r105 = process.argv.includes('--r105');
+const historicalLinks = r105 || process.argv.includes('--historical-links');
+const { catalogue } = readCatalogue({r105});
 const records = catalogue.flatMap(section => section.entries);
 
 check(home.includes('data-homepage-contract="branching-project-tree-v3"'), 'the branching homepage contract is explicit');
-check(JSON.stringify(data) === JSON.stringify(require('./revise-home.cjs').teachingBranches(getHomeData(catalogue))), 'the homepage tree is generated from the current public catalogue');
+check(JSON.stringify(data) === JSON.stringify(require('./revise-home.cjs').teachingBranches(getHomeData(catalogue), {historicalLinks})), 'the homepage tree is generated from the current public catalogue');
 check(data.nodes.filter(node => node.catalogueId).length === records.length, 'every catalogue entry appears once');
 check(nav.nodes.get(data.root).children.filter(id => id !== data.about).length === 6, 'the explorer opens with six work branches');
 check(home.includes('href="/projects/about/"') && home.includes('aria-label="Contact and professional links"') &&
@@ -92,7 +94,7 @@ for (const prefix of ['', 'public/']) {
     game.includes('href="/bbinvite/"') && game.includes('id="burrow-print-title"') &&
     (game.match(/href="\/bookwormcard\/pdf\/books\//g) || []).length === 3,
     (prefix || 'source ') + 'character maker and three print editions belong on the game page');
-  for (const href of ['/teaching/', '/teacherresources/', '/modules/', '/search/', '/modules/#film', '/modules/#fiction']) {
+  for (const href of ['/teaching/', '/teacherresources/', '/modules/', '/search/', ...(historicalLinks ? ['/modules/#film', '/modules/#fiction'] : ['/modules/english/#film', '/modules/english/#fiction'])]) {
     assert(landing.includes('href="' + href + '"'), 'Missing entry point ' + href);
   }
 }
@@ -123,6 +125,13 @@ check(nav.nodes.get('module-timeline').access === 'Class access' && nav.parents.
   'the class timeline sits outside the public lesson subjects');
 assert.equal(nav.nodes.get('ap-art-history-gallery').href, '/modules/aparthistory/gallery/');
 assert.equal(nav.nodes.get('bb-first-letters').href, '/bbinvite/');
+// The explicitly editable-only public projection deliberately excludes the
+// native module/AP Art History trees. Check exact source ownership here; the
+// assembled native release separately checks every destination and fragment.
+const editableOnly=process.env.SS_RELEASE_ARTIFACT_PROFILE==='editable-authoring';
+const nativeOnlyRoutes=new Set(['modules/index.html','modules/english/index.html','modules/esl/index.html','modules/media/index.html','modules/geography/index.html','modules/history/index.html','modules/art/index.html','modules/economics/index.html','modules/law/index.html','modules/philosophy/index.html','modules/politics/index.html','modules/science/index.html','modules/sociology/index.html','aparthistory/index.html','modules/aparthistory/gallery/index.html','modules/cgc1w/index.html']);
+if(editableOnly)require('./lib/release-artifact-profile.cjs').releaseArtifactProfile(root,'editable-authoring');
+let nativeOnlyCount=0;
 for (const node of data.nodes) {
   assert(nav.open(node.id));
   assert.equal(nav.activeId(), node.id);
@@ -131,7 +140,11 @@ for (const node of data.nodes) {
   if (!node.href || node.access === 'Class access') continue;
   const route = node.href.split(/[?#]/, 1)[0];
   const target = path.join(root, 'public', route.slice(1), route.endsWith('/') ? 'index.html' : '');
-  assert(fs.statSync(target, { throwIfNoEntry: false })?.isFile(), node.id + ' must point to a deployed file');
+  const relative=path.relative(path.join(root,'public'),target).split(path.sep).join('/');
+  if(!fs.statSync(target,{throwIfNoEntry:false})?.isFile()&&editableOnly&&nativeOnlyRoutes.has(relative)){
+    assert(fs.statSync(path.join(root,relative),{throwIfNoEntry:false})?.isFile(),node.id+' missing native-owned source');
+    nativeOnlyCount++;
+  }else assert(fs.statSync(target, { throwIfNoEntry: false })?.isFile(), node.id + ' must point to a deployed file');
 }
 nav.restore(new URLSearchParams('web=teacher-resources&project=ai-teacher-resources'));
 assert.equal(nav.activeId(), 'ai-teacher-resources');
@@ -145,7 +158,7 @@ for (const malformed of [
 ]) {
   assert.throws(() => createNavigator(malformed));
 }
-check(true, 'nested paths, legacy share links, public destinations and malformed data checks passed');
+check(true, 'nested paths, legacy share links, destination ownership and malformed data checks passed'+(nativeOnlyCount?' (editable projection: '+nativeOnlyCount+' native-only references verified as source; native final gate checks actual public links)':''));
 
 const js = fs.readFileSync(path.join(root, 'js/homepage-web.js'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'css/project-branches.css'), 'utf8');

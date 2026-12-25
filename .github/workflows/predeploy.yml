@@ -22,6 +22,13 @@ jobs:
     timeout-minutes: 20
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+      # This is the editable source projection, never the native host release.
+      SS_RELEASE_ARTIFACT_PROFILE: editable-authoring
+      # The reviewed editable V18 inventory is a reproducible Dec 23 snapshot.
+      # The independent native host and live scanner retain their own clocks.
+      SITE_BUILD_DATE: "2026-12-23"
+      # Keep text encoding identical even on Windows ANSI locales.
+      PYTHONUTF8: "1"
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -40,8 +47,14 @@ jobs:
           cache-dependency-path: |
             requirements-audit.lock
             requirements-readers.lock
+      - name: Install locked JavaScript dependencies
+        run: npm ci --include=dev --no-audit --no-fund
+      - name: Verify release artifact profiles and withdrawals
+        run: node scripts/test-release-artifact-profiles.cjs
       - name: Install calendar test dependencies
         run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
+      - name: Verify portable generated UTF-8 bytes
+        run: python scripts/test-portable-release-writers.py
       - name: Test payment recovery and selection handoff
         run: npm run test:leizu-recovery
       - name: Test adapters and lifecycle on this operating system
@@ -57,7 +70,7 @@ jobs:
           npm run test:polymythcal-occurrence-merge
           npm run test:polymythcal-festival-merge
           npm run test:festival-pipeline
-      - name: Rebuild editable website source
+      - name: Rebuild and check the editable source projection
         run: npm run build
       - name: Verify Audit 48 calendar clients on this operating system
         run: npm run verify:audit48-calendar-clients
@@ -77,42 +90,13 @@ jobs:
     timeout-minutes: 20
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-      - name: Setup Node 24
-        uses: actions/setup-node@v6
-        with:
-          node-version: "24.14.0"
-          cache: npm
-      - name: Restore packaged website source
-        run: node scripts/restore-upload-source.cjs
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12.13"
-          cache: pip
-          cache-dependency-path: |
-            requirements-audit.lock
-            requirements-readers.lock
-      - name: Install audit dependencies
-        run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
-      - name: Generate public once
-        run: npm run build:public-deploy
-      - name: Reproduce legacy repository state
-        shell: bash
-        run: |
-          sed -i -E '/^\/?public\/$/d' .gitignore
-          git add -f public
-          test -n "$(git ls-files public)"
-      - name: Prove production build remains deployable
-        run: npm run build
-  full-audit:
-    needs: clean-build
-    runs-on: ubuntu-latest
-    timeout-minutes: 75
-    env:
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+      # This is the editable source projection, never the native host release.
+      SS_RELEASE_ARTIFACT_PROFILE: editable-authoring
+      # The reviewed editable V18 inventory is a reproducible Dec 23 snapshot.
+      # The independent native host and live scanner retain their own clocks.
+      SITE_BUILD_DATE: "2026-12-23"
+      # Keep text encoding identical even on Windows ANSI locales.
+      PYTHONUTF8: "1"
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -132,15 +116,71 @@ jobs:
             requirements-audit.lock
             requirements-readers.lock
       - name: Install locked JavaScript dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --include=dev --no-audit --no-fund
+      - name: Verify release artifact profiles and withdrawals
+        run: node scripts/test-release-artifact-profiles.cjs
+      - name: Install audit dependencies
+        run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
+      - name: Generate the clean editable projection
+        # The late authoring publishers require the full generated source state.
+        run: npm run build
+      - name: Record exact generated authoring inventory
+        run: node scripts/run-python.js scripts/run-with-build-lock.py -- node scripts/refresh-prebuilt-inventory.cjs
+      - name: Reproduce legacy repository state
+        shell: bash
+        run: |
+          sed -i -E '/^\/?public\/$/d' .gitignore
+          git add -f public
+          test -n "$(git ls-files public)"
+      - name: Prove editable rebuild survives tracked public state
+        run: npm run build
+  full-audit:
+    needs: clean-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+      # This is the editable source projection, never the native host release.
+      SS_RELEASE_ARTIFACT_PROFILE: editable-authoring
+      # The reviewed editable V18 inventory is a reproducible Dec 23 snapshot.
+      # The independent native host and live scanner retain their own clocks.
+      SITE_BUILD_DATE: "2026-12-23"
+      # Keep text encoding identical even on Windows ANSI locales.
+      PYTHONUTF8: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Node 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24.14.0"
+          cache: npm
+      - name: Restore packaged website source
+        run: node scripts/restore-upload-source.cjs
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements-audit.lock
+            requirements-readers.lock
+      - name: Install locked JavaScript dependencies
+        run: npm ci --include=dev --no-audit --no-fund
+      - name: Verify release artifact profiles and withdrawals
+        run: node scripts/test-release-artifact-profiles.cjs
       - name: Verify production function dependency resolution
         run: npm run verify:function-dependencies
       - name: Install audit dependencies
         run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
-      - name: Production build
+      - name: Verify portable generated UTF-8 bytes
+        run: python scripts/test-portable-release-writers.py
+      - name: Editable source build
         run: npm run build
+      - name: Refresh exact current-source Meaninglib retrieval mirrors
+        run: node scripts/run-python.js scripts/run-with-build-lock.py -- node scripts/refresh-current-meaninglib.cjs
       - name: Full repository verifier
         run: npm run verify:repository:built
       - name: Verify current Audit 48 live-harvest evidence

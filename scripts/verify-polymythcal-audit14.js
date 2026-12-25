@@ -2,6 +2,8 @@
 'use strict';
 
 const fs = require('fs');
+const {exactReviewedHtmlMirror}=require('./lib/exact-reviewed-html-mirror.cjs');
+const {retainedUndatedFeeds,exactRetainedUndatedFeed}=require('./lib/retained-undated-calendar-feeds.cjs');
 const path = require('path');
 const crypto = require('crypto');
 const {loadInventoryContract} = require('./lib/polymythcal-inventory-contract');
@@ -287,7 +289,8 @@ for (const d of englishRoutes.routeIds) {
 }
 const icsFiles = fs.readdirSync(path.join(ROOT, 'polymythseminars/ics')).filter(f => f.endsWith('.ics')).sort();
 const icsCount = icsFiles.length;
-const expectedIcsFiles = [...chronologyCanonicalIds, ...chronologyExplicitAliases.keys()].map(id => `${id}.ics`).sort();
+const retained=retainedUndatedFeeds(ROOT,new Set(watchlistIds));
+const expectedIcsFiles = [...chronologyCanonicalIds, ...chronologyExplicitAliases.keys(),...retained].map(id => `${id}.ics`).sort();
 const expectedIcsIds = new Set(expectedIcsFiles.map(file => file.slice(0, -4)));
 const icsIds = new Set(icsFiles.map(file => file.slice(0, -4)));
 const icsSet = exactSetContract(icsIds, expectedIcsIds);
@@ -323,7 +326,7 @@ for (const event of monitoringEvents) {
       monitoringSurfaceFailures.push(`${relative}: watchlist detail exposes Event JSON-LD`);
     }
     if (!exists(publicRelative)
-        || !fs.readFileSync(path.join(ROOT, relative)).equals(fs.readFileSync(path.join(ROOT, publicRelative)))) {
+        || !exactReviewedHtmlMirror(ROOT,relative)) {
       monitoringSurfaceFailures.push(`${publicRelative}: missing or differs from source watchlist detail`);
     }
   }
@@ -336,7 +339,7 @@ for (const routeId of new Set([
     `polymythseminars/ics/${routeId}.ics`,
     `public/polymythseminars/ics/${routeId}.ics`,
   ]) {
-    if (exists(relative)) monitoringSurfaceFailures.push(relative);
+    if (retained.has(routeId) ? !exactRetainedUndatedFeed(ROOT,relative,routeId,retained) : exists(relative)) monitoringSurfaceFailures.push(relative);
   }
 }
 const sitemap = read('sitemap.xml');
@@ -349,7 +352,7 @@ for (const routeId of monitoringAliasContract.frenchRouteIds) {
   if (sitemap.includes(`<loc>${route}</loc>`)) monitoringSurfaceFailures.push(`sitemap: ${route}`);
 }
 add(
-  'Monitoring-marker records retain stable noindex undated details while remaining absent from ICS and sitemap',
+  'Monitoring-marker records remain undated and outside chronology ICS and sitemap; only exactly reviewed empty subscriptions remain',
   monitoringSurfaceFailures.length === 0,
   {records: monitoringEvents.length, failures: monitoringSurfaceFailures.slice(0, 30)},
 );
@@ -379,7 +382,7 @@ for (const [alias, target] of expectedAliases) {
   if (!exists(publicRel) || !fs.readFileSync(path.join(ROOT, rel)).equals(fs.readFileSync(path.join(ROOT, publicRel)))) missingOrWrongAliases.push(`${alias}: public mismatch`);
 }
 add(
-  'Canonical manifest owns stable HTML details and aliases while chronology alone owns ICS',
+  'Canonical manifest owns stable details and aliases; chronology alone owns dated ICS',
   canonicalEvents.length === CURRENT_CANONICAL_COUNT
     && events.length === CURRENT_EVENT_COUNT
     && canonicalPages === CURRENT_CANONICAL_COUNT
@@ -488,7 +491,7 @@ for (const [alias, target] of explicitAliases) {
   if (metaContent(html, 'translation-source') !== 'polymythseminars/events.json') localizedRouteFailures.push(`${relative}: wrong translation source`);
   if (metaContent(html, 'translation-source-sha256') !== eventSourceSha) localizedRouteFailures.push(`${relative}: stale source hash`);
   if (canonicalHref(html) !== `${SITE}/polymythseminars/fr/events/${encodeURIComponent(target)}/`) localizedRouteFailures.push(`${relative}: wrong canonical target`);
-  if (!exists(publicRelative) || !fs.readFileSync(path.join(ROOT, relative)).equals(fs.readFileSync(path.join(ROOT, publicRelative)))) localizedRouteFailures.push(`${relative}: public mismatch`);
+  if (!exists(publicRelative) || !exactReviewedHtmlMirror(ROOT,relative)) localizedRouteFailures.push(`${relative}: public mismatch`);
 }
 const exactFrenchRouteTree = frenchRouteSet.exact
   && publicFrenchRouteSet.exact

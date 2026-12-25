@@ -1,0 +1,173 @@
+{
+  "schema": "saul-map-heading-current-dec24-v1",
+  "replacements": [
+    [
+      "data-profile=\"mapEyebrow\">Work, study, and travel</span><h2 data-profile=\"mapTitle\" id=\"cvMapTitle\">Places behind the work</h2>",
+      "data-profile=\"mapEyebrow\">Map</span><h2 data-profile=\"mapTitle\" id=\"cvMapTitle\">Work, study and travel</h2>"
+    ],
+    [
+      "mapEyebrow: \"Work, study, and travel\", mapTitle: \"Places behind the work\"",
+      "mapEyebrow: \"Map\", mapTitle: \"Work, study and travel\""
+    ]
+  ],
+  "native": {
+    "saul/index.html": {
+      "before": "64fe158153d94de71fe8d73d1585651ba2d60a1c10cf6d531c91f74f46c61dbe",
+      "after": "44548817a399f608a9dd5b7b429cc50f881532c0a1068b2dbfcef694dc91b50e",
+      "old_bytes": 278143,
+      "new_bytes": 278103
+    },
+    "saul/fr/index.html": {
+      "before": "15b247d8008438f2797bae86400b93abcc81365cfb53ae64f8e87f443b4339c5",
+      "after": "da6ab1d0c423503ecfb2fd6c68eca5d0ed371c306aa2f7b6a0c07850cf23afa0",
+      "old_bytes": 277230,
+      "new_bytes": 277190
+    },
+    "saul/zh-hant/index.html": {
+      "before": "261c204a97fc5e33212c6d143af9a34316b59079fb05e70a0d34ef31f2ae2fc3",
+      "after": "127564da516361f196d4965449ad4fd86d4a39b74c79d1d016af0f80acf74d74",
+      "old_bytes": 277174,
+      "new_bytes": 277134
+    },
+    "saul/zh-hans/index.html": {
+      "before": "252734451431becf26e807afb13ebf046734b0d8ec2ed654ba6f3e088cdf5fae",
+      "after": "89f3b8f4afc9220ea1a98252e0a95145bd5b5279992511ff0ac3721070601320",
+      "old_bytes": 277175,
+      "new_bytes": 277135
+    },
+    "saul/fa/index.html": {
+      "before": "c727767e99bd78c676fa5b74575fbab580a916dfa02e96545c66e9f6391e894c",
+      "after": "11fca9203bac8405e80f7b78be6986a696fbd43f435cce12f42fdaf34c3e9749",
+      "old_bytes": 277254,
+      "new_bytes": 277214
+    }
+  },
+  "source": {
+    "saul/index.html": {
+      "before": "f5fded36480b7ad590df5b94100ac7a22ecaf6e375ae1a731cb16fe0d0963742",
+      "after": "d365382be1b6e85c0ab9865495385d4012fb33b99807e3e10b695a67f60b2ac7",
+      "old_bytes": 277274,
+      "new_bytes": 277234
+    },
+    "saul/fr/index.html": {
+      "before": "c474ee844a9f8e2b484f63fb4b407e6fcfad42186f9072337ea75ef19a7aad6c",
+      "after": "f5f2337ab26e9374e037c7aabe58619e51e321078dce66e70f326a2e5f40a99d",
+      "old_bytes": 275503,
+      "new_bytes": 275463
+    },
+    "saul/zh-hant/index.html": {
+      "before": "c23c7be440bb77dbb8bdac6ca6610e27992f913b280215aec3eb8c6cadad2b88",
+      "after": "3a1271adad1c4b027ea4d65f177b76d23640c6d6092b22dd7a3348c8556a62df",
+      "old_bytes": 275447,
+      "new_bytes": 275407
+    },
+    "saul/zh-hans/index.html": {
+      "before": "51c819bac0c2571d74e84b633185bfe4640cbeda7b10fe665d44d6d7a7659cc8",
+      "after": "77f356da6ff5cc897b3a362a1e65df44e108cfeee806a868086a882dec6fe00f",
+      "old_bytes": 275448,
+      "new_bytes": 275408
+    },
+    "saul/fa/index.html": {
+      "before": "4e4366414379132dc79a96443c4902612f3b4b85073c8874bb2bff96f1f5b986",
+      "after": "6f137f51b15b23ff13b49a450a36a99602b551822b4d9c24434f114eb8a5c541",
+      "old_bytes": 275584,
+      "new_bytes": 275544
+    }
+  },
+  "tracked": {
+    "saul/index.html": {
+      "before": "c5b33823033a9e2a7ef6ae6383a3e31d682dadfd26944a771fa79b49f5d434dd",
+      "after": "7889bc539f2d5096673e2a302f8dd519814eb7ec191f3668df2c70156f6ce6e5",
+      "old_bytes": 275579,
+      "new_bytes": 275539
+    },
+    "saul/fr/index.html": {
+      "before": "c474ee844a9f8e2b484f63fb4b407e6fcfad42186f9072337ea75ef19a7aad6c",
+      "after": "f5f2337ab26e9374e037c7aabe58619e51e321078dce66e70f326a2e5f40a99d",
+      "old_bytes": 275503,
+      "new_bytes": 275463
+    },
+    "saul/zh-hant/index.html": {
+      "before": "c23c7be440bb77dbb8bdac6ca6610e27992f913b280215aec3eb8c6cadad2b88",
+      "after": "3a1271adad1c4b027ea4d65f177b76d23640c6d6092b22dd7a3348c8556a62df",
+      "old_bytes": 275447,
+      "new_bytes": 275407
+    },
+    "saul/zh-hans/index.html": {
+      "before": "51c819bac0c2571d74e84b633185bfe4640cbeda7b10fe665d44d6d7a7659cc8",
+      "after": "77f356da6ff5cc897b3a362a1e65df44e108cfeee806a868086a882dec6fe00f",
+      "old_bytes": 275448,
+      "new_bytes": 275408
+    },
+    "saul/fa/index.html": {
+      "before": "4e4366414379132dc79a96443c4902612f3b4b85073c8874bb2bff96f1f5b986",
+      "after": "6f137f51b15b23ff13b49a450a36a99602b551822b4d9c24434f114eb8a5c541",
+      "old_bytes": 275584,
+      "new_bytes": 275544
+    }
+  },
+  "authoring": {
+    "saul/index.html": {
+      "before": "b2bbca4291f98c535be22f753766d3c563b8b3a9cd3ae6283896f0b385ca80cd",
+      "after": "c545fede229f34ed2d335d8ddd1040e7fa2fc501b453d02eacf241d39523d99a",
+      "old_bytes": 274528,
+      "new_bytes": 274488
+    },
+    "saul/fr/index.html": {
+      "before": "c7eca01875214a9030c3c116c1bdecb0b26fd9fda840cf48c6f3b019af54655b",
+      "after": "cb4e9f95296af7e3239e9307307f07206cb8e16b45570cc5dbe99a2e0800acc2",
+      "old_bytes": 274452,
+      "new_bytes": 274412
+    },
+    "saul/zh-hant/index.html": {
+      "before": "cfc926a3076a1037c0013242d38022ee5bcbbe9c3df58532dd88031c5a732768",
+      "after": "d0609b23f1aaab58334268ab7c190c14ee618b91d620511fb47a0935a9ec558e",
+      "old_bytes": 274396,
+      "new_bytes": 274356
+    },
+    "saul/zh-hans/index.html": {
+      "before": "9a9d3de20c794b9a3763c2fffb638e59f4cd92236a098f214df2cd6dde968252",
+      "after": "9e2132cec42a023082944743ee7e9517bebf617be1d301b3d394d1b3ba969302",
+      "old_bytes": 274397,
+      "new_bytes": 274357
+    },
+    "saul/fa/index.html": {
+      "before": "fef9bea9780149a7d6e68193deb7e72e8653daa07e0a64bd608982c463699024",
+      "after": "d3f8ed9f8bd0aaaa01824a37ea8cf42f9592c649ba76924dcde9f6967f241c40",
+      "old_bytes": 274533,
+      "new_bytes": 274493
+    }
+  },
+  "authoring_public": {
+    "saul/index.html": {
+      "before": "b0eb86342b768f45de29e3ae99a457f73c8cda5d3bc4fa967e9f73c710e626ce",
+      "after": "bdef8333c8b1d0e6613a63cb869bf117129ab06ebd88a1c28134d31f036eb4a6",
+      "old_bytes": 275083,
+      "new_bytes": 275043
+    },
+    "saul/fr/index.html": {
+      "before": "becad529a05a525bb219d5089c49f7d83de3ffe713129e8001d7457087dd6ff6",
+      "after": "72e433ad35003f2cee518040cbf32862c4f9b4bd8976372a363c1d7120964067",
+      "old_bytes": 275016,
+      "new_bytes": 274976
+    },
+    "saul/zh-hant/index.html": {
+      "before": "840b6c7bd31a069b909efe3f8bf980a00e6b11d6c0bc2fd259c0a8b0e5e3e7b8",
+      "after": "6a78462dc5708cd9bd005fe45c56e0f4ecda058e28d488a3dd313c302afb352d",
+      "old_bytes": 274950,
+      "new_bytes": 274910
+    },
+    "saul/zh-hans/index.html": {
+      "before": "091cdd0cd36d1f098f9d7a6ed84fd647f846f3720840878ffe5853516f6656b5",
+      "after": "6703167444b112a3a88bd4fa131e8068092a211cd5055b7aced20e7cd75d180c",
+      "old_bytes": 274951,
+      "new_bytes": 274911
+    },
+    "saul/fa/index.html": {
+      "before": "3d0cf98e000a40ae53f22d8513f39b0a22921c97ae625a998c891f7ca82923bf",
+      "after": "c6caf04d50adcf9af3a31163e9c8f3d1c1a76adad17ee0e2ef0701e531e478f4",
+      "old_bytes": 275040,
+      "new_bytes": 275000
+    }
+  }
+}

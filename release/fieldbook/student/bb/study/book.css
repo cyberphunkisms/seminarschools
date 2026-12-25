@@ -71,3 +71,16 @@ nav.trail{width:100%;gap:.8rem}nav.trail a{font-size:1rem;color:var(--teal);text
  #plan-rows h3{font-size:13pt}
  .plan-totals div,.plan-totals strong,.plan-totals div:first-child,.plan-totals div:first-child strong{color:black;background:white}
 }
+
+.field-notebook{border-inline-start:4px solid var(--orange);padding:.65rem .85rem;margin-block:.8rem;background:var(--cream,#fffaf0)}
+.field-notebook p{margin:.35rem 0}
+@media print{
+ .field-notebook{border:0;border-top:1px solid #777;background:white!important;padding:2mm 0;margin:2mm 0;break-inside:avoid;font-size:10pt}
+ .field-return.printOnly{display:flex;align-items:center;gap:3mm;break-inside:avoid;margin:2mm 0}
+ .field-return svg{display:block;width:28mm;height:28mm}
+ .field-return small{min-width:0;font-size:9pt}
+ .field-return a{color:black;text-decoration:none;white-space:nowrap}
+ .field-model[hidden]{display:none!important}
+}
+
+@media print{body.field-print-step-locked #answer-print,body.field-print-step-locked #credit-print{display:none!important}body.field-print-step-locked #step-print:empty{height:40mm;border-bottom:1px solid #aaa;background:none}.field-source-step{margin-top:3mm;break-after:avoid}}

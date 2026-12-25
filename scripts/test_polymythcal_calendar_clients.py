@@ -30,7 +30,6 @@ INVENTORY_CONTRACT = json.loads(
 )
 MINIMUM_CANONICAL_EVENTS = int(INVENTORY_CONTRACT["minimum_canonical_events"])
 EXPECTED_FEED_ICS_FILES = 12
-EXPECTED_DISCOVERY_COUNTS = {'canonical': 2086, 'chronology': 1874, 'watchlist': 212}
 WATCHLIST_REASON = {
     "code": "monitoring-marker",
     "detail": "Displayed date is a monitoring marker, not a confirmed event or deadline date.",
@@ -58,6 +57,17 @@ def hashed_legacy_alias(value):
     return f"{slug}-{digest}"
 
 
+EMPTY_RETAINED_ICS = '\r\n'.join(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Seminar Schools//Polymythcal//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:Date not yet announced','END:VCALENDAR','']).encode()
+def retained_undated_ids(monitoring_ids):
+    return {value for ledger in (ROOT/'data').glob('polymythcal-reviewed-corrections-????-??-??.json')
+        for value in json.loads(ledger.read_text(encoding='utf-8')).get('retained_undated_feeds',[]) if value in monitoring_ids}
+def exact_reviewed_mirrors(paths):
+    import subprocess
+    code="const fs=require('fs'),{exactReviewedHtmlMirror:f}=require('./scripts/lib/exact-reviewed-html-mirror.cjs');const a=JSON.parse(fs.readFileSync(0,'utf8'));console.log(JSON.stringify(a.filter(p=>!f(process.cwd(),p))));"
+    items=[str(p.relative_to(ROOT)).replace('\\','/') for p in paths]
+    out=subprocess.run(['node','-e',code],cwd=ROOT,input=json.dumps(items),text=True,capture_output=True,check=True)
+    return set(json.loads(out.stdout))
+
 def all_ics_files():
     return sorted((ROOT / "polymythseminars" / "ics").glob("*.ics")) + sorted(
         (ROOT / "polymythseminars" / "feeds").glob("*.ics")
@@ -82,6 +92,35 @@ def parse_source_datetime(value, timezone_name="America/Toronto"):
         except Exception:
             parsed = parsed.replace(tzinfo=TORONTO)
     return parsed
+
+
+def expected_calendar_summary(source):
+    """Audit the published title, including the narrow UTC lunar qualification.
+
+    The original source title remains unchanged. A UTC suffix is earned only
+    by an exact, globally dated lunar instant, not by any event mentioning the
+    Moon or any local calendar date. This oracle does not call the producer.
+    """
+    title = str(source.get("title") or "Untitled listing")
+    match = re.fullmatch(r"(?:Full Moon|New Moon) — (\d{4}-\d{2}-\d{2})", title)
+    temporal = source.get("temporal") or {}
+    raw = str(temporal.get("start") or source.get("date") or "")
+    if match is None or source.get("time_precision") != "exact":
+        return title
+    if temporal:
+        if temporal.get("type") != "global-instant":
+            return title
+    elif (source.get("source_id"), source.get("record_kind"),
+          source.get("date_precision"), source.get("timezone")) != (
+              "swiss-ephemeris", "event", "exact", "America/Toronto"):
+        return title
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|\+00:00)", raw):
+        return title
+    try:
+        instant = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return title
+    return title + " (UTC)" if instant.astimezone(timezone.utc).date().isoformat() == match.group(1) else title
 
 
 def load_feed_builder():
@@ -120,11 +159,19 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
             for event in cls.events
         }
         cls.aliases = explicit_aliases(cls.events)
+        cls.retained=retained_undated_ids({str(e['id']) for e in cls.monitoring_events})
+        routes=[]
+        for e in cls.monitoring_events:
+            eid=str(e['id']);aliases=[str(a) for a in e.get('legacy_ids',[])]
+            for locale, ids in [('events',{eid,hashed_legacy_alias(eid),*aliases,*(hashed_legacy_alias(a) for a in aliases)}),('fr/events',{eid,*aliases})]:
+                routes.extend(ROOT/f'polymythseminars/{locale}/{i}/index.html' for i in ids)
+        cls.mirror_mismatches=exact_reviewed_mirrors(routes)
+
         cls.manifest = load_json("polymythseminars/feeds/index.json")["feeds"]
 
     def test_current_and_legacy_inventory_is_exact(self):
         canonical_names = set(self.by_id)
-        expected_event_names = canonical_names | set(self.aliases)
+        expected_event_names = canonical_names | set(self.aliases) | self.retained
         actual_event_names = {
             path.stem for path in (ROOT / "polymythseminars" / "ics").glob("*.ics")
         }
@@ -134,22 +181,27 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
         }
 
         self.assertGreaterEqual(len(self.canonical_events), MINIMUM_CANONICAL_EVENTS)
-        self.assertEqual(len(self.canonical_events), EXPECTED_DISCOVERY_COUNTS["canonical"])
-        self.assertEqual(len(self.events), EXPECTED_DISCOVERY_COUNTS["chronology"])
-        self.assertEqual(len(self.monitoring_events), EXPECTED_DISCOVERY_COUNTS["watchlist"])
+        # Current release counts follow the reviewed publication contract. The
+        # independent canonical floor and exact ordered ID partition remain mandatory.
+        self.assertEqual(len(self.canonical_events), self.surfaces["canonical_count"])
+        self.assertEqual(len(self.events), self.surfaces["chronology_count"])
+        self.assertEqual(len(self.monitoring_events), self.surfaces["watchlist_count"])
         self.assertEqual(actual_event_names, expected_event_names)
-        self.assertEqual(len(actual_event_names), len(self.events) + len(self.aliases))
+        self.assertEqual(len(actual_event_names), len(self.events) + len(self.aliases) + len(self.retained))
         self.assertEqual(actual_feed_names, expected_feed_names)
         self.assertEqual(len(actual_feed_names), EXPECTED_FEED_ICS_FILES)
         self.assertEqual(
             len(all_ics_files()),
-            len(self.events) + len(self.aliases) + EXPECTED_FEED_ICS_FILES,
+            len(self.events) + len(self.aliases) + len(self.retained) + EXPECTED_FEED_ICS_FILES,
         )
 
     def test_discovery_partition_and_monitoring_quarantine_are_exact(self):
         canonical_ids = [str(event["id"]) for event in self.canonical_events]
         chronology_ids = [str(event["id"]) for event in self.events]
         monitoring_ids = [str(event["id"]) for event in self.monitoring_events]
+        self.assertEqual(len(canonical_ids), len(set(canonical_ids)))
+        self.assertEqual(len(chronology_ids), len(set(chronology_ids)))
+        self.assertEqual(len(monitoring_ids), len(set(monitoring_ids)))
         self.assertEqual(self.private_mirror, self.payload)
         self.assertFalse((ROOT / "public/polymythseminars/events.json").exists())
         self.assertFalse(set(chronology_ids) & set(monitoring_ids))
@@ -188,7 +240,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                 published = ROOT / f"public/polymythseminars/events/{route_id}/index.html"
                 self.assertTrue(source.exists())
                 self.assertTrue(published.exists())
-                self.assertEqual(source.read_bytes(), published.read_bytes())
+                self.assertNotIn(str(source.relative_to(ROOT)).replace("\\","/"),self.mirror_mismatches)
                 self.assertNotIn(
                     f"<loc>https://seminarschools.com/polymythseminars/events/{route_id}/</loc>",
                     sitemap,
@@ -198,7 +250,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                 published = ROOT / f"public/polymythseminars/fr/events/{route_id}/index.html"
                 self.assertTrue(source.exists())
                 self.assertTrue(published.exists())
-                self.assertEqual(source.read_bytes(), published.read_bytes())
+                self.assertNotIn(str(source.relative_to(ROOT)).replace("\\","/"),self.mirror_mismatches)
                 self.assertNotIn(
                     f"<loc>https://seminarschools.com/polymythseminars/fr/events/{route_id}/</loc>",
                     sitemap,
@@ -221,8 +273,11 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                     )
                 )
             for route_id in ics_ids:
-                self.assertFalse((ROOT / f"polymythseminars/ics/{route_id}.ics").exists())
-                self.assertFalse((ROOT / f"public/polymythseminars/ics/{route_id}.ics").exists())
+                for p in [ROOT/f'polymythseminars/ics/{route_id}.ics',ROOT/f'public/polymythseminars/ics/{route_id}.ics']:
+                    if route_id in self.retained:
+                        self.assertEqual(p.read_bytes(),EMPTY_RETAINED_ICS)
+                    else:
+                        self.assertFalse(p.exists())
             expected_uid = f'{event.get("identity_key") or event_id}@seminarschools.com'
             self.assertNotIn(expected_uid, all_feed_uids)
 
@@ -252,6 +307,10 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                 calendar, events = parsed_events(path)
                 self.assertEqual(str(calendar.get("VERSION")), "2.0")
                 self.assertTrue(str(calendar.get("PRODID")))
+                if path.parent.name=='ics' and path.stem in self.retained:
+                    self.assertEqual(path.read_bytes(),EMPTY_RETAINED_ICS)
+                    self.assertEqual(len(events),0)
+                    continue
                 self.assertEqual(str(calendar.get("METHOD")), "PUBLISH")
                 if path.stem in self.by_id and self.by_id[path.stem].get('availability_model') == 'rolling':
                     self.assertEqual(len(events), 0, 'Rolling submission routes must not invent calendar dates')
@@ -312,6 +371,38 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
         self.assertEqual(parsed_component_count, expected_components)
 
     def test_canonical_single_event_files_match_source_semantics(self):
+        # Exercise producer and independent oracle with true and near-miss
+        # source identities; no date or label is changed in the real ledger.
+        builder = load_feed_builder()
+        lunar = {
+            "id": "synthetic-lunar-label", "title": "Full Moon — 2027-01-22",
+            "date": "2027-01-22T05:00:00Z", "time_precision": "exact",
+            "date_precision": "exact", "timezone": "America/Toronto",
+            "source_id": "swiss-ephemeris", "record_kind": "event",
+            "confirmation_status": "confirmed",
+        }
+        for name, changes, qualifies in (
+            ("exact UTC Z", {}, True),
+            ("exact UTC explicit offset", {"date": "2027-01-22T05:00:00+00:00"}, True),
+            ("global projection", {"source_id": "alternate", "temporal": {"type": "global-instant"}}, True),
+            ("wrong title date", {"title": "Full Moon — 2027-01-23"}, False),
+            ("ordinary Moon event", {"title": "Full Moon over Toronto"}, False),
+            ("wrong source", {"source_id": "unverified"}, False),
+            ("local offset", {"date": "2027-01-22T05:00:00-05:00"}, False),
+            ("minute precision", {"date": "2027-01-22T05:00Z"}, False),
+            ("date-only", {"date": "2027-01-22", "time_precision": "date-only"}, False),
+            ("non-global projection", {"temporal": {"type": "local-date"}}, False),
+            ("incorrect record kind", {"record_kind": "series"}, False),
+            ("incorrect date precision", {"date_precision": "day"}, False),
+        ):
+            with self.subTest(lunar_title_control=name):
+                source = {**lunar, **changes}
+                expected = source["title"] + (" (UTC)" if qualifies else "")
+                self.assertEqual(expected_calendar_summary(source), expected)
+                rendered = Calendar.from_ical(builder.build_ics("Sample", "Exemple", [source]))
+                components = [item for item in rendered.walk() if item.name == "VEVENT"]
+                self.assertEqual(len(components), 1)
+                self.assertEqual(str(components[0].get("SUMMARY")), expected)
         ttc_parent = self.by_id["ttc-board-fall-2026"]
         self.assertEqual(ttc_parent.get("time_precision"), "not-applicable")
         self.assertEqual(
@@ -331,7 +422,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                     str(item.get("UID")),
                     f'{source.get("identity_key") or event_id}@seminarschools.com',
                 )
-                self.assertEqual(str(item.get("SUMMARY")), str(source.get("title") or "Untitled listing"))
+                self.assertEqual(str(item.get("SUMMARY")), expected_calendar_summary(source))
                 self.assertEqual(
                     str(item.get("URL")),
                     f"https://seminarschools.com/polymythseminars/events/{event_id}/",
@@ -413,6 +504,9 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                 self.assertEqual(int(feed["count"]), len(expected))
                 self.assertEqual(int(feed["calendar_count"]), len(expected_uids))
                 self.assertEqual(actual_uids, expected_uids)
+                expected_titles = [expected_calendar_summary(event) for event in expected
+                                   if builder.event_time_lines(event)]
+                self.assertEqual([str(component.get("SUMMARY")) for component in components], expected_titles)
                 self.assertEqual(len(actual_uids), len(set(actual_uids)))
                 self.assertTrue(str(calendar.get("X-WR-CALNAME")).startswith("Polymythcal"))
                 self.assertEqual(str(calendar.get("X-WR-TIMEZONE")), "America/Toronto")
@@ -525,6 +619,7 @@ class CalendarBuilderEdgeCaseTests(unittest.TestCase):
                 "scripts/build-polymythcal-audit13.py",
                 "scripts/geometry_asset_version.py",
                 "scripts/polymythcal_public_evidence.py",
+                "scripts/lunar_presentation.py",
                 "scripts/apply-sitewide-type-zoom-link.js",
                 "data/geometry-route-contracts.json",
                 "css/alive.css",
@@ -610,14 +705,14 @@ class CalendarBuilderEdgeCaseTests(unittest.TestCase):
             )
             environment = {"SITE_BUILD_DATE": "2026-07-26"}
             for script in ("build-polymythcal-feeds.py", "build-polymythcal-audit13.py"):
-                subprocess.run(
+                completed = subprocess.run(
                     [sys.executable, str(root / "scripts" / script)],
                     cwd=root,
                     env={**__import__("os").environ, **environment},
-                    check=True,
                     capture_output=True,
                     text=True,
                 )
+                self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
 
             for path in sorted((root / "polymythseminars").glob("**/*.ics")):
                 raw = path.read_bytes()

@@ -64,7 +64,7 @@ let cases=0;
 for(const [prefix, locale, docLang, portfolio, scholarship, paid, inquiry] of locales){
   const rel = 'leizu/' + prefix + 'intake/index.html';
   const extra=prefix?'&lang=en':'';
-  assert.equal(read(rel),read('public/'+rel),rel+' source/public mismatch');
+  assert(require('./lib/exact-reviewed-html-mirror.cjs').exactReviewedHtmlMirror(path.resolve(__dirname,'..'),rel),rel+' source/public reviewed-render mismatch');
   for (const [src, key, title] of [['portfolio','fixture-tier',portfolio],['mulberry','fixture-tier',scholarship],['','fixture-tier',paid],['contact','',inquiry]]) {
     const r=run(rel,'?sent=1&source='+src+'&tier='+key+'&intake_id='+caseId+extra);
     const {id,p}=r;
@@ -108,4 +108,28 @@ for(const [prefix, locale, docLang, portfolio, scholarship, paid, inquiry] of lo
     cases++;
   }
 }
-console.log('Main to Leizu portfolio funnel passed: '+cases+' offline route and receipt cases, no submissions.');
+// Regression: the editable generator cannot silently replace the recovered
+// reviewed locale scripts or the explicit-language navigation behavior.
+const continuity = require('../release/extensions/leizu-continuity/publish.cjs');
+const reviewed = require('../release/extensions/leizu-continuity/reviewed.json');
+assert.equal(continuity.source(root, true),0);
+const intakeController=s=>[...s.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].find(m=>m[1].includes('function showThanks(product)'))[1];
+const rebuiltEnglish=intakeController(read('leizu/intake/index.html'));
+let controls=0;
+for(const [rel,row] of Object.entries(reviewed.routes)){
+ const html=read(rel);
+ assert.equal(continuity.transformScript(html,row),html);
+ assert.throws(()=>continuity.transformScript(html.replace('function showThanks(product){','function showThanks(product){ throw Error("unreviewed mutation");'),row),/Unknown intake controller/);
+ controls+=2;
+ if(row.rebuilt_english){
+  const rebuilt=html.replace(intakeController(html),()=>rebuiltEnglish);
+  assert.equal(continuity.transformScript(rebuilt,row),html);
+  controls++;
+ }
+}
+const languageScript=read('leizu/language-state.js');
+assert.equal(continuity.langScript(languageScript),languageScript);
+assert.throws(()=>continuity.langScript(languageScript+'\n// unreviewed mutation'),/Unknown language controller/);
+assert.equal(languageScript,read('public/leizu/language-state.js'));
+controls+=2;
+console.log('Main to Leizu portfolio funnel passed: '+cases+' offline route and receipt cases, '+controls+' exact continuity controls, no submissions.');

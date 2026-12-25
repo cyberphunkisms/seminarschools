@@ -34,7 +34,7 @@ PROVENANCE_FIELDS = {"research_set_cross_tags", "_upsert_batches"}
 
 def write_json(path: Path, payload: object) -> None:
     temporary = path.with_name(path.name + ".set15.tmp")
-    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
     temporary.replace(path)
 
 
@@ -196,7 +196,7 @@ def main() -> int:
             source_added += 1
         if not isinstance(sources_doc, list):
             sources_doc["sources"] = sources
-            sources_doc["$updated"] = "2026-08-15"
+            sources_doc["$updated"] = max(str(sources_doc.get("$updated") or ""), "2026-08-15")
             sources_doc[SOURCES_META_KEY] = {
                 "source": SRC,
                 "source_count_in_ledger": ledger["source_count"],

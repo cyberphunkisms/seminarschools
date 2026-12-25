@@ -2,6 +2,8 @@
 'use strict';
 
 const fs = require('fs');
+const {exactReviewedHtmlMirror}=require('./lib/exact-reviewed-html-mirror.cjs');
+const {retainedUndatedFeeds,exactRetainedUndatedFeed}=require('./lib/retained-undated-calendar-feeds.cjs');
 const path = require('path');
 const {
   currentTorontoDate,
@@ -264,12 +266,15 @@ for (const [relative, cron] of [
 
 const predeploy = read('.github/workflows/predeploy.yml');
 metrics.predeploy_npm_ci_steps = (predeploy.match(/\bnpm ci\b/g) || []).length;
-if (metrics.predeploy_npm_ci_steps !== 1) {
-  fail(`predeploy performs ${metrics.predeploy_npm_ci_steps} npm ci steps instead of one`);
-}
 metrics.predeploy_npm_install_steps = (predeploy.match(/\bnpm\s+(?:ci|install)\b/g) || []).length;
-if (metrics.predeploy_npm_install_steps !== 1) {
-  fail(`predeploy performs ${metrics.predeploy_npm_install_steps} npm dependency installations instead of one`);
+const independentJobs=[...predeploy.matchAll(/^  (clean-build|tracked-public-regression|full-audit):\n([\s\S]*?)(?=^  [\w-]+:\s*$|(?![\s\S]))/gm)];
+if(independentJobs.length!==3 || metrics.predeploy_npm_ci_steps!==independentJobs.length || metrics.predeploy_npm_install_steps!==independentJobs.length)
+  fail('predeploy must install frozen dependencies once in each of three independent runner checkouts, without duplicate installs');
+for(const [,name,job] of independentJobs){
+  if((job.match(/\bnpm\s+(?:ci|install)\b/g)||[]).length!==1 ||
+     !job.includes('npm ci --include=dev --no-audit --no-fund') ||
+     job.indexOf('npm ci --include=dev --no-audit --no-fund')>job.search(/run:\s+npm run build(?:\b|:)/))
+    fail(`predeploy ${name} does not install locked dependencies exactly once before its build`);
 }
 if (!predeploy.includes('npm run verify:function-dependencies')) {
   fail('predeploy lacks a clean production-function dependency smoke test');
@@ -458,12 +463,13 @@ for (const event of monitoringEvents) {
     }
     if (
       fs.existsSync(path.join(ROOT, publicRelative))
-      && !fs.readFileSync(path.join(ROOT, sourceRelative)).equals(fs.readFileSync(path.join(ROOT, publicRelative)))
+      && !exactReviewedHtmlMirror(ROOT,sourceRelative)
     ) {
       fail(`${publicRelative}: published watchlist detail differs from source`);
     }
   }
 }
+const retained=retainedUndatedFeeds(ROOT,monitoringRouteContract.canonicalIds);
 for (const routeId of new Set([
   ...monitoringRouteContract.canonicalIds,
   ...monitoringRouteContract.frenchAliases.keys(),
@@ -472,8 +478,8 @@ for (const routeId of new Set([
     `polymythseminars/ics/${routeId}.ics`,
     `public/polymythseminars/ics/${routeId}.ics`,
   ]) {
-    if (fs.existsSync(path.join(ROOT, relative))) {
-      fail(`${relative}: watchlist record has an ICS chronology route`);
+    if (retained.has(routeId) ? !exactRetainedUndatedFeed(ROOT,relative,routeId,retained) : fs.existsSync(path.join(ROOT,relative))) {
+      fail(`${relative}: watchlist ICS must be absent or exact reviewed empty subscription`);
     }
   }
 }
@@ -517,5 +523,5 @@ if (failures.length) {
 console.log(
   `AUDIT46 TECHNICAL EFFICIENCY PASSED — ${metrics.source_html_files} source and `
     + `${metrics.public_html_files} public HTML files, zero duplicate shared requests, `
-    + `release-day rollover with a Toronto fallback, one npm install, exact runtimes, and streamed package verification.`,
+    + `release-day rollover with a Toronto fallback, one locked npm install per independent runner, exact runtimes, and streamed package verification.`,
 );

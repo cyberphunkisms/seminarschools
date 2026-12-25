@@ -35,8 +35,8 @@ pack={
     'briefing_full_text':full,
     'legacy_editions':{'2026-11-04-archipelagos-11':'editions/2026-11-04-archipelagos-11/archipelagos-star.json'},
 }
-(S/'archipelagos-star.json').write_text(json.dumps(pack,ensure_ascii=False,indent=2)+'\n')
+(S/'archipelagos-star.json').write_text(json.dumps(pack,ensure_ascii=False,indent=2)+'\n', newline="")
 (S/'archipelagos-star.txt').write_bytes(raw)
-(S/'guide.txt').write_text(guide)
-(S/'ai-instructions.txt').write_text(instructions)
+(S/'guide.txt').write_text(guide, newline="")
+(S/'ai-instructions.txt').write_text(instructions, newline="")
 print(json.dumps({'AI_pack':'built','guide_edition':edition,'guide_characters':len(guide),'figures':len(figures),'guide_sha256':actual_hash,'current_rules_mode':current_rules.get('mode'),'earlier_model_status':earlier_model.get('status')}))

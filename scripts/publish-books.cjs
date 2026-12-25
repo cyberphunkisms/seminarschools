@@ -15,7 +15,7 @@ function replaceListing(html, before, after) {
   return html.replace(before, () => after);
 }
 
-function publish(root) {
+function publish(root, {historicalLinks=false} = {}) {
   const read = file => fs.readFileSync(path.join(root, file), 'utf8');
   const updates = new Map();
   const {catalogue} = readCatalogue();
@@ -25,7 +25,7 @@ function publish(root) {
   const selected = books.entries.filter(item => item.book);
   assert.deepEqual(selected.map(item => item.id), ['carrying-over-the-burdens-of-trace', 'upcoming-book']);
   const [trace, upcoming] = selected;
-  const tree = teachingBranches(getHomeData(catalogue));
+  const tree = teachingBranches(getHomeData(catalogue), {historicalLinks});
   const list = sectionEntries(books);
   const group = list.slice(list.indexOf('<h2 id="books-in-development">'));
   assert.equal(group.split('data-project-row').length - 1, 2);
@@ -68,8 +68,11 @@ function publish(root) {
     if (read(file) !== text) fs.writeFileSync(path.join(root, file), text);
     assert.equal(read(file), text, file);
   }
+  const {verifyBookTitle} = require('./verify-book-title.cjs');
+  verifyBookTitle(root);
+  verifyBookTitle(path.join(root, 'public'));
   console.log('Verified both books on the writing page, in the catalogue, in search and on the homepage.');
 }
 
-if (require.main === module) publish(path.resolve(__dirname, '..'));
+if (require.main === module) publish(path.resolve(__dirname, '..'), {historicalLinks: process.argv.includes('--historical-links')});
 module.exports = {publish};

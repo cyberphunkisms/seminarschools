@@ -6,6 +6,27 @@
   function visibility(){
     const hide=isHidden();
     for(const a of document.querySelectorAll('[data-strong-neighbour]'))a.hidden=hide;
+    // Keep restricted titles out of the visible/focus path; explain the
+    // missing links without exposing their labels, even if none remain.
+    const related=document.getElementById('related-practice');
+    if(related){
+      const count=related.querySelectorAll('[data-strong-neighbour]').length;
+      let note=related.querySelector('[data-related-filter-note]');
+      if(count&&!note){
+        note=document.createElement('p');
+        note.setAttribute('data-related-filter-note','');
+        note.setAttribute('role','status');
+        note.className='practice-status';
+        note.hidden=true;
+        const list=related.querySelector('ul');
+        if(list)list.before(note);else related.append(note);
+      }
+      if(note){
+        const message=hide&&count?'Some related lessons are hidden by your language filter.':'';
+        if(note.textContent!==message)note.textContent=message;
+        note.hidden=!message;
+      }
+    }
     for(const a of document.querySelectorAll('.topic-list [data-sensitive]'))a.hidden=hide;
     for(const a of document.querySelectorAll('.topic-list [data-topic-name]')){
       const t=document.querySelector('select[name=topic]');

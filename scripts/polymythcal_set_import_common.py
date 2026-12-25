@@ -192,7 +192,7 @@ def apply_import(*, root: Path, config: dict, records: list[dict], cross_tags: d
         "research_set": config["research_set"], "subfields": sorted({s for e in records for s in e.get(config["field_name"], [])}),
         "change_list_components": config["cl_ids"]}
     manual_path.write_text(json.dumps(manual, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-    sources_doc["$updated"] = str(config["checked"])[:10]
+    sources_doc["$updated"] = max(str(sources_doc.get("$updated") or ""), str(config["checked"])[:10])
     sources_doc[config["sources_metadata_key"]] = {"source": config["src"],
         "sources_added": len([s for s in source_rows if str(s.get("notes", "")).startswith(f"Added by {config['src']}")])}
     sources_path.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")

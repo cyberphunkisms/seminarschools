@@ -30,7 +30,14 @@ const requiredNetlifyBuild = 'python3 -m pip install --disable-pip-version-check
   + '--require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock && npm run build';
 const netlifyRunsCanonicalBuild = toml.includes(`command = "${requiredNetlifyBuild}"`)
   && /build-public-deploy\.js/.test(canonicalBuild);
-if (!/build-public-deploy\.js/.test(toml) && !netlifyRunsCanonicalBuild) failures.push('Netlify build does not generate the public publish directory through the canonical package build command.');
+let nativeVerified=false;
+try {
+  const plan=JSON.parse(require('child_process').execFileSync(process.execPath,['scripts/run-python.js','scripts/run-native-release-build.py','--plan'],{cwd:ROOT,encoding:'utf8'}));
+  const commands=plan.stages.map(stage=>stage.join(' '));
+  const restore=commands.indexOf('node scripts/restore-upload-source.cjs'),prebuilt=commands.indexOf('node scripts/verify-prebuilt-site.cjs'),protectedBuild=commands.indexOf('node scripts/prepare-protected-learning.mjs'),front=commands.indexOf('node scripts/verify-front-facing-boundary.js');
+  nativeVerified=restore>=0&&prebuilt>restore&&protectedBuild>prebuilt&&front>protectedBuild&&commands.at(-1)==='node scripts/verify-front-facing-overlap-browser.js --inventory-only';
+} catch(error){failures.push('Native host plan cannot be verified: '+error.message);}
+if (!/build-public-deploy\.js/.test(toml) && !netlifyRunsCanonicalBuild && !nativeVerified) failures.push('Netlify build does not verify the exact prebuilt public directory or execute the canonical package build command.');
 const rootFiles = fs.readdirSync(ROOT, { withFileTypes: true })
   .filter(d => d.isFile())
   .map(d => d.name);

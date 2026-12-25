@@ -3,6 +3,8 @@
 
 const crypto = require('crypto');
 const fs = require('fs');
+const {exactReviewedHtmlMirror}=require('./lib/exact-reviewed-html-mirror.cjs');
+const {retainedUndatedFeeds,exactRetainedUndatedFeed}=require('./lib/retained-undated-calendar-feeds.cjs');
 const path = require('path');
 const {spawnSync} = require('child_process');
 const {
@@ -263,12 +265,13 @@ function main() {
       }
       if (
         fs.existsSync(path.join(ROOT, publicRelative))
-        && !fs.readFileSync(path.join(ROOT, sourceRelative)).equals(fs.readFileSync(path.join(ROOT, publicRelative)))
+        && !exactReviewedHtmlMirror(ROOT,sourceRelative)
       ) {
         fail(`${publicRelative}: published watchlist detail differs from source`);
       }
     }
   }
+  const retained=retainedUndatedFeeds(ROOT,monitoringRouteContract.canonicalIds);
   for (const routeId of new Set([
     ...monitoringRouteContract.canonicalIds,
     ...monitoringRouteContract.frenchAliases.keys(),
@@ -277,8 +280,9 @@ function main() {
       `polymythseminars/ics/${routeId}.ics`,
       `public/polymythseminars/ics/${routeId}.ics`,
     ]) {
-      if (fs.existsSync(path.join(ROOT, relative))) {
-        fail(`${relative}: watchlist record has an ICS chronology route`);
+      const expectedEmpty=retained.has(routeId);
+      if(expectedEmpty ? !exactRetainedUndatedFeed(ROOT,relative,routeId,retained) : fs.existsSync(path.join(ROOT,relative))){
+        fail(`${relative}: watchlist ICS must be absent or exact reviewed empty subscription`);
       }
     }
   }
@@ -342,13 +346,14 @@ function main() {
   const canonicalSource = read('scripts/build-polymythcal-audit13.py');
   const finalizeSource = read('scripts/finalize-polymythcal-publication.py');
   const packageJson = JSON.parse(read('package.json'));
-  const buildCommand = packageJson.scripts?.build || '';
+  const buildCommand = packageJson.scripts?.['build:locked'] || '';
+  const buildSteps=buildCommand.split(' && ');
   const canonicalStep = 'node scripts/run-python.js scripts/build-polymythcal-audit13.py';
   const searchStep = 'node scripts/build-search-pages.js';
   if (
-    !buildCommand.includes(canonicalStep)
-    || !buildCommand.includes(searchStep)
-    || buildCommand.indexOf(canonicalStep) > buildCommand.indexOf(searchStep)
+    !buildSteps.includes(canonicalStep)
+    || !buildSteps.includes(searchStep)
+    || buildSteps.indexOf(canonicalStep) > buildSteps.indexOf(searchStep)
   ) {
     fail('ordinary production build does not run the canonical event builder before the static search/sitemap builder');
   }
@@ -369,7 +374,7 @@ function main() {
     'def resolve_site_build_day():',
     'TODAY=resolve_site_build_day()',
     'and not past',
-    'clean_dirs(valid_ids,set(alias_targets),set(chronology_public))',
+    'clean_dirs(valid_ids,set(alias_targets),set(chronology_public)|retained_undated_feeds)',
     'shutil.rmtree(child)',
     'old.unlink()',
   ]) {

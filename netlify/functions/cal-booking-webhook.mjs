@@ -1,3 +1,4 @@
+import { confirmedConditionalSet } from './lib/_confirmed-blob-write.mjs';
 import { Buffer } from 'node:buffer';
 import { queueReceipt } from './lib/_leizu-receipts.mjs';
 import { createHmac, timingSafeEqual } from 'node:crypto';
@@ -132,10 +133,10 @@ export default async function(req){
     }
     if(existingClaim.state === 'booked') return response('Duplicate booking webhook ignored', 200);
   } else {
-    const claim = await store.set(claimKey, JSON.stringify({
+    const claim = await confirmedConditionalSet(store, claimKey, JSON.stringify({
       state:'processing', reference, sessionId:sessionRecord.sessionId, bookingUid, attendeeEmail, createdAt:new Date().toISOString()
     }), {onlyIfNew:true});
-    if(!claim.modified){
+    if(!claim){
       existingClaim = parseRecord(await store.get(claimKey));
       if(!existingClaim || existingClaim.bookingUid !== bookingUid){
         console.error('Rejected second Cal.com booking for one paid Leizu session:', reference, bookingUid, existingClaim && existingClaim.bookingUid);

@@ -767,7 +767,7 @@ def update_page(path: Path) -> None:
         '<script defer src="/saul/assets/saul-ultimate-cv-modules-2026.js?v=20260727-modular"></script>\n</body>',
         1,
     )
-    path.write_text(source, encoding="utf-8")
+    path.write_text(source, encoding="utf-8", newline="")
 
 
 def sync_localized_bumi_date(source: str, date: str) -> str:
@@ -813,7 +813,7 @@ def sync_localized_bumi_pages() -> None:
         source = path.read_text(encoding="utf-8")
         updated = sync_localized_bumi_date(source, record["dates"])
         if source != updated:
-            path.write_text(updated, encoding="utf-8")
+            path.write_text(updated, encoding="utf-8", newline="")
 
 
 def clean_legacy_canonical() -> None:
@@ -839,12 +839,12 @@ def clean_legacy_canonical() -> None:
         "ultimate_application_cv": DATA,
     }
     payload = json.dumps(canonical, ensure_ascii=False, indent=2) + "\n"
-    path.write_text(payload, encoding="utf-8")
+    path.write_text(payload, encoding="utf-8", newline="")
     (ROOT / "saul" / "assets" / "saul-cv-canonical-2026.json").write_text(
-        payload, encoding="utf-8"
+        payload, encoding="utf-8", newline=""
     )
     (ROOT / "saul" / "assets" / "saul-ultimate-school-cv-2026.json").write_text(
-        json.dumps(DATA, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(DATA, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline=""
     )
 
 
@@ -967,7 +967,7 @@ def write_active_download_manifest() -> None:
     }
     (ROOT / "data" / "saul-cv-pdf-manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+        encoding="utf-8", newline="",
     )
 
 
@@ -1030,7 +1030,7 @@ def retire_focused_routes() -> None:
                     register="quiet",
                 ),
             ),
-            encoding="utf-8",
+            encoding="utf-8", newline="",
         )
 
 
@@ -1077,7 +1077,7 @@ def update_redirects() -> None:
 """
     wildcard = "/saul/*       /saul/index.html  200"
     source = source.replace(wildcard, rules + wildcard, 1)
-    path.write_text(source, encoding="utf-8")
+    path.write_text(source, encoding="utf-8", newline="")
 
 
 def main() -> None:

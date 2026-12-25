@@ -199,8 +199,8 @@ def main():
         ]
     }
     RESEARCH_DIR.mkdir(parents=True,exist_ok=True)
-    RESEARCH_FILE.write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (RESEARCH_DIR/"research-ledger.json").write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    RESEARCH_FILE.write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+"\n",encoding="utf-8", newline="")
+    (RESEARCH_DIR/"research-ledger.json").write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+"\n",encoding="utf-8", newline="")
     print(json.dumps(manual_doc[META],indent=2))
 
 if __name__=="__main__": main()

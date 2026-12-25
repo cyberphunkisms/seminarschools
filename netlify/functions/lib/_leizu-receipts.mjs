@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { getLeizuStore } from './_leizu-payment-common.mjs';
 import { claimWork, finishWork } from './_leizu-work-claims.mjs';
+import { confirmedConditionalSet } from './_confirmed-blob-write.mjs';
 
 export async function deliverReceipt(key, job){
   const store = getLeizuStore();
@@ -45,7 +46,7 @@ export async function queueReceipt(payload, reference, options = {}){
   const store = getLeizuStore();
   const job = {...payload, state:'pending', attempts:0, createdAt:options.createdAt || new Date().toISOString(), nextAttemptAt:0};
   if(options.providerIdempotencyKey) job.providerIdempotencyKey = options.providerIdempotencyKey;
-  await store.set(key, JSON.stringify(job), {onlyIfNew:true});
+  await confirmedConditionalSet(store, key, JSON.stringify(job), {onlyIfNew:true});
   const existing = JSON.parse(await store.get(key));
   if(!existing || existing.state === 'delivered' || existing.state === 'needs_review') return;
   await deliverReceipt(key, existing);

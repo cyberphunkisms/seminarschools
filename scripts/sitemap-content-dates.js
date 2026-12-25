@@ -22,10 +22,38 @@ function writeStable(file,bytes){
   fs.writeFileSync(file,bytes);
   if(prior>Date.now()+60000)fs.utimesSync(file,new Date(prior+2000),new Date(prior+2000));
 }
+// The search generator executes before final metadata hygiene canonicalizes
+// grammar index pages. Reconcile only the independently reviewed 89 routes
+// against their final source declarations rather than advertising deleted keys.
+function reconcileGrammarCanonicalRoutes(xml, root=ROOT){
+  const assert=require('node:assert/strict');
+  const rows=require('../release/extensions/native-sitemap/reviewed.json');
+  const withdrawn=require('./lib/withdrawn-public-routes.cjs').loadWithdrawnPublicRoutes(root);
+  const locs=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+  assert.equal(new Set(locs).size,locs.length,'Repeated sitemap URL before canonical reconciliation');
+  const set=new Set(locs);
+  const add=[];
+  for(const row of rows){
+    assert(/^grammarlogic\/pages\/[A-Za-z0-9_-]+\/index\.html$/.test(row.sourceFile));
+    assert.equal(row.canonical,'https://seminarschools.com/'+row.sourceFile.replace(/index\.html$/,''));
+    assert(!withdrawn.has(row.sourceFile.toLowerCase()),'Withdrawn grammar route is not eligible');
+    const html=fs.readFileSync(path.join(root,row.sourceFile),'utf8');
+    const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1]||'';
+    const canonicals=[...head.matchAll(/<link\b(?=[^>]*rel=["']canonical["'])(?=[^>]*href=["']([^"']+)["'])[^>]*>/gi)];
+    assert.equal(canonicals.length,1,'Missing or ambiguous final grammar canonical: '+row.sourceFile);
+    assert.equal(canonicals[0][1],row.canonical);
+    assert(!/<meta\b(?=[^>]*name=["']robots["'])(?=[^>]*content=["'][^"']*noindex)[^>]*>/i.test(head),'Noindex grammar route');
+    assert(!/<meta\b[^>]*http-equiv=["']refresh["']/i.test(head),'Redirect grammar route');
+    assert(!set.has(row.alias),'Noncanonical alias was not removed earlier: '+row.alias);
+    if(!set.has(row.canonical))add.push(row.canonical);
+  }
+  assert.equal((xml.match(/<\/urlset>/g)||[]).length,1);
+  return xml.replace('</urlset>',add.map(url=>'  <url><loc>'+url+'</loc></url>\n').join('')+'</urlset>');
+}
 function synchronize(){
   const state=load(),today=resolveSiteBuildDate({root:ROOT}),next={schema:'sitemap-content-dates-v1',pages:{}};
   const file=path.join(ROOT,'sitemap.xml');
-  const before=fs.readFileSync(file,'utf8');
+  const before=reconcileGrammarCanonicalRoutes(fs.readFileSync(file,'utf8'));
   const after=before.replace(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g,(all,escaped,rest)=>{
     const url=escaped.replaceAll('&amp;','&'),sha256=pageHash(url);
     const date=lastModified(url,state,today);
@@ -38,4 +66,4 @@ function synchronize(){
   console.log('SITEMAP CONTENT DATES synchronized for '+Object.keys(next.pages).length+' local URLs.');
 }
 if(require.main===module)synchronize();
-module.exports={load,lastModified,pageHash};
+module.exports={load,lastModified,pageHash,reconcileGrammarCanonicalRoutes};

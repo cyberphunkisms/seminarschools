@@ -2,8 +2,8 @@
 'use strict';
 const assert=require('assert'),fs=require('fs'),path=require('path');
 const SOURCE_ONLY=process.argv.includes('--source-only');
-// The September catalogue had646 records. The accepted Archipelagos entry
-// TR-0647 extends that inventory without replacing any of those source IDs.
+// The September catalogue had 646 records. Archipelagos and the English
+// Grammar and Vocabulary Workbook extend the original inventory.
 const RESOURCE_COUNT=648;
 const E=require('../teacherresources/search-engine'),D=require('../teacherresources/resources-data.json');
 const entries=D.groups.flatMap(g=>g.categories.flatMap(c=>c.entries));
@@ -37,7 +37,7 @@ const {chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?path.joi
  await ctx.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message+' at '+page.url()));
  await page.goto(origin+'/teacherresources/',{waitUntil:'domcontentloaded'});await page.waitForSelector('body.finder-enhanced');
- async function search(q){await page.locator('#search').fill(q);await page.waitForTimeout(180);}
+ async function search(q){await page.locator('#search').fill(q);await page.waitForFunction(expected=>(new URLSearchParams(location.search).get('q')||'')===expected,q);}
  async function count(n){await page.waitForFunction(expected=>document.querySelectorAll('#result-list .work-result').length===expected,n);assert.equal(await page.locator('#result-list .work-result').count(),n);}
  await count(30);assert(!(await page.locator('#search-results').isVisible()));pass('Unfiltered page prioritizes browsing over the initial ranked list');
  await search('telltale heart');await count(1);pass('Joined title');
@@ -65,7 +65,16 @@ const {chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?path.joi
  await page.emulateMedia({media:'screen'});
  await page.goto(origin+'/polymyth/modulecanon/');assert((await page.locator('body').innerText()).includes('Thank You, Ma’am'));pass('MC entry page loads');
  await page.goto(origin+'/polymyth/modulecanon/thank-you-maam/');assert.equal(await page.locator('details.module-record').count(),185);await page.locator('details.module-record summary').first().click();assert(await page.locator('details.module-record').first().getAttribute('open')!==null);pass('Readable module dossier opens preserved source records');
- await page.goto(origin+'/bb/');assert((await page.locator('.how-play').innerText()).includes('three fictional players'));pass('Public how-to-play guidance');
+ await page.goto(origin+'/bb/');const demo=await page.locator('.how-play').innerText();
+ assert(/Start a BB demo in Thank You, Ma’am with three (?:fictional )?players/.test(demo),'Missing public three-player demonstration command');
+ assert(demo.includes('starts fresh')&&demo.includes('keeps the story’s characters separate from the players')&&demo.includes('saves the demonstration separately from real sessions'),'Missing independent demo safeguards');
+ const bb=require('./lib/bb-session-context');
+ const request=demo.match(/Start a BB demo in Thank You, Ma’am with three (?:fictional )?players/)[0];
+ const c=bb.buildBBContext(request,{root});
+ assert(c.context_status==='loaded'&&c.intent.demonstration===true&&c.intent.player_count===3&&c.startup.reuse_saved_party===false&&c.startup.saved_state===null);
+ await page.goto(origin+'/polymyth/modulecanon/thank-you-maam/');
+ assert((await page.locator('main').innerText()).includes('three fictional players'),'MC startup must retain the explicit fictional participants instruction');
+ pass('Public how-to-play guidance and actual isolated three-player demo startup');
  assert.deepEqual(errors,[]);pass('No runtime errors');
  await browser.close();fs.writeFileSync(path.join(__dirname,'reports/teacher-search-20260927.json'),JSON.stringify({status:'passed',resource_count:RESOURCE_COUNT,browser:await browser.version(),tests:results},null,2)+'\n');
  }finally{server.close();}

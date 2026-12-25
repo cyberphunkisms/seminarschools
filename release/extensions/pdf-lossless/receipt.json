@@ -1,0 +1,70 @@
+{
+  "schema": "seminarschools-lossless-pdf-v1",
+  "source_release": "seminar-schools-illustrated-notebooks-2026-12-22",
+  "approved_source_artifact_commit": "9bd19123023d321ac7de7a0608d5c1a73963620a",
+  "method": "PyMuPDF 1.26.6 garbage=4 deflate=True use_objstms=0; original PDF version, metadata, XML, outline, destinations, labels, file attachments, page text, links, annotations, widgets and rotation compared; all page rasters at 72 and 144 dpi equal; every linked QR rendered and independently decoded at 144 and 288 dpi. No source or original overwritten.",
+  "records": [
+    {
+      "path": "teacherresources/quests/Quest-Worksheets.pdf",
+      "pages": 729,
+      "source_bytes": 53350437,
+      "optimized_bytes": 11501620,
+      "source_sha256": "8717997cd63a2936c807b64e646f59851e8bfc41dc8c3e421cb4563bfc2ba94f",
+      "optimized_sha256": "1aa17a68ffb712daac463d4c51527e54aa4efbb264e5b6ebb88f2a03be1ffc79",
+      "all_page_raster_sha256": "b252b4b01d175fd61c94e733057f07677b58d6043183f47979ff580f4c7a1fe1",
+      "visual_dpi": 72,
+      "metadata_and_structure": "exact",
+      "all_page_raster_144dpi_sha256": "f32d3aefb0e915cf46bbfc3512159afdee736786410f69b74e24d7d0df725a4e",
+      "qr_proof": {
+        "path": "Quest-Worksheets.pdf.qr-proof.json.gz",
+        "sha256": "4a7c39835eae883c0fc63a90078e26e7cff7a8474b3ad1c79a556d49a1677fb5",
+        "decoded_json_sha256": "4ed96addb6bf1e41323916bba4e6a6313733f62ec03503668ab00aa0fedeefe4",
+        "pages": 729,
+        "scans": 1458
+      },
+      "parts": [
+        {
+          "path": "Quest-Worksheets.pdf.part001",
+          "bytes": 4194304,
+          "sha256": "9c916b7a9f08b975dc408f8f795b5f57cae645b3d66eee5e7b98bdcfd9af3972"
+        },
+        {
+          "path": "Quest-Worksheets.pdf.part002",
+          "bytes": 4194304,
+          "sha256": "7f1d2e7441b1b03853b0b88cd075f666e40dbfbedb8fa1040539dbb6809c5a50"
+        },
+        {
+          "path": "Quest-Worksheets.pdf.part003",
+          "bytes": 3113012,
+          "sha256": "8605ae758252cc0484b92259cebaa4c3ea60b6bd3c76db300b21d8d3cd03353d"
+        }
+      ]
+    },
+    {
+      "path": "teacherresources/quests/Teaching-Cards.pdf",
+      "pages": 368,
+      "source_bytes": 12659908,
+      "optimized_bytes": 2707623,
+      "source_sha256": "c58e395f620339d1a9e6dfa485d3d84167b06f60ba427aac5aa26b15eae9ccd2",
+      "optimized_sha256": "4f1b7d4477e8633ff0111ec9ef8e80ddac75a1c93611b03cf5bfef3f632b753a",
+      "all_page_raster_sha256": "d775784578f13e0b4bf95c5d7d34de35b2b27178956e2dfd72a811b07cfad684",
+      "visual_dpi": 72,
+      "metadata_and_structure": "exact",
+      "all_page_raster_144dpi_sha256": "0354e78f98e080b55f3953bc4500d7111b794ac6598e1084f88ad5c8238b4a0e",
+      "qr_proof": {
+        "path": "Teaching-Cards.pdf.qr-proof.json.gz",
+        "sha256": "67920c1cefe9ea4e880336eb6d371507da480466ad43d7fae65438c736b341e3",
+        "decoded_json_sha256": "bc3c83f3a95fa0f0e6c7a6efa546984b7c4840c4490f82e623a562d0354e27b7",
+        "pages": 368,
+        "scans": 736
+      },
+      "parts": [
+        {
+          "path": "Teaching-Cards.pdf.part001",
+          "bytes": 2707623,
+          "sha256": "4f1b7d4477e8633ff0111ec9ef8e80ddac75a1c93611b03cf5bfef3f632b753a"
+        }
+      ]
+    }
+  ]
+}

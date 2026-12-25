@@ -146,7 +146,7 @@ function listedBooks(catalogue) {
     }
     const path = '/projects/books/#books-in-development';
     const upcoming = {
-      id: 'upcoming-book', title: 'polymophousmythology', summary: '', access: 'Upcoming',
+      id: 'upcoming-book', title: 'polymorphousmythology', summary: '', access: 'Upcoming',
       path, page: path, book: true, status: 'in-development', type: 'writing', typeLabel: 'Book',
       audiences: trace.audiences, keywords: ['polymorphousmythology'], links: [], details: [],
     };

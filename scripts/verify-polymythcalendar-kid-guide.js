@@ -2,6 +2,8 @@
 'use strict';
 
 const fs = require('fs');
+const uiContract = require('./lib/polymythcal-current-ui-contract.cjs');
+uiContract.exactControls();
 const path = require('path');
 const vm = require('vm');
 const { ROUTES } = require('./polymythcal-route-shell');
@@ -157,12 +159,9 @@ for (const { rel, locale, slug } of pages) {
   }
   const html = fs.readFileSync(file, 'utf8');
   for (const needle of [
-    'class="pmd-search-panel" aria-labelledby="pmdSearchLabel"',
     'for="pmdSearch"',
     'aria-describedby="pmdSearchStatus"',
-    '<details class="pmd-search-tips"><summary>',
     'id="pmdSearchHelp"',
-    'id="pmdSearchStatus" class="pmd-status" role="status" aria-live="polite"',
     'id="pmdFilterDrawer"',
     'id="pmdCommonFilters"',
     'id="pmdResults"',
@@ -174,6 +173,9 @@ for (const { rel, locale, slug } of pages) {
   ]) {
     if (!html.includes(needle)) failures.push(`${rel}: missing ${needle}`);
   }
+  if (!uiContract.one(html,'section',{classToken:'pmd-search-panel','aria-labelledby':'pmdSearchLabel'})) failures.push(`${rel}: missing labelled search panel`);
+  if (!uiContract.closedDetail(html,'pmd-search-tips') || !uiContract.one(html,'p',{id:'pmdSearchHelp'})) failures.push(`${rel}: missing accessible search guidance disclosure`);
+  if (!uiContract.one(html,'p',{id:'pmdSearchStatus',role:'status','aria-live':'polite'})) failures.push(`${rel}: missing live search status`);
   const searchLabel = locale === 'fr' ? 'Rechercher dans le calendrier' : 'Search the calendar';
   if (!html.includes(searchLabel)) failures.push(`${rel}: missing localized search label`);
   if (slug) {
@@ -181,8 +183,8 @@ for (const { rel, locale, slug } of pages) {
     if (!html.includes(`data-pm-route="${slug}"`) || !html.includes(`data-pm-default-content="${mode}"`)) {
       failures.push(`${rel}: focused route scope/default kind is missing`);
     }
-    if (!html.includes('class="pmd-route-context"')) failures.push(`${rel}: missing focused-route context`);
-    if (!html.includes('class="pmd-focused"')) failures.push(`${rel}: missing focused-calendar navigation`);
+    if (!uiContract.one(html,'section',{classToken:'pmd-route-context'})) failures.push(`${rel}: missing focused-route context`);
+    if (!uiContract.closedDetail(html,'pmd-focused')) failures.push(`${rel}: missing focused-calendar navigation`);
     if (locale === 'en') {
       if (!html.includes('Browse all Polymythcal listings')) failures.push(`${rel}: missing plain-language escape path`);
       if (!html.includes(`/polymythseminars/research/?route=${slug}`)) failures.push(`${rel}: Research handoff drops route scope`);

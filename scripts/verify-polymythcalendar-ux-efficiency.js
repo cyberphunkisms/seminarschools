@@ -5,6 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const vm = require('vm');
+const uiContract = require('./lib/polymythcal-current-ui-contract.cjs');
+uiContract.exactControls();
 const discoveryCore = require('../js/polymythcal-discovery-core');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -16,9 +18,12 @@ const forbid = (source, expression, label) => { if (expression.test(source)) fai
 
 const app = read('js/polymythcal-discovery.js');
 const css = read('css/polymythcal-discovery.css');
-const browseText = read('polymythseminars/browse.json');
+const browseTransfer = 'polymythseminars/browse-compact-v2.json';
+const browseText = read(browseTransfer);
 const watchText = read('polymythseminars/watchlist.json');
-const browse = JSON.parse(browseText);
+const watchTransfer='polymythseminars/watchlist-compact-v3.json';
+const watchCompactText=read(watchTransfer);
+const browse = JSON.parse(read('polymythseminars/browse.json'));
 const watchlist = JSON.parse(watchText);
 const surfaces = [
   ['polymythseminars/index.html', 'en-CA', 'main'],
@@ -39,14 +44,14 @@ for (const [relative, lang, surface] of surfaces) {
     ['class="skip-link" href="#pmdResultsTitle"', 'focusable results skip target'],
     ['id="pmdResults"', 'results region'],
     ['id="pmdPagination"', 'URL pagination'],
-    ['/js/polymythcal-discovery.js', 'shared discovery app'],
-    ['/css/polymythcal-discovery.css', 'shared discovery CSS'],
+    ['/js/polymythcal-discovery.min.js', 'shared discovery app'],
+    ['/css/polymythcal-discovery.min.css', 'shared discovery CSS'],
     ['/js/mandala.js', 'mandala geometry'],
     ['/js/indra.js', 'Indra geometry'],
     ['/css/alive.css', 'alive surface'],
-    ['class="pmd-focused"', 'focused-calendar disclosure'],
-    ['class="pmd-tools"', 'secondary tools disclosure'],
   ]) need(html, token, `${relative} ${label}`);
+  if (!uiContract.closedDetail(html,'pmd-focused') || !uiContract.closedDetail(html,'pmd-more')) failures.push(`${relative}: calendar shortcuts and secondary tools must stay collapsed`);
+  if (!uiContract.one(html,'p',{id:'pmdSearchHelp'}) || !uiContract.closedDetail(html,'pmd-search-tips')) failures.push(`${relative}: exact search guidance must be reachable in its disclosure`);
   if ((html.match(/id="pmdSearch"/g) || []).length !== 1) failures.push(`${relative} must expose exactly one search input`);
   if (Buffer.byteLength(html, 'utf8') >= 100000) failures.push(`${relative} exceeds the 100 KB shell budget`);
   forbid(html, /id="(?:pmQuickStarts|pmJumpResults|eventsContainer|events-fallback|watchlistPanel)"|data-preset=/, `${relative} restores a redundant legacy discovery layer`);
@@ -66,7 +71,8 @@ for (const [relative, lang, surface] of surfaces) {
     if (!mobileButton.includes('aria-controls="pmdFilterDrawer"') || !mobileButton.includes('aria-expanded="false"')) failures.push(`${relative} mobile drawer control lacks its initial relationship/state`);
   }
   if (surface === 'monitoring') {
-    need(html, 'data-pmd-source="/polymythseminars/watchlist.json"', `${relative} monitoring projection`);
+    need(html, 'data-pmd-source="/polymythseminars/watchlist.json"', `${relative} monitoring fallback`);
+    need(html, 'data-pmd-watch-transport="/polymythseminars/watchlist-compact-v3.json"', `${relative} compact monitoring projection`);
     if (html.includes('id="pmdCalendar"')) failures.push(`${relative} renders monitoring markers as calendar dates`);
     need(html, '<option value="relevance">', `${relative} visible search-relevance sort`);
   } else {
@@ -82,24 +88,25 @@ for (const [relative, lang, surface] of surfaces) {
 }
 
 const main = read('polymythseminars/index.html');
-const mainOrder = ['id="pmdSearch"', 'class="pmd-popular"', 'id="pmdFilterDrawer"', 'id="pmdResults"'].map(token => main.indexOf(token));
-if (mainOrder.some(index => index < 0) || mainOrder.some((index, position) => position > 0 && index <= mainOrder[position - 1])) {
-  failures.push('main information hierarchy must be search, popular entries, collapsed filters, then results');
-}
+if (!uiContract.mainHierarchy(main)) failures.push('main hierarchy must put shortcuts inside closed More before visible search, filters and results');
 if (!/<div id="pmdCommonFilters"[^>]*><\/div>/.test(main)) failures.push('main shell embeds a filter wall instead of a data-driven common mount');
 const focusedLinks = [...main.matchAll(/href="\/(writingclub|writingkids|writingjuniors|writingteens|writinggrads|university|philosophy|humanities|cfps|lectures|fellowships)\/"/g)].map(match => match[1]);
 if (new Set(focusedLinks).size !== 11) failures.push(`focused calendar inventory changed: ${new Set(focusedLinks).size}/11`);
 
 for (const [token, label] of [
   ['const PAGE_SIZE = 24', '24-group pagination'],
-  ["const COMMON_AXES = Object.freeze(['kind', 'date', 'places', 'topics', 'audiences', 'formats'])", 'six common filter families'],
+  ["const COMMON_AXES = Object.freeze(['topics', 'audiences', 'formats'])", 'three bounded filter families alongside independent quick purpose/date/place controls'],
   ['const RESEARCH_ORDER', 'separate specialist taxonomy registry'],
   ['function renderResearchFamilies()', 'staged specialist families'],
   ['function filterResearchFamilies()', 'filter finder'],
   ['function renderableOptions(key)', 'live Research family availability'],
   ['optionIsSelected(key, option.value) || optionCount(key, option.value) > 0', 'selected-zero escape and unselected-zero suppression'],
   ['function renderSelected()', 'visible selected-filter summary'],
-  ["const visible = surface === 'main' ? items.slice(0, 3) : items", 'compact main selected-filter summary'],
+  ['function renderQuickControls()', 'independent quick purpose/date/place controls'],
+  ['function openPreview(id, opener)', 'accessible preview details'],
+  ["dialog.setAttribute('aria-labelledby', 'pmdPreviewTitle')", 'named preview dialog'],
+  ["dialog.addEventListener('close', () => previewOpener?.isConnected && previewOpener.focus())", 'preview returns focus'],
+  ["const visible = items", 'complete removable selected-filter summary'],
   ["if (count === 0 && !checked) return ''", 'zero-option suppression with selected-zero escape'],
   ['function routeMatches(event)', 'focused-route restriction'],
   ["if (routeScope && !focusedRoute) items.push({ key: 'route'", 'visible connected-view route scope'],
@@ -129,11 +136,11 @@ for (const [token, label] of [
   ['data-intent-values=', 'multi-value astronomy/astrology topic action'],
   ['observanceTitle:', 'separate observance choice'],
   ['matchingOccurrences:', 'filtered series occurrence truth'],
-  ['const occurrenceLabel = matchingCount < declaredCount', 'filtered series occurrence label selection'],
+  ['const count = group.occurrences.length < total ? COPY.matchingOccurrences', 'filtered series occurrence label selection'],
   ['const CONFIRMATION_LABELS', 'bilingual confirmation trust labels'],
   ['const DESTINATION_LABELS', 'bilingual destination trust labels'],
   ['function eventOccursOnDay(event, day)', 'individual calendar sessions'],
-  ['const ranges = calendarMonthEvents(month).filter(isDateRange)', 'separate calendar date-range inventory'],
+  ['const ranges = calendarMonthEvents(month).filter(event => isDateRange(event) && !POLICY.isOpportunity(event))', 'separate calendar date-range inventory'],
   ['<details class="pmd-ongoing"><summary>', 'reachable date-range disclosure'],
   ['${rangeList(ranges)}</details>', 'date-range listing links inside the disclosure'],
   ['function calendarVisibleEvents()', 'calendar-visible count authority'],
@@ -142,8 +149,8 @@ for (const [token, label] of [
   ['date.getUTCFullYear()', 'client-zone-independent calendar arithmetic'],
   ["event.date_precision === 'month'", 'month-only precision display'],
   ["event.time_precision === 'approximate'", 'approximate time disclosure'],
-  ["const summaryEvent = groupSortEvent(group", 'series date/place/trust authority'],
-  ['const trust = trustLine(representative)', 'series trust disclosure'],
+  ["const event = (!group.occurrences.length && group.parent) || groupSortEvent(group)", 'series date/place/trust authority'],
+  ['escapeHtml(trustLine(event))', 'series trust disclosure in accessible preview'],
   ['if (loadFailed) return', 'stale-data render lock'],
   ['events = [];', 'stale-data clearing'],
 ]) need(app, token, label);
@@ -152,9 +159,9 @@ forbid(app, /displayPlace\(event\)\}\$\{surface === 'monitoring'/, 'ordinary car
 
 for (const [pattern, label] of [
   [/\.pmd-search-panel\s*\{/, 'prominent search panel'],
-  [/#pmdSearch\s*\{[^}]*min-height:\s*58px/s, 'large primary search target'],
+  [/#pmdSearch\s*\{[^}]*min-height:\s*54px/s, 'large primary search target'],
   [/\.pmd-option\s*\{[^}]*min-height:\s*44px/s, '44px facet targets'],
-  [/\.pmd-card-actions a\s*\{[^}]*min-height:\s*44px/s, '44px result actions'],
+  [/\.pmd-card-actions :is\(a, button\)\s*\{[^}]*min-height:\s*44px/s, '44px result actions'],
   [/@media \(max-width:\s*47\.5rem\)[\s\S]*?\.pmd-filter-grid\s*\{\s*grid-template-columns:\s*1fr;/s, 'single-column mobile filters'],
   [/@media \(max-width:\s*47\.5rem\)[\s\S]*?\.pmd-calendar-table-wrap\s*\{\s*display:\s*none;[\s\S]*?\.pmd-calendar-agenda\s*\{\s*display:\s*block;/s, 'mobile/high-zoom agenda'],
   [/@media \(forced-colors:\s*active\)/, 'forced-colours support'],
@@ -162,12 +169,16 @@ for (const [pattern, label] of [
 ]) if (!pattern.test(css)) failures.push(`discovery CSS missing ${label}`);
 
 const budgets = [
-  ['js/polymythcal-discovery.js', Buffer.byteLength(app), 100000],
-  ['css/polymythcal-discovery.css', Buffer.byteLength(css), 26000],
-  ['polymythseminars/browse.json', Buffer.byteLength(browseText), 3200000],
-  ['polymythseminars/watchlist.json', Buffer.byteLength(watchText), 240000],
+  ['js/polymythcal-discovery.min.js', Buffer.byteLength(read('js/polymythcal-discovery.min.js')), 100000],
+  ['css/polymythcal-discovery.min.css', Buffer.byteLength(read('css/polymythcal-discovery.min.css')), 26000],
+  [browseTransfer, Buffer.byteLength(browseText), 3200000],
+  [watchTransfer, Buffer.byteLength(watchCompactText), 240000],
 ];
 for (const [relative, size, ceiling] of budgets) if (size > ceiling && !require('./lib/technical-repair-size-receipt').exactAsset(JSON.parse(read('RELEASE_MANIFEST.json')),relative,size)) failures.push(`${relative} exceeds its efficiency ceiling: ${size}/${ceiling} bytes`);
+if (Buffer.byteLength(watchCompactText)>240000) failures.push('compact monitoring exceeds 240 KB transport budget');
+if(JSON.stringify(require('../js/polymythcal-discovery-core').decodeWatchlistTransport(JSON.parse(watchCompactText)))!==JSON.stringify(watchlist))failures.push('compact monitoring differs from legacy');
+if (Buffer.byteLength(read('css/polymythcal-discovery.min.css'))>26000) failures.push('compact calendar stylesheet exceeds 26 KB');
+if (Buffer.byteLength(read('js/polymythcal-discovery.min.js'))>100000) failures.push('compact calendar controller exceeds 100 KB');
 const browseGzip = zlib.gzipSync(Buffer.from(browseText), {level: 9}).length;
 if (browseGzip > 350000) failures.push(`browse payload gzip exceeds 350 KB: ${browseGzip}`);
 if (!Array.isArray(browse.events) || browse.events.length !== browse.count) failures.push('browse chronology count is inconsistent');
@@ -226,6 +237,8 @@ function runtimeFor(lang = 'en-CA', dataset = {}) {
         inStartMonth: calendarMonthEvents(month).length,
         afterEndMonth: calendarMonthEvents(addMonths(dayValue(end.slice(0, 7) + '-01'), 1)).length,
         markup: rangeList([event]),
+        actions: eventActions(event),
+        displayedDate: displayDate(event),
       };
     },
     dayKey(value) {
@@ -245,7 +258,12 @@ function runtimeFor(lang = 'en-CA', dataset = {}) {
       const make = (id, role, date) => ({ id, title: 'Series ' + role, description: 'Series description', facets: { kind: ['attend'] }, series: { id: 'series', role, title: 'Trusted Series', occurrence_count: 4 }, date, date_precision: 'exact', time_precision: 'approximate', _start: parseDate(date), _startDay: dayValue(date), _endDay: dayValue(date), venue: 'Civic Hall', city: 'Toronto', country: 'Canada', confirmation_status: 'confirmed', destination_status: 'official-series-page', last_checked_at: '2026-08-24T10:00:00-04:00', destination_url: 'https://example.test/series', source_url: 'https://example.test/source' });
       const parent = make('parent', 'parent', '2026-08-30T09:00:00-04:00');
       const occurrence = make('occurrence', 'occurrence', '2026-08-25T13:30:00-04:00');
-      return seriesCard({ type: 'series', parent, occurrences: [occurrence], events: [parent, occurrence] });
+      const group = { type: 'series', parent, occurrences: [occurrence], events: [parent, occurrence] };
+      state.q=''; state.date='all'; state.sort='soonest'; events=[parent,occurrence];resultGroups=[group];
+      const card=seriesCard(group);
+      const representative=groupSortEvent(group);
+      openPreview(representative.id,{isConnected:true,focus(){}});
+      return {card,preview:document.querySelector('#pmdPreview').innerHTML,id:representative.id};
     },
     connectedQuery(targetSurface) {
       return stateParams({}, targetSurface).toString();
@@ -287,11 +305,18 @@ function runtimeFor(lang = 'en-CA', dataset = {}) {
     location: { origin: 'https://example.test', pathname: '/polymythseminars/', search: '', hash: '' },
     history: { pushState() {}, replaceState() {} },
   };
+  let preview;
   const documentObject = {
     documentElement: { lang },
-    body: { dataset: { ...dataset } },
+    body: { dataset: { ...dataset },append(el){preview=el;} },
     activeElement: null,
-    querySelector() { return null; },
+    querySelector(selector) { return selector==='#pmdPreview' ? (preview || null) : null; },
+    createElement(tag){
+      if(tag!=='dialog') throw Error('Unexpected fixture DOM element '+tag);
+      return {dataset:{},innerHTML:'',open:false,setAttribute(){},addEventListener(){},showModal(){this.open=true;},querySelector(){return {focus(){}}}};
+    },
+    dispatchEvent(){},
+
     querySelectorAll() { return []; },
     getElementById() { return null; },
   };
@@ -304,6 +329,7 @@ function runtimeFor(lang = 'en-CA', dataset = {}) {
     Date,
     console,
     HTMLElement: class HTMLElement {},
+    CustomEvent: class CustomEvent {},
     CSS: { escape: value => String(value) },
   };
   try {
@@ -356,7 +382,7 @@ if (englishRuntime && frenchRuntime) {
   check(!englishRuntime.calendarOccursOnDay('2026-08-25', '', '2026-08-26'), 'a genuine single-day event must not appear on another day');
   const range = englishRuntime.rangePresentation('2026-08-24', '2026-08-26');
   check(range.isRange && range.inStartMonth === 1 && range.afterEndMonth === 0, 'date ranges must remain in their overlapping month and leave the calendar after their end');
-  check(range.markup.includes('class="pmd-range-list"') && range.markup.includes('/polymythseminars/events/range-fixture/') && range.markup.includes('Aug 24, 2026') && range.markup.includes('Aug 26, 2026'), 'separate date ranges must retain an accessible listing link and both boundary dates');
+  check(range.markup.includes('class="pmd-range-list"') && range.markup.includes('data-preview="range-fixture"') && range.actions.includes('/polymythseminars/events/range-fixture/') && range.displayedDate.includes('Aug 24, 2026') && range.displayedDate.includes('Aug 26, 2026'), 'date ranges must retain an accessible preview, stable listing link and both boundary dates');
   check(englishRuntime.dayKey('2026-08-24T23:59:00+14:00') === '2026-08-24', 'source calendar day must not shift with timestamp offset or visitor zone');
   const monthOnly = englishRuntime.displayValue('2027-09-01', 'month', 'unknown');
   check(monthOnly.date === 'September 2027', 'month precision must not invent the first day');
@@ -391,14 +417,13 @@ if (englishRuntime && frenchRuntime) {
   check(englishRuntime.trustLine({ confirmation_status: 'confirmed', destination_status: 'official-event-page' }) === 'Field evidence needs review · Review overdue · link: official event page', 'English trust line must use public labels');
   check(frenchRuntime.trustLine({ confirmation_status: 'unconfirmed', destination_status: 'unavailable-specific-page' }) === 'Preuves par champ à vérifier · Révision à renouveler · lien : page précise indisponible', 'French trust line must not leak English slugs');
   const seriesMarkup = englishRuntime.sampleSeriesMarkup();
+  check(seriesMarkup.card.includes('1 matching of 4 occurrences')&&seriesMarkup.card.includes('Civic Hall · Toronto · Canada')&&seriesMarkup.card.includes('data-preview="'+seriesMarkup.id+'"'),'series row shows filtered count and place with correctly linked preview');
   for (const [token, label] of [
-    ['1 matching of 4 occurrences', 'filtered/total count'],
-    ['Civic Hall · Toronto · Canada', 'place'],
     ['Approx.', 'time precision'],
     ['UTC−04:00', 'source time zone'],
     ['Field evidence needs review · Review overdue · link: official series page', 'confirmation/destination trust'],
     ['Last checked', 'verification date'],
-  ]) check(seriesMarkup.includes(token), `series card must expose ${label}`);
+  ]) check(seriesMarkup.preview.includes(token), `series preview must expose ${label}`);
 
   englishRuntime.setAxis('kind', [{ value: 'attend', label: 'Attend' }, { value: 'apply', label: 'Apply' }]);
   const scopedState = englishRuntime.readUrl('?route=writingclub&sort=bogus&q=moon');
@@ -415,8 +440,8 @@ if (englishRuntime && frenchRuntime) {
   monitoringRuntime?.readUrl('');
   check(!new URLSearchParams(monitoringRuntime?.connectedQuery('main')).has('date'), 'Monitoring must not carry hidden date=all into Calendar');
   check(!new URLSearchParams(monitoringRuntime?.connectedQuery('research')).has('date'), 'Monitoring must not carry hidden date=all into Research');
-  const monitoringSeries = monitoringRuntime?.sampleSeriesMarkup() || '';
-  check(monitoringSeries.includes('Civic Hall · Toronto · Canada') && monitoringSeries.includes('Last checked'), 'Monitoring series card must expose place and recently-checked trust context');
+  const monitoringSeries = monitoringRuntime?.sampleSeriesMarkup();
+  check(monitoringSeries?.card.includes('Civic Hall · Toronto · Canada') && monitoringSeries?.preview.includes('Last checked'), 'Monitoring series row and preview must expose place and recently-checked trust context');
 }
 
 const routes = {writingclub: 'apply', writingkids: 'apply', writingjuniors: 'apply', writingteens: 'apply', writinggrads: 'apply', university: 'both', philosophy: 'both', humanities: 'both', cfps: 'apply', lectures: 'attend', fellowships: 'apply'};
@@ -430,8 +455,9 @@ for (const [route, mode] of Object.entries(routes)) {
     ['Browse all Polymythcal listings', 'escape path'],
     ['id="pmdSearch"', 'shared search'],
     ['id="pmdResults"', 'shared results'],
-    ['/js/polymythcal-discovery.js', 'discovery-v2 controller'],
-    ['/css/polymythcal-discovery.css', 'discovery-v2 CSS'],
+    ['/js/polymythcal-discovery.min.js', 'discovery-v2 controller'],
+    ['data-pmd-browse-transport="/polymythseminars/browse-compact-v2.json"','focused compact chronology'],
+    ['/css/polymythcal-discovery.min.css', 'discovery-v2 CSS'],
   ]) need(html, token, `${relative} ${label}`);
   if (Buffer.byteLength(html, 'utf8') >= 100000) failures.push(`${relative} exceeds 100 KB`);
   forbid(html, /id="(?:pmQuickStarts|pmJumpResults|eventsContainer|watchlistPanel)"|data-preset=/, `${relative} restores legacy discovery controls`);

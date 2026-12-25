@@ -36,9 +36,13 @@ const buildManifest = JSON.parse(read('data/polymythcal-build-manifest.json'));
 const canonicalText = read('data/polymyth-seminar-events.json');
 const canonical = JSON.parse(canonicalText);
 const mirrorText = read('polymythseminars/events.json');
-const browseBytes = bytes('polymythseminars/browse.json');
-const browse = JSON.parse(browseBytes);
+const browseTransfer = 'polymythseminars/browse-compact-v2.json';
+const browseBytes = bytes(browseTransfer);
+const browse = JSON.parse(read('polymythseminars/browse.json'));
 const watchlist = JSON.parse(read('polymythseminars/watchlist.json'));
+const watchTransfer = 'polymythseminars/watchlist-compact-v3.json';
+if (JSON.stringify(require('../js/polymythcal-discovery-core').decodeWatchlistTransport(JSON.parse(read(watchTransfer))))!==JSON.stringify(watchlist))fail('compact monitoring differs from legacy');
+if(Buffer.byteLength(read(watchTransfer))>240000)fail('compact monitoring exceeds 240 KB');
 const surfaces = JSON.parse(read('data/polymythcal-publication-surfaces.json'));
 const chronology = browse.events || [];
 const monitored = watchlist.items || [];
@@ -70,13 +74,13 @@ if (browseGzip > 360000) fail(`browse projection exceeds 360 KB gzip (${browseGz
 if (buildManifest.release_id !== releaseId || buildManifest.record_count !== canonical.events.length) fail('build manifest release/canonical count is stale');
 if (buildManifest.chronology_count !== chronology.length || buildManifest.watchlist_count !== monitored.length) fail('build manifest publication counts are stale');
 if (buildManifest.canonical_data_sha256 !== sha('data/polymyth-seminar-events.json')) fail('build manifest canonical hash is stale');
-if (buildManifest.browser_payload_sha256 !== sha('polymythseminars/browse.json')) fail('build manifest browse hash is stale');
+if (buildManifest.browser_payload_sha256 !== sha(browseTransfer)) fail('build manifest browse hash is stale');
 if (buildManifest.browser_payload_raw_bytes !== browseBytes.length || buildManifest.browser_payload_gzip_bytes !== browseGzip) fail('build manifest browse sizes are stale');
 
 const shell = read('polymythseminars/index.html');
 const shellBytes = Buffer.byteLength(shell, 'utf8');
-if (!shell.includes('id="pmdSearch"') || !shell.includes('id="pmdList"') || !shell.includes('/js/polymythcal-discovery.js')) fail('main calendar is not the Discovery v2 shell');
-if (!shell.includes('/css/polymythcal-discovery.css') || !shell.includes('data-pmd-surface="main"')) fail('main calendar lacks the Discovery v2 styling/surface contract');
+if (!shell.includes('id="pmdSearch"') || !shell.includes('id="pmdList"') || !shell.includes('/js/polymythcal-discovery.min.js')) fail('main calendar is not the Discovery v2 shell');
+if (!shell.includes('/css/polymythcal-discovery.min.css') || !shell.includes('data-pmd-surface="main"')) fail('main calendar lacks the Discovery v2 styling/surface contract');
 if (shell.includes('id="eventsContainer"') || shell.includes('id="events-fallback"') || shell.includes('/js/polymythcal-revamp.js')) fail('main calendar retains the legacy embedded/filter-wall application');
 if (shellBytes >= 100000) fail(`main calendar shell exceeds 100 KB (${shellBytes})`);
 
@@ -91,9 +95,9 @@ for (const [relative, surface, language] of [
   if (!exists(relative)) { fail(`${relative} is missing`); continue; }
   const page = read(relative);
   if (!page.includes(`lang="${language}"`) || !page.includes(`data-pmd-surface="${surface}"`)) fail(`${relative} has the wrong locale or surface`);
-  if (!page.includes('/js/polymythcal-discovery.js') || Buffer.byteLength(page, 'utf8') >= 100000) fail(`${relative} is not a lightweight shared discovery shell`);
+  if (!page.includes('/js/polymythcal-discovery.min.js') || Buffer.byteLength(page, 'utf8') >= 100000) fail(`${relative} is not a lightweight shared discovery shell`);
   if (surface === 'research' && (!page.includes('id="pmdFacetSearch"') || !page.includes('id="pmdResearchFilters"'))) fail(`${relative} lacks connected Research controls`);
-  if (surface === 'monitoring' && !page.includes('/polymythseminars/watchlist.json')) fail(`${relative} lacks the date-free monitoring source`);
+  if (surface === 'monitoring' && (!page.includes('/polymythseminars/watchlist.json')||!page.includes('/polymythseminars/watchlist-compact-v3.json'))) fail(`${relative} lacks the date-free monitoring source`);
 }
 
 const focusedRoutes = ['writingclub','writingkids','writingjuniors','writingteens','writinggrads','university','philosophy','humanities','cfps','lectures','fellowships'];
@@ -103,8 +107,18 @@ for (const slug of focusedRoutes) {
   const page = read(relative);
   const canonicalUrl = page.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
   if (canonicalUrl !== `https://seminarschools.com/${slug}/`) fail(`${slug} canonical URL is stale`);
-  if (!page.includes(`data-pm-route="${slug}"`) || !page.includes('id="pmdList"') || !page.includes('/js/polymythcal-discovery.js')) fail(`${slug} does not use the shared route-restricted Discovery v2 shell`);
-  if (exists(`public/${relative}`) && !same(relative, `public/${relative}`)) fail(`${slug} source/public mirror differs`);
+  if (!page.includes('data-pmd-browse-transport="/polymythseminars/browse-compact-v2.json"')) fail(`${slug} lacks compact chronology transport`);
+  if (!page.includes(`data-pm-route="${slug}"`) || !page.includes('id="pmdList"') || !page.includes('/js/polymythcal-discovery.min.js')) fail(`${slug} does not use the shared route-restricted Discovery v2 shell`);
+  // The public publisher adds a deterministic, cited epigraph after the
+  // source copy. Compare the authorized rendered bytes, not the raw source.
+  const { epigraphPageKind, withPageEpigraph } = require('./lib/page-epigraphs.mjs');
+  const sourceBytes = bytes(relative);
+  const expectedBytes = epigraphPageKind(relative, page) === 'page'
+    ? Buffer.from(withPageEpigraph(page, relative), 'utf8')
+    : sourceBytes;
+  if (!exists(`public/${relative}`) || !bytes(`public/${relative}`).equals(expectedBytes)) {
+    fail(`${slug} source/public rendered mirror differs`);
+  }
 }
 
 const missingDetails = chronology.filter(event => !exists(`polymythseminars/events/${event.id}/index.html`));
@@ -112,7 +126,21 @@ const missingIcs = chronology.filter(event => !exists(`polymythseminars/ics/${ev
 if (missingDetails.length) fail(`${missingDetails.length} chronology detail pages are missing`);
 if (missingIcs.length) fail(`${missingIcs.length} chronology ICS files are missing`);
 const missingWatchDetails = monitored.filter(event => !exists(`polymythseminars/events/${event.id}/index.html`) || !exists(`public/polymythseminars/events/${event.id}/index.html`));
-const leakedIcs = monitored.filter(event => exists(`public/polymythseminars/ics/${event.id}.ics`));
+// The public publisher preserves only explicitly reviewed, byte-exact empty
+// legacy calendars. Keep every other monitoring ICS blocked.
+const { loadActivePreservedDownloads, verifyActivePreservedDownloads } = require('./lib/preserved-public-downloads');
+const preservedDownloads = loadActivePreservedDownloads(ROOT);
+for (const failure of verifyActivePreservedDownloads(ROOT, path.join(ROOT, 'public'))) fail(failure);
+const EMPTY_UNDATED_FEED = Buffer.from('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Seminar Schools//Polymythcal//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Date not yet announced\r\nEND:VCALENDAR\r\n');
+const leakedIcs = monitored.filter(event => {
+  const rel = `polymythseminars/ics/${event.id}.ics`;
+  const published = `public/${rel}`;
+  if (!exists(published)) return false;
+  const row = preservedDownloads.get(rel);
+  return !(row?.kind === 'undated-feed-placeholder'
+    && bytes(row.source).equals(EMPTY_UNDATED_FEED)
+    && bytes(published).equals(EMPTY_UNDATED_FEED));
+});
 const invalidWatchDetails = monitored.filter(event => {
   const relative = `public/polymythseminars/events/${event.id}/index.html`;
   if (!exists(relative)) return false;
@@ -126,39 +154,59 @@ if (missingWatchDetails.length || invalidWatchDetails.length || leakedIcs.length
   fail(`monitoring publication boundary changed (${missingWatchDetails.length} missing details, ${invalidWatchDetails.length} dated details, ${leakedIcs.length} ICS)`);
 }
 if (exists('public/polymythseminars/events.json')) fail('private canonical corpus is present in public/');
+if (!same(browseTransfer, 'public/' + browseTransfer)) fail('public chronology transfer differs from source');
 if (!same('polymythseminars/browse.json', 'public/polymythseminars/browse.json')) fail('public browse projection differs from source');
+if (!same(watchTransfer, 'public/'+watchTransfer)) fail('public compact monitoring differs from source');
 if (!same('polymythseminars/watchlist.json', 'public/polymythseminars/watchlist.json')) fail('public monitoring projection differs from source');
 
 const pkg = JSON.parse(read('package.json'));
 const build = String(pkg.scripts?.['build:locked'] || '');
-const firstPayloadIndex = build.indexOf('build-polymythcal-browser-payload.js');
-const secondPayloadIndex = build.lastIndexOf('build-polymythcal-browser-payload.js');
+// Match complete executable steps, not substrings of the delegation
+// assertion's quoted arguments near the very beginning of the build.
+const buildSteps = build.split(' && ');
+const firstPayloadIndex = buildSteps.indexOf('node scripts/build-polymythcal-browser-payload.js');
+const secondPayloadIndex = buildSteps.lastIndexOf('node scripts/build-polymythcal-browser-payload.js');
 const finalLocalizationIndex = Math.max(
-  build.lastIndexOf('build-audit45-localized-routes.py'),
-  build.lastIndexOf('apply-audit49-metadata-hygiene.js'),
+  buildSteps.lastIndexOf('node scripts/run-python.js scripts/build-audit45-localized-routes.py'),
+  buildSteps.lastIndexOf('node scripts/apply-audit49-metadata-hygiene.js'),
 );
 const orderedBuildIndexes = [
-  build.indexOf('apply-audit45-language-model.py'),
+  buildSteps.indexOf('node scripts/run-python.js scripts/apply-audit45-language-model.py'),
   firstPayloadIndex,
-  build.indexOf('build-polymythcal-audit13.py'),
-  build.indexOf('build-search-pages.js'),
-  build.indexOf('build-polymythcal-feeds.py'),
+  buildSteps.indexOf('node scripts/run-python.js scripts/build-polymythcal-audit13.py'),
+  buildSteps.indexOf('node scripts/build-search-pages.js'),
+  buildSteps.indexOf('node scripts/run-python.js scripts/build-polymythcal-feeds.py'),
   secondPayloadIndex,
   finalLocalizationIndex,
-  build.lastIndexOf('build-polymythcal-discovery-site.js'),
-  build.lastIndexOf('build-writing-shortcuts.js'),
-  build.lastIndexOf('build-academic-shortcuts.js'),
-  build.lastIndexOf('update-release-asset-identity.js'),
-  build.lastIndexOf('update-polymythcal-build-manifest.js'),
-  build.lastIndexOf('build-public-deploy.js'),
+  buildSteps.lastIndexOf('node scripts/build-polymythcal-discovery-site.js'),
+  buildSteps.lastIndexOf('node scripts/build-writing-shortcuts.js'),
+  buildSteps.lastIndexOf('node scripts/build-academic-shortcuts.js'),
+  buildSteps.lastIndexOf('node scripts/apply-sitewide-keyboard-link.js'),
+  buildSteps.lastIndexOf('node scripts/prepare-final-authoring-sources.cjs'),
+  buildSteps.lastIndexOf('node scripts/update-release-asset-identity.js'),
+  buildSteps.lastIndexOf('node scripts/update-polymythcal-build-manifest.js'),
+  buildSteps.lastIndexOf('node scripts/build-public-deploy.js'),
 ];
 if (orderedBuildIndexes.some((index, position) => index < 0 || (position && index <= orderedBuildIndexes[position - 1]))) {
   fail('canonical build omits or misorders the Discovery v2 truth/site/identity/public sequence');
 }
-if ((build.match(/build-polymythcal-browser-payload\.js/g) || []).length !== 2 || firstPayloadIndex === secondPayloadIndex) fail('canonical build must generate the safe projection before pages and again at fixed point');
+if (buildSteps.filter(step => step === 'node scripts/build-polymythcal-browser-payload.js').length !== 2 || firstPayloadIndex === secondPayloadIndex) fail('canonical build must generate the safe projection before pages and again at fixed point');
 if (!build.includes('verify-polymythcal-discovery-v2.js')) fail('canonical build lacks the Discovery v2 release gate');
-const expectedEntrypoint = 'node scripts/assert-canonical-build-delegation.js "node scripts/run-python.js scripts/build-polymythcal-audit13.py" "node scripts/build-search-pages.js" && node scripts/run-python.js scripts/run-with-build-lock.py -- npm run build:locked';
-if (pkg.scripts?.build !== expectedEntrypoint) fail('production build is not routed through the repository-wide writer lock');
+const expectedEntrypoint = 'node scripts/run-python.js scripts/run-with-build-lock.py -- npm run build:locked';
+const lockedSteps = build.split(' && ');
+const lockedPrefix = [
+  'node scripts/run-python.js scripts/assert-build-lock.py',
+  'node scripts/restore-upload-source.cjs',
+  'node release/ielts-rubric-successor/publish.cjs authoring',
+  'node scripts/assert-canonical-build-delegation.js "node scripts/run-python.js scripts/build-polymythcal-audit13.py" "node scripts/build-search-pages.js"',
+];
+const refreshInventory = 'node scripts/refresh-prebuilt-inventory.cjs';
+if (pkg.scripts?.build !== expectedEntrypoint
+    || lockedPrefix.some((step,index) => lockedSteps[index] !== step)
+    || lockedSteps.at(-1) !== refreshInventory
+    || [...lockedPrefix,refreshInventory].some(step => lockedSteps.filter(value => value === step).length !== 1)) {
+  fail('production build writers do not run in the required locked order');
+}
 if (build.includes('update-polymythcal-editable-master-')) fail('deploy build mutates private editable masters');
 
 const publicationFinalizer = read('scripts/finalize-polymythcal-publication.py');
@@ -169,6 +217,10 @@ if (!publicationFinalizer.includes("['npm','run','build']")
 }
 
 const app = read('js/polymythcal-discovery.js');
+if (!same('js/polymythcal-discovery.min.js','public/js/polymythcal-discovery.min.js'))fail('public compact controller differs from source');
+if (bytes('js/polymythcal-discovery.min.js').length>100000)fail('compact calendar controller exceeds 100 KB');
+if(!same('css/polymythcal-discovery.min.css','public/css/polymythcal-discovery.min.css'))fail('compact calendar stylesheet public mirror differs');
+if(bytes('css/polymythcal-discovery.min.css').length>26000)fail('compact calendar stylesheet exceeds 26 KB');
 for (const token of ['const PAGE_SIZE = 24', 'URLSearchParams', "mode === 'push' ? 'pushState' : 'replaceState'", 'pmdResearchFilters', 'pmdCalendar']) {
   if (!app.includes(token)) fail(`Discovery controller lacks ${token}`);
 }

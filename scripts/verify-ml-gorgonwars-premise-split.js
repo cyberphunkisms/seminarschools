@@ -29,9 +29,27 @@ function requirePhrases(subject, label, phrases) {
   }
 }
 
+// The uploader preserved the exact historical withdrawn research files under
+// the explicit archived-download owner, rather than duplicating them in the
+// editable canonical research directory. Verify that owner byte-for-byte.
+// The active classification must never be replaced by the historical ledger.
+const preservedDownloads=require('./lib/preserved-public-downloads').loadPreservedDownloads(root);
+function resolveEvidence(relativePath){
+  const direct=path.join(root,relativePath);
+  if(fs.existsSync(direct))return direct;
+  if(!/^polymyth\/research\/metoo-critical-academic-premise-audit-WITHDRAWN-90-38-1-2026-07-27\.(?:jsonl|xlsx)(?:\.sha256)?$/.test(relativePath))
+    fail(`missing artifact ${relativePath}`);
+  const row=preservedDownloads.get(relativePath);
+  if(!row||!row.source)fail(`missing exact preserved archive owner ${relativePath}`);
+  const f=path.resolve(root,row.source);
+  if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.lstatSync(f).isFile())fail(`missing or unsafe archive source ${relativePath}`);
+  const actual=crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+  if(actual!==row.sha256)fail(`preserved archive owner SHA-256 differs: ${relativePath}`);
+  return f;
+}
 function verifySha256(relativePath) {
-  const absolutePath = path.join(root, relativePath);
-  const sidecarPath = `${absolutePath}.sha256`;
+  const absolutePath=resolveEvidence(relativePath);
+  const sidecarPath=resolveEvidence(relativePath+'.sha256');
   if (!fs.existsSync(absolutePath)) fail(`missing artifact ${relativePath}`);
   if (!fs.existsSync(sidecarPath)) fail(`missing checksum ${relativePath}.sha256`);
   const expected = fs.readFileSync(sidecarPath, 'utf8').trim().split(/\s+/)[0];
@@ -545,7 +563,7 @@ requirePhrases(v092.evidenceUrls, 'V092 evidence URLs', [
 ]);
 
 const withdrawnRecords = fs
-  .readFileSync(path.join(root, withdrawnJsonlPath), 'utf8')
+  .readFileSync(resolveEvidence(withdrawnJsonlPath), 'utf8')
   .trim()
   .split(/\r?\n/)
   .map((line) => JSON.parse(line));

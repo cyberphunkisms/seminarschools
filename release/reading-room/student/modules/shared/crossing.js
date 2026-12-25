@@ -42,7 +42,12 @@ const frames={
 };
 frames['Politics and Civics']=frames.Law;
 function questionLabel(t){let label=t.labels?.[0]?.textContent||t.getAttribute('aria-label')||t.closest('li,fieldset,article,section')?.querySelector('legend,h2,h3')?.textContent||'';return label.trim().replace(/\s+/g,' ').slice(0,420)}
-function fields(){return [...document.querySelectorAll('main textarea,article textarea,[data-answer] textarea')].filter(x=>!x.disabled&&!x.closest('form[action*="account"],[data-private],.teacher,dialog,[hidden]'))}
+// Preserve legacy positional keys while excluding read-only display/export fields
+// from learner-response choices. Never relabel a prior field's saved draft.
+function legacyFields(){return [...document.querySelectorAll('main textarea,article textarea,[data-answer] textarea')].filter(x=>!x.disabled&&!x.closest('form[action*="account"],[data-private],.teacher,dialog,[hidden]'))}
+function fields(){return legacyFields().filter(x=>!x.readOnly&&x.getAttribute('aria-readonly')!=='true')}
+function fieldKey(f){return f.id||f.name||'field-'+legacyFields().indexOf(f)}
+const marginBindings=new WeakMap();
 function setAnchor(){
  if(host.isConnected)return;
  const aim=document.querySelector('main>h1,main>header,.ss-title,article>h1');
@@ -66,14 +71,17 @@ async function render(){
  node(body,'h2',x.title);
  if(x.guided||['bb-study-resource','bb-reflection-30'].includes(id)){node(body,'p','Begin with the guided source check on the original page. Your guide can open the next comparison with you.');link(body,'Continue in BB','/bb/play/account/#task='+id);return}
  node(body,'p',x.task,'task');
- let source=target===false?null:target||fields().find(f=>f.value.trim()), marked=(query.get('cross')===id&&query.get('at')||''),original=fields();
- if(target===null&&marked)source=marked==='activity'?null:original.find((v,n)=>(v.id||v.name||'field-'+n)===marked)||source;
+ const original=fields(), marked=(query.get('cross')===id&&query.get('at')||'');
+ if(target&& !original.includes(target))target=false;
+ let source=target===false?null:target||original.find(f=>f.value.trim());
+ if(target===null&&marked)source=marked==='activity'?null:original.find(v=>fieldKey(v)===marked)||null;
+ if(marked&&marked!=='activity'&&target===null&&!source)node(body,'p','The selected field is not an editable response here. Choose a question or work with the whole activity.');
  const scope=node(body,'label','Which part should cross the frame?');const sel=node(scope,'select');node(sel,'option','The whole activity').value='';
  const available=original.filter(f=>questionLabel(f));
  for(const [n,f]of available.entries()){const op=node(sel,'option',(n+1)+'. '+questionLabel(f).slice(0,106));op.value=String(n);if(f===source)sel.value=op.value}
  if(!available.length)scope.hidden=true;
  sel.onchange=()=>{target=available[sel.value]||false;render()};
- const ref=source?questionLabel(source):'', sub=source?(source.id||source.name||'field-'+original.indexOf(source)):'activity';
+ const ref=source?questionLabel(source):'', sub=source?fieldKey(source):'activity';
  if(ref)node(body,'p',ref,'ref');
  const key='rainbow.frame.1/'+id+'/'+sub;
  const memory=()=>{try{return (sessionStorage.getItem('bb.bound.who')||sessionStorage.getItem('sample-role')||localStorage.getItem('bb.bound.who')||'guest').slice(0,110)}catch{return 'guest'}};
@@ -147,12 +155,18 @@ function paper(id,key,x,ref,old,prompt,change,answer,transfer,j){
 pane.ontoggle=()=>{if(pane.open)render()};
 function bind(){
  setAnchor();if(!ids.length)return;
- for(const f of fields()){if(f.dataset.ssMargin||!questionLabel(f)||f.closest('[data-private],form[action*=account]'))continue;f.dataset.ssMargin='1';
+ const current=fields(),eligible=new Set(current);
+ for(const f of document.querySelectorAll('textarea[data-ss-margin]')){
+  if(eligible.has(f))continue;
+  marginBindings.get(f)?.remove();marginBindings.delete(f);delete f.dataset.ssMargin
+ }
+ if(target&&!eligible.has(target)){target=false;if(pane.open)render()}
+ for(const f of current){if(f.dataset.ssMargin||!questionLabel(f)||f.closest('[data-private],form[action*=account]'))continue;f.dataset.ssMargin='1';
  const b=document.createElement('button');b.type='button';b.textContent='↗ Related questions';b.setAttribute('aria-label','Related questions for '+questionLabel(f).slice(0,100));b.className='ss-margin-link';
- b.onclick=()=>{target=f;manual=ids.find(v=>v.endsWith('-practice'))||'';if(pane.open)render();else pane.open=true;host.scrollIntoView({block:'start'});tab.focus()};f.after(b)}
+ b.onclick=()=>{if(!fields().includes(f))return;target=f;manual=ids.find(v=>v.endsWith('-practice'))||'';if(pane.open)render();else pane.open=true;host.scrollIntoView({block:'start'});tab.focus()};marginBindings.set(f,b);f.after(b)}
 }
 const style=node(document.head,'style','.ss-margin-link{display:inline-flex!important;background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;text-decoration:underline;text-underline-offset:3px;padding:.4rem!important;font:600 .86rem/1.4 system-ui!important;cursor:pointer;width:auto!important}@media print{ss-crossing,.ss-margin-link{display:none!important}}');
-let bounce;const update=()=>{clearTimeout(bounce);bounce=setTimeout(bind,150)};bind();new MutationObserver(update).observe(document.body,{childList:true,subtree:true});
+let bounce;const update=()=>{clearTimeout(bounce);bounce=setTimeout(bind,150)};bind();new MutationObserver(update).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['readonly','aria-readonly','disabled','hidden','data-private']});
 window.addEventListener('hashchange',reset);window.addEventListener('popstate',reset);
 document.addEventListener('gallery-selection',()=>{manual='art-'+String(new URLSearchParams(location.search).get('work')||1).padStart(4,'0');target=null;if(pane.open)render()});
 document.addEventListener('click',e=>{if(e.target.closest('a[href*="#"]'))setTimeout(reset,60)},true);

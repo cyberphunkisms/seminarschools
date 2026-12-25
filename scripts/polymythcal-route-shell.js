@@ -161,19 +161,19 @@ function buildRoutePage(slug, payload, locale='en'){
     return `<body ${geometry}${preserved} data-pm-route="${slug}" data-pm-default-content="${cfg.defaultContent}">`;
   });
   html=html.replace(
-    /<header class="(?:pmd|pm)-header">[\s\S]*?<\/header>/i,
+    /<header class="(?:pmd|pm)-header(?:\s[^"]*)?">[\s\S]*?<\/header>/i,
     header => header.replace(
       /<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>/i,
       `<h1>${esc(copy.heading)}</h1><p id="polymythContext">${esc(copy.description)}</p>`,
     ),
   );
   html=html.replace(
-    /(<nav class="pmd-context-nav"[\s\S]*?<\/nav>)/i,
+    /(<nav class="pmd-context-nav(?:\s[^"]*)?"[\s\S]*?<\/nav>)/i,
     match => `${match.replace(/\saria-current=["']page["']/gi, '')}\n<section class="pmd-route-context" aria-label="${french?'Contexte du calendrier ciblé':'Focused calendar context'}"><p>${french?`Affichage : ${esc(copy.heading.toLocaleLowerCase('fr-CA'))}. <a href="/polymythseminars/fr/">Parcourir toutes les fiches Polymythcal</a>.`:`Showing ${esc(copy.heading.toLowerCase())}. <a href="/polymythseminars/">Browse all Polymythcal listings</a>.`}</p><p><a href="/polymythseminars/${french?'fr/':''}research/?route=${slug}" data-state-link="research">${french?'Ouvrir les filtres de recherche pour ce calendrier ciblé':'Open Research filters for this focused calendar'}</a>.</p></section>`,
   );
   html=replaceStateLink(html,'research',`/polymythseminars/${french?'fr/':''}research/?route=${slug}`);
   html=replaceStateLink(html,'monitoring',`/polymythseminars/${french?'fr/':''}monitoring/?route=${slug}`);
-  html=html.replace(/<details class="pmd-focused"[\s\S]*?<\/details>/i,focusedRouteNavigation(slug,locale));
+  html=html.replace(/<details class="pmd-focused(?:\s[^"]*)?"[\s\S]*?<\/details>/i,focusedRouteNavigation(slug,locale));
   html=html.replace(/<h2 id="(?:pmd|pm)ResultsTitle"(?:\s+tabindex="-1")?>[\s\S]*?<\/h2>/i,`<h2 id="pmdResultsTitle" tabindex="-1">${esc(copy.heading)}${french?' : fiches':' listings'}</h2>`);
   const events=(payload.events||[]).filter(e=>matchesRoute(e,slug)).filter(currentEvent).slice(0,40);
   html=html.replace(/<section id="pmdFallback"[\s\S]*?<\/section>/i, `<section id="pmdFallback" class="pmd-fallback"><h2>${french?'Liens vers les fiches':'Listing links'}</h2><p>${french?'Sélection statique; les filtres se chargent avec JavaScript.':'Static selection; filters load with JavaScript.'}</p><ul>${events.slice(0,24).map(e=>staticListingRow(e,locale)).join('')}</ul></section>`);
@@ -183,7 +183,15 @@ function buildRoutePage(slug, payload, locale='en'){
   html=replaceJsonLdString(html,'url',url);
   html=replaceJsonLdString(html,'name',title);
   html=replaceJsonLdString(html,'description',copy.description);
-  return html;
+  if ((html.match(/id="polymythContext"/g)||[]).length!==1
+      || (html.match(/class="pmd-route-context(?:\s[^"]*)?"/g)||[]).length!==1
+      || !html.includes(`href="/${slug}/${french?'fr/':''}" aria-current="page"`)) {
+    throw new Error(`Focused calendar context or route navigation failed to render: ${slug}/${locale}`);
+  }
+  // Main-shell classes can already be compiled; ensure newly generated
+  // focused elements get the same exact aliases before the later compiler.
+  return html.includes('/css/polymythcal-discovery.min.css')
+    ? require('./lib/polymythcal-compact-css.cjs').aliasMarkup(html) : html;
 }
 function buildGroup(group, check=false){
   const payload=JSON.parse(read('polymythseminars/browse.json')); let writes=0;

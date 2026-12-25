@@ -1,0 +1,210 @@
+{
+  "schema": "saul-map-archive-fallback-translation-dec24-v1",
+  "replacements": [
+    [
+      "id=\"archiveTitle\">Historical Career &amp; Project Archive</h2></div>",
+      "id=\"archiveTitle\">Historical Career &amp; Project Archive</h2><p class=\"archive-pdf-fallback\"><a href=\"/saul/downloads/saul-karim-nassau-complete-career-archive-cv.pdf\">Download the complete career archive (PDF, English)</a>.</p></div>"
+    ],
+    [
+      "id=\"archiveCount\">Loading archive count.</p>",
+      "id=\"archiveCount\">Archive filters need JavaScript. The PDF contains the complete unfiltered record.</p>"
+    ]
+  ],
+  "map_contract_sha256": "f77997e539bf9ca920a95124244bcd26a9edd2fb8b3f7f131a7bb53feaedb183",
+  "kinds": {
+    "native_source": {
+      "saul/index.html": {
+        "before": "d365382be1b6e85c0ab9865495385d4012fb33b99807e3e10b695a67f60b2ac7",
+        "after": "5968fcce99ec469fe9109715dc70d62cba2f222c2a0dc680ed961f668772f3ec",
+        "old_bytes": 277234,
+        "new_bytes": 277460
+      },
+      "saul/fr/index.html": {
+        "before": "f5f2337ab26e9374e037c7aabe58619e51e321078dce66e70f326a2e5f40a99d",
+        "after": "0a73d9366d637968068febf24b2876c47a0ffd990827c1974788adc2a5b1e201",
+        "old_bytes": 275463,
+        "new_bytes": 275689,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"c0e0287657b3c25810bd628069eac080de3adf76de6909230302b3afaa3b4cc4\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"5968fcce99ec469fe9109715dc70d62cba2f222c2a0dc680ed961f668772f3ec\">"
+      },
+      "saul/zh-hant/index.html": {
+        "before": "3a1271adad1c4b027ea4d65f177b76d23640c6d6092b22dd7a3348c8556a62df",
+        "after": "680a16c7fd652d7b7818e62c547040f951003afe78326f66c139438756406e37",
+        "old_bytes": 275407,
+        "new_bytes": 275633,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"c0e0287657b3c25810bd628069eac080de3adf76de6909230302b3afaa3b4cc4\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"5968fcce99ec469fe9109715dc70d62cba2f222c2a0dc680ed961f668772f3ec\">"
+      },
+      "saul/zh-hans/index.html": {
+        "before": "77f356da6ff5cc897b3a362a1e65df44e108cfeee806a868086a882dec6fe00f",
+        "after": "60a49970f6b915d7549d885774eb3245cd59277b22c4cc4b2b810114343a7cb3",
+        "old_bytes": 275408,
+        "new_bytes": 275634,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"c0e0287657b3c25810bd628069eac080de3adf76de6909230302b3afaa3b4cc4\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"5968fcce99ec469fe9109715dc70d62cba2f222c2a0dc680ed961f668772f3ec\">"
+      },
+      "saul/fa/index.html": {
+        "before": "6f137f51b15b23ff13b49a450a36a99602b551822b4d9c24434f114eb8a5c541",
+        "after": "a27a2f878bd71d73c9299ac919c73d0ac8440cba3bf275f8d036768242adf9fa",
+        "old_bytes": 275544,
+        "new_bytes": 275770,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"c0e0287657b3c25810bd628069eac080de3adf76de6909230302b3afaa3b4cc4\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"5968fcce99ec469fe9109715dc70d62cba2f222c2a0dc680ed961f668772f3ec\">"
+      }
+    },
+    "native_public": {
+      "saul/index.html": {
+        "before": "44548817a399f608a9dd5b7b429cc50f881532c0a1068b2dbfcef694dc91b50e",
+        "after": "4af84f8f6db209a1880f0f4f1f1cebc0b737391168b1e6fae797b583846b0393",
+        "old_bytes": 278103,
+        "new_bytes": 278329
+      },
+      "saul/fr/index.html": {
+        "before": "da6ab1d0c423503ecfb2fd6c68eca5d0ed371c306aa2f7b6a0c07850cf23afa0",
+        "after": "59317b9e8897b140fa8d0844159a542a2d63b3db7ce8d7fc35bf0693a4280d8b",
+        "old_bytes": 277190,
+        "new_bytes": 277416,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"257166b9d4c7383b808861a8cce82d985e191ce2fca6216b574bc0ae63b0c0fa\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"5968fcce99ec469fe9109715dc70d62cba2f222c2a0dc680ed961f668772f3ec\">"
+      },
+      "saul/zh-hant/index.html": {
+        "before": "127564da516361f196d4965449ad4fd86d4a39b74c79d1d016af0f80acf74d74",
+        "after": "c42d25ca78d9b030f35db7ddd6c8cbb4e2860d57b7e694354db2e0a03d752e6e",
+        "old_bytes": 277134,
+        "new_bytes": 277360,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"257166b9d4c7383b808861a8cce82d985e191ce2fca6216b574bc0ae63b0c0fa\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"5968fcce99ec469fe9109715dc70d62cba2f222c2a0dc680ed961f668772f3ec\">"
+      },
+      "saul/zh-hans/index.html": {
+        "before": "89f3b8f4afc9220ea1a98252e0a95145bd5b5279992511ff0ac3721070601320",
+        "after": "64d08c8a23e5fa473d302cb8416139019ff72f051f94fb1721801c0ec05549f8",
+        "old_bytes": 277135,
+        "new_bytes": 277361,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"257166b9d4c7383b808861a8cce82d985e191ce2fca6216b574bc0ae63b0c0fa\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"5968fcce99ec469fe9109715dc70d62cba2f222c2a0dc680ed961f668772f3ec\">"
+      },
+      "saul/fa/index.html": {
+        "before": "11fca9203bac8405e80f7b78be6986a696fbd43f435cce12f42fdaf34c3e9749",
+        "after": "04c73de460c02cfee0409eb9e5b560c92492dfe690c03eb8f3d43797558f75d6",
+        "old_bytes": 277214,
+        "new_bytes": 277440,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"257166b9d4c7383b808861a8cce82d985e191ce2fca6216b574bc0ae63b0c0fa\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"5968fcce99ec469fe9109715dc70d62cba2f222c2a0dc680ed961f668772f3ec\">"
+      }
+    },
+    "authoring_source": {
+      "saul/index.html": {
+        "before": "c545fede229f34ed2d335d8ddd1040e7fa2fc501b453d02eacf241d39523d99a",
+        "after": "f1d7b36701bfaa6f2b13dbadd653c03077e71bc50262fd90c4b977ed77203aae",
+        "old_bytes": 274488,
+        "new_bytes": 274714
+      },
+      "saul/fr/index.html": {
+        "before": "cb4e9f95296af7e3239e9307307f07206cb8e16b45570cc5dbe99a2e0800acc2",
+        "after": "69b20a2486c64ca799db8a131adf3d27fcfa96f95b6d0b31607e0b8afc476cfc",
+        "old_bytes": 274412,
+        "new_bytes": 274638,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"b2bbca4291f98c535be22f753766d3c563b8b3a9cd3ae6283896f0b385ca80cd\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"f1d7b36701bfaa6f2b13dbadd653c03077e71bc50262fd90c4b977ed77203aae\">"
+      },
+      "saul/zh-hant/index.html": {
+        "before": "d0609b23f1aaab58334268ab7c190c14ee618b91d620511fb47a0935a9ec558e",
+        "after": "7875a1b39383efe9ae4755a361685c067e8d2fa27f4e12fdde2881b25bb812e6",
+        "old_bytes": 274356,
+        "new_bytes": 274582,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"b2bbca4291f98c535be22f753766d3c563b8b3a9cd3ae6283896f0b385ca80cd\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"f1d7b36701bfaa6f2b13dbadd653c03077e71bc50262fd90c4b977ed77203aae\">"
+      },
+      "saul/zh-hans/index.html": {
+        "before": "9e2132cec42a023082944743ee7e9517bebf617be1d301b3d394d1b3ba969302",
+        "after": "a0518e9edc4fbb0825b78f007e3e5da02f536fae468ba6aa7055450680ab28f7",
+        "old_bytes": 274357,
+        "new_bytes": 274583,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"b2bbca4291f98c535be22f753766d3c563b8b3a9cd3ae6283896f0b385ca80cd\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"f1d7b36701bfaa6f2b13dbadd653c03077e71bc50262fd90c4b977ed77203aae\">"
+      },
+      "saul/fa/index.html": {
+        "before": "d3f8ed9f8bd0aaaa01824a37ea8cf42f9592c649ba76924dcde9f6967f241c40",
+        "after": "4f1b6296bc93701d77597549f490380d15ba2a2c0cfb478e104b4aa9fa7730aa",
+        "old_bytes": 274493,
+        "new_bytes": 274719,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"b2bbca4291f98c535be22f753766d3c563b8b3a9cd3ae6283896f0b385ca80cd\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"f1d7b36701bfaa6f2b13dbadd653c03077e71bc50262fd90c4b977ed77203aae\">"
+      }
+    },
+    "authoring_public": {
+      "saul/index.html": {
+        "before": "bdef8333c8b1d0e6613a63cb869bf117129ab06ebd88a1c28134d31f036eb4a6",
+        "after": "b8b09b60b3241db670db5b50ceea26b58d7f18518da71abcf428389d24dae97a",
+        "old_bytes": 275043,
+        "new_bytes": 275269
+      },
+      "saul/fr/index.html": {
+        "before": "72e433ad35003f2cee518040cbf32862c4f9b4bd8976372a363c1d7120964067",
+        "after": "b23929330c3f6ad4260d156ddbb79f7bdcf19b1d51ee551ace0b915274b0bcc4",
+        "old_bytes": 274976,
+        "new_bytes": 275202,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"b2bbca4291f98c535be22f753766d3c563b8b3a9cd3ae6283896f0b385ca80cd\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"f1d7b36701bfaa6f2b13dbadd653c03077e71bc50262fd90c4b977ed77203aae\">"
+      },
+      "saul/zh-hant/index.html": {
+        "before": "6a78462dc5708cd9bd005fe45c56e0f4ecda058e28d488a3dd313c302afb352d",
+        "after": "d2faa33adacf042b398f8ec29dc9f3b531cb4c0f959d6949fb1c6508ddce4302",
+        "old_bytes": 274910,
+        "new_bytes": 275136,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"b2bbca4291f98c535be22f753766d3c563b8b3a9cd3ae6283896f0b385ca80cd\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"f1d7b36701bfaa6f2b13dbadd653c03077e71bc50262fd90c4b977ed77203aae\">"
+      },
+      "saul/zh-hans/index.html": {
+        "before": "6703167444b112a3a88bd4fa131e8068092a211cd5055b7aced20e7cd75d180c",
+        "after": "614c479e96d43e275c12b5b7dca8e90adde606362f93ecddd1ed767f04a8ac8f",
+        "old_bytes": 274911,
+        "new_bytes": 275137,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"b2bbca4291f98c535be22f753766d3c563b8b3a9cd3ae6283896f0b385ca80cd\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"f1d7b36701bfaa6f2b13dbadd653c03077e71bc50262fd90c4b977ed77203aae\">"
+      },
+      "saul/fa/index.html": {
+        "before": "c6caf04d50adcf9af3a31163e9c8f3d1c1a76adad17ee0e2ef0701e531e478f4",
+        "after": "7c302435a72e3acb7b2605b6576e5654d7dbffe294d94bdc1998069b8adde40c",
+        "old_bytes": 275000,
+        "new_bytes": 275226,
+        "meta_before": "<meta name=\"translation-source-sha256\" content=\"b2bbca4291f98c535be22f753766d3c563b8b3a9cd3ae6283896f0b385ca80cd\">",
+        "meta_after": "<meta name=\"translation-source-sha256\" content=\"f1d7b36701bfaa6f2b13dbadd653c03077e71bc50262fd90c4b977ed77203aae\">"
+      }
+    }
+  },
+  "governance": {
+    "native": {
+      "before": "0395e4b6394c3796f666902185e704e5ac5b740beb53af70a2744ac938786a78",
+      "after": "3e98b7c4744bf05ef51fbb2739c96b9efac4f4f0a3000612ff3c180ca8b0747b",
+      "old_bytes": 16450,
+      "new_bytes": 16450,
+      "source_before": "c5b33823033a9e2a7ef6ae6383a3e31d682dadfd26944a771fa79b49f5d434dd",
+      "source_after": "5968fcce99ec469fe9109715dc70d62cba2f222c2a0dc680ed961f668772f3ec",
+      "routes": [
+        "/saul/fr/",
+        "/saul/zh-hant/",
+        "/saul/zh-hans/",
+        "/saul/fa/"
+      ]
+    },
+    "authoring": {
+      "before": "36e3e451385be3433d12375954460eadb7af5d975866d6cf6fd3bfeb48e086a7",
+      "after": "b1071a47fd7078fcdbaa14632ba74124d70d6b1566884a186a110e5b44c6d180",
+      "old_bytes": 16450,
+      "new_bytes": 16450,
+      "source_before": "b2bbca4291f98c535be22f753766d3c563b8b3a9cd3ae6283896f0b385ca80cd",
+      "source_after": "f1d7b36701bfaa6f2b13dbadd653c03077e71bc50262fd90c4b977ed77203aae",
+      "routes": [
+        "/saul/fr/",
+        "/saul/zh-hant/",
+        "/saul/zh-hans/",
+        "/saul/fa/"
+      ]
+    }
+  },
+  "archive_pdf": {
+    "path": "saul/downloads/saul-karim-nassau-complete-career-archive-cv.pdf",
+    "sha256": "c5b59f6687c038e6d7337caa19ba428e671f5420d5a0aec685ab0ba96e21ffe3"
+  }
+}

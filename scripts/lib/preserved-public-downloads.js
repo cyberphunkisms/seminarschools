@@ -34,4 +34,19 @@ function verifyPreservedDownloads(root, publicRoot, records = loadPreservedDownl
   }
   return failures;
 }
-module.exports = {loadPreservedDownloads, verifyPreservedDownloads};
+// The prebuilt predecessor verifier intentionally retains the historical
+// contract before the later withdrawal stage. Final public verifiers must
+// instead use the latest exact-byte withdrawal ledger.
+function loadActivePreservedDownloads(root) {
+  const {loadWithdrawnPublicRoutes, activePreservedDownloads} = require('./withdrawn-public-routes.cjs');
+  return activePreservedDownloads(loadPreservedDownloads(root), loadWithdrawnPublicRoutes(root));
+}
+function verifyActivePreservedDownloads(root, publicRoot) {
+  const {loadWithdrawnPublicRoutes} = require('./withdrawn-public-routes.cjs');
+  const failures = verifyPreservedDownloads(root, publicRoot, loadActivePreservedDownloads(root));
+  for (const {route} of loadWithdrawnPublicRoutes(root).values()) {
+    if (fs.existsSync(path.join(publicRoot,route))) failures.push('Withdrawn answer route remains published: ' + route);
+  }
+  return failures;
+}
+module.exports = {loadPreservedDownloads, loadActivePreservedDownloads, verifyPreservedDownloads, verifyActivePreservedDownloads};

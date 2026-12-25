@@ -289,7 +289,7 @@ for proposed in records:
   original=proposed["id"]; proposed["id"]=old["id"]
   if original != old["id"]:
    legacy_reconciled.append({"existing_id":old["id"],"provisional_id":original,"title":proposed["title"],"date":proposed["date"]})
-manual_path.write_text(json.dumps(manual_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+manual_path.write_text(json.dumps(manual_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8", newline="")
 
 # Unique final IDs are a release requirement.
 ids=[r["id"] for r in records]
@@ -307,11 +307,11 @@ meta.update({
  "qualified_records":len([r for r in records if r.get("confirmation_status")!="confirmed"]),
 })
 manual_doc[CONFIG["metadata_key"]]=meta
-manual_path.write_text(json.dumps(manual_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+manual_path.write_text(json.dumps(manual_doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8", newline="")
 # Add reconciliation evidence to the ledger produced by apply_import.
 ledger_path=ROOT/"data"/CONFIG["research_filename"]
 ledger=json.loads(ledger_path.read_text(encoding="utf-8")); ledger["legacy_reconciliation"]=legacy_reconciled
-ledger_path.write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+ledger_path.write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+"\n",encoding="utf-8", newline="")
 research_copy=ROOT/"data"/"research"/CONFIG["research_dirname"]/"research-ledger.json"
-research_copy.write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+research_copy.write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+"\n",encoding="utf-8", newline="")
 print(json.dumps({**result,**{k:meta[k] for k in ["legacy_records_reconciled","parent_records","child_occurrences","confirmed_records","qualified_records"]}},indent=2))

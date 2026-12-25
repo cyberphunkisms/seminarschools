@@ -1,0 +1,3 @@
+# Reviewed PDF transport parts are exact binary bytes.
+*.pdf.part* binary
+*.qr-proof.json.gz binary

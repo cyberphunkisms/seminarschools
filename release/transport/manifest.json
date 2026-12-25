@@ -1,0 +1,70 @@
+{
+  "schema": "seminar-schools-exact-release-transport-v1",
+  "part_limit": 10485760,
+  "files": [
+    {
+      "path": "release/annotation-notebook/Quest-Worksheets-grade4.tail",
+      "bytes": 41538762,
+      "sha256": "95832f1dac8af81dbb45eb866dab0d9a97e2071502596a28f2f51b15ef24aacf",
+      "git_blob_sha1": "1c4b96d5242ec0f4c86d61b2974b90374973559e",
+      "parts": [
+        {
+          "path": "release/transport/Quest-Worksheets-grade4.tail.part001",
+          "bytes": 10485760,
+          "sha256": "198b655b118a0bab6ac9843d64529ddd9c652d0cb26f3a834ab4a0b389e35f4a"
+        },
+        {
+          "path": "release/transport/Quest-Worksheets-grade4.tail.part002",
+          "bytes": 10485760,
+          "sha256": "504d064f0b6c691a565952fc15243bdd4fa8b5a56ac67f738a0a76c184cece36"
+        },
+        {
+          "path": "release/transport/Quest-Worksheets-grade4.tail.part003",
+          "bytes": 10485760,
+          "sha256": "a246c836a2fbc68fb7e0648c180179fe5fca939195b072c02cdba43622402469"
+        },
+        {
+          "path": "release/transport/Quest-Worksheets-grade4.tail.part004",
+          "bytes": 10081482,
+          "sha256": "58daba37d2d8ac545bb0e15eec16251570d5542150fb67f5bc2c6713f9df5d52"
+        }
+      ]
+    },
+    {
+      "path": "release/reading-room/illustrations-assets.zip",
+      "bytes": 18325210,
+      "sha256": "56327ca1384c78bc6641ba3939b691ba0285326eb10e1b86f768e61a6b266f10",
+      "git_blob_sha1": "c9162a25ac23e80da58a810bbdeebe2f50d68d0b",
+      "parts": [
+        {
+          "path": "release/transport/illustrations-assets.zip.part001",
+          "bytes": 10485760,
+          "sha256": "fd0f5a8c2265b3e2ba578815a5127ed78ffeb5e0643c987fb64bc16d28a60d69"
+        },
+        {
+          "path": "release/transport/illustrations-assets.zip.part002",
+          "bytes": 7839450,
+          "sha256": "ea99fcea184c14ee1c9b0c44a35fbfb22c99d0406a3f3e0b7566cd7757c65b76"
+        }
+      ]
+    },
+    {
+      "path": "release/polymyth-pet-guest/guest-public-assets.zip",
+      "bytes": 18263818,
+      "sha256": "e122e3a8ccc0e03b34679ce627a16dee72b20b2f4f3c2e569cc9e220fb9589ba",
+      "git_blob_sha1": "5c26ad47fd0ee824348d346a6f18afd7297f4136",
+      "parts": [
+        {
+          "path": "release/transport/guest-public-assets.zip.part001",
+          "bytes": 10485760,
+          "sha256": "7e59c849b5f321d04fb0cdf143217850c80797d1dbb17c78f014dcb57968d485"
+        },
+        {
+          "path": "release/transport/guest-public-assets.zip.part002",
+          "bytes": 7778058,
+          "sha256": "4d681d72a970513a89e8dbe11392eeb0556bcea732fd75851c8d8abb82e60e79"
+        }
+      ]
+    }
+  ]
+}

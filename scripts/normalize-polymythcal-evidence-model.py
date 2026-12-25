@@ -90,7 +90,7 @@ def main() -> int:
             document["_total_events"] = len(events)
         target.write_text(
             json.dumps(document, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
+            encoding="utf-8", newline="",
         )
         results.append({"path": str(target.relative_to(ROOT)), "events": len(events), "changed": changed})
     print(json.dumps({"status": "pass", "targets": results}, indent=2))

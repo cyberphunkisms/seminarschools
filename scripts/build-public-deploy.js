@@ -25,7 +25,9 @@ const {
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'public');
 const {loadPreservedDownloads, verifyPreservedDownloads} = require('./lib/preserved-public-downloads');
-const PRESERVED_DOWNLOADS = loadPreservedDownloads(ROOT);
+const {loadWithdrawnPublicRoutes, activePreservedDownloads} = require('./lib/withdrawn-public-routes.cjs');
+const WITHDRAWN_ROUTES = loadWithdrawnPublicRoutes(ROOT);
+const PRESERVED_DOWNLOADS = activePreservedDownloads(loadPreservedDownloads(ROOT), WITHDRAWN_ROUTES);
 const BUILD_OUT = path.join(ROOT, '.public-build-staging');
 const PREVIOUS_OUT = path.join(ROOT, '.public-build-previous');
 const RELEASE_LOCK_TOKEN_ENV = 'SS_RELEASE_BUILD_LOCK_TOKEN';
@@ -317,6 +319,7 @@ function pruneBlockedArtifactsAfterCommit(){
     fs.unlinkSync(target);
   };
   for (const rel of BLOCKED_EXACT) if (!PRESERVED_DOWNLOADS.has(rel)) removeBlockedFile(rel);
+  for (const {route} of WITHDRAWN_ROUTES.values()) removeBlockedFile(route);
   const icsDir = path.join(OUT, 'polymythseminars', 'ics');
   if (!fs.existsSync(icsDir)) return;
   for (const entry of fs.readdirSync(icsDir, { withFileTypes: true })) {
@@ -328,7 +331,7 @@ function pruneBlockedArtifactsAfterCommit(){
 function shouldSkip(rel, name){
   rel = posix(rel);
   if (publicationPathBlocked(rel)) return true;
-  if (BLOCKED_EXACT.has(rel)) return true;
+  if (BLOCKED_EXACT.has(rel) || WITHDRAWN_ROUTES.has(rel.toLowerCase())) return true;
   if (rel.startsWith('teacherresources/') && /\.md$/i.test(name)) return true;
   if (rel === 'marginalia/posts/example-review.md') return true;
   if (name.startsWith('.DS_Store')) return true;
@@ -352,6 +355,49 @@ function copyDir(srcDir, relBase=''){
   }
 }
 acquireBuildLock();
+// A direct public-only build may run before the full source generators, e.g.
+// the legacy tracked-public CI fixture. Derive the same transfer from the
+// already-reviewed legacy projection while holding the repository writer lease.
+const { encodeBrowseTransport, decodeBrowseTransport, encodeWatchlistTransport, decodeWatchlistTransport } = require('../js/polymythcal-discovery-core');
+const legacyChronology = path.join(ROOT, 'polymythseminars', 'browse.json');
+const compactChronology = path.join(ROOT, 'polymythseminars', 'browse-compact-v2.json');
+const legacyObject = JSON.parse(fs.readFileSync(legacyChronology, 'utf8'));
+const compactBytes = Buffer.from(JSON.stringify(encodeBrowseTransport(legacyObject)) + '\n', 'utf8');
+if (JSON.stringify(decodeBrowseTransport(JSON.parse(compactBytes))) !== JSON.stringify(legacyObject)) {
+  throw new Error('PUBLIC DEPLOY BUILD FAILED — chronology transport roundtrip differs');
+}
+const transportGzipBytes = require('node:zlib').gzipSync(compactBytes, {level:9}).length;
+if (compactBytes.length > 3200000 || transportGzipBytes > 350000) {
+  throw new Error(`PUBLIC DEPLOY BUILD FAILED — chronology exceeds UX transport budget: ${compactBytes.length}/3200000 raw; ${transportGzipBytes}/350000 gzip`);
+}
+if (fs.existsSync(compactChronology)) {
+  if (!fs.readFileSync(compactChronology).equals(compactBytes)) {
+    throw new Error('PUBLIC DEPLOY BUILD FAILED — chronology transport is stale; run the source build');
+  }
+} else {
+  fs.writeFileSync(compactChronology, compactBytes, {flag: 'wx'});
+}
+const legacyMonitoring = path.join(ROOT, 'polymythseminars', 'watchlist.json');
+const compactMonitoring = path.join(ROOT, 'polymythseminars', 'watchlist-compact-v3.json');
+const legacyWatch = JSON.parse(fs.readFileSync(legacyMonitoring,'utf8'));
+const compactWatchBytes = Buffer.from(JSON.stringify(encodeWatchlistTransport(legacyWatch))+'\n','utf8');
+if(JSON.stringify(decodeWatchlistTransport(JSON.parse(compactWatchBytes)))!==JSON.stringify(legacyWatch))throw Error('PUBLIC DEPLOY BUILD FAILED — monitoring transport differs');
+if(compactWatchBytes.length>240000||require('node:zlib').gzipSync(compactWatchBytes,{level:9}).length>40000)throw Error('PUBLIC DEPLOY BUILD FAILED — monitoring exceeds transport budget');
+if(fs.existsSync(compactMonitoring)){
+ if(!fs.readFileSync(compactMonitoring).equals(compactWatchBytes))throw Error('PUBLIC DEPLOY BUILD FAILED — monitoring transport stale; run source build');
+}else fs.writeFileSync(compactMonitoring,compactWatchBytes,{flag:'wx'});
+require('node:child_process').execFileSync(process.execPath,[path.join(ROOT,'scripts/build-polymythcal-browser-assets.js')],{cwd:ROOT,stdio:'inherit'});
+// Reapply the idempotent reviewed authoring preparation before copying.
+require('./prepare-final-authoring-sources.cjs').prepareFinalAuthoringSources(ROOT);
+const releaseManifestPath = path.join(ROOT, 'RELEASE_MANIFEST.json');
+const releaseManifest = fs.existsSync(releaseManifestPath) ? JSON.parse(fs.readFileSync(releaseManifestPath, 'utf8')) : {};
+const releaseAssetIdentity = computeReleaseAssetIdentity(ROOT);
+if (!util.isDeepStrictEqual(pickReleaseAssetIdentity(releaseManifest), releaseAssetIdentity)) {
+  throw new Error(
+    'PUBLIC DEPLOY BUILD FAILED — RELEASE_MANIFEST.json asset identity is stale; '
+      + 'run node scripts/update-release-asset-identity.js after the final source generator',
+  );
+}
 prepareBuildOutput();
 for (const file of ROOT_PUBLIC_FILES) {
   const src = path.join(ROOT, file);
@@ -370,15 +416,6 @@ for (const row of PRESERVED_DOWNLOADS.values()) copyFile(path.join(ROOT, row.sou
 const preservedFailures = verifyPreservedDownloads(ROOT, BUILD_OUT, PRESERVED_DOWNLOADS);
 if (preservedFailures.length) throw Error(preservedFailures.join('\n'));
 // Release marker for humans checking a deployed build.
-const releaseManifestPath = path.join(ROOT, 'RELEASE_MANIFEST.json');
-const releaseManifest = fs.existsSync(releaseManifestPath) ? JSON.parse(fs.readFileSync(releaseManifestPath, 'utf8')) : {};
-const releaseAssetIdentity = computeReleaseAssetIdentity(ROOT);
-if (!util.isDeepStrictEqual(pickReleaseAssetIdentity(releaseManifest), releaseAssetIdentity)) {
-  throw new Error(
-    'PUBLIC DEPLOY BUILD FAILED — RELEASE_MANIFEST.json asset identity is stale; '
-      + 'run node scripts/update-release-asset-identity.js after the final source generator',
-  );
-}
 const release = {
   release_id: fs.existsSync(path.join(ROOT, 'RELEASE_ID.txt')) ? fs.readFileSync(path.join(ROOT, 'RELEASE_ID.txt'), 'utf8').trim() : 'local-dev',
   publish_dir: 'public',

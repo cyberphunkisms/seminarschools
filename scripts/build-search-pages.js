@@ -556,6 +556,7 @@ function renderResourceCatalogRoot(data) {
   }).join('');
 }
 function normalizeResourceFinderSemantics(html) {
+  html = html.replace(/<p class="finder-model">(?:Choices within one row work together\. Combining different rows narrows the list\.|Province and Program share one filter\. Select Ontario and IB to see resources tagged with either\. Add a subject, grade or format to narrow the list\.)<\/p>/, "<p class=\"finder-model\" id=\"curriculum-filter-help\">Province and Program share one filter. Select Ontario and IB Diploma to see resources tagged with either. Add a subject, grade or format to narrow the list. If you include unclassified resources, entries missing the relevant grade or curriculum information can also appear.</p>");
   html = html.replace(/<button\b[^>]*\bid=["']filter-toggle["'][^>]*>/i, tag =>
     tag.replace(/\s+aria-pressed=["'][^"']*["']/i, '')
   );
@@ -577,7 +578,8 @@ function normalizeResourceFinderSemantics(html) {
   ].forEach(([groupId, labelId, label]) => {
     const groupPattern = new RegExp(`<div\\b[^>]*\\bid=["']${groupId}["'][^>]*>`, 'i');
     const labelPattern = new RegExp(`<span\\b[^>]*\\bclass=["']chip-label["'][^>]*>${label}<\\/span>`, 'i');
-    html = html.replace(groupPattern, `<div aria-labelledby="${labelId}" class="chip-group" id="${groupId}" role="group">`);
+    const help = (groupId === "province-chips" || groupId === "program-chips") && html.includes('id="curriculum-filter-help"') ? ' aria-describedby="curriculum-filter-help"' : '';
+    html = html.replace(groupPattern, `<div aria-labelledby="${labelId}"${help} class="chip-group" id="${groupId}" role="group">`);
     html = html.replace(labelPattern, `<span class="chip-label" id="${labelId}">${label}</span>`);
   });
   return html;
@@ -822,7 +824,7 @@ function injectEventRoot(events) {
     && /<noscript>[\s\S]*RSS and calendar feeds[\s\S]*site map/i.test(html);
   const discoveryV2Shell = /\bdata-pm-app=["']discovery-v2["']/.test(html)
     && html.includes('id="pmdList"')
-    && /\/js\/polymythcal-discovery\.js/.test(html)
+    && /\/js\/polymythcal-discovery(?:\.min)?\.js(?:\?v=[^"']+)?["']/.test(html)
     && /<noscript>[\s\S]*calendar feeds[\s\S]*site map/i.test(html);
   if (clientShell || discoveryV2Shell) {
     // Remove stale legacy payloads if an older generated page was merged into the
@@ -936,15 +938,22 @@ function injectMethodologyRoot(seed) {
   if(!html.includes('.static-methodology-editions')) {
     html=html.replace('</style>', `.static-methodology-editions{margin:28px 0;padding:18px;border:1px solid var(--brd);background:var(--bg1)}.static-methodology-editions>summary{cursor:pointer;font-size:18px;color:var(--txt);font-weight:600}.static-methodology-editions[open]>summary{margin-bottom:12px}.static-methodology-editions p{color:var(--dim);max-width:70ch}.static-methodology-editions .resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.static-methodology-editions .resource-card{display:block;padding:12px;border:1px solid var(--brd);background:var(--bg2);color:var(--txt);text-decoration:none}.static-methodology-editions .resource-card:hover{border-color:var(--fire)}.static-methodology-editions .resource-card h3{margin:0 0 5px;font-size:15px}.static-methodology-editions .resource-card p{font-size:12px;margin:0}\n</style>`);
   }
-  write(rel,html);
+  write(rel,require('../release/extensions/ml-rename-links/publish.cjs').transform(rel,html));
 }
 function generateMethodologyPages(seed) {
   const by={}; for(const e of seed){(by[e.s||'unknown'] ||= []).push(e);}
   const sectionBySlug=new Map(Object.keys(by).map(section=>[slug(section),section]));
   const crossSectionAliases={};
+  const renamed=require('../release/extensions/ml-rename-links/publish.cjs');
+  renamed.history.verifyInventory(seed);
+  const stableAnchor=(entry,section,index)=>{
+    const pinned=renamed.history.knownAnchor(section,entry.t);
+    if(pinned&&entry.id&&entry.id!==pinned)throw Error('Previously published permanent ML ID changed: '+entry.t);
+    return pinned || entry.id || `${section}-${slug(entry.t)}-${hash(entry.t)}`;
+  };
   for(const [section,entries] of Object.entries(by)) {
     entries.forEach((entry,index)=>{
-      const anchor=entry.id || `${section}-${slug(entry.t)}-${hash(entry.t+'|'+index)}`;
+      const anchor=stableAnchor(entry,section,index);
       const aliases=[
         ...(entry.legacy_anchor ? [entry.legacy_anchor] : []),
         ...(Array.isArray(entry.legacy_anchors) ? entry.legacy_anchors : []),
@@ -965,7 +974,7 @@ function generateMethodologyPages(seed) {
     const route=`/polymyth/methodologylist/${slug(section)}/`; const url=routeUrl(route);
     const label=SECTION_LABELS[section]||section;
     const cards=entries.map((entry,index)=>{
-      const anchor=entry.id || `${section}-${slug(entry.t)}-${hash(entry.t+'|'+index)}`;
+      const anchor=stableAnchor(entry,section,index);
       const legacyAnchors=[
         ...(entry.legacy_anchor ? [entry.legacy_anchor] : []),
         ...(Array.isArray(entry.legacy_anchors) ? entry.legacy_anchors : []),
@@ -989,7 +998,10 @@ function generateMethodologyPages(seed) {
     }).join('\n');
     const body=`${visibleBreadcrumb(crumbs)}<p class="eyebrow">Polymyth framework</p><h1>${esc(label)}</h1><p class="lede">${esc(desc)}</p><p class="archive-route-note route-note">This page gathers the ${esc(label)} entries in one place. Each entry has a permanent link; use the complete methodologylist to search across every section.</p><p><a class="button secondary" href="/polymyth/methodologylist/">Search the complete methodologylist</a></p>${movedAliases}<div class="resource-list">${cards}</div>`;
     const schema=[{'@context':'https://schema.org','@type':'CollectionPage','@id':url+'#collection',url,name:`Polymyth Methodologylist: ${label}`,description:desc,numberOfItems:entries.length}];
-    write(sourcePathFor(route),htmlPage({title:`${label} | Polymyth Methodologylist | Seminar Schools`,description:desc,canonical:url,crumbs,body,schema,css:'/teacherresources/catalog.css?v=20260725-audit45',pageWeight:'heavy'}));
+    const rel=sourcePathFor(route),page=htmlPage({title:`${label} | Polymyth Methodologylist | Seminar Schools`,description:desc,canonical:url,crumbs,body,schema,css:'/teacherresources/catalog.css?v=20260725-audit45',pageWeight:'heavy'});
+    const finalPage=renamed.staticSections.includes(section)?renamed.transform(rel,page):page;
+    renamed.history.verifyHistoricalSection(section,finalPage);
+    write(rel,finalPage);
     routes.push({route,url});
   }
   return routes;
@@ -1021,23 +1033,36 @@ function generateSitemap(generated, previousManifest = {}) {
   ];
   const projectRoutes=require('./build-project-catalogue').sitemapRoutes();
   const grammarRoot = SITE + '/grammarlogic/';
-  const grammarIndex = JSON.parse(read('grammarlogic/pages/index.json'));
-  const grammarPages = grammarIndex.documents.flatMap(({pages}) => [
-    grammarRoot + path.posix.dirname(pages[0].html) + '/index.html',
-    ...pages.map(page => grammarRoot + page.html),
-  ]);
+  // The old document index is not an inventory of all separately published
+  // grammar games, topic pages and worksheets. Resolve actual indexable
+  // source pages and their declared self-canonical routes, excluding only
+  // deliberate noindex/redirect routes and reviewed answer withdrawals.
+  const withdrawn=require('./lib/withdrawn-public-routes.cjs').loadWithdrawnPublicRoutes(ROOT);
+  const grammarPages=require('./lib/source-html-inventory').sourceHtmlDocuments(ROOT)
+    .filter(rel=>rel.startsWith('grammarlogic/')&&!withdrawn.has(rel.toLowerCase()))
+    .flatMap(rel=>{
+      const html=read(rel), head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1]||'';
+      if (/<meta\b(?=[^>]*name=["']robots["'])(?=[^>]*content=["'][^"']*noindex)[^>]*>/i.test(head)
+          || /<meta\b[^>]*http-equiv=["']refresh["']/i.test(head)) return [];
+      const canonical=head.match(/<link\b(?=[^>]*rel=["']canonical["'])(?=[^>]*href=["']([^"']+)["'])[^>]*>/i)?.[1];
+      const expected=SITE+'/'+rel.replace(/index\.html$/,'');
+      return canonical===expected?[canonical]:[];
+    });
   const tabletDirectory=path.join(ROOT,'bookwormcard','tablet');
   const tabletRoutes=fs.existsSync(tabletDirectory)
     ? fs.readdirSync(tabletDirectory,{withFileTypes:true})
       .filter(entry=>entry.isFile()&&(entry.name==='index.html'||/^0[1-8]_[A-Za-z_]+\.html$/.test(entry.name)))
       .map(entry=>SITE+'/bookwormcard/tablet/'+(entry.name==='index.html'?'':entry.name))
     : [];
-  const keep=existingUrls.filter(u=> !u.startsWith(SITE+'/projects/') && !u.startsWith(grammarRoot+'pages/') && !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
+  const keep=existingUrls.filter(u=> !u.startsWith(SITE+'/projects/') && !u.startsWith(grammarRoot) && !retiredPrefixes.some(p=>u===p || u.startsWith(p)) && !ownedGroupPrefixes.some(p=>u===p || u.startsWith(p)) && !eventPrefixes.some(p=>u.startsWith(p)) && !ownedMethodologyPrefixes.some(p=>u===p || u.startsWith(p)));
   const bilingualEvents=generated.events.flatMap(item=>[
     item.url,
     item.url.replace('/polymythseminars/events/','/polymythseminars/fr/events/'),
   ]);
-  const all=[...new Set([...keep, SITE+'/teacherresources/', SITE+'/polymythseminars/subscribe/', ...POLYMYTHCAL_DISCOVERY_ROUTES, ...MODULE_ROUTES, ...GAME_ROUTES, ...require('../data/recovered-project-routes.json').map(route=>SITE+route), ...projectRoutes, ...grammarPages, ...tabletRoutes, ...['guide','pdf','return','workshop'].map(route=>SITE+'/bookwormcard/'+route+'/'), ...generated.resources.map(x=>x.url), ...bilingualEvents, ...generated.methodology.map(x=>x.url)])].sort((a,b)=>a.localeCompare(b));
+  const all=[...new Set([...keep, SITE+'/teacherresources/', SITE+'/polymythseminars/subscribe/', ...POLYMYTHCAL_DISCOVERY_ROUTES, ...MODULE_ROUTES, ...GAME_ROUTES, ...require('../data/recovered-project-routes.json').map(route=>SITE+route), ...projectRoutes, ...grammarPages, ...tabletRoutes, ...['guide','pdf','return','workshop'].map(route=>SITE+'/bookwormcard/'+route+'/'), ...generated.resources.map(x=>x.url), ...bilingualEvents, ...generated.methodology.map(x=>x.url)])]
+    .filter(u=>process.env.SS_RELEASE_ARTIFACT_PROFILE!=='editable-authoring'
+      || ![SITE+'/aparthistory/', SITE+'/modules/aparthistory/gallery/'].includes(u))
+    .sort((a,b)=>a.localeCompare(b));
   const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
   const contentDates=require('./sitemap-content-dates');
   const dateState=contentDates.load();

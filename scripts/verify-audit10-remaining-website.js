@@ -29,7 +29,7 @@ function walk(dir, out = []) {
   return out;
 }
 
-if (!/^\d{4}-\d{2}-\d{2}-.+/.test(read('RELEASE_ID.txt').trim())) fail.push('release id malformed');
+try{require('./lib/release-id-contract.cjs').validate(root)}catch(e){fail.push(e.message)}
 const ultimate = read('saul/index.html').includes('data-cv-ultimate="true"');
 
 for (const token of [
@@ -39,7 +39,7 @@ for (const token of [
   '<nav class="ss-col" aria-label="'
 ]) has('js/footer.js', token);
 
-const footerPages = walk(root).filter(abs => fs.readFileSync(abs, 'utf8').includes('/js/footer.js'));
+const footerPages = require('./lib/current-html-files').currentHtmlFiles(root).filter(abs => fs.readFileSync(abs, 'utf8').includes('/js/footer.js'));
 for (const abs of footerPages) {
   const html = fs.readFileSync(abs, 'utf8');
   if (!html.includes('/js/footer.js?v=20260805-predeploy-audit')) {
@@ -49,8 +49,8 @@ for (const abs of footerPages) {
 if (footerPages.length < 70) fail.push(`footer cache coverage unexpectedly low: ${footerPages.length}`);
 
 for (const token of ['white-space: nowrap', 'grid-template-columns: 24px minmax(86px, auto) minmax(0, 1fr)']) has('about/index.html', token);
-has('index.html', "id:'sabachtan'");
-has('index.html', 'data-homepage-contract="business-card-project-web-v1"');
+has('index.html', '"id":"sabachtan-seminar"');
+has('index.html', 'data-homepage-contract="branching-project-tree-v3"');
 
 if (ultimate) {
   for (const token of [

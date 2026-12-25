@@ -1,0 +1,331 @@
+{
+  "schema": "dec23-exact-authoring-asset-debt-v1",
+  "scope": "Editable authoring projection only. Earlier aggregate ceiling remains debt, not a raised budget. The exact current source/public bytes are pinned to this projection; novel work and large native downloadable content are audited separately.",
+  "unchanged_budget_sha256": "9e1fd31b6f66ac20d3a0bc19cbb1ed7f06d9829ab38b2d4bb84149a830b11f96",
+  "aggregate": {
+    "files": 14160,
+    "bytes": 720950446,
+    "tree_sha256": "15d44fbb3a89c633a634f70e621731fd1cc19db0eaa28568e9e296b7051e32e7",
+    "original_ceiling_bytes": 171000000,
+    "explicit_downloads": {
+      "count": 922,
+      "bytes": 479034655
+    },
+    "non_downloads": {
+      "count": 13238,
+      "bytes": 241915791
+    }
+  },
+  "native_after_lossless": {
+    "files": 19099,
+    "bytes": 1535237931,
+    "tree_sha256": "b968ffacb852597f88aec11fa6017e43e68c7259dda690d26927e4dfe759990d",
+    "explicit_downloads": {
+      "count": 2028,
+      "bytes": 1083888409
+    },
+    "non_downloads": {
+      "count": 17071,
+      "bytes": 451349522
+    },
+    "not_authorized_by_this_receipt": true
+  },
+  "assets": [
+    {
+      "path": "polymyth/concordance/concordance-index.json",
+      "source_bytes": 12602832,
+      "source_sha256": "ac41567ceae01764460953fbe5910854f1eb07003a49827e960ae7a35d6669e0",
+      "public_bytes": 12602832,
+      "public_sha256": "ac41567ceae01764460953fbe5910854f1eb07003a49827e960ae7a35d6669e0",
+      "native_bytes": 12702802,
+      "native_sha256": "d4ac388ef9a6f954365aef29dc35b1e2fe0e846c18f9f73162895da7301da375",
+      "original_ceiling_bytes": 11300000,
+      "known_budget_entry": true,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "polymyth/methodologylist.txt",
+      "source_bytes": 4619746,
+      "source_sha256": "a8f553cf702c3850b3d64a74c6841d7d354c597c11ccbc8e8bd2e8514d36434a",
+      "public_bytes": 4619746,
+      "public_sha256": "a8f553cf702c3850b3d64a74c6841d7d354c597c11ccbc8e8bd2e8514d36434a",
+      "native_bytes": 4619746,
+      "native_sha256": "a8f553cf702c3850b3d64a74c6841d7d354c597c11ccbc8e8bd2e8514d36434a",
+      "original_ceiling_bytes": 4230000,
+      "known_budget_entry": true,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "polymyth/methodologylist/mephistodata-rule-hardening-addendum.js",
+      "source_bytes": 279697,
+      "source_sha256": "45765022a86bbf07f6be3a0b054267bfa0881666cf50f67d8f9d10449fa80c8a",
+      "public_bytes": 279697,
+      "public_sha256": "45765022a86bbf07f6be3a0b054267bfa0881666cf50f67d8f9d10449fa80c8a",
+      "native_bytes": 279697,
+      "native_sha256": "45765022a86bbf07f6be3a0b054267bfa0881666cf50f67d8f9d10449fa80c8a",
+      "original_ceiling_bytes": 153000,
+      "known_budget_entry": true,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "js/polymythcal-discovery.js",
+      "source_bytes": 134181,
+      "source_sha256": "69d4eb45a54e94a8de00ebb67df875b739575b06d0e09bfaa6d989be32807680",
+      "public_bytes": 134181,
+      "public_sha256": "69d4eb45a54e94a8de00ebb67df875b739575b06d0e09bfaa6d989be32807680",
+      "native_bytes": 134127,
+      "native_sha256": "0ce2bbc8ac40ae60a5a988ee66a944c0d3f1117a90d283f44277f512a03d8f7f",
+      "original_ceiling_bytes": 96000,
+      "known_budget_entry": true,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "css/polymythcal-discovery.css",
+      "source_bytes": 39630,
+      "source_sha256": "135f2a28d64cc25eb30a4edadd66bbb1d0b7dca66742a76ceca75fe785b0c42d",
+      "public_bytes": 39630,
+      "public_sha256": "135f2a28d64cc25eb30a4edadd66bbb1d0b7dca66742a76ceca75fe785b0c42d",
+      "native_bytes": 39630,
+      "native_sha256": "135f2a28d64cc25eb30a4edadd66bbb1d0b7dca66742a76ceca75fe785b0c42d",
+      "original_ceiling_bytes": 24000,
+      "known_budget_entry": true,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "polymyth/archive/pre-meaninglib/year-of-the-snakes-source.pdf",
+      "source_bytes": 20840282,
+      "source_sha256": "76e24141c226f06f79c44f19fdc97ee22467ed0649b95c3761b3f670d80eea7c",
+      "public_bytes": 20840282,
+      "public_sha256": "76e24141c226f06f79c44f19fdc97ee22467ed0649b95c3761b3f670d80eea7c",
+      "native_bytes": 20840282,
+      "native_sha256": "76e24141c226f06f79c44f19fdc97ee22467ed0649b95c3761b3f670d80eea7c",
+      "original_ceiling_bytes": 19500000,
+      "known_budget_entry": true,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "polymyth/archive/pre-meaninglib/contentinternet-idiomary-source.pdf",
+      "source_bytes": 18109368,
+      "source_sha256": "fcb2586eb0c19bcf16798916b0b490e086744641c6f7ad00e6f8d5c3847253a6",
+      "public_bytes": 18109368,
+      "public_sha256": "fcb2586eb0c19bcf16798916b0b490e086744641c6f7ad00e6f8d5c3847253a6",
+      "native_bytes": 18109368,
+      "native_sha256": "fcb2586eb0c19bcf16798916b0b490e086744641c6f7ad00e6f8d5c3847253a6",
+      "original_ceiling_bytes": 16750000,
+      "known_budget_entry": true,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "polymythseminars/browse.json",
+      "source_bytes": 3404725,
+      "source_sha256": "1dd6b30de8ef840117bb485022124b0a4f225d652eb6f8de0a738aae0a61d8d6",
+      "public_bytes": 3404725,
+      "public_sha256": "1dd6b30de8ef840117bb485022124b0a4f225d652eb6f8de0a738aae0a61d8d6",
+      "native_bytes": 3198386,
+      "native_sha256": "7d2e55b32d6cd3475d94517f371cc93d99d43597437bfe8ba3d2f5a0b8f10e31",
+      "original_ceiling_bytes": 3080000,
+      "known_budget_entry": true,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "polymythseminars/watchlist.json",
+      "source_bytes": 403336,
+      "source_sha256": "067d84b1a259fea917639c2ae6fe1f6b635b4c6d1d9819f115334ce30a300f8b",
+      "public_bytes": 403336,
+      "public_sha256": "067d84b1a259fea917639c2ae6fe1f6b635b4c6d1d9819f115334ce30a300f8b",
+      "native_bytes": 404188,
+      "native_sha256": "a204c8dd7694bd537a6c0f08d57c0960ff04c66494934527e5da629543cf5f1d",
+      "original_ceiling_bytes": 220000,
+      "known_budget_entry": true,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "Archipelagos/Archipelagos_Complete_Game.pdf",
+      "source_bytes": 32392278,
+      "source_sha256": "a56f31f05c2798e285f90b49ff59fc79b70d0dd6febced80c7e999e3dcc1d7c2",
+      "public_bytes": 32392278,
+      "public_sha256": "a56f31f05c2798e285f90b49ff59fc79b70d0dd6febced80c7e999e3dcc1d7c2",
+      "native_bytes": 32392278,
+      "native_sha256": "a56f31f05c2798e285f90b49ff59fc79b70d0dd6febced80c7e999e3dcc1d7c2",
+      "original_ceiling_bytes": 3000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "bookwormcard/pdf/books/collage-map.pdf",
+      "source_bytes": 43471569,
+      "source_sha256": "e560b66324a9cb62d690ea30d097c2619e04ed77945a34243b19bb7db51b8c96",
+      "public_bytes": 43471569,
+      "public_sha256": "e560b66324a9cb62d690ea30d097c2619e04ed77945a34243b19bb7db51b8c96",
+      "native_bytes": 43632910,
+      "native_sha256": "edcca8947a2a5b9b4c1ef34ba12ea60af44d6b9b6cd9a22096173c2e7d0580a6",
+      "original_ceiling_bytes": 3000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "bookwormcard/pdf/books/diceless-character-kit.pdf",
+      "source_bytes": 7272363,
+      "source_sha256": "a53d372b84cb53a7cdb2952871eb20e9c8e8bd1a4c4168b01a254fe823635282",
+      "public_bytes": 7272363,
+      "public_sha256": "a53d372b84cb53a7cdb2952871eb20e9c8e8bd1a4c4168b01a254fe823635282",
+      "native_bytes": 7311202,
+      "native_sha256": "abb3a55e9b3f23b855aa4e53251c959cf7abbe3aff46095df4d3d8bd3cd9c96a",
+      "original_ceiling_bytes": 3000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "bookwormcard/pdf/books/first-letters-v10.pdf",
+      "source_bytes": 54205992,
+      "source_sha256": "646ed55ec32eedbbe09f85c210def2ce1feab0886da90df65132a53555b55d46",
+      "public_bytes": 54205992,
+      "public_sha256": "646ed55ec32eedbbe09f85c210def2ce1feab0886da90df65132a53555b55d46",
+      "native_bytes": 54568295,
+      "native_sha256": "3e134372ca79d14902aa96bd77d2392b579cc6f8c7e7407a490ed1afb6500660",
+      "original_ceiling_bytes": 3000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "bookwormcard/pdf/books/illustrated-character-book-v26.pdf",
+      "source_bytes": 58336173,
+      "source_sha256": "295ddb864aa8c8270b13f6156f4b44207b0c3ad5ff74b4ed92e4896b8189eb17",
+      "public_bytes": 58336173,
+      "public_sha256": "295ddb864aa8c8270b13f6156f4b44207b0c3ad5ff74b4ed92e4896b8189eb17",
+      "native_bytes": 59060613,
+      "native_sha256": "81960caa8e0964b269b0fcfb84e84ae25c71eeed0f81a6d94e1ac1fff96a00af",
+      "original_ceiling_bytes": 3000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "bookwormcard/pdf/books/kids-character-booklet.pdf",
+      "source_bytes": 7300083,
+      "source_sha256": "a21f8ea3077170ebddd668b61c1ff2960100748a8148a125cfb181db0554e63a",
+      "public_bytes": 7300083,
+      "public_sha256": "a21f8ea3077170ebddd668b61c1ff2960100748a8148a125cfb181db0554e63a",
+      "native_bytes": 7349734,
+      "native_sha256": "a3557c2049b556b6c8bfa9cd81b7bf96f21c7259a1969393e798683467d70b5c",
+      "original_ceiling_bytes": 3000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "bookwormcard/pdf/books/modular-adventure-book.pdf",
+      "source_bytes": 48401767,
+      "source_sha256": "02feec8c54d2c6971a04f5c2e1ac3ec90a6ba785632cbb521ffa8f923a2fc121",
+      "public_bytes": 48401767,
+      "public_sha256": "02feec8c54d2c6971a04f5c2e1ac3ec90a6ba785632cbb521ffa8f923a2fc121",
+      "native_bytes": 48859923,
+      "native_sha256": "c1d0c4ae30827d0c50fc14e00c8f54dbe87f7505a99524abdb5cec02501f48a5",
+      "original_ceiling_bytes": 3000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "bookwormcard/pdf/books/opening-preview.pdf",
+      "source_bytes": 13681496,
+      "source_sha256": "2ddd4b58e33dcc58ce11151ff9cba04410fa3829395e6535cee109e34c758cf5",
+      "public_bytes": 13681496,
+      "public_sha256": "2ddd4b58e33dcc58ce11151ff9cba04410fa3829395e6535cee109e34c758cf5",
+      "native_bytes": 13687228,
+      "native_sha256": "1fa33583d72acb7043dc7ec26394e453ba2650ba6ba2467f2634c7c0d75f6139",
+      "original_ceiling_bytes": 3000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "bookwormcard/tablet/Bookworm_Burrows_Pedagogical_Rubric.pdf",
+      "source_bytes": 5727086,
+      "source_sha256": "47b699b79b7604e787718228e7eb667f5253f73f36442dbf5356a5d3db4a325d",
+      "public_bytes": 5727086,
+      "public_sha256": "47b699b79b7604e787718228e7eb667f5253f73f36442dbf5356a5d3db4a325d",
+      "native_bytes": 5727086,
+      "native_sha256": "47b699b79b7604e787718228e7eb667f5253f73f36442dbf5356a5d3db4a325d",
+      "original_ceiling_bytes": 3000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "grammarlogic/catalog.json",
+      "source_bytes": 3787870,
+      "source_sha256": "044c087b4ed60189ba00b74703063309d7b72dbaf0bea93898d8c020d5d320a9",
+      "public_bytes": 3787870,
+      "public_sha256": "044c087b4ed60189ba00b74703063309d7b72dbaf0bea93898d8c020d5d320a9",
+      "native_bytes": 3787870,
+      "native_sha256": "044c087b4ed60189ba00b74703063309d7b72dbaf0bea93898d8c020d5d320a9",
+      "original_ceiling_bytes": 2000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "polymythpersonalitytest/pilot/pilot-data.js",
+      "source_bytes": 293676,
+      "source_sha256": "f2465ee58ae5e04026c24aea324baf95eb4e5102cace5b7f2806578b758b5e7e",
+      "public_bytes": 293676,
+      "public_sha256": "f2465ee58ae5e04026c24aea324baf95eb4e5102cace5b7f2806578b758b5e7e",
+      "native_bytes": 293676,
+      "native_sha256": "f2465ee58ae5e04026c24aea324baf95eb4e5102cace5b7f2806578b758b5e7e",
+      "original_ceiling_bytes": 100000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "polymythseminars/browse-compact-v2.json",
+      "source_bytes": 2201644,
+      "source_sha256": "9254c1f492a47ac297f40f23ffc8d410777d4617ec1ef11a7c18cef91a4c910f",
+      "public_bytes": 2201644,
+      "public_sha256": "9254c1f492a47ac297f40f23ffc8d410777d4617ec1ef11a7c18cef91a4c910f",
+      "native_bytes": 2231110,
+      "native_sha256": "c0bd3ff85137c46eecd0a574bea4e9ff4299cd5d119374d80cbcca191d90ee70",
+      "original_ceiling_bytes": 2000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "projects/assets/assessment/bookworm-burrows-pedagogical-rubric.pdf",
+      "source_bytes": 5727086,
+      "source_sha256": "47b699b79b7604e787718228e7eb667f5253f73f36442dbf5356a5d3db4a325d",
+      "public_bytes": 5727086,
+      "public_sha256": "e2a4d81014372b462ab46a84cb23c07d6bfb70e1ca6fbbe2e5621e5748ff9b5d",
+      "native_bytes": 5727086,
+      "native_sha256": "e2a4d81014372b462ab46a84cb23c07d6bfb70e1ca6fbbe2e5621e5748ff9b5d",
+      "original_ceiling_bytes": 3000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "two pages, text, metadata, links and 72/144dpi pixel parity independently verified"
+    },
+    {
+      "path": "projects/assets/teaching/drama-improv-ages-6-8.pdf",
+      "source_bytes": 3013927,
+      "source_sha256": "17eaf9b7f1125e1fe7d8a949258cfcbfba571d0ef67514fa08a45aee01ac1aa0",
+      "public_bytes": 3013927,
+      "public_sha256": "17eaf9b7f1125e1fe7d8a949258cfcbfba571d0ef67514fa08a45aee01ac1aa0",
+      "native_bytes": 3013927,
+      "native_sha256": "17eaf9b7f1125e1fe7d8a949258cfcbfba571d0ef67514fa08a45aee01ac1aa0",
+      "original_ceiling_bytes": 3000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    },
+    {
+      "path": "projects/assets/teaching/rikki-tikki-tavi-graphic-reading.pdf",
+      "source_bytes": 3351077,
+      "source_sha256": "697902a02189071f1c7d7d02f9a68cfd3ab6128bdd41186b8a69013d3d0c6225",
+      "public_bytes": 3351077,
+      "public_sha256": "697902a02189071f1c7d7d02f9a68cfd3ab6128bdd41186b8a69013d3d0c6225",
+      "native_bytes": 3351077,
+      "native_sha256": "697902a02189071f1c7d7d02f9a68cfd3ab6128bdd41186b8a69013d3d0c6225",
+      "original_ceiling_bytes": 3000000,
+      "known_budget_entry": false,
+      "source_public_evidence": "exact bytes"
+    }
+  ],
+  "exact_successor": {
+    "previous_public_tree_sha256": "b9e4ef92d9d0f7f0ead8d0c9aa15d2db964ab695f4165fe04675e0c735814af5",
+    "only_changed_path": "polymythpersonalitytest/pilot/index.html",
+    "added_bytes": 236,
+    "before_sha256": "7500dfe1639790d4305837fe56939f78a02170d8523fdf6c124999ee3b22a6c9",
+    "after_sha256": "6b31a41ff6b4b527df38b0b212949f1a1dc7477be6922249ea83c77308b35e09",
+    "purpose": "Accessible no-JavaScript static heading and original film-case route, with semantic word-break preventing narrow display overflow; creator and interactive scoring untouched"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "preserved-dec23-page-size-debt-v1",
+  "source": "Exact source already assembled and independently verified in the December 23 native release replay and GitHub PR #19; do not delete methodology content to satisfy a historical ceiling. This is disclosed single-page debt, not a budget increase or permission for growth.",
+  "verified_preview_commit": "9bd19123023d321ac7de7a0608d5c1a73963620a",
+  "unchanged_budget_sha256": "8b64cc45ec6fdfb629392feb623564901fc2cbb609ee7ce023dbcd397eed8560",
+  "pages": [
+    {
+      "path": "polymyth/methodologylist/index.html",
+      "original_ceiling_bytes": 4250000,
+      "bytes": 4526149,
+      "gzip_bytes": 1395848,
+      "sha256": "c592430e1da64b7bfa5f4d01c8d010c2c44a8416fb58cbd25b93d3701cd7baf1",
+      "native_preview_public_sha256": "6f34f86625f2ad4a2ee698568575ed46ebb1c3195d4a1cb665dfa2c3b95239db"
+    }
+  ]
+}

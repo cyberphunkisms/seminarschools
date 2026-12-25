@@ -1,0 +1,143 @@
+{
+  "assets": [
+    {
+      "path": "public/modules/universe.css",
+      "before": "c24b9ded925365fd1fc1af0413537ac7332617c59298ceb09d9ca0d195797b97",
+      "after": "59644bde21d9c0cf19f034f2e7064a9cff5561804973bcdad65d28d402289436",
+      "old": "url('/bb/play/modules/assets/bb-crossings/rainbowship.png')",
+      "new": "url('/modules/assets/bb-crossings/rainbowship.png')",
+      "href": "universe.css",
+      "version": "59644bde21d9"
+    },
+    {
+      "path": "public/modules/assets/ss-bb-language-v15.css",
+      "before": "0ae4b77c64b942a2178caa0ce1c83ddae92973aaae17fe127fc97f267e9dadcb",
+      "after": "dfca9e8aa6b5eabc383a2b554f80dd827808adad7d4d46326d266b557712949b",
+      "old": "html body:not([data-bb-original]) > :not(#bb-language),",
+      "new": "html body:not([data-bb-original]) > :not(#bb-language):not(#indraLayer),",
+      "href": "/modules/assets/ss-bb-language-v15.css",
+      "version": "dfca9e8aa6b5"
+    }
+  ],
+  "pages": [
+    {
+      "path": "public/modules/index.html",
+      "before": "2fd2be64e9710a57948efdec28f567b405f9238b3e94b3dd12da3787aaec0581",
+      "after": "4cc60cdf409e51c06a5b7b9a3dd62457b56b247949ae4a257d9370f382912b9d",
+      "old": "href=\"universe.css\"",
+      "new": "href=\"universe.css?v=59644bde21d9\""
+    },
+    {
+      "path": "public/modules/273/index.html",
+      "before": "4952692cbc570e8084758efd392d4f6b77e3355cddbee25762517783a43404b7",
+      "after": "56788541f30a189aebc067710cc13532651ec9b0ba970479e2e323df66f467a7",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/272/index.html",
+      "before": "70a858dcff3dcabbe3302a51d65983a419bfbc87290d749eaa3dceb69e67e751",
+      "after": "ae0e9c5b817a5bc831e863e45d9c2c7c7d2a3285f916b9b823fa2c15b1546aa4",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/239/index.html",
+      "before": "ee236ae81cae665a6598620f105f18f2ac7bb0c8e46db7163c0b334e9fda68aa",
+      "after": "e128f7f1d600becbcd33a44de4eeef884241f3330245de86fc245a629e31d6ec",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/262/index.html",
+      "before": "4c0c2aaacccf2c40e03c77c62d0a12f71facb73b327a1616dc0f099eb5a1baa5",
+      "after": "e0830bec3cb5d93268dca62913c67418160c124d667225d1e3544aff8090865f",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/269/index.html",
+      "before": "6db99b7491ea43512246216ccd4352445243c4477e492c1d7c2fd0e18deaad3d",
+      "after": "be1fd8c3d923a028c7040064cbd03b9d790a2b7f42831a788e3e75dd0741f909",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/270/index.html",
+      "before": "2a80f9d03af0c8e6aad39354fc82a338f1c5e9de708c478e799a0331281835b3",
+      "after": "d00dbaab474fd209e5ac5538194e33b302b10454cb4acc71efbec927f8d715c9",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/261/index.html",
+      "before": "3616c19dc899411b4181ad20e8dfbd2ceecaddf29d2caf764db76fc46eb883f0",
+      "after": "37ab5d3b7cb4241f44360f87f921c4d58fe9d79c413ae0595ecaa4d0c8754bec",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/271/index.html",
+      "before": "2c9850ef3360967e771939b62b290ca93c9f0481706494e76d66032d8ff00b1b",
+      "after": "914d8edbd146f6ac1195308d49a0d506bee1bb787ab1cd95c2a26de436ded8d1",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/esl/ismo-shit/index.html",
+      "before": "70a6ac3e553afe79aee42a49f5c269d15a2d1dc4d73715f895e678a52c01d76c",
+      "after": "4833357332d9d0f06b32106c42c3e359e3c5825e9f4ce4e7b40b151ec41c508a",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/esl/ismo-know/index.html",
+      "before": "e4ed6d458fd18ca10ea1ba71a4104196d713de58daf97c42e427427a3c8f9f20",
+      "after": "6bca901bed4bccff3b77b4a14843c32fa91b519d6aa7f1bd61d1b948ab932b72",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/esl/ismo-ass/index.html",
+      "before": "2dc3a63c15d8f3dc2fbbb64eca2676d74280f83a6ce3576fdd517063fe8e4b9b",
+      "after": "5214184a9542b4fcf1ebc87757815de6c5d33cd212e007b634d500f61e3d5345",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/esl/ismo-down/index.html",
+      "before": "e09b7d279865d7d265c84e73d038a85a30fd1d9af5559dd39db24a70351d292a",
+      "after": "5545f1426282538ff88f56892e3c75e7fbeed2686abe4ebb3db6b9d76c2d4143",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/esl/ismo-list/index.html",
+      "before": "35bcf2e3564d90c0c1c39714c23a5c87a94a803eb0224a58328083906b0cb8a2",
+      "after": "d27749be588f868d0720ce734432e15d604a839da2077d13677d32c47bd22842",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/esl/ismo-care/index.html",
+      "before": "3bad4a5878127ad7815436ce9f35b121583190b11a94fc92aaf39356e9073d47",
+      "after": "7fd09e10e6720afdc4245e0983afc7817975afb927f50c76f38ba48fd30aa252",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/esl/ismo-spot/index.html",
+      "before": "8ffb42c0859639ffb302ccda5f07deb80da0e7372b14335c96357f62d0078c23",
+      "after": "e3d401987b2cd0574e7abe73ddbb2dab3cd0da9810a201e984a70fac97bfc6df",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    },
+    {
+      "path": "public/modules/esl/ismo-licking/index.html",
+      "before": "021e1d535d7a233258b8c9bdfef0a547937db740440ad9c71534e4b497401475",
+      "after": "5da7c6cf7545874d6d9ff2a35fcf5efb144780e6f4b9428f04b8392cced9bf3e",
+      "old": "href=\"/modules/assets/ss-bb-language-v15.css\"",
+      "new": "href=\"/modules/assets/ss-bb-language-v15.css?v=dfca9e8aa6b5\""
+    }
+  ]
+}

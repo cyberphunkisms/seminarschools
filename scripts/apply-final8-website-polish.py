@@ -330,7 +330,7 @@ def route_bridge_html(label: str, slug: str, color: str) -> str:
     return f'''<section class="cv-route-bridge" aria-labelledby="routeArchiveTitle" style="--bridge-focus:{color}">
       <div class="cv-route-bridge__geometry" aria-hidden="true"><svg viewBox="0 0 620 430" role="presentation"><circle cx="380" cy="215" r="172"/><circle cx="380" cy="215" r="104"/><circle cx="380" cy="215" r="38"/><circle cx="252" cy="112" r="31"/><circle cx="492" cy="118" r="31"/><circle cx="506" cy="310" r="31"/><path d="M34 333 C168 333 190 102 326 153 S485 366 604 225"/></svg></div>
       <div class="cv-route-bridge__grid">
-        <div><span class="cv-route-bridge__eyebrow">Complete career archive</span><h2 id="routeArchiveTitle">Explore the full work record</h2><p class="cv-route-bridge__copy">Open the main CV to view the map, timeline, every focus area, and additive role combinations.</p><div class="cv-route-bridge__actions"><a href="/saul/?focus={slug}#careerArchive">Open full CV</a><a href="/saul/?focus={slug}#places">View places behind the work</a></div></div>
+        <div><span class="cv-route-bridge__eyebrow">Complete career archive</span><h2 id="routeArchiveTitle">Explore the full work record</h2><p class="cv-route-bridge__copy">Open the main CV to view the map, timeline, every focus area, and additive role combinations.</p><div class="cv-route-bridge__actions"><a href="/saul/?focus={slug}#careerArchive">Open full CV</a><a href="/saul/?focus={slug}#places">View map</a></div></div>
         <aside class="cv-route-bridge__current" aria-label="Current focused view"><span>Current view</span><strong>{label}</strong><p>This focused route stays shareable while the main archive preserves the wider record.</p></aside>
       </div>
     </section>'''
@@ -366,7 +366,7 @@ def enhanced_map_html(iframe) -> str:
     return f'''<section aria-labelledby="cvMapTitle" class="cv-map-section cv-map-section--enhanced" id="places">
       <div class="cv-map-orbit" aria-hidden="true"></div>
       <div class="cv-map-shell">
-        <div class="section-intro"><div><span class="archive-eyebrow" data-profile="mapEyebrow">Work, study, and travel</span><h2 data-profile="mapTitle" id="cvMapTitle">Places behind the work</h2></div><p data-profile="mapText">Locations connected to paid work, teaching, community programs, service, study, travel, and independent projects.</p></div>
+        <div class="section-intro"><div><span class="archive-eyebrow" data-profile="mapEyebrow">Map</span><h2 data-profile="mapTitle" id="cvMapTitle">Work, study and travel</h2></div><p data-profile="mapText">Locations connected to paid work, teaching, community programs, service, study, travel, and independent projects.</p></div>
         <div class="cv-map-grid">
           <div class="cv-map-stage" data-cv-map-stage><p class="cv-map-loading" role="status">Interactive map loading</p><div class="cv-map-embed"><iframe data-cv-map-frame height="480" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{src}" title="Saul Karim Nassau work, study, service, and travel map" width="640"></iframe></div><noscript><p><a href="{viewer}" target="_blank" rel="noopener noreferrer">Open the full map</a></p></noscript></div>
           <aside class="cv-map-companion" aria-label="Map legend and connected archive views"><span class="cv-map-companion__eyebrow">Location threads</span><h3>Follow the work across places</h3><p>Use the map for geography, then open the connected archive view for the work behind each thread.</p>
@@ -775,7 +775,7 @@ const main=read('saul/index.html'),css=read('saul/assets/saul-cv-spectrum-2026.c
 if((home.match(/fonts\.googleapis\.com\/css2/g)||[]).length!==1)fail.push('main homepage must load exactly one Google Fonts css2 bundle');
 need(home,'.ss-fz button{width:44px;height:44px;','main homepage type-size controls are below 44px');
 const data=JSON.parse(read('data/saul-cv-canonical-2026.json'));
-for(const slug of Object.keys(data.modules)){const x=read(`saul/cv/${slug}/index.html`);['cv-route-bridge','Explore the full work record','View places behind the work','data-cv-print-template'].forEach(t=>need(x,t,`${slug} missing ${t}`));if(x.includes('Same visual system'))fail.push(`${slug} retains old bottom block`)}
+for(const slug of Object.keys(data.modules)){const x=read(`saul/cv/${slug}/index.html`);['cv-route-bridge','Explore the full work record','View map','data-cv-print-template'].forEach(t=>need(x,t,`${slug} missing ${t}`));if(x.includes('Same visual system'))fail.push(`${slug} retains old bottom block`)}
 const hospitality=read('saul/hospitality/index.html');need(hospitality,'cv-route-bridge','hospitality missing archive bridge');
 // Inspect literal markup only; href="#" inside JavaScript template strings is an in-app control implementation, not a static anchor.
 function walk(dir,out=[]){for(const ent of fs.readdirSync(dir,{withFileTypes:true})){if(ent.name==='public'||ent.name==='.git'||ent.name==='node_modules')continue;const p=path.join(dir,ent.name);if(ent.isDirectory())walk(p,out);else if(ent.name.endsWith('.html'))out.push(p)}return out}

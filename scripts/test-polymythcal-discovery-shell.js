@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const {hasAliasedClass, aliases} = require('./lib/polymythcal-compact-css.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const assetVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'RELEASE_MANIFEST.json'), 'utf8')).polymythcal_discovery_asset_version;
@@ -27,13 +28,18 @@ function read(relative) {
   return fs.readFileSync(path.join(ROOT, relative), 'utf8');
 }
 
+const secondaryAlias=aliases.get('pmd-more');
+assert(hasAliasedClass(`<details class="pmd-more ${secondaryAlias}">`, 'details','pmd-more'));
+assert(!hasAliasedClass('<details class="pmd-more">', 'details','pmd-more'));
+assert(!hasAliasedClass(`<details class="pmd-more-extra ${secondaryAlias}">`, 'details','pmd-more'));
+assert(!hasAliasedClass(`<span class="pmd-more ${secondaryAlias}">`, 'details','pmd-more'));
 for (const [relative, route, language, kind] of surfaces) {
   const html = read(relative);
   assert.match(html, /data-pm-app="discovery-v2"/, `${relative} mounts Discovery v2`);
   assert.doesNotMatch(html, /polymythcal-revamp\.(?:js|css)/, `${relative} has no legacy assets`);
-  assert.ok(html.includes(`/css/polymythcal-discovery.css?v=${assetVersion}`));
+  assert.ok(html.includes(`/css/polymythcal-discovery.min.css?v=${assetVersion}`));
   const coreAt = html.indexOf(`/js/polymythcal-discovery-core.js?v=${assetVersion}`);
-  const runtimeAt = html.indexOf(`/js/polymythcal-discovery.js?v=${assetVersion}`);
+  const runtimeAt = html.indexOf(`/js/polymythcal-discovery.min.js?v=${assetVersion}`);
   const policyAt = html.indexOf(`/js/polymythcal-policy.js?v=${assetVersion}`);
   assert.ok(policyAt >= 0 && coreAt > policyAt && runtimeAt > coreAt, `${relative} loads core before runtime`);
   assert.match(html, new RegExp(`<html lang="${language}"`));
@@ -61,7 +67,7 @@ for (const [relative, route, language, kind] of surfaces) {
   assert.match(html, new RegExp(`<button[^>]*id="pmdFiltersToggle"[^>]*aria-expanded="false"[^>]*aria-controls="${drawerId}"`), `${relative} exposes the collapsed filters through a labelled button`);
   assert.match(html, new RegExp(`<details[^>]*id="${drawerId}"[^>]*hidden>`), `${relative} starts with one collapsed filter drawer`);
   assert.equal((html.match(/id="pmdSearch"/g) || []).length, 1, `${relative} has one search input`);
-  assert.match(html, /<details class="pmd-more">/, `${relative} keeps the secondary-tools menu`);
+  assert(hasAliasedClass(html, "details", "pmd-more"), `${relative} keeps the secondary-tools menu and its CSS alias`);
   for (const id of ['pmdPersonalTools','pmdShare','pmdLanguageLink']) assert.match(html, new RegExp(`id="${id}"`), `${relative} retains ${id}`);
   if (kind === 'focused') {
     const alternate = language === 'fr-CA' ? route.replace(/fr\/$/,'') : route + 'fr/';

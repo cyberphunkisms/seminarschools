@@ -28,6 +28,9 @@ const {
   parentId
 } = require('./lib/polymythcal-discovery-model');
 
+const {encodeBrowseTransport, decodeBrowseTransport, encodeWatchlistTransport, decodeWatchlistTransport} = require('../js/polymythcal-discovery-core');
+const COMPACT_BROWSER_RELATIVE = 'polymythseminars/browse-compact-v2.json';
+const COMPACT_WATCHLIST_RELATIVE = 'polymythseminars/watchlist-compact-v3.json';
 const ROOT = path.resolve(__dirname, '..');
 const CANONICAL_PATH = path.join(ROOT, 'data', 'polymyth-seminar-events.json');
 const RELEASE_MANIFEST_PATH = path.join(ROOT, 'RELEASE_MANIFEST.json');
@@ -161,8 +164,14 @@ function buildReport(canonicalBytes, payloads, outputBytes) {
     generated_at: payloads.browse._generated_at,
     schema: payloads.browse._schema,
     canonical_path: 'data/polymyth-seminar-events.json',
-    browser_path: 'polymythseminars/browse.json',
+    browser_path: COMPACT_BROWSER_RELATIVE,
+    legacy_browser_path: 'polymythseminars/browse.json',
+    legacy_browser_sha256: sha256(outputBytes.legacyBrowser),
     watchlist_path: 'polymythseminars/watchlist.json',
+    watchlist_transport_path: COMPACT_WATCHLIST_RELATIVE,
+    watchlist_transport_sha256: sha256(outputBytes.monitoringTransport),
+    watchlist_transport_raw_bytes: outputBytes.monitoringTransport.length,
+    watchlist_transport_gzip_bytes: gzipSize(outputBytes.monitoringTransport),
     research_path: 'polymythseminars/research.json',
     publication_surfaces_path: 'data/polymythcal-publication-surfaces.json',
     canonical_count: payloads.browse._canonical_count,
@@ -232,22 +241,26 @@ function main() {
   const payloads = buildDiscoveryPayloads(canonical, { builtAt: discoveryBuildTimestamp });
   assertReleaseInventory(canonical, payloads);
   const effectiveBuiltAt = payloads.browse.freshness.built_at;
-  if (releaseManifest.polymythcal_discovery_built_at !== effectiveBuiltAt) {
-    releaseManifest.polymythcal_discovery_built_at = effectiveBuiltAt;
-    writeIfChanged(RELEASE_MANIFEST_PATH, `${JSON.stringify(releaseManifest, null, 2)}\n`);
-  }
-
-  const browserText = serializeBrowserPayload(payloads.browse);
+  const legacyBrowserText = serializeBrowserPayload(payloads.browse);
+  const browserText = serializeBrowserPayload(encodeBrowseTransport(payloads.browse));
+  if (serializeBrowserPayload(decodeBrowseTransport(JSON.parse(browserText))) !== legacyBrowserText) throw new Error('Lossless chronology roundtrip failed');
   const watchlistText = serializeWatchlistPayload(payloads.watchlist);
+  const watchlistTransportText = serializeWatchlistPayload(encodeWatchlistTransport(payloads.watchlist));
+  if (serializeWatchlistPayload(decodeWatchlistTransport(JSON.parse(watchlistTransportText))) !== watchlistText) throw Error('Lossless monitoring roundtrip failed');
+  if (Buffer.byteLength(watchlistTransportText)>240000||gzipSize(Buffer.from(watchlistTransportText))>40000) throw Error('Monitoring exceeds strict 240 KB raw/40 KB gzip transport budget');
   const researchText = serializeResearchPayload(payloads.research);
   const manifestText = serializeSurfaceManifest(payloads.manifest);
   const outputBytes = {
     browser: Buffer.from(browserText),
+    legacyBrowser: Buffer.from(legacyBrowserText),
     watchlist: Buffer.from(watchlistText),
+    monitoringTransport: Buffer.from(watchlistTransportText),
     research: Buffer.from(researchText),
     manifest: Buffer.from(manifestText)
   };
   const report = buildReport(canonicalBytes, payloads, outputBytes);
+  if (report.browser_raw_bytes > 3250000 || report.browser_gzip_bytes > 360000) throw new Error(`Browser chronology exceeds transport budget: ${report.browser_raw_bytes}/3250000 raw; ${report.browser_gzip_bytes}/360000 gzip`);
+  if (report.browser_raw_bytes > 3200000 || report.browser_gzip_bytes > 350000) throw new Error(`Browser chronology exceeds stricter UX budget: ${report.browser_raw_bytes}/3200000 raw; ${report.browser_gzip_bytes}/350000 gzip`);
   if (report.missing_exact_external_action_count
       || report.mismatched_external_action_count
       || report.broad_source_projection_count) {
@@ -264,9 +277,20 @@ function main() {
     );
   }
 
+  const transportVersion = '20261224-discovery-v13';
+  // Bind a distinct browser cache identity only after the payload and domain gates pass.
+  if (releaseManifest.polymythcal_discovery_built_at !== effectiveBuiltAt ||
+      releaseManifest.polymythcal_discovery_asset_version !== transportVersion) {
+    releaseManifest.polymythcal_discovery_built_at = effectiveBuiltAt;
+    releaseManifest.polymythcal_discovery_asset_version = transportVersion;
+    writeIfChanged(RELEASE_MANIFEST_PATH, `${JSON.stringify(releaseManifest, null, 2)}\n`);
+  }
+
   const changes = {
-    browse: writeIfChanged(BROWSER_PATH, browserText),
+    browse: writeIfChanged(BROWSER_PATH, legacyBrowserText),
+    compactBrowse: writeIfChanged(path.join(ROOT, COMPACT_BROWSER_RELATIVE), browserText),
     watchlist: writeIfChanged(WATCHLIST_PATH, watchlistText),
+    compactWatchlist: writeIfChanged(path.join(ROOT, COMPACT_WATCHLIST_RELATIVE), watchlistTransportText),
     research: writeIfChanged(RESEARCH_PATH, researchText),
     surfaces: writeIfChanged(SURFACE_MANIFEST_PATH, manifestText)
   };

@@ -14,7 +14,7 @@ function main(){
   const html=read(rel);const expected=events.filter(e=>matches(e,slug)&&current(e)).length;counts[slug]=expected;
   if(!html.includes(`data-pm-route="${slug}"`)) fail(`${slug}: missing unified route identity`);
   if(!html.includes(`data-pm-default-content="${defaultContent}"`)) fail(`${slug}: wrong default content mode`);
-  if(!html.includes('id="pmdList"')||!html.includes('/js/polymythcal-discovery.js')) fail(`${slug}: missing shared interactive Discovery v2 shell`);
+  if(!html.includes('id="pmdList"')||!html.includes('/js/polymythcal-discovery.min.js')) fail(`${slug}: missing shared interactive Discovery v2 shell`);
   if(/eventsContainer|quickFocusNav|watchlistPanel|calendarSearch|data-focus="deadlines"/.test(html)) fail(`${slug}: legacy calendar controls remain`);
   if(!html.includes(`https://seminarschools.com/${slug}/`)) fail(`${slug}: missing route-specific canonical/schema URL`);
   if(!html.includes('class="pmd-route-context')||!html.includes('aria-label="Focused calendar context"')||!html.includes('Browse all Polymythcal listings')) fail(`${slug}: focused-route navigation is incomplete`);

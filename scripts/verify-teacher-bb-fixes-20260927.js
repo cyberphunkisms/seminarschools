@@ -5,6 +5,11 @@
 const fs=require('fs'),path=require('path'),http=require('http');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),checks=[];
+const catalog=require('../teacherresources/resources-data.json').groups.flatMap(g=>g.categories.flatMap(c=>c.entries));
+const ids=catalog.map(e=>e.id).sort();
+function sameCatalog(actual){return actual.length===ids.length&&new Set(actual).size===ids.length&&actual.sort().every((id,i)=>id===ids[i]);}
+if(new Set(ids).size!==ids.length||!Array.from({length:648},(_,i)=>'TR-'+String(i+1).padStart(4,'0')).every(id=>ids.includes(id)))throw Error('A preserved teacher-resource ID is missing or duplicated');
+async function renderedIds(page,selector){return page.locator(selector).evaluateAll(nodes=>nodes.map(e=>e.getAttribute('data-resource-id')));}
 function check(name,condition,detail){checks.push({name,passed:Boolean(condition),...(detail?{detail}: {})});if(!condition)console.error('FAIL',name,detail||'');}
 (async()=>{
  const server=http.createServer((req,res)=>{
@@ -50,7 +55,7 @@ function check(name,condition,detail){checks.push({name,passed:Boolean(condition
   await page.locator('#active-filters button').click();
   check('Last filter removal returns focus to search',await page.locator('#search').evaluate(e=>e===document.activeElement));
   await goto();await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));
-  check('Unfiltered printing includes the complete catalog',await page.locator('#result-list .entry-shell').count()===646&&await page.locator('#search-results').isVisible());
+  check('Unfiltered printing includes the complete catalog',await page.locator('#result-list .entry-shell').count()===ids.length&&sameCatalog(await renderedIds(page,'#result-list .entry[data-resource-id]'))&&await page.locator('#search-results').isVisible());
   await page.evaluate(()=>dispatchEvent(new Event('afterprint')));
   check('Printing restores the browsing view',!(await page.locator('#search-results').isVisible()));
   for(const mode of ['disabled','blocked']){
@@ -58,7 +63,7 @@ function check(name,condition,detail){checks.push({name,passed:Boolean(condition
    await fallback.route('**/*',r=>new URL(r.request().url()).origin!==origin||mode==='blocked'&&r.request().resourceType()==='script'?r.abort():r.continue());
    const p=await fallback.newPage();await p.goto(origin+'/teacherresources/',{waitUntil:'domcontentloaded'});
    check('Fallback hides inactive controls when scripts are '+mode,!(await p.locator('#search').isVisible())&&await p.locator('.finder-fallback').isVisible());
-   check('Fallback preserves all sources when scripts are '+mode,await p.locator('#catalog .entry').count()===646);
+   check('Fallback preserves all sources when scripts are '+mode,await p.locator('#catalog .entry').count()===ids.length&&sameCatalog(await renderedIds(p,'#catalog .entry[data-resource-id]')));
    await fallback.close();
   }
   await page.setViewportSize({width:375,height:850});await page.goto(origin+'/polymyth/modulecanon/thank-you-maam/');
@@ -67,9 +72,17 @@ function check(name,condition,detail){checks.push({name,passed:Boolean(condition
   check('Module contents start collapsed',await page.locator('.module-contents').getAttribute('open')===null);
   check('Module introduction has no conversation-dependent authorization claim',!(await page.locator('main').innerText()).includes('The request authorizes'));
   await page.screenshot({path:path.join(__dirname,'reports/teacher-bb-fixes-20260927-module-375.png'),animations:'disabled'});
+  // Link activation and hashchange are separate browser tasks. Await the actual
+  // destination and keyboard focus, not the completion of Playwright's click.
+  const sourceId='cc-cmp001-sp-anchor-text';
+  const sourceReady=(id)=>{const e=document.getElementById(id);return location.hash==='#'+id&&!!e&&e.open&&e.contains(document.activeElement);};
+  const sourceState=()=>page.evaluate(id=>{const e=document.getElementById(id);return {hash:location.hash,open:!!e?.open,focus:!!e?.contains(document.activeElement),active:document.activeElement?.tagName};},sourceId);
   await page.locator('.preparation-links a').first().click();
-  check('Preparation link opens its source record',await page.locator('#cc-cmp001-sp-anchor-text').evaluate(e=>e.open&&e.contains(document.activeElement)));
-  await page.reload();check('Module source fragment survives reload',await page.locator('#cc-cmp001-sp-anchor-text').evaluate(e=>e.open));
+  const sourceSettled=await page.waitForFunction(sourceReady,sourceId,{timeout:3000}).then(()=>true,()=>false);
+  check('Preparation link opens its source record',sourceSettled&&await page.evaluate(sourceReady,sourceId),await sourceState());
+  await page.reload();
+  const reloadSettled=await page.waitForFunction(id=>{const e=document.getElementById(id);return location.hash==='#'+id&&!!e&&e.open;},sourceId,{timeout:3000}).then(()=>true,()=>false);
+  check('Module source fragment survives reload',reloadSettled&&(await sourceState()).open,await sourceState());
   check('Module has no phone overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   check('No runtime errors',errors.length===0,errors);
   const report={schema:'seminar-schools-teacher-bb-fixes-v3',status:checks.every(x=>x.passed)?'passed':'failed',browser:browser.version(),checks};

@@ -1,0 +1,25 @@
+# Native Netlify release and Ubuntu browser/QR verification only.
+# CPython 3.12, Linux x86_64, binary wheels; exact successfully tested release versions.
+# Separate from cross-platform editable audit lock. No source-distribution build.
+# beautifulsoup4-4.15.0-py3-none-any.whl
+beautifulsoup4==4.15.0 --hash=sha256:d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9
+# charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+charset-normalizer==3.5.3 --hash=sha256:e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6
+# numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+numpy==2.5.5 --hash=sha256:704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507
+# pillow-12.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+pillow==12.3.0 --hash=sha256:78cb2c6865a35ab8ff8b75fd122f6033b92a62c82801110e48ddd6c936a45d91
+# pymupdf-1.28.2-cp310-abi3-manylinux_2_28_x86_64.whl
+pymupdf==1.28.2 --hash=sha256:397d6715c1f0df7548a92d0afd8ce370fc48fa47aeefac16be2bc04a16a8227f
+# pypdf-7.4.2-py3-none-any.whl
+pypdf==7.4.2 --hash=sha256:50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7
+# qrcode-8.3.1-py3-none-any.whl
+qrcode==8.3.1 --hash=sha256:2676ce398e63997f1b56398940dd7371188de4953c6443f42f4d039f17a0f905
+# reportlab-4.5.1-py3-none-any.whl
+reportlab==4.5.1 --hash=sha256:06fce8cb56c83307cfa4909cdf4e6a2ddbb44e5d6ef4d2edca896d7e9769f091
+# soupsieve-2.8.3-py3-none-any.whl
+soupsieve==2.8.3 --hash=sha256:ed64f2ba4eebeab06cc4962affce381647455978ffc1e36bb79a545b91f45a95
+# typing_extensions-4.15.0-py3-none-any.whl
+typing-extensions==4.15.0 --hash=sha256:f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548
+# zxing_cpp-3.2.2-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+zxing-cpp==3.2.2 --hash=sha256:740147d018fabcbe586a5ab12c15de705f978d9f125137c4b49666334275facb

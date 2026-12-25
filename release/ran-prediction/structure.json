@@ -1,0 +1,22 @@
+{
+  "schema": "ran-final-section-closure-v1",
+  "routes": {
+    "modules/1/index.html": {
+      "before": "9e1239db6ec2a04dda5c4844a1a491bb662e916813556684c1ad613b37892a80",
+      "after": "271bff5752fef47ef2f2477ca32ecda727e2eae6156a294f9a5822dea7125e3c",
+      "offset": 37932,
+      "insert": "</section>\n"
+    },
+    "modules/english/ran/index.html": {
+      "before": "ce2126d47c45f77adde6c675db67bb9926fc67fc109961a8d83b2d0a3c1d0f46",
+      "after": "68336a145f4b4b54fa7853ecd569e53e703291c5fb0876f89d5fbf1e97c164ec",
+      "offset": 38286,
+      "insert": "</section>\n"
+    }
+  },
+  "lesson_aggregate": {
+    "count": 732,
+    "before": "366dfcae2c54416e93b83bc972c506255128edd44f4fcc7b9246cf662664a095",
+    "after": "caf72e16cf9624dc99026547d08cc7c3f98004c51b1df697999ed57042625845"
+  }
+}

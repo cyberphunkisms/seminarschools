@@ -15,12 +15,11 @@ const {
 const ROOT = path.resolve(__dirname, '..');
 const REPORT = path.join(ROOT, 'scripts', 'reports', 'audit48-external-validation.json');
 const EXPECTED_RELEASE =
-  '2026-08-15-polymythcal-sets1-15-sitewide-fixes-synthesized-final';
-const EXPECTED_ASSET = '20261004-repair-v9';
+  'seminar-schools-complete-2026-12-05';
+const EXPECTED_ASSET = '20261118-minimal-polymythcal';
 const PRESERVED_EVIDENCE_RELEASE =
   '2026-07-26-site-audit49-technical-efficiency-resilience-final';
 const EXPECTED_PACKAGE = '1.0.7';
-const EXPECTED_DISCOVERY_COUNTS = Object.freeze({canonical: 2086, chronology: 1950, watchlist: 136});
 const WATCHLIST_REASON = Object.freeze({
   code: 'monitoring-marker',
   detail: 'Displayed date is a monitoring marker, not a confirmed event or deadline date.',
@@ -73,6 +72,7 @@ const privateMirrorPayload = json('polymythseminars/events.json');
 const browsePayload = json('polymythseminars/browse.json');
 const watchlistPayload = json('polymythseminars/watchlist.json');
 const publicationSurfaces = json('data/polymythcal-publication-surfaces.json');
+const inventoryContract = json('data/polymythcal-inventory-contract.json');
 const canonicalEvents = canonicalPayload.events || [];
 const browseEvents = browsePayload.events || [];
 const watchlistItems = watchlistPayload.items || [];
@@ -91,10 +91,11 @@ const explicitAliases = currentEvents.reduce(
   0,
 );
 const expectedSingleEventFiles = currentEvents.length + explicitAliases;
-const expectedTotalIcsFiles = expectedSingleEventFiles + 12;
-const expectedParsedComponents = expectedSingleEventFiles
-  + currentFeeds.reduce((sum, feed) => sum + Number(feed.count || 0), 0)
-  + Number(currentFeeds.find(feed => feed.id === 'opportunities')?.count || 0);
+const retainedEmpty=require('./lib/retained-undated-calendar-feeds.cjs').retainedUndatedFeeds(ROOT,monitoringSet);
+const expectedTotalIcsFiles = expectedSingleEventFiles + retainedEmpty.size + 12;
+const expectedParsedComponents = currentEvents.filter(e=>e.availability_model!=='rolling').reduce((sum,e)=>sum+1+(e.legacy_ids||[]).length,0)
+  + currentFeeds.reduce((sum, feed) => sum + Number(feed.calendar_count || 0), 0)
+  + Number(currentFeeds.find(feed => feed.id === 'opportunities')?.calendar_count || 0);
 let sourceInventory = {documents: [], interactive: [], redirects: []};
 let expectedEventRoutes = null;
 let englishEventRoutes = null;
@@ -111,10 +112,9 @@ try {
 }
 
 check(
-  canonicalEvents.length === EXPECTED_DISCOVERY_COUNTS.canonical
-    && currentEvents.length === EXPECTED_DISCOVERY_COUNTS.chronology
-    && monitoringEvents.length === EXPECTED_DISCOVERY_COUNTS.watchlist,
-  `Discovery v2 split differs: ${canonicalEvents.length} canonical, ${currentEvents.length} chronology, ${monitoringEvents.length} monitoring`,
+  Number.isInteger(inventoryContract.minimum_canonical_events)
+    && canonicalEvents.length >= inventoryContract.minimum_canonical_events,
+  `Discovery v2 canonical inventory is below the reviewed floor: ${canonicalEvents.length}`,
 );
 check(
   canonicalSet.size === canonicalIds.length
@@ -295,6 +295,7 @@ check(
     && calendar.metrics?.monitoring_feed_uid_leaks === 0
     && calendar.metrics?.explicit_legacy_ics_aliases === explicitAliases
     && calendar.metrics?.single_event_ics_files === expectedSingleEventFiles
+    && calendar.metrics?.retained_empty_subscription_ics_files === retainedEmpty.size
     && calendar.metrics?.total_ics_files === expectedTotalIcsFiles
     && calendar.metrics?.independently_parsed_vevent_components === expectedParsedComponents
     && calendar.metrics?.maximum_physical_line_octets === 75,

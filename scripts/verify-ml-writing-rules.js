@@ -305,8 +305,20 @@ try {
 const mlStarUpdate = releaseManifest.ml_star_update || {};
 const writingSource = String(mlStarUpdate.writing_source || '');
 const writingSourcePath = path.join(ROOT, writingSource);
+const siteOnly=process.argv.includes('--site-only');
 if (!writingSource || !fs.existsSync(writingSourcePath)) {
-  fail('release manifest writing source is missing');
+  // The author's raw discussion scan is private source evidence; public CI
+  // can verify the active owner and its exact declared historical source
+  // binding, not pretend it read the private original. Full archive mode
+  // continues to require the exact original file.
+  const expectedSource='data/author-sources/saul-writing-rules-deep-scan-2026-08-29.md';
+  const expectedSha='13e6856182bb32642757cdfaafdc6bc7a4b92190e7a43cfe5e73c793ebc49a08';
+  if(!siteOnly||writingSource!==expectedSource||mlStarUpdate.writing_source_sha256!==expectedSha||!owner.includes(expectedSha))
+    fail('release manifest writing source is missing or its public binding differs');
+  else{
+    if(fs.existsSync(path.join(ROOT,'public',writingSource)))fail('Private raw writing source reached public');
+    console.log('Site-only: exact current owner/source hash and all writing fixtures verified; independent private-source byte verification remains an archive gate.');
+  }
 } else {
   const sourceSha = crypto.createHash('sha256').update(fs.readFileSync(writingSourcePath)).digest('hex');
   if (sourceSha !== mlStarUpdate.writing_source_sha256) {

@@ -1,0 +1,130 @@
+{
+  "schema": "dec24-v14-exact-authoring-asset-transition-v1",
+  "scope": "Exact editable authoring projection only. No native authority, no ceiling increase.",
+  "measured_source_commit": "ac55a2386dac30d575b9520b111d573186445d40",
+  "measured_source_tree": "869be9a9d7d24a80c091825b0b1336fafce29bf0",
+  "unchanged_budget_sha256": "9e1fd31b6f66ac20d3a0bc19cbb1ed7f06d9829ab38b2d4bb84149a830b11f96",
+  "prior_transition_sha256": "0f5738e06102688cee27812fdca69797e00939a57c555e47e92dc142d5eb41fb",
+  "before": {
+    "files": 14160,
+    "bytes": 721700169,
+    "tree_sha256": "b2296a567e36817480e210ce0c7af73537cc4f36797b73b060b5c16f62b2de40"
+  },
+  "aggregate": {
+    "files": 14160,
+    "bytes": 721706205,
+    "tree_sha256": "acdb8b751baba8ef32890c90c2f49065e78c2edadbe1037f4feeec84553bd778",
+    "original_ceiling_bytes": 171000000,
+    "explicit_downloads": {
+      "count": 922,
+      "bytes": 479691008
+    },
+    "non_downloads": {
+      "count": 13238,
+      "bytes": 242015197
+    }
+  },
+  "changed_paths": [
+    {
+      "path": "leizu/fa/index.html",
+      "old": {
+        "sha256": "300f155b8c4a242909c357cc378cabc1ea3835220cec2a21e843bfcf3a7cd0f9",
+        "size": 395655
+      },
+      "new": {
+        "sha256": "48acb145a84124a0933ebef4503c9a2934318aae4874a2f148ef307f65eb52b2",
+        "size": 396887
+      },
+      "source": {
+        "sha256": "55c962781008873b24a52ab6682a2542f2d216ff0e5a9e5d67bdcb98c0acf83f",
+        "size": 396332
+      }
+    },
+    {
+      "path": "leizu/fr/index.html",
+      "old": {
+        "sha256": "9da633d90961b5ccf71be74db657e0df910082bf027bacdd615083ebcdb3681f",
+        "size": 388974
+      },
+      "new": {
+        "sha256": "d2002d3080b5b335f4959da4756d1813d9f35e1fa560507cdc15ce2d9ad63ccb",
+        "size": 390213
+      },
+      "source": {
+        "sha256": "327029aaf9c9714eeb225f48560e53616a4567077959174d3e125776dff18cb1",
+        "size": 389661
+      }
+    },
+    {
+      "path": "leizu/index.html",
+      "old": {
+        "sha256": "ee85c955eaa2bd182852373592cabf513e2ad11ad8042e380a6f1a17935b47aa",
+        "size": 385677
+      },
+      "new": {
+        "sha256": "cf53c32acec31117cd709af3c1cbd9027661ab31b36f310948f79bf18a707c40",
+        "size": 386840
+      },
+      "source": {
+        "sha256": "8af9423afa916514148c1d931a7c9724b00b9eaeb592eec5b9a69aa389dba33d",
+        "size": 386278
+      }
+    },
+    {
+      "path": "leizu/zh-hans/index.html",
+      "old": {
+        "sha256": "191892fef3055d525d2710ada23df5024ed908f291827c4550183c982e2b9a0f",
+        "size": 385723
+      },
+      "new": {
+        "sha256": "51cf7066549593beeb2ba846794fe13a9eb314a893570da993d9e0f9017141ea",
+        "size": 386924
+      },
+      "source": {
+        "sha256": "8eb6f457dbd1777fe0ff68c6c828a460f6bcd6f7e3429fa0cc8901d8103dde6e",
+        "size": 386369
+      }
+    },
+    {
+      "path": "leizu/zh-hant/index.html",
+      "old": {
+        "sha256": "d2940153266c03af5733d488d0e60cd2dfd1276c64ab2d524c1367e17cd9f872",
+        "size": 385702
+      },
+      "new": {
+        "sha256": "242d5adc527a881e2350a7e301b5dee495be21d27f73b38380e836ec7a5d35f4",
+        "size": 386903
+      },
+      "source": {
+        "sha256": "4824bfc2be48a90f5e2e9bc10ebc08ae7455bbfda30ab41fe395d8c23de114c0",
+        "size": 386349
+      }
+    },
+    {
+      "path": "sitemap.xml",
+      "old": {
+        "sha256": "27545d4d295be5e80395dfcfa13fca03233067a4e94512e1e053255cd8f9785d",
+        "size": 489708
+      },
+      "new": {
+        "sha256": "1ba2b91ce24b2aa7443b9d4c141b2a128ceb860a1857443a67d8e31123fb0b04",
+        "size": 489708
+      },
+      "source": {
+        "sha256": "1ba2b91ce24b2aa7443b9d4c141b2a128ceb860a1857443a67d8e31123fb0b04",
+        "size": 489708
+      }
+    }
+  ],
+  "inverse_files": {
+    "release/leizu-scholarship-clarity/reverse.cjs": "2d9f3aef98a60887f3cbf27dba35223c6f728d5b7ba2bdec8631c770ee4ffb34",
+    "release/leizu-scholarship-clarity/contract.json": "c9d73738ec06997dbde4a9405cdaab774db59663e16abc5d1d01017a233c56b3",
+    "release/leizu-scholarship-clarity/inverse-contract.json": "1a977d7045b0741da359482d5e35c2bffc3b9adde9765a5a328ab8a5bcdbc9a2"
+  },
+  "sitemap_inverse": {
+    "route": "https://seminarschools.com/leizu/",
+    "before": "2026-12-03",
+    "after": "2026-12-23"
+  },
+  "note": "Five independently reversed approved Leizu waiver clarifications and one exact English canonical lastmod change. 14,154 unchanged paths; 922 explicit downloads 479,691,008 bytes intact. +6,036 bytes; aggregate 171,000,000 ceiling remains debt. Calendar raw and compiled asset identity unchanged from v13."
+}

@@ -10,6 +10,7 @@
  * remove shapes.
  */
 const fs = require('fs');
+const crypto = require('node:crypto');
 const path = require('path');
 const { isGeneratedDependencyDirectory } = require('./repository-walk-policy');
 const {
@@ -130,7 +131,14 @@ function geometryHideRules(css) {
   for (const match of screen.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const declarations = match[2];
     for (const selector of match[1].split(',')) {
-      const targetsGeometry = /#indraLayer\b|\.indra-field\b|\.indra-camera\b/.test(selector);
+      // The language-alternative gate hides all other direct body children.
+      // Its one exact corrected selector explicitly excludes the Indra layer;
+      // the earlier selector without that exclusion DOES match the layer even
+      // though it never names it. Reject the latter, not the repair.
+      const normalized = selector.trim().replace(/\s+/g,' ');
+      const languageGate = 'html body:not([data-bb-original]) > :not(#bb-language)';
+      if (normalized === languageGate + ':not(#indraLayer)') continue;
+      const targetsGeometry = normalized === languageGate || /#indraLayer\b|\.indra-field\b|\.indra-camera\b/.test(selector);
       if (!targetsGeometry || /\.indra-definition-bank\b/.test(selector)) continue;
       if (/(?:^|;)\s*display\s*:\s*(?:none|contents)\b/i.test(declarations)) failures.push('display');
       if (/(?:^|;)\s*visibility\s*:\s*(?:hidden|collapse)\b/i.test(declarations)) failures.push('visibility');
@@ -164,16 +172,40 @@ function geometryHideRules(css) {
   return [...new Set(failures)];
 }
 
+// Counterexamples cover both the previously invisible broad selector and
+// superficially similar rules that actually hide the canonical field.
+const languageGateProbe='html body:not([data-bb-original]) > :not(#bb-language)';
+if (!geometryHideRules(languageGateProbe+'{display:none!important}').includes('display')
+    || geometryHideRules(languageGateProbe+':not(#indraLayer){display:none!important}').length
+    || !geometryHideRules('#indraLayer{display:none!important}').includes('display')
+    || !geometryHideRules('#indraLayer:not(#other){visibility:hidden}').includes('visibility')) {
+  throw new Error('Language geometry selector guard negative controls failed');
+}
 const cssCache = new Map();
 function inspectLinkedCss(html, base, route, label, errors) {
+  const pageUrl = new URL('/'+route, 'https://seminarschools.com/');
+  const baseTags = [...html.matchAll(/<base\b[^>]*>/ig)];
+  if (baseTags.length > 1) { errors.push(`${label}:${route}: ambiguous base element`); return; }
+  let assetBase = pageUrl;
+  if (baseTags.length === 1) {
+    const href = attr(baseTags[0][0], 'href');
+    try {
+      if (!href) throw new Error('missing href');
+      assetBase = new URL(href, pageUrl);
+      if (assetBase.origin !== pageUrl.origin || assetBase.username || assetBase.password) throw new Error('external base');
+    } catch (error) { errors.push(`${label}:${route}: invalid same-origin base element`); return; }
+  }
   const hrefs = [...html.matchAll(/<link\b[^>]*\brel=["'][^"']*stylesheet[^"']*["'][^>]*\bhref=["']([^"']+)["'][^>]*>|<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\brel=["'][^"']*stylesheet[^"']*["'][^>]*>/ig)]
     .map(match => match[1] || match[2]);
   for (const href of hrefs) {
     if (/^(?:[a-z]+:)?\/\//i.test(href) || /^(?:data:|blob:)/i.test(href)) continue;
-    const clean = href.split(/[?#]/, 1)[0];
-    const file = clean.startsWith('/')
-      ? path.join(base, clean.slice(1))
-      : path.resolve(path.dirname(path.join(base, route)), clean);
+    let file;
+    try {
+      const resolved = new URL(href, assetBase);
+      if (resolved.origin !== pageUrl.origin) throw new Error('external asset');
+      file = path.resolve(base, '.'+decodeURIComponent(resolved.pathname));
+      if (!file.startsWith(path.resolve(base)+path.sep)) throw new Error('path escape');
+    } catch (error) { errors.push(`${label}:${route}: invalid local stylesheet ${href}`); continue; }
     const key = `${base}:${file}`;
     if (!cssCache.has(key)) cssCache.set(key, fs.existsSync(file) ? geometryHideRules(fs.readFileSync(file, 'utf8')) : ['missing']);
     const defects = cssCache.get(key);
@@ -271,7 +303,24 @@ function inspect(files, base, label, errors, stats) {
 
 const errors = [];
 verifyGoogleToken(errors);
+const { authoring } = require('./lib/release-artifact-profile.cjs').releaseArtifactProfile(ROOT);
 const source = require('./lib/current-html-files').currentHtmlFiles(ROOT);
+const publicRouteReceiptPath = path.join(ROOT,'release/extensions/geometry-continuity/public-route-receipt.json');
+const generatedOwners = new Map();
+// Retain all reviewed public predecessor/successor validations. The source-owner
+// evidence is checked independently in the private prepublication gate; the
+// public verifier contains only exact, reviewed public rendered route digests.
+const finalRouteFixed=authoring ? new Map() : require('../release/extensions/final-route-lineage/validate.cjs').validateFinal(ROOT);
+const layoutFixed=authoring ? new Map() : require('../release/extensions/layout-continuity/validate.cjs').validateFinal(ROOT);
+const ownerSuccessors=new Map([...finalRouteFixed,...layoutFixed]);
+const runtimeFixed=authoring ? new Map() : require('../release/extensions/runtime-fixes/publish.cjs').validateFinal(ROOT,ownerSuccessors);
+const readerWrapped=authoring ? new Map() : require('../release/extensions/reader-wrap/publish.cjs').validateFinal(ROOT,runtimeFixed,ownerSuccessors);
+
+if (!authoring) {
+  const receipt = JSON.parse(fs.readFileSync(publicRouteReceiptPath,'utf8'));
+  const { verifyReviewedPublicGeometry } = require('./lib/verify-reviewed-public-geometry.cjs');
+  for (const [route, proof] of verifyReviewedPublicGeometry(ROOT,PUBLIC,receipt,source)) generatedOwners.set(route,proof);
+}
 const deployed = walk(PUBLIC, PUBLIC_SKIP);
 const sourceStats = { pages: 0, starPages: 0, controlPages: 0, redirects: 0, noindex: 0 };
 const publicStats = { pages: 0, starPages: 0, controlPages: 0, redirects: 0, noindex: 0 };
@@ -279,8 +328,19 @@ inspect(source, ROOT, 'source', errors, sourceStats);
 inspect(deployed, PUBLIC, 'public', errors, publicStats);
 const sourceRoutes = new Set(source.map(file => rel(ROOT, file)).filter(route => route !== GOOGLE_TOKEN));
 const publicRoutes = new Set(deployed.map(file => rel(PUBLIC, file)).filter(route => route !== GOOGLE_TOKEN));
-for (const route of sourceRoutes) if (geometryExemptionForRelativeHtmlPath(CONTRACTS, route) !== CONTROL_EXEMPTION && !publicRoutes.has(route)) errors.push(`public:${route}: source route has no deploy twin`);
-for (const route of publicRoutes) if (!sourceRoutes.has(route)) errors.push(`source:${route}: public route has no source twin`);
+const withdrawnFile = path.join(ROOT,'release/december/withdraw.json');
+const reviewedWithdrawals = JSON.parse(fs.readFileSync(withdrawnFile,'utf8'));
+const withdrawnRoutes = new Set();
+if (!reviewedWithdrawals || typeof reviewedWithdrawals!=='object' || Array.isArray(reviewedWithdrawals)) throw new Error('Invalid reviewed withdrawal digest map');
+for (const name of Object.keys(reviewedWithdrawals)) {
+  if (typeof name !== 'string' || !name.startsWith('public/') || name.split('/').some(part => !part || part==='..' || part==='.') || name.includes('\\')) throw new Error('Unsafe reviewed withdrawal');
+  const rel = name.slice('public/'.length);
+  if (withdrawnRoutes.has(rel)) throw new Error('Duplicate reviewed withdrawal');
+  withdrawnRoutes.add(rel);
+  if (fs.existsSync(path.join(PUBLIC,rel))) errors.push(`public:${rel}: withdrawn answer route remains published`);
+}
+for (const route of sourceRoutes) if (geometryExemptionForRelativeHtmlPath(CONTRACTS, route) !== CONTROL_EXEMPTION && !withdrawnRoutes.has(route) && !publicRoutes.has(route)) errors.push(`public:${route}: source route has no deploy twin`);
+for (const route of publicRoutes) if (!sourceRoutes.has(route) && !generatedOwners.has(route)) errors.push(`source:${route}: public route has no source twin or verified generator owner`);
 const expectedStarPages = Number(CONTRACTS.coverage.expected_current_star_pages);
 const expectedControlPages = Number(CONTRACTS.coverage.expected_current_control_pages_source);
 const expectedPublicControls = Number(CONTRACTS.coverage.expected_current_control_pages_public);

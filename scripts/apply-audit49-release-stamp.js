@@ -95,17 +95,26 @@ for (const target of [...new Set(files)].sort()) {
     if (error?.code === 'ENOENT') continue;
     throw error;
   }
-  const staleAssets = [...previousAssets].filter(asset => before.includes(asset));
-  if (!staleAssets.length) continue;
   const relative = path.relative(ROOT, target).split(path.sep).join('/');
+  const staleAssets = [...previousAssets].filter(asset => before.includes(asset));
+  let after = staleAssets.reduce(
+    (source, asset) => source.split(asset).join(currentAsset),
+    before,
+  );
+  // Earlier public builds can carry a different valid featured-feed token
+  // than the previous manifest. Reconcile only the one actual About fetch,
+  // rather than globally replacing an unclassified old version string.
+  if (relative === 'about/index.html') {
+    const featured = /(['"])\/polymythseminars\/featured\.json\?v=([0-9]{8}-[a-z0-9-]+)\1/g;
+    const matches = [...after.matchAll(featured)];
+    if (matches.length !== 1) throw new Error('Expected exactly one versioned About featured-feed reference');
+    after = after.replace(featured, (_, quote) => quote + '/polymythseminars/featured.json?v=' + currentAsset + quote);
+  }
+  if (before === after) continue;
   if (CHECK) {
     stale.push(relative);
     continue;
   }
-  const after = staleAssets.reduce(
-    (source, asset) => source.split(asset).join(currentAsset),
-    before,
-  );
   const temporary = `${target}.audit49-tmp`;
   const priorStat = fs.statSync(target);
   fs.writeFileSync(temporary, after, {mode: priorStat.mode});

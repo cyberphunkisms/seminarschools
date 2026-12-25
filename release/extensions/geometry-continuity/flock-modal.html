@@ -1,0 +1,14 @@
+<script id="ss-geometry-modal-ownership">
+document.addEventListener('DOMContentLoaded', () => {
+  const layer=document.getElementById('indraLayer');
+  if(!layer)return;
+  const dialogs=[...document.querySelectorAll('dialog')];
+  const sync=()=> {
+    const destination=dialogs.filter(d=>d.open && d.matches(':modal')).at(-1)||document.body;
+    if(layer.parentElement!==destination)destination.append(layer);
+  };
+  const observer=new MutationObserver(sync);
+  for(const dialog of dialogs)observer.observe(dialog,{attributes:true,attributeFilter:['open']});
+  sync();
+},{once:true});
+</script>

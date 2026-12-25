@@ -10,10 +10,12 @@ const releaseId=read('RELEASE_ID.txt').trim();const release=JSON.parse(read('REL
 const sources=JSON.parse(read('scripts/sources.json'));const sourceCount=Array.isArray(sources)?sources.length:(sources.sources||[]).length;
 const hash=r=>crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT,r))).digest('hex');
 const writeIfChanged=(file,out)=>{if(!fs.existsSync(file)||fs.readFileSync(file,'utf8')!==out)fs.writeFileSync(file,out);if(fs.statSync(file).mtime<BUILD_MTIME)fs.utimesSync(file,BUILD_MTIME,BUILD_MTIME);};
-const browserPath='polymythseminars/browse.json';const browserBytes=fs.readFileSync(path.join(ROOT,browserPath));
+const legacyBrowserPath='polymythseminars/browse.json';
+const browserPath='polymythseminars/browse-compact-v2.json';const browserBytes=fs.readFileSync(path.join(ROOT,browserPath));
+const watchlistTransfer='polymythseminars/watchlist-compact-v3.json';const watchlistTransferBytes=fs.readFileSync(path.join(ROOT,watchlistTransfer));
 const watchlistPath='polymythseminars/watchlist.json';const watchlistBytes=fs.readFileSync(path.join(ROOT,watchlistPath));
 const researchPath='polymythseminars/research.json';const researchBytes=fs.readFileSync(path.join(ROOT,researchPath));
-const browseDoc=JSON.parse(browserBytes);const watchlistDoc=JSON.parse(watchlistBytes);const researchDoc=JSON.parse(researchBytes);
+const browseDoc=JSON.parse(read(legacyBrowserPath));const watchlistDoc=JSON.parse(watchlistBytes);const researchDoc=JSON.parse(researchBytes);
 const today=resolveSiteBuildDate({root:ROOT});const horizonText=dateOneYearAfter(today);
 const current=events.filter(e=>String(e.end_date||e.date||'').slice(0,10)>=today&&String(e.date||'').slice(0,10)<=horizonText).length;
 const doc={
@@ -25,11 +27,17 @@ const doc={
   polymythcal_discovery_asset_version:release.polymythcal_discovery_asset_version,
   canonical_data_sha256:hash('data/polymyth-seminar-events.json'),
   browser_payload_path:browserPath,
+  legacy_browser_payload_path:legacyBrowserPath,
+  legacy_browser_payload_sha256:hash(legacyBrowserPath),
   browser_payload_sha256:hash(browserPath),
   browser_payload_raw_bytes:browserBytes.length,
   browser_payload_gzip_bytes:zlib.gzipSync(browserBytes,{level:9}).length,
   browser_payload_minimum_gzip_reduction_percent:25,
   watchlist_payload_path:watchlistPath,
+  watchlist_transport_path:watchlistTransfer,
+  watchlist_transport_sha256:hash(watchlistTransfer),
+  watchlist_transport_raw_bytes:watchlistTransferBytes.length,
+  watchlist_transport_gzip_bytes:zlib.gzipSync(watchlistTransferBytes,{level:9}).length,
   watchlist_payload_sha256:hash(watchlistPath),
   watchlist_payload_raw_bytes:watchlistBytes.length,
   watchlist_payload_gzip_bytes:zlib.gzipSync(watchlistBytes,{level:9}).length,

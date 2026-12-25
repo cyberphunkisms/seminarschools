@@ -21,6 +21,7 @@ import sys
 import time
 import datetime
 from zoneinfo import ZoneInfo
+from lunar_presentation import display_title, history_copy
 from geometry_asset_version import geometry_asset_version, geometry_body_attributes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,19 +67,28 @@ def sha(path: Path) -> str:
 
 def write(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.exists() and path.read_text(encoding="utf-8") == content:
+    # Exact native/authoring controller hashes are based on UTF-8 bytes.
+    # Text-mode newline translation made Windows localized output differ,
+    # and read_text concealed the CRLF difference on a subsequent build.
+    rendered = content.encode("utf-8")
+    if path.exists() and path.read_bytes() == rendered:
         return
-    if not path.exists() or path.read_text(encoding="utf-8") != content:
-        prior_mtime = path.stat().st_mtime if path.exists() else None
-        path.write_text(content, encoding="utf-8")
-        # Artifact workspaces may reconcile an extracted file at process
-        # boundaries using its future release-stamp mtime. Preserve that mtime
-        # after regeneration so correct localized output cannot be replaced by
-        # the older stamped copy before public parity runs.
-        regenerated_mtime = FUTURE_OUTPUT_MTIME
-        if prior_mtime is not None and prior_mtime > time.time() + 60:
-            regenerated_mtime = max(regenerated_mtime, prior_mtime + 2)
-        os.utime(path, (regenerated_mtime, regenerated_mtime))
+    prior_mtime = path.stat().st_mtime if path.exists() else None
+    path.write_bytes(rendered)
+    # Artifact workspaces may reconcile an extracted file at process
+    # boundaries using its future release-stamp mtime. Preserve that mtime
+    # after regeneration so correct localized output cannot be replaced by
+    # the older stamped copy before public parity runs.
+    regenerated_mtime = FUTURE_OUTPUT_MTIME
+    if prior_mtime is not None and prior_mtime > time.time() + 60:
+        regenerated_mtime = max(regenerated_mtime, prior_mtime + 2)
+    os.utime(path, (regenerated_mtime, regenerated_mtime))
+
+
+
+def governance_source_path(source: Path) -> str:
+    """Repository paths are logical POSIX identifiers, even on Windows."""
+    return source.relative_to(ROOT).as_posix()
 
 
 def meta_escape(value: object) -> str:
@@ -415,10 +425,10 @@ LEIZU_SUMMARIES = {
         "fa": ("بورسیه‌های لیزو", "معافیت کامل یا جزئی برای دانش‌آموزان جدی که شهریهٔ معمول برایشان دسترس‌پذیر نیست. نامه‌ای ۲۰۰ تا ۵۰۰ کلمه‌ای دربارهٔ دانش‌آموز، وضعیت مالی، هدف تحصیل و استفاده از فرصت بفرستید. هزینه‌ای ندارد و ظرف هفت روز پاسخ داده می‌شود؛ تعهد حمایت آینده هرگز بدهی نیست."),
     },
     "donate": {
-        "fr": ("Fonds Mulberry", "Les dons financent directement les places des boursiers: 75 $ pour une séance, 480 $ pour le forfait de neuf cours de 80 minutes avec évaluation initiale, bilan écrit et un cours d’essai gratuit en plus, 900 $ pour un mois et environ 10 800 $ pour une année Forest. Environ 95 % vont aux frais de scolarité et 5 % au traitement et aux outils de base. Aucun reçu fiscal n’est émis actuellement."),
-        "zh-hant": ("桑樹基金", "捐款直接資助獎學生。75 加元資助一次個別輔導。起步方案共 480 加元，包括九堂 80 分鐘的付費課、入學評估和學生書面報告。報名前另有一堂免費試課。森林學年按月為 900 加元，十二個月共 10,800 加元。約 95% 用於教學，5% 用於付款處理與基本工具。目前不提供抵稅收據。"),
-        "zh-hans": ("桑树基金", "捐款直接资助奖学生。75 加元资助一次个别辅导。起步方案共 480 加元，包括九堂 80 分钟的付费课、入学评估和学生书面报告。报名前另有一堂免费试课。森林学年按月为 900 加元，十二个月共 10,800 加元。约 95% 用于教学，5% 用于付款处理与基本工具。目前不提供抵税收据。"),
-        "fa": ("صندوق توت", "کمک‌ها مستقیماً جای دانش‌پژوه را تأمین می‌کنند: ۷۵ دلار یک جلسه، ۴۸۰ دلار برای بستهٔ نه جلسهٔ ۸۰ دقیقه‌ای همراه با ارزیابی اولیه، گزارش کتبی دانش‌آموز و یک جلسهٔ آزمایشی رایگانِ اضافه، ۹۰۰ دلار یک ماه و حدود ۱۰٬۸۰۰ دلار یک سال Forest. حدود ۹۵٪ صرف آموزش و ۵٪ صرف پردازش و ابزارهای پایه می‌شود. فعلاً رسید مالیاتی صادر نمی‌شود."),
+        "fr": ("Fonds Mulberry", "Le Fonds Mulberry vise à faciliter l’accès des boursiers à Leizu. À titre de repères, une séance individuelle coûte 75 $ CA, le forfait de départ 480 $ CA pour neuf cours payants de 80 minutes avec une évaluation initiale et un bilan écrit, en plus d’un cours d’essai gratuit. Forest coûte 900 $ CA par mois, soit 10 800 $ CA pour douze mois. Pour soutenir le travail de Seminar Schools, utilisez Buy Me a Coffee. Pour discuter du soutien à un boursier, contactez Leizu Academy."),
+        "zh-hant": ("桑樹基金", "桑樹基金旨在協助獎學生就讀 Leizu。以下為課程費用參考：一次個別輔導 75 加元；起步方案 480 加元，包括九堂 80 分鐘的付費課、入學評估和學生書面報告，另有一堂免費試課；森林學年每月 900 加元，十二個月共 10,800 加元。若想支持 Seminar Schools 的工作，請使用 Buy Me a Coffee；若想了解如何支持獎學生，請聯絡 Leizu Academy。"),
+        "zh-hans": ("桑树基金", "桑树基金旨在协助奖学生就读 Leizu。以下为课程费用参考：一次个别辅导 75 加元；起步方案 480 加元，包括九堂 80 分钟的付费课、入学评估和学生书面报告，另有一堂免费试课；森林学年每月 900 加元，十二个月共 10,800 加元。若想支持 Seminar Schools 的工作，请使用 Buy Me a Coffee；若想了解如何支持奖学生，请联系 Leizu Academy。"),
+        "fa": ("صندوق توت", "هدف صندوق توت فراهم کردن دسترسی دانش‌پژوهان بورسیه به آکادمی لیزو است. هزینه‌های دوره برای اطلاع: هر جلسهٔ انفرادی ۷۵ دلار کانادا؛ بستهٔ آغاز ۴۸۰ دلار کانادا برای نه جلسهٔ ۸۰ دقیقه‌ای پولی، ارزیابی اولیه و گزارش کتبی دانش‌آموز، به‌علاوهٔ یک جلسهٔ آزمایشی رایگان؛ دورهٔ Forest ماهانه ۹۰۰ دلار کانادا و برای دوازده ماه ۱۰٬۸۰۰ دلار کانادا. برای حمایت از کار Seminar Schools از Buy Me a Coffee استفاده کنید. برای گفت‌وگو دربارهٔ حمایت از یک دانش‌پژوه بورسیه با آکادمی لیزو تماس بگیرید."),
     },
     "teach": {
         "fr": ("Enseigner à Leizu", "Les enseignants fixent leurs disponibilités et leur tarif dans une fourchette recommandée et reçoivent 80 % du tarif. Paiement hebdomadaire par Stripe Connect ou Interac. Leizu recherche notamment les mathématiques OSSD/IB, les sciences IB, le français, les langues et l’informatique. Envoyez votre expérience, votre matière, votre méthode et un CV ou portfolio."),
@@ -1100,7 +1110,7 @@ def event_page(
     alternate_path = f"/polymythseminars/{'' if french else 'fr/'}events/{encoded}/"
     canonical = SITE + canonical_path
     alternate = SITE + alternate_path
-    title_source = str(event.get("title") or "Untitled listing")
+    title_source = display_title(event,public_record)
     description_source = str(event.get("description") or event.get("raw_excerpt") or "")
     source_languages = event_source_languages(event)
     source_lang = (
@@ -1166,7 +1176,7 @@ def event_page(
     )
     context_html = event_context_html(event, lang) + decision_html(event, public_record, lang) + evidence_html(event, public_record, lang)
     checked = str(event.get("last_checked_at") or "").strip()[:10]
-    previous_dates = [str(value) for value in event.get("previous_dates") or [] if str(value)]
+    history = history_copy(event,lang,public_record)
     related_html = ""
     if related:
         rows = "".join(
@@ -1247,7 +1257,7 @@ def event_page(
 {f'<section class="pm-event-description"><h2>{labels["about"]}</h2>{description_notice(public_record, lang)}<p lang="{meta_escape(public_record.get('description_language') or 'und')}">{htmllib.escape(description_source)}</p></section>' if description_source else ''}
 {context_html}
 {f'<details class="pm-event-pending" data-qualification-reasons="{meta_escape(qualification_tokens)}"><summary>{labels["pending_details"]}</summary><ul>{qualification_html}</ul></details>' if qualification_html else ''}
-{f'<p class="pm-event-previous"><strong>{labels["previous"]}:</strong> {htmllib.escape(" · ".join(previous_dates))}</p>' if previous_dates else ''}
+{f'<p class="pm-event-previous"><strong>{htmllib.escape(history[0])}:</strong> {htmllib.escape(history[1])}</p>' if history else ''}
 {related_html}
 <footer class="pm-event-footer">{f'<p class="pm-event-checked"><strong>{labels["checked"]}:</strong> {htmllib.escape(checked)}</p>' if checked else ''}</footer>
 </article></main>
@@ -1606,11 +1616,11 @@ def build_polymythcal(governance: list[dict]) -> list[str]:
             localized,
             count=1,
         )
-        localized = add_governance_meta(localized, str(source.relative_to(ROOT)), source_sha, "complete-owned-interface")
+        localized = add_governance_meta(localized, governance_source_path(source), source_sha, "complete-owned-interface")
         out = ROOT / ("polymythseminars/fr/index.html" if slug == "polymythseminars" else f"{slug}/fr/index.html")
         write(out, localized)
         sitemap_urls.append(french_url)
-        governance.append({"route": french_url.removeprefix(SITE), "locale": "fr-CA", "source": str(source.relative_to(ROOT)), "source_sha256": source_sha, "status": "complete-owned-interface"})
+        governance.append({"route": french_url.removeprefix(SITE), "locale": "fr-CA", "source": governance_source_path(source), "source_sha256": source_sha, "status": "complete-owned-interface"})
 
     for kind in ("submit", "correct"):
         source = ROOT / "polymythseminars" / kind / "index.html"

@@ -160,7 +160,7 @@ for (const { rel, locale, slug } of pages) {
     'id="pmdResults"',
     'id="pmdSort"',
     '<option value="soonest">',
-    '/js/polymythcal-discovery.js',
+    '/js/polymythcal-discovery.min.js',
   ]) {
     if (!html.includes(needle)) failures.push(`${rel}: missing ${needle}`);
   }

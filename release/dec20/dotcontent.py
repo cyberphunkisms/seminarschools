@@ -172,7 +172,11 @@ def apply(root):
     edit(_GUIDE, _guide)
     for path, mode in (('teacherresources/', 'finder'), (_BOOKS, 'collection'), (_BOOKS+_NOVEL, 'detail')):
         edit(path+'index.html', lambda s: _novel(s, mode))
-    edit(_PERSONALITY+'index.html', _film)
+    from film_evidence import film_landing, film_pilot, film_index
+    edit(_PERSONALITY+'index.html', lambda s: film_landing(_film(s)))
+    js = edit(_PERSONALITY+'pilot/pilot.js', film_pilot)
+    assert js is not None, 'Missing reviewed personality pilot'
+    assert edit(_PERSONALITY+'pilot/index.html', film_index) is not None, 'Missing pilot entry page' 
     for lang in _TRIAL:
         prefix = 'leizu/' + (lang.lower()+'/' if lang != 'en' else '')
         edit(prefix+'intake/index.html', lambda s: _intake(s, lang))

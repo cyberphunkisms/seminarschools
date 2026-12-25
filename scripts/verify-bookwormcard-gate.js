@@ -21,6 +21,15 @@ for(const p of ['bookwormcard/index.html','bookwormcard/print/index.html','bookw
  const html=read(p);assert(html.includes('lang="en"'));assert(html.includes('Skip to main content'));assert(html.includes('/bookwormcard/creation.css'));assert(html.includes('/bookwormcard/pdf/'));
 }
 const html=read('bookwormcard/index.html');assert(html.includes('Choose a way to begin'));assert(html.includes('form id="character-form"'));assert(!/name="email"|name="birth-/.test(html));assert(html.includes('older-details'));assert(html.includes('Remove saved cards'));
-assert(read('bookwormcard/workshop/index.html').includes('Optional guided workshop'));
+// The owner-approved current route is Story Workshop. Prove its placement,
+// independent entry, optional prompts and feedback rather than a stale title.
+const workshopRoute=/<a\b[^>]*class="creator-route"[^>]*href="\/bookwormcard\/workshop\/"[^>]*>[\s\S]*?<h3>Story Workshop<\/h3>[\s\S]*?<\/a>/g;
+assert.equal([...html.matchAll(workshopRoute)].length,1,'Story Workshop must be a single separate creator choice');
+const workshop=read('bookwormcard/workshop/index.html');
+assert(workshop.includes('<h1 id="student-start-title">Story Workshop</h1>'));
+assert(workshop.includes('answer the story prompts you like')&&workshop.includes('You can review your card as soon as you have something to keep'),'Story Workshop prompts remain voluntary');
+assert(workshop.includes('id="start-wormcard"')&&workshop.includes('id="resume-from-file"')&&workshop.includes('Choose another creator'),'Story Workshop remains independently usable');
+assert(workshop.includes('id="enable-ai-comments" aria-pressed="false"')&&workshop.includes('Comments are off by default.'),'Optional feedback must be off on entry');
+assert(workshop.includes('/bookwormcard/workshop/print/?blank=1'),'Paper route remains accessible');
 assert(read('bookwormcard/workshop/print/index.html').includes('PLAYER NICKNAME'));
 console.log('PASS Bookwormcard: seven prompts, combinable routes, four anchors, older data round trip, selective disclosure, hostile-key rejection and neutral scoring. Browser and PDF checks run separately.');
