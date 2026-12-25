@@ -521,16 +521,19 @@ for (const [, name, job] of jobs) {
       && restore >= 0 && firstBuild >= 0
       && installs[0].index > restore && installs[0].index < firstBuild
       && (job.match(/^      SS_RELEASE_ARTIFACT_PROFILE: editable-authoring$/gm) || []).length === 1
+      && (job.match(/^      SITE_BUILD_DATE: "2026-12-23"$/gm) || []).length === 1
       && job.includes('run: node scripts/test-release-artifact-profiles.cjs'),
-    `predeploy ${name} must install locked build dependencies once and explicitly identify the editable source projection`,
+    `predeploy ${name} must install locked build dependencies once and identify the pinned Dec 23 editable source projection`,
   );
 }
 const trackedJob = jobs.find(([, name]) => name === 'tracked-public-regression')?.[2] || '';
-const trackedGenerate = trackedJob.indexOf('run: npm run build:public-deploy');
+const trackedGenerate = trackedJob.indexOf('run: npm run build\n');
 const trackedReceipt = trackedJob.indexOf('run: node scripts/run-python.js scripts/run-with-build-lock.py -- node scripts/refresh-prebuilt-inventory.cjs');
 const trackedRebuild = trackedJob.indexOf('run: npm run build\n',trackedReceipt);
-check(trackedGenerate >= 0 && trackedReceipt > trackedGenerate && trackedRebuild > trackedReceipt,
-  'Tracked-public regression must bind the generated authoring inventory before the second build');
+check(trackedGenerate >= 0 && trackedReceipt > trackedGenerate && trackedRebuild > trackedReceipt
+  && (trackedJob.match(/run:\s+npm run build\s*$/gm)||[]).length===2
+  && !trackedJob.includes('run: npm run build:public-deploy'),
+  'Tracked-public regression must build the complete editable baseline and bind its inventory before the second build');
 const fullJob=jobs.find(([,name])=>name==='full-audit')?.[2]||'';
 const mirrorRefresh='run: node scripts/run-python.js scripts/run-with-build-lock.py -- node scripts/refresh-current-meaninglib.cjs';
 check(fullJob.indexOf('run: npm run build\n')>=0 &&
@@ -540,8 +543,10 @@ check(fullJob.indexOf('run: npm run build\n')>=0 &&
 // The independent native browser assurance workflow is the production
 // gate, and it must never inherit the editable-source exception.
 const nativeAssurance = read('.github/workflows/browser-assurance.yml');
+check(!read('.github/workflows/check-polymythcal-scanner.yml').includes('SITE_BUILD_DATE'), 'Live scanner fixture workflow must not inherit the editable snapshot date');
 check(
   !nativeAssurance.includes('SS_RELEASE_ARTIFACT_PROFILE')
+    && !nativeAssurance.includes('SITE_BUILD_DATE')
     && (nativeAssurance.match(/run: python scripts\/run-native-release-build\.py/g) || []).length === 3
     && nativeAssurance.includes('--tier changed')
     && nativeAssurance.includes('--tier family')

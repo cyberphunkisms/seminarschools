@@ -24,6 +24,9 @@ jobs:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
       # This is the editable source projection, never the native host release.
       SS_RELEASE_ARTIFACT_PROFILE: editable-authoring
+      # The reviewed editable V18 inventory is a reproducible Dec 23 snapshot.
+      # The independent native host and live scanner retain their own clocks.
+      SITE_BUILD_DATE: "2026-12-23"
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -85,6 +88,9 @@ jobs:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
       # This is the editable source projection, never the native host release.
       SS_RELEASE_ARTIFACT_PROFILE: editable-authoring
+      # The reviewed editable V18 inventory is a reproducible Dec 23 snapshot.
+      # The independent native host and live scanner retain their own clocks.
+      SITE_BUILD_DATE: "2026-12-23"
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -109,8 +115,9 @@ jobs:
         run: node scripts/test-release-artifact-profiles.cjs
       - name: Install audit dependencies
         run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
-      - name: Generate public once
-        run: npm run build:public-deploy
+      - name: Generate the clean editable projection
+        # The late authoring publishers require the full generated source state.
+        run: npm run build
       - name: Record exact generated authoring inventory
         run: node scripts/run-python.js scripts/run-with-build-lock.py -- node scripts/refresh-prebuilt-inventory.cjs
       - name: Reproduce legacy repository state
@@ -129,6 +136,9 @@ jobs:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
       # This is the editable source projection, never the native host release.
       SS_RELEASE_ARTIFACT_PROFILE: editable-authoring
+      # The reviewed editable V18 inventory is a reproducible Dec 23 snapshot.
+      # The independent native host and live scanner retain their own clocks.
+      SITE_BUILD_DATE: "2026-12-23"
     steps:
       - name: Checkout
         uses: actions/checkout@v6
