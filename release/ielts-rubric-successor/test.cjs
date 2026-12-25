@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),sha=b=>require('crypto').createHash('sha256').update(b).digest('hex');
-const {authoring,native,reverse,contract:C}=require('./publish.cjs'),{verify,markup}=require('./verify-current.cjs');
+const {authoring,native,reverse,rebuiltAuthoringHtml,contract:C}=require('./publish.cjs'),{verify,markup}=require('./verify-current.cjs');
 const ROOT=path.resolve(__dirname,'../..'),scratch=fs.mkdtempSync(path.join(os.tmpdir(),'ielts-current-')),oldPDF=fs.readFileSync(path.join(ROOT,'public',C.pdf)),oldSource=fs.readFileSync(path.join(ROOT,C.route)),oldNative=fs.readFileSync(path.join(__dirname,'native-old.html'));
 assert.equal(sha(oldPDF),C.pdf_before);assert.equal(sha(oldSource),C.source_before);
 let n=0;const ck=(v,label)=>{assert(v,label);console.log('PASS',label);n++};
@@ -14,6 +14,10 @@ const at=(r,p)=>fs.readFileSync(path.join(r,p));
 try{
  const a=fixture('authoring');ck(authoring(a)===2,'authoring applies exactly two source files');ck(authoring(a,true)===0&&authoring(a)===0,'source replay idempotent');
  put(a,'public/'+C.route,at(a,C.route));put(a,'public/'+C.pdf,at(a,C.pdf));ck(verify(a,'authoring')===2,'public-only authoring check with source mirror');
+ const hydrated=fixture('rebuilt-authoring');authoring(hydrated);const approved=at(hydrated,C.route),normalized=rebuiltAuthoringHtml(approved);ck(sha(normalized)===C.source_after_rebuilt,'exact known rebuilt stylesheet order');put(hydrated,C.route,normalized);const pdf=at(hydrated,C.pdf);ck(authoring(hydrated,true)===0&&authoring(hydrated)===0,'second authoring build accepts exact rebuilt successor');ck(at(hydrated,C.route).equals(normalized)&&at(hydrated,C.pdf).equals(pdf),'rebuilt source and PDF byte-stable');
+ put(hydrated,'public/'+C.route,normalized);put(hydrated,'public/'+C.pdf,pdf);ck(verify(hydrated,'authoring')===2,'rebuilt public/source markup and PDF still verified');
+ const staleOrder=fixture('rebuilt-wrong-order');authoring(staleOrder);const wrong=Buffer.from(normalized.toString().replace('audit43-approved.css?v=20260725-audit43','audit43-approved.css?v=unknown'));put(staleOrder,C.route,wrong);assert.throws(()=>authoring(staleOrder));ck(at(staleOrder,C.route).equals(wrong),'unreviewed rebuilt source refused without writing');
+ const partialRebuild=fixture('rebuilt-mixed-pdf');put(partialRebuild,C.route,normalized);assert.throws(()=>authoring(partialRebuild));ck(at(partialRebuild,C.pdf).equals(oldPDF),'rebuilt HTML with old PDF refused');
  const b=fixture('native');ck(native(b)===3,'native applies exact two artifacts and marker');ck(native(b,true)===0&&native(b)===0,'native recheck and replay idempotent');
  const m=JSON.parse(at(b,'public/site-release.json'));ck(m.unrelated==='preserve','unrelated marker intact');
  ck(sha(reverse(C.route,at(b,'public/'+C.route).toString()))===C.native_before,'exact native HTML inverse');
