@@ -94,6 +94,35 @@ def parse_source_datetime(value, timezone_name="America/Toronto"):
     return parsed
 
 
+def expected_calendar_summary(source):
+    """Audit the published title, including the narrow UTC lunar qualification.
+
+    The original source title remains unchanged. A UTC suffix is earned only
+    by an exact, globally dated lunar instant, not by any event mentioning the
+    Moon or any local calendar date. This oracle does not call the producer.
+    """
+    title = str(source.get("title") or "Untitled listing")
+    match = re.fullmatch(r"(?:Full Moon|New Moon) — (\d{4}-\d{2}-\d{2})", title)
+    temporal = source.get("temporal") or {}
+    raw = str(temporal.get("start") or source.get("date") or "")
+    if match is None or source.get("time_precision") != "exact":
+        return title
+    if temporal:
+        if temporal.get("type") != "global-instant":
+            return title
+    elif (source.get("source_id"), source.get("record_kind"),
+          source.get("date_precision"), source.get("timezone")) != (
+              "swiss-ephemeris", "event", "exact", "America/Toronto"):
+        return title
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|\+00:00)", raw):
+        return title
+    try:
+        instant = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return title
+    return title + " (UTC)" if instant.astimezone(timezone.utc).date().isoformat() == match.group(1) else title
+
+
 def load_feed_builder():
     path = ROOT / "scripts" / "build-polymythcal-feeds.py"
     scripts_path = str(path.parent)
@@ -342,6 +371,38 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
         self.assertEqual(parsed_component_count, expected_components)
 
     def test_canonical_single_event_files_match_source_semantics(self):
+        # Exercise producer and independent oracle with true and near-miss
+        # source identities; no date or label is changed in the real ledger.
+        builder = load_feed_builder()
+        lunar = {
+            "id": "synthetic-lunar-label", "title": "Full Moon — 2027-01-22",
+            "date": "2027-01-22T05:00:00Z", "time_precision": "exact",
+            "date_precision": "exact", "timezone": "America/Toronto",
+            "source_id": "swiss-ephemeris", "record_kind": "event",
+            "confirmation_status": "confirmed",
+        }
+        for name, changes, qualifies in (
+            ("exact UTC Z", {}, True),
+            ("exact UTC explicit offset", {"date": "2027-01-22T05:00:00+00:00"}, True),
+            ("global projection", {"source_id": "alternate", "temporal": {"type": "global-instant"}}, True),
+            ("wrong title date", {"title": "Full Moon — 2027-01-23"}, False),
+            ("ordinary Moon event", {"title": "Full Moon over Toronto"}, False),
+            ("wrong source", {"source_id": "unverified"}, False),
+            ("local offset", {"date": "2027-01-22T05:00:00-05:00"}, False),
+            ("minute precision", {"date": "2027-01-22T05:00Z"}, False),
+            ("date-only", {"date": "2027-01-22", "time_precision": "date-only"}, False),
+            ("non-global projection", {"temporal": {"type": "local-date"}}, False),
+            ("incorrect record kind", {"record_kind": "series"}, False),
+            ("incorrect date precision", {"date_precision": "day"}, False),
+        ):
+            with self.subTest(lunar_title_control=name):
+                source = {**lunar, **changes}
+                expected = source["title"] + (" (UTC)" if qualifies else "")
+                self.assertEqual(expected_calendar_summary(source), expected)
+                rendered = Calendar.from_ical(builder.build_ics("Sample", "Exemple", [source]))
+                components = [item for item in rendered.walk() if item.name == "VEVENT"]
+                self.assertEqual(len(components), 1)
+                self.assertEqual(str(components[0].get("SUMMARY")), expected)
         ttc_parent = self.by_id["ttc-board-fall-2026"]
         self.assertEqual(ttc_parent.get("time_precision"), "not-applicable")
         self.assertEqual(
@@ -361,7 +422,7 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                     str(item.get("UID")),
                     f'{source.get("identity_key") or event_id}@seminarschools.com',
                 )
-                self.assertEqual(str(item.get("SUMMARY")), str(source.get("title") or "Untitled listing"))
+                self.assertEqual(str(item.get("SUMMARY")), expected_calendar_summary(source))
                 self.assertEqual(
                     str(item.get("URL")),
                     f"https://seminarschools.com/polymythseminars/events/{event_id}/",
@@ -443,6 +504,9 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
                 self.assertEqual(int(feed["count"]), len(expected))
                 self.assertEqual(int(feed["calendar_count"]), len(expected_uids))
                 self.assertEqual(actual_uids, expected_uids)
+                expected_titles = [expected_calendar_summary(event) for event in expected
+                                   if builder.event_time_lines(event)]
+                self.assertEqual([str(component.get("SUMMARY")) for component in components], expected_titles)
                 self.assertEqual(len(actual_uids), len(set(actual_uids)))
                 self.assertTrue(str(calendar.get("X-WR-CALNAME")).startswith("Polymythcal"))
                 self.assertEqual(str(calendar.get("X-WR-TIMEZONE")), "America/Toronto")
