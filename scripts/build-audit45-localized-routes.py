@@ -86,6 +86,11 @@ def write(path: Path, content: str) -> None:
 
 
 
+def governance_source_path(source: Path) -> str:
+    """Repository paths are logical POSIX identifiers, even on Windows."""
+    return source.relative_to(ROOT).as_posix()
+
+
 def meta_escape(value: object) -> str:
     return htmllib.escape(str(value or ""), quote=True)
 
@@ -1611,11 +1616,11 @@ def build_polymythcal(governance: list[dict]) -> list[str]:
             localized,
             count=1,
         )
-        localized = add_governance_meta(localized, str(source.relative_to(ROOT)), source_sha, "complete-owned-interface")
+        localized = add_governance_meta(localized, governance_source_path(source), source_sha, "complete-owned-interface")
         out = ROOT / ("polymythseminars/fr/index.html" if slug == "polymythseminars" else f"{slug}/fr/index.html")
         write(out, localized)
         sitemap_urls.append(french_url)
-        governance.append({"route": french_url.removeprefix(SITE), "locale": "fr-CA", "source": str(source.relative_to(ROOT)), "source_sha256": source_sha, "status": "complete-owned-interface"})
+        governance.append({"route": french_url.removeprefix(SITE), "locale": "fr-CA", "source": governance_source_path(source), "source_sha256": source_sha, "status": "complete-owned-interface"})
 
     for kind in ("submit", "correct"):
         source = ROOT / "polymythseminars" / kind / "index.html"

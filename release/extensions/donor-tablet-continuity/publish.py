@@ -31,6 +31,15 @@ def strict(s,row):
  n=change(s,row)
  assert SHA(n.encode())==row['after'] and change(n,row,True)==s
  return n
+def strict_source(rel,s,row):
+ h=SHA(s.encode())
+ if h in (row['before'],row['after']):return strict(s,row)
+ # This is a reviewed successor of one exact source generator, not a generic
+ # preimage exemption. Require the historical receipt and unchanged donor pair.
+ successor=C.get('source_successors',{}).get(rel)
+ assert successor and successor['historical_before']==row['before'] and successor['historical_after']==row['after'],'Unreviewed exact source preimage: '+rel
+ assert h in (successor['before'],successor['after']),'Unreviewed exact composed source preimage: '+rel
+ return strict(s,{'before':successor['before'],'after':successor['after'],'pairs':row['pairs']})
 def jdump(x):return (json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()
 def governance(old,expected_before,expected_after):
  g=json.loads(old);rows=[x for x in g['routes'] if x['source']=='leizu/donate/index.html']
@@ -52,7 +61,7 @@ def governance(old,expected_before,expected_after):
 def source_plan(root):
  rows=[]
  for rel,row in C['source'].items():
-  p=safe(root,rel);old=p.read_bytes();new=strict(old.decode(),row).encode();rows.append((p,old,new))
+  p=safe(root,rel);old=p.read_bytes();new=strict_source(rel,old.decode(),row).encode();rows.append((p,old,new))
  p=safe(root,GOV);old=p.read_bytes();rows.append((p,old,governance(old,C['english_before'],C['english_after'])))
  return rows
 def semantics(s,rel):

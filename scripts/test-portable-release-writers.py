@@ -5,7 +5,7 @@ import ast
 import importlib.util
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath, PurePosixPath
 import subprocess
 import tempfile
 import time
@@ -17,6 +17,13 @@ node = next(n for n in ast.parse(SCRIPT.read_bytes()).body if isinstance(n, ast.
 namespace = {"Path": Path, "os": os, "time": time, "FUTURE_OUTPUT_MTIME": 2051222400.0}
 exec(compile(ast.Module(body=[node], type_ignores=[]), str(SCRIPT), "exec"), namespace)
 write = namespace["write"]
+
+# Test the actual logical-path helper with Windows and POSIX path objects.
+path_node=next(n for n in ast.parse(SCRIPT.read_bytes()).body if isinstance(n,ast.FunctionDef) and n.name=="governance_source_path")
+path_namespace={"Path":Path}
+exec(compile(ast.Module(body=[path_node],type_ignores=[]),str(SCRIPT),"exec"),path_namespace)
+governance_source_path=path_namespace["governance_source_path"]
+
 n = 0
 
 def require(condition, label):
@@ -25,6 +32,12 @@ def require(condition, label):
         raise AssertionError(label)
     n += 1
     print("PASS", label)
+
+for kind, root in [(PureWindowsPath, "D:/a/seminarschools/seminarschools"),(PurePosixPath,"/site")]:
+    path_namespace["ROOT"]=kind(root)
+    require(governance_source_path(kind(root)/"polymythseminars"/"index.html")=="polymythseminars/index.html",
+            kind.__name__+" logical repository source path has POSIX separators")
+
 
 # Input is the reviewed public English source; no intake data or payment action.
 prepare = """
@@ -73,4 +86,27 @@ with tempfile.TemporaryDirectory() as d:
     require(other.read_bytes()==content.encode("utf-8"),"atomic helper emits exact Unicode bytes")
     write(target,"mixed\r\nintentional\n")
     require(target.read_bytes()==b"mixed\r\nintentional\n","writer does not silently normalize intentional input")
+# Cross-owner composition: the later portable writer is also governed by
+# the earlier donor/Tablet source contract. It must remain an exact reviewed
+# successor rather than bypassing the native owner's guard.
+donor_path=ROOT/"release"/"extensions"/"donor-tablet-continuity"/"publish.py"
+donor_spec=importlib.util.spec_from_file_location("donor_source_owner",donor_path)
+donor=importlib.util.module_from_spec(donor_spec)
+donor_spec.loader.exec_module(donor)
+rel="scripts/build-audit45-localized-routes.py"
+row=donor.C["source"][rel]
+successor=donor.C["source_successors"][rel]
+source=(ROOT/rel).read_bytes().decode("utf-8")
+require(successor["historical_before"]==row["before"] and successor["historical_after"]==row["after"],
+        "historical donor source contract remains pinned")
+require(donor.SHA(source.encode())==successor["after"] and donor.strict_source(rel,source,row)==source,
+        "portable writer is the exact composed donor-source successor")
+require(donor.SHA(donor.change(source,row,True).encode())==successor["before"],
+        "donor pair reverse recovers exact composed predecessor")
+try:
+    donor.strict_source(rel,source+"\n",row)
+except (AssertionError, ValueError):
+    require(True,"unreviewed composed source still rejected")
+else:
+    raise AssertionError("unreviewed composed source accepted")
 print("PORTABLE RELEASE WRITERS:",n,"assertions")

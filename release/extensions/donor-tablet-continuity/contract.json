@@ -398,5 +398,14 @@
     }
   },
   "english_before": "cd78f18a82fe4745516e40ee4b0daca27432e6880cf7ca5cd669288d0eb57df8",
-  "english_after": "66e71fd8760f5db55b7fcd105b9c824c43b8e719735671469ed9cd80410e90b7"
+  "english_after": "66e71fd8760f5db55b7fcd105b9c824c43b8e719735671469ed9cd80410e90b7",
+  "source_successors": {
+    "scripts/build-audit45-localized-routes.py": {
+      "historical_before": "c34662f6a0f26ac652f279e447101b871ff99032bcb2e8f88772c0cb0494a09c",
+      "historical_after": "f0c6ebe1a86fe7fd8c10b554ec40bf7026c54a1f4880a23a1acaeb4ce0cba77f",
+      "before": "c61e37a9dd351a87ca92b6b4062335a169991bd0c669ade3b205c1bd725edbe9",
+      "after": "06139682b896341f4e2d8adcc06439b8c69e10d337117bf28772b77dd58c1c26",
+      "scope": "Exact UTF-8 writer and platform-independent governance path successor; original donor source pair preserved and independently commutes with both portability repairs."
+    }
+  }
 }
