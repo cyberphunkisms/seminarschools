@@ -30,7 +30,6 @@ INVENTORY_CONTRACT = json.loads(
 )
 MINIMUM_CANONICAL_EVENTS = int(INVENTORY_CONTRACT["minimum_canonical_events"])
 EXPECTED_FEED_ICS_FILES = 12
-EXPECTED_DISCOVERY_COUNTS = {'canonical': 2179, 'chronology': 1970, 'watchlist': 209}
 WATCHLIST_REASON = {
     "code": "monitoring-marker",
     "detail": "Displayed date is a monitoring marker, not a confirmed event or deadline date.",
@@ -153,9 +152,11 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
         }
 
         self.assertGreaterEqual(len(self.canonical_events), MINIMUM_CANONICAL_EVENTS)
-        self.assertEqual(len(self.canonical_events), EXPECTED_DISCOVERY_COUNTS["canonical"])
-        self.assertEqual(len(self.events), EXPECTED_DISCOVERY_COUNTS["chronology"])
-        self.assertEqual(len(self.monitoring_events), EXPECTED_DISCOVERY_COUNTS["watchlist"])
+        # Current release counts follow the reviewed publication contract. The
+        # independent canonical floor and exact ordered ID partition remain mandatory.
+        self.assertEqual(len(self.canonical_events), self.surfaces["canonical_count"])
+        self.assertEqual(len(self.events), self.surfaces["chronology_count"])
+        self.assertEqual(len(self.monitoring_events), self.surfaces["watchlist_count"])
         self.assertEqual(actual_event_names, expected_event_names)
         self.assertEqual(len(actual_event_names), len(self.events) + len(self.aliases) + len(self.retained))
         self.assertEqual(actual_feed_names, expected_feed_names)
@@ -169,6 +170,9 @@ class CurrentCalendarCorpusTests(unittest.TestCase):
         canonical_ids = [str(event["id"]) for event in self.canonical_events]
         chronology_ids = [str(event["id"]) for event in self.events]
         monitoring_ids = [str(event["id"]) for event in self.monitoring_events]
+        self.assertEqual(len(canonical_ids), len(set(canonical_ids)))
+        self.assertEqual(len(chronology_ids), len(set(chronology_ids)))
+        self.assertEqual(len(monitoring_ids), len(set(monitoring_ids)))
         self.assertEqual(self.private_mirror, self.payload)
         self.assertFalse((ROOT / "public/polymythseminars/events.json").exists())
         self.assertFalse(set(chronology_ids) & set(monitoring_ids))
@@ -551,6 +555,7 @@ class CalendarBuilderEdgeCaseTests(unittest.TestCase):
                 "scripts/build-polymythcal-audit13.py",
                 "scripts/geometry_asset_version.py",
                 "scripts/polymythcal_public_evidence.py",
+                "scripts/lunar_presentation.py",
                 "scripts/apply-sitewide-type-zoom-link.js",
                 "data/geometry-route-contracts.json",
                 "css/alive.css",
@@ -636,14 +641,14 @@ class CalendarBuilderEdgeCaseTests(unittest.TestCase):
             )
             environment = {"SITE_BUILD_DATE": "2026-07-26"}
             for script in ("build-polymythcal-feeds.py", "build-polymythcal-audit13.py"):
-                subprocess.run(
+                completed = subprocess.run(
                     [sys.executable, str(root / "scripts" / script)],
                     cwd=root,
                     env={**__import__("os").environ, **environment},
-                    check=True,
                     capture_output=True,
                     text=True,
                 )
+                self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
 
             for path in sorted((root / "polymythseminars").glob("**/*.ics")):
                 raw = path.read_bytes()

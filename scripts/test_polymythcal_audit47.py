@@ -208,6 +208,7 @@ class LegacyIcsTests(unittest.TestCase):
                 'scripts/build-polymythcal-audit13.py',
                 'scripts/geometry_asset_version.py',
                 'scripts/polymythcal_public_evidence.py',
+                'scripts/lunar_presentation.py',
                 'scripts/apply-sitewide-type-zoom-link.js',
                 'data/geometry-route-contracts.json',
                 'css/alive.css',
@@ -269,13 +270,13 @@ class LegacyIcsTests(unittest.TestCase):
                 }),
                 encoding='utf-8',
             )
-            subprocess.run(
+            completed = subprocess.run(
                 [sys.executable, str(root / 'scripts/build-polymythcal-audit13.py')],
                 cwd=root,
-                check=True,
                 capture_output=True,
                 text=True,
             )
+            self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
             canonical = (root / 'polymythseminars/ics/canonical-event.ics').read_bytes()
             legacy = (root / 'polymythseminars/ics/old-event-id.ics').read_bytes()
             self.assertEqual(legacy, canonical)

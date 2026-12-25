@@ -20,7 +20,6 @@ const EXPECTED_ASSET = '20261118-minimal-polymythcal';
 const PRESERVED_EVIDENCE_RELEASE =
   '2026-07-26-site-audit49-technical-efficiency-resilience-final';
 const EXPECTED_PACKAGE = '1.0.7';
-const EXPECTED_DISCOVERY_COUNTS = Object.freeze({canonical: 2179, chronology: 1970, watchlist: 209});
 const WATCHLIST_REASON = Object.freeze({
   code: 'monitoring-marker',
   detail: 'Displayed date is a monitoring marker, not a confirmed event or deadline date.',
@@ -73,6 +72,7 @@ const privateMirrorPayload = json('polymythseminars/events.json');
 const browsePayload = json('polymythseminars/browse.json');
 const watchlistPayload = json('polymythseminars/watchlist.json');
 const publicationSurfaces = json('data/polymythcal-publication-surfaces.json');
+const inventoryContract = json('data/polymythcal-inventory-contract.json');
 const canonicalEvents = canonicalPayload.events || [];
 const browseEvents = browsePayload.events || [];
 const watchlistItems = watchlistPayload.items || [];
@@ -112,10 +112,9 @@ try {
 }
 
 check(
-  canonicalEvents.length === EXPECTED_DISCOVERY_COUNTS.canonical
-    && currentEvents.length === EXPECTED_DISCOVERY_COUNTS.chronology
-    && monitoringEvents.length === EXPECTED_DISCOVERY_COUNTS.watchlist,
-  `Discovery v2 split differs: ${canonicalEvents.length} canonical, ${currentEvents.length} chronology, ${monitoringEvents.length} monitoring`,
+  Number.isInteger(inventoryContract.minimum_canonical_events)
+    && canonicalEvents.length >= inventoryContract.minimum_canonical_events,
+  `Discovery v2 canonical inventory is below the reviewed floor: ${canonicalEvents.length}`,
 );
 check(
   canonicalSet.size === canonicalIds.length

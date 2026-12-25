@@ -4,17 +4,41 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'..'),PUBLIC=path.resolve(process.argv.find(x=>!x.startsWith('--')&&x!==process.argv[0]&&x!==process.argv[1])||path.join(ROOT,'public'));
-const ran=require('../release/ran-prediction/contract.json'),ielts=require('../release/ielts-rubric-successor/contract.json'),sourceList=require('../release/ielts-rubric-successor/source-index.json');
+const ran=require('../release/ran-prediction/contract.json'),ranSection=require('../release/ran-prediction/structure.cjs'),ranPublisher=require('../release/ran-prediction/publish.cjs'),ielts=require('../release/ielts-rubric-successor/contract.json'),sourceList=require('../release/ielts-rubric-successor/source-index.json');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),base=process.argv.find(x=>x.startsWith('--base-url='))?.slice(11).replace(/\/+$/,'');
 const route=rel=>'/'+rel.replace(/index\.html$/,'');
-const paths=[...Object.keys(ran.routes).map(rel=>[route(rel),ran.routes[rel].after]),[route(ielts.route),ielts.native_after]];
+// The final structure publisher adds the missing closing section to both Ran
+// routes. Verify the accepted final digest AND reverse to the original exact
+// prediction revision; a pre-closure page is no longer accepted.
+assert.deepEqual(Object.keys(ran.routes),ranSection.routes);
+const paths=[...Object.keys(ran.routes).map(rel=>{
+ const q=ranSection.contract.routes[rel];assert.equal(q.before,ran.routes[rel].after);
+ return [route(rel),q.after,rel];
+}),[route(ielts.route),ielts.native_after,null]];
+function exactRouteBytes(rel,expected,data,originalRanRel){
+ if(sha(data)!==expected)return false;
+ if(originalRanRel){
+  const previous=ranSection.reverse(originalRanRel,data);
+  assert.equal(sha(previous),ran.routes[originalRanRel].after);
+  ranPublisher.reverse(originalRanRel,previous);
+ }
+ return true;
+}
+if(process.argv.includes('--lineage-only')){
+ for(const [rel,digest,original] of paths){
+  const f=path.join(PUBLIC,rel,'index.html'),data=fs.readFileSync(f);assert(exactRouteBytes(rel,digest,data,original),rel);
+  if(original){const prior=Buffer.from(ranSection.reverse(original,data));assert(!exactRouteBytes(rel,digest,prior,original),'old pre-closure bytes must fail');}
+  const changed=Buffer.concat([data,Buffer.from(' ')]);assert(!exactRouteBytes(rel,digest,changed,original),'tampered route must fail');
+ }
+ console.log('PASS exact three final routes, two predecessor rejections and three tamper rejections');process.exit(0);
+}
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json','.pdf':'application/pdf','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const server=http.createServer((q,r)=>{let f;try{f=path.resolve(PUBLIC,'.'+decodeURIComponent(new URL(q.url,'http://localhost').pathname))}catch{r.writeHead(400);return r.end()}if(f!==PUBLIC&&!f.startsWith(PUBLIC+path.sep)){r.writeHead(403);return r.end()}if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)||!fs.statSync(f).isFile()){r.writeHead(404);return r.end()}r.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(r)});
 let n=0;const check=(ok,label)=>{assert.ok(ok,label);n++;console.log('PASS',label)};
 (async()=>{if(!base)await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=base||'http://127.0.0.1:'+server.address().port,browser=await chromium.launch({headless:true,...(process.env.SS_BROWSER_EXECUTABLE?{executablePath:process.env.SS_BROWSER_EXECUTABLE,args:['--no-sandbox','--mute-audio']}:{})});
 try{
- for(const [rel,digest] of paths){
-  const r=await fetch(origin+rel);check(r.ok&&sha(Buffer.from(await r.arrayBuffer()))===digest,'exact native HTML '+rel);
+ for(const [rel,digest,original] of paths){
+  const r=await fetch(origin+rel);check(r.ok&&exactRouteBytes(rel,digest,Buffer.from(await r.arrayBuffer()),original),'exact native HTML '+rel);
  }
  for(const [rel,q] of Object.entries(ran.pdfs)){
   const r=await fetch(origin+'/'+rel);check(r.ok&&sha(Buffer.from(await r.arrayBuffer()))===q.after,'exact Ran print '+rel);
