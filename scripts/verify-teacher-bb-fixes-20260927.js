@@ -5,6 +5,11 @@
 const fs=require('fs'),path=require('path'),http=require('http');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),checks=[];
+const catalog=require('../teacherresources/resources-data.json').groups.flatMap(g=>g.categories.flatMap(c=>c.entries));
+const ids=catalog.map(e=>e.id).sort();
+function sameCatalog(actual){return actual.length===ids.length&&new Set(actual).size===ids.length&&actual.sort().every((id,i)=>id===ids[i]);}
+if(new Set(ids).size!==ids.length||!Array.from({length:648},(_,i)=>'TR-'+String(i+1).padStart(4,'0')).every(id=>ids.includes(id)))throw Error('A preserved teacher-resource ID is missing or duplicated');
+async function renderedIds(page,selector){return page.locator(selector).evaluateAll(nodes=>nodes.map(e=>e.getAttribute('data-resource-id')));}
 function check(name,condition,detail){checks.push({name,passed:Boolean(condition),...(detail?{detail}: {})});if(!condition)console.error('FAIL',name,detail||'');}
 (async()=>{
  const server=http.createServer((req,res)=>{
@@ -50,7 +55,7 @@ function check(name,condition,detail){checks.push({name,passed:Boolean(condition
   await page.locator('#active-filters button').click();
   check('Last filter removal returns focus to search',await page.locator('#search').evaluate(e=>e===document.activeElement));
   await goto();await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));
-  check('Unfiltered printing includes the complete catalog',await page.locator('#result-list .entry-shell').count()===646&&await page.locator('#search-results').isVisible());
+  check('Unfiltered printing includes the complete catalog',await page.locator('#result-list .entry-shell').count()===ids.length&&sameCatalog(await renderedIds(page,'#result-list .entry[data-resource-id]'))&&await page.locator('#search-results').isVisible());
   await page.evaluate(()=>dispatchEvent(new Event('afterprint')));
   check('Printing restores the browsing view',!(await page.locator('#search-results').isVisible()));
   for(const mode of ['disabled','blocked']){
@@ -58,7 +63,7 @@ function check(name,condition,detail){checks.push({name,passed:Boolean(condition
    await fallback.route('**/*',r=>new URL(r.request().url()).origin!==origin||mode==='blocked'&&r.request().resourceType()==='script'?r.abort():r.continue());
    const p=await fallback.newPage();await p.goto(origin+'/teacherresources/',{waitUntil:'domcontentloaded'});
    check('Fallback hides inactive controls when scripts are '+mode,!(await p.locator('#search').isVisible())&&await p.locator('.finder-fallback').isVisible());
-   check('Fallback preserves all sources when scripts are '+mode,await p.locator('#catalog .entry').count()===646);
+   check('Fallback preserves all sources when scripts are '+mode,await p.locator('#catalog .entry').count()===ids.length&&sameCatalog(await renderedIds(p,'#catalog .entry[data-resource-id]')));
    await fallback.close();
   }
   await page.setViewportSize({width:375,height:850});await page.goto(origin+'/polymyth/modulecanon/thank-you-maam/');

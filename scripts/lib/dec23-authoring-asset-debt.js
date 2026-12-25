@@ -61,6 +61,18 @@ function scoped(){
  releaseArtifactProfile(ROOT,'editable-authoring');
  return sha(fs.readFileSync(path.join(ROOT,'scripts/reports/asset-weight-budget.json')))===receipt.unchanged_budget_sha256;
 }
+// The independently verified authoring idempotence repair changes two owner
+// programs, not their source-new.html, guide PDF, the generated page, or the
+// public tree. Accept only the original pair or the exact paired successor;
+// never accept a mixture, unknown bytes, or new asset totals.
+const IELTS_CONTRACT='release/ielts-rubric-successor/contract.json';
+const IELTS_PUBLISHER='release/ielts-rubric-successor/publish.cjs';
+const IELTS_ORIGINAL=['02153e8031ebfa09199a981cbd4e11bd8486cfe419d4d09a8f57f984b31408e4','0996413dd38e8e831322b745f1e099f715f1397a7de73c91c1ee8e0f9b3b2953'];
+const IELTS_REBUILT=['d0ed791b65038e25b82b7df1cad7a1982d0574ea2328925c964c7cab96df5847','c0dc90ca4380138fb31faabf85acc8eab7fc9350ac20342d185dff63aaf863ba'];
+function exactIeltsPayloadPair(pinnedContract,pinnedPublisher,actualContract,actualPublisher){
+ if(pinnedContract!==IELTS_ORIGINAL[0]||pinnedPublisher!==IELTS_ORIGINAL[1])return false;
+ return [IELTS_ORIGINAL,IELTS_REBUILT].some(pair=>pair[0]===actualContract&&pair[1]===actualPublisher);
+}
 // Exact two-output IELTS guide successor. Keep old profiles and receipts separate;
 // load the new receipt only for its exact tree so historical fixtures remain runnable.
 const V15_TREE='84e78ffd5c4a70fe5ec18ceb57683a35de984dc4b6b33000fe3c68c04ecb432f';
@@ -70,7 +82,9 @@ function exactV15(treeSha,bytes,count,ceiling){
   if(sha(raw15)!=='2ce7ece4da61dda50006f672c6d59ca535e154d1c6f3290376ab2bc92bcfcefa')return null;
   const v=JSON.parse(raw15),a=v.aggregate,c=v.source_contract;
   if(v.schema!=='dec24-v15-exact-authoring-asset-transition-v1'||v.prior_transition_sha256!==sha(v14raw)||v.unchanged_budget_sha256!==receipt.unchanged_budget_sha256||a.original_ceiling_bytes!==v14.aggregate.original_ceiling_bytes||!['files','bytes','tree_sha256'].every(k=>v.before[k]===v14.aggregate[k])||a.tree_sha256!==treeSha||a.bytes!==bytes||a.files!==count||a.original_ceiling_bytes!==ceiling||a.files!==v.before.files||JSON.stringify(v.changed_paths.map(x=>x.path))!==JSON.stringify([c.pdf,c.route])||v.changed_paths.reduce((n,r)=>n+r.new.size-r.old.size,0)!==a.bytes-v.before.bytes||v.changed_paths[0].old.sha256!==c.pdf_before||v.changed_paths[0].new.sha256!==c.pdf_after||a.explicit_downloads.count!==v14.aggregate.explicit_downloads.count||a.explicit_downloads.bytes-v14.aggregate.explicit_downloads.bytes!==v.changed_paths[0].new.size-v.changed_paths[0].old.size||a.non_downloads.bytes+a.explicit_downloads.bytes!==a.bytes||a.non_downloads.count+a.explicit_downloads.count!==a.files||!exactV14Source())return null;
-  for(const [rel,digest] of Object.entries(v.payload_hashes))if(sha(fs.readFileSync(path.join(ROOT,rel)))!==digest)return null;
+  if(!exactIeltsPayloadPair(v.payload_hashes[IELTS_CONTRACT],v.payload_hashes[IELTS_PUBLISHER],
+   sha(fs.readFileSync(path.join(ROOT,IELTS_CONTRACT))),sha(fs.readFileSync(path.join(ROOT,IELTS_PUBLISHER)))))return null;
+  for(const [rel,digest] of Object.entries(v.payload_hashes))if(rel!==IELTS_CONTRACT&&rel!==IELTS_PUBLISHER&&sha(fs.readFileSync(path.join(ROOT,rel)))!==digest)return null;
   for(const r of v.changed_paths){const src=fs.readFileSync(path.join(ROOT,r.path)),pub=fs.readFileSync(path.join(ROOT,'public',r.path));if(src.length!==r.source.size||sha(src)!==r.source.sha256||pub.length!==r.new.size||sha(pub)!==r.new.sha256)return null}
   return a;
  }catch{return null}
@@ -158,4 +172,4 @@ function exactAsset(relative,bytes,ceiling,known){
  if(source.length!==r.source_bytes||pub.length!==r.public_bytes||sha(source)!==r.source_sha256||sha(pub)!==r.public_sha256)return null;
  return r;
 }
-module.exports={exactAggregate,exactAsset};
+module.exports={exactAggregate,exactAsset,exactIeltsPayloadPair};

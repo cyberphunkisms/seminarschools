@@ -7,6 +7,10 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
+const catalog = require('../teacherresources/resources-data.json').groups.flatMap(g=>g.categories.flatMap(c=>c.entries));
+const catalogIds=catalog.map(e=>e.id);
+if(new Set(catalogIds).size!==catalogIds.length||!Array.from({length:648},(_,i)=>'TR-'+String(i+1).padStart(4,'0')).every(id=>catalogIds.includes(id)))throw Error('Preserved teacher-resource inventory changed');
+const fullCount=String(catalogIds.length)+' resources in ';
 const CHROME = process.env.CHROME_EXECUTABLE || (fs.existsSync('/tmp/chromium')
   ? '/tmp/chromium'
   : '');
@@ -120,7 +124,7 @@ async function cleanUrlState(browser, base) {
       storage: keys.map(key => localStorage.getItem(key)),
     }), LEGACY_KEYS);
     check(initial.search === '', 'clean URL remains clean with legacy storage', initial.search);
-    check(initial.count.startsWith('646 resources in '), 'clean URL opens complete catalog', initial.count);
+    check(initial.count.startsWith(fullCount), 'clean URL opens complete catalog', initial.count);
     check(initial.persistence === 'url-only', 'finder declares URL-only persistence', initial.persistence);
     check(initial.storage.every(value => value === null), 'legacy local filter records are removed safely');
 
@@ -142,7 +146,7 @@ async function cleanUrlState(browser, base) {
 
     await page.locator('#clear').click();
     await page.waitForFunction(() => location.search === '');
-    check((await page.locator('#result-count').textContent()).startsWith('646 resources in '), 'clear returns to complete clean catalog');
+    check((await page.locator('#result-count').textContent()).startsWith(fullCount), 'clear returns to complete clean catalog');
     check(errors.length === 0, 'clean/state scenario has no runtime errors', errors.join(' | '));
   } finally {
     await context.close();
