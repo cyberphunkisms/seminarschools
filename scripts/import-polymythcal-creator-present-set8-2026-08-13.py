@@ -667,5 +667,5 @@ meta = manual.get(CONFIG["metadata_key"], {})
 meta["existing_parent_records_enriched"] = 3
 meta["existing_parent_ids"] = ["goodnight-desdemona-good-morning-juliet-2026-11-06", "rogers-v-rogers-healey-2026-11-08", "tifa-2026-festival"]
 manual[CONFIG["metadata_key"]] = meta
-manual_path.write_text(json.dumps(manual, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+manual_path.write_text(json.dumps(manual, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
 print(json.dumps({"existing_parent_records_enriched": 3, "manual_total": manual["count"]}, indent=2))

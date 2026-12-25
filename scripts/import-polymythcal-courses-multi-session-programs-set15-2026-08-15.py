@@ -34,7 +34,7 @@ PROVENANCE_FIELDS = {"research_set_cross_tags", "_upsert_batches"}
 
 def write_json(path: Path, payload: object) -> None:
     temporary = path.with_name(path.name + ".set15.tmp")
-    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
     temporary.replace(path)
 
 

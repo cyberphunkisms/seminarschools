@@ -183,7 +183,7 @@ for event in manual_doc["events"]:
         event["parent_id"] = parent_id_migrations[event["parent_id"]]
 manual_doc["events"].sort(key=lambda e: (str(e.get("date", "")), str(e.get("title", "")), str(e.get("id", ""))))
 manual_doc["count"] = len(manual_doc["events"])
-manual_path.write_text(json.dumps(manual_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+manual_path.write_text(json.dumps(manual_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
 
 
 # ---------------------------------------------------------------------------
@@ -1208,5 +1208,5 @@ meta["child_occurrences"] = len([e for e in records if e.get("series_role") == "
 manual_doc[CONFIG["metadata_key"]] = meta
 manual_doc["events"].sort(key=lambda e: (str(e.get("date", "")), str(e.get("title", "")), str(e.get("id", ""))))
 manual_doc["count"] = len(manual_doc["events"])
-manual_path.write_text(json.dumps(manual_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+manual_path.write_text(json.dumps(manual_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
 print(json.dumps({**result, "legacy_reconciled": len(legacy_reconciled), "official_time_corrections": 6, "source_url_corrections": 2}, indent=2))

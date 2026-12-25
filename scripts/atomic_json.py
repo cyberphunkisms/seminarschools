@@ -20,7 +20,7 @@ def write_text_atomic(path: Path, rendered: str) -> None:
     prior_mtime = path.stat().st_mtime if path.exists() else 0
     temporary = path.with_name(f".{path.name}.part-{os.getpid()}-{uuid.uuid4().hex}")
     try:
-        with temporary.open("w", encoding="utf-8") as handle:
+        with temporary.open("w", encoding="utf-8", newline="") as handle:
             handle.write(rendered)
             handle.flush()
             os.fsync(handle.fileno())

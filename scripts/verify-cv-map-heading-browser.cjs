@@ -10,8 +10,7 @@ const server=http.createServer((q,r)=>{if(!['GET','HEAD'].includes(q.method)){r.
  for(const width of [390,1440])for(const js of [true,false]){
   const ctx=await b.newContext({viewport:{width,height:900},javaScriptEnabled:js,reducedMotion:'reduce'});let posts=0;
   await ctx.route('**/*',r=>{const q=r.request();if(!['GET','HEAD'].includes(q.method())){posts++;return r.abort()}return new URL(q.url()).origin===origin&&!['media','image','font'].includes(q.resourceType())?r.continue():r.abort()});
-  const page=await ctx.newPage();
-  for(const [route,q] of cases){const label=route+' '+q+' '+width+' JS '+js;// Fragment navigation on a reused page may complete after DOMContentLoaded.
+  for(const [route,q] of cases){const page=await ctx.newPage(); const navigations=[]; page.on("framenavigated",f=>{if(f===page.mainFrame())navigations.push(f.url())});const label=route+' '+q+' '+width+' JS '+js;// Fragment navigation on a reused page may complete after DOMContentLoaded.
    // Check focus only after the document and its requested fragment have settled;
    // never refocus on a failed assertion or accept a different focused element.
    await page.goto(origin+route+'?archive='+q+'#careerArchive',{waitUntil:'load'});
@@ -20,15 +19,15 @@ const server=http.createServer((q,r)=>{if(!['GET','HEAD'].includes(q.method)){r.
    check(await link.count()===1&&await link.isVisible(),label+' complete archive link visible at destination');
    check((await link.innerText()).includes('PDF, English'),label+' accurate unfiltered PDF language');
    await link.focus();
-   // Give native document focus a rendering turn, then require the exact anchor.
-   // A genuine focus failure still fails with its observed active-element details.
-   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   // Verify exact focused anchor without an unrelated animation-frame wait.
    const focus=await link.evaluate(e=>({correct:e===document.activeElement,active:document.activeElement?.tagName,activeId:document.activeElement?.id,href:document.activeElement?.getAttribute('href')}));
    check(focus.correct,label+' keyboard focus '+JSON.stringify(focus));
+   const destination=new URL(page.url());
+   check(destination.origin===origin&&destination.pathname===route&&destination.hash==='#careerArchive'&&destination.searchParams.get('archive').split(',').sort().join(',')===q.split(',').sort().join(','),label+' same requested destination '+JSON.stringify(navigations));
    check(await page.locator('.cv-map-threads a').count()===5,label+' original five map links');
    if(js){await page.waitForFunction(()=>document.getElementById('entries').children.length>0);check(await page.locator('#entries > *').count()===counts[q],label+' exact original filtered entry group count');const cats=await page.locator('#filterNav button.on').evaluateAll(ns=>ns.map(n=>n.dataset.cat).sort());check(JSON.stringify(cats)===JSON.stringify(q.split(',').map(x=>x==='portfolio'?'seminarschools':x).sort()),label+' exact filter identities')}
    else{check((await page.locator('#archiveCount').innerText()).includes('unfiltered record'),label+' honest no-script fallback');check(await page.locator('#entries > *').count()===0,label+' no invented static filtered data')}
-   check(posts===0,label+' no submission');
+   check(posts===0,label+' no submission'); await page.close();
   }await ctx.close();
  }
  console.log('TOTAL',n)

@@ -675,13 +675,13 @@ manual["polymythcal_comprehensive_update_2026_08_13"] = {
     "sets": ["English/writing/literature/poetry", "Philosophy", "History", "Polymorphous Mythology Calendar", "Medusa creator-present regression"],
     "exclusions_retained": len(exclusions),
 }
-MANUAL.write_text(json.dumps(manual, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+MANUAL.write_text(json.dumps(manual, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
 sources_doc["$updated"] = max(str(sources_doc.get("$updated") or ""), "2026-08-13")
 sources_doc["polymythcal_comprehensive_expansion_2026_08_13"] = {
     "source": SRC,
     "sources_added": len([s for s in source_rows if str(s.get("notes","")).startswith(f"Added by {SRC}")]),
 }
-SOURCES.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+SOURCES.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
 
 RESEARCH_DIR.mkdir(parents=True, exist_ok=True)
 ledger = {
@@ -698,6 +698,6 @@ ledger = {
         "The Medusa talkback remains discoverable although director attendance is unconfirmed.",
     ],
 }
-(RESEARCH_DIR / "research-ledger.json").write_text(json.dumps(ledger, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-(RESEARCH_DIR / "exclusions.json").write_text(json.dumps(exclusions, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+(RESEARCH_DIR / "research-ledger.json").write_text(json.dumps(ledger, ensure_ascii=False, indent=2)+"\n", encoding="utf-8", newline="")
+(RESEARCH_DIR / "exclusions.json").write_text(json.dumps(exclusions, ensure_ascii=False, indent=2)+"\n", encoding="utf-8", newline="")
 print(json.dumps({"records":len(records),"added":added,"refreshed":refreshed,"manual_total":manual["count"],"sources_total":len(source_rows),"research_dir":str(RESEARCH_DIR)}, indent=2))

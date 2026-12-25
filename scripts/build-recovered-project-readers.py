@@ -58,8 +58,8 @@ for stem, route, title, status in pages:
         cross='<nav aria-label="Speech volumes">'+''.join(f'<a href="{SPEECH}volume-{i}/">Volume {i}</a> ' for i in range(1,5))+'</nav>'
     doc='<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+f'<title>{html.escape(title)} · Seminar Schools</title><meta name="description" content="{html.escape(title+". "+status)}"><link rel="canonical" href="https://seminarschools.com{route}"><link rel="stylesheet" href="/projects/reading.css"></head><body data-route-type="publication"><a class="skip-link" href="#reading">Skip to reading</a><header class="reading-header"><a href="/">Seminar Schools</a><nav aria-label="Main"><a href="/projects/">All projects</a><a href="{SPEECH if stem.startswith("speech-") else route.rsplit("/",2)[0]+"/"}">Project</a></nav></header><main id="reading" class="project-reading"><h1>{html.escape(title)}</h1><p class="reading-status">{html.escape(status)}</p>{cross}{toc}<article>{soup}</article><footer><p><a href="source.md" download>Download the preserved source text</a></p>{cross}</footer></main></body></html>\n'
     out=ROOT/route.lstrip('/');out.mkdir(parents=True,exist_ok=True)
-    (out/'index.html').write_text(doc)
-    (out/'source.md').write_text(original)
+    (out/'index.html').write_text(doc, newline="")
+    (out/'source.md').write_text(original, newline="")
     record={'source':str(source.relative_to(ROOT)), 'route':route, 'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(), 'source_characters':len(original), 'headings':len(headings), 'status':status}
     if stem.startswith('speech-analyses-'):
         numbers=[int(x) for x in re.findall(r'^#{1,6}\s+(\d+)\s+',original,re.M)]
@@ -80,8 +80,8 @@ for section in ['teaching','books','tools']:
             if row['id']==stem or (row['id']=='struggle-to-control-ai' and stem=='the-struggle-to-control-ai') or row['id']=='etymological-fallacy-ironmanner' and stem=='etymological-ironmanner-principles':
                 row.setdefault('links',[])
                 if not any(x['href']==route for x in row['links']): row['links'].insert(0,{'label':'Read the app principles' if stem=='etymological-ironmanner-principles' else 'Read the preserved text','href':route})
-    p.write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n')
+    p.write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n', newline="")
 receipt_path = ROOT/'UPDATE_SOURCES/WEBSITE_COMPLETION_2026-11-14/reader-preservation.json'
 receipt_path.parent.mkdir(parents=True, exist_ok=True)
-receipt_path.write_text(json.dumps(receipts,ensure_ascii=False,indent=2)+'\n')
+receipt_path.write_text(json.dumps(receipts,ensure_ascii=False,indent=2)+'\n', newline="")
 print(f'Rendered {len(receipts)} complete readers; 348 numbered speech entries preserved.')

@@ -243,7 +243,7 @@ def main() -> int:
         "qualified_records": sum(row.get("confirmation_status") != "confirmed" for row in batch),
         "subfields": sorted(FORMAT_VALUES),
     }
-    MANUAL_PATH.write_text(json.dumps(manual, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    MANUAL_PATH.write_text(json.dumps(manual, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
 
     sources_doc = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
     source_rows = sources_doc.get("sources") or []
@@ -271,7 +271,7 @@ def main() -> int:
         "sources_added_latest_run": sources_added,
         "source_records": len(ledger.get("sources") or []),
     }
-    SOURCES_PATH.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    SOURCES_PATH.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
 
     print(
         json.dumps(

@@ -595,7 +595,7 @@ report = {
 REPORT.parent.mkdir(parents=True, exist_ok=True)
 rendered_report = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
 if not REPORT.exists() or REPORT.read_text(encoding="utf-8") != rendered_report:
-    REPORT.write_text(rendered_report, encoding="utf-8")
+    REPORT.write_text(rendered_report, encoding="utf-8", newline="")
 if os.environ.get("SS_REPORT_OUTPUT_MTIME"):
     try:
         report_moment = datetime.fromisoformat(

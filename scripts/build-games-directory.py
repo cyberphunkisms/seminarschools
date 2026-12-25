@@ -21,7 +21,7 @@ css += '''
 @media print{.game-first-action{min-height:0;background:none;color:#000;border:1px solid #000}}
 '''
 css += '\n'+(r/'data/page-templates/games/directory-categories.css').read_text()
-(r/'games/games.css').write_text(css+'\n')
+(r/'games/games.css').write_text(css+'\n', newline="")
 def page(title,description,url,body,route_type='resource-catalog'):
  ld={'@context':'https://schema.org','@type':'CollectionPage' if url=='/games/' else 'WebPage','name':title,'description':description,'url':'https://seminarschools.com'+url}
  return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{html.escape(description,quote=True)}"><title>{html.escape(title)} | Seminar Schools</title><link rel="canonical" href="https://seminarschools.com{url}"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/games/games.css"><link rel="stylesheet" href="/css/site-wide-type-zoom.css?v=20260814-reader-word-integrity" data-site-wide-type-zoom="20260814-reader-word-integrity"><link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43"><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head><body data-route-type="{route_type}"><a class="skip-link" href="#main-content">Skip to main content</a><main id="main-content" tabindex="-1"><nav class="trail" aria-label="Breadcrumb"><a href="/">Seminar Schools</a><a href="/games/">Games</a><a href="/teacherresources/">Teacher resources</a></nav>{body}</main><script src="/js/footer.js" defer></script></body></html>'''
@@ -88,7 +88,7 @@ for group in groups:
     body+=''.join(listing(entries[key]) if key in entries else unknown_listing(unrecovered[key]) for key in group['entries'])
     body+='</ol></section>'
 body+='<p><a href="/games/preparation.txt">Prepare a game and check obvious solutions</a></p><p class="source-links"><a href="/projects/games/">Classroom games and simulations</a><a href="/aitr/">AI Teacher Resources</a><a href="/teacherresources/">Teacher Resources</a></p>'
-(r/'games/index.html').write_text(page('Games','Explore the Seminar Schools games and follow links to guides, characters, modules, campaign records and game designs.','/games/',body))
+(r/'games/index.html').write_text(page('Games','Explore the Seminar Schools games and follow links to guides, characters, modules, campaign records and game designs.','/games/',body), newline="")
 # The civilization build owns its landing page before this directory build.
 # Do not replace its authored entry points with an older directory stub.
 dm_landing=r/'dominusmundi/index.html'
@@ -113,14 +113,14 @@ for route,identity in [('bb/index.html','bookworm-burrows'),('Archipelagos/index
   if inserted!=1:raise RuntimeError('Missing Dominium Mundi atlas workspace')
  elif re.search(r'<main\b[^>]*>',t):t=re.sub(r'(<main\b[^>]*>)',lambda m:fragment+'\n'+m.group(1),t,count=1)
  else:t=t.replace('</body>',fragment+'\n</body>')
- p.write_text(t)
+ p.write_text(t, newline="")
 # The teacher hub is regenerated upstream, so this writer supplies its game entry last.
 p=r/'teacherresources/index.html';t=p.read_text();fragment='<section id="seminar-schools-games" aria-labelledby="games-section-title"><h2 id="games-section-title">Games for the classroom</h2><p>Find the game guides, character tools, reusable modules, campaign records and current designs in the <a href="/games/">games directory</a>.</p></section>'
 if re.search(r'<section id="seminar-schools-games"[\s\S]*?</section>',t):t=re.sub(r'<section id="seminar-schools-games"[\s\S]*?</section>',fragment,t)
 else:t=t.replace('</main>',fragment+'\n</main>')
-p.write_text(t)
+p.write_text(t, newline="")
 
 for route in ['Archipelagos/index.html','dominusmundi/mindmap/index.html']:
  p=r/route;t=p.read_text()
  if '/css/audit43-approved.css'not in t:t=t.replace('</head>','<link rel="stylesheet" href="/css/audit43-approved.css?v=20260725-audit43">\n</head>')
- p.write_text(t)
+ p.write_text(t, newline="")

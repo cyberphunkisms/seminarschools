@@ -67,19 +67,23 @@ def sha(path: Path) -> str:
 
 def write(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.exists() and path.read_text(encoding="utf-8") == content:
+    # Exact native/authoring controller hashes are based on UTF-8 bytes.
+    # Text-mode newline translation made Windows localized output differ,
+    # and read_text concealed the CRLF difference on a subsequent build.
+    rendered = content.encode("utf-8")
+    if path.exists() and path.read_bytes() == rendered:
         return
-    if not path.exists() or path.read_text(encoding="utf-8") != content:
-        prior_mtime = path.stat().st_mtime if path.exists() else None
-        path.write_text(content, encoding="utf-8")
-        # Artifact workspaces may reconcile an extracted file at process
-        # boundaries using its future release-stamp mtime. Preserve that mtime
-        # after regeneration so correct localized output cannot be replaced by
-        # the older stamped copy before public parity runs.
-        regenerated_mtime = FUTURE_OUTPUT_MTIME
-        if prior_mtime is not None and prior_mtime > time.time() + 60:
-            regenerated_mtime = max(regenerated_mtime, prior_mtime + 2)
-        os.utime(path, (regenerated_mtime, regenerated_mtime))
+    prior_mtime = path.stat().st_mtime if path.exists() else None
+    path.write_bytes(rendered)
+    # Artifact workspaces may reconcile an extracted file at process
+    # boundaries using its future release-stamp mtime. Preserve that mtime
+    # after regeneration so correct localized output cannot be replaced by
+    # the older stamped copy before public parity runs.
+    regenerated_mtime = FUTURE_OUTPUT_MTIME
+    if prior_mtime is not None and prior_mtime > time.time() + 60:
+        regenerated_mtime = max(regenerated_mtime, prior_mtime + 2)
+    os.utime(path, (regenerated_mtime, regenerated_mtime))
+
 
 
 def meta_escape(value: object) -> str:

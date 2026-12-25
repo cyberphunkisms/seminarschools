@@ -78,7 +78,7 @@ def main() -> int:
     payload = build(state)
     text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != text:
-        OUTPUT.write_text(text, encoding="utf-8")
+        OUTPUT.write_text(text, encoding="utf-8", newline="")
         status = "updated"
     else:
         status = "already current"

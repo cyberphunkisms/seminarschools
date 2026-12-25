@@ -437,14 +437,14 @@ manual["polymythcal_social_studies_set4_update_2026_08_13"] = {
     "subfields": sorted({s for event in records for s in event.get("social_studies_subfields", [])}),
     "change_list_components": [f"CL-WEB-{n}" for n in range(204, 212)],
 }
-MANUAL.write_text(json.dumps(manual, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+MANUAL.write_text(json.dumps(manual, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
 
 sources_doc["$updated"] = max(str(sources_doc.get("$updated") or ""), "2026-08-13")
 sources_doc["polymythcal_social_studies_set4_2026_08_13"] = {
     "source": SRC,
     "sources_added": len([s for s in source_rows if str(s.get("notes", "")).startswith(f"Added by {SRC}")]),
 }
-SOURCES.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+SOURCES.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
 
 exclusions = [
     {"title":"National programs with local-only deadlines","reason":"Retained as series or watch records rather than assigned one invented national deadline."},
@@ -468,9 +468,9 @@ ledger = {
     ],
 }
 RESEARCH_DIR.mkdir(parents=True, exist_ok=True)
-RESEARCH_FILE.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-(RESEARCH_DIR / "research-ledger.json").write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-(RESEARCH_DIR / "exclusions.json").write_text(json.dumps(exclusions, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+RESEARCH_FILE.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
+(RESEARCH_DIR / "research-ledger.json").write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
+(RESEARCH_DIR / "exclusions.json").write_text(json.dumps(exclusions, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="")
 
 print(json.dumps({
     "records": len(records),
