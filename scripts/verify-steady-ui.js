@@ -13,13 +13,44 @@ const GEOMETRY_CONTRACTS = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'data', 'geometry-route-contracts.json'), 'utf8'),
 );
 assertGeometryVersionScheme(GEOMETRY_CONTRACTS);
-const SOURCE_SKIP = new Set([
-  '.git', 'node_modules', '.netlify', 'public', 'fixtures',
-  '.public-build-staging', '.public-build-previous',
-]);
 const PUBLIC_SKIP = new Set(['.git', 'node_modules', '.netlify']);
 const errors = [];
 const warnings = [];
+const EPIGRAPH_LINK = '<link rel="stylesheet" href="/css/page-epigraph.css" data-page-epigraph-style>';
+// The reviewed quotation publisher runs after the base stylesheet finalizer.
+// Its CSS must remain strictly scoped to the quotation, never the shared
+// motion/geometry layer. Check the actual source instead of allowing arbitrary
+// later stylesheets.
+const epigraphCss = fs.readFileSync(path.join(ROOT,'css/page-epigraph.css'),'utf8');
+const epigraphTree = require('postcss').parse(epigraphCss);
+epigraphTree.walkRules(rule => {
+  if (rule.selectors.some(selector => !/^\.page-epigraph(?:\b|$)/.test(selector))) errors.push('page-epigraph.css contains a non-quotation selector: '+rule.selector);
+});
+epigraphTree.walkAtRules(rule => {
+  if (rule.name !== 'media' || rule.params !== 'print') errors.push('page-epigraph.css contains an unexpected at-rule: '+rule.name);
+});
+epigraphTree.walkDecls(decl => {
+  if (/^(?:animation|transition|scroll-behavior|position|z-index|pointer-events)(?:-|$)/i.test(decl.prop)) errors.push('page-epigraph.css contains shared interaction override: '+decl.prop);
+});
+// The final reviewed homepage publisher deliberately layers its bounded layout
+// overrides after the shared baseline. Only its exact reviewed bytes and two
+// owning pages may use this exception; re-review any subsequent CSS change.
+const HOME_STYLE_SHA256 = '4b76d11f441a998a7b08434d3fdb8e15095ec8cd68bc404bbe98cb28067f86c2';
+const HOME_STYLE_LINK = '<link rel="stylesheet" href="/css/revised-home.css?v=' + HOME_STYLE_SHA256.slice(0, 12) + '">';
+const HOME_STYLE_OWNERS = new Set(['index.html', 'bb/index.html']);
+function reviewedHomeStyle(base, relativePath, tag) {
+  if (!HOME_STYLE_OWNERS.has(relativePath) || tag !== HOME_STYLE_LINK) return false;
+  const file = path.join(base, 'css', 'revised-home.css');
+  return fs.existsSync(file) && require('crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex') === HOME_STYLE_SHA256;
+}
+function approvedLaterStyle(tag, html, base, relativePath) {
+  if (reviewedHomeStyle(base, relativePath, tag)) return true;
+  if (tag.includes('/css/audit45-localization.css')) return true;
+  return tag === EPIGRAPH_LINK
+    && (html.match(/<!-- page-epigraph:start -->/g)||[]).length===1
+    && (html.match(/<!-- page-epigraph:end -->/g)||[]).length===1
+    && /<figure class="page-epigraph"\b|<figure class="page-epigraph"\s/.test(html);
+}
 
 function walk(dir, skip, exts, out = []) {
   if (!fs.existsSync(dir)) return out;
@@ -84,14 +115,17 @@ function inspectHtml(files, base, label) {
     const laterStyles = styles.filter(style => style.index > calmPos);
     if (
       calmPos >= 0
-      && laterStyles.some(style => !style.tag.includes('/css/audit45-localization.css'))
+      && laterStyles.some(style => !approvedLaterStyle(style.tag, html, base, r))
     ) {
-      errors.push(`${label}:${r}: only Audit 45 language/font overrides may follow calm-ux.css`);
+      errors.push(`${label}:${r}: only verified language/font, scoped quotation and exact reviewed home-layout styles may follow calm-ux.css`);
     }
   }
 }
 
-const sourceHtml = walk(ROOT, SOURCE_SKIP, ['.html']);
+// The editable/build inventory excludes private raw publisher masters;
+// generated learner surfaces are verified where they actually render under
+// public/, rather than falsely treating every source archive as a webpage.
+const sourceHtml = require('./lib/current-html-files').currentHtmlFiles(ROOT);
 const publicHtml = walk(PUBLIC, PUBLIC_SKIP, ['.html']);
 inspectHtml(sourceHtml, ROOT, 'source');
 inspectHtml(publicHtml, PUBLIC, 'public');
@@ -139,7 +173,20 @@ if (/NEVER sleeps|requestAnimationFrame\(frame\);\s*\n\s*}\s*\n\s*\n\s*window\.a
 const poly = read(path.join(ROOT, 'js', 'polymythcal-discovery.js'));
 if (!/const PAGE_SIZE = 24;/.test(poly)) errors.push('Polymythcal initial render is not capped at 24 cards');
 if (/scrollIntoView\(\{\s*behavior:\s*["']smooth/.test(poly)) errors.push('Polymythcal still smooth-scrolls after interaction');
-if (!/setTimeout\(\(\) => \{\s*render\(\)/.test(poly)) warnings.push('Polymythcal search debounce was not detected');
+// Exercise the actual bound input/search/clear handlers, rather than looking
+// for an obsolete render() spelling. A failure is a real interaction blocker.
+const debounceProbe = require('node:child_process').spawnSync(process.execPath,
+  [path.join(ROOT,'scripts','test-polymythcal-minimal-flow.js'),'--search-debounce-only'],
+  {encoding:'utf8',timeout:30000});
+if (debounceProbe.status !== 0 || debounceProbe.error) {
+  errors.push('Polymythcal search debounce behavior failed: ' + (debounceProbe.error?.message || debounceProbe.stdout || debounceProbe.stderr));
+} else {
+  try {
+    const receipt=JSON.parse(debounceProbe.stdout);
+    if(receipt.status!=='passed' || receipt.cases?.length!==1 || receipt.cases[0].status!=='passed' || receipt.cases[0].name!=='rapid search input coalesces into one delayed render, with explicit actions cancelling the timer')throw Error('missing exact behavior receipt');
+  } catch(error) {errors.push('Polymythcal search debounce behavior receipt invalid: '+error.message);}
+}
+
 
 // The bounded terminal and its focus model moved to the optional workshop.
 const bookworm = read(path.join(ROOT, 'bookwormcard', 'workshop', 'index.html'));

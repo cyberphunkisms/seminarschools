@@ -2,10 +2,11 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),zlib=require('node:zlib'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const CORE=require('../js/polymythcal-discovery-core.js'),POLICY=require('../js/polymythcal-policy.js');
 const {syncShell}=require('./build-polymythcal-browser-assets.js'),{aliasMarkup}=require('./lib/polymythcal-compact-css.cjs');
-const SRC=path.resolve(__dirname,'..'),KIT=path.join(SRC,'release/polymythcal-continuity'),VERSION='20261223-discovery-v12';
+const SRC=path.resolve(__dirname,'..'),KIT=path.join(SRC,'release/polymythcal-continuity'),PREVIOUS_VERSION='20261223-discovery-v12',VERSION='20261224-discovery-v13';
+const lunar=require('./lib/lunar-context.cjs');
 const sha=b=>b===null?null:crypto.createHash('sha256').update(b).digest('hex'),bytes=(s)=>Buffer.from(s,'utf8');
 const manifest=JSON.parse(fs.readFileSync(path.join(KIT,'manifest.json'),'utf8'));
-function syncMethod(s){const pattern=/href="\/css\/polymythcal-discovery(?:\.min)?\.css(?:\?v=[^"]*)?"/g;assert(s.includes('pmd-method')&&[...s.matchAll(pattern)].length===1);return aliasMarkup(s.replace(pattern,'href="/css/polymythcal-discovery.min.css?v='+VERSION+'"'));}
+function syncMethod(s,version){const pattern=/href="\/css\/polymythcal-discovery(?:\.min)?\.css(?:\?v=[^"]*)?"/g;assert(s.includes('pmd-method')&&[...s.matchAll(pattern)].length===1);return aliasMarkup(s.replace(pattern,'href="/css/polymythcal-discovery.min.css?v='+version+'"'));}
 function fileWithin(root,n){
  assert(typeof n==='string'&&!n.startsWith('/')&&!n.includes('\\')&&n.split('/').every(x=>x&&x!=='.'&&x!=='..'),n);
  let p=root;
@@ -19,7 +20,7 @@ function project(root,check=false){
  try{
   execFileSync('python3',[path.join(KIT,'extract.py'),work],{stdio:'inherit'});
   const plan=new Map(),original=new Map();
-  function propose(n,expectedFrozen,expectedLive,out,reviewedPredecessor){
+  function propose(n,expectedFrozen,expectedLive,out,reviewedPredecessor,priorRendered){
    assert(!plan.has(n),'Duplicate plan '+n);
    const old=read(root,n);
    const allowed=[expectedFrozen,expectedLive,sha(out)];
@@ -27,17 +28,35 @@ function project(root,check=false){
     assert(n==='js/polymythcal-discovery.min.js'&&/^[a-f0-9]{64}$/.test(reviewedPredecessor),'Unexpected reviewed compiled-asset predecessor');
     allowed.push(reviewedPredecessor);
    }
+   if(priorRendered!==undefined)allowed.push(sha(priorRendered));
    assert(allowed.includes(sha(old)),'Divergent newer public path; reconcile '+n);
    plan.set(n,out);original.set(n,old);
   }
+  const browseRow=manifest.files.find(r=>r.path==='polymythseminars/browse.json');
+  assert(browseRow);const browseBytes=read(work,browseRow.path);assert.equal(sha(browseBytes),browseRow.live);
+  const phases=JSON.parse(browseBytes.toString()).events.map(lunar.phase).filter(Boolean);assert.equal(phases.length,35);
+  const phaseById=new Map(phases.map(p=>[p.id,p]));assert.equal(phaseById.size,35);
+  let lunarDetails=0,lunarFeeds=0,lunarSummaries=0;
   for(const row of manifest.files){
    const b=row.live===null?null:read(work,row.path);
    assert(sha(b)===row.live,row.path);
-   let output=b;
-   if(row.shell==='method')output=bytes(syncMethod(b.toString()));
-   else if(row.shell)output=bytes(syncShell(b.toString(),row.path,row.shell,VERSION,row.slug||null));
-   propose(row.path,row.frozen,row.live,output);
+   let output=b,previous;
+   if(row.shell==='method'){
+    output=bytes(syncMethod(b.toString(),VERSION));previous=bytes(syncMethod(b.toString(),PREVIOUS_VERSION));
+   }else if(row.shell){
+    output=bytes(syncShell(b.toString(),row.path,row.shell,VERSION,row.slug||null));previous=bytes(syncShell(b.toString(),row.path,row.shell,PREVIOUS_VERSION,row.slug||null));
+   }else if(b!==null){
+    const detail=/^polymythseminars\/(fr\/)?events\/([^/]+)\/index\.html$/.exec(row.path);
+    if(detail&&phaseById.has(detail[2])){
+     output=bytes(lunar.detail(b.toString(),phaseById.get(detail[2]),detail[1]?'fr':'en'));lunarDetails++;
+    }else if(row.path.endsWith('.ics')||row.path.endsWith('/feed.xml')){
+     const res=row.path.endsWith('.ics')?lunar.ics(b.toString(),phases):lunar.rss(b.toString(),phases);
+     if(res.changes){output=bytes(res.out);lunarFeeds++;lunarSummaries+=res.changes;}
+    }
+   }
+   propose(row.path,row.frozen,row.live,output,undefined,previous);
   }
+  assert.equal(lunarDetails,70);assert.equal(lunarFeeds,39);assert.equal(lunarSummaries,175);
   const objects=Object.fromEntries(['browse','watchlist','research'].map(k=>[k,JSON.parse(plan.get('polymythseminars/'+k+'.json').toString())]));
   assert.equal(objects.browse.count,manifest.counts.browse);assert.equal(objects.watchlist.count,manifest.counts.watchlist);assert.equal(objects.research.count,manifest.counts.research);
   const dated=new Set(objects.browse.events.map(x=>x.id));assert.equal(dated.size,manifest.counts.browse);
@@ -56,7 +75,14 @@ function project(root,check=false){
    const b=read(SRC,a.path);assert.equal(sha(b),a.source,'Unreviewed source asset '+a.path);
    if(a.path==='js/polymythcal-discovery.min.js')assert(b.length<=100000);
    if(a.path==='css/polymythcal-discovery.min.css')assert(b.length<=26000);
-   propose(a.path,a.frozen,a.live,b,a.reviewed_predecessor);
+   const priorSource=a.prior_v12_source;
+   if(priorSource!==undefined){
+    assert(['js/polymythcal-discovery.js','js/polymythcal-discovery.min.js'].includes(a.path)&&/^[a-f0-9]{64}$/.test(priorSource),'Unreviewed v12 asset predecessor');
+    const old=read(root,a.path);
+    // Exact predecessor digest may be accepted without replacing the historical frozen/live guard.
+    if(sha(old)===priorSource)propose(a.path,a.frozen,priorSource,b,a.reviewed_predecessor);
+    else propose(a.path,a.frozen,a.live,b,a.reviewed_predecessor);
+   }else propose(a.path,a.frozen,a.live,b,a.reviewed_predecessor);
   }
   const hdr=read(root,'_headers');assert(hdr);let hs=hdr.toString();
   for(const [legacy,compact] of [['browse','browse-compact-v2'],['watchlist','watchlist-compact-v3']]){

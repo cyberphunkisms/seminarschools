@@ -277,7 +277,7 @@ function main() {
     );
   }
 
-  const transportVersion = '20261223-discovery-v12';
+  const transportVersion = '20261224-discovery-v13';
   // Bind a distinct browser cache identity only after the payload and domain gates pass.
   if (releaseManifest.polymythcal_discovery_built_at !== effectiveBuiltAt ||
       releaseManifest.polymythcal_discovery_asset_version !== transportVersion) {

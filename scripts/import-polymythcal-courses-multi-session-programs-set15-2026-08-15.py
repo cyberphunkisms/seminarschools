@@ -196,7 +196,7 @@ def main() -> int:
             source_added += 1
         if not isinstance(sources_doc, list):
             sources_doc["sources"] = sources
-            sources_doc["$updated"] = "2026-08-15"
+            sources_doc["$updated"] = max(str(sources_doc.get("$updated") or ""), "2026-08-15")
             sources_doc[SOURCES_META_KEY] = {
                 "source": SRC,
                 "source_count_in_ledger": ledger["source_count"],

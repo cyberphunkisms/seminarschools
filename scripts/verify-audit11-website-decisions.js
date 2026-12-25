@@ -7,18 +7,13 @@ const read=r=>fs.readFileSync(path.join(root,r),'utf8');
 const exists=r=>fs.existsSync(path.join(root,r));
 const has=(r,t)=>{if(!exists(r)||!read(r).includes(t))fail.push(`${r}: missing ${t}`)};
 const lacks=(r,t)=>{if(exists(r)&&read(r).includes(t))fail.push(`${r}: contains ${t}`)};
-if(!/^\d{4}-\d{2}-\d{2}-.+/.test(read('RELEASE_ID.txt').trim()))fail.push('release id malformed');
-for(const t of [
-  'data-homepage-contract="business-card-project-web-v1"',
-  'Educator &amp; Director',
-  'All 15 projects',
-  'data-preview-layout="stacked-max-content"',
-  'const state={selectedId:null}',
-  "button.setAttribute('aria-pressed','false')",
-  "button.setAttribute('aria-controls',panel.id)",
-  "open.textContent='Open '+project.label+' ↗'",
-])has('index.html',t);
-for(const t of ['mobile-project-detail','aria-expanded','detail.hidden'])lacks('index.html',t);
+try{require('./lib/release-id-contract.cjs').validate(root)}catch(e){fail.push(e.message)}
+// The reviewed branching project tree superseded the earlier flat 15-project
+// preview. Enforce its current neutral navigation, accessible controls, and
+// complete catalogue fallback instead of resurrecting the retired layout.
+for(const t of ['data-homepage-contract="branching-project-tree-v3"','Educator &amp; Director','id="branch-explorer"','id="branch-list"','HOME_WEB_FALLBACK_START','id="home-web-data"'])has('index.html',t);
+for(const t of ['mobile-project-detail','data-preview-layout="stacked-max-content"','All 15 projects'])lacks('index.html',t);
+for(const t of ["control.setAttribute('aria-controls', children.id)","control.setAttribute('aria-expanded', String(!children.hidden))","crumb.setAttribute('aria-current', 'location')","section.addEventListener('keydown'"])has('js/homepage-web.js',t);
 for(const t of ['Open Polymythcal','class="path-card featured"','priority:true','selectNode(NODES.find(n=>n.id===\'calendar\')'])lacks('index.html',t);
 has('about/index.html','https://seminarschools.com/about/');
 has('main/index.html',"location.replace('/about/'");
@@ -50,11 +45,11 @@ function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){if(['pub
 walk(root);
 for(const p of active){const rel=path.relative(root,p);if(rel==='main/index.html')continue;const x=fs.readFileSync(p,'utf8');if(x.includes('href="/main')||x.includes("href='/main")||x.includes('https://seminarschools.com/main/'))fail.push(`${rel}: live /main reference remains`)}
 if(exists('public/about/index.html')){
-  has('public/index.html','data-homepage-contract="business-card-project-web-v1"');
+  has('public/index.html','data-homepage-contract="branching-project-tree-v3"');
   has('public/about/index.html','https://seminarschools.com/about/');
   has('public/main/index.html',"location.replace('/about/'");
   has('public/js/footer.js','ss-col-title');
   has('public/saul/index.html','data-archive-expand="all"');
 }
 if(fail.length){console.error('AUDIT11 WEBSITE DECISIONS FAILED');fail.forEach(x=>console.error(' - '+x));process.exit(1)}
-console.log('AUDIT11 WEBSITE DECISIONS PASSED — current neutral, fixed-height shared-preview homepage contract, /about route, prototype markers, expandable complete CV archive, BUMI placement, visible footer groups, and website CL verified.');
+console.log('AUDIT11 WEBSITE DECISIONS PASSED — current neutral, branching project-tree homepage contract, /about route, prototype markers, expandable complete CV archive, BUMI placement, visible footer groups, and website CL verified.');

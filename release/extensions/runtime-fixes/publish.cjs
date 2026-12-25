@@ -21,8 +21,9 @@ function run(base=root,check=false){
   const marker=JSON.parse(fs.readFileSync(safe(base,'public/site-release.json'),'utf8'));
   if(marker.layout_continuity){
    const layout=require('../layout-continuity/validate.cjs').validateFinal(base);
-   const proofs=validateFinal(base,layout);
-   for(const [k,r] of proofs)assert.equal(marker.asset_digests[k.slice(7)],layout.get(k)?.after||r.after,'Runtime marker lineage differs '+k);
+   const finalRoutes=require('../final-route-lineage/validate.cjs').validateFinal(base);
+   const proofs=validateFinal(base,new Map([...finalRoutes,...layout]));
+   for(const [k,r] of proofs)assert.equal(marker.asset_digests[k.slice(7)],finalRoutes.get(k)?.after||layout.get(k)?.after||r.after,'Runtime marker lineage differs '+k);
    console.log('Runtime surface gate: 19 exact file successes, including late layout successor');return 0;
   }
  }

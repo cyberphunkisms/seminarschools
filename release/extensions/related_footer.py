@@ -139,4 +139,26 @@ def run(root,strict=True):
  if new_marker!=marker.read_bytes():marker.write_bytes(new_marker)
  print('Related lesson footer',len(rows),'lessons',len(candidates),'routes',len(changes),'page changes')
  return candidates
-if __name__=='__main__':run(sys.argv[1])
+def check_final(root):
+ # Final acceptance runs after late per-lesson owners. Read only; a structural
+ # failure or moved footer is a release error, never a silent second rewrite.
+ root=Path(root).resolve(strict=True)
+ rows={r['code']:r for r in json.loads((root/'js/teaching-index.json').read_bytes()) if r['kind']=='Lesson'}
+ meta=json.loads((root/'site-release.json').read_bytes());byurl={r['url']:r for r in rows.values()}
+ counts=collections.Counter();manifest={}
+ for f in (root/'modules').rglob('index.html'):
+  raw=f.read_bytes()
+  if b'id="workshop"' not in raw or b'id="related-practice"' not in raw:continue
+  assert not f.is_symlink() and f.resolve().is_relative_to(root),str(f)
+  t=Structure(raw.decode('utf-8'));code=t.one('section','id','workshop')['attrs']['data-code'];assert code in rows,str(f)
+  expected,state=transform(raw,code,rows);assert expected==raw and state=='already-bottom',str(f)
+  a=t.one('aside','id','related-practice');actual={p for n in panel_links(t,a) if (p:=path_only(n['attrs'].get('href',''))) in byurl}
+  assert actual==set(rows[code]['related_lessons']),str(f)
+  counts[code]+=1;manifest['/'+f.parent.relative_to(root).as_posix()+'/']=sha(raw)
+ assert len(rows)==meta['learning_modules']['practice_lessons'] and set(counts)==set(rows) and all(v==2 for v in counts.values())
+ assert len(manifest)==meta['learning_modules']['practice_routes']
+ assert sha(dump(dict(sorted(manifest.items()))))==meta['learning_modules']['lesson_pages_sha256'],'Final lesson aggregate differs'
+ print('Final related lesson footer:',len(rows),'lessons',len(manifest),'routes, balanced, bottom and exact links')
+if __name__=='__main__':
+ if '--check-final' in sys.argv:check_final(sys.argv[1])
+ else:run(sys.argv[1])

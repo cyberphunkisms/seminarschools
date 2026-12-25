@@ -10,10 +10,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12.13"
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: "24.14.0"
       - run: node scripts/restore-upload-source.cjs
-      - run: python3 -m pip install -r scripts/requirements-pdf-qr.txt
+      - run: python3 -m pip install --disable-pip-version-check --no-input --only-binary=:all: --require-hashes --requirement requirements-native.lock --force-reinstall
       - run: npm run verify:qr-all

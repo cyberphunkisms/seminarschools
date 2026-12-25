@@ -64,6 +64,8 @@ for (const [from, left] of toml) {
   }
 }
 
+try { require('./lib/bb-opening-route-contract.cjs').verify(ROOT, {publicTree:false}); } catch (error) { failures.push(error.message); }
+
 if (failures.length) {
   console.error('REDIRECT POLICY COHERENCE FAILED');
   failures.forEach(message => console.error(` - ${message}`));

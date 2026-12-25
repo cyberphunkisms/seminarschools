@@ -2,6 +2,8 @@
 'use strict';
 
 const fs = require('fs');
+const uiContract = require('./lib/polymythcal-current-ui-contract.cjs');
+uiContract.exactControls();
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const problems = [];
@@ -60,8 +62,7 @@ for (const [relative, surface, source] of shellSpecs) {
 }
 
 const main = read('polymythseminars/index.html');
-const order = ['id="pmdSearch"', 'class="pmd-popular"', 'id="pmdFilterDrawer"', 'id="pmdResults"'].map(token => main.indexOf(token));
-if (order.some(index => index < 0) || order.some((index, position) => position && index <= order[position - 1])) problems.push('main hierarchy is not search-first and results-oriented');
+if (!uiContract.mainHierarchy(main)) problems.push('main hierarchy must keep shortcuts inside closed More before the primary search, filter drawer, and results');
 if (!/<div id="pmdCommonFilters"[^>]*><\/div>/.test(main)) problems.push('main embeds a pre-rendered filter wall');
 const research = read('polymythseminars/research/index.html');
 if (!/<div id="pmdResearchFilters"[^>]*><\/div>/.test(research)) problems.push('Research embeds every specialist control before interaction');
@@ -69,7 +70,7 @@ if (!/<div id="pmdResearchFilters"[^>]*><\/div>/.test(research)) problems.push('
 const app = read('js/polymythcal-discovery.js');
 for (const [token, label] of [
   ['const PAGE_SIZE = 24', '24-group pages'],
-  ["const COMMON_AXES = Object.freeze(['kind', 'date', 'places', 'topics', 'audiences', 'formats'])", 'bounded common facets'],
+  ["const COMMON_AXES = Object.freeze(['topics', 'audiences', 'formats'])", 'bounded specialist common facets; purpose/date/place use quick controls'],
   ['const RESEARCH_ORDER', 'separate Research taxonomy'],
   ['function optionCount(key, value)', 'exact facet counts'],
   ["if (count === 0 && !checked) return ''", 'zero-option suppression'],
@@ -81,7 +82,7 @@ for (const [token, label] of [
   ['routeScope', 'focused-route Research handoff'],
   ['class="pmd-match-reason"', 'match explanation'],
   ['function eventActions(event)', 'destination action policy'],
-  ["addAction(detailHref(event), COPY.details)", 'universal stable secondary detail link'],
+  ["addAction(detailHref(event), tr('Full calendar record','Fiche complète'))", 'universal stable secondary detail link'],
   ["externalCount === 0 ? 'primary-link' : 'pm-source-action'", 'verified destination as the primary action'],
   ['class="pmd-link-missing"', 'explicit missing external destination message'],
 ]) if (!app.includes(token)) problems.push(`discovery controller missing ${label}`);
@@ -90,15 +91,17 @@ if ((app.match(/function applyFiltersAndSort\(/g) || []).length !== 1) problems.
 
 const css = read('css/polymythcal-discovery.css');
 for (const [expression, label] of [
-  [/\.pmd-shell\s*\{[^}]*width:\s*min\(74rem,\s*calc\(100%\s*-\s*2rem\)\)/s, 'bounded readable shell'],
+  [/\.pmd-shell\s*\{[^}]*width:\s*min\(68rem,\s*calc\(100%\s*-\s*3rem\)\)/s, 'bounded readable shell'],
   [/\.pmd-filter-grid\s*\{[^}]*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s, 'two-column desktop common filters'],
   [/\.pmd-option\s*\{[^}]*min-height:\s*44px/s, '44px filter targets'],
-  [/\.pmd-card,\s*\.pmd-series-card\s*\{[^}]*grid-template-columns:\s*7rem\s+minmax\(0,\s*1fr\)/s, 'scannable desktop cards'],
+  [/\.pmd-card,\s*\.pmd-series-card\s*\{[^}]*grid-template-columns:\s*8\.25rem\s+minmax\(0,\s*1fr\)\s+auto/s, 'scannable desktop cards'],
   [/@media \(max-width:\s*47\.5rem\)[\s\S]*?\.pmd-filter-grid\s*\{\s*grid-template-columns:\s*1fr;/s, 'single-column mobile filters'],
-  [/@media \(max-width:\s*47\.5rem\)[\s\S]*?\.pmd-card\s*\{\s*grid-template-columns:\s*1fr;/s, 'single-column mobile cards'],
+  [/@media \(max-width:\s*47\.5rem\)[\s\S]*?\.pmd-card,\s*\.pmd-series-card\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+auto;/s, 'mobile cards reserve a compact preview button while content spans the row'],
   [/@media \(max-width:\s*47\.5rem\)[\s\S]*?\.pmd-calendar-agenda\s*\{\s*display:\s*block;/s, 'mobile agenda'],
 ]) if (!expression.test(css)) problems.push(`discovery CSS missing ${label}`);
 
+if (!app.includes('function renderQuickControls()') || !app.includes("$('#pmdQuickFilters')")) problems.push('quick purpose/date/place controls are absent');
+if (!/\.pmd-card-main,\s*\.pmd-series-summary\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/s.test(css)) problems.push('mobile card content must span the entire row');
 const browse = JSON.parse(read('polymythseminars/browse.json'));
 const watchlist = JSON.parse(read('polymythseminars/watchlist.json'));
 const chronology = Array.isArray(browse.events) ? browse.events : [];

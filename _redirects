@@ -79,6 +79,10 @@
 /bb/tests/*         /bookwormcard/tests/:splat 301
 /bb/tests           /bookwormcard/             301
 
+# Retain the former opening address after the owner merged the entrance into /bb/.
+/opening /bb/ 301
+/opening/ /bb/ 301
+
 # Burrow Notebook (Bookwormburrows Series II) short URLs
 /notebook   /polymyth/notebook/   301
 /notebook/  /polymyth/notebook/   301

@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { confirmedConditionalSet } from './_confirmed-blob-write.mjs';
 
 // A crashed invocation must not permanently acknowledge unfinished work.
 export async function claimWork(store, key, leaseMs = 120000){
@@ -11,8 +12,8 @@ export async function claimWork(store, key, leaseMs = 120000){
   if(record?.state === 'processing' && until > now) return {state:'busy'};
   const owner = randomUUID();
   const value = {state:'processing', owner, createdAt:new Date(now).toISOString(), leaseUntil:now + leaseMs};
-  const result = await store.set(key, JSON.stringify(value), previous ? {onlyIfMatch:previous.etag} : {onlyIfNew:true});
-  return result.modified ? {state:'claimed', owner} : {state:'busy'};
+  const committed = await confirmedConditionalSet(store, key, JSON.stringify(value), previous ? {onlyIfMatch:previous.etag} : {onlyIfNew:true});
+  return committed ? {state:'claimed', owner} : {state:'busy'};
 }
 
 export async function finishWork(store, key, owner, state){
@@ -24,5 +25,5 @@ export async function finishWork(store, key, owner, state){
   // Cleanup failures cannot turn a completed operation into retryable work.
   if(record.state === 'processed' || record.state === 'delivered') return record.state === state;
   const next = {...record, state, updatedAt:new Date().toISOString(), leaseUntil:0};
-  return (await store.set(key, JSON.stringify(next), {onlyIfMatch:current.etag})).modified;
+  return confirmedConditionalSet(store, key, JSON.stringify(next), {onlyIfMatch:current.etag});
 }

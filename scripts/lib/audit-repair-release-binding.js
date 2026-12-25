@@ -15,7 +15,7 @@ function inheritedArtifactHash(manifest,relative,expected){
  }
  return transitionCache.records.get(relative+'\0'+expected)||expected;
 }
-function projectHistoricalMetadata(manifest){
+function projectExactHistoricalMetadata(manifest){
  const u=amendment(manifest);if(!u)return manifest;
  const fs=require('fs'),path=require('path'),crypto=require('crypto'),sha=x=>crypto.createHash('sha256').update(x).digest('hex');
  const root=path.resolve(__dirname,'../..'),raw=fs.readFileSync(path.join(root,'data/source-evidence/audit-repair-2026-10-29/inherited-release-metadata.json'));
@@ -26,4 +26,26 @@ function projectHistoricalMetadata(manifest){
  for(const [key,expected]of Object.entries(c.overrides)){if(sha(JSON.stringify(view[key]))!==expected)throw Error('Unlisted current metadata change '+key);view[key]=prior[key];}
  return view;
 }
-module.exports={KEY,BASE,ID,amendment,currentAuditArtifactHash,projectHistoricalMetadata};
+// Later whole-site releases carry additional amendment keys and generated
+// asset identities. Reconstruct the exact earlier metadata using the public
+// portion of a separately verified private archive, rather than discarding
+// all later fields or requiring private source material in hosted CI.
+function projectHistoricalMetadata(manifest){
+ const path=require('node:path'),fs=require('node:fs');
+ const root=path.resolve(__dirname,'../..');
+ if(!manifest[KEY]||!manifest.bb_routing_activation_2026_10_29||!manifest.all_conversations_consolidation_2026_11_14)return projectExactHistoricalMetadata(manifest);
+ const projection=require('./historical-public-projection');
+ const view=projection.project(manifest,root);
+ // A complete/private archive must also satisfy the original lossless
+ // predecessor-chain validation. The safe hosted receipt never substitutes
+ // for this check when the original archive source is available.
+ const c=projection.receipt(root);
+ if(fs.existsSync(path.join(root,c.private_source_path))){
+  const routing=require('./bb-routing-activation-release-binding');
+  const prior=JSON.parse(routing.readPredecessorPath(root,'RELEASE_MANIFEST.json'));
+  const exact=projectExactHistoricalMetadata(prior);
+  if(!require('node:util').isDeepStrictEqual(view,exact))throw Error('Public historical projection differs from exact private archive');
+ }
+ return view;
+}
+module.exports={KEY,BASE,ID,amendment,currentAuditArtifactHash,projectHistoricalMetadata,projectExactHistoricalMetadata};

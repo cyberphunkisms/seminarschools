@@ -23,7 +23,7 @@ check(indra.includes('fine-line-rainbow-dual') && !/canonical-static-wide|feMorp
 check(!page.includes('// ===== Loop =====') && !page.includes('function tryLoop()'), 'about page does not auto-loop at the footer');
 check(!page.includes('Rubber-band pull-up at top'), 'about page does not intercept ordinary top scrolling');
 check(page.includes('href="#threshold">Return to the beginning</a>'), 'footer has an explicit return link');
-check(home.includes('data-homepage-contract="business-card-project-web-v1"') && footer.includes("'/about/'"), 'homepage contract and shared navigation retain the About route');
+check(home.includes('data-homepage-contract="branching-project-tree-v3"') && footer.includes("'/about/'"), 'homepage contract and shared navigation retain the About route');
 check((page.match(/<script\b/gi) || []).length === (page.match(/<\/script>/gi) || []).length, 'about page has balanced script tags');
 if (failed) {
   console.error(`\n${failed} about-page guard(s) failed.`);

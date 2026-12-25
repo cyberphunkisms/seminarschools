@@ -78,7 +78,13 @@ const verifiedLearningSteps = [
 const checksPrebuiltPublic = [verifiedPrebuiltSteps, verifiedLearningSteps].some(
   steps => netlifyBuildCommand === steps.join(' && ')
 );
-assert(netlify.includes('publish = "public"') && (rebuildsPublic || checksPrebuiltPublic), 'Netlify must publish only public/ and build or verify that directory before publishing.');
+let currentNative=false;
+try{
+ const plan=JSON.parse(require('child_process').execFileSync(process.execPath,['scripts/run-python.js','scripts/run-native-release-build.py','--plan'],{cwd:__dirname+'/..',encoding:'utf8'}));
+ const stages=plan.stages.map(x=>x.join(' '));
+ currentNative=stages[0]==='node scripts/restore-upload-source.cjs'&&stages[1]==='node scripts/verify-prebuilt-site.cjs'&&stages[2]==='node scripts/prepare-protected-learning.mjs'&&stages.includes('node scripts/verify-front-facing-boundary.js');
+}catch(_){}
+assert(netlify.includes('publish = "public"') && (rebuildsPublic || checksPrebuiltPublic || currentNative), 'Netlify must publish only public/ and build or verify that directory before publishing.');
 assert(env.includes('STRIPE_WEBHOOK_SECRET='), 'Environment example is missing STRIPE_WEBHOOK_SECRET.');
 assert(setup.includes('/api/stripe-payment-webhook'), 'Setup guide is missing the Stripe webhook step.');
 assert(setup.includes('same email as Stripe Checkout'), 'Setup guide does not document attendee-email matching.');

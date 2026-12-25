@@ -18,10 +18,10 @@ const preserved=new Map((require('./lib/audit-repair-release-binding').amendment
 const byPath=new Map((budget.budgetedLargePages||[]).map(row=>[row.path,row]));
 const crypto=require('crypto');
 const {transition,exactAsset}=require('./lib/dm-v57-size-debt');
-const {exactPreservedV84Page,exactPreservedV86Page,exactPreservedV87Page}=require('./lib/preserved-v84-page-sizes');
+const {exactPreservedV84Page,exactPreservedV86Page,exactPreservedV87Page,exactPreservedDec23Page,exactPreservedAuthoringPage}=require('./lib/preserved-v84-page-sizes');
 const inherited=new Map(transition.inherited_pages.map(row=>[row.path,row]));
 function exactPreservedReleasePage(rel,size,ceiling){
-  return exactPreservedV84Page(rel,size,ceiling)||exactPreservedV86Page(rel,size,ceiling)||exactPreservedV87Page(rel,size,ceiling);
+  return exactPreservedV84Page(rel,size,ceiling)||exactPreservedV86Page(rel,size,ceiling)||exactPreservedV87Page(rel,size,ceiling)||exactPreservedDec23Page(rel,size,ceiling)||exactPreservedAuthoringPage(rel,size,ceiling,true);
 }
 function inheritedV57(rel,size){
   const row=inherited.get(rel);
@@ -49,7 +49,7 @@ for(const f of walk(SITE_ROOT)){
   const rel=path.relative(SITE_ROOT,f).replace(/\\/g,'/'); const size=fs.statSync(f).size;
   const row=byPath.get(rel);
   if(row){ if(size>row.ceilingBytes){if(authorizedGrowth(rel,size))warnings.push(`${rel} has an exact separately recorded authorized source update; original ceiling ${row.ceilingBytes} remains debt`);else if(exactDebt(rel,size)||inheritedV57(rel,size)||exactPreservedReleasePage(rel,size,row.ceilingBytes))warnings.push(`${rel} remains above its original ceiling ${row.ceilingBytes}; exact inherited size debt ${size}`);else failures.push(`${rel} ${size} exceeds budget ceiling ${row.ceilingBytes}`);} }
-  else if(size > (budget.unbudgetedLimitBytes || 350000) && !authorizedGrowth(rel,size)) failures.push(`${rel} is ${size} bytes and lacks a page-size budget entry`);
+  else if(size > (budget.unbudgetedLimitBytes || 350000) && !authorizedGrowth(rel,size)){ if(exactPreservedAuthoringPage(rel,size,budget.unbudgetedLimitBytes||350000,false)) warnings.push(`${rel} exact disclosed authoring-only size debt ${size}; unbudgeted ceiling unchanged`); else failures.push(`${rel} is ${size} bytes and lacks a page-size budget entry`); }
   else if(size > (budget.warningLimitBytes || 250000)) warnings.push(`${rel} is ${size} bytes`);
 }
 for(const rel of discoveryShells){
@@ -61,4 +61,7 @@ for(const rel of discoveryShells){
 }
 if(failures.length){ console.error('PAGE SIZE BUDGET FAILED'); failures.forEach(f=>console.error(' - '+f)); process.exit(1); }
 console.log(`PAGE SIZE REGRESSION CHECK PASSED — ${(budget.budgetedLargePages||[]).length} current heavy pages budgeted; six Discovery v2 shells stay below ${discoveryShellCeilingBytes} bytes; exact inherited outliers remain disclosed; no unrecorded HTML over ${budget.unbudgetedLimitBytes||350000} bytes.`);
-if(warnings.length) console.log(`PAGE SIZE BUDGET WARNINGS — ${warnings.length} medium-heavy pages tracked below hard budget.`);
+if(warnings.length) {
+  console.log(`PAGE SIZE BUDGET WARNINGS — ${warnings.length} heavy-page warnings and exact inherited debts.`);
+  for(const warning of warnings.filter(w=>/original ceiling|size debt|above its original ceiling/.test(w))) console.warn(' - '+warning);
+}

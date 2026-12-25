@@ -1,0 +1,184 @@
+{
+  "modules/aparthistory/gallery/gallery.js": {
+    "before": "6590d3623f84907d6bffd15c2b4dbd673c43fdb1352f0476c8a7bdd334c0aba2",
+    "after": "6aeb0f1869405444a7104a0c0d938d6e92e9f36ff8b5d5338564acc8f5d66b2d",
+    "replacements": [
+      [
+        "  function showMatches() {",
+        "  // Match individually printed years without inventing intervening dates.\n  function labelYears(date, sortYear) {\n    const label = String(date ?? '');\n    const years = new Set();\n    const add = (year, era) => years.add(Number(year.replace(/,/g,'')) * (era.toLowerCase()==='bce' ? -1 : 1));\n    for (const m of label.matchAll(/\\b(\\d{1,3}(?:,\\d{3})+|\\d{1,5})\\s*(bce|ce)\\b/gi)) add(m[1], m[2]);\n    for (const m of label.matchAll(/\\b(\\d{1,3}(?:,\\d{3})+|\\d{1,5})\\s*(?:to|[–—-])\\s*(?:\\d{1,3}(?:,\\d{3})+|\\d{1,5})\\s*(bce|ce)\\b/gi)) add(m[1], m[2]);\n    // A positive chronology with no BCE label can also contain unmarked CE years.\n    // Include separate dated clauses even when another clause explicitly says CE.\n    if (sortYear > 0 && !/\\bBCE\\b/i.test(label)) {\n      for (const m of label.matchAll(/\\b[1-9]\\d{3}\\b/g)) add(m[0], 'CE');\n    }\n    return years;\n  }\n\n  function showMatches() {"
+      ],
+      [
+        "        return expansion?.sortYears[work.id] === (isYear[1].toLowerCase() === 'bce' ? -year : year);",
+        "        const signedYear = isYear[1].toLowerCase() === 'bce' ? -year : year;\n        return expansion?.sortYears[work.id] === signedYear || labelYears(work.date, expansion?.sortYears[work.id]).has(signedYear);"
+      ],
+      [
+        "  let viewIndex = 0;",
+        "  // Keep the selected photograph in a shared link. Legacy links omit view and\n  // still open the first image; an index only belongs to the requested work.\n  const requestedView = initialParams.get('view');\n  const viewNumber = /^[1-9]\\d*$/.test(requestedView ?? '') ? Number(requestedView) : 1;\n  let viewIndex = requestedID === currentID && Number.isSafeInteger(viewNumber) &&\n    viewNumber <= worksById.get(currentID).views.length ? viewNumber - 1 : 0;"
+      ],
+      [
+        "      url.searchParams.set('work', String(currentID));",
+        "      url.searchParams.set('work', String(currentID));\n      if (viewIndex > 0) url.searchParams.set('view', String(viewIndex + 1));\n      else url.searchParams.delete('view');"
+      ],
+      [
+        "    loadView(work);\n  }\n\n  function loadView(work) {",
+        "    loadView(work);\n    syncUrl();\n  }\n\n  function loadView(work) {"
+      ],
+      [
+        "  if (!data?.works?.length) {",
+        "  const expansion = globalThis.AP_ART_HISTORY_EXPANSION;\n  if (!data?.works?.length || !expansion?.works?.length) {"
+      ],
+      [
+        "  const expansion = globalThis.AP_ART_HISTORY_EXPANSION;\n  const works =",
+        "  const works ="
+      ],
+      [
+        "  renderMemorizationSet();\n  renderWork();\n  if (firstLook",
+        "  renderMemorizationSet();\n  renderWork();\n  // Only show interactive controls when the actual catalogue has rendered.\n  document.querySelectorAll('[data-gallery-interactive]').forEach(el => { el.hidden = false; });\n  byId('gallery-paper-study').hidden = true;\n  if (firstLook"
+      ]
+    ]
+  },
+  "modules/aparthistory/gallery/media/browse-media.js": {
+    "before": "1ac11a3fd8ff361dfff8763520850f8117dbc910fa8b95ee480ac674119f33f5",
+    "after": "b2ecc73bc584f51c7210568cd4f20822a8d3befa90eaf91ea4fb34126897c45c",
+    "replacements": [
+      [
+        "const apOnly = params.get('ap') === '1' && (!type || type.apIds.length > 0);",
+        "const apOnly = params.get('ap') === '1';"
+      ],
+      [
+        "    count.textContent = countLabel(ids.length, apOnly ? 'AP work' : 'work') + ' in chronological order' +\n      (apOnly || !apCount ? '' : ' · ' + apCount + ' in the AP 250');\n    byId('date-guide').hidden = false;",
+        "    if (apOnly && !ids.length) {\n      count.textContent = 'No works in this medium are in the AP 250. Choose Show all to browse the full medium.';\n      return;\n    }\n    count.textContent = countLabel(ids.length, apOnly ? 'AP work' : 'work') + ' in chronological order' +\n      (apOnly || !apCount ? '' : ' · ' + apCount + ' in the AP 250');\n    byId('date-guide').hidden = false;"
+      ]
+    ]
+  },
+  "modules/aparthistory/gallery/inquiry.js": {
+    "before": "15c2315e785a79f5cad212388e46320c99ef56e3a7333e888d610014c234aad2",
+    "after": "c015b4a02a3b05ff7eb81af27ff673b6511e7a02f91172c2b8b81bfa6228ca59",
+    "replacements": [
+      [
+        "  let showing = null;",
+        "  let showing = null;\n  let wasVisible = null;"
+      ],
+      [
+        "    if (showing === w) return;\n    showing = w;",
+        "    const visible = !at('study-lesson').hidden;\n    if (showing === w && wasVisible === visible) return;\n    showing = w;\n    wasVisible = visible;"
+      ],
+      [
+        "    if (!w || at('study-lesson').hidden) return;",
+        "    if (!w || !visible) return;"
+      ],
+      [
+        "  new MutationObserver(render).observe(at('art-number'), {childList:true,subtree:true,characterData:true});",
+        "  const observer = new MutationObserver(render);\n  observer.observe(at('art-number'), {childList:true,subtree:true,characterData:true});\n  observer.observe(at('study-lesson'), {attributes:true,attributeFilter:['hidden']});"
+      ],
+      [
+        "function panel(w, letter) {",
+        "function panel(w, letter, onViewChange) {\n    let currentView;"
+      ],
+      [
+        "      imageLink.href = v.url;",
+        "      currentView = v;\n      imageLink.href = v.url;"
+      ],
+      [
+        "      select.addEventListener('change', () => show(Number(select.value)));",
+        "      select.addEventListener('change', () => {\n        show(Number(select.value));\n        onViewChange();\n      });"
+      ],
+      [
+        "    return card;\n  }\n\n  const drafts",
+        "    return {card, view: () => currentView};\n  }\n\n  const drafts"
+      ],
+      [
+        "    comparing.append(panel(w,'A'),panel(peer,'B'));",
+        "    const updateShownCopy = () => { if (copy.open) plain.value = transcript(); };\n    const viewA = panel(w,'A',updateShownCopy);\n    const viewB = panel(peer,'B',updateShownCopy);\n    comparing.append(viewA.card,viewB.card);"
+      ],
+      [
+        "const cite = item => [item.title, item.creator, item.date, item.medium, sourceFor(item).label + ' · ' + sourceFor(item).url].join('\\n');",
+        "const cite = (item,view) => [item.title, item.creator, item.date, item.medium, sourceFor(item).label + ' · ' + sourceFor(item).url,\n      ...(view ? ['View at export: ' + clean(view.label) + ' · ' + view.url, ...(view.credit ? ['Image credit: ' + clean(view.credit)] : [])] : [])].join('\\n');"
+      ],
+      [
+        "'A · ' + cite(w),",
+        "'A · ' + cite(w,viewA.view()),"
+      ],
+      [
+        "'B · ' + cite(peer),",
+        "'B · ' + cite(peer,viewB.view()),"
+      ],
+      [
+        "function panel(w, letter, onViewChange) {",
+        "function panel(w, letter, onViewChange, chosenIndex, rememberView) {"
+      ],
+      [
+        "    const start = defaultViews[w.id] || 0;",
+        "    const preferred = chosenIndex ?? defaultViews[w.id] ?? 0;\n    const start = w.views[preferred] ? preferred : 0;"
+      ],
+      [
+        "        show(Number(select.value));\n        onViewChange();",
+        "        const i = Number(select.value);\n        show(i);\n        rememberView(i);\n        onViewChange();"
+      ],
+      [
+        "  const drafts = new Map();",
+        "  const drafts = new Map();\n  const chosenViews = new Map();"
+      ],
+      [
+        "    const viewA = panel(w,'A',updateShownCopy);\n    const viewB = panel(peer,'B',updateShownCopy);",
+        "    const pairKey = w.id + ':' + peer.id;\n    const savedViews = chosenViews.get(pairKey) || {};\n    const remember = side => i => { savedViews[side] = i; chosenViews.set(pairKey, savedViews); };\n    const viewA = panel(w,'A',updateShownCopy,savedViews.A,remember('A'));\n    const viewB = panel(peer,'B',updateShownCopy,savedViews.B,remember('B'));"
+      ],
+      [
+        "'View at export: ' + clean(view.label)",
+        "'Selected view at export: ' + clean(view.label)"
+      ],
+      [
+        "    const download = control('Download this study', () => {\n      try {\n        const url = URL.createObjectURL(new Blob([transcript()], {type:'text/plain;charset=utf-8'}));\n        const a = create('a'); a.href = url; a.download = 'Art-study-' + w.id + '-and-' + peer.id + '.txt';\n        bottom.append(a); a.click(); a.remove();\n        setTimeout(() => URL.revokeObjectURL(url),30000);\n        message.textContent = 'If the file did not download, open the text above and copy it.';\n      } catch {\n        copy.open = true; plain.value = transcript(); plain.select();\n        message.textContent = 'Copy the selected text to keep your study.';\n      }\n    },true);",
+        "    const download = control('Download this study', () => {\n      let url = null, a = null;\n      try {\n        url = URL.createObjectURL(new Blob([transcript()], {type:'text/plain;charset=utf-8'}));\n        a = create('a'); a.href = url; a.download = 'Art-study-' + w.id + '-and-' + peer.id + '.txt';\n        bottom.append(a); a.click();\n        message.textContent = 'If the file did not download, open the text above and copy it.';\n      } catch {\n        copy.open = true; plain.value = transcript(); plain.focus(); plain.select();\n        message.textContent = 'Copy the selected text to keep your study.';\n      } finally {\n        if (a) a.remove();\n        if (url) setTimeout(() => URL.revokeObjectURL(url),30000);\n      }\n    },true);"
+      ]
+    ]
+  },
+  "modules/aparthistory/gallery/index.html": {
+    "before": "6ecd5746a50bbf72b01b1f45798470e6e627550d43b6e5a93469582cd231c20d",
+    "after": "5e8fad67fe945352f8defe75739346511fc5d58e2fd4810a3c76aa7266408e8b",
+    "replacements": [
+      [
+        "gallery.js?v=6590d3623f84",
+        "gallery.js?v=6aeb0f186940"
+      ],
+      [
+        "inquiry.js?v=15c2315e785a",
+        "inquiry.js?v=c015b4a02a3b"
+      ],
+      [
+        "<div class=\"order-control\">",
+        "<div class=\"order-control\" data-gallery-interactive hidden>"
+      ],
+      [
+        "<a class=\"button memory-link\" href=\"#memorize\">",
+        "<a class=\"button memory-link\" href=\"#memorize\" data-gallery-interactive hidden>"
+      ],
+      [
+        "<button id=\"browse-button\" class=\"button\" type=\"button\">",
+        "<button id=\"browse-button\" class=\"button\" type=\"button\" data-gallery-interactive hidden>"
+      ],
+      [
+        "  <main class=\"shell gallery\" aria-label=\"AP Art History gallery\">",
+        "  <section id=\"gallery-paper-study\" class=\"shell\" aria-labelledby=\"great-wave-offline-title\"><h2 id=\"great-wave-offline-title\">Study Hokusai’s Great Wave</h2><p>If the interactive gallery is not available, <a href=\"https://www.metmuseum.org/art/collection/search/39799\">open The Met’s impression JP2569</a>, a source listed in the gallery.</p><p>Compare the wave and Mount Fuji. Which takes up more space, and what does their difference in size make you notice first? In your notebook, sketch the two shapes and point to one detail in the print that supports your answer.</p></section>\n  <main class=\"shell gallery\" aria-label=\"AP Art History gallery\" data-gallery-interactive hidden>"
+      ],
+      [
+        "<section class=\"shell memorize\" id=\"memorize\" aria-labelledby=\"memorize-title\">",
+        "<section class=\"shell memorize\" id=\"memorize\" aria-labelledby=\"memorize-title\" data-gallery-interactive hidden>"
+      ],
+      [
+        "<noscript><p class=\"shell\">Enable JavaScript to use the artwork viewer.</p></noscript>\n<script src=\"/js/mandala.js",
+        "<script src=\"/js/mandala.js"
+      ]
+    ]
+  },
+  "modules/aparthistory/gallery/media/index.html": {
+    "before": "9819685126d10cb40e68a808f6e2523e6c542de34ebb0994872b0b201ab1f10e",
+    "after": "e2ab8540afa0029264d34642cddd65149a6fed930752a77a31849deb73b3a620",
+    "replacements": [
+      [
+        "browse-media.js?v=1ac11a3fd8ff",
+        "browse-media.js?v=b2ecc73bc584"
+      ]
+    ]
+  }
+}

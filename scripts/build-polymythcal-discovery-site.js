@@ -253,12 +253,13 @@ ${calendar ? '<div id="pmdCalendar" class="pmd-calendar" hidden></div>' : ''}
 }
 
 function utilityTools(surface, locale) {
+  const help = require('../release/extensions/calendar-help/publish.cjs').copies[locale];
   const t = ui[locale], fr = locale === 'fr';
   return `<details class="pmd-more"><summary>${fr ? 'Plus' : 'More'}</summary><div class="pmd-more-body">
 <div id="pmdPersonalTools" class="pmd-personal-tools" aria-label="${fr ? 'Vos outils' : 'Your tools'}"><button id="pmdShare" type="button">${t.share}</button></div>
 ${staticNavigation(surface, locale)}${focusedCalendars(locale, surface === 'main')}
 <div class="pmd-tool-links"><a href="/polymythseminars/${fr ? 'fr/' : ''}subscribe/">${t.feeds}</a><a href="/polymythseminars/${fr ? 'fr/' : ''}submit/">${t.submit}</a><a href="/polymythseminars/${fr ? 'fr/' : ''}correct/">${t.correct}</a><a id="pmdLanguageLink" href="${surfaces[surface][locale].alternate}" hreflang="${fr ? 'en-CA' : 'fr-CA'}">${fr ? t.english : t.french}</a></div>
-<details class="pmd-search-tips"><summary>${fr ? 'Aide à la recherche' : 'Search tips'}</summary><p id="pmdSearchHelp">${fr ? 'Cherchez un mot, une forme au pluriel ou une expression entre guillemets. Les filtres se combinent. Dans Soumissions, choisissez Consignes pour chercher le texte de l’appel.' : 'Search a word, a plural form, or an exact phrase in quotes. Combine filters to narrow the results. In Submissions, choose Prompt text to search the actual brief.'}</p></details>
+<details class="pmd-search-tips"><summary>${fr ? 'Aide à la recherche' : 'Search tips'}</summary><p id="pmdSearchHelp">${help.old} ${help.more}</p></details>
 </div></details>`;
 }
 

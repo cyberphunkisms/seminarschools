@@ -10,11 +10,11 @@ const {runCoreLengthGateSelfTest, validateCoreLength} = require('./sync-core-per
 const ROOT = path.resolve(__dirname, '..');
 const siteOnly = process.argv.includes('--site-only');
 const failures = [];
-const EXPECTED_TOTAL = 1288;
+const EXPECTED_TOTAL = 1289;
 const EXPECTED_SECTION_COUNTS = Object.freeze({
   analysis: 32, citation: 347, corehistory: 33, coreplus: 55,
   degorgonification: 55, 'framework-core': 1, gorgonification: 137,
-  idiomary: 44, learnings: 29, methodology: 401, pending: 18,
+  idiomary: 44, learnings: 29, methodology: 402, pending: 18,
   'pending-user-authorship': 2, polycognate: 24, rainbowsol: 3,
   sabachtan: 35, studylist: 72,
 });

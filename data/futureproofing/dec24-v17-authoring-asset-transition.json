@@ -1,0 +1,111 @@
+{
+  "schema": "dec24-v17-exact-authoring-asset-transition-v1",
+  "scope": "Exact editable CV archive and localized source provenance from prior V16; diagnostic projection only, no broader size or native authority.",
+  "prior_transition_sha256": "b12e6d0f8c0c43b4e3652b1dec4479920af208c1df738d4a2b257ec541ee5f49",
+  "unchanged_budget_sha256": "9e1fd31b6f66ac20d3a0bc19cbb1ed7f06d9829ab38b2d4bb84149a830b11f96",
+  "measured_source_commit": "bc829736c4102a761cc278e93a62c5fe1a49250a",
+  "measured_source_tree": "0b1b33d7a5741928c4bd54050da26324fdcf8677",
+  "before": {
+    "files": 14160,
+    "bytes": 719946739,
+    "tree_sha256": "c9e7fe197d63bd3c3b38470621e97d2fb7270c940bd8d808bad03c3b6520bee4"
+  },
+  "aggregate": {
+    "files": 14160,
+    "bytes": 719947869,
+    "tree_sha256": "8e6130cd319ec581d408a5ef9b09c054a8166b3e7d9a8ecd9263abd2ef321222",
+    "original_ceiling_bytes": 171000000,
+    "explicit_downloads": {
+      "count": 922,
+      "bytes": 477923846
+    },
+    "non_downloads": {
+      "count": 13238,
+      "bytes": 242024023
+    }
+  },
+  "changed_paths": [
+    {
+      "path": "saul/fa/index.html",
+      "old": {
+        "sha256": "c6caf04d50adcf9af3a31163e9c8f3d1c1a76adad17ee0e2ef0701e531e478f4",
+        "size": 275000
+      },
+      "new": {
+        "sha256": "7c302435a72e3acb7b2605b6576e5654d7dbffe294d94bdc1998069b8adde40c",
+        "size": 275226
+      },
+      "source": {
+        "sha256": "4f1b6296bc93701d77597549f490380d15ba2a2c0cfb478e104b4aa9fa7730aa",
+        "size": 274719
+      }
+    },
+    {
+      "path": "saul/fr/index.html",
+      "old": {
+        "sha256": "72e433ad35003f2cee518040cbf32862c4f9b4bd8976372a363c1d7120964067",
+        "size": 274976
+      },
+      "new": {
+        "sha256": "b23929330c3f6ad4260d156ddbb79f7bdcf19b1d51ee551ace0b915274b0bcc4",
+        "size": 275202
+      },
+      "source": {
+        "sha256": "69b20a2486c64ca799db8a131adf3d27fcfa96f95b6d0b31607e0b8afc476cfc",
+        "size": 274638
+      }
+    },
+    {
+      "path": "saul/index.html",
+      "old": {
+        "sha256": "bdef8333c8b1d0e6613a63cb869bf117129ab06ebd88a1c28134d31f036eb4a6",
+        "size": 275043
+      },
+      "new": {
+        "sha256": "b8b09b60b3241db670db5b50ceea26b58d7f18518da71abcf428389d24dae97a",
+        "size": 275269
+      },
+      "source": {
+        "sha256": "f1d7b36701bfaa6f2b13dbadd653c03077e71bc50262fd90c4b977ed77203aae",
+        "size": 274714
+      }
+    },
+    {
+      "path": "saul/zh-hans/index.html",
+      "old": {
+        "sha256": "6703167444b112a3a88bd4fa131e8068092a211cd5055b7aced20e7cd75d180c",
+        "size": 274911
+      },
+      "new": {
+        "sha256": "614c479e96d43e275c12b5b7dca8e90adde606362f93ecddd1ed767f04a8ac8f",
+        "size": 275137
+      },
+      "source": {
+        "sha256": "a0518e9edc4fbb0825b78f007e3e5da02f536fae468ba6aa7055450680ab28f7",
+        "size": 274583
+      }
+    },
+    {
+      "path": "saul/zh-hant/index.html",
+      "old": {
+        "sha256": "6a78462dc5708cd9bd005fe45c56e0f4ecda058e28d488a3dd313c302afb352d",
+        "size": 274910
+      },
+      "new": {
+        "sha256": "d2faa33adacf042b398f8ec29dc9f3b531cb4c0f959d6949fb1c6508ddce4302",
+        "size": 275136
+      },
+      "source": {
+        "sha256": "7875a1b39383efe9ae4755a361685c067e8d2fa27f4e12fdde2881b25bb812e6",
+        "size": 274582
+      }
+    }
+  ],
+  "payload_hashes": {
+    "release/saul-map-archive-fallback/contract.json": "e066340ad0ae147fb455e9a3ec29ec9daba72b1e50f44c79286b45972e102d8e",
+    "release/saul-map-archive-fallback/publish.cjs": "e6b764e068b62024ce90cc426502b654dbc1c08b8c5f400f7b103f55cd68a948"
+  },
+  "prior_inventory_sha256": "ad803837c28977109ba391047118f641e327614d21ba08c55fba2982b48e2ae5",
+  "current_inventory_sha256": "93b07e432cc642295566875888ffbef3df4a1a5fbcb73574cb1117e172825c3f",
+  "note": "Actual exact five path diagnostic projection, unchanged 922 downloads, old aggregate/type ceiling retained. No clean new build or native deployment proof."
+}

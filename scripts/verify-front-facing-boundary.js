@@ -403,7 +403,7 @@ requireVisible('saul/index.html', [
   'Download professional CV',
   'Professional CV',
   'Full career history PDF',
-  'Places behind the work',
+  'Work, study and travel',
   'Historical Career & Project Archive',
 ]);
 requireRaw('saul/index.html', [
@@ -414,12 +414,19 @@ requireRaw('saul/index.html', [
   'Not Current',
 ]);
 forbidVisible('saul/index.html', [
+  'Places behind the work',
   'Choose the email shown in the file',
   'Output archive',
   'Complete output archive',
   'Return to current CV focus',
 ]);
 forbidRaw('saul/index.html', ['cv-return-focus']);
+// Preserve the shared English CV body in all summary-only locale views.
+for (const rel of ['saul/index.html','saul/fr/index.html','saul/zh-hant/index.html','saul/zh-hans/index.html','saul/fa/index.html']) {
+  requireVisible(rel, ['Work, study and travel']);
+  forbidRaw(rel, ['Places behind the work']);
+  requireRaw(rel, ['mapTitle: "Work, study and travel"', 'data-profile="mapEyebrow">Map</span>']);
+}
 
 if (exists('saul/index.html')) {
   const html = read('saul/index.html');
@@ -663,16 +670,32 @@ forbidRaw('js/site.js', ['SITE_BUILD', 'cl91 · 2026-06-25']);
 // boundary in the default (production) profile. Never infer a profile from a
 // missing link or otherwise fall back to the historical contract.
 const {authoring, nativeRoutes: bbNativeRoutes} = require('./lib/release-artifact-profile.cjs').releaseArtifactProfile(ROOT);
+try { require('./lib/bb-opening-route-contract.cjs').verify(ROOT, {publicTree:true,authoring}); } catch (error) { fail(error.message); }
+// Repeat the title check after the late home and link publishers, not just
+// at the earlier catalogue stage. Native search is not optional.
+try { require('./verify-book-title.cjs').verifyBookTitle(path.join(ROOT, 'public'), {authoring}); } catch (error) { fail(error.message); }
+// The lowercase hosted portal maps to its exact case-preserving native file.
+// Verify that the late publishers did not overwrite its canonical or receipt.
+if (!authoring) {
+  try { require('./lib/archipelagos-native-canonical.cjs').verify(ROOT, JSON.parse(read('public/site-release.json')), read('public/sitemap.xml')); } catch (error) { fail(error.message); }
+}
+// Both print and donation surfaces are verified after the last native writer.
+const donorTablet = require('node:child_process').spawnSync(process.execPath,
+  ['scripts/run-python.js', '-B', 'release/extensions/donor-tablet-continuity/publish.py',
+    authoring ? 'authoring-check' : 'native-check'], {cwd:ROOT, encoding:'utf8'});
+if (donorTablet.status !== 0) fail('Donor/Tablet continuity failed: ' + (donorTablet.stderr || donorTablet.error?.message || donorTablet.stdout || 'missing result').trim());
+try { require('../release/ielts-rubric-successor/verify-current.cjs').verify(ROOT, authoring ? 'authoring' : 'native'); } catch(error) { fail('Current IELTS public guide: '+error.message); }
+if (!authoring) { try { require('../release/ran-prediction/publish.cjs').native(ROOT,true); } catch(error) { fail('Ran prediction and paper continuity: '+error.message); } }
 if (authoring) {
   // Preserve the original guide and print pathways within this specific
   // projection. Its public output is deliberately not accepted as production.
   for (const entry of ['bb/index.html','public/bb/index.html']) {
     requireVisible(entry, [
-      'Make your wormcard.',
-      'Run a burrow with wormcards.',
-      'AI-assisted BB is the priority workflow.',
-      'The human Dimensional Master and AI work together',
-      'A paper or document version remains playable.',
+      'Make a character card.',
+      'Guide a group through a story.',
+      'As the guide, you describe the scene and decide how each choice fits the text.',
+      'Use the AI board to track the group’s decisions, or keep your own notes on paper.',
+      'Make a character on paper',
       'Let time matter.',
       'Take the books to your table',
     ]);
@@ -680,7 +703,11 @@ if (authoring) {
       'href="/polymyth/dmboard/"',
       'href="/bookwormcard/"',
       'href="/bookwormcard/pdf/#illustrated-books"',
+      '/bookwormcard/pdf/books/quick-character-sheet.pdf',
+      '/bookwormcard/pdf/books/character-class-workbook.pdf',
+      '/bookwormcard/pdf/books/first-letters-writing-edition.pdf'
     ]);
+    forbidVisible(entry, ['Make your wormcard.', 'Run a burrow with wormcards.', 'AI-assisted BB is the priority workflow.']);
   }
   for (const target of ['bookwormcard/index.html','bookwormcard/pdf/index.html','polymyth/dmboard/index.html']) {
     if (!exists(target) || !exists('public/' + target)) fail('Editable BB pathway is missing: ' + target);

@@ -1,0 +1,39 @@
+{
+  "schema": "dm-atlas-citation-availability-v1",
+  "scope": "Presentation only, exact live-derived correction on previous native directory successor; retain previous owner digest and inverse. No historical-source/model/schema/account changes.",
+  "public_live_base": {
+    "atlas_js": "3fe93d3e90e184340a423d4e661530a4ed2eeb5c06e977141e788e5b49296d48",
+    "project_html": "fcc081920246a3226fb7cd6ad9cad8757ac11e23e011c67139c921013c0d7b91"
+  },
+  "live_projection_js": "091f43f029c7de58c64113042989748d797cca4457eb5ed1094ec2db3838ee3c",
+  "paths": {
+    "dominusmundi/mindmap/assets/atlas.js": {
+      "before": "a8bdfca4bebc70f7c80b6979479b89cf50010a74a8290b35cd8a1a3b3ad585e1",
+      "after": "24b7b1d5847e102e971371ea23994b2e7fd800c890c4aa03c1fbe2f5b441faf5",
+      "pairs": [
+        [
+          "  }else if(k==='evidence'){\n    html+=go(o.source_id,`Source lines ${o.start_line}–${o.end_line}`)+(o.locator?row('Where in the source',o.locator):'')+(o.quote?`<div class=\"quote\">${esc(o.quote)}</div>`:'')+`<p>${esc(o.note)}</p>`;\n  }else if(k==='sources'){\n",
+          "  }else if(k==='evidence'){\n    const source=registry.get(o.source_id);\n    html+=go(o.source_id,`Source lines ${o.start_line}–${o.end_line}`)+(o.locator?row('Where in the source',o.locator):'')+(o.quote?`<div class=\"quote\">${esc(o.quote)}</div>`:'<p class=\"muted-note\">The public model records the locator; it does not include the source passage.</p>')+`<p>${esc(o.note)}</p>`;\n    if(source&&!source.public_url&&!source.local_snapshot)html+='<p class=\"muted-note\">No public source link is included for this record. A reader cannot independently inspect the cited passage here.</p>';\n    else if(source?.public_url&&!source.locator&&!source.local_snapshot)html+='<p class=\"muted-note\">The link leads to the project overview, which may differ from the cited edition.</p>';\n  }else if(k==='sources'){\n"
+        ],
+        [
+          "    html+=`<p class=\"definition\">${esc(o.note)}</p>`+row('Recovery',o.recovery)+row('Version',o.version||'Not supplied')+row('Authority',o.authority);\n    if(o.public_url)html+=`<p><a href=\"${esc(o.public_url)}\" target=\"_blank\" rel=\"noopener\">Open source ↗</a></p>`;\n    else if(o.local_snapshot){const f=o.local_snapshot.split('/').pop();html+=`<p><a href=\"sources/${encodeURIComponent(f)}\" target=\"_blank\" rel=\"noopener\">Open source snapshot ↗</a></p>`;}\n    if(o.library_file_id)html+=`<p><a href=\"https://chatgpt.com/library?file_id=${encodeURIComponent(o.library_file_id)}&account_id=personal\" target=\"_blank\" rel=\"noopener\">Open original file ↗</a></p>`;\n",
+          "    html+=`<p class=\"definition\">${esc(o.note)}</p>`+row('Recovery',o.recovery)+row('Version',o.version||'Not supplied')+row('Authority',o.authority);\n    if(o.public_url)html+=`<p><a href=\"${esc(o.public_url)}\" target=\"_blank\" rel=\"noopener\">${o.locator?'Open source ↗':'Open project overview ↗'}</a></p>`+(o.locator?'':'<p class=\"muted-note\">This project link does not identify the cited source edition.</p>');\n    else if(o.local_snapshot){const f=o.local_snapshot.split('/').pop();html+=`<p><a href=\"sources/${encodeURIComponent(f)}\" target=\"_blank\" rel=\"noopener\">Open source snapshot ↗</a></p>`;}\n    else html+='<p class=\"muted-note\">No public source link is included. This entry records provenance rather than providing independent access to the original.</p>';\n    if(o.library_file_id)html+=`<p><a href=\"https://chatgpt.com/library?file_id=${encodeURIComponent(o.library_file_id)}&account_id=personal\" target=\"_blank\" rel=\"noopener\">Open original file ↗</a></p>`;\n"
+        ],
+        [
+          "  const evs=o.evidence_refs||[];\n  if(evs.length)html+='<h3>Source passages</h3>'+evs.map(id=>go(id,`${registry.get(id)?.start_line?`Line ${registry.get(id).start_line} · `:''}verified text locator`)).join('');\n  if(o.source_refs?.length)html+='<h3>Sources</h3>'+o.source_refs.map(id=>go(id)).join('');\n",
+          "  const evs=o.evidence_refs||[];\n  if(evs.length)html+='<h3>Source passages and recorded locators</h3>'+evs.map(id=>{const e=registry.get(id);return go(id,`${e?.start_line?`Line ${e.start_line} · `:''}${e?.quote?'source excerpt':'recorded source locator'}`)}).join('');\n  if(o.source_refs?.length)html+='<h3>Sources</h3>'+o.source_refs.map(id=>go(id)).join('');\n"
+        ]
+      ]
+    },
+    "dominusmundi/mindmap/index.html": {
+      "before": "dffdac32da52b1790dbf00b39a969fb6001a3b9c730a19b3f3f7b331ed0343f3",
+      "after": "92c8de3729f97a2bf45941868c80db30279e179cf89fbd12a2d456593c8e2fc8",
+      "pairs": [
+        [
+          "assets/atlas.js?v=a8bdfca4bebc",
+          "assets/atlas.js?v=24b7b1d5847e"
+        ]
+      ]
+    }
+  }
+}

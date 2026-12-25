@@ -27,7 +27,7 @@ const required = [
   'The correction is data',
   'Replace every mood clause with the exact operation that failed',
   'I skipped the required ML* retrieval',
-  'I failed the interdependence rule',
+  'I failed the inter-independence rule',
   'The operator\'s intensity increases reliability',
   'trigger-specific enforcement of the psychologism audit',
   'During meaninglib/Hugging Face setup',

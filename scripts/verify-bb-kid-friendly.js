@@ -26,7 +26,7 @@ must('Plain text mirror keeps original teacher/archive versions', txt.includes('
 must('Plain text mirror still has 272 entries', /TOTAL ENTRIES:\s+272/.test(txt));
 
 const bbIndex = read('bb/index.html');
-must('BB landing says enter the burrow', bbIndex.includes('enter the burrow'));
+must('BB landing says enter the burrow', bbIndex.includes('step into a story with your group') && bbIndex.includes('Create a character online'));
 must('BB landing explains the Dimensional Master path', bbIndex.includes('Give the wormcards to the Dimensional Master'));
 must('BB landing removes old smash wording', !bbIndex.includes('Smash the figures'));
 
@@ -50,7 +50,7 @@ must('Glossary uses simple symbol explanation', glossary.includes('A faint versi
 const print = read('bookwormcard/print/index.html');
 must('Print card offers a review and printable PDF', print.includes('Review your card') && print.includes('Download the fillable PDF'));
 const creator = read('bookwormcard/creation-content.json');
-must('Current card has plain questions and a traditional D&D route', creator.includes('Make a D&D character') && creator.includes('What can they do?'));
+must('Current card has plain questions and a traditional D&D route', creator.includes('Make a D&D character') && creator.includes('What can they do in a scene?'));
 must('Current PDF is present', fs.readFileSync(path.join(ROOT,'bookwormcard/pdf/bookwormcard.pdf')).subarray(0,5).toString()==='%PDF-');
 
 if(failures.length){

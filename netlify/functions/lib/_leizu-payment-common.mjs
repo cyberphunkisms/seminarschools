@@ -1,4 +1,5 @@
 import { getStore } from '@netlify/blobs';
+import { confirmedConditionalSet } from './_confirmed-blob-write.mjs';
 
 export const PLAN_KEYS = Object.freeze([
   'starter_block',
@@ -108,8 +109,8 @@ export async function claimReference(store, record){
     return {ok:false, record:current, reason:'reference_already_claimed'};
   }
 
-  const result = await store.set(key, JSON.stringify(referenceProjection(record)), {onlyIfNew:true});
-  if(result.modified) return {ok:true, record:referenceProjection(record), claimed:true};
+  const committed = await confirmedConditionalSet(store, key, JSON.stringify(referenceProjection(record)), {onlyIfNew:true});
+  if(committed) return {ok:true, record:referenceProjection(record), claimed:true};
 
   const raced = parseRecord(await store.get(key));
   if(raced && raced.sessionId === record.sessionId) return {ok:true, record:raced, claimed:false};

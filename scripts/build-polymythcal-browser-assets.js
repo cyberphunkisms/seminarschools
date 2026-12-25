@@ -35,7 +35,7 @@ async function main(){
  const check=process.argv.includes('--check');
  const release=JSON.parse(read('RELEASE_MANIFEST.json'));
  const version=String(release.polymythcal_discovery_asset_version||'');
- if(version!=='20261223-discovery-v12')throw Error('Calendar asset version is stale; run the canonical source build before publication');
+ if(version!=='20261224-discovery-v13')throw Error('Calendar asset version is stale; run the canonical source build before publication');
  const source=read(appPath);
  const cssSource=read('css/polymythcal-discovery.css');
  const shared=['css/alive.css','css/audit43-approved.css','css/audit45-localization.css','css/calm-ux.css','css/polymythcal-features.css','css/site-wide-type-zoom.css','css/theme.css','js/footer.js','js/indra.js','js/mandala.js','js/polymythcal-discovery-core.js','js/polymythcal-features.js','js/polymythcal-policy.js','js/site-keyboard-enhancements.js','js/theme-init.js','js/theme.js'];

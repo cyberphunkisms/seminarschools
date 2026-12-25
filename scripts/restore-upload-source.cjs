@@ -11,8 +11,15 @@ const revisions = [
   ['r105-course-revision', 'scripts/apply-r105-course-revision.py'],
   ['r105-subject-library', 'scripts/apply-r105-subject-library.py'],
 ].filter(([name]) => fs.existsSync(path.join(root, 'release', name, 'manifest.json')));
-const successorHashes = new Map();
 const reviewedReleases = [...revisions.map(([name]) => name), 'r105-site-synthesis', 'r105-project-branches', 'r105-ap-study-activities', 'r105-ap-complete-modules', 'r105-ap-gallery-audit', 'r105-ap-gallery-media','r105-ap-gallery-order'];
+const hydrated = require('./lib/verify-hydrated-authoring.cjs').verifyHydratedAuthoring(
+  root, process.env.SS_RELEASE_ARTIFACT_PROFILE, reviewedReleases);
+if (hydrated) {
+  console.log('Verified hydrated editable rebuild:', hydrated.sourceFiles, 'source owners /',
+    hydrated.publicFiles, 'exact public files; historical snapshots left untouched.');
+  return;
+}
+const successorHashes = new Map();
 for (const name of reviewedReleases) {
   const location = path.join(root, 'release', name, 'manifest.json');
   if (!fs.existsSync(location)) continue;

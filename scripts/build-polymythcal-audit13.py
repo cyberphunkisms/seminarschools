@@ -5,6 +5,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import datetime, hashlib, html, json, os, re, shutil, sys, urllib.parse
 from polymythcal_public_evidence import evidence_html, decision_html, status_label, description_notice, readable_dates, verification_note
+from lunar_presentation import display_title, history_copy
 from geometry_asset_version import geometry_asset_version, geometry_body_attributes
 ROOT=Path(__file__).resolve().parents[1]
 payload=json.loads((ROOT/'polymythseminars/events.json').read_text(encoding='utf-8'))
@@ -515,7 +516,8 @@ for e in events:
  event_geometry_attrs=geometry_body_attributes(
   ROOT,f'polymythseminars/events/{sid}/index.html','calendar-event',register='quiet'
  )
- title_text=str(e.get('title') or 'Untitled listing'); title=html.escape(title_text)
+ raw_title=str(e.get('title') or 'Untitled listing'); title_text=display_title(e,public_record); title=html.escape(title_text)
+ history=history_copy(e,'both',public_record)
  content_language=str(public_record.get('content_language') or 'und')
  content_lang_attr=f' lang="{html.escape(content_language,quote=True)}"' if content_language else ''
  destination_status=str(e.get('destination_status') or '')
@@ -569,7 +571,7 @@ for e in events:
  when_text=html.escape(when_text)
  date_value=html.escape(date_value_raw,quote=True)
  page_title_parts=[title_text,date_token]
- if title_date_counts.get((title_text,date_token),0)>1 and city.lower() not in PLACEHOLDERS:page_title_parts.append(city)
+ if title_date_counts.get((raw_title,date_token),0)>1 and city.lower() not in PLACEHOLDERS:page_title_parts.append(city)
  page_title_text=' · '.join(page_title_parts)+' · Polymythcal'
  page_title=html.escape(page_title_text,quote=True)
  meta_description=html.escape(event_meta_description(e,title_text,venue,city,public_record,is_watch,desc),quote=True)
@@ -637,7 +639,7 @@ for e in events:
 {f'<section class="pm-event-description"><h2>About this listing · À propos</h2>{description_notice(public_record, 'en')}<p lang="{html.escape(str(public_record.get('description_language') or 'und'))}">{html.escape(desc)}</p></section>' if desc else ''}
 {context_html}
 {f'<details class="pm-event-pending" data-qualification-reasons="{html.escape(qualification_tokens,quote=True)}"><summary>Details still pending · Détails à confirmer</summary><p><strong>Qualification · Précision:</strong> {html.escape(reasons)}</p></details>' if reasons else ''}
-{f'<p class="pm-event-previous"><strong>Previous date · Date précédente:</strong> {html.escape(" · ".join(e.get("previous_dates") or []))}</p>' if e.get('previous_dates') else ''}
+{f'<p class="pm-event-previous"><strong>{html.escape(history[0])}:</strong> {html.escape(history[1])}</p>' if history else ''}
 {related_html}
 <footer class="pm-event-footer">
 <p class="pm-event-checked"><strong>Last checked · Dernière vérification:</strong> {html.escape(str(e.get('last_checked_at') or 'Unknown'))[:10]}</p>

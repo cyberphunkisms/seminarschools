@@ -398,6 +398,29 @@ function refreshManifestMirror(){
   writeJsonl('data/all_meaninglib_rows.jsonl',previous.map(row=>row===matches[0]?rows[0]:row));
   console.log('Manifest source mirror refreshed; unrelated dataset rows preserved');
 }
+function refreshMLMirror(){
+  const previous=read('hf_export/data/all_meaninglib_rows.jsonl').trim().split(/\n/).map(JSON.parse);
+  const snapshotTimes=[...new Set(previous.map(row=>row.exported_at))];
+  if(snapshotTimes.length!==1||!snapshotTimes[0])throw Error('ML refresh needs one existing dataset timestamp');
+  const snapshotTime=snapshotTimes[0];
+  const prior=previous.filter(row=>row.star_file==='ml');
+  const fresh=parseCanonicalMethodologylist();
+  const rows=fresh.rows.map(row=>({...row,exported_at:snapshotTime}));
+  const ids=new Set(rows.map(row=>row.id));
+  if(ids.size!==rows.length)throw Error('Duplicate ML identity');
+  for(const old of prior)if(!ids.has(old.id))throw Error('ML refresh would remove existing record '+old.id);
+  const expectedSections=new Set(Object.keys(fresh.counts));
+  const existingSections=fs.readdirSync(path.join(OUT,'data/ml/sections')).filter(file=>file.endsWith('.jsonl')).map(file=>file.slice(0,-6));
+  if(existingSections.some(section=>!expectedSections.has(section)))throw Error('ML refresh would remove a canonical section');
+  let inserted=false;const combined=[];
+  for(const row of previous){if(row.star_file==='ml'){if(!inserted){combined.push(...rows);inserted=true;}}else combined.push(row);}
+  if(!inserted)throw Error('No original ML block found');
+  for(const section of [...expectedSections].sort())writeJsonl('data/ml/sections/'+section+'.jsonl',rows.filter(row=>row.section===section));
+  writeJsonl('data/ml/methodologylist.jsonl',rows);
+  writeJsonl('data/all_meaninglib_rows.jsonl',combined);
+  writeJsonl('data/relations/crossrefs.jsonl',buildCrossrefs(combined).map(row=>({...row,exported_at:snapshotTime})));
+  console.log('ML mirror refreshed: '+rows.length+' canonical rows; every existing ID and unrelated non-ML row retained');
+}
 function refreshBBMirror(){
   const fresh=parseSeparatorFile({star:'bb',sectionFallback:'bookwormburrows',rel:'polymyth/bookwormburrows.txt',htmlRel:'polymyth/bookwormburrows/index.html'});
   const previous=read('hf_export/data/all_meaninglib_rows.jsonl').trim().split(/\n/).map(x=>JSON.parse(x));
@@ -460,7 +483,8 @@ function refreshCCMirror(){
 }
 
 try {
-  if(process.argv.includes('--bb-only')) refreshBBMirror();
+  if(process.argv.includes('--ml-only')) refreshMLMirror();
+  else if(process.argv.includes('--bb-only')) refreshBBMirror();
   else if(process.argv.includes('--cc-only')) refreshCCMirror();
   else if(process.argv.includes('--manifest-only')) refreshManifestMirror();
   else if(process.argv.includes('--game-only')) refreshGameMirrors(); else exportWithRetainedReports();

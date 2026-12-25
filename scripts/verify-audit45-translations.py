@@ -41,8 +41,7 @@ FOCUSED = (
     "writinggrads", "university", "philosophy", "humanities", "cfps",
     "lectures", "fellowships",
 )
-# The verified R28 website and the R42 event inventory preserve the same 38 alias-to-event mappings.
-FRENCH_LEGACY_ALIAS_COUNT = 38
+ALIAS_CONTRACT = json.loads((ROOT / "data/polymythcal-french-alias-contract.json").read_text(encoding="utf-8"))
 
 failures: list[str] = []
 assertions = 0
@@ -104,6 +103,31 @@ def heading(source: str, level: int = 1) -> tuple[str, str]:
         return "", ""
     lang_match = re.search(r'\blang=["\']([^"\']+)["\']', match.group(1), re.I)
     return strip_markup(match.group(2)), (lang_match.group(1) if lang_match else "")
+
+
+def audited_lunar_title(event: dict, record: dict) -> tuple[str, bool]:
+    """Independently verify the narrow, display-only UTC qualification."""
+    raw_title = str(event.get("title") or "Untitled listing")
+    match = re.fullmatch(r"(?:Full Moon|New Moon) — (\d{4}-\d{2}-\d{2})", raw_title)
+    temporal = record.get("temporal") or {}
+    stamp = str(temporal.get("start") or event.get("date") or "")
+    if not match or temporal.get("type") != "global-instant" or event.get("time_precision") != "exact" or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|\+00:00)", stamp):
+        return " ".join(raw_title.split()), False
+    try:
+        instant = datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(timezone.utc)
+    except ValueError:
+        return " ".join(raw_title.split()), False
+    if instant.date().isoformat() != match.group(1):
+        return " ".join(raw_title.split()), False
+    old = [str(x) for x in event.get("previous_dates") or [] if str(x)]
+    refinement = False
+    if len(old) == 1 and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?:Z|\+00:00)", old[0]):
+        try:
+            previous = datetime.fromisoformat(old[0].replace("Z", "+00:00")).astimezone(timezone.utc)
+            refinement = 0 <= (instant - previous).total_seconds() < 60
+        except ValueError:
+            pass
+    return raw_title + " (UTC)", refinement
 
 
 def exact_weekly_workflow(relative: str, expected: str) -> None:
@@ -329,9 +353,30 @@ for event in events:
             f"{alias_id}: French legacy alias has multiple canonical targets",
         )
         legacy_alias_targets[alias_id] = str(event["id"])
+# A fixed count rejects valid later reviewed identity migrations while
+# allowing a same-count retargeting. Require exact baseline mappings and
+# revision-authorized additions instead, using the original source records.
+check(ALIAS_CONTRACT.get("schema") == "polymythcal-french-legacy-alias-contract-v1",
+      "French alias contract schema changed")
+expected_alias_targets = dict(ALIAS_CONTRACT["baseline_aliases"])
+check(len(expected_alias_targets) == 38, "French alias baseline inventory changed")
+for extension in ALIAS_CONTRACT["reviewed_extension_ledgers"]:
+    ledger_path = extension["path"]
+    check(sha(ledger_path) == extension["sha256"], f"{ledger_path}: reviewed identity ledger changed")
+    ledger = json_file(ledger_path)
+    for prior_id, target_id in ledger["identity_migrations"].items():
+        previous = ledger["pre_correction_records"][prior_id]
+        check(previous.get("id") == prior_id, f"{ledger_path}: missing exact prior event {prior_id}")
+        for alias_id in [prior_id, previous.get("identity_key"), *(previous.get("legacy_ids") or [])]:
+            if not alias_id or alias_id == target_id:
+                continue
+            alias_id = str(alias_id)
+            check(alias_id not in expected_alias_targets or expected_alias_targets[alias_id] == target_id,
+                  f"{alias_id}: reviewed legacy migration changes an existing preserved target")
+            expected_alias_targets[alias_id] = target_id
 check(
-    len(legacy_alias_targets) == FRENCH_LEGACY_ALIAS_COUNT,
-    f"French legacy event alias count changed: {len(legacy_alias_targets)}/{FRENCH_LEGACY_ALIAS_COUNT}",
+    legacy_alias_targets == expected_alias_targets,
+    f"French legacy event aliases differ from the exact reviewed inventory ({len(legacy_alias_targets)}/{len(expected_alias_targets)})",
 )
 french_event_directories = {
     path.name for path in french_event_root.iterdir() if path.is_dir()
@@ -378,8 +423,16 @@ for event in events:
         check(canonical(page) == f"{SITE}/polymythseminars/{prefix}events/{encoded}/",
               f"{relative}: wrong canonical")
         title, title_lang = heading(page)
-        check(title == " ".join(str(event.get("title") or "Untitled listing").split()),
-              f"{relative}: organizer title was altered")
+        expected_title, precision_only = audited_lunar_title(event, public_events_by_id.get(event_id, {}))
+        check(title == expected_title,
+              f"{relative}: organizer title was altered outside the exact UTC display rule")
+        if precision_only:
+            previous = re.search(r'<p class="pm-event-previous">([\s\S]*?)</p>', page)
+            note = "La même minute UTC est désormais indiquée à la seconde." if locale == "fr" else "The same UTC minute is now recorded to the second."
+            label = "Ancien relevé UTC (précision à la minute)" if locale == "fr" else "Earlier UTC record (minute precision)"
+            expected_history = f"{label}: {event['previous_dates'][0]}. {note}"
+            check(previous is not None and strip_markup(previous.group(1)) == expected_history,
+                  f"{relative}: precision-only history was not distinguished from an actual earlier date")
         check(title_lang == expected_part_lang, f"{relative}: organizer title language boundary is wrong")
         check(meta(page, "translation-source-sha256") == sha("polymythseminars/events.json"),
               f"{relative}: event source hash is stale")
@@ -455,6 +508,9 @@ for segment, (tag, direction) in LOCALES.items():
     check(html_attr(source, "html", "data-saul-archive-language") in {"fr", "zh", "zhs", "fa"},
           f"Saul {segment}: no prepaint archive language")
     check(canonical(source) == f"{SITE}/saul/{segment}/", f"Saul {segment}: wrong canonical")
+    expected_saul_source = sha("saul/index.html")
+    check(meta(source, "translation-source-sha256") == expected_saul_source, f"Saul {segment}: source page provenance is stale")
+    check(meta(text(f"public/saul/{segment}/index.html"), "translation-source-sha256") == expected_saul_source, f"Saul {segment}: public page provenance is stale")
     check(len(re.findall(r'<link\b[^>]*\bhreflang=', source, re.I)) == 6,
           f"Saul {segment}: incomplete hreflang set")
     check(meta(source, "twitter:title") == meta(source, "og:title", prop=True),

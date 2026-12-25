@@ -63,7 +63,7 @@ check(
   'calendar uses the lightweight Discovery v2 core and shell',
   calendar.includes('id="pmdList"')
     && calendar.includes(`/js/polymythcal-discovery-core.js?v=${discoveryAssetVersion}`)
-    && calendar.includes(`/js/polymythcal-discovery.js?v=${discoveryAssetVersion}`)
+    && calendar.includes(`/js/polymythcal-discovery.min.js?v=${discoveryAssetVersion}`)
     && core.includes('PolymythcalDiscoveryCore'),
 );
 check('calendar avoids an embedded full-corpus fallback', !calendar.includes('id="events-fallback"') && !calendar.includes('id="eventsContainer"') && calendar.length < 100000);

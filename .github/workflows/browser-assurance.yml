@@ -31,14 +31,32 @@ jobs:
         with:
           python-version: "3.12.13"
           cache: pip
-          cache-dependency-path: |
-            requirements-audit.lock
-            requirements-readers.lock
-      - run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
+          cache-dependency-path: requirements-native.lock
+      # The exact host command installs the native lock once in an isolated environment.
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - name: Build the exact Netlify public release
         run: python scripts/run-native-release-build.py
+      - name: Verify public pilot accessible fallback and interactive mount
+        run: node scripts/verify-pilot-fallback-browser.mjs public
+      - name: Verify Leizu explicit language navigation and intake isolation
+        run: node scripts/verify-leizu-language-browser.mjs public
+      - name: Verify compact calendar help, preview and focus
+        run: node scripts/verify-polymythcal-current-ui-browser.mjs public
+      - name: Verify scholarship letter and localized enquiry paths
+        run: node scripts/verify-leizu-scholarship-browser.mjs public
+      - name: Verify homepage lesson destination and older fragment links
+        run: node scripts/verify-home-lesson-links-browser.mjs public
+      - name: Verify dynamic artwork and local PDF source links
+        run: node scripts/verify-hidden-dynamic-links-browser.mjs public
+      - name: Verify read-only lesson exports never become learner answers
+        run: node scripts/verify-reading-room-crossing-browser.cjs public
+      - name: Verify prediction-first lessons and printable assessment guide
+        run: node scripts/verify-ran-ielts-current-browser.cjs public
+      - name: Verify actual artwork study and Bookworm clip recovery
+        run: node scripts/verify-native-art-clip-browser.cjs public
+      - name: Verify plain CV map heading and preserved links
+        run: node scripts/verify-cv-map-heading-browser.cjs public
       - name: Select changed files
         run: git diff --name-only "${{ github.event.pull_request.base.sha }}...${{ github.sha }}" > /tmp/browser-changed-files.txt
       - name: Render changed pages
@@ -62,14 +80,20 @@ jobs:
         with:
           python-version: "3.12.13"
           cache: pip
-          cache-dependency-path: |
-            requirements-audit.lock
-            requirements-readers.lock
-      - run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
+          cache-dependency-path: requirements-native.lock
+      # The exact host command installs the native lock once in an isolated environment.
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - name: Build the exact Netlify public release
         run: python scripts/run-native-release-build.py
+      - name: Verify read-only lesson exports never become learner answers
+        run: node scripts/verify-reading-room-crossing-browser.cjs public
+      - name: Verify prediction-first lessons and printable assessment guide
+        run: node scripts/verify-ran-ielts-current-browser.cjs public
+      - name: Verify actual artwork study and Bookworm clip recovery
+        run: node scripts/verify-native-art-clip-browser.cjs public
+      - name: Verify plain CV map heading and preserved links
+        run: node scripts/verify-cv-map-heading-browser.cjs public
       - name: Render every release family
         run: node scripts/run-browser-test-tier.mjs --tier family
 
@@ -95,13 +119,23 @@ jobs:
         with:
           python-version: "3.12.13"
           cache: pip
-          cache-dependency-path: |
-            requirements-audit.lock
-            requirements-readers.lock
-      - run: python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock
+          cache-dependency-path: requirements-native.lock
+      # The exact host command installs the native lock once in an isolated environment.
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - name: Build the exact Netlify public release
         run: python scripts/run-native-release-build.py
+      - name: Verify read-only lesson exports never become learner answers
+        if: matrix.shard == 0
+        run: node scripts/verify-reading-room-crossing-browser.cjs public
+      - name: Verify prediction-first lessons and printable assessment guide
+        if: matrix.shard == 0
+        run: node scripts/verify-ran-ielts-current-browser.cjs public
+      - name: Verify actual artwork study and Bookworm clip recovery
+        if: matrix.shard == 0
+        run: node scripts/verify-native-art-clip-browser.cjs public
+      - name: Verify plain CV map heading and preserved links
+        if: matrix.shard == 0
+        run: node scripts/verify-cv-map-heading-browser.cjs public
       - name: Render every page from top to bottom
         run: node scripts/run-browser-test-tier.mjs --tier full --shard-index ${{ matrix.shard }} --shard-count 16

@@ -1,5 +1,6 @@
 import { getStore } from '@netlify/blobs';
 import { createHash } from 'node:crypto';
+import { confirmedConditionalSet } from './_confirmed-blob-write.mjs';
 
 async function consume(store, key, limit, windowMs, now){
   const window = Math.floor(now / windowMs);
@@ -7,8 +8,7 @@ async function consume(store, key, limit, windowMs, now){
     const current = await store.getWithMetadata(key, {type:'json'});
     const used = current?.data?.window === window ? current.data.used : 0;
     if(used >= limit) return false;
-    const written = await store.set(key, JSON.stringify({window, used:used+1}), current ? {onlyIfMatch:current.etag} : {onlyIfNew:true});
-    if(written.modified) return true;
+    if(await confirmedConditionalSet(store, key, JSON.stringify({window, used:used+1}), current ? {onlyIfMatch:current.etag} : {onlyIfNew:true})) return true;
   }
   return false;
 }

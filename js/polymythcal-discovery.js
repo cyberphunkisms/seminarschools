@@ -379,8 +379,17 @@
     return briefSource && new URL(briefSource).origin !== window.location.origin ? briefSource : '';
   }
 
+  function sourceTitleWithUtc(event) {
+    const title = String(event.title || '');
+    const raw = String(event.temporal?.start || event.date || '');
+    const match = /^(?:Full Moon|New Moon) — (\d{4}-\d{2}-\d{2})$/.exec(title);
+    if (!match || event.temporal?.type !== 'global-instant' || event.time_precision !== 'exact' || !/(?:Z|\+00:00)$/.test(raw)) return title;
+    const instant = new Date(raw);
+    return Number.isFinite(instant.getTime()) && instant.toISOString().slice(0,10) === match[1] ? title + ' (UTC)' : title;
+  }
+
   function displayTitle(event) {
-    // The source title remains intact in the full record and Quick look. The
+    // The source record remains intact; Quick look labels its UTC title date. The
     // chronology already supplies the local date; do not repeat a UTC date here.
     return event.facets.what?.includes('event:celestial-occurrence')
       ? event.title.replace(/\s*[—–-]\s*\d{4}-\d{2}-\d{2}\s*$/, '') : event.title;
@@ -521,7 +530,7 @@
     const group = resultGroups.find(group => group.type === 'series' && group.events.some(item => item.id === id));
     const occurrences = group?.occurrences?.length ? `<section class="pmd-preview-occurrences"><h3>${tr('Occurrences','Séances')}</h3><ul>${group.occurrences.map(item => `<li>${titleMarkup(item)}<p>${escapeHtml(displayDate(item))} · ${escapeHtml(displayTime(item))}</p>${previewButton(item)}</li>`).join('')}</ul></section>` : '';
     const source = hasPrompt(event) ? safeUrl(item.source_url) : '';
-    dialog.innerHTML = `<div class="pmd-preview-head"><span>${tr('Quick look', 'Aperçu')}</span><button type="button" class="pmd-preview-close" data-close-preview aria-label="${tr('Close preview', 'Fermer l’aperçu')}">×</button></div><article class="pmd-preview-body pm-event-card pmd-preview-record" data-event-id="${escapeHtml(event.id)}"><h2 id="pmdPreviewTitle">${escapeHtml(event.title)}</h2><p>${escapeHtml(displayDate(event))} · ${escapeHtml(displayTime(event))}</p><p>${escapeHtml(displayPlace(event))}</p>${submissionMarkup(event, true)}${descriptionMarkup(event, ...eventDescription(event))}${decisionSummary(event)}<p class="pmd-card-trust">${escapeHtml(trustLine(event))}</p>${source ? `<p><a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${tr('Brief source', 'Source de la consigne')} ↗</a> · ${tr('Checked', 'Vérifié le')} ${escapeHtml(item.checked_on)}</p>` : ''}${eventActions(event)}${occurrences}</article>`;
+    dialog.innerHTML = `<div class="pmd-preview-head"><span>${tr('Quick look', 'Aperçu')}</span><button type="button" class="pmd-preview-close" data-close-preview aria-label="${tr('Close preview', 'Fermer l’aperçu')}">×</button></div><article class="pmd-preview-body pm-event-card pmd-preview-record" data-event-id="${escapeHtml(event.id)}"><h2 id="pmdPreviewTitle">${escapeHtml(sourceTitleWithUtc(event))}</h2><p>${escapeHtml(displayDate(event))} · ${escapeHtml(displayTime(event))}</p><p>${escapeHtml(displayPlace(event))}</p>${submissionMarkup(event, true)}${descriptionMarkup(event, ...eventDescription(event))}${decisionSummary(event)}<p class="pmd-card-trust">${escapeHtml(trustLine(event))}</p>${source ? `<p><a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${tr('Brief source', 'Source de la consigne')} ↗</a> · ${tr('Checked', 'Vérifié le')} ${escapeHtml(item.checked_on)}</p>` : ''}${eventActions(event)}${occurrences}</article>`;
     dialog.dataset.eventId = event.id;
     document.dispatchEvent(new CustomEvent('polymythcal:preview',{detail:{id:event.id}}));
     if (!dialog.open) dialog.showModal();
@@ -1262,7 +1271,7 @@
   }
 
   function previewButton(event) {
-    return `<button type="button" class="pmd-row-preview" data-preview="${escapeHtml(event.id)}" aria-label="${escapeHtml(tr('Preview: ','Aperçu : ') + event.title)}">${tr('Preview','Aperçu')}</button>`;
+    return `<button type="button" class="pmd-row-preview" data-preview="${escapeHtml(event.id)}" aria-label="${escapeHtml(tr('Preview: ','Aperçu : ') + sourceTitleWithUtc(event))}">${tr('Preview','Aperçu')}</button>`;
   }
 
   function rowDate(event) {

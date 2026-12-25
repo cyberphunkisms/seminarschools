@@ -14,6 +14,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from geometry_asset_version import geometry_asset_version
 from polymythcal_public_evidence import verification_note
+from lunar_presentation import display_title, utc_lunar_instant
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'polymythseminars/events.json'
@@ -343,7 +344,7 @@ def build_ics(label_en: str, label_fr: str, events) -> str:
             'UID:' + str(event.get('identity_key') or event.get('id')) + '@seminarschools.com',
             'DTSTAMP:' + event_dtstamp(event),
             *timing,
-            'SUMMARY:' + escape_ics(event.get('title')),
+            'SUMMARY:' + escape_ics(display_title(event) if utc_lunar_instant(event) else event.get('title')),
         ])
         location = event_location(event)
         if location:
@@ -387,7 +388,7 @@ def build_rss(name: str, label_en: str, label_fr: str, events) -> str:
         ]))
         items.append(
             '<item>'
-            f'<title>{html.escape(str(event.get("title") or ""))}</title>'
+            f'<title>{html.escape(display_title(event) if utc_lunar_instant(event) else str(event.get("title") or ""))}</title>'
             f'<link>{html.escape(item_url(event))}</link>'
             f'<guid isPermaLink="false">{html.escape(str(event.get("identity_key") or event.get("id")))}</guid>'
             f'<pubDate>{event_pub_date(event)}</pubDate>'

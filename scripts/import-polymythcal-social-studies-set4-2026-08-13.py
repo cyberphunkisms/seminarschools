@@ -439,7 +439,7 @@ manual["polymythcal_social_studies_set4_update_2026_08_13"] = {
 }
 MANUAL.write_text(json.dumps(manual, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-sources_doc["$updated"] = "2026-08-13"
+sources_doc["$updated"] = max(str(sources_doc.get("$updated") or ""), "2026-08-13")
 sources_doc["polymythcal_social_studies_set4_2026_08_13"] = {
     "source": SRC,
     "sources_added": len([s for s in source_rows if str(s.get("notes", "")).startswith(f"Added by {SRC}")]),

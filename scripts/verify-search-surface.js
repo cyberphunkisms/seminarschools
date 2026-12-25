@@ -69,7 +69,7 @@ function main(){
   const surfaces=JSON.parse(read('data/polymythcal-publication-surfaces.json'));
   const staticEvents=(calendar.match(/<!-- SS_STATIC_EVENTS_START -->([\s\S]*?)<!-- SS_STATIC_EVENTS_END -->/)||[])[1]||'';
   const eventCards=count(/<article class="event"/g,staticEvents);
-  const clientCalendar=/\/js\/polymythcal-discovery\.js/.test(calendar)&&/id="pmdList"/.test(calendar);
+  const clientCalendar=/\/js\/polymythcal-discovery\.min\.js(?:\?v=|[\"'])/.test(calendar)&&/id="pmdList"/.test(calendar);
   if(calendar.includes('data-ssr-events="true"')) {
     if(eventCards!==manifest.upcomingEvents) fail(`calendar: expected ${manifest.upcomingEvents} server-delivered event cards, found ${eventCards}`);
   } else {

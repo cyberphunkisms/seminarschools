@@ -59,36 +59,86 @@ def plan(files):
  result[key]=atlas_script(files[key].decode()).encode()
  result['dominusmundi/mindmap/index.html']=atlas_html(files['dominusmundi/mindmap/index.html'].decode(),sha(files[key]),sha(result[key])).encode()
  return result
+def citation_apply(data,row,reverse=False):
+ expected_in=row['after' if reverse else 'before']
+ expected_out=row['before' if reverse else 'after']
+ if sha(data)!=expected_in:raise ValueError('Unexpected citation predecessor')
+ pairs=row['pairs']
+ if reverse:pairs=[(b,a) for a,b in reversed(pairs)]
+ text=data.decode()
+ for a,b in pairs:text=replace(text,a,b)
+ result=text.encode()
+ if sha(result)!=expected_out:raise ValueError('Unexpected citation successor')
+ return result
+def citation_negative_controls(prior,after,citation):
+ count=0
+ for rel,row in citation.items():
+  negative=[(prior[rel]+b'\nunknown',row,False),(after[rel]+b'\nunknown',row,True),
+            (prior[rel],{**row,'after':'0'*64},False),(after[rel],{**row,'before':'0'*64},True)]
+  for data,bad,reverse in negative:
+   try:citation_apply(data,bad,reverse)
+   except ValueError:count+=1
+   else:raise ValueError('Citation guard accepted malformed predecessor or successor '+rel)
+ return count
 def write(p,b):
  with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as f:f.write(b);t=Path(f.name)
  try:os.chmod(t,p.stat().st_mode&0o777);os.replace(t,p)
  finally:t.unlink(missing_ok=True)
 def run(root,check=False):
  root=Path(root).resolve(strict=True);here=Path(__file__).resolve().parent
- spec=json.loads((here/'dm_directory_final_digests.json').read_text())
- if set(spec)!=set(BASE):raise ValueError('Bad receipt scope')
+ prior_spec=json.loads((here/'dm_directory_final_digests.json').read_text())
+ contract=json.loads((here/'dm_atlas_citation_transparency.json').read_text())
+ citation=contract['paths']
+ if set(prior_spec)!=set(BASE) or set(citation)!={'dominusmundi/mindmap/assets/atlas.js','dominusmundi/mindmap/index.html'}:raise ValueError('Bad receipt scope')
+ if any(prior_spec[k]!=v['before'] for k,v in citation.items()):raise ValueError('Unexpected reviewed DM predecessor')
+ citation_spec={**prior_spec,**{k:v['after'] for k,v in citation.items()}}
+ follow=json.loads((here/'dm_atlas_evidence_and_scope.json').read_text())['paths']
+ if set(follow)!=set(citation) or any(citation_spec[k]!=v['before'] for k,v in follow.items()):raise ValueError('Unexpected reviewed citation output')
+ spec={**citation_spec,**{k:v['after'] for k,v in follow.items()}}
  for rel,d in [(MODEL,MODEL_HASH),(SCHEMA,SCHEMA_HASH)]:
   p=root/rel
   if not p.is_file() or p.resolve()!=p or sha(p.read_bytes())!=d:raise ValueError('Unexpected public model or schema '+rel)
- files={};states={}
+ files={}
  for rel,expected in spec.items():
   p=root/rel
   if not p.is_file() or p.resolve()!=p:raise ValueError('Missing/linked '+rel)
-  files[rel]=p.read_bytes();dig=sha(files[rel])
-  if dig not in (BASE[rel],expected):raise ValueError('Unknown predecessor '+rel)
-  states[rel]=dig==expected
- if not (all(states.values()) or not any(states.values())):raise ValueError('Mixed predecessor state')
- after=files if all(states.values()) else plan(files)
+  files[rel]=p.read_bytes()
+  if sha(files[rel]) not in (BASE[rel],prior_spec[rel],citation_spec[rel],expected):raise ValueError('Unknown predecessor '+rel)
+ state={rel:sha(data) for rel,data in files.items()}
+ if state==BASE:
+  prior=plan(files)
+ elif state==prior_spec:
+  prior=files
+ elif state in (citation_spec,spec):
+  prev=files if state==citation_spec else {k:citation_apply(data,follow[k],True) if k in follow else data for k,data in files.items()}
+  if any(sha(data)!=citation_spec[k] for k,data in prev.items()):raise ValueError('Citation predecessor mismatch after exact inverse')
+  prior={k:citation_apply(data,citation[k],True) if k in citation else data for k,data in prev.items()}
+ else:raise ValueError('Mixed predecessor state')
+ if any(sha(data)!=prior_spec[rel] for rel,data in prior.items()):raise ValueError('Previous DM owner output hash mismatch')
+ mid={k:citation_apply(data,citation[k]) if k in citation else data for k,data in prior.items()}
+ if any(sha(data)!=citation_spec[rel] for rel,data in mid.items()):raise ValueError('Citation output hash mismatch')
+ for rel,row in citation.items():
+  if citation_apply(mid[rel],row,True)!=prior[rel]:raise ValueError('Citation inverse mismatch '+rel)
+ after={k:citation_apply(data,follow[k]) if k in follow else data for k,data in mid.items()}
  if any(sha(data)!=spec[rel] for rel,data in after.items()):raise ValueError('Publish output hash mismatch')
+ for rel,row in follow.items():
+  if citation_apply(after[rel],row,True)!=mid[rel]:raise ValueError('Evidence-scope inverse mismatch '+rel)
  marker=root/'site-release.json'
  if marker.resolve()!=marker or not marker.is_file():raise ValueError('Missing marker')
  orig=marker.read_bytes();m=json.loads(orig)
  for rel,d in spec.items():
-  if m['asset_digests'].get(rel) not in (None,BASE[rel],d):raise ValueError('Unknown marker for '+rel)
+  if m['asset_digests'].get(rel) not in (None,BASE[rel],prior_spec[rel],citation_spec[rel],d):raise ValueError('Unknown marker for '+rel)
   m['asset_digests'][rel]=d
  m['dominus_mundi_navigation']={'trial':'/dominusmundi/#campaign-setup','scenario_count':1,'native_model_download':True,'failed_graph_download_fallback':True,'model_unchanged':MODEL_HASH,'schema_unchanged':SCHEMA_HASH}
+ citation_receipt={k:{'before':v['before'],'after':v['after']} for k,v in citation.items()}
+ if m.get('dominus_mundi_citation_visibility') not in (None,citation_receipt):raise ValueError('Unknown citation receipt')
+ m['dominus_mundi_citation_visibility']=citation_receipt
+ follow_receipt={k:{'before':v['before'],'after':v['after']} for k,v in follow.items()}
+ if m.get('dominus_mundi_evidence_scope') not in (None,follow_receipt):raise ValueError('Unknown evidence-scope receipt')
+ m['dominus_mundi_evidence_scope']=follow_receipt
  updated=(json.dumps(m,ensure_ascii=False,indent=2)+'\n').encode()
- if check and (not all(states.values()) or updated!=orig):raise ValueError('Final DM navigation not verified')
+ if check and (state!=spec or updated!=orig):raise ValueError('Final DM navigation and citation transparency not verified')
+ if check:print('DM citation transparency:',citation_negative_controls(prior,mid,citation),'negative controls;',len(citation),'exact prior-owner inverses');print('DM evidence and scope:',citation_negative_controls(mid,after,follow),'negative controls;',len(follow),'exact citation-owner inverses')
  changes=[(root/k,files[k],after[k]) for k in after if files[k]!=after[k]]
  if updated!=orig:changes.append((marker,orig,updated))
  done=[]

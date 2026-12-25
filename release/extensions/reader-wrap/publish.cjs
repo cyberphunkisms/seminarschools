@@ -33,8 +33,9 @@ function run(base=root,check=false){
   const marker=JSON.parse(fs.readFileSync(safe(base,'public/site-release.json'),'utf8'));
   if(marker.runtime_surface_continuity){
    const layout=marker.layout_continuity?require('../layout-continuity/validate.cjs').validateFinal(base):new Map();
-   const late=require('../runtime-fixes/publish.cjs').validateFinal(base,layout);validateFinal(base,late,layout);
-   for(const r of rows.filter(x=>x.path.startsWith('public/')))assert.equal(marker.asset_digests[r.path.slice(7)],layout.get(r.path)?.after||late.get(r.path)?.after||r.after,'Reader wrapping marker lineage differs');
+   const finalRoutes=require('../final-route-lineage/validate.cjs').validateFinal(base),owners=new Map([...finalRoutes,...layout]);
+   const late=require('../runtime-fixes/publish.cjs').validateFinal(base,owners);validateFinal(base,late,owners);
+   for(const r of rows.filter(x=>x.path.startsWith('public/')))assert.equal(marker.asset_digests[r.path.slice(7)],finalRoutes.get(r.path)?.after||layout.get(r.path)?.after||late.get(r.path)?.after||r.after,'Reader wrapping marker lineage differs');
    console.log('Reader wrapping gate: all 2160 exact reversible source/public files, including late runtime successor');
    return 0;
   }

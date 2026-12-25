@@ -1,0 +1,111 @@
+{
+  "schema": "dec24-v16-exact-authoring-asset-transition-v1",
+  "scope": "Exact editable-only CV map heading transition, with no new paths, downloads or ceiling increase.",
+  "prior_transition_sha256": "2ce7ece4da61dda50006f672c6d59ca535e154d1c6f3290376ab2bc92bcfcefa",
+  "unchanged_budget_sha256": "9e1fd31b6f66ac20d3a0bc19cbb1ed7f06d9829ab38b2d4bb84149a830b11f96",
+  "measured_source_commit": "50a7ddc1fe45b46c834a9587831d75b4f1af1ccf",
+  "measured_source_tree": "4e293f5dd39e73ffbbe925a64c5c983b5607cfe6",
+  "before": {
+    "files": 14160,
+    "bytes": 719946939,
+    "tree_sha256": "84e78ffd5c4a70fe5ec18ceb57683a35de984dc4b6b33000fe3c68c04ecb432f"
+  },
+  "aggregate": {
+    "files": 14160,
+    "bytes": 719946739,
+    "tree_sha256": "c9e7fe197d63bd3c3b38470621e97d2fb7270c940bd8d808bad03c3b6520bee4",
+    "original_ceiling_bytes": 171000000,
+    "explicit_downloads": {
+      "count": 922,
+      "bytes": 477923846
+    },
+    "non_downloads": {
+      "count": 13238,
+      "bytes": 242022893
+    }
+  },
+  "changed_paths": [
+    {
+      "path": "saul/fa/index.html",
+      "old": {
+        "sha256": "3d0cf98e000a40ae53f22d8513f39b0a22921c97ae625a998c891f7ca82923bf",
+        "size": 275040
+      },
+      "new": {
+        "sha256": "c6caf04d50adcf9af3a31163e9c8f3d1c1a76adad17ee0e2ef0701e531e478f4",
+        "size": 275000
+      },
+      "source": {
+        "sha256": "d3f8ed9f8bd0aaaa01824a37ea8cf42f9592c649ba76924dcde9f6967f241c40",
+        "size": 274493
+      }
+    },
+    {
+      "path": "saul/fr/index.html",
+      "old": {
+        "sha256": "becad529a05a525bb219d5089c49f7d83de3ffe713129e8001d7457087dd6ff6",
+        "size": 275016
+      },
+      "new": {
+        "sha256": "72e433ad35003f2cee518040cbf32862c4f9b4bd8976372a363c1d7120964067",
+        "size": 274976
+      },
+      "source": {
+        "sha256": "cb4e9f95296af7e3239e9307307f07206cb8e16b45570cc5dbe99a2e0800acc2",
+        "size": 274412
+      }
+    },
+    {
+      "path": "saul/index.html",
+      "old": {
+        "sha256": "b0eb86342b768f45de29e3ae99a457f73c8cda5d3bc4fa967e9f73c710e626ce",
+        "size": 275083
+      },
+      "new": {
+        "sha256": "bdef8333c8b1d0e6613a63cb869bf117129ab06ebd88a1c28134d31f036eb4a6",
+        "size": 275043
+      },
+      "source": {
+        "sha256": "c545fede229f34ed2d335d8ddd1040e7fa2fc501b453d02eacf241d39523d99a",
+        "size": 274488
+      }
+    },
+    {
+      "path": "saul/zh-hans/index.html",
+      "old": {
+        "sha256": "091cdd0cd36d1f098f9d7a6ed84fd647f846f3720840878ffe5853516f6656b5",
+        "size": 274951
+      },
+      "new": {
+        "sha256": "6703167444b112a3a88bd4fa131e8068092a211cd5055b7aced20e7cd75d180c",
+        "size": 274911
+      },
+      "source": {
+        "sha256": "9e2132cec42a023082944743ee7e9517bebf617be1d301b3d394d1b3ba969302",
+        "size": 274357
+      }
+    },
+    {
+      "path": "saul/zh-hant/index.html",
+      "old": {
+        "sha256": "840b6c7bd31a069b909efe3f8bf980a00e6b11d6c0bc2fd259c0a8b0e5e3e7b8",
+        "size": 274950
+      },
+      "new": {
+        "sha256": "6a78462dc5708cd9bd005fe45c56e0f4ecda058e28d488a3dd313c302afb352d",
+        "size": 274910
+      },
+      "source": {
+        "sha256": "d0609b23f1aaab58334268ab7c190c14ee618b91d620511fb47a0935a9ec558e",
+        "size": 274356
+      }
+    }
+  ],
+  "payload_hashes": {
+    "release/saul-map-heading/contract.json": "f77997e539bf9ca920a95124244bcd26a9edd2fb8b3f7f131a7bb53feaedb183",
+    "release/saul-map-heading/publish.cjs": "2ad3e5d32a3d376757d3b5b929b7e3e5ee4eee26c66dde61ff2e7eb3facc8ec6"
+  },
+  "prior_inventory_sha256": "e8db93205224440849732ac6ac3c381c8ad154125b6abafc8f863a29e1f18898",
+  "current_inventory_sha256": "ad803837c28977109ba391047118f641e327614d21ba08c55fba2982b48e2ae5",
+  "note": "Actual output is 200 bytes smaller (five headings of -40 each), all 922 downloads exact; source contract and publisher verified. No authorization for subsequent CV fallback or native projection."
+}

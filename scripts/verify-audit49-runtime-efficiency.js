@@ -9,7 +9,6 @@
  * stop for hidden/navigation/reduced-motion states, clear pending startup
  * timers and animated nodes, and restart after a back-forward-cache restore.
  */
-const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const {isGeneratedDependencyDirectory} = require('./repository-walk-policy');
@@ -47,6 +46,7 @@ const metrics = {
   bounded_leaf_routes: 0,
   startup_timer_slots_bounded: 0,
   public_runtime_mirrors_identical: 0,
+  public_runtime_reviewed_render_identical: 0,
   forced_public_data_revalidation_fetches: 0,
   bounded_public_data_assets: 0,
   bounded_public_data_bytes: 0,
@@ -60,9 +60,6 @@ function read(relative, base = ROOT) {
 }
 function check(condition, message) {
   if (!condition) failures.push(message);
-}
-function sha256(file) {
-  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 }
 function collect(directory, output) {
   if (!fs.existsSync(directory)) return;
@@ -143,9 +140,18 @@ for (const relative of EXPECTED_INTERVAL_FILES) {
   const publicFile = path.join(PUBLIC, relative);
   check(fs.existsSync(publicFile), `${relative} is absent from public`);
   if (fs.existsSync(publicFile)) {
-    const identical = sha256(sourceFile) === sha256(publicFile);
-    check(identical, `${relative} differs from its public mirror`);
-    if (identical) metrics.public_runtime_mirrors_identical += 1;
+    const sourceBytes = fs.readFileSync(sourceFile);
+    const publicBytes = fs.readFileSync(publicFile);
+    if (sourceBytes.equals(publicBytes)) {
+      metrics.public_runtime_mirrors_identical += 1;
+    } else {
+      const {epigraphPageKind, withPageEpigraph} = require('./lib/page-epigraphs.mjs');
+      const rendered = epigraphPageKind(relative, html) === 'page'
+        ? Buffer.from(withPageEpigraph(html, relative), 'utf8') : sourceBytes;
+      const identical = rendered.equals(publicBytes);
+      check(identical, `${relative} differs from its exact reviewed public render`);
+      if (identical) metrics.public_runtime_reviewed_render_identical += 1;
+    }
   }
   metrics.bounded_leaf_routes += 1;
   metrics.startup_timer_slots_bounded += teach ? 4 : 5;

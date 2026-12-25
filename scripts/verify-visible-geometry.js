@@ -305,50 +305,21 @@ const errors = [];
 verifyGoogleToken(errors);
 const { authoring } = require('./lib/release-artifact-profile.cjs').releaseArtifactProfile(ROOT);
 const source = require('./lib/current-html-files').currentHtmlFiles(ROOT);
-const ownerReceiptPath = path.join(ROOT,'release/extensions/geometry-continuity/owner-receipt.json');
+const publicRouteReceiptPath = path.join(ROOT,'release/extensions/geometry-continuity/public-route-receipt.json');
 const generatedOwners = new Map();
-// Late reader-wrap normalization has a separate exact inverse proof. Its
-// predecessor must match the reviewed geometry owner's digest; only then
-// may the final public byte hash be the wrapping successor.
+// Retain all reviewed public predecessor/successor validations. The source-owner
+// evidence is checked independently in the private prepublication gate; the
+// public verifier contains only exact, reviewed public rendered route digests.
+const finalRouteFixed=authoring ? new Map() : require('../release/extensions/final-route-lineage/validate.cjs').validateFinal(ROOT);
 const layoutFixed=authoring ? new Map() : require('../release/extensions/layout-continuity/validate.cjs').validateFinal(ROOT);
-const runtimeFixed=authoring ? new Map() : require('../release/extensions/runtime-fixes/publish.cjs').validateFinal(ROOT,layoutFixed);
-const readerWrapped=authoring ? new Map() : require('../release/extensions/reader-wrap/publish.cjs').validateFinal(ROOT,runtimeFixed,layoutFixed);
+const ownerSuccessors=new Map([...finalRouteFixed,...layoutFixed]);
+const runtimeFixed=authoring ? new Map() : require('../release/extensions/runtime-fixes/publish.cjs').validateFinal(ROOT,ownerSuccessors);
+const readerWrapped=authoring ? new Map() : require('../release/extensions/reader-wrap/publish.cjs').validateFinal(ROOT,runtimeFixed,ownerSuccessors);
 
 if (!authoring) {
-  const receipt = JSON.parse(fs.readFileSync(ownerReceiptPath,'utf8'));
-  if (receipt.schema !== 'geometry-reviewed-generated-source-owners-v1' || !/^[a-f0-9]{40}$/.test(receipt.base_commit || '') ||
-      receipt.unresolved.length || receipt.total !== Object.keys(receipt.covered).length ||
-      new Set(receipt.rawSources).size !== receipt.rawSources.length) throw new Error('Unverified generated geometry owner receipt');
-  const sourceHashes = new Map();
-  function verifiedPath(base, relative) {
-    if (typeof relative !== 'string' || relative.startsWith('/') || relative.includes('\\') || relative.split('/').some(x=>!x||x==='.'||x==='..')) throw new Error('Unsafe geometry owner route');
-    const file=path.resolve(base,relative);
-    if (!file.startsWith(path.resolve(base)+path.sep) || !fs.existsSync(file) || !fs.lstatSync(file).isFile() || fs.realpathSync(file)!==file) throw new Error('Missing/linked geometry owner file '+relative);
-    return file;
-  }
-  const raw = new Set(receipt.rawSources);
-  for (const [route,owner] of Object.entries(receipt.covered)) {
-    const owned=verifiedPath(ROOT,owner.source),generated=verifiedPath(PUBLIC,route);
-    if (typeof owner.record!=='string'||!owner.record||!/^[a-f0-9]{64}$/.test(owner.source_sha256)||!/^[a-f0-9]{64}$/.test(owner.public_sha256)) throw new Error('Incomplete source-owner proof '+route);
-    if (!sourceHashes.has(owned)) sourceHashes.set(owned,crypto.createHash('sha256').update(fs.readFileSync(owned)).digest('hex'));
-    if(sourceHashes.get(owned)!==owner.source_sha256) throw new Error('Generated source owner changed '+route);
-    const readerSuccessor=readerWrapped.get('public/'+route);
-    if(readerSuccessor && readerSuccessor.before!==owner.public_sha256) throw new Error('Reader wrapping predecessor is not the exact reviewed geometry owner '+route);
-    const readerExpected=readerSuccessor ? readerSuccessor.after : owner.public_sha256;
-    const runtimeSuccessor=runtimeFixed.get('public/'+route);
-    if(runtimeSuccessor && runtimeSuccessor.before!==readerExpected) throw new Error('Runtime predecessor is not the exact prior reviewed geometry/reader owner '+route);
-    const priorExpected=runtimeSuccessor ? runtimeSuccessor.after : readerExpected;
-    const layoutSuccessor=layoutFixed.get('public/'+route);
-    if(layoutSuccessor && layoutSuccessor.before!==priorExpected) throw new Error('Layout predecessor is not the exact reviewed owner '+route);
-    const publicExpected=layoutSuccessor ? layoutSuccessor.after : priorExpected;
-    if(crypto.createHash('sha256').update(fs.readFileSync(generated)).digest('hex')!==publicExpected) throw new Error('Generated geometry output changed '+route);
-    if(raw.has(route)!==owner.rawSource)throw new Error('Raw source classification differs '+route);
-    if(owner.rawSource){
-      if(route!==owner.source)throw new Error('Raw source route is not its own exact owner '+route);
-      if(!source.includes(owned))source.push(owned);
-    }else generatedOwners.set(route,owner);
-  }
-  for(const route of raw) if(!receipt.covered[route])throw new Error('Unknown raw source '+route);
+  const receipt = JSON.parse(fs.readFileSync(publicRouteReceiptPath,'utf8'));
+  const { verifyReviewedPublicGeometry } = require('./lib/verify-reviewed-public-geometry.cjs');
+  for (const [route, proof] of verifyReviewedPublicGeometry(ROOT,PUBLIC,receipt,source)) generatedOwners.set(route,proof);
 }
 const deployed = walk(PUBLIC, PUBLIC_SKIP);
 const sourceStats = { pages: 0, starPages: 0, controlPages: 0, redirects: 0, noindex: 0 };

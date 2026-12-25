@@ -387,6 +387,17 @@ if(fs.existsSync(compactMonitoring)){
  if(!fs.readFileSync(compactMonitoring).equals(compactWatchBytes))throw Error('PUBLIC DEPLOY BUILD FAILED — monitoring transport stale; run source build');
 }else fs.writeFileSync(compactMonitoring,compactWatchBytes,{flag:'wx'});
 require('node:child_process').execFileSync(process.execPath,[path.join(ROOT,'scripts/build-polymythcal-browser-assets.js')],{cwd:ROOT,stdio:'inherit'});
+// Reapply the idempotent reviewed authoring preparation before copying.
+require('./prepare-final-authoring-sources.cjs').prepareFinalAuthoringSources(ROOT);
+const releaseManifestPath = path.join(ROOT, 'RELEASE_MANIFEST.json');
+const releaseManifest = fs.existsSync(releaseManifestPath) ? JSON.parse(fs.readFileSync(releaseManifestPath, 'utf8')) : {};
+const releaseAssetIdentity = computeReleaseAssetIdentity(ROOT);
+if (!util.isDeepStrictEqual(pickReleaseAssetIdentity(releaseManifest), releaseAssetIdentity)) {
+  throw new Error(
+    'PUBLIC DEPLOY BUILD FAILED — RELEASE_MANIFEST.json asset identity is stale; '
+      + 'run node scripts/update-release-asset-identity.js after the final source generator',
+  );
+}
 prepareBuildOutput();
 for (const file of ROOT_PUBLIC_FILES) {
   const src = path.join(ROOT, file);
@@ -405,15 +416,6 @@ for (const row of PRESERVED_DOWNLOADS.values()) copyFile(path.join(ROOT, row.sou
 const preservedFailures = verifyPreservedDownloads(ROOT, BUILD_OUT, PRESERVED_DOWNLOADS);
 if (preservedFailures.length) throw Error(preservedFailures.join('\n'));
 // Release marker for humans checking a deployed build.
-const releaseManifestPath = path.join(ROOT, 'RELEASE_MANIFEST.json');
-const releaseManifest = fs.existsSync(releaseManifestPath) ? JSON.parse(fs.readFileSync(releaseManifestPath, 'utf8')) : {};
-const releaseAssetIdentity = computeReleaseAssetIdentity(ROOT);
-if (!util.isDeepStrictEqual(pickReleaseAssetIdentity(releaseManifest), releaseAssetIdentity)) {
-  throw new Error(
-    'PUBLIC DEPLOY BUILD FAILED — RELEASE_MANIFEST.json asset identity is stale; '
-      + 'run node scripts/update-release-asset-identity.js after the final source generator',
-  );
-}
 const release = {
   release_id: fs.existsSync(path.join(ROOT, 'RELEASE_ID.txt')) ? fs.readFileSync(path.join(ROOT, 'RELEASE_ID.txt'), 'utf8').trim() : 'local-dev',
   publish_dir: 'public',

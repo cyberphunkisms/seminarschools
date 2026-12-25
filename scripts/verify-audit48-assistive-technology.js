@@ -9,6 +9,7 @@
  * native checks depend on and records the remaining native execution matrix.
  */
 const fs = require('fs');
+const {exactReviewedHtmlMirror}=require('./lib/exact-reviewed-html-mirror.cjs');
 const path = require('path');
 const {
   difference,
@@ -416,7 +417,7 @@ try {
       const publicExists = fs.existsSync(file(publicRelative));
       check(
         sourceExists && publicExists
-          && fs.readFileSync(file(relative)).equals(fs.readFileSync(file(publicRelative))),
+          && exactReviewedHtmlMirror(ROOT,relative),
         `${publicRelative}: missing or differs from source watchlist detail`,
       );
     }

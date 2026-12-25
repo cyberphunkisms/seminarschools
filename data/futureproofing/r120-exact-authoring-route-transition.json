@@ -1,0 +1,78 @@
+{
+  "schema": "r120-exact-authoring-route-transition-v1",
+  "prior_receipt_sha256": "7c2a6f2bd6a20d922c75d1f724e5f1f0114506fbfa30513fad8d0f2c5b549a6c",
+  "unchanged_budget_sha256": "8b64cc45ec6fdfb629392feb623564901fc2cbb609ee7ce023dbcd397eed8560",
+  "verified_native_commit": "dd157e0209083293fb8fde3602163559d7c276fd",
+  "pages": [
+    {
+      "path": "polymyth/methodologylist/methodology/index.html",
+      "kind": "reversible-published-anchor-restoration",
+      "original_ceiling_bytes": 2050000,
+      "legacy_budget_entry": true,
+      "source_bytes": 2153398,
+      "source_sha256": "4cfd1710ddc92d2b9425626bda1b69a5d5ad60a7d589b07cc1832f580f51481f",
+      "public_bytes": 2153398,
+      "public_sha256": "4cfd1710ddc92d2b9425626bda1b69a5d5ad60a7d589b07cc1832f580f51481f",
+      "public_gzip_bytes": 671719,
+      "native_bytes": 2154297,
+      "native_sha256": "d4af8b92b65393575a66635880fd19c1a81577082874ca3771300a3645ea62e3",
+      "disposition": "Exact old source and independently verified native-preview bytes recovered by undoing only required historical fragment restoration. Raw growth remains disclosed; no future growth authorized."
+    },
+    {
+      "path": "polymyth/methodologylist/coreplus/index.html",
+      "kind": "reversible-published-anchor-restoration",
+      "original_ceiling_bytes": 410000,
+      "legacy_budget_entry": true,
+      "source_bytes": 466941,
+      "source_sha256": "96c17fea34431e61d46d399f1005b20936d6f43761c203db9546b21060ba755a",
+      "public_bytes": 466941,
+      "public_sha256": "96c17fea34431e61d46d399f1005b20936d6f43761c203db9546b21060ba755a",
+      "public_gzip_bytes": 152434,
+      "native_bytes": 467834,
+      "native_sha256": "3d0312af07bba294b3c51fc53b88206e7d04c00f190083c54c095576fa272fb3",
+      "disposition": "Exact old source and independently verified native-preview bytes recovered by undoing only required historical fragment restoration. Raw growth remains disclosed; no future growth authorized."
+    },
+    {
+      "path": "polymyth/methodologylist/gorgonification/index.html",
+      "kind": "reversible-published-anchor-restoration",
+      "original_ceiling_bytes": 470000,
+      "legacy_budget_entry": true,
+      "source_bytes": 502192,
+      "source_sha256": "0ef41af282f0ff06ff4dcfae89ae16eac247c35033ad3304e6befcceb254074e",
+      "public_bytes": 502192,
+      "public_sha256": "0ef41af282f0ff06ff4dcfae89ae16eac247c35033ad3304e6befcceb254074e",
+      "public_gzip_bytes": 151910,
+      "native_bytes": 503111,
+      "native_sha256": "fa59d11d5d4de24fc03db0c47b347fb3b22d9d9bc5d44d5ea79e8a190d50dbb0",
+      "disposition": "Exact old source and independently verified native-preview bytes recovered by undoing only required historical fragment restoration. Raw growth remains disclosed; no future growth authorized."
+    },
+    {
+      "path": "projects/teaching/great-speeches-in-the-seminar/volume-1/index.html",
+      "kind": "unchanged-native-speech-volume",
+      "original_ceiling_bytes": 350000,
+      "legacy_budget_entry": false,
+      "source_bytes": 395016,
+      "source_sha256": "6d1a785fd65ea796e15e2b4d5d43fa5eef30e12f183fef2fc87ce87406ff6b1f",
+      "public_bytes": 395587,
+      "public_sha256": "ea1ca5565f6ce6839d32d0b1cca3376a1d808bda2d02733035494a569ea3807e",
+      "public_gzip_bytes": 120188,
+      "native_bytes": 396530,
+      "native_sha256": "0bd31f779541daa8b8e575fbbf9e961881c61a137728eee8aca96cc8c0ca8055",
+      "disposition": "Authoring source is unchanged from prior Git revision; native page exactly matches the previous verified preview; source and public article tokens equal native. No raw size increase."
+    },
+    {
+      "path": "projects/teaching/great-speeches-in-the-seminar/volume-2/index.html",
+      "kind": "unchanged-native-speech-volume",
+      "original_ceiling_bytes": 350000,
+      "legacy_budget_entry": false,
+      "source_bytes": 456868,
+      "source_sha256": "5186808c063aaca322583037f912e88fea2c4e839dfeb2163adf0255c4811560",
+      "public_bytes": 457384,
+      "public_sha256": "5f33b1f80bbf7d3fe7018a7f9315910bc76e890e2c2b25e17f728dbd84f7ca17",
+      "public_gzip_bytes": 136872,
+      "native_bytes": 458327,
+      "native_sha256": "357aa19dfee4fc7effb38a3ecef2c431844ac269f55526ddff3d763c513bf891",
+      "disposition": "Authoring source is unchanged from prior Git revision; native page exactly matches the previous verified preview; source and public article tokens equal native. No raw size increase."
+    }
+  ]
+}

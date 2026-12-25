@@ -1,0 +1,1633 @@
+{
+  "schema": "dec24-v13-exact-authoring-asset-transition-v1",
+  "scope": "Exact editable authoring projection only. Original aggregate and raw-source ceilings remain measurable debt. This receipt never authorizes native output, unknown bytes or production deployment.",
+  "unchanged_budget_sha256": "9e1fd31b6f66ac20d3a0bc19cbb1ed7f06d9829ab38b2d4bb84149a830b11f96",
+  "prior_debt_receipt_sha256": "e935ca2f18b8f1a343812fc85d7bdd341ef25cefa0e410f7ad25ceba6e13be43",
+  "prior_verified_artifact": {
+    "archive_reference": "Owner-private archive; exact digest and source commit retained.",
+    "original_private_receipt_sha256": "52199837d775d8784a9b8f31137acb72c55a261595fd0d6d99b3607e156705e5",
+    "zip_sha256": "49a1c97ede65b74e77c70d16233f818629ab7147f97be6e8b82e1b21cd967bcb",
+    "source_commit": "67b41f6964808734814e602300f8cb6ec8802b7d",
+    "inventory_sha256": "2c037cef32298265ca819c40980b9de54f853c25ec3dd0864b95c298f0d088a8"
+  },
+  "before": {
+    "files": 14160,
+    "bytes": 721689611,
+    "tree_sha256": "1b6b581da3ee23d34c366c26dc7f51518a676b4a326215b26b04fdd6ae99fee1"
+  },
+  "aggregate": {
+    "files": 14160,
+    "bytes": 721700169,
+    "tree_sha256": "b2296a567e36817480e210ce0c7af73537cc4f36797b73b060b5c16f62b2de40",
+    "original_ceiling_bytes": 171000000,
+    "explicit_downloads": {
+      "count": 922,
+      "bytes": 479691008
+    },
+    "non_downloads": {
+      "count": 13238,
+      "bytes": 242009161
+    }
+  },
+  "changed_paths": [
+    {
+      "path": "cfps/fr/index.html",
+      "old": {
+        "sha256": "5998d329e65fc57e0471d0f9b6c3a9b0d6f93349c0c609c43aab7b397084aa17",
+        "size": 16206
+      },
+      "new": {
+        "sha256": "fbe120fbac769cfa9f7f1a81d42c06f9e2dda230a384967f633b6108691cc782",
+        "size": 16206
+      }
+    },
+    {
+      "path": "cfps/index.html",
+      "old": {
+        "sha256": "c2a5e9b60d048426bb35a7ac659547cf3cfa5fdcb58c2e92030464dcdadd7088",
+        "size": 15345
+      },
+      "new": {
+        "sha256": "e4bac39fd53b5048525db9e5380e8dac156bbaa196cfef59be3928c40d2b5f50",
+        "size": 15345
+      }
+    },
+    {
+      "path": "fellowships/fr/index.html",
+      "old": {
+        "sha256": "e6cea4911cf2e6b4987d20fdd3569044f4623accb812bf3aa3d072b02b2e08f9",
+        "size": 15118
+      },
+      "new": {
+        "sha256": "5252f286730940e20077fc11c78a6d608ecf14242837dcb14cf3a578dba6b5f5",
+        "size": 15118
+      }
+    },
+    {
+      "path": "fellowships/index.html",
+      "old": {
+        "sha256": "3a2ac0bd9cba3413683b74a6a6d6d6093956e2fa44e4bc2a859a1af60247e470",
+        "size": 14594
+      },
+      "new": {
+        "sha256": "c3896d481c6aacd4d1be5f2ecf45db648521d6ba63535f8f7f99feacea4afca8",
+        "size": 14594
+      }
+    },
+    {
+      "path": "humanities/fr/index.html",
+      "old": {
+        "sha256": "ef79b128fc42d8ec36212e34ae6d56716c1f7adddbe33e056cfc3817331ccdb2",
+        "size": 35811
+      },
+      "new": {
+        "sha256": "e49a5261a4ee8283d8ba7238a602aeabf70fc1e91104b85d74724f659d537d49",
+        "size": 35811
+      }
+    },
+    {
+      "path": "humanities/index.html",
+      "old": {
+        "sha256": "7f4bffc15075497aeaa000716399f76469dea1e574a8e1102fbfca8cfb910fa7",
+        "size": 34609
+      },
+      "new": {
+        "sha256": "6c8a1ce6c4f67174c0c4fdbc315d738570248f143a751a6076d165e4e8b4533a",
+        "size": 34609
+      }
+    },
+    {
+      "path": "js/polymythcal-discovery.js",
+      "old": {
+        "sha256": "69d4eb45a54e94a8de00ebb67df875b739575b06d0e09bfaa6d989be32807680",
+        "size": 134181
+      },
+      "new": {
+        "sha256": "72103cfb83e1263c71ac420141dfd6cb6aa72bd7a00de0a933784a118796d290",
+        "size": 134753
+      }
+    },
+    {
+      "path": "js/polymythcal-discovery.min.js",
+      "old": {
+        "sha256": "2c796eb18b7d9aa090ed051fa1e81adbc378bf6fa10c03fd6129599e59b36a13",
+        "size": 90743
+      },
+      "new": {
+        "sha256": "e55418be366599894c4445054ed61e6502693e8f5e20915c7484360492bb0388",
+        "size": 91107
+      }
+    },
+    {
+      "path": "lectures/fr/index.html",
+      "old": {
+        "sha256": "430c27eeebed0ebdb837610e3f039ef3b9a0f1695bcba17c318d5f65f08706e5",
+        "size": 31988
+      },
+      "new": {
+        "sha256": "4e2d9ca1c27e8abfc5b98ac2335d2a15172aeb2807eeacc5551932cec417cd97",
+        "size": 31988
+      }
+    },
+    {
+      "path": "lectures/index.html",
+      "old": {
+        "sha256": "9511b2266e5df320adffcbf9d50035008a66cb55ec11fe7049152cad89279f7b",
+        "size": 30760
+      },
+      "new": {
+        "sha256": "ead192a80737993b1b0185705b77fd710c9ac726c4f0ed1e95bbabd06fa3a39c",
+        "size": 30760
+      }
+    },
+    {
+      "path": "philosophy/fr/index.html",
+      "old": {
+        "sha256": "19156db5ef1ecc4befcfbd673611cd51e273757120cbd09d4cd767b3c8885cd4",
+        "size": 37256
+      },
+      "new": {
+        "sha256": "0553895b2dd03d6fc960fba88f020ec9495fa2ec0a5ab6ead489d7b0a990ecd5",
+        "size": 37256
+      }
+    },
+    {
+      "path": "philosophy/index.html",
+      "old": {
+        "sha256": "c819dbf2b407fc55b99d5afea4b574974ab8c8388067ebc044eb829ef2ece3b8",
+        "size": 35933
+      },
+      "new": {
+        "sha256": "e2b5520aec4bc37832d7df8e83fd4b2f407b50f04cf099955ce556da133b6112",
+        "size": 35933
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2026-08-28/index.html",
+      "old": {
+        "sha256": "06ae09915c03700cc56efa19a600432d367903b62a09987b9ea0376d5f769552",
+        "size": 7883
+      },
+      "new": {
+        "sha256": "14f5fde5a61679c75a71875374d770d446efc7b090e66ef508447e98a309f14c",
+        "size": 7989
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2026-09-26/index.html",
+      "old": {
+        "sha256": "c1deefb4e369bad873ceac86a2d1d785de879a94b4943c0e92524c3b350ea724",
+        "size": 7892
+      },
+      "new": {
+        "sha256": "7bbd78db16473377680038fbdb5a93a81c7f630306d0884a51d3ac9c7781516b",
+        "size": 7998
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2026-10-26/index.html",
+      "old": {
+        "sha256": "8ce796e0839fdbb29898409341788ec3a1b6ae3da847b5df409f17742daade9d",
+        "size": 7886
+      },
+      "new": {
+        "sha256": "36364062801c037d8dc5a15efc6c45b78f524647d2f67965499ddcdae2f387dc",
+        "size": 7992
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2026-11-24/index.html",
+      "old": {
+        "sha256": "af8ba271f029a12dc3d05403e7901a03ef2088e45eb4efb72ab8a1024b593cef",
+        "size": 7867
+      },
+      "new": {
+        "sha256": "a6fad67b005e123a5c9ffce4560c1510ff4bd61264399c7a94df29e6b408f07b",
+        "size": 7973
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2026-12-24/index.html",
+      "old": {
+        "sha256": "b8c0563238d697420948e3b37bcd61f9f2be262705051e70cf2a07f833757337",
+        "size": 8264
+      },
+      "new": {
+        "sha256": "c54dc88bc74ceeb605eccde32fab5f7f485075b729843bad4d3decef3177f446",
+        "size": 8376
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2027-01-22/index.html",
+      "old": {
+        "sha256": "0a3a8add8036de0f093c2b2ab6d5d28e9db86028a1970bb62aa161e9a0d6ee7c",
+        "size": 8250
+      },
+      "new": {
+        "sha256": "f524ac18ff12b93ccd92c7ef328db097b1b8e601d242535c8e834ae373d28c9a",
+        "size": 8362
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2027-02-20/index.html",
+      "old": {
+        "sha256": "c07b5dd43422d4d2caa6ecd4b1a859c70daa0955e392df4ca2064f488def981b",
+        "size": 8268
+      },
+      "new": {
+        "sha256": "cc22a41cc6e0dbbd1a8664681ea99266f58856046c7d9eb8b9f2ec85a68e4ac6",
+        "size": 8380
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2027-03-22/index.html",
+      "old": {
+        "sha256": "6399fa00504566f9ea44053d6f19895f84a5956a26b06f0f702668ae240c893c",
+        "size": 8239
+      },
+      "new": {
+        "sha256": "537351920726bfb152715d95b4a604c5e40c2cfdcab1070cf53cd937240a5814",
+        "size": 8351
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2027-04-20/index.html",
+      "old": {
+        "sha256": "3cd64e101240e7b2853ec1d0f2f4b71f4cfe85abed1b0fd6ba7de852281d6e36",
+        "size": 8250
+      },
+      "new": {
+        "sha256": "03e7b3e5c5f6862162d2a5e055975c5b0c9ccc1debebdcde0b3666382e1caa74",
+        "size": 8362
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2027-05-20/index.html",
+      "old": {
+        "sha256": "300d906d32c98dae9d6d10c8f7601763f89fdca936388beddfbf24dd33d996d9",
+        "size": 8226
+      },
+      "new": {
+        "sha256": "304d9d09607aee45ec73cc68b3bf47ff3c62b649cb63f4b2cb414049a66eeb62",
+        "size": 8338
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2027-06-19/index.html",
+      "old": {
+        "sha256": "cc9842c9164c12ba0df4d912fc7ab25ab4b535912b83e0708c87996cf3d51c3e",
+        "size": 8258
+      },
+      "new": {
+        "sha256": "64174ec988d2df0b53b8800a121c78ab1b0e5c28d8b79cf9ad060a924b4d9641",
+        "size": 8370
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2027-07-18/index.html",
+      "old": {
+        "sha256": "01a887f266c41e4ee70168fca1afbfe1567dd460f9c5667a51bc285fae0705fa",
+        "size": 8284
+      },
+      "new": {
+        "sha256": "31f397446a5223ff3acf968523070da4bf3c67ffd044b6f59115bf3c667fbad7",
+        "size": 8396
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2027-08-17/index.html",
+      "old": {
+        "sha256": "e2d07e1fb528b4b7a98a38f25b4be71ce9cdbb905ea96ea606b6e418b05f4e2f",
+        "size": 8248
+      },
+      "new": {
+        "sha256": "5f9e3d0e7d2a85d9a0325996abbe4b47289b390b4cb0acc1204c2f9d0e264e72",
+        "size": 8360
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2027-09-15/index.html",
+      "old": {
+        "sha256": "bdd7ca008730b236885b923ea282db383e946fb20d75f1b9405e82ade8d3ce7f",
+        "size": 8242
+      },
+      "new": {
+        "sha256": "2f177a845cc61777db233a2adc6c324ecef8a91c0f3882f224e1eddcaf69d89a",
+        "size": 8354
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2027-10-15/index.html",
+      "old": {
+        "sha256": "0ca3f127044153eb8c6e9e3a3eae3a1c7360b6b67caae7bd6d8df93a8e97c2b9",
+        "size": 8253
+      },
+      "new": {
+        "sha256": "5e3e11c525444c681974428230759b91a78cfc5dbade657e88467fb138632d92",
+        "size": 8365
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2027-11-14/index.html",
+      "old": {
+        "sha256": "5c57384e16a3f708832b27de23b0a6e62752ff17c1ade3fabc16b53f00f98f18",
+        "size": 8229
+      },
+      "new": {
+        "sha256": "4897397cd5d8e792e6ede517af030d5832c2dd525338a587e15edb79468b1d75",
+        "size": 8341
+      }
+    },
+    {
+      "path": "polymythseminars/events/full-moon-2027-12-13/index.html",
+      "old": {
+        "sha256": "ae2ddc57f1693b7aa017c9a7c52cc2365c5ae9d7a1d7f01a2871385a068daa99",
+        "size": 8268
+      },
+      "new": {
+        "sha256": "3547ee9f1ac4b7d0f38c3d7fe39d4439a3717fcf14da7fcb773f44177b54e33e",
+        "size": 8380
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2026-08-12/index.html",
+      "old": {
+        "sha256": "59378a210b3965b2561f7213f5c3cb5b3ae5dee62f1d5affdc665bb08a971b32",
+        "size": 7867
+      },
+      "new": {
+        "sha256": "c618fd98dc67f3a8e61cbc09f6590128484516b8cc0ffe8db693667290edc55a",
+        "size": 7973
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2026-09-11/index.html",
+      "old": {
+        "sha256": "35d6fb7b6e7bedcb4b0863d7c703356a9809c97a04dd5f44c5aa5d3b1c4189fa",
+        "size": 7876
+      },
+      "new": {
+        "sha256": "b30847d93b24754f2d29aae7b23d646b8ac4586e774711a86d794cc01947962e",
+        "size": 7982
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2026-10-10/index.html",
+      "old": {
+        "sha256": "48f2da11491fc7cd78d8c3b05db5e6b43c9abdaf928b37070716454f40056de2",
+        "size": 7831
+      },
+      "new": {
+        "sha256": "883f1688f6d560df1f6a906d4fafa59d5fe6e72b32477b108efa45d555441102",
+        "size": 7937
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2026-11-09/index.html",
+      "old": {
+        "sha256": "c1826b8f57499a0c18e808b910b08901ab5d112cb85d3505992bef6033bb0765",
+        "size": 7870
+      },
+      "new": {
+        "sha256": "62b9651d9f21327e55f20b47c1632ae6cf43ef2223f4379f80c5eee56de8a18a",
+        "size": 7976
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2026-12-09/index.html",
+      "old": {
+        "sha256": "8fd3a18b9e7ed5ccc6efaad8864866cec1b1fe5883d3ce82ed120cb824c3c8a8",
+        "size": 7823
+      },
+      "new": {
+        "sha256": "9b77e7efbe50445d80897f5a5d6ada9ba83444a7d1db941f2afb110b750014ce",
+        "size": 7929
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2027-01-07/index.html",
+      "old": {
+        "sha256": "f9350030b6d72699eab310d98305ff204cdd8ecc55b5e1894f51e6f332f44a2d",
+        "size": 8224
+      },
+      "new": {
+        "sha256": "9b45d50dcba734c596a3ea9768b2142ff7d554df858b20fe6750ef00e1190729",
+        "size": 8336
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2027-02-06/index.html",
+      "old": {
+        "sha256": "1446a0d38ee0a23051d19eb0f1deddcce396c08c3b74ab63b55d0a8d3be2901d",
+        "size": 8265
+      },
+      "new": {
+        "sha256": "106990ff8ec127d7d35d0467b10efe7e564f6f5a1bda4f9e8ee349dbbb02eab2",
+        "size": 8377
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2027-03-08/index.html",
+      "old": {
+        "sha256": "3f62209cd7074aeb7c48fd68b694a07bcfa193b4b4b0f7e52145e3a96bd50799",
+        "size": 8196
+      },
+      "new": {
+        "sha256": "537d7cd0d77728e3ddd9f5ebcf3d3508da8fef6dc15a1486f35be5ec40a4eaaa",
+        "size": 8308
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2027-04-06/index.html",
+      "old": {
+        "sha256": "8ae95583d36a7969fd1ad96bdd19e7d4ec637c758ef745e9b6ec7b8f37ad4c55",
+        "size": 8247
+      },
+      "new": {
+        "sha256": "f5ba47d711b5ffb4120ec04961b0e8e9cb4af280a7798e38b3595e9d21bc7524",
+        "size": 8359
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2027-05-06/index.html",
+      "old": {
+        "sha256": "d2ade94075353cb14dd39ad3f1dc27fe55631fcabf1881ee4e65e2090736d2aa",
+        "size": 8246
+      },
+      "new": {
+        "sha256": "5682e308fa332b6c50dad6ddef2f4d1225dbcd3a4ffe97286b895dfa423a0118",
+        "size": 8358
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2027-06-04/index.html",
+      "old": {
+        "sha256": "d0085ae27144533ddaa69aa24f5924bc44612caf8d8d45945d55e437012f2799",
+        "size": 8240
+      },
+      "new": {
+        "sha256": "862d69894f7ee97e776c59db687abd901604750ccb65db3c0975f63b6193149d",
+        "size": 8352
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2027-07-04/index.html",
+      "old": {
+        "sha256": "0c447f31b91e20b325ba3611a82cca77a5646c5e117a8e93fa6e85675e05a793",
+        "size": 8214
+      },
+      "new": {
+        "sha256": "b59a889a627ef2b45b63d1a90a4c7179072cbcabc588dea11a72b36d8e90477e",
+        "size": 8326
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2027-08-02/index.html",
+      "old": {
+        "sha256": "65eba4aa14f7453aa3622a6193fabb5c5f61b662357790f78e30ad74e4ff898a",
+        "size": 8237
+      },
+      "new": {
+        "sha256": "a7780960777bcfdb9b383d3a98de2bd92d4e9d6482dbe94edb818435b7158113",
+        "size": 8349
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2027-08-31/index.html",
+      "old": {
+        "sha256": "cdeb443b0ac9a668d6e580646ee0422b90ae0d4c599219ab6903c9f3f46fd517",
+        "size": 8236
+      },
+      "new": {
+        "sha256": "297a2a90866731ac44d8bb6d6d894c40b4f177adbc5461c444916a998ddf7ab0",
+        "size": 8348
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2027-09-30/index.html",
+      "old": {
+        "sha256": "9faa7026634c268aba0762d020c9f0667aa7abbee7f0258b3e3c8a39b43324e3",
+        "size": 8219
+      },
+      "new": {
+        "sha256": "9da4af72c9409405a64d44057186274c7bf0c5bf0ac09a3c6d3a5c6736aa05d3",
+        "size": 8331
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2027-10-29/index.html",
+      "old": {
+        "sha256": "8039dc3f32775a07e25ca86a4514e33e08dd16611a912b1135aaad37b1d0065d",
+        "size": 8213
+      },
+      "new": {
+        "sha256": "2d0f23a9e01332013bb6e5cffc5383578c448c7b68f912ed71a9ca9f0ab1e90a",
+        "size": 8325
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2027-11-28/index.html",
+      "old": {
+        "sha256": "a297f4f1e01f95de9299478da13ba5f4639beb013df41bc68972598169031444",
+        "size": 8239
+      },
+      "new": {
+        "sha256": "16f0dfe190e5b28e0db26ce713f6bb909b2c25d74e6eb8cb7442937dd71bc923",
+        "size": 8351
+      }
+    },
+    {
+      "path": "polymythseminars/events/new-moon-2027-12-27/index.html",
+      "old": {
+        "sha256": "971307555b6b2c7bea222cac97d6ad144a542dd55ebb242c3d5a5181436c30da",
+        "size": 8207
+      },
+      "new": {
+        "sha256": "1fc84de40abc53ed0088e8ab5bbf87cd015232b5e2b27164a845e403aa55aa31",
+        "size": 8319
+      }
+    },
+    {
+      "path": "polymythseminars/feed.xml",
+      "old": {
+        "sha256": "9ef823c34d369ffccd4c32a2c3702ededfb9dfab2433fd1291cfa89e699070cc",
+        "size": 975400
+      },
+      "new": {
+        "sha256": "8112b37e818a8f0a6dcd708a24ac43b6bf9e3216ce13272d45c1e4a3a39eb627",
+        "size": 975610
+      }
+    },
+    {
+      "path": "polymythseminars/feeds/all.ics",
+      "old": {
+        "sha256": "c5abd4d2ac1e85ec0ca29ba973dc4fc81b5a0e16741e752c32180756cd5238c8",
+        "size": 1154063
+      },
+      "new": {
+        "sha256": "72344b6f14a8566586cd5b4e9ce258483b7ba15d1efff1e5456a5b7ac6a6e96a",
+        "size": 1154273
+      }
+    },
+    {
+      "path": "polymythseminars/feeds/confirmed.ics",
+      "old": {
+        "sha256": "796a5790bd4ff54daf9ae5fd8bb27f0cb484c7e0ce8ec5af1bd1d3b1cbb8be43",
+        "size": 837686
+      },
+      "new": {
+        "sha256": "8ef682ff11b70175802c1e37670e5ee96e8b1d14199de919c8b1e1e98b75935c",
+        "size": 837896
+      }
+    },
+    {
+      "path": "polymythseminars/feeds/confirmed.xml",
+      "old": {
+        "sha256": "b2c488cec2df7c1b0b2134438123fbdbe3603f8799972a03a81e0a53016cd99b",
+        "size": 693162
+      },
+      "new": {
+        "sha256": "33ddb2d6164508679410e30e2b543d93bead44b908c8a21dbe8b2a9bbf80ed3d",
+        "size": 693372
+      }
+    },
+    {
+      "path": "polymythseminars/feeds/toronto.ics",
+      "old": {
+        "sha256": "9ebbc48153913b06b7b09530b0ba66e08b61427a70bd650484a58c0110945efd",
+        "size": 508855
+      },
+      "new": {
+        "sha256": "d8a9ec585810ace8481e39f518d558f5b35c0ea93298e00af76e7cba0fdebafb",
+        "size": 509065
+      }
+    },
+    {
+      "path": "polymythseminars/feeds/toronto.xml",
+      "old": {
+        "sha256": "ebf6419e7a0d5e5287d02faeece41d3a860f99fd562a63f448a6792f062ade79",
+        "size": 424817
+      },
+      "new": {
+        "sha256": "b989660a0fbc159176067579ae2adb7430bdc3871f08d3e0ea70c0411a332f8e",
+        "size": 425027
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2026-08-28/index.html",
+      "old": {
+        "sha256": "c53e7a1ca5c8277a453e27670a450b9e5a7c474a463947341556fceff4d7ae9b",
+        "size": 8058
+      },
+      "new": {
+        "sha256": "ab9edcca5d931102afb9dd8a489c1c6e7282ff561fbd81cd2506cc4127d28f97",
+        "size": 8176
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2026-09-26/index.html",
+      "old": {
+        "sha256": "4d3bfa871e6a0be1eaba06f11472b89c2780f1584da54898fbbabedf9e9471eb",
+        "size": 8070
+      },
+      "new": {
+        "sha256": "658e2e3d4027a5615a3852c75c9d0b9a53fd3dab4a190ebb85fc8a94c2706722",
+        "size": 8188
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2026-10-26/index.html",
+      "old": {
+        "sha256": "16bd8de705f143aa72517329e515e6a823473da37a3ab0c07651d46d851e8092",
+        "size": 8111
+      },
+      "new": {
+        "sha256": "3f3063a18d53cd476acd20fc3222564ae5c5b699753cf1150b3218715617e125",
+        "size": 8229
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2026-11-24/index.html",
+      "old": {
+        "sha256": "5c02a2644fade3bddb09e698667b0739c05a898dbdbdb3912cb2a8522ed154ef",
+        "size": 8067
+      },
+      "new": {
+        "sha256": "469c78ad51d89f5d058b6a4e38588bc967ef6aa9000bb2fa965cf18d137a53e3",
+        "size": 8185
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2026-12-24/index.html",
+      "old": {
+        "sha256": "227a29bd87c83a3a3705e243ed4d628ab0a66b4a9a481107cef83ae5b6763a81",
+        "size": 8457
+      },
+      "new": {
+        "sha256": "975d6da258a61c37d07c5f4f6d8a8665628830c8709a579741b45088e7c20342",
+        "size": 8581
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2027-01-22/index.html",
+      "old": {
+        "sha256": "eaa92705f6512becc154782db493f353495f95e8d47f912e567180d854ec9d61",
+        "size": 8457
+      },
+      "new": {
+        "sha256": "df80911fd79822f22785b98e8cb140d5151e338548a38489bc7cd7013557e586",
+        "size": 8581
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2027-02-20/index.html",
+      "old": {
+        "sha256": "f28524f38eb2cb77245d72efc23e27f60e5d127df0378447295df27925891150",
+        "size": 8492
+      },
+      "new": {
+        "sha256": "51483c159af94dcab03115df89dedf1d0e20606f70a85ff4917439afe40f3113",
+        "size": 8616
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2027-03-22/index.html",
+      "old": {
+        "sha256": "70e24a8437e05f8a099d8ae0882fc57f50e3efee0feb75cd37937650e7685050",
+        "size": 8443
+      },
+      "new": {
+        "sha256": "c739df6ef70a4d5fdfa03bd9adede5aa76ef4f0b92696ba11a9c3a2b1d901bd4",
+        "size": 8567
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2027-04-20/index.html",
+      "old": {
+        "sha256": "7a9463f4a9c66560b4278cecf86ba356b637403756e0005b312fb37b09f0f3d8",
+        "size": 8432
+      },
+      "new": {
+        "sha256": "9ea21adf5e3925684fbbd0b2b24d768bf5e38279b56a2d26274703a873b1fc2e",
+        "size": 8556
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2027-05-20/index.html",
+      "old": {
+        "sha256": "b948de278543685971eca4f39535e7b49cfeff403ce40ac14bda7f81a8bdcae9",
+        "size": 8480
+      },
+      "new": {
+        "sha256": "93770d0b073ad22053dc81ef141e48ed15f66c7e72a0ffcbdfe3fca70d2ac025",
+        "size": 8604
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2027-06-19/index.html",
+      "old": {
+        "sha256": "bbefbcb07ba1921f0127d85c431869346af75c4d91433009f15fbf09fdcc7192",
+        "size": 8465
+      },
+      "new": {
+        "sha256": "e1df49e1ac369fb5e4980b93a7b9ef531f36b1c767544d4b93dad870bfdd0409",
+        "size": 8589
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2027-07-18/index.html",
+      "old": {
+        "sha256": "95c686a223dadcef7a3389df137e55c835fb87b0d6be05ed5b4e50f3e1b4b93e",
+        "size": 8453
+      },
+      "new": {
+        "sha256": "a358d217bc0018493c2d2095fbd9d4ad161f31c4ed26ffef92dc012eb45d15c6",
+        "size": 8577
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2027-08-17/index.html",
+      "old": {
+        "sha256": "fe1ae35639bbc56e06bd6d1c3efad8b10dfe325da2d1dd6c35945b5dbaa8923e",
+        "size": 8452
+      },
+      "new": {
+        "sha256": "4342dd0e1a89a47fa475d634f9c5c1f4e04791206beaf0300e8568288b4290fd",
+        "size": 8576
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2027-09-15/index.html",
+      "old": {
+        "sha256": "ee034d248bb4608a4b0180e06e2a175562ab90b2de4c0f81bc6075a0e50b7179",
+        "size": 8449
+      },
+      "new": {
+        "sha256": "9c3846d2c9746bad4431b4ebc8c45cba8ff262b450465a9008fe4f760dc6a29e",
+        "size": 8573
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2027-10-15/index.html",
+      "old": {
+        "sha256": "4a4f59617db6b6eae1aba31a82547848d2cde8394cf4b20070534325399d1a1d",
+        "size": 8443
+      },
+      "new": {
+        "sha256": "2799d7f209815849fe21091264757244b724784b021051d6589f1fc49a5a6f14",
+        "size": 8567
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2027-11-14/index.html",
+      "old": {
+        "sha256": "6e41a2eae029ff1a73a9a06f1ab618303146ead5b567acf6c88ef7e1e019f062",
+        "size": 8461
+      },
+      "new": {
+        "sha256": "b96bf2bf74da8ab586ee452c687bd10251a7aaf1598d962927ada053f8b80522",
+        "size": 8585
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/full-moon-2027-12-13/index.html",
+      "old": {
+        "sha256": "8b92e48975ae1b3cf8eb868051fcaca1ae1c1a8aa9551c5e96e67b661600aabd",
+        "size": 8439
+      },
+      "new": {
+        "sha256": "09c3232d7da00dae6a2bde0a43a7a43f12f13d154cfede19d55a5f97bd1adfef",
+        "size": 8563
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2026-08-12/index.html",
+      "old": {
+        "sha256": "696f0d063c2f2a4266acd254ceaa7749f6703dbd5d2b2b5cdd83e914bfc725dd",
+        "size": 8050
+      },
+      "new": {
+        "sha256": "33d1053331536c094cd08b2a7373a447e882892afaa59d8e02268d321ec31d98",
+        "size": 8168
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2026-09-11/index.html",
+      "old": {
+        "sha256": "87b1c3d6eb78ba0a2450b0da84edea6e48a4f2d9600d47f828e888138e8e2a4b",
+        "size": 8054
+      },
+      "new": {
+        "sha256": "bc8ee5e977af939934a4d8ef68c2992e446a8c692248fb3623e54447968c5eb9",
+        "size": 8172
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2026-10-10/index.html",
+      "old": {
+        "sha256": "4ee950860a43bfde884d9cd93d420a3fb098a0c50d69725d8b75bd466be95823",
+        "size": 8048
+      },
+      "new": {
+        "sha256": "f964518c3404ab0f9b67777fe69c5a068cb6ca49b6eb0c0c0ddef2991f20abb1",
+        "size": 8166
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2026-11-09/index.html",
+      "old": {
+        "sha256": "33d1c5998efae600228c9fff1632593d91f97a0b81b1b9b7dee7b2b25de8b6a0",
+        "size": 8095
+      },
+      "new": {
+        "sha256": "7f9a908efd119ce0cae98081ff3ff48733d732326879fd170f33560d8306b117",
+        "size": 8213
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2026-12-09/index.html",
+      "old": {
+        "sha256": "3a8e3c1a75d46eabf141a2ccbca222f5667b61a18342491cd3857a56d74aa67c",
+        "size": 8051
+      },
+      "new": {
+        "sha256": "010a87c2936f5c5df8fe16ed6d551385bfe526ca7a7a25ab6a2fca3600fe5b69",
+        "size": 8169
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2027-01-07/index.html",
+      "old": {
+        "sha256": "0918c8ac55193c7a342674da207829c6f40a434d4f5908c6c9bedf890e837a7d",
+        "size": 8448
+      },
+      "new": {
+        "sha256": "03e590537f92879c7b43864f809d102f0b8f8cacc2bac12f5a9200ef9a967ff5",
+        "size": 8572
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2027-02-06/index.html",
+      "old": {
+        "sha256": "97f9512d30e83e496bf1029a6cd22a62ac27b2c16e9a8ada549ea70576f26557",
+        "size": 8494
+      },
+      "new": {
+        "sha256": "79fd49e1bf62939ba2b6240a3febeb264cb8baba57f17daba522da2e02e9dfd3",
+        "size": 8618
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2027-03-08/index.html",
+      "old": {
+        "sha256": "72d0f0b38b5fb605a890e990bbdd04e6f7e7cd61a033dabd6ba2eae2b880e232",
+        "size": 8408
+      },
+      "new": {
+        "sha256": "6e53cc4be187b40608334d1f1ddedbc0154d4864df883de0f9dbc0c54710c893",
+        "size": 8532
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2027-04-06/index.html",
+      "old": {
+        "sha256": "05618b0f5b2d14b6ba86f56d88339973eff17d90859ebb04099bdca48d1fbb7e",
+        "size": 8415
+      },
+      "new": {
+        "sha256": "0493711da147ea8dd751aed0845434b601fc68e099c326856ddd6ab0b148ed77",
+        "size": 8539
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2027-05-06/index.html",
+      "old": {
+        "sha256": "5dcffb60059bcd01d522762f1d1f0df253d549d87446dcd1cb08aca948d93e74",
+        "size": 8431
+      },
+      "new": {
+        "sha256": "1c122893a9f916ddf0866dc13a2dd111490f10168bfedd3fbd0586975b4dba7c",
+        "size": 8555
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2027-06-04/index.html",
+      "old": {
+        "sha256": "8ab5e7a191e8141fc9c1469f743ce885ef20492838fba2f135bb5ea3c54e1db4",
+        "size": 8408
+      },
+      "new": {
+        "sha256": "2cc89f140e77143e1c6f8381afa1b0d0e0d44948c0530fe22452155236fd99ff",
+        "size": 8532
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2027-07-04/index.html",
+      "old": {
+        "sha256": "1da11ecaf0f4ffecbe363ec751fcda469f63d887b7aaaa41cbcc15385e97dc78",
+        "size": 8447
+      },
+      "new": {
+        "sha256": "d6bbc6964717af2cc1e91df0cff97dc4e827b5d976ed64324c9ee038b16ad56a",
+        "size": 8571
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2027-08-02/index.html",
+      "old": {
+        "sha256": "6751a4a52617bbdb9f2739a23eac1d5f7d6e642d29dfa25dbf77a3dc4a4af6fa",
+        "size": 8441
+      },
+      "new": {
+        "sha256": "68b5d55b8ab7a1476c4bfe2180f8a02664f5d9be897af425308792b0e2ffa595",
+        "size": 8565
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2027-08-31/index.html",
+      "old": {
+        "sha256": "fd55bd826576e956977e5fa6bf5858d3035e17ec73f6333e8e135ab2d7091127",
+        "size": 8479
+      },
+      "new": {
+        "sha256": "af8a09cdab1af105599a126be21a4f018ac3f02c0060f2b483e9b6ff6779624b",
+        "size": 8603
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2027-09-30/index.html",
+      "old": {
+        "sha256": "13a4fbfdd6f3afb6f9cf20ee955403d88cdb69043446894c8aa09884fa5ccbb8",
+        "size": 8473
+      },
+      "new": {
+        "sha256": "0d8c622ca5357888c8c23fa8ecd4b780ea782eda6b4902844bfbf541cb9ca5f5",
+        "size": 8597
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2027-10-29/index.html",
+      "old": {
+        "sha256": "94ec4eb524a89b3dd8c462ed242e5a00dd59df40b36e326317b842f77f087315",
+        "size": 8445
+      },
+      "new": {
+        "sha256": "8c0ed14555af14c65f83d7a72e1e0ceab669be1ac35c1040aa741f4d202f3805",
+        "size": 8569
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2027-11-28/index.html",
+      "old": {
+        "sha256": "3e10c8b7465ed3e4e45783a14ee90a00f71f6ea8c29f7fca8fac78220a49cbef",
+        "size": 8468
+      },
+      "new": {
+        "sha256": "d2f8774d61310b116d3314af7f82e1a3c18f1607910c528dbc198519eefb1935",
+        "size": 8592
+      }
+    },
+    {
+      "path": "polymythseminars/fr/events/new-moon-2027-12-27/index.html",
+      "old": {
+        "sha256": "370d3effe87d86cc0dfac81374ad0fcccdd46ca862dd6f3f9767fade6d3d9ebd",
+        "size": 8464
+      },
+      "new": {
+        "sha256": "6d75cf8fc0a6e0692d6be2cd59dc92cd0c9d7eea4896d992af6e9529dede021c",
+        "size": 8588
+      }
+    },
+    {
+      "path": "polymythseminars/fr/index.html",
+      "old": {
+        "sha256": "0ea147d2d88f998e2845f563a4761d95ead32e3845115ce3f6b9f4804220db30",
+        "size": 23852
+      },
+      "new": {
+        "sha256": "362f8dc84bc9d3a39cea2d900ed2635c29c8db91108efdd87ad4e4a0bf2661cf",
+        "size": 23852
+      }
+    },
+    {
+      "path": "polymythseminars/fr/method/index.html",
+      "old": {
+        "sha256": "a9d93557f9fe6be6b73ec1fc0535e067dee753c34647c8e0bb7c08c961faf71d",
+        "size": 6786
+      },
+      "new": {
+        "sha256": "be87cb585802385bf8b948376631f40c44bee7c1e58b722395728e52dec719fa",
+        "size": 6786
+      }
+    },
+    {
+      "path": "polymythseminars/fr/monitoring/index.html",
+      "old": {
+        "sha256": "f3d8d608efacbdcdf41f17c81e7091f15d60d6507210024c70a5ea73cde6cfdf",
+        "size": 20113
+      },
+      "new": {
+        "sha256": "e05ffe6cbfef695a46bdfcfe5172f0aeba23581dfaea1790e12770853169af83",
+        "size": 20113
+      }
+    },
+    {
+      "path": "polymythseminars/fr/research/index.html",
+      "old": {
+        "sha256": "fbdb26987880d1c09ec3a87ab7429ca65171a0362ef01f709be9671d0b356358",
+        "size": 23471
+      },
+      "new": {
+        "sha256": "dc2b7acade5323cc50ffa4fe5694738a65c9f1fac51c89c6a555c98996d02af1",
+        "size": 23471
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2026-08-28.ics",
+      "old": {
+        "sha256": "f79f660e4908e6f92da38a8109f3fbf420e7dfaec4604baa65fca430ef675114",
+        "size": 756
+      },
+      "new": {
+        "sha256": "fdf8b91a287deebc002c9c1cf366c3df1f025217e32b61ca44e46ac1833045ea",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2026-09-26.ics",
+      "old": {
+        "sha256": "57f6d19d8ccbcd354df231ed2115954bf7656b78f9f3daacdca8ff415bfe1e91",
+        "size": 756
+      },
+      "new": {
+        "sha256": "56e67e0475556817bf5571bb02c5d88f45c64ceddaf16a2f76b7d66dfc5af750",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2026-10-26.ics",
+      "old": {
+        "sha256": "af942edb63f95e31d0e67d09ab8551a52b34d14a6b44f38f4a1980ea3037d574",
+        "size": 756
+      },
+      "new": {
+        "sha256": "4a312e67028c993c3694ba983ed24962ce65bffb0ba6a5177902a26c1bf09840",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2026-11-24.ics",
+      "old": {
+        "sha256": "8ec248d35f3e5538e483b414a831dd8365e567e7a14470b2649706195869cf2a",
+        "size": 756
+      },
+      "new": {
+        "sha256": "1076b46623c7af8c4d8869bd467fd45705e59d1beb72bca934c47a72b3c55bca",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2026-12-24.ics",
+      "old": {
+        "sha256": "22dfdf537ac151031e10a9f3a5345d43198319cbb0625cdf5a2247b23833e70f",
+        "size": 756
+      },
+      "new": {
+        "sha256": "4bc554fbc004967720726d30687b35518c2f6c9da97c62524f27da9a9d9084a1",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2027-01-22.ics",
+      "old": {
+        "sha256": "3d995c428061ca860c6f1ef483d66e1eb38d14bb94026283da246ad457b87f4f",
+        "size": 756
+      },
+      "new": {
+        "sha256": "3ab85f854c084dc2ab9d08e5794735e4b0936fab5b01aed9b0da0148c604d8d7",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2027-02-20.ics",
+      "old": {
+        "sha256": "70ac776590bd290b91d89c483a4ddfd7456bc1d8e129292501df050a5c21da15",
+        "size": 756
+      },
+      "new": {
+        "sha256": "f46cc34b43a648f376d02fe60279762ca41433344990c7f50fcea3163909dbc4",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2027-03-22.ics",
+      "old": {
+        "sha256": "b166369c645945c7cb47071c2fa779ba41a1b64484003fc5c73efa6b02cada14",
+        "size": 756
+      },
+      "new": {
+        "sha256": "5a9a18bf17ffc91eab11657eb085d05bffee9dc079b3360612e405c5eeb348e3",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2027-04-20.ics",
+      "old": {
+        "sha256": "8f7f23e873f3ba5d353a7b2001c90924a96205af9f0d6b3c22c1e0640f0d928d",
+        "size": 756
+      },
+      "new": {
+        "sha256": "779038b6572f5a2d98b3340d4101c69d24e894006b93543d239bd2deea85b38d",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2027-05-20.ics",
+      "old": {
+        "sha256": "c0546180a965ad1fb40e648992b765a81700de5eda10049a7ebce461b3040af0",
+        "size": 756
+      },
+      "new": {
+        "sha256": "9de58d7537efbe0021cc014f435f3a8fb1f5fe91c113fcb82609189b4e7ac308",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2027-06-19.ics",
+      "old": {
+        "sha256": "5b06fb037a35de545deeb59c108131c43c2a925660cc46b77dd7707a44b18487",
+        "size": 756
+      },
+      "new": {
+        "sha256": "439e02a287cd3719ee45fa1696c79011f18b6c4d6f14281d7bb051db4ca7fb0d",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2027-07-18.ics",
+      "old": {
+        "sha256": "f325b4ba2c4646e1f6827663dfd3e29bfb1c689397d29443c39fb3858847dd37",
+        "size": 756
+      },
+      "new": {
+        "sha256": "99ac37330631d54da201841fb559c9c08558529112cff290835c4171964b430d",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2027-08-17.ics",
+      "old": {
+        "sha256": "94cf61b7761329d1ad1c0d269f271e6cb16e5abf6cccf7371edc9be361e87099",
+        "size": 756
+      },
+      "new": {
+        "sha256": "0a18ccbbf95e901a9dfe3886fe82f430950e85611d9ae86e2ba34cd77bb6d816",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2027-09-15.ics",
+      "old": {
+        "sha256": "ae93cc0dfabc6eb0dacb4e426396c9cfc09598ccd8c968b2a5717713d4ee965a",
+        "size": 756
+      },
+      "new": {
+        "sha256": "94e510e963d3bf93e6841a8824a4cbc175e72a395f0afadaef3a7ac41f67f699",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2027-10-15.ics",
+      "old": {
+        "sha256": "4712e3770375965bd21b2a8e174b536cf4f3a903791e3aa03f319c326810ad8a",
+        "size": 756
+      },
+      "new": {
+        "sha256": "5cf38a0abf3588ef4af2d123eafe5ec047ba425ebbfee52c6d4bddc1cc239add",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2027-11-14.ics",
+      "old": {
+        "sha256": "725a09e6ddbfba99cf7c689fac2509eace6e04fd337167dbfa6cae77ba141a66",
+        "size": 756
+      },
+      "new": {
+        "sha256": "ddf4191c8c2a5cc3a3c65f9c284d638a42d1ddd8b901baec1f654534b92aec9e",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/full-moon-2027-12-13.ics",
+      "old": {
+        "sha256": "8fa947157a898e3e705800be15e308d5b165bf1a46c008da15336091829938c1",
+        "size": 756
+      },
+      "new": {
+        "sha256": "de635c738872ab230cfe340e2dabb445119f7ead62bb5576fc3168bd67ba0fb7",
+        "size": 762
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2026-08-12.ics",
+      "old": {
+        "sha256": "ee2532a11e08e155cc1978408560072a991d324bb1357d00366dc070894f795f",
+        "size": 753
+      },
+      "new": {
+        "sha256": "130f636d58c9fc1ef318071382e207cea2109adb9aca28cea2da264f45f1ff33",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2026-09-11.ics",
+      "old": {
+        "sha256": "d662dbd2da7a26db3261e66f66421c7f08dedef4203974f7aca990eef998ad08",
+        "size": 753
+      },
+      "new": {
+        "sha256": "35f39c218cf7802bfe5210c7717d8699865398ee64f18b0ff7d4beb04a541290",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2026-10-10.ics",
+      "old": {
+        "sha256": "08d74e0f250c9856c90a058f12a36011b04f085ebd847a026dc69f7218dd1a51",
+        "size": 753
+      },
+      "new": {
+        "sha256": "7666c1c201efc08410db1bbff058e4807b489d110b65f19f77f2de1f18b3fa30",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2026-11-09.ics",
+      "old": {
+        "sha256": "344ea66d0fafb6795dc3946ae0a7fb913a3711442b2b4c81bc6331535673f830",
+        "size": 753
+      },
+      "new": {
+        "sha256": "d8bec645560593d042ece413ed5d053f0f6ba40baae2b7e884b3e50e8c5f4b34",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2026-12-09.ics",
+      "old": {
+        "sha256": "64530f9d76d76269ccc19e0902a692c642099a04a139101fa8853c00b6a07812",
+        "size": 753
+      },
+      "new": {
+        "sha256": "a9de621acfed5e87f80e4dfe9eab584aa2fa32fb7a29af133f5a5445bfc2dacb",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2027-01-07.ics",
+      "old": {
+        "sha256": "77c3f567eb205f1d35654e6e87eb30ff956e2144571da900430952c309bbd741",
+        "size": 753
+      },
+      "new": {
+        "sha256": "732256f927b61e9bd2ca5d08d7d041f0d9fee4b4b1b06fad335ee3754bee9bda",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2027-02-06.ics",
+      "old": {
+        "sha256": "76beec563b8ed96d62f2fa2ea40fe7e9612344550a3c7fa825e3638ee7283da4",
+        "size": 753
+      },
+      "new": {
+        "sha256": "2a49376a9cbf7506ab3e9e1a5929763e542f0505ac36abd5ca64ff4c4ad5abd4",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2027-03-08.ics",
+      "old": {
+        "sha256": "e49a1754592dbc19f1c63744bd7bc7fdf5cb2123ae05a0f4d069ab3d54580a5a",
+        "size": 753
+      },
+      "new": {
+        "sha256": "cdbe8bd8ee52ce707fe3a74a659f9883a2d1ad510706e54a8ffa58985dd77f3c",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2027-04-06.ics",
+      "old": {
+        "sha256": "a278f8a393186f564354314b8b71314ffd8264cf0356f0e0c110b5f0d97c5396",
+        "size": 753
+      },
+      "new": {
+        "sha256": "7db1833204a20bee1c462154301aa78ef0e2b669a12eb9b3d1d8c268939e757f",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2027-05-06.ics",
+      "old": {
+        "sha256": "f0c43502d7bf66c0402ff49016afefad65cc5fc5f3d6b91aab1e24aa8c04ce78",
+        "size": 753
+      },
+      "new": {
+        "sha256": "3a752be60751a9b7d4a792554a39e842609f9c115b4fe7f09f95f5a811334ed0",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2027-06-04.ics",
+      "old": {
+        "sha256": "682c497d311b58de1ffaec49f953acc271056346e7e3f51f54da83c18092fa5b",
+        "size": 753
+      },
+      "new": {
+        "sha256": "e5abbda48046cf0764eed47b7ba69cd6a90a768cd4fc91d82c09d1bdfdd3d192",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2027-07-04.ics",
+      "old": {
+        "sha256": "e4fc9466ed9af7c0f2bb517760ba26c01ead4e1f08727c38f08400b536b03096",
+        "size": 753
+      },
+      "new": {
+        "sha256": "9712536b9b139f923829b1c58c2bd65cdd9fdad0b0c780f1ac1e260efc05cee1",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2027-08-02.ics",
+      "old": {
+        "sha256": "bb274713d3720567e6636fd2c6af3e438d0caf454eb2045edc38e7e0fc6f5228",
+        "size": 753
+      },
+      "new": {
+        "sha256": "3058b3e162acf5f948f66414446c37d837c5ccdfe5e00fa5cd1cfd853077d486",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2027-08-31.ics",
+      "old": {
+        "sha256": "ece69ae4a2ae4e71d87c81de06f756bdb7844620da4ed8d8badb4aebb8bdcab5",
+        "size": 753
+      },
+      "new": {
+        "sha256": "373808fd18cbbdd9b016202c4e72e4ad33f3d683bbf4c70f270af280d4ede537",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2027-09-30.ics",
+      "old": {
+        "sha256": "3fb2caff151c8188ac312e170f17ac45f278859e730a9858c15180ec8ce21466",
+        "size": 753
+      },
+      "new": {
+        "sha256": "432501cfe94c101b2d7a5afd29eb7221a0165f8cddf7eb772f363cbec19147e7",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2027-10-29.ics",
+      "old": {
+        "sha256": "f327ff4026cbc7f2387b08d51deec6678193586922de03c4d3b994e9ad2c609f",
+        "size": 753
+      },
+      "new": {
+        "sha256": "8800673fb4b9f7bcddd715f841ab244f52e5f8a544b70fdd000b18186cfdbb1f",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2027-11-28.ics",
+      "old": {
+        "sha256": "f07b726bd78bc348fa2a4db56a99c840495fdebdf9e5c24b385945fc84e37893",
+        "size": 753
+      },
+      "new": {
+        "sha256": "f4ab9bbfcc6cd0ba311fa7da15af37e05c9674a9f15bd17015622531966387f2",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/ics/new-moon-2027-12-27.ics",
+      "old": {
+        "sha256": "ae2b55157c63249dc5e032ba3fb1c32fcce6774a7ef0af3fc7d7e1d17b420db4",
+        "size": 753
+      },
+      "new": {
+        "sha256": "7aade561c27714f637123fc00574ed3d956a3b70b2c0f3b91b0eeb9387b45a40",
+        "size": 759
+      }
+    },
+    {
+      "path": "polymythseminars/index.html",
+      "old": {
+        "sha256": "1522fe602402d3f66ad2c35652bcddfc4823eaa1be11c241d60b19dc0358aebf",
+        "size": 22815
+      },
+      "new": {
+        "sha256": "d31f672c5ef86881c598805d1f0d17bf55afd05e34dcbc2f4e41458ba9b4f476",
+        "size": 22815
+      }
+    },
+    {
+      "path": "polymythseminars/method/index.html",
+      "old": {
+        "sha256": "0636284691f4746938b40b3253b2ae80abbd874b140f290c28ecf1bd3dc20f46",
+        "size": 6314
+      },
+      "new": {
+        "sha256": "a829366328fb4c832ec825227c4f15393d86d03228f3ca0f1f08bc8d9cef16e2",
+        "size": 6314
+      }
+    },
+    {
+      "path": "polymythseminars/monitoring/index.html",
+      "old": {
+        "sha256": "8678b62e7f6b8de8cab91e6c38d284f07c4076af9924b4d32502e76cbabf73c5",
+        "size": 19282
+      },
+      "new": {
+        "sha256": "a42cf4744917e0a62aa13c427acd62dcbd675cf3c115b8ac2a8b98587e743b27",
+        "size": 19282
+      }
+    },
+    {
+      "path": "polymythseminars/research/index.html",
+      "old": {
+        "sha256": "90cd13a1d13a2343697af658c1602146606059379aa25f89435d04f304a2671f",
+        "size": 22479
+      },
+      "new": {
+        "sha256": "f54d27d993ed585cf478e814de9f50e3cb864785c777e1745b7824e99fe11bad",
+        "size": 22479
+      }
+    },
+    {
+      "path": "site-release.json",
+      "old": {
+        "sha256": "c38140ae66a72cdf590db4f6c0d7916ab92e63d1a7d56a4979123dcbf7821e6f",
+        "size": 4301
+      },
+      "new": {
+        "sha256": "2f4a9d22a7d632bdc4af8c2cba9f8a08ddf2d8f6d832331f80912511f092f232",
+        "size": 4301
+      }
+    },
+    {
+      "path": "university/fr/index.html",
+      "old": {
+        "sha256": "384f6daf517b46512a30586b6bfbfb282e455782e5e08fa09e43674dd56ef700",
+        "size": 36451
+      },
+      "new": {
+        "sha256": "f99274488f871eba593613bb841239c56daec65b01000ac1028a2e3efed4f2f6",
+        "size": 36451
+      }
+    },
+    {
+      "path": "university/index.html",
+      "old": {
+        "sha256": "9e1899428ee1d2aa26eb67a973884c7050c9a0c719c57e5583659665a92aa13c",
+        "size": 35199
+      },
+      "new": {
+        "sha256": "b1a6723248dab8ffccbe45f82b70fa53759f9ee186d7a14ce527f2edfde25a12",
+        "size": 35199
+      }
+    },
+    {
+      "path": "writingclub/fr/index.html",
+      "old": {
+        "sha256": "4658216d1ab4f41873539d10261bd3a8665ca77c74088e4f36699f6f5ba0512c",
+        "size": 37730
+      },
+      "new": {
+        "sha256": "cf06d9b8a5738d02e6999044c28cb2ea8c015d5e83d178fc77b11a4270f404ed",
+        "size": 37730
+      }
+    },
+    {
+      "path": "writingclub/index.html",
+      "old": {
+        "sha256": "ec8871dc2a12ba85b7b737e3b7f38c4a405b3fa7520ee9483da89bd1416c45da",
+        "size": 36336
+      },
+      "new": {
+        "sha256": "57da49cf5e0f54275cfb406530a80fdf101711f37babf62ee1c41279af1f0106",
+        "size": 36336
+      }
+    },
+    {
+      "path": "writinggrads/fr/index.html",
+      "old": {
+        "sha256": "8fdd294600264a66d022c2a082b8f5d63028c28fc334e27c4328f2830b67f3c9",
+        "size": 35710
+      },
+      "new": {
+        "sha256": "aa282bc9cca60bac7a4b4e43b961ad6d232fdd5749b0e6153476e13f60c6f8aa",
+        "size": 35710
+      }
+    },
+    {
+      "path": "writinggrads/index.html",
+      "old": {
+        "sha256": "16c60ba570eb2af6592fea085d9a78144054d20aae4a1d3d33840638038e4c21",
+        "size": 34316
+      },
+      "new": {
+        "sha256": "295a41411d04f2039de6041c18e637bd3f503b653b591312936d936efc934305",
+        "size": 34316
+      }
+    },
+    {
+      "path": "writingjuniors/fr/index.html",
+      "old": {
+        "sha256": "343676a9e53627dbaeb03e4efc41c0e42b5c147450ab1ee1cc789e9c1cd9d8a4",
+        "size": 32875
+      },
+      "new": {
+        "sha256": "e0b1030ac044b9342821bddf81d984a49029bd7e77d9461ffd8c70e7b2637f53",
+        "size": 32875
+      }
+    },
+    {
+      "path": "writingjuniors/index.html",
+      "old": {
+        "sha256": "1a80cf66f0f58b3a2268a99039cda2009b89379e0a7ba2714c1525f476e25b85",
+        "size": 31506
+      },
+      "new": {
+        "sha256": "508cfb11437eadd70e8a6324c217b4962d49541cfed684ff7b35c4ea099a3c12",
+        "size": 31506
+      }
+    },
+    {
+      "path": "writingkids/fr/index.html",
+      "old": {
+        "sha256": "ea9d949d73ef80c5520d003638041f38e8b96dbe9e703688cced682822a08b0e",
+        "size": 26527
+      },
+      "new": {
+        "sha256": "e64303770bd54a77622e8d3b45d1617e47659e9e4b88b37dccff5877d9530b7a",
+        "size": 26527
+      }
+    },
+    {
+      "path": "writingkids/index.html",
+      "old": {
+        "sha256": "6b5449e0d3ec91ce018de0a1c0aa056e37e1ea22a08e4b97ba4f5b3251dc2f27",
+        "size": 25312
+      },
+      "new": {
+        "sha256": "f0b410576a9c87e3de0e053c38c2b61610ef366ff7d1b3913204da2f0c7e25b3",
+        "size": 25312
+      }
+    },
+    {
+      "path": "writingteens/fr/index.html",
+      "old": {
+        "sha256": "684868ff1ae06a4f808ac1d165bebec150673448cf413acd441a205530efe18e",
+        "size": 36869
+      },
+      "new": {
+        "sha256": "a14b22f6bda898c540592c469cd3066cf5f74b8ea0cba061d305c16d42317072",
+        "size": 36869
+      }
+    },
+    {
+      "path": "writingteens/index.html",
+      "old": {
+        "sha256": "8ea7be07f8a3f585511e7311d2b846593e15e0bb7a6d0be164f5f21e970cdc9a",
+        "size": 35568
+      },
+      "new": {
+        "sha256": "ba94368ad168e17b6d1ff61efa54be493a8ca08ae760ae3afd2506fb7eadb2ca",
+        "size": 35568
+      }
+    }
+  ],
+  "asset": {
+    "path": "js/polymythcal-discovery.js",
+    "source_bytes": 134753,
+    "public_bytes": 134753,
+    "source_sha256": "72103cfb83e1263c71ac420141dfd6cb6aa72bd7a00de0a933784a118796d290",
+    "public_sha256": "72103cfb83e1263c71ac420141dfd6cb6aa72bd7a00de0a933784a118796d290",
+    "original_ceiling_bytes": 96000,
+    "known_budget_entry": true,
+    "compiled": {
+      "path": "js/polymythcal-discovery.min.js",
+      "bytes": 91107,
+      "sha256": "e55418be366599894c4445054ed61e6502693e8f5e20915c7484360492bb0388"
+    }
+  },
+  "note": "Prior exact authoring bytes are measured, not a claim that the older historical aggregate ceiling was met. All 144 changes are the reviewed lunar display transformation or version/marker projection; no files were added or removed, all downloadable assets unchanged. The added 10,558 bytes are explicitly differentiated from the earlier aggregate debt."
+}

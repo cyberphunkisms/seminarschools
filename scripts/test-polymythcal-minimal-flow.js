@@ -71,7 +71,7 @@ function mount() {
     'validSort', 'readStateFromUrl', 'stateParams', 'handleFilterChange', 'bindEvents',
     'dayValue', 'isoDay', 'monthValue', 'addDays', 'addMonths', 'calendarToday', 'decisionDay', 'isDateRange',
     'dayInSelectedWindow', 'eventOccursOnDay', 'calendarDayEvents', 'calendarVisibleEvents', 'calendarMonth', 'calendarMonthEvents', 'emptyMonthMarkup',
-    'officialUrl', 'displayTitle', 'titleMarkup', 'previewButton', 'rowDate', 'rowContent', 'eventCard', 'calendarEventLink',
+    'officialUrl', 'sourceTitleWithUtc', 'displayTitle', 'titleMarkup', 'previewButton', 'rowDate', 'rowContent', 'eventCard', 'calendarEventLink',
     'eventLanguage', 'dateFormatter', 'displayDate', 'displayTime', 'displayPlace', 'eventDescription', 'descriptionMarkup', 'eventDomId',
     'decisionSummary', 'eventActions', 'openPreview', 'selectMarkup', 'updateSearchControls',
     'renderCommonFilters', 'eventPasses', 'optionCount', 'facetActionCount', 'clearFilters'
@@ -97,7 +97,10 @@ function record(overrides = {}) {
 }
 
 const outcomes = [];
+const debounceCase = 'rapid search input coalesces into one delayed render, with explicit actions cancelling the timer';
+const debounceOnly = process.argv.includes('--search-debounce-only');
 function test(name, run) {
+  if (debounceOnly && name !== debounceCase) return;
   try { run(); outcomes.push({name, status:'passed'}); }
   catch (error) { outcomes.push({name, status:'failed', error:error.message}); }
 }
@@ -232,6 +235,33 @@ test('multiple places stays open while successive places are selected', () => {
   assert.match(root.innerHTML,/class="pmd-more-places" data-common-axis="places" open/);
 });
 
+test(debounceCase, () => {
+  const {context,state,nodes,renders}=mount();
+  const handlers={},clearHandlers={},timers=new Map(); let sequence=0,focuses=0;
+  const input={value:'',addEventListener(type,callback){handlers[type]=callback;},focus(){focuses++;}};
+  nodes.set('#pmdSearch',input);
+  nodes.set('#pmdClearSearch',{addEventListener(type,callback){clearHandlers[type]=callback;}});
+  context.window.setTimeout=(callback,delay)=>{assert.equal(delay,180); const id=++sequence; timers.set(id,callback);return id;};
+  context.window.clearTimeout=id=>timers.delete(id);
+  context.bindEvents();
+  const type=value=>{input.value=value;handlers.input({target:input});};
+  type('po'); type('poe'); type('poetry');
+  assert.equal(state.q,'poetry');assert.equal(state.page,1);
+  assert.equal(renders.length,0,'input must not render immediately');
+  assert.equal(timers.size,1,'rapid typing must leave only one scheduled render');
+  const [[id,fire]]=timers;timers.delete(id);fire();
+  assert.equal(renders.length,1);assert.equal(renders[0].history,'replace');
+  type('poetry art');assert.equal(timers.size,1);
+  handlers.search({target:input});
+  assert.equal(timers.size,0,'explicit search cancels the pending render');
+  assert.equal(renders.length,2);assert.equal(renders[1].history,'push');
+  type('poetry art history');
+  clearHandlers.click();
+  assert.equal(timers.size,0,'clear cancels the pending render');
+  assert.equal(state.q,'');assert.equal(input.value,'');assert.equal(focuses,1);
+  assert.equal(renders.length,3);assert.equal(renders[2].history,'push');
+});
+
 test('typing immediately before changing purpose or a filter preserves the query', () => {
   const {context,state,nodes}=mount(); const handlers={}; let pending=null;
   const input={value:'',addEventListener(type,callback){handlers[type]=callback;}};
@@ -315,6 +345,32 @@ test('nearest matching month is chronological even when results sort latest', ()
   assert.equal(context.monthValue(context.calendarMonth()),'2026-12','initial all-dates calendar uses earliest dated result');
 });
 
+test('UTC lunar source title labels preserve actual dates and non-lunar records', () => {
+  const {context} = mount();
+  const browse = JSON.parse(fs.readFileSync(path.join(__dirname, '../polymythseminars/browse.json'), 'utf8'));
+  const eligible = browse.events.filter(event => {
+    const m = /^(?:Full Moon|New Moon) — (\d{4}-\d{2}-\d{2})$/.exec(event.title);
+    const raw = event.temporal?.start || event.date || '';
+    return m && event.temporal?.type === 'global-instant' && event.time_precision === 'exact' &&
+      /(?:Z|\+00:00)$/.test(raw) && Number.isFinite(Date.parse(raw)) &&
+      new Date(raw).toISOString().slice(0,10) === m[1];
+  });
+  assert(eligible.length > 0, 'The actual current lunar fixtures are present');
+  const ids = new Set(eligible.map(event=>event.id));
+  for (const event of browse.events)
+    assert.equal(context.sourceTitleWithUtc(event), event.title + (ids.has(event.id) ? ' (UTC)' : ''));
+  const e = eligible[0];
+  assert(context.previewButton(e).includes(' (UTC)'));
+  for (const invalid of [
+    {...e,time_precision:'minute'},
+    {...e,temporal:{...e.temporal,type:'deadline'}},
+    {...e,title:'Full Moon — 1900-01-01'},
+    {...e,date:'invalid',temporal:{...e.temporal,start:'invalid'}},
+    {...e,date:'2026-12-24T00:00:00-05:00',temporal:{...e.temporal,start:'2026-12-24T00:00:00-05:00'}},
+  ]) assert.equal(context.sourceTitleWithUtc(invalid), invalid.title);
+  console.log('UTC source title fixture: '+eligible.length+' qualified; '+(browse.events.length-eligible.length)+' unchanged; five controls.');
+});
+
 test('each result row has one Preview and its title opens the official tab', () => {
   const {context} = mount();
   const html = context.eventCard(record());
@@ -366,4 +422,4 @@ test('opening another record inside a preview preserves its original return focu
 });
 
 console.log(JSON.stringify({status:outcomes.every(item=>item.status==='passed')?'passed':'failed',cases:outcomes,browser_automation_used:false},null,2));
-if(outcomes.some(item=>item.status==='failed'))process.exitCode=1;
+if((debounceOnly && outcomes.length!==1) || outcomes.some(item=>item.status==='failed'))process.exitCode=1;

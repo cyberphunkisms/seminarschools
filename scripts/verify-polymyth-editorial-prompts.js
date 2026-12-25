@@ -693,7 +693,7 @@ const parityRoutes = [
 for (const rel of parityRoutes) {
   const publicRel = `public/${rel}`;
   if (fs.existsSync(path.join(root, publicRel))) {
-    pass(`${rel} source/public mirrors match`, hash(rel) === hash(publicRel));
+    pass(`${rel} source/public mirrors match`, rel.endsWith('.html') ? require('./lib/exact-reviewed-html-mirror.cjs').exactReviewedHtmlMirror(root,rel):hash(rel)===hash(publicRel));
   }
 }
 

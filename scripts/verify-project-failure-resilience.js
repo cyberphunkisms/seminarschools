@@ -63,11 +63,12 @@ for (const [token, label] of [
   ['Array.isArray(values)', 'facet-array validation'],
   ['function validCalendarDay(value)', 'strict calendar-date validation'],
   ["item.end_date", 'end-date validation'],
-  ['async function fetchPayload(url, generation)', 'bounded fetch controller'],
-  ['for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt += 1)', 'bounded retry loop'],
+  ["async function fetchPayload(url, generation, cacheMode = 'default', attempts = FETCH_ATTEMPTS)", 'bounded fetch controller'],
+  ['for (let attempt = 1; attempt <= attempts; attempt += 1)', 'bounded retry loop'],
+  ["await fetchPair('reload', 1)", 'single bounded stale-cache recovery'],
   ['const controller = new AbortController()', 'per-attempt abort controller'],
   ['window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)', 'request timeout abort'],
-  ["cache: 'default'", 'bounded HTTP cache reuse'],
+  ['cache: cacheMode', 'bounded HTTP cache reuse'],
   ['if (!response.ok) throw new Error', 'HTTP failure rejection'],
   ['for (const controller of activeFetchControllers) controller.abort()', 'superseded/navigation abort'],
   ["window.addEventListener('pagehide'", 'interrupted-navigation cleanup'],
@@ -103,7 +104,7 @@ for (const [relative, lang, source] of [
   requirePattern(html, new RegExp(`<html\\b[^>]*lang=["']${lang}["']`, 'i'), `${relative} language`);
   requireText(html, `data-pmd-source="${source}"`, `${relative} data authority`);
   requireText(html, 'id="pmdResults" aria-busy="true"', `${relative} initial busy state`);
-  requireText(html, 'id="pmdLiveStatus" class="pmd-live-status" role="status" aria-live="polite"', `${relative} polite live region`);
+  requirePattern(html, /<p\b(?=[^>]*id="pmdLiveStatus")(?=[^>]*class="[^"]*\bpmd-live-status\b[^"]*")(?=[^>]*role="status")(?=[^>]*aria-live="polite")[^>]*>/, `${relative} polite live region`);
   requireText(html, '<noscript>', `${relative} no-script escape`);
 }
 

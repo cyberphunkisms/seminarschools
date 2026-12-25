@@ -10,9 +10,12 @@ function validateFinal(base=path.resolve(H,'../../..')){
  if(!marker.layout_continuity)return new Map();
  assert.equal(marker.layout_continuity.manifest_sha256,sha(manifestBytes));
  const previous=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(H,'previous-owners.json.gz'))));
- const map=new Map();
+ const map=new Map(),late=require('../final-route-lineage/validate.cjs').validateFinal(base);
  for(const [rel,r] of Object.entries(M.rows)){
-  const key='public/'+rel;assert.equal(sha(fs.readFileSync(safe(base,key))),r.after,'Layout successor mismatch '+key);assert.equal(marker.asset_digests[rel],r.after,'Layout marker mismatch '+key);
+  const key='public/'+rel,successor=late.get(key);
+  if(successor)assert.equal(successor.before,r.after,'Final route is not the exact layout successor '+key);
+  assert.equal(sha(successor?successor.previous:fs.readFileSync(safe(base,key))),r.after,'Layout successor mismatch '+key);
+  assert.equal(marker.asset_digests[rel],successor?successor.after:r.after,'Layout marker mismatch '+key);
   const p=previous[key];if(p!==undefined)assert.equal(sha(p),r.before,'Layout inverse predecessor mismatch '+key);
   map.set(key,{...r,previous:p});
  }

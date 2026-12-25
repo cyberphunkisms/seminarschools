@@ -1,0 +1,50 @@
+{
+  "schema": "dec25-v18-teacher-filter-exact-authoring-transition-v1",
+  "scope": "Expected exact editable projection from existing V17, source and public HTML plus its generated release marker; actual fresh successor acceptance required, no ceiling change",
+  "prior_transition_sha256": "a7251f2a1497adf035f5863042f0cfd7b1b3990f62921ce3f5988c049fb38a55",
+  "unchanged_budget_sha256": "9e1fd31b6f66ac20d3a0bc19cbb1ed7f06d9829ab38b2d4bb84149a830b11f96",
+  "before": {
+    "files": 14160,
+    "bytes": 719947869,
+    "tree_sha256": "8e6130cd319ec581d408a5ef9b09c054a8166b3e7d9a8ecd9263abd2ef321222"
+  },
+  "aggregate": {
+    "files": 14160,
+    "bytes": 719948174,
+    "tree_sha256": "e3800671b3617016a511c0e0916c9f7e49d239f8fc2cf6d1b9ee281e8d0f5549",
+    "original_ceiling_bytes": 171000000,
+    "explicit_downloads": {
+      "count": 922,
+      "bytes": 477923846
+    },
+    "non_downloads": {
+      "count": 13238,
+      "bytes": 242024328
+    }
+  },
+  "changed_paths": [
+    {
+      "path": "site-release.json",
+      "old": {
+        "sha256": "2f4a9d22a7d632bdc4af8c2cba9f8a08ddf2d8f6d832331f80912511f092f232",
+        "size": 4301
+      },
+      "new": {
+        "sha256": "190302f32b8253ae7740c857fc6e402faed04329fb3f4cc654e970ce4bd4a06c",
+        "size": 4301
+      }
+    },
+    {
+      "path": "teacherresources/index.html",
+      "old": {
+        "sha256": "f2c7b422c040d1316a103f86b2e8c3e4557917689888ec8023e1b323824cb76d",
+        "size": 728087
+      },
+      "new": {
+        "sha256": "cb6bcb7bff4c9c8606a8a429405f07b2d547fd568c33f115b9039b5b0e295e4c",
+        "size": 728392
+      }
+    }
+  ],
+  "generator_sha256": "65f430ddb296ced0a5f9a176e790a4a07042cc520d176820476ccca909aed0e5"
+}

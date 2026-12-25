@@ -163,7 +163,7 @@ for (const [token, label] of [
   ["event.target.closest('[data-correction]')", 'click-to-apply correction'],
   ['class="pmd-match-reason"', 'visible match explanations'],
   ['function safeUrl(rawUrl)', 'safe destination URL validation'],
-  ["addAction(detailHref(event), COPY.details)", 'universal stable secondary Details action'],
+  ["addAction(detailHref(event), tr('Full calendar record','Fiche complète'))", 'universal stable secondary Details action'],
   ["externalCount === 0 ? 'primary-link' : 'pm-source-action'", 'verified destination as the primary action'],
   ['class="pmd-link-missing"', 'explicit missing external destination message'],
   ['pm-source-action', 'separate exact destination action'],

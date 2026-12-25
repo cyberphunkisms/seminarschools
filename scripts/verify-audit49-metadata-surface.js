@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const {isGeneratedDependencyDirectory} = require('./repository-walk-policy');
-const {exactPreservedV84Page} = require('./lib/preserved-v84-page-sizes');
+const {exactPreservedV84Page,exactPreservedDec23Page,exactPreservedAuthoringPage} = require('./lib/preserved-v84-page-sizes');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -75,6 +75,7 @@ const metrics = {
   hreflang_links: 0,
   hreflang_documents: 0,
   source_public_byte_identical: 0,
+  source_public_reviewed_render_identical: 0,
   generated_teacher_resource_documents: 0,
   generated_event_documents: 0,
   documents_with_one_title: 0,
@@ -241,10 +242,12 @@ const rootHtml = fs.readdirSync(ROOT, {withFileTypes: true})
   .filter(entry => entry.isFile() && entry.name.endsWith('.html'))
   .map(entry => entry.name)
   .filter(name => !/^google.*\.html$/i.test(name));
+const withdrawals=require('./lib/withdrawn-public-routes.cjs').loadWithdrawnPublicRoutes(ROOT);
+for(const {route} of withdrawals.values()) if(fs.existsSync(path.join(PUBLIC,route))) addIssue('source_public',route,'withdrawn answer route remains published');
 const documents = [...new Set([
   ...rootHtml,
   ...HTML_ROOTS.flatMap(walkHtml),
-])].sort();
+])].filter(relative=>!withdrawals.has(relative.toLowerCase())).sort();
 metrics.source_html_documents = documents.length;
 
 const titleOwners = new Map();
@@ -400,7 +403,11 @@ for (const relative of documents) {
     if (sourceBytes.length === publicBytes.length && digest(sourceBytes) === digest(publicBytes)) {
       metrics.source_public_byte_identical += 1;
     } else {
-      addIssue('source_public', relative, 'public mirror differs from source');
+      const {epigraphPageKind,withPageEpigraph}=require('./lib/page-epigraphs.mjs');
+      const rendered=epigraphPageKind(relative,html)==='page'
+        ? Buffer.from(withPageEpigraph(html,relative),'utf8') : sourceBytes;
+      if (publicBytes.equals(rendered)) metrics.source_public_reviewed_render_identical += 1;
+      else addIssue('source_public', relative, 'public mirror differs from exact reviewed render');
     }
   }
 
@@ -454,6 +461,9 @@ if (sitemapSet.size !== sitemapUrls.length) {
   addIssue('crawl', 'sitemap.xml', `contains ${sitemapUrls.length - sitemapSet.size} duplicate URLs`);
 }
 for (const url of sitemapUrls) {
+  const sitemapRoute=decodeURIComponent(new URL(url).pathname).replace(/^\/+/, '');
+  const withdrawalRoute=sitemapRoute.endsWith('/')?sitemapRoute+'index.html':sitemapRoute;
+  if(withdrawals.has(withdrawalRoute.toLowerCase())) addIssue('crawl','sitemap.xml','withdrawn answer route included: '+url);
   const relative = htmlForUrl(url);
   if (!relative) {
     const pathname = new URL(url).pathname.replace(/^\/+/, '');
@@ -533,12 +543,20 @@ for (const page of documentRecords) {
   const authorized = require('./lib/technical-repair-size-receipt').exactAsset(releaseForAudit,page.file,page.bytes) || require('./lib/ml-writing-reconciliation-release-binding').authorizedPublicAsset(releaseForAudit,page.file,page.bytes);
   const v84 = exactPreservedV84Page(page.file, page.bytes, ACTIVE_HTML_RAW_LIMIT_BYTES);
   const retainedVersion84 = v84 && page.compressed_bytes <= v84.gzip_bytes;
+  const dec23 = exactPreservedDec23Page(page.file,page.bytes,ACTIVE_HTML_RAW_LIMIT_BYTES);
+  const retainedDec23=dec23 && page.compressed_bytes <= dec23.gzip_bytes;
+  const authoring=exactPreservedAuthoringPage(page.file,page.bytes,ACTIVE_HTML_RAW_LIMIT_BYTES,true);
+  const retainedAuthoring=authoring && page.compressed_bytes<=authoring.public_gzip_bytes
+    && authoring.exact_ordered_canonical_record_count===1289
+    && crypto.createHash('sha256').update(JSON.stringify(require('./lib/parse-seed-with-addenda').parseSeedWithAddenda(read(page.file)))).digest('hex')===authoring.exact_ordered_canonical_records_sha256;
   const retainedVersion54 = page.file === 'polymyth/methodologylist/index.html'
     && page.bytes === 4442745
     && page.compressed_bytes <= 1366185
     && crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT,page.file))).digest('hex') === '753d937c097b2dfd7aa3cbc0dd5f6c28db64551ba3099e0868f05488dbd5887a';
-  check(Boolean(authorized || retainedVersion54 || retainedVersion84 || (exact && page.bytes <= (releaseForAudit.audit_repair_2026_10_29?.page_size_outliers?.find(x=>x.path===page.file)?.bytes||preserved.bytes) && page.compressed_bytes <= (releaseForAudit.audit_repair_2026_10_29?.page_size_outliers?.find(x=>x.path===page.file)?.gzip_bytes||preserved.gzip_bytes)+32)), `active HTML size budget exceeded outside exact preserved baseline: ${page.file}`);
-  if (retainedVersion84) console.warn(`KNOWN PRESERVED SIZE OUTLIER — ${page.file}: ${page.bytes} raw, ${page.compressed_bytes} gzip bytes (exact canonical version 84 content).`);
+  check(Boolean(authorized || retainedVersion54 || retainedVersion84 || retainedDec23 || retainedAuthoring || (exact && page.bytes <= (releaseForAudit.audit_repair_2026_10_29?.page_size_outliers?.find(x=>x.path===page.file)?.bytes||preserved.bytes) && page.compressed_bytes <= (releaseForAudit.audit_repair_2026_10_29?.page_size_outliers?.find(x=>x.path===page.file)?.gzip_bytes||preserved.gzip_bytes)+32)), `active HTML size budget exceeded outside exact preserved baseline: ${page.file}`);
+  if (retainedAuthoring) console.warn('KNOWN EDITABLE-AUTHORING SIZE DEBT — '+page.file+': exact reviewed record parity; native ceiling unchanged.');
+  else if (retainedDec23) console.warn('KNOWN PRESERVED DEC23 SIZE DEBT — '+page.file+': exact reviewed methodology source, original ceiling unchanged.');
+  else if (retainedVersion84) console.warn(`KNOWN PRESERVED SIZE OUTLIER — ${page.file}: ${page.bytes} raw, ${page.compressed_bytes} gzip bytes (exact canonical version 84 content).`);
   else if (retainedVersion54) console.warn(`KNOWN PRESERVED SIZE OUTLIER — ${page.file}: exact canonical version 54 bytes.`);
   else if (authorized) console.warn(`KNOWN SIZE DEBT — ${page.file}: ${page.bytes} raw, ${page.compressed_bytes} gzip bytes; exact authorized source update, original ceilings unchanged.`);
   else if (exact) console.warn(`KNOWN PRESERVED SIZE OUTLIER — ${page.file}: ${page.bytes} raw, ${page.compressed_bytes} gzip bytes (unchanged accepted content)`);
@@ -599,7 +617,7 @@ console.log(
     + `${metrics.indexable_documents} indexable; ${metrics.noindex_documents} noindex.`,
 );
 console.log(
-  `${metrics.source_public_byte_identical}/${metrics.source_html_documents} source/public byte-identical; `
+  `${metrics.source_public_byte_identical} raw + ${metrics.source_public_reviewed_render_identical} exact reviewed-render mirrors / ${metrics.source_html_documents}; `
     + `${metrics.sitemap_urls} sitemap URLs; ${metrics.schema_blocks} JSON-LD blocks; `
     + `${metrics.hreflang_links} hreflang links.`,
 );

@@ -5,11 +5,11 @@ import {createHmac} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const diagnostics=[];console.error=(...args)=>diagnostics.push(String(args[0]));
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../netlify/functions');
-let records=new Map(),serial=0,sessionWrites=0,failSession=false,sendFails=false,sends=0,failDelete=false,failQueue=false;
+let records=new Map(),serial=0,sessionWrites=0,failSession=false,sendFails=false,sends=0,failDelete=false,failQueue=false,falseCommitKey=null;
 const store={
  async get(k){return records.get(k)?.value || null;},
  async getWithMetadata(k,{type='text'}={}){const r=records.get(k);return r?{data:type==='json'?JSON.parse(r.value):r.value,etag:String(r.version)}:null;},
- async set(k,value,opt={}){const prior=records.get(k);if(failQueue&&k.startsWith('receipt-pending/')){failQueue=false;throw Error('fixture queue outage');}if(opt.onlyIfNew&&prior)return {modified:false};if(opt.onlyIfMatch&&String(prior?.version)!==opt.onlyIfMatch)return {modified:false};if(failSession&&k.startsWith('session/')){failSession=false;throw Error('fixture outage');}records.set(k,{value,version:++serial});if(k.startsWith('session/'))sessionWrites++;return {modified:true};},
+ async set(k,value,opt={}){const prior=records.get(k);if(falseCommitKey&&k.startsWith(falseCommitKey))return {modified:true,etag:''};if(failQueue&&k.startsWith('receipt-pending/')){failQueue=false;throw Error('fixture queue outage');}if(opt.onlyIfNew&&prior)return {modified:false};if(opt.onlyIfMatch&&String(prior?.version)!==opt.onlyIfMatch)return {modified:false};if(failSession&&k.startsWith('session/')){failSession=false;throw Error('fixture outage');}records.set(k,{value,version:++serial});if(k.startsWith('session/'))sessionWrites++;return {modified:true,etag:String(serial)};},
  async delete(k){if(failDelete&&k.startsWith('receipt-pending/')){failDelete=false;throw Error('fixture cleanup outage');}records.delete(k);},
  async *list({prefix}){yield {blobs:[...records.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))};}
 };
@@ -33,7 +33,7 @@ const {reserveAiRequest}=await import(load('lib/_ai-budget.mjs'));
 process.env.STRIPE_WEBHOOK_SECRET='fixture-secret';process.env.STRIPE_PAYMENT_LINK_ID_STARTER_BLOCK='plink_fixture';process.env.CAL_BOOKING_URL_STARTER_BLOCK='https://cal.com/fixture/session';process.env.RESEND_API_KEY='fixture-only';process.env.RESEND_FROM='fixture@example.invalid';
 const session={id:'cs_test_fixture',status:'complete',payment_status:'paid',payment_link:'plink_fixture',client_reference_id:'leizu_fixture_123456789',customer_details:{email:'fixture@example.invalid'}};
 function req(id,valid=true,object=session){const raw=JSON.stringify({id,type:'checkout.session.completed',data:{object}}),t=Math.floor(Date.now()/1000),sig=createHmac('sha256',process.env.STRIPE_WEBHOOK_SECRET).update(t+'.'+raw).digest('hex');return new Request('https://example.invalid/webhook',{method:'POST',headers:{'stripe-signature':valid?'t='+t+',v1='+sig:'invalid'},body:raw});}
-const reset=()=>{records.clear();sessionWrites=0;sends=0;};let groups=0;
+const reset=()=>{records.clear();sessionWrites=0;sends=0;falseCommitKey=null;};let groups=0;
 process.env.CAL_WEBHOOK_SECRET='fixture-cal-secret';
 function bookingReq(uid='booking_fixture',email=session.customer_details.email,valid=true){const raw=JSON.stringify({triggerEvent:'BOOKING_CREATED',payload:{uid,attendees:[{email}],notes:'Leizu booking reference: '+session.client_reference_id,startTime:'2026-11-10T12:00:00Z'}});return new Request('https://example.invalid/booking',{method:'POST',headers:{'x-cal-signature-256':valid?createHmac('sha256',process.env.CAL_WEBHOOK_SECRET).update(raw).digest('hex'):'invalid'},body:raw});}
 reset();assert.equal((await webhook(req('evt_bad',false))).status,401);assert.equal(records.size,0);groups++;
@@ -55,4 +55,12 @@ reset();const oldKey='receipt-pending/fixture-expired';await store.set(oldKey,JS
 reset();assert.equal((await booking(bookingReq('booking_fixture',undefined,false))).status,401);assert.equal((await booking(bookingReq())).status,403);assert.equal(sends,0);groups++;
 reset();await webhook(req('evt_booked'));assert.equal((await booking(bookingReq('booking_fixture','other@example.invalid'))).status,403);assert.equal((await booking(bookingReq())).status,200);assert.equal((await booking(bookingReq())).status,200);assert.equal(sends,1);assert.equal((await booking(bookingReq('second_booking'))).status,409);assert.equal(sends,1);groups++;
 reset();await webhook(req('evt_booking_retry'));sendFails=true;assert.equal((await booking(bookingReq())).status,500);sendFails=false;assert.equal((await booking(bookingReq())).status,200);assert.equal(JSON.parse(await store.get('reference/'+session.client_reference_id)).state,'booked');assert.equal(sends,2);groups++;
+// Persistent false-success fixtures model the exact pinned SDK response to a 503.
+reset();falseCommitKey='ip/';await assert.rejects(reserveAiRequest('fixture-ip'));assert.equal(records.size,0);groups++;
+reset();falseCommitKey='global/daily';await assert.rejects(reserveAiRequest('fixture-ip'));assert(!records.has('global/daily'));groups++;
+reset();falseCommitKey='stripe-event/';await assert.rejects(webhook(req('evt_no_claim')));assert.equal(sessionWrites,0);assert.equal(sends,0);groups++;
+reset();falseCommitKey='reference/';assert.equal((await webhook(req('evt_no_reference'))).status,500);assert.equal(sessionWrites,0);assert.equal(sends,0);groups++;
+reset();await webhook(req('evt_no_booking_claim'));falseCommitKey='booking-claim/';await assert.rejects(booking(bookingReq()));assert.equal(sends,0);assert(!records.has('booking-claim/'+session.client_reference_id));groups++;
+reset();falseCommitKey='receipt-pending/';await assert.rejects(queueReceipt(payload,'fixture-false-queue'));assert.equal(sends,0);assert.equal(records.size,0);groups++;
+reset();const {claimWork,finishWork}=await import(load('lib/_leizu-work-claims.mjs'));const claim=await claimWork(store,'fixture/finish');assert.equal(claim.state,'claimed');falseCommitKey='fixture/finish';await assert.rejects(finishWork(store,'fixture/finish',claim.owner,'processed'));assert.equal(JSON.parse(await store.get('fixture/finish')).state,'processing');groups++;
 console.log(`PASS ${groups} recovery, race, signature, durable receipt and shared budget groups. No external requests or transactions performed.`);

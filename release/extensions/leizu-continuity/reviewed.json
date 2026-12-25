@@ -1,0 +1,745 @@
+{
+  "source": "Previously reviewed native localized intake scripts; exact current public successor, no new payment or translation copy",
+  "routes": {
+    "leizu/intake/index.html": {
+      "script_before": "6fb52f2cbe1e912546761e3cc620e711656a5974c8142181a88090b6425466d7",
+      "script_after": "89db9a70fe53c84898eaaa33a84c9b11f88c70cd1e4cd1abd01e56ba5b67690d",
+      "patches": [
+        {
+          "start": 32,
+          "before": "    trial: \"Request a free trial class\",\n",
+          "after": "    trial: \"Request a free 80-minute trial class\",\n",
+          "lines": 1
+        },
+        {
+          "start": 35,
+          "before": "    next: \"I’ll reply by email to arrange the free trial class.\",\n",
+          "after": "    next: \"I’ll reply by email to arrange the free 80-minute trial class.\",\n",
+          "lines": 1
+        }
+      ]
+    },
+    "leizu/fr/intake/index.html": {
+      "script_before": "6fb52f2cbe1e912546761e3cc620e711656a5974c8142181a88090b6425466d7",
+      "script_after": "b195eb85901906ff0b2152461bc81fd80ffa18a26aa864203bb6aa1c9fb99c86",
+      "patches": [
+        {
+          "start": 32,
+          "before": "    trial: \"Request a free trial class\",\n    intro: \"Tell me what the student would like to work on. I’ll get in touch to arrange a time.\",\n    sent: \"I received your trial request.\",\n    next: \"I’ll reply by email to arrange the free trial class.\",\n    no_payment: \"The trial is free. You can decide whether to enrol afterwards.\",\n    route: \"Type of request\"\n",
+          "after": "    trial: \"Demander un cours d’essai gratuit de 80 minutes\",\n    intro: \"Indiquez ce que l’élève aimerait travailler. Je vous contacterai pour convenir d’une heure.\",\n    sent: \"J’ai reçu votre demande de cours d’essai.\",\n    next: \"Je vous écrirai pour fixer la date du cours d’essai gratuit de 80 minutes.\",\n    no_payment: \"Le cours d’essai est gratuit. Vous pourrez décider ensuite de vous inscrire.\",\n    route: \"Type de demande\"\n",
+          "lines": 6
+        },
+        {
+          "start": 104,
+          "before": "      copy.textContent = isScholarshipRoute() ? 'The Mulberry Fund reviews your request. No payment is needed to apply.' : 'Your portfolio receives a personal review before the portfolio rate and next step are confirmed.';\n",
+          "after": "      copy.lang = 'fr';\n      copy.dir = 'ltr';\n      copy.textContent = isScholarshipRoute() ? 'Le Fonds Mulberry examinera votre demande. Aucun paiement n’est nécessaire pour faire une demande.' : 'Votre portfolio sera examiné avant la confirmation du tarif et de la suite.';\n",
+          "lines": 1
+        },
+        {
+          "start": 108,
+          "before": "",
+          "after": "    copy.lang = 'en';\n    copy.dir = 'ltr';\n",
+          "lines": 0
+        },
+        {
+          "start": 140,
+          "before": "      box.lastElementChild.lang = 'en';\n",
+          "after": "      box.lastElementChild.lang = 'fr';\n",
+          "lines": 1
+        },
+        {
+          "start": 187,
+          "before": "",
+          "after": "    var receiptLang = isTrialRoute() ? 'fr' : 'fr';\n    var receiptDir = isTrialRoute() ? 'ltr' : 'ltr';\n    [thanksTitle, thanksCopy, stripeLink, offerNote].forEach(function(el){ el.lang = receiptLang; el.dir = receiptDir; });\n",
+          "lines": 0
+        },
+        {
+          "start": 191,
+          "before": "      thanksTitle.textContent = 'Your intake is in.';\n      thanksCopy.textContent = 'Your plan is ready. Continue to secure Stripe payment. After payment, you will choose a session time.';\n",
+          "after": "      thanksTitle.textContent = 'Votre formulaire a été reçu.';\n      thanksCopy.textContent = 'Votre forfait est prêt. Passez au paiement sécurisé avec Stripe. Une fois le paiement effectué, vous pourrez choisir le créneau d’une séance.';\n",
+          "lines": 2
+        },
+        {
+          "start": 194,
+          "before": "      stripeLink.textContent = 'Continue to secure payment';\n",
+          "after": "      stripeLink.textContent = 'Passer au paiement sécurisé';\n",
+          "lines": 1
+        },
+        {
+          "start": 205,
+          "before": "      thanksTitle.textContent = scholarshipRoute ? 'Your Mulberry Fund application is in.' : portfolioRoute ? 'Your portfolio intake is in.' : 'Your message is in.';\n      thanksCopy.textContent = scholarshipRoute ? 'I will review your application and reply with the next step.' : portfolioRoute ? 'I will review the work you shared and confirm the portfolio rate and next step.' : 'I will read what you sent and reply with the right next step.';\n",
+          "after": "      thanksTitle.textContent = scholarshipRoute ? 'Votre demande au Fonds Mulberry a été reçue.' : portfolioRoute ? 'Votre formulaire de présentation de portfolio a été reçu.' : 'Votre message a été reçu.';\n      thanksCopy.textContent = scholarshipRoute ? 'J’examinerai votre demande et vous indiquerai la suite.' : portfolioRoute ? 'J’examinerai le travail transmis et vous confirmerai le tarif portfolio et la suite.' : 'Je lirai votre message et vous indiquerai la suite.';\n",
+          "lines": 2
+        },
+        {
+          "start": 210,
+          "before": "      offerNote.textContent = scholarshipRoute ? 'No payment is needed to apply.' : portfolioRoute ? 'Your work receives a personal review before payment.' : 'I will read what you sent and reply with the right plan, usually within one day.';\n",
+          "after": "      offerNote.textContent = scholarshipRoute ? 'Aucun paiement n’est nécessaire pour faire une demande.' : portfolioRoute ? 'Votre travail sera examiné avant tout paiement.' : 'Je lirai votre message et vous proposerai un forfait adapté, habituellement dans un délai d’un jour.';\n",
+          "lines": 1
+        },
+        {
+          "start": 229,
+          "before": "    return '/leizu/intake/?' + query.toString();\n",
+          "after": "    return '/leizu/fr/intake/?' + query.toString();\n",
+          "lines": 1
+        },
+        {
+          "start": 245,
+          "before": "  var storedLanguage = '';\n  try { storedLanguage = localStorage.getItem('leizu-lang') || ''; } catch(e){}\n  var preferredLanguage = String(params.get('lang') || storedLanguage || 'en').toLowerCase();\n  if(!/^(en|fr|zh|zhs|fa)$/.test(preferredLanguage)) preferredLanguage = 'en';\n",
+          "after": "  var preferredLanguage = 'fr';\n",
+          "lines": 4
+        },
+        {
+          "start": 266,
+          "before": "      trialHeading.lang = \"en\";\n",
+          "after": "      trialHeading.lang = \"fr\";\n",
+          "lines": 1
+        },
+        {
+          "start": 271,
+          "before": "      trialIntro.lang = \"en\";\n",
+          "after": "      trialIntro.lang = \"fr\";\n",
+          "lines": 1
+        },
+        {
+          "start": 278,
+          "before": "    if(intakeHeading) intakeHeading.textContent = 'Share the work that helps tell the story.';\n    if(intakeSubheading) intakeSubheading.textContent = 'Add a small selection or a link. I will review it before confirming the portfolio rate and next step.';\n",
+          "after": "    if(intakeHeading){ intakeHeading.lang = 'fr'; intakeHeading.dir = 'ltr'; intakeHeading.textContent = 'Présentez quelques exemples du travail de l’élève.'; }\n    if(intakeSubheading){ intakeSubheading.lang = 'fr'; intakeSubheading.dir = 'ltr'; intakeSubheading.textContent = 'Ajoutez quelques travaux ou un lien. Je les examinerai avant de confirmer le tarif portfolio et la suite.'; }\n",
+          "lines": 2
+        }
+      ],
+      "rebuilt_english": {
+        "script_before": "89db9a70fe53c84898eaaa33a84c9b11f88c70cd1e4cd1abd01e56ba5b67690d",
+        "patches": [
+          {
+            "start": 32,
+            "before": "    trial: \"Request a free 80-minute trial class\",\n    intro: \"Tell me what the student would like to work on. I’ll get in touch to arrange a time.\",\n    sent: \"I received your trial request.\",\n    next: \"I’ll reply by email to arrange the free 80-minute trial class.\",\n    no_payment: \"The trial is free. You can decide whether to enrol afterwards.\",\n    route: \"Type of request\"\n",
+            "after": "    trial: \"Demander un cours d’essai gratuit de 80 minutes\",\n    intro: \"Indiquez ce que l’élève aimerait travailler. Je vous contacterai pour convenir d’une heure.\",\n    sent: \"J’ai reçu votre demande de cours d’essai.\",\n    next: \"Je vous écrirai pour fixer la date du cours d’essai gratuit de 80 minutes.\",\n    no_payment: \"Le cours d’essai est gratuit. Vous pourrez décider ensuite de vous inscrire.\",\n    route: \"Type de demande\"\n",
+            "lines": 6
+          },
+          {
+            "start": 104,
+            "before": "      copy.textContent = isScholarshipRoute() ? 'The Mulberry Fund reviews your request. No payment is needed to apply.' : 'Your portfolio receives a personal review before the portfolio rate and next step are confirmed.';\n",
+            "after": "      copy.lang = 'fr';\n      copy.dir = 'ltr';\n      copy.textContent = isScholarshipRoute() ? 'Le Fonds Mulberry examinera votre demande. Aucun paiement n’est nécessaire pour faire une demande.' : 'Votre portfolio sera examiné avant la confirmation du tarif et de la suite.';\n",
+            "lines": 1
+          },
+          {
+            "start": 108,
+            "before": "",
+            "after": "    copy.lang = 'en';\n    copy.dir = 'ltr';\n",
+            "lines": 0
+          },
+          {
+            "start": 140,
+            "before": "      box.lastElementChild.lang = 'en';\n",
+            "after": "      box.lastElementChild.lang = 'fr';\n",
+            "lines": 1
+          },
+          {
+            "start": 187,
+            "before": "",
+            "after": "    var receiptLang = isTrialRoute() ? 'fr' : 'fr';\n    var receiptDir = isTrialRoute() ? 'ltr' : 'ltr';\n    [thanksTitle, thanksCopy, stripeLink, offerNote].forEach(function(el){ el.lang = receiptLang; el.dir = receiptDir; });\n",
+            "lines": 0
+          },
+          {
+            "start": 191,
+            "before": "      thanksTitle.textContent = 'Your intake is in.';\n      thanksCopy.textContent = 'Your plan is ready. Continue to secure Stripe payment. After payment, you will choose a session time.';\n",
+            "after": "      thanksTitle.textContent = 'Votre formulaire a été reçu.';\n      thanksCopy.textContent = 'Votre forfait est prêt. Passez au paiement sécurisé avec Stripe. Une fois le paiement effectué, vous pourrez choisir le créneau d’une séance.';\n",
+            "lines": 2
+          },
+          {
+            "start": 194,
+            "before": "      stripeLink.textContent = 'Continue to secure payment';\n",
+            "after": "      stripeLink.textContent = 'Passer au paiement sécurisé';\n",
+            "lines": 1
+          },
+          {
+            "start": 205,
+            "before": "      thanksTitle.textContent = scholarshipRoute ? 'Your Mulberry Fund application is in.' : portfolioRoute ? 'Your portfolio intake is in.' : 'Your message is in.';\n      thanksCopy.textContent = scholarshipRoute ? 'I will review your application and reply with the next step.' : portfolioRoute ? 'I will review the work you shared and confirm the portfolio rate and next step.' : 'I will read what you sent and reply with the right next step.';\n",
+            "after": "      thanksTitle.textContent = scholarshipRoute ? 'Votre demande au Fonds Mulberry a été reçue.' : portfolioRoute ? 'Votre formulaire de présentation de portfolio a été reçu.' : 'Votre message a été reçu.';\n      thanksCopy.textContent = scholarshipRoute ? 'J’examinerai votre demande et vous indiquerai la suite.' : portfolioRoute ? 'J’examinerai le travail transmis et vous confirmerai le tarif portfolio et la suite.' : 'Je lirai votre message et vous indiquerai la suite.';\n",
+            "lines": 2
+          },
+          {
+            "start": 210,
+            "before": "      offerNote.textContent = scholarshipRoute ? 'No payment is needed to apply.' : portfolioRoute ? 'Your work receives a personal review before payment.' : 'I will read what you sent and reply with the right plan, usually within one day.';\n",
+            "after": "      offerNote.textContent = scholarshipRoute ? 'Aucun paiement n’est nécessaire pour faire une demande.' : portfolioRoute ? 'Votre travail sera examiné avant tout paiement.' : 'Je lirai votre message et vous proposerai un forfait adapté, habituellement dans un délai d’un jour.';\n",
+            "lines": 1
+          },
+          {
+            "start": 229,
+            "before": "    return '/leizu/intake/?' + query.toString();\n",
+            "after": "    return '/leizu/fr/intake/?' + query.toString();\n",
+            "lines": 1
+          },
+          {
+            "start": 245,
+            "before": "  var storedLanguage = '';\n  try { storedLanguage = localStorage.getItem('leizu-lang') || ''; } catch(e){}\n  var preferredLanguage = String(params.get('lang') || storedLanguage || 'en').toLowerCase();\n  if(!/^(en|fr|zh|zhs|fa)$/.test(preferredLanguage)) preferredLanguage = 'en';\n",
+            "after": "  var preferredLanguage = 'fr';\n",
+            "lines": 4
+          },
+          {
+            "start": 266,
+            "before": "      trialHeading.lang = \"en\";\n",
+            "after": "      trialHeading.lang = \"fr\";\n",
+            "lines": 1
+          },
+          {
+            "start": 271,
+            "before": "      trialIntro.lang = \"en\";\n",
+            "after": "      trialIntro.lang = \"fr\";\n",
+            "lines": 1
+          },
+          {
+            "start": 278,
+            "before": "    if(intakeHeading) intakeHeading.textContent = 'Share the work that helps tell the story.';\n    if(intakeSubheading) intakeSubheading.textContent = 'Add a small selection or a link. I will review it before confirming the portfolio rate and next step.';\n",
+            "after": "    if(intakeHeading){ intakeHeading.lang = 'fr'; intakeHeading.dir = 'ltr'; intakeHeading.textContent = 'Présentez quelques exemples du travail de l’élève.'; }\n    if(intakeSubheading){ intakeSubheading.lang = 'fr'; intakeSubheading.dir = 'ltr'; intakeSubheading.textContent = 'Ajoutez quelques travaux ou un lien. Je les examinerai avant de confirmer le tarif portfolio et la suite.'; }\n",
+            "lines": 2
+          }
+        ]
+      }
+    },
+    "leizu/zh-hant/intake/index.html": {
+      "script_before": "6fb52f2cbe1e912546761e3cc620e711656a5974c8142181a88090b6425466d7",
+      "script_after": "9e27f3a265247defe69c18b64f62c1461510d37bdda86a8b45b94b8592f3b97c",
+      "patches": [
+        {
+          "start": 32,
+          "before": "    trial: \"Request a free trial class\",\n    intro: \"Tell me what the student would like to work on. I’ll get in touch to arrange a time.\",\n    sent: \"I received your trial request.\",\n    next: \"I’ll reply by email to arrange the free trial class.\",\n    no_payment: \"The trial is free. You can decide whether to enrol afterwards.\",\n    route: \"Type of request\"\n",
+          "after": "    trial: \"申請 80 分鐘免費試課\",\n    intro: \"請告訴我學生想學習什麼。我會聯絡您安排時間。\",\n    sent: \"已收到您的試課申請。\",\n    next: \"我會透過電子郵件與您約定 80 分鐘免費試課的時間。\",\n    no_payment: \"試課免費，您可以在試課後決定是否報名。\",\n    route: \"申請類型\"\n",
+          "lines": 6
+        },
+        {
+          "start": 104,
+          "before": "      copy.textContent = isScholarshipRoute() ? 'The Mulberry Fund reviews your request. No payment is needed to apply.' : 'Your portfolio receives a personal review before the portfolio rate and next step are confirmed.';\n",
+          "after": "      copy.lang = 'zh-Hant';\n      copy.dir = 'ltr';\n      copy.textContent = isScholarshipRoute() ? 'Mulberry 助學基金將審查您的申請。申請時無須付款。' : '我會親自審閱您的作品集，之後再確認適用費率與下一步。';\n",
+          "lines": 1
+        },
+        {
+          "start": 108,
+          "before": "",
+          "after": "    copy.lang = 'en';\n    copy.dir = 'ltr';\n",
+          "lines": 0
+        },
+        {
+          "start": 140,
+          "before": "      box.lastElementChild.lang = 'en';\n",
+          "after": "      box.lastElementChild.lang = 'zh-Hant';\n",
+          "lines": 1
+        },
+        {
+          "start": 187,
+          "before": "",
+          "after": "    var receiptLang = isTrialRoute() ? 'zh-Hant' : 'zh-Hant';\n    var receiptDir = isTrialRoute() ? 'ltr' : 'ltr';\n    [thanksTitle, thanksCopy, stripeLink, offerNote].forEach(function(el){ el.lang = receiptLang; el.dir = receiptDir; });\n",
+          "lines": 0
+        },
+        {
+          "start": 191,
+          "before": "      thanksTitle.textContent = 'Your intake is in.';\n      thanksCopy.textContent = 'Your plan is ready. Continue to secure Stripe payment. After payment, you will choose a session time.';\n",
+          "after": "      thanksTitle.textContent = '已收到您的表單。';\n      thanksCopy.textContent = '您選擇的方案已準備好。請前往 Stripe 安全付款。付款後即可選擇上課時段。';\n",
+          "lines": 2
+        },
+        {
+          "start": 194,
+          "before": "      stripeLink.textContent = 'Continue to secure payment';\n",
+          "after": "      stripeLink.textContent = '前往安全付款';\n",
+          "lines": 1
+        },
+        {
+          "start": 205,
+          "before": "      thanksTitle.textContent = scholarshipRoute ? 'Your Mulberry Fund application is in.' : portfolioRoute ? 'Your portfolio intake is in.' : 'Your message is in.';\n      thanksCopy.textContent = scholarshipRoute ? 'I will review your application and reply with the next step.' : portfolioRoute ? 'I will review the work you shared and confirm the portfolio rate and next step.' : 'I will read what you sent and reply with the right next step.';\n",
+          "after": "      thanksTitle.textContent = scholarshipRoute ? '已收到您的 Mulberry 助學基金申請。' : portfolioRoute ? '已收到您的作品集表單。' : '已收到您的訊息。';\n      thanksCopy.textContent = scholarshipRoute ? '我會審查您的申請，並回覆下一步。' : portfolioRoute ? '我會審閱您分享的作品，再確認作品集適用的費率與下一步。' : '我會閱讀您送出的內容，並回覆接下來的安排。';\n",
+          "lines": 2
+        },
+        {
+          "start": 210,
+          "before": "      offerNote.textContent = scholarshipRoute ? 'No payment is needed to apply.' : portfolioRoute ? 'Your work receives a personal review before payment.' : 'I will read what you sent and reply with the right plan, usually within one day.';\n",
+          "after": "      offerNote.textContent = scholarshipRoute ? '申請時無須付款。' : portfolioRoute ? '付款前，我會親自審閱您的作品。' : '我會閱讀您送出的內容並回覆合適的方案，通常會在一天內回覆。';\n",
+          "lines": 1
+        },
+        {
+          "start": 229,
+          "before": "    return '/leizu/intake/?' + query.toString();\n",
+          "after": "    return '/leizu/zh-hant/intake/?' + query.toString();\n",
+          "lines": 1
+        },
+        {
+          "start": 245,
+          "before": "  var storedLanguage = '';\n  try { storedLanguage = localStorage.getItem('leizu-lang') || ''; } catch(e){}\n  var preferredLanguage = String(params.get('lang') || storedLanguage || 'en').toLowerCase();\n  if(!/^(en|fr|zh|zhs|fa)$/.test(preferredLanguage)) preferredLanguage = 'en';\n",
+          "after": "  var preferredLanguage = 'zh';\n",
+          "lines": 4
+        },
+        {
+          "start": 266,
+          "before": "      trialHeading.lang = \"en\";\n",
+          "after": "      trialHeading.lang = \"zh-Hant\";\n",
+          "lines": 1
+        },
+        {
+          "start": 271,
+          "before": "      trialIntro.lang = \"en\";\n",
+          "after": "      trialIntro.lang = \"zh-Hant\";\n",
+          "lines": 1
+        },
+        {
+          "start": 278,
+          "before": "    if(intakeHeading) intakeHeading.textContent = 'Share the work that helps tell the story.';\n    if(intakeSubheading) intakeSubheading.textContent = 'Add a small selection or a link. I will review it before confirming the portfolio rate and next step.';\n",
+          "after": "    if(intakeHeading){ intakeHeading.lang = 'zh-Hant'; intakeHeading.dir = 'ltr'; intakeHeading.textContent = '分享幾件能展現學生情況的作品。'; }\n    if(intakeSubheading){ intakeSubheading.lang = 'zh-Hant'; intakeSubheading.dir = 'ltr'; intakeSubheading.textContent = '請附上少量代表作品或一個連結。我會先審閱，再確認作品集適用的費率與下一步。'; }\n",
+          "lines": 2
+        }
+      ],
+      "rebuilt_english": {
+        "script_before": "89db9a70fe53c84898eaaa33a84c9b11f88c70cd1e4cd1abd01e56ba5b67690d",
+        "patches": [
+          {
+            "start": 32,
+            "before": "    trial: \"Request a free 80-minute trial class\",\n    intro: \"Tell me what the student would like to work on. I’ll get in touch to arrange a time.\",\n    sent: \"I received your trial request.\",\n    next: \"I’ll reply by email to arrange the free 80-minute trial class.\",\n    no_payment: \"The trial is free. You can decide whether to enrol afterwards.\",\n    route: \"Type of request\"\n",
+            "after": "    trial: \"申請 80 分鐘免費試課\",\n    intro: \"請告訴我學生想學習什麼。我會聯絡您安排時間。\",\n    sent: \"已收到您的試課申請。\",\n    next: \"我會透過電子郵件與您約定 80 分鐘免費試課的時間。\",\n    no_payment: \"試課免費，您可以在試課後決定是否報名。\",\n    route: \"申請類型\"\n",
+            "lines": 6
+          },
+          {
+            "start": 104,
+            "before": "      copy.textContent = isScholarshipRoute() ? 'The Mulberry Fund reviews your request. No payment is needed to apply.' : 'Your portfolio receives a personal review before the portfolio rate and next step are confirmed.';\n",
+            "after": "      copy.lang = 'zh-Hant';\n      copy.dir = 'ltr';\n      copy.textContent = isScholarshipRoute() ? 'Mulberry 助學基金將審查您的申請。申請時無須付款。' : '我會親自審閱您的作品集，之後再確認適用費率與下一步。';\n",
+            "lines": 1
+          },
+          {
+            "start": 108,
+            "before": "",
+            "after": "    copy.lang = 'en';\n    copy.dir = 'ltr';\n",
+            "lines": 0
+          },
+          {
+            "start": 140,
+            "before": "      box.lastElementChild.lang = 'en';\n",
+            "after": "      box.lastElementChild.lang = 'zh-Hant';\n",
+            "lines": 1
+          },
+          {
+            "start": 187,
+            "before": "",
+            "after": "    var receiptLang = isTrialRoute() ? 'zh-Hant' : 'zh-Hant';\n    var receiptDir = isTrialRoute() ? 'ltr' : 'ltr';\n    [thanksTitle, thanksCopy, stripeLink, offerNote].forEach(function(el){ el.lang = receiptLang; el.dir = receiptDir; });\n",
+            "lines": 0
+          },
+          {
+            "start": 191,
+            "before": "      thanksTitle.textContent = 'Your intake is in.';\n      thanksCopy.textContent = 'Your plan is ready. Continue to secure Stripe payment. After payment, you will choose a session time.';\n",
+            "after": "      thanksTitle.textContent = '已收到您的表單。';\n      thanksCopy.textContent = '您選擇的方案已準備好。請前往 Stripe 安全付款。付款後即可選擇上課時段。';\n",
+            "lines": 2
+          },
+          {
+            "start": 194,
+            "before": "      stripeLink.textContent = 'Continue to secure payment';\n",
+            "after": "      stripeLink.textContent = '前往安全付款';\n",
+            "lines": 1
+          },
+          {
+            "start": 205,
+            "before": "      thanksTitle.textContent = scholarshipRoute ? 'Your Mulberry Fund application is in.' : portfolioRoute ? 'Your portfolio intake is in.' : 'Your message is in.';\n      thanksCopy.textContent = scholarshipRoute ? 'I will review your application and reply with the next step.' : portfolioRoute ? 'I will review the work you shared and confirm the portfolio rate and next step.' : 'I will read what you sent and reply with the right next step.';\n",
+            "after": "      thanksTitle.textContent = scholarshipRoute ? '已收到您的 Mulberry 助學基金申請。' : portfolioRoute ? '已收到您的作品集表單。' : '已收到您的訊息。';\n      thanksCopy.textContent = scholarshipRoute ? '我會審查您的申請，並回覆下一步。' : portfolioRoute ? '我會審閱您分享的作品，再確認作品集適用的費率與下一步。' : '我會閱讀您送出的內容，並回覆接下來的安排。';\n",
+            "lines": 2
+          },
+          {
+            "start": 210,
+            "before": "      offerNote.textContent = scholarshipRoute ? 'No payment is needed to apply.' : portfolioRoute ? 'Your work receives a personal review before payment.' : 'I will read what you sent and reply with the right plan, usually within one day.';\n",
+            "after": "      offerNote.textContent = scholarshipRoute ? '申請時無須付款。' : portfolioRoute ? '付款前，我會親自審閱您的作品。' : '我會閱讀您送出的內容並回覆合適的方案，通常會在一天內回覆。';\n",
+            "lines": 1
+          },
+          {
+            "start": 229,
+            "before": "    return '/leizu/intake/?' + query.toString();\n",
+            "after": "    return '/leizu/zh-hant/intake/?' + query.toString();\n",
+            "lines": 1
+          },
+          {
+            "start": 245,
+            "before": "  var storedLanguage = '';\n  try { storedLanguage = localStorage.getItem('leizu-lang') || ''; } catch(e){}\n  var preferredLanguage = String(params.get('lang') || storedLanguage || 'en').toLowerCase();\n  if(!/^(en|fr|zh|zhs|fa)$/.test(preferredLanguage)) preferredLanguage = 'en';\n",
+            "after": "  var preferredLanguage = 'zh';\n",
+            "lines": 4
+          },
+          {
+            "start": 266,
+            "before": "      trialHeading.lang = \"en\";\n",
+            "after": "      trialHeading.lang = \"zh-Hant\";\n",
+            "lines": 1
+          },
+          {
+            "start": 271,
+            "before": "      trialIntro.lang = \"en\";\n",
+            "after": "      trialIntro.lang = \"zh-Hant\";\n",
+            "lines": 1
+          },
+          {
+            "start": 278,
+            "before": "    if(intakeHeading) intakeHeading.textContent = 'Share the work that helps tell the story.';\n    if(intakeSubheading) intakeSubheading.textContent = 'Add a small selection or a link. I will review it before confirming the portfolio rate and next step.';\n",
+            "after": "    if(intakeHeading){ intakeHeading.lang = 'zh-Hant'; intakeHeading.dir = 'ltr'; intakeHeading.textContent = '分享幾件能展現學生情況的作品。'; }\n    if(intakeSubheading){ intakeSubheading.lang = 'zh-Hant'; intakeSubheading.dir = 'ltr'; intakeSubheading.textContent = '請附上少量代表作品或一個連結。我會先審閱，再確認作品集適用的費率與下一步。'; }\n",
+            "lines": 2
+          }
+        ]
+      }
+    },
+    "leizu/zh-hans/intake/index.html": {
+      "script_before": "6fb52f2cbe1e912546761e3cc620e711656a5974c8142181a88090b6425466d7",
+      "script_after": "86efc0fecb58d19f26f57c6b7133a4ad755c5a5da4554e0569ba2efd0db64ee4",
+      "patches": [
+        {
+          "start": 32,
+          "before": "    trial: \"Request a free trial class\",\n    intro: \"Tell me what the student would like to work on. I’ll get in touch to arrange a time.\",\n    sent: \"I received your trial request.\",\n    next: \"I’ll reply by email to arrange the free trial class.\",\n    no_payment: \"The trial is free. You can decide whether to enrol afterwards.\",\n    route: \"Type of request\"\n",
+          "after": "    trial: \"申请 80 分钟免费试课\",\n    intro: \"请告诉我学生想学习什么。我会联系您安排时间。\",\n    sent: \"已收到您的试课申请。\",\n    next: \"我会通过电子邮件与您约定 80 分钟免费试课的时间。\",\n    no_payment: \"试课免费，您可以在试课后决定是否报名。\",\n    route: \"申请类型\"\n",
+          "lines": 6
+        },
+        {
+          "start": 104,
+          "before": "      copy.textContent = isScholarshipRoute() ? 'The Mulberry Fund reviews your request. No payment is needed to apply.' : 'Your portfolio receives a personal review before the portfolio rate and next step are confirmed.';\n",
+          "after": "      copy.lang = 'zh-Hans';\n      copy.dir = 'ltr';\n      copy.textContent = isScholarshipRoute() ? 'Mulberry 助学基金将审核您的申请。申请时无需付款。' : '我会亲自审阅您的作品集，之后再确认适用费率和下一步。';\n",
+          "lines": 1
+        },
+        {
+          "start": 108,
+          "before": "",
+          "after": "    copy.lang = 'en';\n    copy.dir = 'ltr';\n",
+          "lines": 0
+        },
+        {
+          "start": 140,
+          "before": "      box.lastElementChild.lang = 'en';\n",
+          "after": "      box.lastElementChild.lang = 'zh-Hans';\n",
+          "lines": 1
+        },
+        {
+          "start": 187,
+          "before": "",
+          "after": "    var receiptLang = isTrialRoute() ? 'zh-Hans' : 'zh-Hans';\n    var receiptDir = isTrialRoute() ? 'ltr' : 'ltr';\n    [thanksTitle, thanksCopy, stripeLink, offerNote].forEach(function(el){ el.lang = receiptLang; el.dir = receiptDir; });\n",
+          "lines": 0
+        },
+        {
+          "start": 191,
+          "before": "      thanksTitle.textContent = 'Your intake is in.';\n      thanksCopy.textContent = 'Your plan is ready. Continue to secure Stripe payment. After payment, you will choose a session time.';\n",
+          "after": "      thanksTitle.textContent = '已收到您的表单。';\n      thanksCopy.textContent = '您选择的方案已准备好。请前往 Stripe 安全付款。付款后即可选择上课时段。';\n",
+          "lines": 2
+        },
+        {
+          "start": 194,
+          "before": "      stripeLink.textContent = 'Continue to secure payment';\n",
+          "after": "      stripeLink.textContent = '前往安全付款';\n",
+          "lines": 1
+        },
+        {
+          "start": 205,
+          "before": "      thanksTitle.textContent = scholarshipRoute ? 'Your Mulberry Fund application is in.' : portfolioRoute ? 'Your portfolio intake is in.' : 'Your message is in.';\n      thanksCopy.textContent = scholarshipRoute ? 'I will review your application and reply with the next step.' : portfolioRoute ? 'I will review the work you shared and confirm the portfolio rate and next step.' : 'I will read what you sent and reply with the right next step.';\n",
+          "after": "      thanksTitle.textContent = scholarshipRoute ? '已收到您的 Mulberry 助学基金申请。' : portfolioRoute ? '已收到您的作品集表单。' : '已收到您的消息。';\n      thanksCopy.textContent = scholarshipRoute ? '我会审核您的申请，并回复下一步。' : portfolioRoute ? '我会审阅您分享的作品，再确认作品集适用的费率和下一步。' : '我会阅读您发送的内容，并回复接下来的安排。';\n",
+          "lines": 2
+        },
+        {
+          "start": 210,
+          "before": "      offerNote.textContent = scholarshipRoute ? 'No payment is needed to apply.' : portfolioRoute ? 'Your work receives a personal review before payment.' : 'I will read what you sent and reply with the right plan, usually within one day.';\n",
+          "after": "      offerNote.textContent = scholarshipRoute ? '申请时无需付款。' : portfolioRoute ? '付款前，我会亲自审阅您的作品。' : '我会阅读您发送的内容并回复合适的方案，通常会在一天内回复。';\n",
+          "lines": 1
+        },
+        {
+          "start": 229,
+          "before": "    return '/leizu/intake/?' + query.toString();\n",
+          "after": "    return '/leizu/zh-hans/intake/?' + query.toString();\n",
+          "lines": 1
+        },
+        {
+          "start": 245,
+          "before": "  var storedLanguage = '';\n  try { storedLanguage = localStorage.getItem('leizu-lang') || ''; } catch(e){}\n  var preferredLanguage = String(params.get('lang') || storedLanguage || 'en').toLowerCase();\n  if(!/^(en|fr|zh|zhs|fa)$/.test(preferredLanguage)) preferredLanguage = 'en';\n",
+          "after": "  var preferredLanguage = 'zhs';\n",
+          "lines": 4
+        },
+        {
+          "start": 266,
+          "before": "      trialHeading.lang = \"en\";\n",
+          "after": "      trialHeading.lang = \"zh-Hans\";\n",
+          "lines": 1
+        },
+        {
+          "start": 271,
+          "before": "      trialIntro.lang = \"en\";\n",
+          "after": "      trialIntro.lang = \"zh-Hans\";\n",
+          "lines": 1
+        },
+        {
+          "start": 278,
+          "before": "    if(intakeHeading) intakeHeading.textContent = 'Share the work that helps tell the story.';\n    if(intakeSubheading) intakeSubheading.textContent = 'Add a small selection or a link. I will review it before confirming the portfolio rate and next step.';\n",
+          "after": "    if(intakeHeading){ intakeHeading.lang = 'zh-Hans'; intakeHeading.dir = 'ltr'; intakeHeading.textContent = '分享几件能展现学生情况的作品。'; }\n    if(intakeSubheading){ intakeSubheading.lang = 'zh-Hans'; intakeSubheading.dir = 'ltr'; intakeSubheading.textContent = '请附上少量代表作品或一个链接。我会先审阅，再确认作品集适用的费率和下一步。'; }\n",
+          "lines": 2
+        }
+      ],
+      "rebuilt_english": {
+        "script_before": "89db9a70fe53c84898eaaa33a84c9b11f88c70cd1e4cd1abd01e56ba5b67690d",
+        "patches": [
+          {
+            "start": 32,
+            "before": "    trial: \"Request a free 80-minute trial class\",\n    intro: \"Tell me what the student would like to work on. I’ll get in touch to arrange a time.\",\n    sent: \"I received your trial request.\",\n    next: \"I’ll reply by email to arrange the free 80-minute trial class.\",\n    no_payment: \"The trial is free. You can decide whether to enrol afterwards.\",\n    route: \"Type of request\"\n",
+            "after": "    trial: \"申请 80 分钟免费试课\",\n    intro: \"请告诉我学生想学习什么。我会联系您安排时间。\",\n    sent: \"已收到您的试课申请。\",\n    next: \"我会通过电子邮件与您约定 80 分钟免费试课的时间。\",\n    no_payment: \"试课免费，您可以在试课后决定是否报名。\",\n    route: \"申请类型\"\n",
+            "lines": 6
+          },
+          {
+            "start": 104,
+            "before": "      copy.textContent = isScholarshipRoute() ? 'The Mulberry Fund reviews your request. No payment is needed to apply.' : 'Your portfolio receives a personal review before the portfolio rate and next step are confirmed.';\n",
+            "after": "      copy.lang = 'zh-Hans';\n      copy.dir = 'ltr';\n      copy.textContent = isScholarshipRoute() ? 'Mulberry 助学基金将审核您的申请。申请时无需付款。' : '我会亲自审阅您的作品集，之后再确认适用费率和下一步。';\n",
+            "lines": 1
+          },
+          {
+            "start": 108,
+            "before": "",
+            "after": "    copy.lang = 'en';\n    copy.dir = 'ltr';\n",
+            "lines": 0
+          },
+          {
+            "start": 140,
+            "before": "      box.lastElementChild.lang = 'en';\n",
+            "after": "      box.lastElementChild.lang = 'zh-Hans';\n",
+            "lines": 1
+          },
+          {
+            "start": 187,
+            "before": "",
+            "after": "    var receiptLang = isTrialRoute() ? 'zh-Hans' : 'zh-Hans';\n    var receiptDir = isTrialRoute() ? 'ltr' : 'ltr';\n    [thanksTitle, thanksCopy, stripeLink, offerNote].forEach(function(el){ el.lang = receiptLang; el.dir = receiptDir; });\n",
+            "lines": 0
+          },
+          {
+            "start": 191,
+            "before": "      thanksTitle.textContent = 'Your intake is in.';\n      thanksCopy.textContent = 'Your plan is ready. Continue to secure Stripe payment. After payment, you will choose a session time.';\n",
+            "after": "      thanksTitle.textContent = '已收到您的表单。';\n      thanksCopy.textContent = '您选择的方案已准备好。请前往 Stripe 安全付款。付款后即可选择上课时段。';\n",
+            "lines": 2
+          },
+          {
+            "start": 194,
+            "before": "      stripeLink.textContent = 'Continue to secure payment';\n",
+            "after": "      stripeLink.textContent = '前往安全付款';\n",
+            "lines": 1
+          },
+          {
+            "start": 205,
+            "before": "      thanksTitle.textContent = scholarshipRoute ? 'Your Mulberry Fund application is in.' : portfolioRoute ? 'Your portfolio intake is in.' : 'Your message is in.';\n      thanksCopy.textContent = scholarshipRoute ? 'I will review your application and reply with the next step.' : portfolioRoute ? 'I will review the work you shared and confirm the portfolio rate and next step.' : 'I will read what you sent and reply with the right next step.';\n",
+            "after": "      thanksTitle.textContent = scholarshipRoute ? '已收到您的 Mulberry 助学基金申请。' : portfolioRoute ? '已收到您的作品集表单。' : '已收到您的消息。';\n      thanksCopy.textContent = scholarshipRoute ? '我会审核您的申请，并回复下一步。' : portfolioRoute ? '我会审阅您分享的作品，再确认作品集适用的费率和下一步。' : '我会阅读您发送的内容，并回复接下来的安排。';\n",
+            "lines": 2
+          },
+          {
+            "start": 210,
+            "before": "      offerNote.textContent = scholarshipRoute ? 'No payment is needed to apply.' : portfolioRoute ? 'Your work receives a personal review before payment.' : 'I will read what you sent and reply with the right plan, usually within one day.';\n",
+            "after": "      offerNote.textContent = scholarshipRoute ? '申请时无需付款。' : portfolioRoute ? '付款前，我会亲自审阅您的作品。' : '我会阅读您发送的内容并回复合适的方案，通常会在一天内回复。';\n",
+            "lines": 1
+          },
+          {
+            "start": 229,
+            "before": "    return '/leizu/intake/?' + query.toString();\n",
+            "after": "    return '/leizu/zh-hans/intake/?' + query.toString();\n",
+            "lines": 1
+          },
+          {
+            "start": 245,
+            "before": "  var storedLanguage = '';\n  try { storedLanguage = localStorage.getItem('leizu-lang') || ''; } catch(e){}\n  var preferredLanguage = String(params.get('lang') || storedLanguage || 'en').toLowerCase();\n  if(!/^(en|fr|zh|zhs|fa)$/.test(preferredLanguage)) preferredLanguage = 'en';\n",
+            "after": "  var preferredLanguage = 'zhs';\n",
+            "lines": 4
+          },
+          {
+            "start": 266,
+            "before": "      trialHeading.lang = \"en\";\n",
+            "after": "      trialHeading.lang = \"zh-Hans\";\n",
+            "lines": 1
+          },
+          {
+            "start": 271,
+            "before": "      trialIntro.lang = \"en\";\n",
+            "after": "      trialIntro.lang = \"zh-Hans\";\n",
+            "lines": 1
+          },
+          {
+            "start": 278,
+            "before": "    if(intakeHeading) intakeHeading.textContent = 'Share the work that helps tell the story.';\n    if(intakeSubheading) intakeSubheading.textContent = 'Add a small selection or a link. I will review it before confirming the portfolio rate and next step.';\n",
+            "after": "    if(intakeHeading){ intakeHeading.lang = 'zh-Hans'; intakeHeading.dir = 'ltr'; intakeHeading.textContent = '分享几件能展现学生情况的作品。'; }\n    if(intakeSubheading){ intakeSubheading.lang = 'zh-Hans'; intakeSubheading.dir = 'ltr'; intakeSubheading.textContent = '请附上少量代表作品或一个链接。我会先审阅，再确认作品集适用的费率和下一步。'; }\n",
+            "lines": 2
+          }
+        ]
+      }
+    },
+    "leizu/fa/intake/index.html": {
+      "script_before": "6fb52f2cbe1e912546761e3cc620e711656a5974c8142181a88090b6425466d7",
+      "script_after": "506d0766aaa055b2b6d146e94e70daa1502e10e38f185956b09dca5c45e56122",
+      "patches": [
+        {
+          "start": 32,
+          "before": "    trial: \"Request a free trial class\",\n    intro: \"Tell me what the student would like to work on. I’ll get in touch to arrange a time.\",\n    sent: \"I received your trial request.\",\n    next: \"I’ll reply by email to arrange the free trial class.\",\n    no_payment: \"The trial is free. You can decide whether to enrol afterwards.\",\n    route: \"Type of request\"\n",
+          "after": "    trial: \"درخواست کلاس آزمایشی رایگان ۸۰ دقیقه‌ای\",\n    intro: \"لطفاً بگویید دانش‌آموز می‌خواهد روی چه موضوعی کار کند. برای تعیین زمان با شما تماس می‌گیرم.\",\n    sent: \"درخواست کلاس آزمایشی شما را دریافت کردم.\",\n    next: \"برای تعیین زمان کلاس آزمایشی رایگان ۸۰ دقیقه‌ای به شما ایمیل می‌زنم.\",\n    no_payment: \"کلاس آزمایشی رایگان است. پس از آن می‌توانید دربارهٔ ثبت‌نام تصمیم بگیرید.\",\n    route: \"نوع درخواست\"\n",
+          "lines": 6
+        },
+        {
+          "start": 104,
+          "before": "      copy.textContent = isScholarshipRoute() ? 'The Mulberry Fund reviews your request. No payment is needed to apply.' : 'Your portfolio receives a personal review before the portfolio rate and next step are confirmed.';\n",
+          "after": "      copy.lang = 'fa';\n      copy.dir = 'rtl';\n      copy.textContent = isScholarshipRoute() ? 'صندوق مالبری درخواست شما را بررسی می‌کند. برای ثبت درخواست نیازی به پرداخت نیست.' : 'پیش از اعلام نرخ مربوط به نمونه‌کار و مرحلهٔ بعد، خودم کارهای شما را بررسی می‌کنم.';\n",
+          "lines": 1
+        },
+        {
+          "start": 108,
+          "before": "",
+          "after": "    copy.lang = 'en';\n    copy.dir = 'ltr';\n",
+          "lines": 0
+        },
+        {
+          "start": 140,
+          "before": "      box.lastElementChild.lang = 'en';\n      box.lastElementChild.dir = 'ltr';\n",
+          "after": "      box.lastElementChild.lang = 'fa';\n      box.lastElementChild.dir = 'rtl';\n",
+          "lines": 2
+        },
+        {
+          "start": 187,
+          "before": "",
+          "after": "    var receiptLang = isTrialRoute() ? 'fa' : 'fa';\n    var receiptDir = isTrialRoute() ? 'rtl' : 'rtl';\n    [thanksTitle, thanksCopy, stripeLink, offerNote].forEach(function(el){ el.lang = receiptLang; el.dir = receiptDir; });\n",
+          "lines": 0
+        },
+        {
+          "start": 191,
+          "before": "      thanksTitle.textContent = 'Your intake is in.';\n      thanksCopy.textContent = 'Your plan is ready. Continue to secure Stripe payment. After payment, you will choose a session time.';\n",
+          "after": "      thanksTitle.textContent = 'فرم شما دریافت شد.';\n      thanksCopy.textContent = 'طرح انتخابی شما آماده است. پرداخت امن را در Stripe انجام دهید. پس از پرداخت می‌توانید زمان جلسه را انتخاب کنید.';\n",
+          "lines": 2
+        },
+        {
+          "start": 194,
+          "before": "      stripeLink.textContent = 'Continue to secure payment';\n",
+          "after": "      stripeLink.textContent = 'ادامه به پرداخت امن';\n",
+          "lines": 1
+        },
+        {
+          "start": 205,
+          "before": "      thanksTitle.textContent = scholarshipRoute ? 'Your Mulberry Fund application is in.' : portfolioRoute ? 'Your portfolio intake is in.' : 'Your message is in.';\n      thanksCopy.textContent = scholarshipRoute ? 'I will review your application and reply with the next step.' : portfolioRoute ? 'I will review the work you shared and confirm the portfolio rate and next step.' : 'I will read what you sent and reply with the right next step.';\n",
+          "after": "      thanksTitle.textContent = scholarshipRoute ? 'درخواست شما برای صندوق مالبری دریافت شد.' : portfolioRoute ? 'فرم نمونه‌کار شما دریافت شد.' : 'پیام شما دریافت شد.';\n      thanksCopy.textContent = scholarshipRoute ? 'درخواست شما را بررسی می‌کنم و مرحلهٔ بعد را اطلاع می‌دهم.' : portfolioRoute ? 'کارهایی را که فرستادید بررسی می‌کنم و نرخ مربوط به نمونه‌کار و مرحلهٔ بعد را اعلام می‌کنم.' : 'پیام شما را می‌خوانم و مرحلهٔ بعد را اطلاع می‌دهم.';\n",
+          "lines": 2
+        },
+        {
+          "start": 210,
+          "before": "      offerNote.textContent = scholarshipRoute ? 'No payment is needed to apply.' : portfolioRoute ? 'Your work receives a personal review before payment.' : 'I will read what you sent and reply with the right plan, usually within one day.';\n",
+          "after": "      offerNote.textContent = scholarshipRoute ? 'برای ثبت درخواست نیازی به پرداخت نیست.' : portfolioRoute ? 'پیش از پرداخت، خودم نمونه‌کار شما را بررسی می‌کنم.' : 'پیام شما را می‌خوانم و طرحی مناسب پیشنهاد می‌کنم. معمولاً ظرف یک روز پاسخ می‌دهم.';\n",
+          "lines": 1
+        },
+        {
+          "start": 229,
+          "before": "    return '/leizu/intake/?' + query.toString();\n",
+          "after": "    return '/leizu/fa/intake/?' + query.toString();\n",
+          "lines": 1
+        },
+        {
+          "start": 245,
+          "before": "  var storedLanguage = '';\n  try { storedLanguage = localStorage.getItem('leizu-lang') || ''; } catch(e){}\n  var preferredLanguage = String(params.get('lang') || storedLanguage || 'en').toLowerCase();\n  if(!/^(en|fr|zh|zhs|fa)$/.test(preferredLanguage)) preferredLanguage = 'en';\n",
+          "after": "  var preferredLanguage = 'fa';\n",
+          "lines": 4
+        },
+        {
+          "start": 266,
+          "before": "      trialHeading.lang = \"en\";\n      trialHeading.dir = \"ltr\";\n",
+          "after": "      trialHeading.lang = \"fa\";\n      trialHeading.dir = \"rtl\";\n",
+          "lines": 2
+        },
+        {
+          "start": 271,
+          "before": "      trialIntro.lang = \"en\";\n      trialIntro.dir = \"ltr\";\n",
+          "after": "      trialIntro.lang = \"fa\";\n      trialIntro.dir = \"rtl\";\n",
+          "lines": 2
+        },
+        {
+          "start": 278,
+          "before": "    if(intakeHeading) intakeHeading.textContent = 'Share the work that helps tell the story.';\n    if(intakeSubheading) intakeSubheading.textContent = 'Add a small selection or a link. I will review it before confirming the portfolio rate and next step.';\n",
+          "after": "    if(intakeHeading){ intakeHeading.lang = 'fa'; intakeHeading.dir = 'rtl'; intakeHeading.textContent = 'چند نمونه از کارهای دانش‌آموز را به اشتراک بگذارید.'; }\n    if(intakeSubheading){ intakeSubheading.lang = 'fa'; intakeSubheading.dir = 'rtl'; intakeSubheading.textContent = 'چند نمونه یا یک پیوند اضافه کنید. آن‌ها را بررسی می‌کنم و سپس نرخ مربوط به نمونه‌کار و مرحلهٔ بعد را اعلام می‌کنم.'; }\n",
+          "lines": 2
+        }
+      ],
+      "rebuilt_english": {
+        "script_before": "89db9a70fe53c84898eaaa33a84c9b11f88c70cd1e4cd1abd01e56ba5b67690d",
+        "patches": [
+          {
+            "start": 32,
+            "before": "    trial: \"Request a free 80-minute trial class\",\n    intro: \"Tell me what the student would like to work on. I’ll get in touch to arrange a time.\",\n    sent: \"I received your trial request.\",\n    next: \"I’ll reply by email to arrange the free 80-minute trial class.\",\n    no_payment: \"The trial is free. You can decide whether to enrol afterwards.\",\n    route: \"Type of request\"\n",
+            "after": "    trial: \"درخواست کلاس آزمایشی رایگان ۸۰ دقیقه‌ای\",\n    intro: \"لطفاً بگویید دانش‌آموز می‌خواهد روی چه موضوعی کار کند. برای تعیین زمان با شما تماس می‌گیرم.\",\n    sent: \"درخواست کلاس آزمایشی شما را دریافت کردم.\",\n    next: \"برای تعیین زمان کلاس آزمایشی رایگان ۸۰ دقیقه‌ای به شما ایمیل می‌زنم.\",\n    no_payment: \"کلاس آزمایشی رایگان است. پس از آن می‌توانید دربارهٔ ثبت‌نام تصمیم بگیرید.\",\n    route: \"نوع درخواست\"\n",
+            "lines": 6
+          },
+          {
+            "start": 104,
+            "before": "      copy.textContent = isScholarshipRoute() ? 'The Mulberry Fund reviews your request. No payment is needed to apply.' : 'Your portfolio receives a personal review before the portfolio rate and next step are confirmed.';\n",
+            "after": "      copy.lang = 'fa';\n      copy.dir = 'rtl';\n      copy.textContent = isScholarshipRoute() ? 'صندوق مالبری درخواست شما را بررسی می‌کند. برای ثبت درخواست نیازی به پرداخت نیست.' : 'پیش از اعلام نرخ مربوط به نمونه‌کار و مرحلهٔ بعد، خودم کارهای شما را بررسی می‌کنم.';\n",
+            "lines": 1
+          },
+          {
+            "start": 108,
+            "before": "",
+            "after": "    copy.lang = 'en';\n    copy.dir = 'ltr';\n",
+            "lines": 0
+          },
+          {
+            "start": 140,
+            "before": "      box.lastElementChild.lang = 'en';\n      box.lastElementChild.dir = 'ltr';\n",
+            "after": "      box.lastElementChild.lang = 'fa';\n      box.lastElementChild.dir = 'rtl';\n",
+            "lines": 2
+          },
+          {
+            "start": 187,
+            "before": "",
+            "after": "    var receiptLang = isTrialRoute() ? 'fa' : 'fa';\n    var receiptDir = isTrialRoute() ? 'rtl' : 'rtl';\n    [thanksTitle, thanksCopy, stripeLink, offerNote].forEach(function(el){ el.lang = receiptLang; el.dir = receiptDir; });\n",
+            "lines": 0
+          },
+          {
+            "start": 191,
+            "before": "      thanksTitle.textContent = 'Your intake is in.';\n      thanksCopy.textContent = 'Your plan is ready. Continue to secure Stripe payment. After payment, you will choose a session time.';\n",
+            "after": "      thanksTitle.textContent = 'فرم شما دریافت شد.';\n      thanksCopy.textContent = 'طرح انتخابی شما آماده است. پرداخت امن را در Stripe انجام دهید. پس از پرداخت می‌توانید زمان جلسه را انتخاب کنید.';\n",
+            "lines": 2
+          },
+          {
+            "start": 194,
+            "before": "      stripeLink.textContent = 'Continue to secure payment';\n",
+            "after": "      stripeLink.textContent = 'ادامه به پرداخت امن';\n",
+            "lines": 1
+          },
+          {
+            "start": 205,
+            "before": "      thanksTitle.textContent = scholarshipRoute ? 'Your Mulberry Fund application is in.' : portfolioRoute ? 'Your portfolio intake is in.' : 'Your message is in.';\n      thanksCopy.textContent = scholarshipRoute ? 'I will review your application and reply with the next step.' : portfolioRoute ? 'I will review the work you shared and confirm the portfolio rate and next step.' : 'I will read what you sent and reply with the right next step.';\n",
+            "after": "      thanksTitle.textContent = scholarshipRoute ? 'درخواست شما برای صندوق مالبری دریافت شد.' : portfolioRoute ? 'فرم نمونه‌کار شما دریافت شد.' : 'پیام شما دریافت شد.';\n      thanksCopy.textContent = scholarshipRoute ? 'درخواست شما را بررسی می‌کنم و مرحلهٔ بعد را اطلاع می‌دهم.' : portfolioRoute ? 'کارهایی را که فرستادید بررسی می‌کنم و نرخ مربوط به نمونه‌کار و مرحلهٔ بعد را اعلام می‌کنم.' : 'پیام شما را می‌خوانم و مرحلهٔ بعد را اطلاع می‌دهم.';\n",
+            "lines": 2
+          },
+          {
+            "start": 210,
+            "before": "      offerNote.textContent = scholarshipRoute ? 'No payment is needed to apply.' : portfolioRoute ? 'Your work receives a personal review before payment.' : 'I will read what you sent and reply with the right plan, usually within one day.';\n",
+            "after": "      offerNote.textContent = scholarshipRoute ? 'برای ثبت درخواست نیازی به پرداخت نیست.' : portfolioRoute ? 'پیش از پرداخت، خودم نمونه‌کار شما را بررسی می‌کنم.' : 'پیام شما را می‌خوانم و طرحی مناسب پیشنهاد می‌کنم. معمولاً ظرف یک روز پاسخ می‌دهم.';\n",
+            "lines": 1
+          },
+          {
+            "start": 229,
+            "before": "    return '/leizu/intake/?' + query.toString();\n",
+            "after": "    return '/leizu/fa/intake/?' + query.toString();\n",
+            "lines": 1
+          },
+          {
+            "start": 245,
+            "before": "  var storedLanguage = '';\n  try { storedLanguage = localStorage.getItem('leizu-lang') || ''; } catch(e){}\n  var preferredLanguage = String(params.get('lang') || storedLanguage || 'en').toLowerCase();\n  if(!/^(en|fr|zh|zhs|fa)$/.test(preferredLanguage)) preferredLanguage = 'en';\n",
+            "after": "  var preferredLanguage = 'fa';\n",
+            "lines": 4
+          },
+          {
+            "start": 266,
+            "before": "      trialHeading.lang = \"en\";\n      trialHeading.dir = \"ltr\";\n",
+            "after": "      trialHeading.lang = \"fa\";\n      trialHeading.dir = \"rtl\";\n",
+            "lines": 2
+          },
+          {
+            "start": 271,
+            "before": "      trialIntro.lang = \"en\";\n      trialIntro.dir = \"ltr\";\n",
+            "after": "      trialIntro.lang = \"fa\";\n      trialIntro.dir = \"rtl\";\n",
+            "lines": 2
+          },
+          {
+            "start": 278,
+            "before": "    if(intakeHeading) intakeHeading.textContent = 'Share the work that helps tell the story.';\n    if(intakeSubheading) intakeSubheading.textContent = 'Add a small selection or a link. I will review it before confirming the portfolio rate and next step.';\n",
+            "after": "    if(intakeHeading){ intakeHeading.lang = 'fa'; intakeHeading.dir = 'rtl'; intakeHeading.textContent = 'چند نمونه از کارهای دانش‌آموز را به اشتراک بگذارید.'; }\n    if(intakeSubheading){ intakeSubheading.lang = 'fa'; intakeSubheading.dir = 'rtl'; intakeSubheading.textContent = 'چند نمونه یا یک پیوند اضافه کنید. آن‌ها را بررسی می‌کنم و سپس نرخ مربوط به نمونه‌کار و مرحلهٔ بعد را اعلام می‌کنم.'; }\n",
+            "lines": 2
+          }
+        ]
+      }
+    }
+  },
+  "language": {
+    "before": "882b8800ce649bbad35366dc2573d4aa5e77c919801bd4cdde1d5986e7e92696",
+    "after": "acbf83de04afb6ddc77e03c2d60655781ff58a8996a5bdf1397a50a8eb7822d5",
+    "old": "      url.searchParams.delete('lang');\n      url.pathname=route(url.pathname,requested);",
+    "new": "      // A declared language link is an explicit choice, not an ordinary\n      // navigation link. Never turn the English-detail link into a self-link.\n      var explicit=link.getAttribute('hreflang');\n      var targetLanguage=Object.keys(documentLang).find(function(key){return documentLang[key].toLowerCase()===String(explicit||'').toLowerCase()});\n      if(targetLanguage){\n        url.searchParams.set('lang',targetLanguage);\n        link.setAttribute('href',url.pathname+(url.search||'')+(url.hash||''));\n        return;\n      }\n      url.searchParams.delete('lang');\n      url.pathname=route(url.pathname,requested);"
+  }
+}

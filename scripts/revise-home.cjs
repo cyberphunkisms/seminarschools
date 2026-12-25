@@ -7,13 +7,16 @@ const crypto = require('node:crypto');
 
 // Preserve catalogue IDs and the original shared links. These destinations
 // refine the subject folders without duplicating catalogue entries.
-function teachingBranches(data) {
+function teachingBranches(data, {historicalLinks=false} = {}) {
+  // The reviewed R105 bootstrap predates the final lesson-folder repair.
+  // Preserve its exact two fragment destinations only during that stage.
+  const englishCollection = id => (historicalLinks ? "/modules/#" : "/modules/english/#") + id;
   const tree = structuredClone(data);
   const byId = new Map(tree.nodes.map(node => [node.id, node]));
   for (const [parent, id, label, href, description] of [
-    ['lessons-english', 'film-scenes', 'Film and television scenes', '/modules/#film',
+    ['lessons-english', 'film-scenes', 'Film and television scenes', englishCollection('film'),
       'Watch one scene and describe how a shot, a sound or a line of dialogue changes what you notice.'],
-    ['lessons-english', 'short-fiction', 'Short fiction', '/modules/#fiction',
+    ['lessons-english', 'short-fiction', 'Short fiction', englishCollection('fiction'),
       'Read a story and use details from the text to explain your interpretation.'],
     ['lessons-geography', 'explore-canada', 'Explore Canada', '/modules/cgc1w/',
       'Study Canadian geography through maps, photographs and worksheets.']
@@ -124,7 +127,7 @@ function reviseBurrow(html, books) {
     .replace('How BB is played', 'How to play Bookworm Burrows');
 }
 
-function apply(root = path.resolve(__dirname, '..')) {
+function apply(root = path.resolve(__dirname, '..'), {sourceOnly=false} = {}) {
   const read = file => fs.readFileSync(path.join(root, file), 'utf8');
   const write = (file, content) => {
     const location = path.join(root, file);
@@ -136,9 +139,10 @@ function apply(root = path.resolve(__dirname, '..')) {
   const style = page => page.replace(/<link rel="stylesheet" href="\/css\/revised-home\.css[^"]*">\s*/g, '')
     .replace('</head>', sheet + '\n</head>');
   const {getHomeData, readCatalogue} = require('./build-project-catalogue');
-  const tree = teachingBranches(getHomeData(readCatalogue({r105: process.argv.includes('--r105')}).catalogue));
+  const r105 = process.argv.includes('--r105');
+  const tree = teachingBranches(getHomeData(readCatalogue({r105}).catalogue), {historicalLinks: r105 && !sourceOnly});
   const pages = new Map();
-  for (const prefix of ['', 'public/']) {
+  for (const prefix of sourceOnly ? [''] : ['', 'public/']) {
     const home = read(prefix + 'index.html');
     const bb = read(prefix + 'bb/index.html');
     const books = readSection(home.includes('class="bb-home-start"') ? home : bb,
@@ -153,7 +157,7 @@ function apply(root = path.resolve(__dirname, '..')) {
     pages.set(prefix + 'index.html', updated);
     pages.set(prefix + 'bb/index.html', burrow);
   }
-  write('public/css/revised-home.css', css);
+  if (!sourceOnly) write('public/css/revised-home.css', css);
   for (const [file, html] of pages) write(file, html);
 }
 

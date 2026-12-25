@@ -194,11 +194,11 @@ for (const [slug, cfg] of Object.entries(ROUTES)) {
     'id="pmdResults"',
     'id="pmdSelected"',
     'id="pmdPagination"',
-    '/js/polymythcal-discovery.js',
+    '/js/polymythcal-discovery.min.js',
     'class="pmd-route-context"',
     'Browse all Polymythcal listings',
     `/polymythseminars/research/?route=${slug}`,
-    'class="pmd-focused"',
+    'class="pmd-focused ',
     `<a href="/${slug}/" aria-current="page">`,
   ]) {
     if (!generated.includes(needle)) failures.push(`${slug}: generated compact shell missing ${needle}`);
@@ -225,7 +225,7 @@ for (const [slug, cfg] of Object.entries(ROUTES)) {
       `data-pm-default-content="${cfg.defaultContent}"`,
       'id="pmdSearch"',
       'id="pmdResults"',
-      '/js/polymythcal-discovery.js',
+      '/js/polymythcal-discovery.min.js',
     ]) {
       if (!french.includes(needle)) failures.push(`${slug}/fr: localized shell missing ${needle}`);
     }

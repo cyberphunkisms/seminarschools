@@ -294,7 +294,7 @@ check(!build.includes('build-audit43-continuity-inventory.js'), 'build rewrites 
 
 for (const [name, command] of Object.entries({
   'build:public-deploy': 'node scripts/run-python.js scripts/run-with-build-lock.py -- npm run build:public-deploy:locked',
-  'build:public-deploy:locked': 'node scripts/run-python.js scripts/assert-build-lock.py && node scripts/build-public-deploy.js',
+  'build:public-deploy:locked': 'node scripts/run-python.js scripts/assert-build-lock.py && node scripts/prepare-final-authoring-sources.cjs && node scripts/update-release-asset-identity.js && node scripts/build-public-deploy.js',
   'verify:public-parity': 'node scripts/verify-public-deploy-parity.js',
   'verify:all:built': 'node scripts/run-python.js scripts/run-with-build-lock.py --delivery-root .. -- node scripts/verify-all-runner.js --reuse-build',
   'verify:repository:built': 'node scripts/run-python.js scripts/run-with-build-lock.py -- node scripts/verify-all-runner.js --reuse-build --site-only',
@@ -384,9 +384,22 @@ const requiredNetlifyStages = [
   stage => stage.join(' ') === 'node scripts/restore-upload-source.cjs',
   stage => stage.join(' ') === 'node scripts/verify-prebuilt-site.cjs',
   stage => stage.join(' ') === 'node scripts/prepare-protected-learning.mjs',
-  stage => stage.slice(0, 5).join(' ') === 'python3 -m pip install --disable-pip-version-check'
-    && stage.includes('scripts/requirements-pdf-qr.txt'),
+  stage => stage.join(' ') === 'python3 -m pip install --disable-pip-version-check --no-input --only-binary=:all: --require-hashes --requirement requirements-native.lock --force-reinstall',
   stage => stage.join(' ') === 'npm run verify:qr-all',
+  stage => stage.join(' ') === 'python3 -B scripts/verify-bb-final-print.py',
+  stage => stage.join(' ') === 'node release/extensions/calendar-help/publish.cjs',
+  stage => stage.join(' ') === 'node release/extensions/calendar-help/publish.cjs --check',
+  stage => stage.join(' ') === 'node release/extensions/native-sitemap/publish.cjs',
+  stage => stage.join(' ') === 'node release/extensions/native-sitemap/publish.cjs --check',
+  stage => stage.join(' ') === 'node scripts/verify-native-public-sitemap.cjs',
+  stage => stage.join(' ') === 'node release/extensions/leizu-scholarship/publish.cjs',
+  stage => stage.join(' ') === 'node release/extensions/leizu-scholarship/publish.cjs --check',
+  stage => stage.join(' ') === 'node release/extensions/home-lesson-links/publish.cjs',
+  stage => stage.join(' ') === 'node release/extensions/home-lesson-links/publish.cjs --check',
+  stage => stage.join(' ') === 'node scripts/verify-native-home-links.cjs',
+  stage => stage.join(' ') === 'node release/extensions/dynamic-link-continuity/publish.cjs',
+  stage => stage.join(' ') === 'node release/extensions/dynamic-link-continuity/publish.cjs --check',
+  stage => stage.join(' ') === 'node release/extensions/final-route-lineage/test.cjs',
   stage => stage.join(' ') === 'node scripts/verify-visible-geometry.js',
   stage => stage.join(' ') === 'node scripts/verify-front-facing-boundary.js',
   stage => stage.join(' ') === 'node scripts/verify-front-facing-overlap-browser.js --inventory-only',
@@ -512,6 +525,18 @@ for (const [, name, job] of jobs) {
     `predeploy ${name} must install locked build dependencies once and explicitly identify the editable source projection`,
   );
 }
+const trackedJob = jobs.find(([, name]) => name === 'tracked-public-regression')?.[2] || '';
+const trackedGenerate = trackedJob.indexOf('run: npm run build:public-deploy');
+const trackedReceipt = trackedJob.indexOf('run: node scripts/run-python.js scripts/run-with-build-lock.py -- node scripts/refresh-prebuilt-inventory.cjs');
+const trackedRebuild = trackedJob.indexOf('run: npm run build\n',trackedReceipt);
+check(trackedGenerate >= 0 && trackedReceipt > trackedGenerate && trackedRebuild > trackedReceipt,
+  'Tracked-public regression must bind the generated authoring inventory before the second build');
+const fullJob=jobs.find(([,name])=>name==='full-audit')?.[2]||'';
+const mirrorRefresh='run: node scripts/run-python.js scripts/run-with-build-lock.py -- node scripts/refresh-current-meaninglib.cjs';
+check(fullJob.indexOf('run: npm run build\n')>=0 &&
+  fullJob.indexOf(mirrorRefresh)>fullJob.indexOf('run: npm run build\n') &&
+  fullJob.indexOf('run: npm run verify:repository:built')>fullJob.indexOf(mirrorRefresh),
+  'Full editable audit must refresh the exact public-source retrieval mirror before verification');
 // The independent native browser assurance workflow is the production
 // gate, and it must never inherit the editable-source exception.
 const nativeAssurance = read('.github/workflows/browser-assurance.yml');
@@ -523,6 +548,13 @@ check(
     && nativeAssurance.includes('--tier full'),
   'Native browser assurance must run the exact host build with the full native boundary, in all three tiers',
 );
+check(nativeAssurance.indexOf('run: node scripts/verify-pilot-fallback-browser.mjs public')>nativeAssurance.indexOf('run: python scripts/run-native-release-build.py')&&nativeAssurance.indexOf('run: node scripts/verify-pilot-fallback-browser.mjs public')<nativeAssurance.indexOf('--tier changed'),'Native PR assurance must verify the actual pilot fallback after build and before changed-page rendering');
+check(nativeAssurance.indexOf('run: node scripts/verify-leizu-language-browser.mjs public')>nativeAssurance.indexOf('run: python scripts/run-native-release-build.py')&&nativeAssurance.indexOf('run: node scripts/verify-leizu-language-browser.mjs public')<nativeAssurance.indexOf('--tier changed'),'Native PR assurance must verify actual Leizu language navigation before changed-page rendering');
+check(nativeAssurance.indexOf('run: node scripts/verify-polymythcal-current-ui-browser.mjs public')>nativeAssurance.indexOf('run: python scripts/run-native-release-build.py')&&nativeAssurance.indexOf('run: node scripts/verify-polymythcal-current-ui-browser.mjs public')<nativeAssurance.indexOf('--tier changed'),'Native PR assurance must verify real calendar search help, preview and keyboard focus before changed-page rendering');
+for(const script of ['verify-leizu-scholarship-browser.mjs','verify-home-lesson-links-browser.mjs','verify-hidden-dynamic-links-browser.mjs']){
+ const needle='run: node scripts/'+script+' public';
+ check(nativeAssurance.indexOf(needle)>nativeAssurance.indexOf('run: python scripts/run-native-release-build.py')&&nativeAssurance.indexOf(needle)<nativeAssurance.indexOf('--tier changed'),'Native PR assurance must execute '+script+' after final host assembly');
+}
 for (const staleCurrentCommand of [
   'python scripts/audit43-approved-browser.py',
   'npm run verify:audit43-current-browser-evidence',

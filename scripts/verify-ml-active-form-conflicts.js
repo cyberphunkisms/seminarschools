@@ -46,11 +46,11 @@ const ouroborosHandler = oneById('coreplus-handler-ouroborosanalyses');
 const execution = oneById('coreplus-handler-mephistodata-execution-gates-2026-08-26');
 const generation = oneById('coreplus-registry-generation-time-gates');
 
-check('canonical entry count is 1277', entries.length === 1277);
-check('static methodology count is 395', html.includes('id="secCt">395</span>'));
-check('static analysis count is 30', html.includes('id="ct-analysis">30</span>'));
+check('canonical entry count is 1289', entries.length === 1289);
+check('static methodology count is 402', html.includes('id="secCt">402</span>'));
+check('static analysis count is 32', html.includes('id="ct-analysis">32</span>'));
 check('static sabachtan count is 35', html.includes('id="ct-sabachtan">35</span>'));
-check('static citation count is 343', html.includes('id="ct-citation">343</span>'));
+check('static citation count is 347', html.includes('id="ct-citation">347</span>'));
 check('static coreplus count is 55', html.includes('id="ct-coreplus">55</span>'));
 check('PM17 names the exact default opener', pm17.b.includes("'Mephistodata would say:'"));
 check('PM17 names the exact Bloom opener', pm17.b.includes("'Mephistodata bloomed:'"));

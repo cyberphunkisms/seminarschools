@@ -1,0 +1,94 @@
+{
+  "schema": "dec24-v15-exact-authoring-asset-transition-v1",
+  "scope": "Exact editable authoring projection only; independent prior v14 inventory and current complete output, no native authority or ceiling increase.",
+  "prior_transition_sha256": "0954c6c7f0670324658a3f9a290631d3fdd19fbb43e5096dd6d45680628d3be4",
+  "unchanged_budget_sha256": "9e1fd31b6f66ac20d3a0bc19cbb1ed7f06d9829ab38b2d4bb84149a830b11f96",
+  "measured_source_commit": "283743485f2b2590028c7d195d6e8995c0ae526e",
+  "measured_source_tree": "c209af35084f1cb154d0df59d73c26ec17aecafa",
+  "before": {
+    "files": 14160,
+    "bytes": 721706205,
+    "tree_sha256": "acdb8b751baba8ef32890c90c2f49065e78c2edadbe1037f4feeec84553bd778"
+  },
+  "aggregate": {
+    "files": 14160,
+    "bytes": 719946939,
+    "tree_sha256": "84e78ffd5c4a70fe5ec18ceb57683a35de984dc4b6b33000fe3c68c04ecb432f",
+    "original_ceiling_bytes": 171000000,
+    "explicit_downloads": {
+      "count": 922,
+      "bytes": 477923846
+    },
+    "non_downloads": {
+      "count": 13238,
+      "bytes": 242023093
+    }
+  },
+  "changed_paths": [
+    {
+      "path": "teacherresources/ieltsrubric/ielts-band-guide-and-assessment-rubric.pdf",
+      "old": {
+        "sha256": "059bb88bb006c9d0cf282b9e2ad05626647a07f9ef9825effa3a609b1efdf4c6",
+        "size": 2992425
+      },
+      "new": {
+        "sha256": "8c487eac1c713ff9ab8c360994eb7760e967f46828e5f74d80464ed829d7ccbb",
+        "size": 1225263
+      },
+      "source": {
+        "sha256": "8c487eac1c713ff9ab8c360994eb7760e967f46828e5f74d80464ed829d7ccbb",
+        "size": 1225263
+      }
+    },
+    {
+      "path": "teacherresources/ieltsrubric/index.html",
+      "old": {
+        "sha256": "67dd9102745597e9896b749fbe268b9faa4213b0514dc3ba7afa7a8065c4e6b8",
+        "size": 13172
+      },
+      "new": {
+        "sha256": "8745fac51f0dbf8183988de5555a8e9e0c136d0a9fb8adbba8b6795d9be66afd",
+        "size": 21068
+      },
+      "source": {
+        "sha256": "55b47c508353568d37702dc1ce76760f1d419a5c83b4a42eb77b93e43efa86b3",
+        "size": 20506
+      }
+    }
+  ],
+  "payload_hashes": {
+    "release/ielts-rubric-successor/contract.json": "02153e8031ebfa09199a981cbd4e11bd8486cfe419d4d09a8f57f984b31408e4",
+    "release/ielts-rubric-successor/publish.cjs": "0996413dd38e8e831322b745f1e099f715f1397a7de73c91c1ee8e0f9b3b2953",
+    "release/ielts-rubric-successor/source-new.html": "fee715523c985d79535f71a6aceb1b11ca29a548696ffbe117e0b367d304835b",
+    "release/ielts-rubric-successor/guide.pdf": "8c487eac1c713ff9ab8c360994eb7760e967f46828e5f74d80464ed829d7ccbb",
+    "release/ielts-rubric-successor/source-index.json": "061af2ad107040df8ad7ae8d46c9ebc6356fb2e2cf620e85b28bfc71baa60db0"
+  },
+  "source_contract": {
+    "schema": "ielts-current-public-successor-dec24-v1",
+    "route": "teacherresources/ieltsrubric/index.html",
+    "pdf": "teacherresources/ieltsrubric/ielts-band-guide-and-assessment-rubric.pdf",
+    "source_before": "0e11c084d8dc12432e9991a4322e7bd7b4a9b2f7729497f7f981211dc180b556",
+    "source_after": "fee715523c985d79535f71a6aceb1b11ca29a548696ffbe117e0b367d304835b",
+    "native_before": "7095b183a439be216c13db91cb46a97e64ce66574a6a1ef268efd950abb2c4c8",
+    "native_after": "8616d332e9c6919fe10774c3d862144b9a2c6cb5a4a78976a1a220ddbb5bf9ce",
+    "pdf_before": "059bb88bb006c9d0cf282b9e2ad05626647a07f9ef9825effa3a609b1efdf4c6",
+    "pdf_after": "8c487eac1c713ff9ab8c360994eb7760e967f46828e5f74d80464ed829d7ccbb",
+    "source_index_sha": "061af2ad107040df8ad7ae8d46c9ebc6356fb2e2cf620e85b28bfc71baa60db0",
+    "pages": 35,
+    "sections": [
+      4,
+      5,
+      8,
+      10,
+      19,
+      27,
+      28,
+      31,
+      33
+    ],
+    "reviewed_on": "2026-12-24"
+  },
+  "prior_inventory_sha256": "72fc9554d28c7e60f4ef10470e564760f5a8b3fc89d388c79082304c51644bbe",
+  "current_inventory_sha256": "e8db93205224440849732ac6ac3c381c8ad154125b6abafc8f863a29e1f18898",
+  "note": "Two reviewed IELTS guide outputs, no missing or additional paths, no sitemap drift. One PDF download smaller; all other downloads unchanged. Actual exact prior authoring HTML digest and current source/payload/rendered digests retained separately."
+}

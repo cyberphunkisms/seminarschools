@@ -3,6 +3,8 @@
 
 /** Audit 47 invariant continuity under the current sitewide stability patch. */
 const fs = require('fs');
+const {exactReviewedHtmlMirror}=require('./lib/exact-reviewed-html-mirror.cjs');
+const {retainedUndatedFeeds,exactRetainedUndatedFeed}=require('./lib/retained-undated-calendar-feeds.cjs');
 const path = require('path');
 const {parseSeedWithAddenda} = require('./lib/parse-seed-with-addenda');
 const {loadInventoryContract} = require('./lib/polymythcal-inventory-contract');
@@ -11,7 +13,7 @@ const ROOT = path.resolve(__dirname, '..');
 const inventory = loadInventoryContract(ROOT);
 const REPORT = path.join(ROOT, 'scripts', 'reports', 'audit47-technical-efficiency.json');
 const AUDIT47_RELEASE = '2026-07-26-site-audit47-technical-efficiency-continuity-final';
-const EXPECTED_RELEASE = '2026-08-15-polymythcal-sets1-15-sitewide-fixes-synthesized-final';
+const EXPECTED_RELEASE = 'seminar-schools-complete-2026-12-05';
 const EXPECTED_ASSET = JSON.parse(fs.readFileSync(path.join(ROOT, 'RELEASE_MANIFEST.json'), 'utf8')).polymythcal_asset_version;
 const {buildPublicationManifest} = require('./lib/polymythcal-discovery-model');
 const EXPECTED_EXPLICIT_ALIASES = 28;
@@ -109,6 +111,7 @@ const ids = new Set(events.map(event => String(event.id)));
 const publicationSurfaces = json('data/polymythcal-publication-surfaces.json');
 const chronologyIds = new Set((publicationSurfaces.chronology_ids || []).map(String));
 const watchlistIds = new Set((publicationSurfaces.watchlist_ids || []).map(String));
+const retained=retainedUndatedFeeds(ROOT,watchlistIds);
 const sources = json('scripts/sources.json').sources || [];
 metrics.canonical_events = events.length;
 metrics.event_types = new Set(events.map(event => event.type)).size;
@@ -128,9 +131,13 @@ check(
 );
 
 const lifecycle = json('data/polymythcal-lifecycle-state.json').events || [];
-check(lifecycle.length === events.length, `lifecycle inventory is ${lifecycle.length}/${events.length}`);
+const lifecycleCanonical=lifecycle.filter(event=>ids.has(String(event.id)));
+const lifecycleAliases=lifecycle.filter(event=>!ids.has(String(event.id)));
+const currentAliasTargets=new Map(events.flatMap(event=>(event.legacy_ids||[]).map(alias=>[String(alias),String(event.id)])));
+check(lifecycleCanonical.length===events.length && new Set(lifecycleCanonical.map(event=>String(event.id))).size===events.length,'Lifecycle state does not cover each active canonical identity exactly once');
 check(new Set(lifecycle.map(event => String(event.id))).size === lifecycle.length, 'lifecycle IDs are not unique');
-check(lifecycle.every(event => ids.has(String(event.id))), 'lifecycle state contains a noncanonical event ID');
+check(lifecycleAliases.every(event=>currentAliasTargets.has(String(event.id))&&ids.has(currentAliasTargets.get(String(event.id)))), 'Lifecycle historical row lacks a current reviewed alias target');
+metrics.historical_lifecycle_aliases=lifecycleAliases.length;
 
 const expectedRetiredTargets = new Map([
   ['98410ad8a93b', '3018f2437e1f'],
@@ -182,7 +189,7 @@ for (const event of events) {
     const source = `polymythseminars/${localePath}/${id}/index.html`;
     const published = `public/${source}`;
     check(exists(source), `${source}: canonical detail is missing`);
-    check(byteEqual(source, published), `${published}: canonical detail is missing or differs from source`);
+    check(exactReviewedHtmlMirror(ROOT,source), `${published}: canonical detail is missing or differs from exact reviewed render`);
     if (watchlistIds.has(id) && exists(source)) {
       const html = read(source);
       check(meta(html, 'robots') === 'noindex,follow', `${source}: watchlist detail is indexable`);
@@ -196,8 +203,7 @@ for (const event of events) {
   if (chronologyIds.has(id)) {
     check(byteEqual(`polymythseminars/ics/${id}.ics`, `public/polymythseminars/ics/${id}.ics`), `${id}: chronology ICS is missing or differs in public`);
   } else {
-    check(!exists(`polymythseminars/ics/${id}.ics`), `${id}: watchlist record has source ICS`);
-    check(!exists(`public/polymythseminars/ics/${id}.ics`), `${id}: watchlist record has public ICS`);
+    for(const relative of [`polymythseminars/ics/${id}.ics`,`public/polymythseminars/ics/${id}.ics`]) check(retained.has(id)?exactRetainedUndatedFeed(ROOT,relative,id,retained):!exists(relative),`${relative}: watchlist ICS must be absent or exact reviewed empty subscription`);
   }
 }
 const englishEventDirectories = directories('polymythseminars/events');
@@ -226,12 +232,14 @@ check(metrics.french_alias_routes === aliasTargets.size, `French alias routes ar
 const discoveryController = read('js/polymythcal-discovery.js');
 const discoveryCore = read('js/polymythcal-discovery-core.js');
 for (const marker of [
-  "cache: 'default'",
+  "cacheMode = 'default'",
+  "cache: cacheMode",
+  "fetchPair('reload', 1)",
   "'/polymythseminars/browse.json'",
   "'/polymythseminars/watchlist.json'",
   "'/polymythseminars/research.json'",
   'CORE.mergeResearchProjection(candidate, researchCandidate)',
-  "addAction(detailHref(event), COPY.details);",
+  "addAction(detailHref(event), tr('Full calendar record','Fiche complète'));",
 ]) check(discoveryController.includes(marker), `Discovery controller lacks ${marker}`);
 for (const marker of [
   'function mergeResearchProjection(discovery, research)',
@@ -324,7 +332,8 @@ check(read('scripts/build-polymythcal-browser-payload.js').includes('process.env
 check(read('scripts/update-polymythcal-build-manifest.js').includes('writeIfChanged(scrapeFile'), 'build-manifest updater rewrites an unchanged scrape summary');
 const predeploy = read('.github/workflows/predeploy.yml');
 metrics.predeploy_npm_dependency_installs = (predeploy.match(/\bnpm\s+(?:ci|install)\b/g) || []).length;
-check(metrics.predeploy_npm_dependency_installs === 1, `predeploy performs ${metrics.predeploy_npm_dependency_installs} npm dependency installs`);
+const independentJobs=[...predeploy.matchAll(/^  (clean-build|tracked-public-regression|full-audit):\n([\s\S]*?)(?=^  [\w-]+:\s*$|(?![\s\S]))/gm)];
+check(independentJobs.length===3&&metrics.predeploy_npm_dependency_installs===3&&independentJobs.every(([,name,job])=>(job.match(/\bnpm\s+(?:ci|install)\b/g)||[]).length===1&&job.includes('npm ci --include=dev --no-audit --no-fund')),'Predeploy must install dependencies once per independent runner');
 check(predeploy.includes('npx playwright install --with-deps chromium'), 'predeploy lost deferred Chromium binary installation');
 const pkg = json('package.json');
 const lock = json('package-lock.json');
@@ -433,5 +442,5 @@ if (failures.length) {
 console.log(
   `AUDIT47 TECHNICAL EFFICIENCY PASSED — ${metrics.canonical_events} canonical events, `
   + `${metrics.explicit_legacy_identifiers} explicit identifiers, ${metrics.generated_english_alias_routes} English aliases, `
-  + `${metrics.methodology_archive_rows} contained Methodology rows, 36 localized landmarks, and one npm dependency install.`,
+  + `${metrics.methodology_archive_rows} contained Methodology rows, 36 localized landmarks, and one locked npm install per independent checkout.`,
 );

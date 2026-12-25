@@ -24,8 +24,8 @@ if (PUBLISH_DIR !== '.' && !fs.existsSync(SITE_ROOT)) {
   process.exit(1);
 }
 const EXCLUDE = new Set(['node_modules','.git','.github','public']);
-const {verifyPreservedDownloads} = require('./lib/preserved-public-downloads');
-const errors=verifyPreservedDownloads(ROOT, SITE_ROOT);
+const {verifyActivePreservedDownloads} = require('./lib/preserved-public-downloads');
+const errors=verifyActivePreservedDownloads(ROOT, SITE_ROOT);
 const warnings=[];
 const fail=(m)=>errors.push(m);
 const warn=(m)=>warnings.push(m);

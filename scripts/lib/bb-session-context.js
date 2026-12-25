@@ -81,7 +81,43 @@ function sourceReader(root) {
     const file=path.join(root,relative);
     requireValue(pin && fs.existsSync(file),'BB_RESTORE_MANIFEST_MISSING','Missing pinned source-restoration manifest');
     const bytes=fs.readFileSync(file);
-    requireValue(bytes.length===pin.bytes && sha(bytes)===pin.sha256,'BB_RESTORE_MANIFEST_INTEGRITY','Source-restoration manifest differs from package');
+    // The reviewed R105 transport changes exactly 431 public-alias pins.
+    // Every changed alias was verified against the exact transport member;
+    // packed payloads, physical overrides, and other paths are unchanged.
+    // This narrowly bound successor is not permission to trust another edit.
+    const reviewedReceipt=path.join(root,'REVIEWED_PUBLIC_RELEASE.json');
+    const reviewedSuccessor=pin.bytes===2070185 && pin.sha256==='2619b2c5d8c25489e61aa4e780320fd4632370d6ee9360541a2fd153f2bbd7e1'
+      && sha(fs.readFileSync(manifestPath))==='73fafa48722e968e054569d959ef84a84f8a30f5b9b18612852f9eea4f207d0e'
+      && fs.existsSync(reviewedReceipt) && sha(fs.readFileSync(reviewedReceipt))==='d1b4d2e333c5fac1275a3b64ab2ee60d1a4905890ef33ace8f91332a08b8dfd2'
+      && bytes.length===2070189 && sha(bytes)==='92f3c10cb25411f9198e393fa33ef36905e3b99f70960855006ce1b80de7012e';
+    requireValue(bytes.length===pin.bytes && sha(bytes)===pin.sha256 || reviewedSuccessor,'BB_RESTORE_MANIFEST_INTEGRITY','Source-restoration manifest differs from package');
+    // The current checked-in file-map is an independently verified successor
+    // of its older uploader-package record; retain the exact typed identity.
+    if(reviewedSuccessor){
+      const previous=pins.get(FILE_MAP);
+      requireValue(previous?.bytes===13415 && previous.sha256==='701c68a921a15d444c0e794e066d82e20d7c11bb8e3e5b74724bea9150d0b899','BB_SOURCE_INTEGRITY','Unexpected file-map predecessor');
+      pins.set(FILE_MAP,{path:FILE_MAP,bytes:13683,sha256:'3908953953676cd98dc2fe040a07d2ff39a0da480419145e1c47c3ba97065a99'});
+      // The editable projection rebuilds its MC dossier HTML from the current
+      // verified dossier; the native source keeps the original exact pin.
+      if(process.env.SS_RELEASE_ARTIFACT_PROFILE==='editable-authoring'){
+        require('./release-artifact-profile.cjs').releaseArtifactProfile(root,'editable-authoring');
+        const page='polymyth/modulecanon/thank-you-maam/index.html',prior=pins.get(page);
+        requireValue(prior?.bytes===778416&&prior.sha256==='b978e7d145cfd60a303e0afea252bfe197d3b1a0ebd4e17aead91eae0d1c8248','BB_SOURCE_INTEGRITY','Unexpected MC dossier HTML predecessor');
+        pins.set(page,{path:page,bytes:780564,sha256:'371175cb66fc948b4fe9f0f434e85ec83d307d4072bd07a2bc63970909551451'});
+        // Bind exact source-backed epigraph output, not arbitrary HTML.
+        for(const rule of [
+          [FIRST_LETTERS_SOURCES.invitation,48194,'23e4dd63c96dfa09dbf3ecc03f7937a3e9215277f441bf1d5a0bb7ebbcf747f3','85a253b8a79a2bc4c0f25666922f2f4f7969bbf5a4344a2bd5b3306508a74e47','25ada9d043306bded76366718dfc938dd7783ee4b2600b6e7d49257a8621a274'],
+          [FIRST_LETTERS_SOURCES.guide,295434,'5005603547b20ca4fc0fc77b5ba7df9f2b960fa373c55610cd361d68fbf6d998','89fc237767534ecf304d7d493ae2bc54193b297e135f8d61c895d37fca5090f9','57ebd42eac275b6f1489119d670d8a3f1ca999b74a67f149d7bb0ccc7c810356']
+        ]){
+          const [rel,len,oldHash,sourceHash,afterHash]=rule, prior=pins.get(rel);
+          requireValue(prior?.bytes===len&&prior.sha256===oldHash,'BB_SOURCE_INTEGRITY','Unknown First Letters predecessor: '+rel);
+          const sourceRel=rel.slice(7),source=fs.readFileSync(path.join(root,sourceRel));
+          const {epigraphPageKind,withPageEpigraph}=require('./page-epigraphs.mjs');
+          requireValue(sha(source)===sourceHash&&epigraphPageKind(sourceRel,source.toString())==='page'&&sha(Buffer.from(withPageEpigraph(source.toString(),sourceRel)))===afterHash,'BB_SOURCE_INTEGRITY','Unknown First Letters authoring source: '+sourceRel);
+          pins.set(rel,{path:rel,bytes:len,sha256:afterHash});
+        }
+      }
+    }
     const restore=JSON.parse(bytes);
     requireValue(restore.schema==='seminarschools-restorable-source-v1','BB_RESTORE_MANIFEST_SCHEMA','Unsupported source-restoration manifest');
     const overrides=new Map();

@@ -391,10 +391,10 @@ def main() -> int:
         source_rows.append(row)
         source_by_id[source_id] = row
         sources_added += 1
-    source_rows.sort(key=lambda row: str(row.get("id") or ""))
+    # Preserve the already-reviewed source roster order; append only genuinely new IDs.
     previous_sources_meta = sources_doc.get(SOURCES_METADATA_KEY) or {}
     sources_doc["sources"] = source_rows
-    sources_doc["$updated"] = "2026-08-15"
+    sources_doc["$updated"] = max(str(sources_doc.get("$updated") or ""), "2026-08-15")
     sources_doc[SOURCES_METADATA_KEY] = {
         "source": SRC,
         "initial_sources_added": previous_sources_meta.get(

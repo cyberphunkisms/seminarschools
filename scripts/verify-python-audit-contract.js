@@ -4,6 +4,8 @@
 /** Keeps portable gates browser-free and current Chromium evidence reproducible. */
 const fs = require('fs');
 const path = require('path');
+const crypto = require('node:crypto');
+const digest = text => crypto.createHash('sha256').update(text).digest('hex');
 
 const ROOT = path.resolve(__dirname, '..');
 const failures = [];
@@ -39,8 +41,22 @@ for (const dependency of [
 }
 const lockedPins = [...auditLock.matchAll(/^([A-Za-z0-9_.-]+)==([^\s\\]+)\s+\\$/gm)];
 const lockedHashes = [...auditLock.matchAll(/^\s+--hash=sha256:([a-f0-9]{64})(?:\s+\\)?$/gm)];
-check(lockedPins.length === 22, `requirements-audit.lock has ${lockedPins.length} resolved pins, expected 22`);
-check(lockedHashes.length === 332, `requirements-audit.lock has ${lockedHashes.length} artifact hashes, expected 332`);
+// Reviewed source rendering runtime (64f37a11e): fonttools and Pillow
+// added 2 pins and 18 hashed artifacts. Keep the complete reviewed lock bound.
+check(lockedPins.length === 24, `requirements-audit.lock has ${lockedPins.length} resolved pins, expected 24`);
+check(lockedHashes.length === 350, `requirements-audit.lock has ${lockedHashes.length} artifact hashes, expected 350`);
+check(digest(auditLock)==='a3b429662f7dc91f687f8d526f319446910bedd0bc94045b10c9ab262a8f96a6','Reviewed audit lock exact bytes changed');
+for(const [name,version] of [['fonttools','4.61.1'],['pillow','12.3.0']]) {
+ check(lockedPins.some(p=>p[1]===name&&p[2]===version),'Missing reviewed source rendering runtime '+name);
+}
+const readerLock=read('requirements-readers.lock');
+check(digest(readerLock)==='5cfa55df89aa6d4ec30aef70968bb133b82bd602b45048a6e59b6b13b57b532d','Reviewed reader lock exact bytes changed');
+const nativeLock=read('requirements-native.lock');
+const nativeRows=nativeLock.split('\n').filter(l=>l.trim()&&!l.startsWith('#'));
+const nativePinNames=['beautifulsoup4','charset-normalizer','numpy','pillow','pymupdf','pypdf','qrcode','reportlab','soupsieve','typing-extensions','zxing-cpp'];
+check(nativeRows.length===nativePinNames.length&&nativeRows.every((l,i)=>new RegExp('^'+nativePinNames[i]+'==[^\\s]+ --hash=sha256:[a-f0-9]{64}$').test(l)),'Native Linux wheel lock has missing, extra, unpinned or unhashed dependency');
+check(digest(nativeLock)==='0cf05e90184146992317564cd7b598bef491fc5ad655c08689511e4cd3713e49','Reviewed native wheel lock exact bytes changed');
+
 check(!/(?:^|\n)(?!\s*#)(?!\s*$)(?![A-Za-z0-9_.-]+==[^\s\\]+\s+\\$)(?!\s+--hash=sha256:[a-f0-9]{64}(?:\s+\\)?$).+/m.test(auditLock), 'requirements-audit.lock contains an unsupported unhashed line');
 check(
   /^jsonschema==4\.24\.0$/m.test(requirements),
@@ -56,15 +72,17 @@ check(
 );
 
 const netlify = read('netlify.toml');
-const netlifyInstall = 'python3 -m pip install --disable-pip-version-check --no-input '
-  + '--require-hashes --requirement requirements-audit.lock';
-const netlifyBuildCommand = netlify.match(
-  /^\s*command\s*=\s*"([^"]+)"\s*$/m,
-)?.[1];
-check(
-  netlifyBuildCommand === `${netlifyInstall} && npm run build`,
-  'Netlify does not install the hash-locked Python audit runtime before npm run build',
-);
+const netlifyInstall = 'python3 -m pip install --disable-pip-version-check --no-input --only-binary=:all: --require-hashes --requirement requirements-native.lock --force-reinstall';
+const netlifyBuildCommand = netlify.match(/^\s*command\s*=\s*"([^"]+)"\s*$/m)?.[1] || '';
+const nativeStages=netlifyBuildCommand.split(' && ');
+check(nativeStages.filter(s=>s.includes('-m pip install')).length===1&&nativeStages[3]===netlifyInstall&&nativeStages.indexOf('npm run verify:qr-all')>3,'Netlify must install the exact native wheel lock once before PDF/QR and teaching publishers');
+const nativeRunner=read('scripts/run-native-release-build.py');
+check(nativeRunner.includes('venv.EnvBuilder(with_pip=True).create(temporary)')&&nativeRunner.includes("env.pop('PYTHONPATH',None)")&&nativeRunner.includes("env['PYTHON_BIN']='python3'"),'Native browser assurance must not inherit the editable audit interpreter or site packages');
+const browserWorkflow=read('.github/workflows/browser-assurance.yml');
+check((browserWorkflow.match(/cache-dependency-path: requirements-native\.lock/g)||[]).length===3&&!browserWorkflow.includes('requirements-audit.lock')&&!browserWorkflow.includes('requirements-readers.lock')&&!browserWorkflow.includes('-m pip install'),'Browser jobs must cache the native lock and let the exact host build handle its sole isolated install');
+const qrWorkflow=read('.github/workflows/verify-pdf-qr.yml');
+check(qrWorkflow.includes('run: '+netlifyInstall)&&qrWorkflow.indexOf('run: '+netlifyInstall)<qrWorkflow.indexOf('run: npm run verify:qr-all'),'PDF/QR workflow must use the identical native wheels');
+
 const netlifyEnvironmentMarker = '[build.environment]';
 const environmentStart = netlify.indexOf(netlifyEnvironmentMarker);
 let netlifyEnvironment = '';
@@ -135,21 +153,23 @@ check(
 
 const workflow = read('.github/workflows/predeploy.yml');
 const portableVerification = 'npm run verify:repository:built';
-const lockedInstall = 'npm ci --no-audit --no-fund';
+const lockedInstall = 'npm ci --include=dev --no-audit --no-fund';
+const auditInstall='python -m pip install --disable-pip-version-check --require-hashes --requirement requirements-audit.lock --requirement requirements-readers.lock';
 check(
   workflow.includes('npm run verify:audit48-calendar-clients'),
   'predeploy omits portable cross-platform Audit 48 calendar verification',
 );
-check(workflow.includes(lockedInstall), `predeploy omits ${lockedInstall}`);
-check(
-  (workflow.match(/cache-dependency-path: requirements-audit\.lock/g) || []).length === 3
-    && (workflow.match(/--require-hashes --requirement requirements-audit\.lock/g) || []).length === 3,
-  'predeploy does not use the complete hash-locked Python audit runtime in all three jobs',
-);
-check(
-  workflow.indexOf(lockedInstall) < workflow.indexOf(portableVerification),
-  'locked JavaScript dependencies are not installed before portable verification',
-);
+const jobNames=['clean-build','tracked-public-regression','full-audit'];
+const bodyByName=Object.fromEntries(jobNames.map((name,i)=>{
+ const start=workflow.indexOf('  '+name+':\n'),end=i+1<jobNames.length?workflow.indexOf('  '+jobNames[i+1]+':\n'):workflow.length;
+ return [name,start>=0&&end>start?workflow.slice(start,end):''];
+}));
+for(const [name,body] of Object.entries(bodyByName)){
+ check(body.split('run: '+lockedInstall).length===2, name+' must install development dependencies exactly once with npm ci');
+ check(body.split('run: '+auditInstall).length===2,name+' must install both hash-locked editable Python requirements exactly once');
+ check(/cache-dependency-path: \|\n +requirements-audit\.lock\n +requirements-readers\.lock/.test(body),name+' must cache both editable locks');
+}
+check(bodyByName['full-audit'].indexOf('run: '+lockedInstall)<bodyByName['full-audit'].indexOf(portableVerification)&&bodyByName['full-audit'].indexOf('run: '+auditInstall)<bodyByName['full-audit'].indexOf(portableVerification),'Locked JavaScript and Python dependencies must precede full portable verification');
 check(
   !workflow.includes('npm install --no-save --package-lock=false --ignore-scripts playwright@1.61.1'),
   'predeploy retains the redundant second Playwright package install',

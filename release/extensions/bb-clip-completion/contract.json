@@ -1,0 +1,24 @@
+{
+  "bb/opening/index.html": {
+    "before": "9e6f795922fea2e4f91e9969e31dd1a79ad763e85007ab39222a42f6c850a311",
+    "after": "53ecaa1f0277469073ec29e2280b9f184af61198901c98b04c6f223a326e0202",
+    "replacements": [
+      [
+        "     if(e.data===0&&playing)finish()",
+        "     if(e.data===0&&playing){\n      const t=clock(e.target);\n      // Some players reset to zero or lose their clock at ENDED. A readable\n      // in-range early stop takes precedence over any older near-end sample.\n      const observed=Number.isFinite(t)&&t>=start&&!(t===0&&start===0)?t:lastTime;\n      if(observed>=end-0.25)finish();\n      else manual(shortMessage)\n     }"
+      ],
+      [
+        "  let playing=false,paused=false,lastTime=-1,lastChange=performance.now();",
+        "  let playing=false,paused=false,lastTime=-1,lastProgress=-1,lastChange=performance.now();\n  const clock=target=>{try{const t=target.getCurrentTime();return Number.isFinite(t)?t:NaN}catch{return NaN}};\n  const shortMessage='This clip ended before the marked stop. Replay it or choose Next when you are ready.';\n  const heldMessage='Playback stopped before the marked stop. Replay it or choose Next when you are ready.';"
+      ],
+      [
+        "      const t=e.target.getCurrentTime();\n      if(playing&&t>=end){finish();return}\n      if(Number.isFinite(t)&&t!==lastTime){lastTime=t;lastChange=performance.now()}\n      if(!document.hidden&&performance.now()-lastChange>14000)manual('The video stopped loading. Choose Replay or open the YouTube link above.',true)",
+        "      const t=clock(e.target);\n      if(playing&&Number.isFinite(t)&&t>=end){finish();return}\n      // A clock observation before PLAYING cannot certify this cut's end.\n      if(playing&&Number.isFinite(t)&&t>=start&&t<end)lastTime=t;\n      if(Number.isFinite(t)&&t!==lastProgress){lastProgress=t;lastChange=performance.now()}\n      if(!document.hidden&&performance.now()-lastChange>14000){\n       if(playing)manual(heldMessage);\n       else manual('The video stopped loading. Choose Replay or open the YouTube link above.',true)\n      }"
+      ],
+      [
+        "    onError(e){manual(failures[e.data]||'This video could not start here.',true)}",
+        "    onError(e){\n     const why=failures[e.data]||'This video could not start here.';\n     if(playing)manual(why+' '+heldMessage);\n     else manual(why,true)\n    }"
+      ]
+    ]
+  }
+}
