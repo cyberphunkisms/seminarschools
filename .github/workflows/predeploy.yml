@@ -27,6 +27,8 @@ jobs:
       # The reviewed editable V18 inventory is a reproducible Dec 23 snapshot.
       # The independent native host and live scanner retain their own clocks.
       SITE_BUILD_DATE: "2026-12-23"
+      # Keep text encoding identical even on Windows ANSI locales.
+      PYTHONUTF8: "1"
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -93,6 +95,8 @@ jobs:
       # The reviewed editable V18 inventory is a reproducible Dec 23 snapshot.
       # The independent native host and live scanner retain their own clocks.
       SITE_BUILD_DATE: "2026-12-23"
+      # Keep text encoding identical even on Windows ANSI locales.
+      PYTHONUTF8: "1"
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -141,6 +145,8 @@ jobs:
       # The reviewed editable V18 inventory is a reproducible Dec 23 snapshot.
       # The independent native host and live scanner retain their own clocks.
       SITE_BUILD_DATE: "2026-12-23"
+      # Keep text encoding identical even on Windows ANSI locales.
+      PYTHONUTF8: "1"
     steps:
       - name: Checkout
         uses: actions/checkout@v6

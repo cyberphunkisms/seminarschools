@@ -522,8 +522,9 @@ for (const [, name, job] of jobs) {
       && installs[0].index > restore && installs[0].index < firstBuild
       && (job.match(/^      SS_RELEASE_ARTIFACT_PROFILE: editable-authoring$/gm) || []).length === 1
       && (job.match(/^      SITE_BUILD_DATE: "2026-12-23"$/gm) || []).length === 1
+      && (job.match(/^      PYTHONUTF8: "1"$/gm) || []).length === 1
       && job.includes('run: node scripts/test-release-artifact-profiles.cjs'),
-    `predeploy ${name} must install locked build dependencies once and identify the pinned Dec 23 editable source projection`,
+    `predeploy ${name} must install locked build dependencies once and identify the pinned Dec 23 UTF-8 editable source projection`,
   );
 }
 // The platform-dependent text-mode regression must run against reviewed

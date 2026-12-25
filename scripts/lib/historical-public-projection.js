@@ -17,12 +17,28 @@ function receipt(root){
  assert.equal(new Set(c.historical_keys).size,67);
  return {...c,private_source_path:PRIVATE_SOURCE};
 }
+function exactEditableGenerated(manifest,root,c,generatedHash){
+ if(process.env.SS_RELEASE_ARTIFACT_PROFILE!=='editable-authoring')return false;
+ const rel='data/source-evidence/audit-repair-2026-10-29/editable-generated-successor-v18.json',raw=fs.readFileSync(path.join(root,rel));
+ assert.equal(sha(raw),'319be4bf64723a368df294d77825db0c4bbd2344339bcec220a2ac27be6a52a4','Reviewed editable generated receipt changed');
+ const e=JSON.parse(raw);
+ assert.equal(e.schema,'verified-editable-generated-successor-v18');assert.equal(e.profile,'editable-authoring');
+ assert.equal(e.historical_receipt_sha256,RECEIPT_SHA);
+ assert.deepEqual(Object.keys(e.field_sha256),c.generated_keys);
+ if(generatedHash!==e.generated_sha256)return false;
+ for(const k of c.generated_keys)assert.equal(jsonsha(manifest[k]),e.field_sha256[k],'Editable generated field changed '+k);
+ const identity=require('./release-asset-identity'),actual=identity.computeReleaseAssetIdentity(root),pub=JSON.parse(fs.readFileSync(path.join(root,'public/site-release.json')));
+ for(const k of identity.RELEASE_IDENTITY_FIELDS)assert.deepEqual(manifest[k],actual[k],'Editable source identity differs '+k);
+ for(const k of c.generated_keys)assert.deepEqual(pub[k],manifest[k],'Editable public marker differs '+k);
+ return true;
+}
 function project(manifest,root){
  const c=receipt(root);
  assert.deepEqual(Object.keys(manifest),c.current_keys,'Current release metadata inventory changed without an explicit successor receipt');
  const fixed=c.current_keys.filter(k=>!c.generated_keys.includes(k));
  assert.equal(jsonsha(pick(manifest,fixed)),c.current_non_generated_sha256,'Non-generated release metadata changed without an explicit successor receipt');
- assert(c.known_generated_sha256.includes(jsonsha(pick(manifest,c.generated_keys))),'Generated asset identities differ from verified source/native release');
+ const generatedHash=jsonsha(pick(manifest,c.generated_keys));
+ assert(c.known_generated_sha256.includes(generatedHash)||exactEditableGenerated(manifest,root,c,generatedHash),'Generated asset identities differ from verified source/native release or exact editable successor');
  const view=structuredClone(pick(manifest,c.historical_keys));
  Object.assign(view,c.safe_scalar_overrides);
  view.asset_digests=structuredClone(c.historical_asset_digests);

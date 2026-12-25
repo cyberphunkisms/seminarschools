@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path, PureWindowsPath, PurePosixPath
 import subprocess
+import sys
 import tempfile
 import time
 
@@ -109,4 +110,16 @@ except (AssertionError, ValueError):
     require(True,"unreviewed composed source still rejected")
 else:
     raise AssertionError("unreviewed composed source accepted")
+# The supported launcher must override a non-UTF-8 system locale, not just
+# pass on a development computer whose default already happens to be UTF-8.
+with tempfile.TemporaryDirectory() as d:
+    text_path=Path(d)/"unicode.txt"
+    text_path.write_bytes("é 中文 فارسی".encode("utf-8"))
+    env={**os.environ,"PYTHONUTF8":"0","PYTHON_BIN":sys.executable}
+    command=["node",str(ROOT/"scripts"/"run-python.js"),"-c",
+             "import sys; from pathlib import Path; assert sys.flags.utf8_mode == 1; assert Path(sys.argv[1]).read_text() == chr(233)+' '+chr(20013)+chr(25991)+' '+''.join(map(chr,[1601,1575,1585,1587,1740]))",str(text_path)]
+    result=subprocess.run(command,cwd=ROOT,env=env,capture_output=True)
+    require(result.returncode==0,"repository Python launcher selects UTF-8 under non-UTF-8 default")
+if os.environ.get("PYTHONUTF8")=="1":
+    require(sys.flags.utf8_mode==1,"direct hosted Python checks use configured UTF-8 mode")
 print("PORTABLE RELEASE WRITERS:",n,"assertions")

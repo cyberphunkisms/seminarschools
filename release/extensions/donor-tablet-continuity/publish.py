@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse, hashlib, json, os, re
 HERE=Path(__file__).resolve().parent
-C=json.loads((HERE/'contract.json').read_text())
+C=json.loads((HERE/'contract.json').read_text(encoding="utf-8"))
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 GOV='data/audit45-translation-governance.json'
 MARKER='public/site-release.json'
@@ -119,14 +119,14 @@ def commit(rows,check):
 def authoring_check(root):
  for rel in C['native']:
   for pre in ('','public/'):
-   semantics(safe(root,pre+rel).read_text(),rel)
+   semantics(safe(root,pre+rel).read_text(encoding="utf-8"),rel)
  assert SHA(safe(root,'public/'+PDF).read_bytes())==PDF_SHA
  en=SHA(safe(root,'leizu/donate/index.html').read_bytes())
  old=safe(root,GOV).read_bytes();g=json.loads(old)
  rr=[x for x in g['routes'] if x['source']=='leizu/donate/index.html'];assert len(rr)==4 and all(x['source_sha256']==en for x in rr)
  for row in rr:
   rel=row['route'].strip('/')+'/index.html'
-  assert f'translation-source-sha256" content="{en}"' in safe(root,rel).read_text()
+  assert f'translation-source-sha256" content="{en}"' in safe(root,rel).read_text(encoding="utf-8")
  return 0
 def run(root,mode):
  root=root.resolve()

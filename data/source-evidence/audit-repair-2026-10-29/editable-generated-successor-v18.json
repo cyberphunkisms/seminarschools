@@ -1,0 +1,20 @@
+{
+  "schema": "verified-editable-generated-successor-v18",
+  "profile": "editable-authoring",
+  "site_build_date": "2026-12-23",
+  "historical_receipt_sha256": "f58a46abb19be4b8f70f747f8877de673d4bc6ed263c8169f6d9e6d9b5dd1542",
+  "generated_sha256": "ffa4b2bce6e6d60f055cd4dafaf6e3e5131b065dda2fae543f93b790101cdb29",
+  "field_sha256": {
+    "geometry_asset_version": "b24d0c834c4876c80346465b636c99913eae5a9c4c72d3d17514d399c1e0d1ed",
+    "teacherresources_asset_versions": "9802742d2b6e79a16cccf4305f017e8c99fa52496d5059e62ec8f681e83ee6e8",
+    "asset_digests": "10cbf7ad473f7e6d05586f7402e654544885e7d0e6a17e0e9551d4d8fa8873f7",
+    "polymythcal_discovery_asset_version": "3ff06cc2c84a93f8525be2aa249ea3282ce9608aa4b31e4ec1c1b56a2dd1f88d",
+    "polymythcal_discovery_built_at": "ffcac05d43f46d657a12178a7222fd1445e23328eaff6266b76df30df0bfcce1"
+  },
+  "verified_public": {
+    "files": 14160,
+    "bytes": 719948174,
+    "tree_sha256": "e3800671b3617016a511c0e0916c9f7e49d239f8fc2cf6d1b9ee281e8d0f5549"
+  },
+  "scope": "Only the exact independently reproduced editable authoring generated identity. Source and public asset identity must independently agree; native receipt and historical values remain unchanged."
+}
