@@ -6,7 +6,7 @@ import illustrations
 
 HERE=Path(__file__).resolve().parent
 PREVIOUS='seminar-schools-illustrated-readers-2026-12-21'
-ID='seminar-schools-student-worksheets-2026-12-26'
+ID='seminar-schools-reading-notebooks-2026-12-26'
 BASE='seminar-schools-rainbow-novels-2026-12-21'
 def read(path):return json.loads(path.read_text())
 def dump(data):return json.dumps(data,ensure_ascii=False,separators=(',',':'))
@@ -28,7 +28,11 @@ def invitation_routes(target,room,units,courses):
   html=body.replace('<head>','<head><base href="/modules/novels/'+book+'/">')
   assert '../workshop/studio.js?v=' in html and '../workshop/studio.css?v=' in html
   def page(prefix):
-   write(prefix,html.replace('href="#main"','href="/'+prefix+'/#main"'))
+   page_html=html.replace('href="#main"','href="/'+prefix+'/#main"')
+   requested=prefix.rsplit('/',1)[-1].upper()
+   if requested in courses:
+    page_html=page_html.replace(key+'-ENG4U.pdf',key+'-'+requested+'.pdf').replace('Grade 12 course PDF',requested+' course PDF')
+   write(prefix,page_html)
   page('modules/novelstudy/'+book)
   page(short+'/own')
   if key=='k':
@@ -53,7 +57,7 @@ def publish(path):
   return f
  manifest=root/'site-release.json'
  info=read(manifest)
- assert info['release_id'] in (BASE,PREVIOUS,ID,'seminar-schools-illustrated-notebooks-2026-12-22','seminar-schools-klara-sun-traditions-2026-12-22','seminar-schools-notebook-openings-2026-12-22','seminar-schools-invitation-art-2026-12-22','seminar-schools-invitations-2026-12-22','seminar-schools-two-novels-panels-2026-12-22','seminar-schools-collective-novels-2026-12-22','seminar-schools-two-novels-stories-2026-12-22','seminar-schools-english-first-readers-2026-12-22')
+ assert info['release_id'] in (BASE,PREVIOUS,ID,'seminar-schools-student-worksheets-2026-12-26','seminar-schools-illustrated-notebooks-2026-12-22','seminar-schools-klara-sun-traditions-2026-12-22','seminar-schools-notebook-openings-2026-12-22','seminar-schools-invitation-art-2026-12-22','seminar-schools-invitations-2026-12-22','seminar-schools-two-novels-panels-2026-12-22','seminar-schools-collective-novels-2026-12-22','seminar-schools-two-novels-stories-2026-12-22','seminar-schools-english-first-readers-2026-12-22')
  registry=target('modules/directory.json')
  catalogue=read(registry)
  delta=read(HERE/'directory.json')
@@ -133,6 +137,7 @@ def publish(path):
   page.write_text(html)
  import volumes,registry as worksheets
  assert len(volumes.install(room))==24
+ subprocess.run([sys.executable,'-B',str(HERE/'student_print.py'),str(room/'workshop')],check=True)
  for b in 'kp':
   for course in info['novel_studies']['courses']:
    filename=b+'-'+course+'.pdf'
@@ -172,13 +177,18 @@ def publish(path):
  for name in names:
   with target('modules/novels/workshop/print/'+name).open('rb') as file:assert file.read(5)==b'%PDF-'
  invitation_routes(target,room,units,info['novel_studies']['courses'])
+ from student_check import check
+ check(room,root)
  for path in changed:
   info['asset_digests'][str(path.relative_to(root))]=hashlib.sha256(path.read_bytes()).hexdigest()
  info['novel_studies'].update(readings=109,seminars=0,worksheets=73,legacy_readings=36,course_questions=981,illustrations=79,media_inquiries=14,student_pdfs=54,worksheet_question_additions=194,optional_scenes=73,student_worksheet_supplements=4,comparison_images=len(frames["art"]),art_workbooks=2,collective_workbooks=2,course_sections=18,collective_prompts=970,independent_inquiries=97,invitations=20,invitation_questions=20,differentiated_openings=18,open_inquiries=2,essay_workshops=2)
  info['novel_studies'].update(klara_sun_handouts=10,klara_sun_courses=9,klara_sun_open_inquiry=1)
- info['novel_studies'].update(illustrated_introductions=18,illustrated_questions=72,paired_handouts=[item['paired'] for item in master['books'].values()],illustrated_course_pdfs=22)
+ info['novel_studies'].update(illustrated_introductions=18,illustrated_questions=72,paired_handouts=[item['paired'] for item in master['books'].values()],illustrated_course_pdfs=23)
+ info['novel_studies']['paired_handouts'].append('lifeofpi/esldo-eng3e.pdf')
+ assert target('lifeofpi/esldo-eng3e.pdf').is_file()
+ info['novel_studies'].update(klara_essay_topics=9,pi_essay_topics=16,pi_comparisons=4)
  info['novel_studies'].pop('qr_destinations',None)
- info.update(release_id=ID,predecessor_release_id='seminar-schools-illustrated-notebooks-2026-12-22',generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),note='Student worksheets, illustrated introductions, close readings, essay workshops and printable books for Klara and the Sun and Life of Pi.')
+ info.update(release_id=ID,predecessor_release_id='seminar-schools-student-worksheets-2026-12-26',generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),note='Student worksheets, illustrated introductions, close readings, essay workshops and printable books for Klara and the Sun and Life of Pi.')
  commit=os.environ.get('COMMIT_REF','')
  if re.fullmatch('[0-9a-f]{40}',commit):info['commit']=commit
  manifest.write_text(json.dumps(info,ensure_ascii=False,sort_keys=True,indent=2)+'\n')

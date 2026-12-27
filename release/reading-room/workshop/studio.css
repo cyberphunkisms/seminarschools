@@ -700,6 +700,11 @@ a.tab[data-study]{display:inline-flex;align-items:center;text-decoration:none}
 .piNote .klCitation a,#piBench .klCitation a{white-space:normal;text-align:left;max-width:100%;display:inline;overflow-wrap:anywhere}
 .piNote .klSource,#piBench .klSource{border-left:3px solid #307566;padding-left:1rem;margin:1.35em 0}
 .piNote .klBy,#piBench .klBy{font-weight:bold;color:#155447}
-.piEcho blockquote{white-space:pre-wrap}
+.piEcho blockquote{white-space:pre-wrap;overflow-wrap:anywhere}
+.piReading,.piPrior{border-left:3px solid #387b76;padding-left:1rem;margin:1rem 0;overflow-wrap:anywhere}
+.piCompare>summary{color:#14524d;font-weight:bold}
+.piReading p{margin-block:.5em}
 .piNote .piLater,#piBench .klTopic{border-top:1px solid #b1bdb1}
 
+
+#essayStudio blockquote{white-space:pre-wrap;overflow-wrap:anywhere}#essayStudio .klTopic{scroll-margin-top:5rem}

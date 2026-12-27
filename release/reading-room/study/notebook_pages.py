@@ -170,6 +170,7 @@ for b,meta in master['books'].items():
     seen.add(q)
   build(b,[c],meta['base']+'/'+c.lower()+'/introduction.pdf')
  build(b,cs,meta['paired'])
+ if b=='p':build(b,['ESLDO','ENG3E'],'lifeofpi/esldo-eng3e.pdf')
  build(b,codes,meta['base']+'/introduction.pdf')
 assert len(seen)==72
-print('Verified 18 course pages, two paired handouts, and two nine-page selections.')
+print('Verified 18 course pages, three paired handouts, and two nine-page selections.')

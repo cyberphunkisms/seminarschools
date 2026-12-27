@@ -53,11 +53,15 @@ def apply(root, room, target, units, frames, *, register_new=True):
     source = (room / "workshop/seminars.js").read_text(encoding="utf-8")
     library = json.loads(source.split("=", 1)[1].strip().rstrip(";"))
     groups = {}
+    pages = {}
     for b in BOOKS:
         sequence = []
         for name, codes in library["books"][b]:
             sequence.extend(codes)
             groups.update(dict.fromkeys(codes, name))
+        # Page positions follow the printed contents, independent of legacy IDs.
+        for i, code in enumerate(sequence):
+            pages[code] = 5+2*i if b=="k" else 4+2*i if i<18 else 56+3*(i-18)
         installed = [r["id"][8:] for r in records if r["id"].startswith("seminar-" + b)]
         if sequence != installed + (list(EXTRA) if b == "p" else []):
             raise ValueError("Worksheet order changed for " + b)
@@ -86,9 +90,11 @@ def apply(root, room, target, units, frames, *, register_new=True):
                     row.pop(field, None)
         row = rows[key]
         row.update(title=title, mapTitle=title, summary=anchor, mapLimit=anchor,
-                   url=route(code), section=section, pdf=f"/modules/novels/pdf/{b}-ENG4U.pdf")
+                   url=route(code), section=section, pdf=f"/modules/novels/pdf/{b}-ENG4U.pdf#page={pages[code]}")
         if key in tasks:
             task = tasks[key]
+            if code in ("k07","k22","k25","k37","k45","p07","p09","p10","p17","p18"):
+                task["task"] = f"{row['group']} · {anchor} · {title}. Open the worksheet at the indicated passage. Keep your first answer in your notebook before reading on."
             task.update(title=row["group"] + " · " + title, kind="Novel worksheet",
                         route=row["url"], page=row["url"].lstrip("/"),
                         tags=["Worksheet" if s == "Seminar" else s for s in task["tags"]])
@@ -101,7 +107,7 @@ def apply(root, room, target, units, frames, *, register_new=True):
             title = frames.get("short", {}).get(code) or unit.get("title") or row["title"]
             anchor = reference(unit) if unit.get("anchor") else "Close reading"
             row.update(title=title, mapTitle=title, summary=anchor, mapLimit=anchor,
-                       url=route(code, True), pdf=f"/modules/novels/pdf/legacy/{b}-ENG4U.pdf")
+                       url=route(code, True), pdf=f"/modules/novels/pdf/legacy/{b}-ENG4U.pdf#page={n}")
             task.update(title=row["group"] + " · " + title,
                         route=row["url"], page=row["url"].lstrip("/"))
 
