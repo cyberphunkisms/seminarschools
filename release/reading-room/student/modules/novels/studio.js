@@ -31,7 +31,7 @@ const entryKey=(n,prior=false)=>archiveKey(n[0],n,prior,course,'standard');
 function nav(b,n='',prior=false,via='standard',c=course){
  if(recording){msg('Stop your recording before moving.');return}
  const p=new URLSearchParams({b,c});if(n){p.set(prior||b==='f'?'s':'lesson',prior||b==='f'?Number(n.slice(1)):n);if(via!=='standard')p.set('q',via)}
- history.pushState(null,'',bookURL(b,p));tab='read';render();window.scrollTo(0,0);$('#main').focus({preventScroll:true});
+ if(!local&&b!=='f'){location.assign(bookURL(b,p));return}history.pushState(null,'',bookURL(b,p));tab='read';render();window.scrollTo(0,0);$('#main').focus({preventScroll:true});
 }
 function setRoom(){
  let p=new URLSearchParams(local&&location.hash.startsWith('#b=')?location.hash.slice(1):location.search)
@@ -424,6 +424,8 @@ function display(s){
 }
 const cleared=new Set();
 function render(){
+ const params=new URLSearchParams(location.search),requested=params.get('b');
+ if(!local&&['p','k'].includes(requested)){location.replace(bookURL(requested,params));return}
  clean?.();clean=null;setRoom();navBar();
  if(!old&&['p07','p09'].includes(id)&&!cleared.has(id)){
    const island=id==='p07';

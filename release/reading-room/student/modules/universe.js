@@ -15,7 +15,7 @@
  const F=['subject','grade','course','kind','difficulty','status'];
  const routes=['easy','standard','hard','peer','transfer','own'];
  const mapTitle=r=>r.mapTitle||r.title;
- const nameOf=r=>r?.order?((r.id.startsWith('seminar-')?'Seminar ':'Reading ')+String(r.order).padStart(2,'0')):'';
+ const nameOf=r=>r?.order?((r.id.startsWith('seminar-')?'Worksheet ':'Reading ')+String(r.order).padStart(2,'0')):'';
  const imageOf=r=>/^[kpf][0-9]{2}$/.test(r?.plate||'')?'/modules/novels/art/'+r.plate+'.jpg':'';
  const keys=['mode','q',...F,'group','page','planet','from','variant'];
  const pass=(a,b)=>!a||b===a, matches=(a,b)=>!a||b.includes(a);
@@ -268,7 +268,7 @@
  }
  function guide(info){
   if(novelList()){
-   info.append(el('h2','','Novel studies'),el('p','','Choose a title to see its seminars and printable workbooks.'),link('/modules/novels/','Novel studies','lead'));
+   info.append(el('h2','','Novel studies'),el('p','','Choose a book to find its worksheets and printable workbooks.'),link('/modules/novels/','Novel studies','lead'));
    return;
   }
   const art=el('div','illustration');art.setAttribute('role','img');art.setAttribute('aria-label','The Rainbow Spirit rises from the pages behind a sailing ship.');
@@ -440,7 +440,7 @@
  window.addEventListener('rainbow-status',e=>{if(e.detail?.status!=='discovered'&&index.length)render(false)});
  const old=/^#(module-\d+|subjects|novel-workbooks|start|explore-canada|catalogue|bb-everyday|module-query|module-results|best-hit|find)$/;
  if(old.test(location.hash)){location.replace('/modules/catalogue.html'+location.search+location.hash);return}
- fetch('directory.json?v=seminars-198b',{credentials:'same-origin'}).then(res=>{if(!res.ok)throw Error('Directory unavailable');return res.json()}).then(load).catch(error=>{
+ fetch('directory.json?v=readers-26b',{credentials:'same-origin'}).then(res=>{if(!res.ok)throw Error('Directory unavailable');return res.json()}).then(load).catch(error=>{
     $('results').textContent='Directory unavailable';$('space').hidden=true;$('empty').hidden=false;
     $('empty').replaceChildren(el('p','','The map could not be loaded. Your work is unchanged.'),link('/modules/catalogue.html','Open the original subject catalogue'));
     for(const b of document.querySelectorAll('#filters button,#filters select,#filters input,.toggle button'))b.disabled=true;

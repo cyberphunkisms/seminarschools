@@ -447,6 +447,69 @@ const seminars = {
     "targets": "J2",
     "flagged": false,
     "subject": "English"
+  },
+  "seminar-p19": {
+    "task": "Life of Pi · Chapters 16 to 20 · Three Ways of Falling in Love with God · Choose a question on the worksheet. Cite the passage you used, then explain how it supports your answer.",
+    "proof": "Give the assigned question, a precise passage or scene, your own response and a reason to keep or revise it. Identify what the comparison reveals. In group work, label your own contribution.",
+    "targets": "J2",
+    "flagged": false,
+    "subject": "English"
+  },
+  "seminar-p20": {
+    "task": "Life of Pi · Chapter 33 · Four Photographs of an Entire Childhood · Choose a question on the worksheet. Cite the passage you used, then explain how it supports your answer.",
+    "proof": "Give the assigned question, a precise passage or scene, your own response and a reason to keep or revise it. Identify what the comparison reveals. In group work, label your own contribution.",
+    "targets": "J2",
+    "flagged": false,
+    "subject": "English"
+  },
+  "seminar-p21": {
+    "task": "Life of Pi · Chapters 34, 59, 60, 78 and 85 · The Ocean Is a City · Choose a question on the worksheet. Cite the passage you used, then explain how it supports your answer.",
+    "proof": "Give the assigned question, a precise passage or scene, your own response and a reason to keep or revise it. Identify what the comparison reveals. In group work, label your own contribution.",
+    "targets": "J2",
+    "flagged": false,
+    "subject": "English"
+  },
+  "seminar-p22": {
+    "task": "Life of Pi · Chapters 73 to 75 · Worship at Sea · Choose a question on the worksheet. Cite the passage you used, then explain how it supports your answer.",
+    "proof": "Give the assigned question, a precise passage or scene, your own response and a reason to keep or revise it. Identify what the comparison reveals. In group work, label your own contribution.",
+    "targets": "J2",
+    "flagged": false,
+    "subject": "English"
+  },
+  "seminar-p23": {
+    "task": "Life of Pi · Chapters 57 to 59, 63, 71, 72, 80 and 81 · Who Rules the Lifeboat? · Choose a question on the worksheet. Cite the passage you used, then explain how it supports your answer.",
+    "proof": "Give the assigned question, a precise passage or scene, your own response and a reason to keep or revise it. Identify what the comparison reveals. In group work, label your own contribution.",
+    "targets": "J2",
+    "flagged": false,
+    "subject": "English"
+  },
+  "seminar-p24": {
+    "task": "Life of Pi · Chapters 61, 90 and 91 · What Pi Asks of a Listener · Choose a question on the worksheet. Cite the passage you used, then explain how it supports your answer.",
+    "proof": "Give the assigned question, a precise passage or scene, your own response and a reason to keep or revise it. Identify what the comparison reveals. In group work, label your own contribution.",
+    "targets": "J2",
+    "flagged": false,
+    "subject": "English"
+  },
+  "seminar-p25": {
+    "task": "Life of Pi · After Chapter 100. Return to Chapters 6, 36, 52 and 89. · Why Are Pi’s Cupboards So Full? · Choose a question on the worksheet. Cite the passage you used, then explain how it supports your answer.",
+    "proof": "Give the assigned question, a precise passage or scene, your own response and a reason to keep or revise it. Identify what the comparison reveals. In group work, label your own contribution.",
+    "targets": "J2",
+    "flagged": false,
+    "subject": "English"
+  },
+  "seminar-p26": {
+    "task": "Life of Pi · After Chapter 100. Revisit Chapters 1, 37, 52, 74, 93 and 99. · Why Call the Ship Tsimtsum? · Choose a question on the worksheet. Cite the passage you used, then explain how it supports your answer.",
+    "proof": "Give the assigned question, a precise passage or scene, your own response and a reason to keep or revise it. Identify what the comparison reveals. In group work, label your own contribution.",
+    "targets": "J2",
+    "flagged": false,
+    "subject": "English"
+  },
+  "seminar-p27": {
+    "task": "Life of Pi · After Chapter 100. Revisit Chapters 1, 5, 94 and 95 to 100. · Why Exactly One Hundred Chapters? · Choose a question on the worksheet. Cite the passage you used, then explain how it supports your answer.",
+    "proof": "Give the assigned question, a precise passage or scene, your own response and a reason to keep or revise it. Identify what the comparison reveals. In group work, label your own contribution.",
+    "targets": "J2",
+    "flagged": false,
+    "subject": "English"
   }
 }
 if (Object.keys(seminars).some(key => Object.hasOwn(existing,key))) throw Error('A novel seminar ID is already registered')

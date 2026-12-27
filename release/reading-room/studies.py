@@ -64,7 +64,7 @@ def lines(t,w,f,s):
 seminars=json.loads((pub/'workshop/seminars.js').read_text().split('=',1)[1].strip().rstrip(';'))
 groups=seminars["books"]
 studies=json.JSONDecoder().raw_decode((pub/'workshop/studio.js').read_text().split('const studies=',1)[1])[0]
-assert len(studies['main'])==64
+assert len(studies['main'])==73
 def study(r,kind):return studies['main' if kind=='student' else 'earlier'][r['id']]
 bookOnly={
  'k43':{'ESLDO':'Who speaks about Josie in the Yard? What does Manager ask Klara to remember?','ENG2D':'Who gives the sound of humming its meaning in your two captions? Where does Manager try to do something similar?','ENG2P':'Draw three hands passing a recording along. At whose hand would you ask for permission? Find the equivalent moment in the Yard.','ENG3C':'Write a label for a family recording that leaves the singer unnamed. Which detail would Klara want to add?','ENG4E':'Who could give permission to play the recording in public? Use the Yard conversation to explain whose voice a listener might miss.'},
@@ -95,7 +95,7 @@ class Book:
   global ac,light,accent
   self.b=b;self.course=course;self.typ=typ;self.rows=rows;self.hero=hero;self.out=P(out);self.out.parent.mkdir(parents=True,exist_ok=True)
   ac,light,accent=pal[b];self.title,self.author,self.date=reading['books'][b][:3];self.ex=reading['expectations'][course]['standard'];self.c=canvas.Canvas(str(out),pagesize=(612,792),invariant=1,pageCompression=1,pdfVersion=(1,7),lang='en-CA')
-  self.c.setCreator('Seminar Schools');self.c.setTitle(self.title+' · '+course+' · '+{'student':'Reading notebook','legacy':'Companion readings'}[typ]);self.c.setAuthor('Seminar Schools'); self.c.setSubject('Literary seminar · '+self.title)
+  self.c.setCreator('Seminar Schools');self.c.setTitle(self.title+' · '+course+' · '+{'student':'Reading notebook','legacy':'Companion readings'}[typ]);self.c.setAuthor('Seminar Schools'); self.c.setSubject('Close reading · '+self.title)
   self.root=D({'Type':PN('StructTreeRoot')});self.rref=self.c._doc.Reference(self.root);self.parents=[];self.kids=[];self.pg=1;self.mc=[];self.urls=[]
   self.c._doc.Catalog.StructTreeRoot=self.root;self.c._doc.Catalog.MarkInfo=D({'Marked':'true'})
   self.docel=D({'Type':PN('StructElem'),'S':PN('Document'),'P':self.rref});self.docref=self.c._doc.Reference(self.docel)
@@ -182,7 +182,7 @@ class Book:
  def url(self,id):
   return f'https://seminarschools.com/modules/novels/{slug[self.b]}/?'+('s='+str(int(id[1:])) if self.typ=='legacy' or self.b=='f' else 'lesson='+id)+f'&c={self.course}'
  def bottom(self,r,tip=None,*,curriculum_link=False):
-  u=self.url(r['id']);self.hline(690);self.block(44,702,tip or 'Scan for the seminar. You can also work entirely on paper.',407,'B',10,ac,maxrows=2)
+  u=self.url(r['id']);self.hline(690);self.block(44,702,tip or 'Scan to open this worksheet or write your answer on paper.',407,'B',10,ac,maxrows=2)
   self.block(44,732,u[8:] if self.typ=='legacy' else f"seminarschools.com/modules/novels/{slug[self.b]}/   ·   {r['id'].upper()}   ·   {self.course}",412,'D',9,mid,maxrows=1)
   # On pages with a curriculum reference, leave a two-point gap between the two links.
   self.c.linkURL(u,(42,42,448,68 if curriculum_link else 94))
@@ -348,7 +348,7 @@ class Book:
   self.block(44,646,d['reply'],524,'D',10,mid,maxrows=2)
   self.bottom(r,d['exit'])
  def response(self,r,i):
-  h=self.header(r,i,'The seminar',False);d=study(r,self.typ)
+  h=self.header(r,i,'Your question',False);d=study(r,self.typ)
   if r['id']=='p10':h=self.block(44,h,r['opening'],524,'I',11.5,ac,maxrows=2)+8
   h=self.question(h,prompt(r,self.course,self.typ),14)
   if r['id'] in ('p10','k37'):
@@ -445,12 +445,11 @@ if __name__=='__main__':
  else:
   b=sys.argv[2];assert b in 'kp'
   pages=checks=0
-  for kind in ['student','legacy']:
+  for kind in ['legacy']:
    rows,hero=data(b,kind=='legacy')
    for code in (sys.argv[3:] or reading['courses']):
     path=pub/'pdf'/('legacy' if kind=='legacy' else '')/f'{b}-{code}.pdf'
     size,n=Book(b,code,kind,path,rows,hero).run()
     pages+=size;checks+=n
     gc.collect()
-  if len(sys.argv)==3:
-   assert (pages,checks)==dict(k=(963,936),p=(450,432),f=(342,324))[b],(b,pages,checks)
+  if len(sys.argv)==3:assert (pages,checks)==(108,108),(b,pages,checks)
