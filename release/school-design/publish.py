@@ -12,6 +12,7 @@ import lzma
 import os
 import posixpath
 import re
+import runpy
 import sys
 import tempfile
 from pathlib import Path
@@ -128,6 +129,83 @@ def fit_book_footer(key, data):
     return data.replace(old, fixed)
 
 
+def check_withdrawals(root, assets, files):
+    """Apply December's withdrawal to the inherited R11 inventory only."""
+    record = json.loads((HERE.parent / 'december' / 'withdraw.json').read_bytes())
+    withdrawn = {Path(p).relative_to('public').as_posix() for p in record}
+    inherited = {
+        'grammarlogic/books/English_Grammar_and_Vocabulary_Answer_Key.pdf',
+        'teacherresources/english-grammar-vocabulary/English_Grammar_and_Vocabulary_Answer_Key.pdf',
+    }
+    if len(withdrawn) != 107 or withdrawn.intersection(assets) != inherited or withdrawn.intersection(files):
+        raise ValueError('Unexpected workbook withdrawal inventory')
+    for key in withdrawn:
+        if target(root, key).exists():
+            raise ValueError('Withdrawn workbook path restored ' + key)
+    for key in inherited:
+        del assets[key]
+    return len(withdrawn)
+
+
+def retain_workbook_guidance(root, assets):
+    """Keep the R11 layout and the same corrections as the upstream PDFs."""
+    workbook = runpy.run_path(str(HERE.parent / 'december' / 'workbooks.py'))
+    readers = workbook['readers']
+    if len(set(readers)) != 9 or b'id="workbook-sources"' not in target(
+            root, 'teacherresources/english-grammar-vocabulary/index.html').read_bytes():
+        raise ValueError('Workbook source routes changed')
+
+    def correct(match):
+        text = workbook['revise'](match[1])
+        link = '<a href="' + workbook['source'] + '">workbook sources</a>'
+        return '<p>' + text.replace('workbook sources', link) + '</p>'
+
+    for prefix in readers:
+        key = prefix + '.html'
+        page = target(root, key)
+        text = page.read_text(encoding='utf-8')
+        corrected, count = re.subn(r'<p>([^<]*?answer key[^<]*?)</p>', correct, text)
+        if count != (2 if prefix.endswith('/001') else 1) or 'answer key' in corrected.lower():
+            raise ValueError('Unexpected workbook instructions ' + key)
+        data = corrected.encode('utf-8')
+        save(page, data)
+        assets[key] = sha(data)
+
+
+def preserve_aliases(root, assets):
+    """Keep earlier generated copies from shadowing reviewed R11 routes."""
+    rules = (root / '_redirects').read_text(encoding='utf-8').splitlines()
+    if ('/modules/polymyth-pet/ /bb/opening/#matrix 302' not in rules or
+            '/modules/* /bb/play/modules/:splat 302' not in rules or
+            '/polymythpersonalitytest/pilot/ /polymythpersonalitytest/ 302' not in rules):
+        raise ValueError('Unexpected lesson or pilot redirects')
+    aliases = {
+        'polymythpersonalitytest/pilot/index.html': 'polymythpersonalitytest/index.html',
+        'modules/polymyth-pet/index.html': 'bb/opening/index.html',
+    }
+    for key in assets:
+        if key.startswith('bb/play/modules/'):
+            aliases[key.removeprefix('bb/play/')] = key
+
+    # Only move unlisted copies with verified replacements. Keep the earlier
+    # output outside the publish directory and leave unique resources alone.
+    stage = None
+    count = 0
+    for name, replacement in aliases.items():
+        if name in assets or replacement not in assets:
+            continue
+        old = target(root, name)
+        if not old.is_file():
+            continue
+        if stage is None:
+            stage = Path(tempfile.mkdtemp(prefix='.prior-lessons-', dir=root.parent))
+        dest = stage / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        old.rename(dest)
+        count += 1
+    print('Preserved', count, 'earlier copies outside the published routes', flush=True)
+
+
 def publish(root):
     root = root.resolve(strict=True)
     previous = json.loads((root / 'site-release.json').read_bytes())
@@ -138,6 +216,7 @@ def publish(root):
     if (release.get('release_id') != RELEASE or len(assets) != 19560 or len(files) != 18543
             or set(files) - set(assets) != {'site-release.json'}):
         raise ValueError('Release inventory mismatch')
+    release['withdrawn_answer_routes'] = check_withdrawals(root, assets, files)
     resources = {k: assets[k][:12].encode() for k in ('js/teaching-paths.js', 'bb/play/js/teaching-paths.js')}
     workbook_updates = []
     missing = []
@@ -178,11 +257,13 @@ def publish(root):
         raise ValueError('Unexpected number of workbook footers')
     if missing:
         raise ValueError('Missing from prior publishers: ' + str(len(missing)) + ' ' + repr(missing[:15]))
+    retain_workbook_guidance(root, assets)
     if sum(k.endswith('.html') for k in assets) != 13611:
         raise ValueError('Page count changed')
     for key, h in assets.items():
         if sha((root / key).read_bytes()) != h:
             raise ValueError('Verification failed ' + key)
+    preserve_aliases(root, assets)
     for key in ('novel_studies', 'reading_room'):
         if key in previous:
             release.setdefault(key, previous[key])
