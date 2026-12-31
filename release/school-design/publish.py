@@ -112,6 +112,22 @@ def refresh(key, data, resources):
     return REFERENCE.sub(update, data)
 
 
+
+def fit_book_footer(key, data):
+    """Keep the page reference and Original files action readable at 200%."""
+    if not key.startswith(('bb/books/shelley/workbook/', 'bb/books/klara/workbook/')) or not key.endswith('.html'):
+        return data
+    old = b'footer{font-size:.76rem}footer button{padding:6px;min-width:max-content}'
+    fixed = (b'footer{font-size:.76rem}#reader footer{flex-wrap:wrap}'
+             b'#reader footer #sourcepage{overflow-wrap:anywhere}'
+             b'footer button{padding:6px;min-width:0;max-width:100%;overflow-wrap:anywhere}')
+    if fixed in data:
+        return data
+    if data.count(old) != 1:
+        raise ValueError('Workbook footer changed ' + key)
+    return data.replace(old, fixed)
+
+
 def publish(root):
     root = root.resolve(strict=True)
     previous = json.loads((root / 'site-release.json').read_bytes())
@@ -123,6 +139,7 @@ def publish(root):
             or set(files) - set(assets) != {'site-release.json'}):
         raise ValueError('Release inventory mismatch')
     resources = {k: assets[k][:12].encode() for k in ('js/teaching-paths.js', 'bb/play/js/teaching-paths.js')}
+    workbook_updates = []
     missing = []
     changed = []
     generated = 0
@@ -150,6 +167,15 @@ def publish(root):
                 save(p, updated)
                 assets[key] = sha(updated)
                 changed.append(key)
+        fixed = fit_book_footer(key, data)
+        if fixed != data:
+            if key in changed:
+                fixed = fit_book_footer(key, updated)
+            save(p, fixed)
+            assets[key] = sha(fixed)
+            workbook_updates.append(key)
+    if len(workbook_updates) != 4:
+        raise ValueError('Unexpected number of workbook footers')
     if missing:
         raise ValueError('Missing from prior publishers: ' + str(len(missing)) + ' ' + repr(missing[:15]))
     if sum(k.endswith('.html') for k in assets) != 13611:
@@ -168,6 +194,7 @@ def publish(root):
                                          else previous.get('release_id'))
     release['verified_assets'] = len(assets)
     release['verified_pages'] = 13611
+    release['workbook_footers'] = len(workbook_updates)
     release['refreshed_lesson_pages'] = len(changed)
     print('Verified', len(assets), 'files plus release record,', generated,
           'regenerated upstream,', len(changed), 'cache refreshes', flush=True)
