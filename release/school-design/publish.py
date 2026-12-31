@@ -1,0 +1,178 @@
+"""Publish the reviewed student tree after all upstream asset generators.
+
+Numbered parts form XZ streams. Each record has a JSON header, a newline
+and literal bytes. Copy spans are against a named public file already in
+the build. The books group provides complete print files independently of
+upstream PDF generator versions. The expected SHA-256 is always for the entire rebuilt file.
+Never serve the installer, its archives or a partial output.
+"""
+import hashlib
+import json
+import lzma
+import os
+import posixpath
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+GROUPS = {'books': 39, 'paper': 16, 'art': 5, 'activities': 20, 'pages': 5,
+          'site': 5, 'corrections': 1}
+RELEASE = 'seminar-schools-design-2026-12-30-r11'
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def target(root, name):
+    p = root / name
+    if (not name or name.startswith(('/', 'atlas/', 'private/', 'teacher-only/', 'staff/'))
+            or '..' in p.parts or p.resolve() != p):
+        raise ValueError('Unsafe build path ' + name)
+    return p
+
+
+def save(p, data):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=p.parent, delete=False) as f:
+        f.write(data)
+    tmp = Path(f.name)
+    tmp.chmod(0o644)
+    tmp.replace(p)
+
+
+def records(name, total):
+    with tempfile.TemporaryFile() as raw:
+        for n in range(total):
+            part = HERE / ('%s.xz.%03d' % (name, n))
+            raw.write(part.read_bytes())
+        raw.seek(0)
+        with lzma.open(raw, 'rb') as stream:
+            while True:
+                line = stream.readline()
+                if not line:
+                    return
+                key, expected, src, spans, size = json.loads(line)
+                literal = stream.read(size)
+                if len(literal) != size:
+                    raise ValueError('Truncated record ' + key)
+                yield key, expected, src, spans, literal
+
+
+def rebuild(source, spans, literal):
+    result = bytearray()
+    cursor = 0
+    for count, offset, length in spans:
+        if min(count, offset, length) < 0 or offset + length > len(source):
+            raise ValueError('Invalid source range')
+        result.extend(literal[cursor:cursor+count])
+        cursor += count
+        result.extend(source[offset:offset+length])
+    result.extend(literal[cursor:])
+    return result
+
+
+def install(root):
+    files = {}
+    for name, parts in GROUPS.items():
+        count = 0
+        for key, expected, src, spans, literal in records(name, parts):
+            p = target(root, key)
+            if not p.is_file() or sha(p.read_bytes()) != expected:
+                if spans:
+                    base = target(root, src)
+                    if not base.is_file():
+                        raise ValueError('Missing print source ' + src)
+                    data = rebuild(base.read_bytes(), spans, literal)
+                else:
+                    data = literal
+                if sha(data) != expected:
+                    raise ValueError('Mismatched public source for ' + key)
+                save(p, data)
+                del data
+            files[key] = expected
+            count += 1
+        print('School design', name, count, flush=True)
+    return files
+
+
+# The two search pages were updated last. Refresh the same cache key
+# on every lesson that imports either copy of the teaching path helper.
+REFERENCE = re.compile(rb'(\s(?:src|href)\s*=\s*)(["\x27])((?:[/.\w-]{0,116}/)?teaching-paths\.js)(?:\?v=[a-zA-Z0-9_.-]+)?\2', re.I)
+
+
+def refresh(key, data, resources):
+    def update(match):
+        name = posixpath.normpath(posixpath.join('/', posixpath.dirname(key), match[3].decode())).lstrip('/')
+        if name not in resources:
+            return match[0]
+        return match[1] + match[2] + match[3] + b'?v=' + resources[name] + match[2]
+    return REFERENCE.sub(update, data)
+
+
+def publish(root):
+    root = root.resolve(strict=True)
+    previous = json.loads((root / 'site-release.json').read_bytes())
+    files = install(root)
+    marker = root / 'site-release.json'
+    release = json.loads(marker.read_bytes())
+    assets = release['asset_digests']
+    if (release.get('release_id') != RELEASE or len(assets) != 19560 or len(files) != 16969
+            or set(files) - set(assets) != {'site-release.json'}):
+        raise ValueError('Release inventory mismatch')
+    resources = {k: assets[k][:12].encode() for k in ('js/teaching-paths.js', 'bb/play/js/teaching-paths.js')}
+    missing = []
+    changed = []
+    generated = 0
+    for key, expected in assets.items():
+        p = target(root, key)
+        if not p.is_file():
+            missing.append(key)
+            continue
+        data = p.read_bytes()
+        actual = sha(data)
+        if key in files and (files[key] != expected or actual != expected):
+            raise ValueError('Output mismatch ' + key)
+        if actual != expected:
+            # Files generated upstream can have different PDF metadata.
+            if not data or (key.lower().endswith('.pdf') and not data.startswith(b'%PDF-')):
+                raise ValueError('Invalid generated file ' + key)
+            assets[key] = actual
+            generated += 1
+        if key.endswith('.html') and b'teaching-paths.js' in data:
+            updated = refresh(key, data, resources)
+            if updated != data:
+                if (REFERENCE.sub(b'', updated) != REFERENCE.sub(b'', data)
+                        or refresh(key, updated, resources) != updated):
+                    raise ValueError('Unexpected markup change ' + key)
+                save(p, updated)
+                assets[key] = sha(updated)
+                changed.append(key)
+    if missing:
+        raise ValueError('Missing from prior publishers: ' + str(len(missing)) + ' ' + repr(missing[:15]))
+    if sum(k.endswith('.html') for k in assets) != 13611:
+        raise ValueError('Page count changed')
+    for key, h in assets.items():
+        if sha((root / key).read_bytes()) != h:
+            raise ValueError('Verification failed ' + key)
+    for key in ('novel_studies', 'reading_room'):
+        if key in previous:
+            release.setdefault(key, previous[key])
+    commit = os.getenv('COMMIT_REF', '')
+    if re.fullmatch('[a-f0-9]{40}', commit):
+        release.update(commit=commit, publication='production')
+    release['predecessor_release_id'] = (previous.get('predecessor_release_id')
+                                         if previous.get('release_id') == RELEASE
+                                         else previous.get('release_id'))
+    release['verified_assets'] = len(assets)
+    release['verified_pages'] = 13611
+    release['refreshed_lesson_pages'] = len(changed)
+    print('Verified', len(assets), 'files plus release record,', generated,
+          'regenerated upstream,', len(changed), 'cache refreshes', flush=True)
+    save(marker, json.dumps(release, ensure_ascii=False, separators=(',', ':')).encode())
+
+
+if __name__ == '__main__':
+    publish(Path(sys.argv[1]))
