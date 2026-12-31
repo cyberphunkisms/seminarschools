@@ -18,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 GROUPS = {'books': 39, 'paper': 16, 'art': 5, 'activities': 20, 'pages': 5,
-          'site': 5, 'corrections': 1}
+          'site': 5, 'corrections': 1, 'supplement': 38}
 RELEASE = 'seminar-schools-design-2026-12-30-r11'
 
 
@@ -135,7 +135,7 @@ def publish(root):
     marker = root / 'site-release.json'
     release = json.loads(marker.read_bytes())
     assets = release['asset_digests']
-    if (release.get('release_id') != RELEASE or len(assets) != 19560 or len(files) != 16969
+    if (release.get('release_id') != RELEASE or len(assets) != 19560 or len(files) != 18543
             or set(files) - set(assets) != {'site-release.json'}):
         raise ValueError('Release inventory mismatch')
     resources = {k: assets[k][:12].encode() for k in ('js/teaching-paths.js', 'bb/play/js/teaching-paths.js')}
